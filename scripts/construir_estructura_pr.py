@@ -584,6 +584,11 @@ MAPAS = [
     # ---- Bloque 1 · Cambio climático y síntesis
     ("M1.5.01", "Exposición climática", 3, "equipo", None, False, None,
      "Escenarios del IMN regionalizados al Área de Planificación"),
+    # El manual (2.8.1.4) pide las zonas de vida como parte del análisis de cambio climático,
+    # no solo como insumo de la IFA Bioaptitud: el atlas ahora la resuelve como mapa aparte
+    # (lámina "zonas_vida"), coloreada por zona de Holdridge.
+    ("M1.5.02", "Zonas de vida (Holdridge)", 3, "atlas", "zonas_vida", False, None,
+     "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Bioaptitud"),
     ("M1.9.01", "IFA Integrado", 3, "atlas", "ifa_integrado", False, None,
      "Síntesis del bloque; se reutiliza en los bloques 2 y 4 con este mismo código"),
     ("M1.9.02", "Condicionantes ambientales", 3, "atlas", "amenazas_condicionantes", False,

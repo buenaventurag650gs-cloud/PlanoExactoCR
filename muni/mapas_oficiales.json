@@ -236,6 +236,7 @@
           "id": "patrimonio_arqueologico",
           "nombre": "Patrimonio arqueológico e histórico",
           "estado": "disponible",
+          "solo_pdf": false,
           "descripcion": "Sitios arqueológicos registrados por el Museo Nacional (MNCR), cada uno con un área de influencia de 500 m donde una obra debería consultar al MNCR antes de intervenir. Dato protegido por el acceso del atlas (coordenadas exactas, riesgo de huaqueo).",
           "insumos": [
             "Área de influencia arqueológica (500 m)",
@@ -593,6 +594,26 @@
           "faltante": "datos de población (INEC) y equipamientos",
           "descripcion": "Distribución de población y equipamientos sociales.",
           "insumos": []
+        }
+      ]
+    },
+    {
+      "numero": "9",
+      "id": "cambio_climatico",
+      "nombre": "9. Cambio climático",
+      "icono": "🌡️",
+      "descripcion": "Efectos del cambio climático sobre el territorio (MAPRIOT 2.8.1.4): zonas de vida con los datos bioclimáticos más recientes, además de la exposición climática que resuelve el equipo consultor con los escenarios del IMN.",
+      "solo_pdf": false,
+      "mapas": [
+        {
+          "numero": "9.1",
+          "id": "zonas_vida",
+          "nombre": "Zonas de vida (Holdridge)",
+          "estado": "disponible",
+          "descripcion": "Zonas de vida de Holdridge del cantón (CENIGA, I09_ZonasVida_Holdridge_CR_2026), coloreadas por zona. El manual la pide como mapa aparte dentro del análisis de cambio climático, no solo como insumo de la IFA Bioaptitud.",
+          "insumos": [
+            "Zonas de vida"
+          ]
         }
       ]
     }

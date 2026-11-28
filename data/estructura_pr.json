@@ -1828,6 +1828,20 @@
    "sintesis": false
   },
   {
+   "codigo": "M1.5.02",
+   "nombre": "Zonas de vida (Holdridge)",
+   "bloque": "1",
+   "componente": "1.5",
+   "correlativo": "02",
+   "etapa": 3,
+   "resuelve": "atlas",
+   "atlas": "zonas_vida",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Bioaptitud",
+   "sintesis": false
+  },
+  {
    "codigo": "M1.9.01",
    "nombre": "IFA Integrado",
    "bloque": "1",

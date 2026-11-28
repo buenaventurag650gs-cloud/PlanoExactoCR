@@ -647,6 +647,11 @@
         const impOk = sePuedeImprimir(m);
         const fila = document.createElement('div');
         fila.className = 'fila';
+        // Antes, el único modo de bajar UN mapa suelto era la tabla de índice maestro; en
+        // este catálogo solo se podía "ver" (si no era solo_pdf) o esperar al botón de
+        // "Atlas completo". Con eso, un mapa marcado solo_pdf (como venía Patrimonio
+        // arqueológico, heredado del grupo IFA) no se podía ni ver ni bajar suelto. Ahora
+        // cada fila trae sus propios botones 📄/🖼️, iguales a los de esa tabla.
         fila.innerHTML = `
           <button class="ctrl ojo" ${verOk ? '' : 'disabled'} title="${verOk ? 'Ver este mapa en pantalla (apaga el anterior)' : m.solo_pdf ? 'Se calcula al exportar; no se dibuja en pantalla' : 'Sin datos para dibujar'}">${ICO.ojoNo}</button>
           <div class="cuerpo">
@@ -655,9 +660,16 @@
               ${m.solo_pdf ? '<span class="badge pdf">solo PDF</span>' : ''}</div>
             <div class="desc">${m.descripcion}</div>
             ${m.faltante ? `<div class="falta">Falta: ${m.faltante}</div>` : ''}
+            ${impOk ? accionesHTML(m.id, m.estado) : ''}
           </div>`;
         const btnOjo = fila.querySelector('.ojo');
         if (verOk) btnOjo.addEventListener('click', () => verMapa(m.id));
+        fila.querySelectorAll('[data-descargar]').forEach((b) => {
+          b.addEventListener('click', () => descargarMapa(b.dataset.descargar));
+        });
+        fila.querySelectorAll('[data-descargar-png]').forEach((b) => {
+          b.addEventListener('click', () => descargarMapaPNG(b.dataset.descargarPng));
+        });
         refFilasMapa[m.id] = { fila, btnOjo };
         cuerpo.appendChild(fila);
       });
