@@ -515,8 +515,10 @@ MAPAS = [
      None, "Reúne deslizamientos, fallas e inundación: así lo pide el nombre del mapa"),
     ("M0.0.09", "Áreas Bajo Régimen Especial (ABRE)", 2, "atlas",
      "base_areas_protegidas", True, None, ""),
-    ("M0.0.10", "Mosaico catastral", 2, "equipo", None, False, None,
-     "Base para zonificación y Mapa Oficial; no es capa pública"),
+    # El atlas lo resuelve con el WMS del mosaico catastral del Registro Inmobiliario (SIRI/SNIT),
+    # el mismo que usa el visor. Antes quedaba a cargo del equipo.
+    ("M0.0.10", "Mosaico catastral", 2, "atlas", "base_catastro", False, None,
+     "Predios del Registro Inmobiliario (SIRI/SNIT) sobre relieve"),
     ("M0.0.11", "Ortofoto u ortomosaico de dron", 2, "equipo", None, False, None,
      "Vuelo propio en zonas urbanas o costeras de detalle"),
     ("M0.9.01", "Mapa Base integrado", 2, "atlas", "base_cartografica", False, None,

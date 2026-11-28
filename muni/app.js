@@ -1404,6 +1404,51 @@
   function relieveDe(bb, maxTeselas) { return mosaicoDe(bb, maxTeselas, RELIEVE_URL); }
   function satelitalDe(bb, maxTeselas) { return mosaicoDe(bb, maxTeselas, SATELITE_URL); }
 
+  /* Mosaico catastral (M0.0.10): el WMS del Registro Inmobiliario (SIRI/SNIT) con los predios.
+     No son teselas XYZ sino un WMS GetMap: se pide una sola imagen de todo el cantón y se
+     rasteriza como el relieve. Se pide en EPSG:3857 (mercátor web) con la caja de la lámina
+     multiplicada por los metros-por-grado del ecuador: la proyección de la lámina es ese mismo
+     mercátor a otra escala, así que la imagen calza linealmente sobre la caja sin deformarse.
+     Si el servicio no responde o mancha el lienzo, devuelve null y la lámina sale sin catastro. */
+  const CATASTRO_WMS = 'https://siri.snitcr.go.cr/Geoservicios/wms';
+  const M_POR_GRADO_EC = 111319.490793;
+  const catastroCache = new Map();
+  function catastroDe(bb) {
+    const clave = bb.map((v) => v.toFixed(4)).join(',');
+    if (catastroCache.has(clave)) return catastroCache.get(clave);
+    const tarea = (async () => {
+      const bbox = [bb[0] * M_POR_GRADO_EC, bb[1] * M_POR_GRADO_EC,
+                    bb[2] * M_POR_GRADO_EC, bb[3] * M_POR_GRADO_EC];
+      const anchoPx = 3200;
+      const altoPx = Math.max(1, Math.round(anchoPx * (bb[3] - bb[1]) / (bb[2] - bb[0])));
+      const q = new URLSearchParams({
+        service: 'WMS', version: '1.1.1', request: 'GetMap',
+        layers: 'catastro,catastro_aldia', styles: '', srs: 'EPSG:3857',
+        bbox: bbox.join(','), width: String(anchoPx), height: String(altoPx),
+        format: 'image/png', transparent: 'true'
+      });
+      const url = '/geoproxy?url=' + encodeURIComponent(CATASTRO_WMS + '?' + q.toString());
+      const img = await new Promise((resolve) => {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        const reloj = setTimeout(() => resolve(null), 20000);
+        im.onload = () => { clearTimeout(reloj); resolve(im); };
+        im.onerror = () => { clearTimeout(reloj); resolve(null); };
+        im.src = url;
+      });
+      if (!img) return null;
+      const lienzo = document.createElement('canvas');
+      lienzo.width = anchoPx; lienzo.height = altoPx;
+      const ctx = lienzo.getContext('2d');
+      if (!ctx) return null;
+      ctx.drawImage(img, 0, 0, anchoPx, altoPx);
+      try { return { url: lienzo.toDataURL('image/png'), caja: bb.slice() }; }
+      catch (e) { return null; }     // lienzo manchado
+    })();
+    catastroCache.set(clave, tarea);
+    return tarea;
+  }
+
   /* ---------- modelo de elevación y pendientes ----------
      El IFA pide el mapa de pendientes (M1.1.03) en cinco clases, y para eso hace falta un
      modelo de elevación. El DEM fino del IGN (5 m) no está publicado como servicio, así que
@@ -1810,6 +1855,7 @@
       const esDistritos = m.id === 'base_distritos';
       const esCurvas = m.id === 'base_curvas';
       const esHidrica = m.id === 'base_hidrica';
+      const esCatastro = m.id === 'base_catastro';
       if (prog) {
         prog.paso(esLocalizacion ? 'Cargando imagen satelital…' : 'Cargando relieve sombreado…', '🏔️');
         prog.porcentaje(15); await new Promise(r => setTimeout(r, 30));
@@ -1830,6 +1876,19 @@
         fondo = `<image href="${relieve.url}" xlink:href="${relieve.url}" x="${x.toFixed(2)}" ` +
                 `y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" ` +
                 `preserveAspectRatio="none"${filtroCurvas}/>`;
+      }
+      // Mosaico catastral (M0.0.10): el WMS de predios del SNIT, encima del relieve. Es una
+      // imagen aparte (no una capa vectorial): se pide con catastroDe() y se dibuja sobre el fondo.
+      if (esCatastro) {
+        if (prog) { prog.paso('Cargando mosaico catastral…', '🗺️'); await new Promise(r => setTimeout(r, 20)); }
+        const cat = await catastroDe(bb);
+        if (cat) {
+          const sx = UV / (bb[2] - bb[0]), sy = H / (bb[3] - bb[1]);
+          const x = (cat.caja[0] - bb[0]) * sx, y = (bb[3] - cat.caja[3]) * sy;
+          const w = (cat.caja[2] - cat.caja[0]) * sx, h = (cat.caja[3] - cat.caja[1]) * sy;
+          fondo += `<image href="${cat.url}" xlink:href="${cat.url}" x="${x.toFixed(2)}" ` +
+                   `y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" preserveAspectRatio="none"/>`;
+        }
       }
 
       // Capas: SOLO las del mapa (insumos), nada más.
@@ -1887,6 +1946,7 @@
         fuenteEl.innerHTML = '<b>Fuentes:</b> ' +
           ([...fuentes].sort().join('. ') || 'Sistema Nacional de Información Territorial (SNIT)') +
           '.' + (relieve ? (esLocalizacion ? ' Imagen satelital: Esri World Imagery.' : ' Relieve sombreado: Esri World Hillshade.') : '') +
+          (esCatastro ? ' Mosaico catastral: Registro Inmobiliario (SNIT).' : '') +
           ' Elaboración propia con PlanoExactoCR.';
       }
 

@@ -376,6 +376,14 @@
           ]
         },
         {
+          "numero": "6.22",
+          "id": "base_catastro",
+          "nombre": "Mosaico catastral",
+          "estado": "disponible",
+          "descripcion": "Predios del Registro Inmobiliario (SIRI/SNIT) como mosaico WMS sobre relieve sombreado. Es el mismo catastro que usa el visor de PlanoExactoCR.",
+          "insumos": []
+        },
+        {
           "numero": "6.7",
           "id": "base_zmt",
           "nombre": "Zona marítimo terrestre",

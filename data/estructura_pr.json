@@ -1428,11 +1428,11 @@
    "componente": "0.0",
    "correlativo": "10",
    "etapa": 2,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "base_catastro",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Base para zonificación y Mapa Oficial; no es capa pública",
+   "observacion": "Predios del Registro Inmobiliario (SIRI/SNIT) sobre relieve",
    "sintesis": false
   },
   {

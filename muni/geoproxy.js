@@ -15,6 +15,9 @@ const HOSTS_PERMITIDOS = new Set([
   "geoserver.mag.go.cr",
   "www.snitcr.go.cr",
   "snitcr.go.cr",
+  // SIRI — Registro Inmobiliario (SNIT): WMS del mosaico catastral (capas catastro,
+  // catastro_aldia). Sin CORS, por eso el atlas lo rasteriza a través de este proxy.
+  "siri.snitcr.go.cr",
   "images.squarespace-cdn.com",   // escudos municipales (munis.cr)
   "server.arcgisonline.com",      // relieve sombreado de fondo (World Hillshade)
   "services.arcgisonline.com",    // el mismo servicio, por su otro nombre
