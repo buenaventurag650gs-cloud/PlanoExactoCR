@@ -561,6 +561,14 @@
           "fuente": "Museo Nacional",
           "estado": "disponible",
           "nota": "Nov 2026: reenviado por el Museo como Origenes_MNCR_sitios_CR_2026-11-20.geojson, ya con los 5,178 sitios registrados (coordenadas exactas incluidas, no solo zonas de sensibilidad). Se guarda en muni/datos/ (no en el /data/ público de planoexactocr.com) para que quede protegido por el mismo Cloudflare Access de todo el atlas — no es un dato para exponer sin control de acceso, por riesgo de huaqueo en sitios no resguardados."
+        },
+        {
+          "nombre": "Área de influencia arqueológica (500 m)",
+          "archivo": "datos/origenes_mncr.geojson",
+          "fuente": "Museo Nacional",
+          "estado": "disponible",
+          "buffer_m": 500,
+          "nota": "Mismo origenes_mncr.geojson, pero cada sitio con un área (buffer) de 500 m alrededor, para M1.4.02 Patrimonio arqueológico e histórico: marca la zona donde una obra debería consultar al MNCR. El buffer se calcula en el navegador sobre los sitios del cantón."
         }
       ]
     },

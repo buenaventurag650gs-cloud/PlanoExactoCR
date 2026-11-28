@@ -384,6 +384,18 @@
           });
         }
         fc = recortar ? soloCanton(bruto) : bruto;
+        // Buffer (área de influencia) alrededor de cada feature, en metros. P. ej. los sitios
+        // arqueológicos (punto) se dibujan con un área de 500 m para el mapa de patrimonio. Se
+        // hace después de recortar al cantón, sobre los pocos features que quedan.
+        if (fc && c.buffer_m) {
+          fc = Object.assign({}, fc, {
+            features: (fc.features || []).map((f) => {
+              try { const b = turf.buffer(f, c.buffer_m / 1000, { units: 'kilometers' });
+                    if (b) b.properties = f.properties || {}; return b; }
+              catch (e) { return null; }
+            }).filter(Boolean)
+          });
+        }
         if (!fc || !fc.features || !fc.features.length) {
           console.warn(`[capa] ${nombre}: la respuesta no trajo features (bbox sin datos o capa vacía)`, final);
         }

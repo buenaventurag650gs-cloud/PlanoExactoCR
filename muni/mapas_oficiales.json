@@ -232,6 +232,17 @@
           ]
         },
         {
+          "numero": "4.12",
+          "id": "patrimonio_arqueologico",
+          "nombre": "Patrimonio arqueológico e histórico",
+          "estado": "disponible",
+          "descripcion": "Sitios arqueológicos registrados por el Museo Nacional (MNCR), cada uno con un área de influencia de 500 m donde una obra debería consultar al MNCR antes de intervenir. Dato protegido por el acceso del atlas (coordenadas exactas, riesgo de huaqueo).",
+          "insumos": [
+            "Área de influencia arqueológica (500 m)",
+            "Sitios arqueológicos registrados"
+          ]
+        },
+        {
           "numero": "4.2",
           "id": "ant_vialidad",
           "nombre": "IFA Accesibilidad vial",

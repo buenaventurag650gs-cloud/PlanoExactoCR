@@ -141,8 +141,37 @@
       "color": "#a6dba0",
       "trazo": "solido",
       "peso": 0.4,
-      "relleno": 0.5,
-      "geom": "poligono"
+      "relleno": 0.6,
+      "geom": "poligono",
+      "categorias": {
+        "campo": "nombre",
+        "valores": {
+          "Bosque Seco Tropical": "#e8d58a",
+          "Bosque Seco Tropical Transicion A Humedo": "#d9b44a",
+          "Bosque Humedo Montano Bajo": "#c7e9b4",
+          "Bosque Humedo Premontano": "#a1d99b",
+          "Bosque Humedo Premontano Transicion A Basal": "#74c476",
+          "Bosque Humedo Tropical": "#41ab5d",
+          "Bosque Humedo Tropical Transicion A Seco": "#238b45",
+          "Bosque Humedo Tropical Transicion A Premontano": "#005a32",
+          "Bosque Humedo Tropical Transicion A Perhumedo": "#c7e9b4",
+          "Bosque Muy Humedo Montano": "#99d8c9",
+          "Bosque Muy Humedo Montano Bajo": "#66c2a4",
+          "Bosque Muy Humedo Montano Bajo Transicion A Humedo": "#41ae76",
+          "Bosque Muy Humedo Premontano": "#238b45",
+          "Bosque Muy Humedo Premontano Transicion A Pluvial": "#006d4f",
+          "Bosque Muy Humedo Premontano Transicion A Basal": "#00443a",
+          "Bosque Muy Humedo Tropical": "#7fcdbb",
+          "Bosque Muy Humedo Tropical Transicion A Premontano": "#2ca25f",
+          "Bosque Pluvial Montano": "#9ecae1",
+          "Bosque Pluvial Montano Transicion A Montano Bajo": "#6baed6",
+          "Bosque Pluvial Montano Bajo": "#4292c6",
+          "Bosque Pluvial Premontano": "#2171b5",
+          "Bosque Pluvial Premontano Transicion A Basal": "#08519c",
+          "Paramo Pluvial Subalpino": "#9e9ac8"
+        },
+        "otro": "#d9d9d9"
+      }
     },
     "Fincas bajo Pago por Servicios Ambientales": {
       "color": "#00897b",
@@ -269,6 +298,13 @@
       "peso": 0.6,
       "relleno": 0.85,
       "geom": "punto"
+    },
+    "Área de influencia arqueológica (500 m)": {
+      "color": "#9c4dcc",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.25,
+      "geom": "poligono"
     },
     "Cobertura del tendido eléctrico (100 m)": {
       "color": "#ffd1a3",

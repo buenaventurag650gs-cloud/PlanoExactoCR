@@ -570,9 +570,10 @@ MAPAS = [
 
     # ---- Bloque 1 · Antropoaptitud
     ("M1.4.01", "Uso antrópico actual", 3, "atlas", "ant_uso_antropico", False, None, ""),
-    ("M1.4.02", "Patrimonio arqueológico e histórico", 3, "equipo", None, False, None,
-     "El atlas ya dibuja los sitios registrados como capa; falta el registro del Museo "
-     "Nacional completo"),
+    # Lo resuelve el atlas con los 5178 sitios del MNCR y un área de influencia de 500 m
+    # alrededor de cada uno (zona donde una obra debería consultar al Museo Nacional).
+    ("M1.4.02", "Patrimonio arqueológico e histórico", 3, "atlas", "patrimonio_arqueologico",
+     False, None, "Sitios del MNCR con área de influencia de 500 m"),
     ("M1.4.03", "Infraestructura y servicios", 3, "atlas", "ant_vialidad", False, None,
      "El atlas calcula cobertura por distancia a la red"),
     ("M1.4.04", "Paisaje y presión de ocupación", 3, "atlas", "ant_paisajismo", False,

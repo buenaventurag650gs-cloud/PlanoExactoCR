@@ -1764,11 +1764,11 @@
    "componente": "1.4",
    "correlativo": "02",
    "etapa": 3,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "patrimonio_arqueologico",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "El atlas ya dibuja los sitios registrados como capa; falta el registro del Museo Nacional completo",
+   "observacion": "Sitios del MNCR con área de influencia de 500 m",
    "sintesis": false
   },
   {
