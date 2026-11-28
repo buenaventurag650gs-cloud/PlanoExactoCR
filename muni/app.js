@@ -1960,13 +1960,25 @@
         rotulos += rotulosDe(soloDelCanton, ['DISTRITO', 'd', 'nombre', 'NOMBRE', 'distrito'],
                               'rot-distrito', px, UV, H);
       }
-      // Nombres de ríos: la capa hidrografia_5000 del IGN NO trae campo de nombre (solo trae
-      // layer y elevación), así que acá no hay nombres que rotular. Si más adelante se conecta
-      // una fuente de ríos con nombre, se agregan sus campos a esta lista.
+      // Nombres de ríos: la geometría (hidrografia_5000, 1:5mil) NO trae nombre; los nombres
+      // salen de la red de drenaje 1:200mil (reddrenaje_200k, campo "nombre"). Se dibuja la
+      // geometría fina y se rotula con los nombres de la capa gruesa, que caen sobre el río
+      // correcto. Se rotulan solo los tramos CON nombre y que tocan el cantón.
       if (esHidrica) {
-        rotulos += rotulosDe(fcHidrica,
-          ['nombre', 'NOMBRE', 'nom_geogra', 'NOM_GEOGRA', 'rotulo', 'ROTULO', 'etiqueta'],
-          'rot-hidrica', px, UV, H);
+        try {
+          const fcNombres = await obtenerDatos('Red hídrica (nombres)');
+          if (fcNombres && fcNombres.features) {
+            const delCanton = {
+              type: 'FeatureCollection',
+              features: fcNombres.features.filter((f) => {
+                if (!f.properties || !f.properties.nombre) return false;
+                try { return turf.booleanIntersects(f, { type: 'Feature', geometry: geomCantonDibujo }); }
+                catch (e) { return true; }
+              })
+            };
+            rotulos += rotulosDe(delCanton, ['nombre'], 'rot-hidrica', px, UV, H);
+          }
+        } catch (e) { /* sin nombres de ríos, la geometría igual se dibuja */ }
       }
 
       // Barra de escala: el largo "redondo" en km, medido sobre el ancho real del mapa.

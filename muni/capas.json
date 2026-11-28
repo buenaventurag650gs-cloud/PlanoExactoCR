@@ -349,7 +349,16 @@
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "ríos y quebradas; capa nacional, se recorta al cantón"
+          "nota": "ríos y quebradas (geometría precisa 1:5mil); se recorta al cantón. NO trae nombres: los nombres salen de 'Red hídrica (nombres)'."
+        },
+        {
+          "nombre": "Red hídrica (nombres)",
+          "archivo": "https://geos.snitcr.go.cr/be/IGN_200/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=reddrenaje_200k&outputFormat=application/json&srsName=EPSG:4326",
+          "fuente": "IGN 1:200mil — red de drenaje (SNIT)",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "campo_nombre": "nombre",
+          "nota": "Solo para ROTULAR los nombres de ríos/quebradas (campo nombre) sobre la geometría precisa 1:5mil. La capa hidrografia_5000 no trae nombres; esta sí, aunque su geometría es más gruesa (1:200mil), basta para colocar la etiqueta. No se dibuja, solo rotula."
         },
         {
           "nombre": "Edificaciones",
