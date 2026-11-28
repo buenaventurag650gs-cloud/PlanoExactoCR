@@ -106,6 +106,7 @@
   let mapaVisto = null;                 // id del único mapa temático visible (o null)
   const layerLookup = {};               // nombre de capa -> leaflet layer en el mapa principal
   const datosCapa = new Map();          // nombre -> FeatureCollection recortada (cache por cantón)
+  const crudoPorUrl = new Map();        // URL -> Promise<json crudo> (varias capas comparten descarga)
   let cantonSel = null;
   let cantonLayer = null;
   let maskPreview = null;
@@ -328,27 +329,58 @@
       } else { url = archivo; recortar = true; }
       const final = viaProxy(url);
       try {
-        const r = await fetch(final);
-        if (!r.ok) {
-          // No tapar el error: con esto en consola se sabe si fue 403 (host no permitido
-          // en el proxy), 404 (la capa ya no existe en el servidor de origen), 5xx, etc.
-          const cuerpo = await r.text().catch(() => '');
-          console.error(`[capa] ${nombre}: HTTP ${r.status} en ${final}`, cuerpo.slice(0, 300));
-          throw new Error(`HTTP ${r.status}`);
+        // Caché por URL: varias capas distintas pueden salir del MISMO archivo (p. ej. vias_5000
+        // alimenta red cantonal, nacional, puentes y vía férrea). Sin esto cada una bajaría los
+        // ~16 MB por su lado; con esto se descarga una sola vez y cada capa filtra lo suyo.
+        let data;
+        if (crudoPorUrl.has(final)) {
+          data = await crudoPorUrl.get(final);
+        } else {
+          const prom = (async () => {
+            const r = await fetch(final);
+            if (!r.ok) {
+              const cuerpo = await r.text().catch(() => '');
+              console.error(`[capa] ${nombre}: HTTP ${r.status} en ${final}`, cuerpo.slice(0, 300));
+              throw new Error(`HTTP ${r.status}`);
+            }
+            return r.json();
+          })();
+          crudoPorUrl.set(final, prom);
+          data = await prom;
         }
-        const data = await r.json();
         let bruto = aFeatureCollection(data);
-        // Filtro por valor de un campo (p. ej. descripcio IN [camino, vereda] para separar la
-        // red vial cantonal de la nacional, que vienen juntas en vias_5000). Se aplica acá, una
-        // vez, para que el dibujo y la leyenda ya reciban solo lo que corresponde a la capa.
-        if (bruto && c.filtro && c.filtro.campo && Array.isArray(c.filtro.valores)) {
+        // Filtro por valor de un campo (p. ej. descripcio para separar red cantonal de nacional,
+        // o quedarse solo con puentes / vía férrea; todo viene junto en vias_5000). Dos modos:
+        //  - "valores": lista exacta (sin acentos conviene, comparación en minúsculas).
+        //  - "patron": expresión regular, por si el dato trae acentos mal codificados en la
+        //    fuente (el SNIT manda "Vía Férrea" doble-codificado); un patrón como "f.*rrea"
+        //    calza igual sin depender de esos bytes.
+        if (bruto && c.filtro && c.filtro.campo) {
           const campo = c.filtro.campo;
-          const permitidos = new Set(c.filtro.valores.map((v) => String(v).toLowerCase()));
+          let test = () => true;
+          if (Array.isArray(c.filtro.valores)) {
+            const permitidos = new Set(c.filtro.valores.map((v) => String(v).toLowerCase()));
+            test = (val) => val != null && permitidos.has(String(val).toLowerCase());
+          } else if (c.filtro.patron) {
+            const re = new RegExp(c.filtro.patron, 'i');
+            test = (val) => val != null && re.test(String(val));
+          }
           bruto = Object.assign({}, bruto, {
-            features: (bruto.features || []).filter((f) => {
-              const val = f.properties ? f.properties[campo] : null;
-              return val != null && permitidos.has(String(val).toLowerCase());
-            })
+            features: (bruto.features || []).filter((f) => test(f.properties ? f.properties[campo] : null))
+          });
+        }
+        // Algunas capas se piden como línea/polígono pero se dibujan como PUNTO (p. ej. puentes:
+        // en vias_5000 son tramitos de línea, pero en el mapa van con un símbolo de punto). Se
+        // reemplaza cada geometría por su centroide.
+        if (bruto && c.como_punto) {
+          bruto = Object.assign({}, bruto, {
+            features: (bruto.features || []).map((f) => {
+              try {
+                const ctr = turf.centroid(f).geometry.coordinates;
+                return { type: 'Feature', properties: f.properties || {},
+                         geometry: { type: 'Point', coordinates: ctr } };
+              } catch (e) { return null; }
+            }).filter(Boolean)
           });
         }
         fc = recortar ? soloCanton(bruto) : bruto;
@@ -811,6 +843,8 @@
       aplicarPapel();                          // la hoja se acuesta o se para según el cantón
       aplicarIdentidadCanton(sel.value);
       datosCapa.clear();                       // el cache es por cantón
+      crudoPorUrl.clear();                     // y la caché cruda por URL (las URL llevan el bbox del cantón)
+      geomCantonCache.clear();                 // geometría precisa del cantón
       Object.keys(layerLookup).forEach((n) => { map.removeLayer(layerLookup[n]); delete layerLookup[n]; });
       // Capas base por defecto, la primera vez.
       if (!baseVisibles.size) {
@@ -1114,7 +1148,11 @@
   }
 
   // Dibuja una capa completa (polígonos + líneas + puntos) con su simbología.
-  function capaSVG(nombre, fc, px, k) {
+  // `anchoVB` es el ancho del viewBox donde se dibuja (para el radio de los puntos): el mapa
+  // usa UV (10000); el recuadro de detalle usa su propio ancho (1000), si no los puntos saldrían
+  // 10 veces más grandes ahí.
+  function capaSVG(nombre, fc, px, k, anchoVB) {
+    const vb = anchoVB || UV;
     const e = estiloDe(nombre);
     const peso = Math.max(e.peso * k, 0.05);
     const dash = dashDe(e.trazo, k);
@@ -1168,7 +1206,7 @@
     }
     puntos.forEach((p) => {
       const q = px(p);
-      s += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(UV / 900) * k}" fill="${e.color}"` +
+      s += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(vb / 900) * k}" fill="${e.color}"` +
            ` stroke="#fff" stroke-width="${0.3 * k}" vector-effect="non-scaling-stroke"/>`;
     });
     return s;
@@ -1583,26 +1621,48 @@
     // dato real del Censo 2022 (no siempre es la cabecera) y la geometría de "Límites
     // distritales" para ubicar su centro. Si falta cualquiera de los dos, sencillamente no
     // sale el recuadro — no debe frenar la exportación del resto del atlas.
+    // El recuadro de detalle hace zoom a la CABECERA del cantón (distrito primero). Se calcula
+    // acá, para TODAS las láminas —no solo la de distritos—, a partir de "Límites distritales"
+    // (campo DISTRITO + CÓDIGO_DTA que termina en 01). Si no se puede, cae a la zona más poblada
+    // (Censo 2022). Si falta todo, no sale el recuadro, sin frenar la exportación.
     let ciudadPrincipal = null;
+    let cabecera = null;
     try {
       const fcDistParaCiudad = await obtenerDatos('Límites distritales');
-      if (datosInec && datosInec.registros && fcDistParaCiudad && fcDistParaCiudad.features) {
-        const propios = datosInec.registros.filter((r) => r.nivel === 'distrito' && r.canton === canton);
-        if (propios.length) {
-          const top = propios.reduce((a, b) =>
-            ((b.poblacion || {}).pob_total || 0) > ((a.poblacion || {}).pob_total || 0) ? b : a);
-          const feat = fcDistParaCiudad.features.find((f) => {
-            const p = f.properties || {};
-            return normNom(p.DISTRITO || p.d) === normNom(top.distrito);
-          });
-          if (feat) {
-            const ctr = turf.centroid(feat).geometry.coordinates;
-            ciudadPrincipal = { nombre: top.distrito, centro: ctr,
-                                 poblacion: (top.poblacion || {}).pob_total || 0 };
+      if (fcDistParaCiudad && fcDistParaCiudad.features) {
+        const metaCanton = normNom(canton);
+        const delCanton = fcDistParaCiudad.features.filter((f) => {
+          const p = f.properties || {};
+          return p['CANTÓN'] == null || normNom(p['CANTÓN']) === metaCanton;
+        });
+        const featCab = delCanton.find((f) => {
+          const cod = Number((f.properties || {})['CÓDIGO_DTA']);
+          return Number.isFinite(cod) && cod % 100 === 1;
+        }) || delCanton.find((f) => normNom((f.properties || {})['DISTRITO']) === metaCanton) || delCanton[0];
+        if (featCab) {
+          try {
+            cabecera = { nombre: (featCab.properties || {})['DISTRITO'] || canton,
+                         centro: turf.centroid(featCab).geometry.coordinates, caja: cajaMerc([featCab]) };
+          } catch (e) { cabecera = null; }
+        }
+        if (datosInec && datosInec.registros) {
+          const propios = datosInec.registros.filter((r) => r.nivel === 'distrito' && r.canton === canton);
+          if (propios.length) {
+            const top = propios.reduce((a, b) =>
+              ((b.poblacion || {}).pob_total || 0) > ((a.poblacion || {}).pob_total || 0) ? b : a);
+            const feat = fcDistParaCiudad.features.find((f) => {
+              const p = f.properties || {};
+              return normNom(p.DISTRITO || p.d) === normNom(top.distrito);
+            });
+            if (feat) {
+              const ctr = turf.centroid(feat).geometry.coordinates;
+              ciudadPrincipal = { nombre: top.distrito, centro: ctr,
+                                   poblacion: (top.poblacion || {}).pob_total || 0 };
+            }
           }
         }
       }
-    } catch (e) { /* sin recuadro de ciudad */ }
+    } catch (e) { /* sin recuadro de detalle */ }
     const elabora = firmaDe('elabora');
     const profesional = firmaDe('profesional');
     const conRelieve = !$('chkRelieve') || $('chkRelieve').checked;
@@ -1784,6 +1844,10 @@
       // Se guardan aparte, para poder rotular distritos (M0.0.02) y ríos (M0.0.04) una vez
       // que el resto de las capas ya se dibujó.
       let fcDistritos = null, fcHidrica = null;
+      // Se guardan las capas dibujadas (nombre + datos) para poder re-dibujarlas en el recuadro
+      // de detalle con su propia proyección (zoom), en vez de un recuadro que solo mostraba el
+      // borde del cantón. Así el zoom trae exactamente las mismas capas que el mapa.
+      const capasFC = [];
       for (let ci = 0; ci < nombres.length; ci++) {
         const nombre = nombres[ci];
         if (prog) {
@@ -1796,6 +1860,7 @@
         if (nombre === 'Límites distritales') fcDistritos = fc;
         if (nombre === 'Red hídrica') fcHidrica = fc;
         if (fc && fc.features && fc.features.length) {
+          capasFC.push({ nombre, fc });
           capasSVG += capaSVG(nombre, fc, px, k);
           const est = estiloDe(nombre);
           if (est.categorias && est.categorias.campo) {
@@ -1994,19 +2059,31 @@
       wrap.insertAdjacentHTML('afterbegin', svg + '<div class="lam-rotulos">' + rotulos + '</div>');
       wrap.insertAdjacentHTML('beforeend', escalaHTML);
 
-      // Recuadro de detalle: zoom a la ciudad/distrito más poblado, esquina inferior
-      // izquierda del mapa. Reaprovecha el mosaico de relieve/satélite ya descargado para
-      // el mapa principal (si la ciudad queda dentro de esa ventana, que es casi siempre),
-      // en vez de pedir más teselas.
+      // Recuadro de detalle: zoom (mínimo 3x) a la CABECERA del cantón, con las MISMAS capas
+      // del mapa re-dibujadas a esa escala. Antes solo mostraba el borde del cantón y un punto;
+      // ahora re-proyecta cada capa ya descargada (capasFC) con la proyección del zoom.
       const zoomEl = $(`zoom-${i}`);
-      if (zoomEl && ciudadPrincipal) {
+      // La cabecera ya se calculó arriba (una vez por lámina). Si no se pudo, cae a la zona
+      // más poblada.
+      const cabeceraZoom = cabecera ||
+        (ciudadPrincipal ? { nombre: ciudadPrincipal.nombre, centro: ciudadPrincipal.centro, caja: null } : null);
+      if (zoomEl && cabeceraZoom) {
         const UVz = 1000, Hz = 1000;
-        const radioG = 3200 / mPorGrado;   // ~6.4 km de ancho total
-        // `proyector` espera la caja ya en el mismo espacio "mercátor" que usa `bb` arriba
-        // (x = longitud en grados, y = latitud pasada por mercator()), no en lon/lat crudo.
-        const ctrMerc = mercator(ciudadPrincipal.centro[0], ciudadPrincipal.centro[1]);
-        const bbZ = [ctrMerc[0] - radioG, ctrMerc[1] - radioG,
-                     ctrMerc[0] + radioG, ctrMerc[1] + radioG];
+        const ctrMerc = mercator(cabeceraZoom.centro[0], cabeceraZoom.centro[1]);
+        // Zoom REAL ≥3x. No basta con "ventana = cantón/3": el recuadro (38 mm) es mucho más
+        // chico que el mapa (mapaW mm), y ese tamaño menor se "come" parte del acercamiento. La
+        // magnificación real = (anchoMapa·recuadro)/(ventana·mapa). Para que sea ≥3x, la ventana
+        // tiene que ser proporcionalmente más chica. Igual se encuadra la cabecera si cabe.
+        const anchoMapa = bb[2] - bb[0];
+        const relBox = 38 / (mapaW || 155);           // recuadro vs mapa, en mm
+        const ventana3x = anchoMapa * relBox / 3;
+        let lado = ventana3x;
+        if (cabeceraZoom.caja) {
+          const wC = cabeceraZoom.caja[2] - cabeceraZoom.caja[0], hC = cabeceraZoom.caja[3] - cabeceraZoom.caja[1];
+          lado = Math.min(Math.max(wC, hC) * 1.25, ventana3x);
+        }
+        const half = lado / 2;
+        const bbZ = [ctrMerc[0] - half, ctrMerc[1] - half, ctrMerc[0] + half, ctrMerc[1] + half];
         const pxZ = proyector(bbZ, UVz, Hz);
         let fondoZ = `<rect width="${UVz}" height="${Hz}" fill="#bcdcf2"/>`;
         if (relieve) {
@@ -2018,16 +2095,22 @@
                     `y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" ` +
                     `preserveAspectRatio="none"/>`;
         }
-        const limiteZ = `<path d="${dSuaveDe(partesCanton.anillos, pxZ, true, 1)}" fill="none" ` +
-                         `stroke="#c0392b" stroke-width="6" vector-effect="non-scaling-stroke"/>`;
-        const pZ = pxZ(ciudadPrincipal.centro);
-        const marcaZ = `<circle cx="${pZ[0].toFixed(1)}" cy="${pZ[1].toFixed(1)}" r="12" ` +
-                       'fill="#c0392b" stroke="#fff" stroke-width="3"/>';
+        // Las MISMAS capas del mapa, re-proyectadas al zoom y recortadas al cantón.
+        const dCantonZ = dSuaveDe(partesCanton.anillos, pxZ, true, 1);
+        const capasZ = capasFC.map(({ nombre, fc }) => capaSVG(nombre, fc, pxZ, k)).join('');
+        const recorteZ = `recz-${i}`;
+        const capasZRec = capasZ
+          ? `<clipPath id="${recorteZ}"><path d="${dCantonZ}" clip-rule="nonzero"/></clipPath>` +
+            `<g clip-path="url(#${recorteZ})">${capasZ}</g>`
+          : '';
+        const limiteZ = `<path d="${dCantonZ}" fill="none" stroke="${estiloDe('Límites cantonales').color}" ` +
+                        `stroke-width="${2.5 * k}" stroke-dasharray="${dashDe('guion', k)}" vector-effect="non-scaling-stroke"/>`;
         const svgZ = `<svg viewBox="0 0 ${UVz} ${Hz}" preserveAspectRatio="xMidYMid slice" ` +
                      'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">' +
-                     fondoZ + limiteZ + marcaZ + '</svg>';
-        zoomEl.innerHTML = `<div class="lam-zoom-tit">${esc(ciudadPrincipal.nombre)}</div>` +
-          svgZ + '<div class="lam-zoom-pie">zona más poblada (sin escala)</div>';
+                     fondoZ + capasZRec + limiteZ + '</svg>';
+        const multiplo = Math.max(3, Math.round(anchoMapa * relBox / lado));
+        zoomEl.innerHTML = `<div class="lam-zoom-tit">${esc(cabeceraZoom.nombre)} · cabecera</div>` +
+          svgZ + `<div class="lam-zoom-pie">detalle ~${multiplo}×</div>`;
       } else if (zoomEl) {
         zoomEl.remove();
       }
@@ -2138,6 +2221,7 @@
     'Límites cantonales': IC.limite, 'Límites distritales': IC.limite,
     'Zona marítimo terrestre': IC.mar, 'Curvas de nivel 10m': IC.curva,
     'Red hídrica': IC.rio, 'Red vial cantonal': IC.via, 'Red vial nacional (MOPT)': IC.via,
+    'Puentes': IC.puente, 'Vía férrea': IC.tren, 'Aeropuertos': IC.avion, 'Aeródromos': IC.avion,
     'Edificaciones': IC.edif, 'Infraestructura general': IC.edif,
     'Áreas silvestres protegidas': IC.area, 'Corredores biológicos': IC.bosque,
     'Patrimonio Natural del Estado': IC.bosque, 'Registro Nacional de Humedales': IC.agua,

@@ -2058,11 +2058,11 @@
    "componente": "2.2",
    "correlativo": "06",
    "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "circulacion_transporte",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Falta la capa de transporte público",
+   "observacion": "Falta la capa de transporte público (rutas de bus)",
    "sintesis": false
   },
   {

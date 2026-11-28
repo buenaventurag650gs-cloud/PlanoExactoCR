@@ -484,12 +484,47 @@
           "nota": "La jerarquía nacional sale del mismo vias_5000 que la red cantonal (campo descripcio), no del ArcGIS del MOPT: así ambas capas vienen de una sola fuente confiable y la misma descarga. Antes el MOPT iba por ArcGIS/proxy y a veces no cargaba."
         },
         {
+          "nombre": "Puentes",
+          "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=vias_5000&outputFormat=application/json&srsName=EPSG:4326",
+          "fuente": "IGN 1:5mil (SNIT)",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "filtro": { "campo": "descripcio", "patron": "puente" },
+          "como_punto": true,
+          "nota": "Puentes del mismo vias_5000 (descripcio = Puentes). Vienen como tramitos de línea y se dibujan como PUNTO (centroide). Reemplaza al inventario de LANAMME (ArcGIS, poco confiable) por la misma descarga del SNIT que ya usa la red vial."
+        },
+        {
+          "nombre": "Vía férrea",
+          "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=vias_5000&outputFormat=application/json&srsName=EPSG:4326",
+          "fuente": "IGN 1:5mil (SNIT)",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "filtro": { "campo": "descripcio", "patron": "f.*rrea" },
+          "nota": "Línea férrea del mismo vias_5000 (descripcio = Vía Férrea). Se filtra por patrón porque la fuente trae ese valor con acentos mal codificados."
+        },
+        {
+          "nombre": "Aeropuertos",
+          "archivo": "https://geos.snitcr.go.cr/be/IGN_200/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=aeropuertointernacional_200k&outputFormat=application/json&srsName=EPSG:4326",
+          "fuente": "IGN 1:200mil (SNIT)",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "Aeropuertos internacionales (Juan Santamaría, Daniel Oduber, Limón…). Alimenta M2.2.06 Circulación y transporte."
+        },
+        {
+          "nombre": "Aeródromos",
+          "archivo": "https://geos.snitcr.go.cr/be/IGN_200/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=aerodromos_200k&outputFormat=application/json&srsName=EPSG:4326",
+          "fuente": "IGN 1:200mil (SNIT)",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "Aeródromos y pistas locales. Alimenta M2.2.06 Circulación y transporte."
+        },
+        {
           "nombre": "Inventario de puentes (Red Vial Nacional)",
           "archivo": "https://gis.lanamme.ucr.ac.cr/server/rest/services/Servicios_WMS/LanammeUCR_PUENTES_RVN_1/FeatureServer/0",
           "fuente": "LANAMME UCR — ArcGIS FeatureServer público",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "Ubicación e inventario de puentes de la red vial nacional. Alimenta M0.0.05 (infraestructura vial y puentes)."
+          "nota": "Alternativa: puentes de la RVN con inventario detallado (LANAMME). M0.0.05 usa la capa 'Puentes' del SNIT; esta queda disponible si se quiere el inventario técnico."
         },
         {
           "nombre": "Superficies limitadoras de obstáculos (aviación)",

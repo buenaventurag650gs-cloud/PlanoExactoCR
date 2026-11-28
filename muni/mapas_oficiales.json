@@ -343,10 +343,12 @@
           "id": "base_vial",
           "nombre": "Red vial",
           "estado": "disponible",
-          "descripcion": "Red vial cantonal y nacional sobre relieve sombreado.",
+          "descripcion": "Red vial cantonal y nacional, vía férrea y puentes sobre relieve sombreado.",
           "insumos": [
             "Red vial cantonal",
-            "Red vial nacional (MOPT)"
+            "Red vial nacional (MOPT)",
+            "Vía férrea",
+            "Puentes"
           ]
         },
         {
@@ -357,6 +359,20 @@
           "descripcion": "Huellas de edificaciones sobre relieve sombreado.",
           "insumos": [
             "Edificaciones"
+          ]
+        },
+        {
+          "numero": "6.21",
+          "id": "circulacion_transporte",
+          "nombre": "Circulación y transporte",
+          "estado": "disponible",
+          "descripcion": "Red vial nacional y cantonal, vía férrea y aeropuertos/aeródromos sobre relieve sombreado. Es el mapa del índice maestro para transporte (M2.2.06); los aeropuertos van acá, no en M0.0.05.",
+          "insumos": [
+            "Red vial nacional (MOPT)",
+            "Red vial cantonal",
+            "Vía férrea",
+            "Aeropuertos",
+            "Aeródromos"
           ]
         },
         {

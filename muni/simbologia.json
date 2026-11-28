@@ -67,6 +67,34 @@
       "relleno": 0,
       "geom": "linea"
     },
+    "Puentes": {
+      "color": "#5e35b1",
+      "trazo": "solido",
+      "peso": 0.5,
+      "relleno": 1,
+      "geom": "punto"
+    },
+    "Vía férrea": {
+      "color": "#212121",
+      "trazo": "guion",
+      "peso": 0.5,
+      "relleno": 0,
+      "geom": "linea"
+    },
+    "Aeropuertos": {
+      "color": "#00695c",
+      "trazo": "solido",
+      "peso": 0.5,
+      "relleno": 1,
+      "geom": "punto"
+    },
+    "Aeródromos": {
+      "color": "#455a64",
+      "trazo": "solido",
+      "peso": 0.5,
+      "relleno": 1,
+      "geom": "punto"
+    },
     "Edificaciones": {
       "color": "#7a0025",
       "trazo": "solido",

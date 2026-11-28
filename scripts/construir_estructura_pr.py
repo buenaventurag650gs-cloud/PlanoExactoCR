@@ -613,8 +613,11 @@ MAPAS = [
     ("M2.2.04", "Espacio público y áreas verdes", 4, "equipo", None, False, None, ""),
     ("M2.2.05", "Espacios públicos para comercio al aire libre", 4, "equipo", None, True,
      None, ""),
-    ("M2.2.06", "Circulación y transporte", 4, "equipo", None, True, None,
-     "Falta la capa de transporte público"),
+    # Circulación y transporte: el atlas lo arma con red vial nacional y cantonal, vía férrea
+    # y aeropuertos/aeródromos. Es el mapa correcto para los aeropuertos (no M0.0.05, que es
+    # solo vial/férrea/puentes). Falta aún la capa de transporte público (rutas de bus).
+    ("M2.2.06", "Circulación y transporte", 4, "atlas", "circulacion_transporte", True, None,
+     "Falta la capa de transporte público (rutas de bus)"),
     # "vialidad" no es un id del atlas (la lámina se llama base_vial): la referencia estaba
     # rota y este código no resolvía a ninguna lámina.
     ("M2.2.07", "Jerarquía vial", 4, "atlas", "base_vial", False, None, ""),
