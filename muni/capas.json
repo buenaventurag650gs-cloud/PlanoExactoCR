@@ -13,9 +13,13 @@
         },
         {
           "nombre": "Límites distritales",
-          "archivo": "https://planoexactocr.com/data/distritos.geojson",
-          "fuente": "IGN (SNIT)",
-          "estado": "disponible"
+          "archivo": "https://geos.snitcr.go.cr/be/IGN_5_CO/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=limitedistrital_5k&outputFormat=application/json&srsName=EPSG:4326",
+          "fuente": "IGN 1:5mil — División Territorial Administrativa (SNIT)",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "campo_nombre": "DISTRITO",
+          "campo_canton": "CANTÓN",
+          "nota": "Límite distrital oficial (DTA). Antes se usaba data/distritos.geojson, cuantizado a 1/1000° (~100 m): por eso los polígonos salían angulares. Esta capa trae cientos a miles de vértices por distrito y el nombre oficial en DISTRITO."
         },
         {
           "nombre": "Zona marítimo terrestre",
@@ -392,7 +396,8 @@
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "incluye red municipal, nacional, autopistas y línea férrea; capa nacional (989 mil tramos), se recorta al cantón; copyright/científico; CORS puede impedir el visor en vivo, el PDF sí"
+          "filtro": { "campo": "descripcio", "valores": ["camino", "vereda"] },
+          "nota": "vias_5000 trae TODA la red (nacional + cantonal + férrea + puentes) en el campo descripcio. Acá se filtra a la red cantonal/municipal (camino, vereda); la red nacional va en su propia capa. Se pide directo (el SNIT sí manda CORS); antes iba por el proxy del Worker y el payload del cantón (~16 MB) lo tumbaba: por eso no se imprimía."
         },
         {
           "nombre": "Cobertura del tendido eléctrico (100 m)",
@@ -462,11 +467,12 @@
         },
         {
           "nombre": "Red vial nacional (MOPT)",
-          "archivo": "https://dservices8.arcgis.com/ZqXGDrsqPTc7VmWp/arcgis/rest/services/Mapa/FeatureServer/1",
-          "fuente": "MOPT — ArcGIS FeatureServer",
+          "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=vias_5000&outputFormat=application/json&srsName=EPSG:4326",
+          "fuente": "IGN 1:5mil (SNIT) — clasificación nacional",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "Red vial clasificada del MOPT. Complementa la red vial cantonal del IGN 1:5mil con la jerarquía nacional."
+          "filtro": { "campo": "descripcio", "valores": ["Red Nacional", "Autopista", "Carretera"] },
+          "nota": "La jerarquía nacional sale del mismo vias_5000 que la red cantonal (campo descripcio), no del ArcGIS del MOPT: así ambas capas vienen de una sola fuente confiable y la misma descarga. Antes el MOPT iba por ArcGIS/proxy y a veces no cargaba."
         },
         {
           "nombre": "Inventario de puentes (Red Vial Nacional)",

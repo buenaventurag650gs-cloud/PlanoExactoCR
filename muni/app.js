@@ -23,8 +23,12 @@
   const $ = (id) => document.getElementById(id);
 
   // Servidores que hay que pedir por el proxy del Worker (los demás se piden directo).
+  // OJO: geos.snitcr.go.cr se pide DIRECTO. Sí manda cabeceras CORS (verificado), y sus capas
+  // 1:5mil (vías, hidrografía, curvas, límites DTA) pueden pesar varios MB por cantón —vias_5000
+  // llega a ~16 MB—; pasarlas por el proxy del Worker reventaba la descarga y por eso la red
+  // vial cantonal no se imprimía. Directo, el navegador las baja sin ese tope.
   const HOSTS_PROXY = new Set([
-    'geos.snitcr.go.cr', 'geos1.snitcr.go.cr', 'geos1pne.sirefor.go.cr',
+    'geos1.snitcr.go.cr', 'geos1pne.sirefor.go.cr',
     'mapas.cne.go.cr', 'geoserver.mag.go.cr', 'www.snitcr.go.cr', 'snitcr.go.cr',
     // Dirección de Agua (MINAE) y geoportal SARACC de la CNE.
     'visor.da.go.cr', 'mapas.da.go.cr', 'geoportal-saracc.cne.go.cr',
@@ -333,7 +337,20 @@
           throw new Error(`HTTP ${r.status}`);
         }
         const data = await r.json();
-        const bruto = aFeatureCollection(data);
+        let bruto = aFeatureCollection(data);
+        // Filtro por valor de un campo (p. ej. descripcio IN [camino, vereda] para separar la
+        // red vial cantonal de la nacional, que vienen juntas en vias_5000). Se aplica acá, una
+        // vez, para que el dibujo y la leyenda ya reciban solo lo que corresponde a la capa.
+        if (bruto && c.filtro && c.filtro.campo && Array.isArray(c.filtro.valores)) {
+          const campo = c.filtro.campo;
+          const permitidos = new Set(c.filtro.valores.map((v) => String(v).toLowerCase()));
+          bruto = Object.assign({}, bruto, {
+            features: (bruto.features || []).filter((f) => {
+              const val = f.properties ? f.properties[campo] : null;
+              return val != null && permitidos.has(String(val).toLowerCase());
+            })
+          });
+        }
         fc = recortar ? soloCanton(bruto) : bruto;
         if (!fc || !fc.features || !fc.features.length) {
           console.warn(`[capa] ${nombre}: la respuesta no trajo features (bbox sin datos o capa vacía)`, final);
@@ -347,6 +364,36 @@
     }
     datosCapa.set(nombre, fc);
     return fc;
+  }
+
+  /* Geometría PRECISA del cantón para las láminas (límite cantonal DTA 1:5mil, cientos a miles
+     de vértices), en lugar del data/cantones.geojson liviano (cuantizado a ~100 m) que usa el
+     visor. Importa porque los distritos ahora se dibujan precisos: si el borde del cantón
+     siguiera grueso, el límite exterior de los distritos y la línea del cantón no calzarían.
+     Se busca por nombre de cantón; si el servicio falla o no calza, se cae a la geometría
+     liviana de cantonSel y la lámina sale igual (solo con el borde menos fino). Cacheado. */
+  const geomCantonCache = new Map();
+  function normNom(s) {
+    return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  }
+  async function geomCantonPrecisa() {
+    if (!cantonSel || !cantonSel.properties) return null;
+    const clave = cantonSel.properties.k;
+    if (geomCantonCache.has(clave)) return geomCantonCache.get(clave);
+    let geom = null;
+    try {
+      const wfs = 'https://geos.snitcr.go.cr/be/IGN_5_CO/wfs?service=WFS&version=2.0.0' +
+        '&request=GetFeature&typeName=limitecantonal_5k&outputFormat=application/json&srsName=EPSG:4326';
+      const r = await fetch(viaProxy(urlConBbox(wfs, bboxDe(cantonSel))));
+      if (r.ok) {
+        const j = await r.json();
+        const meta = normNom(clave);
+        const f = (j.features || []).find((x) => normNom((x.properties || {})['CANTÓN']) === meta);
+        if (f && f.geometry) geom = f.geometry;
+      }
+    } catch (e) { geom = null; }
+    geomCantonCache.set(clave, geom);
+    return geom;
   }
 
   /* Capa dibujada con la simbología del archivo. `escala` (k) multiplica grosores y guiones:
@@ -1523,7 +1570,11 @@
       catalogo.instituciones.forEach((inst) => inst.mapas.forEach((m) => { if (pedidos.has(m.id)) ids.push(m.id); }));
     }
 
-    const partesCanton = partesDe(cantonSel.geometry);
+    // Borde del cantón preciso (DTA 1:5mil) para el dibujo y la máscara; si el servicio no
+    // responde, cae a la geometría liviana de cantonSel. El encuadre/escala (cajaCanton) y el
+    // bbox de datos siguen saliendo de cantonSel: solo cambia la finura del trazo del borde.
+    const geomCantonDibujo = (await geomCantonPrecisa()) || cantonSel.geometry;
+    const partesCanton = partesDe(geomCantonDibujo);
     const cajaCanton = cajaMerc([cantonSel]);
     const [, latMin, , latMax] = bboxDe(cantonSel);
     const latMedia = (latMin + latMax) / 2;
@@ -1540,7 +1591,10 @@
         if (propios.length) {
           const top = propios.reduce((a, b) =>
             ((b.poblacion || {}).pob_total || 0) > ((a.poblacion || {}).pob_total || 0) ? b : a);
-          const feat = fcDistParaCiudad.features.find((f) => f.properties && f.properties.d === top.distrito);
+          const feat = fcDistParaCiudad.features.find((f) => {
+            const p = f.properties || {};
+            return normNom(p.DISTRITO || p.d) === normNom(top.distrito);
+          });
           if (feat) {
             const ctr = turf.centroid(feat).geometry.coordinates;
             ciudadPrincipal = { nombre: top.distrito, centro: ctr,
@@ -1891,13 +1945,24 @@
         } catch (e) { /* sin rótulo */ }
       });
       // Nombres de distrito (M0.0.02) y de ríos/cuerpos de agua (M0.0.04). El campo real
-      // de la capa se desconoce con certeza (no hay forma de inspeccionar el WFS en vivo
-      // desde acá), así que se prueban varios nombres de campo típicos; si ninguno calza,
-      // sencillamente no sale rótulo — no revienta la lámina.
-      if (esDistritos) {
-        rotulos += rotulosDe(fcDistritos, ['d', 'nombre', 'NOMBRE', 'distrito', 'DISTRITO'],
+      // Nombres de distrito: el campo real es DISTRITO (capa DTA del IGN). Se rotulan SOLO los
+      // distritos del cantón elegido (campo CANTÓN), no los vecinos que entran en el recuadro.
+      if (esDistritos && fcDistritos) {
+        const metaCanton = normNom(canton);
+        const soloDelCanton = {
+          type: 'FeatureCollection',
+          features: (fcDistritos.features || []).filter((f) => {
+            const p = f.properties || {};
+            // Si no trae CANTÓN (fuente vieja), no se filtra: se rotula lo que haya.
+            return p['CANTÓN'] == null || normNom(p['CANTÓN']) === metaCanton;
+          })
+        };
+        rotulos += rotulosDe(soloDelCanton, ['DISTRITO', 'd', 'nombre', 'NOMBRE', 'distrito'],
                               'rot-distrito', px, UV, H);
       }
+      // Nombres de ríos: la capa hidrografia_5000 del IGN NO trae campo de nombre (solo trae
+      // layer y elevación), así que acá no hay nombres que rotular. Si más adelante se conecta
+      // una fuente de ríos con nombre, se agregan sus campos a esta lista.
       if (esHidrica) {
         rotulos += rotulosDe(fcHidrica,
           ['nombre', 'NOMBRE', 'nom_geogra', 'NOM_GEOGRA', 'rotulo', 'ROTULO', 'etiqueta'],
