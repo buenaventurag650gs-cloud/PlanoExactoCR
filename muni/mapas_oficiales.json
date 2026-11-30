@@ -378,13 +378,15 @@
           "id": "circulacion_transporte",
           "nombre": "Circulación y transporte",
           "estado": "disponible",
-          "descripcion": "Red vial nacional y cantonal, vía férrea y aeropuertos/aeródromos sobre relieve sombreado. Es el mapa del índice maestro para transporte (M2.2.06); los aeropuertos van acá, no en M0.0.05.",
+          "descripcion": "Red vial nacional y cantonal, vía férrea, aeropuertos/aeródromos y paradas de autobús (CTP) sobre relieve sombreado. Es el mapa del índice maestro para transporte (M2.2.06); los aeropuertos van acá, no en M0.0.05.",
+          "faltante": "no hay trazado de las rutas de bus (solo paradas): el proyecto GTFS de la UCR/CTP para digitalizar los recorridos sigue en piloto a 2026",
           "insumos": [
             "Red vial nacional (MOPT)",
             "Red vial cantonal",
             "Vía férrea",
             "Aeropuertos",
-            "Aeródromos"
+            "Aeródromos",
+            "Paradas de autobús"
           ]
         },
         {

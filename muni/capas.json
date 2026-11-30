@@ -519,6 +519,13 @@
           "nota": "Aeródromos y pistas locales. Alimenta M2.2.06 Circulación y transporte."
         },
         {
+          "nombre": "Paradas de autobús",
+          "archivo": "https://visortp.ctp.go.cr/Visor/service/ctp?action=getparadas",
+          "fuente": "Consejo de Transporte Público (CTP), visor público visortp.ctp.go.cr",
+          "estado": "disponible",
+          "nota": "Catálogo nacional de puntos de referencia de parada (no hay geometría de trazado de ruta pública todavía: el proyecto GTFS de la UCR/CTP sigue en piloto a 2026). Viene en formato propio del visor, con coordenadas en CRTM05 (EPSG:5367); el atlas lo reproyecta a WGS84 con proj4. Alimenta M2.2.06 Circulación y transporte."
+        },
+        {
           "nombre": "Inventario de puentes (Red Vial Nacional)",
           "archivo": "https://gis.lanamme.ucr.ac.cr/server/rest/services/Servicios_WMS/LanammeUCR_PUENTES_RVN_1/FeatureServer/0",
           "fuente": "LANAMME UCR — ArcGIS FeatureServer público",

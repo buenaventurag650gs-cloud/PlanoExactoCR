@@ -37,7 +37,9 @@
     // SINIA (MINAE): GeoServer con el workspace FONAFIFO (PSA) y otras capas ambientales.
     'geodatos.sinia.go.cr',
     // Copernicus DEM GLO-30 (el bucket no manda cabeceras CORS).
-    'copernicus-dem-30m.s3.amazonaws.com'
+    'copernicus-dem-30m.s3.amazonaws.com',
+    // CTP: paradas de autobús (servicio JSON propio del visor, sin CORS).
+    'visortp.ctp.go.cr'
   ]);
   // Los servicios de ArcGIS (los de ArcGIS Hub y de varias instituciones) también van por
   // el proxy: son muchos subdominios (services1, services3, services7…), así que se
@@ -270,9 +272,33 @@
      salud.json, aprovechamientos.json. Se convierten a FeatureCollection para poder
      dibujarlas igual que el resto. Es la misma conversión que hace a_geodataframe() en
      scripts/build_atlas.py, para que el navegador y el PDF vean exactamente lo mismo. */
+  // CRTM05 (EPSG:5367, Costa Rica Transversa de Mercator) — la proyección oficial del país,
+  // usada por el Registro Inmobiliario y por el servicio de paradas del CTP (ninguno de los
+  // dos trae WFS en WGS84). Definición oficial del IGN; se registra una sola vez.
+  if (typeof proj4 !== 'undefined' && !proj4.defs('EPSG:5367')) {
+    proj4.defs('EPSG:5367',
+      '+proj=tmerc +lat_0=0 +lon_0=-84 +k=0.9999 +x_0=500000 +y_0=0 +ellps=WGS84 +units=m +no_defs');
+  }
+  const deCRTM05aWGS84 = (x, y) => proj4('EPSG:5367', 'WGS84', [Number(x), Number(y)]);
+
   function aFeatureCollection(data) {
     if (!data) return null;
     if (data.type === 'FeatureCollection') return data;
+    // Formato propio del visor del CTP (paradas de autobús): { result:true, data:[{id, nombre,
+    // geometria:"POINT(x y)"}] }, con x/y en CRTM05 (metros), no en WGS84.
+    if (data.result === true && Array.isArray(data.data)) {
+      const features = [];
+      for (const r of data.data) {
+        const m = r && typeof r.geometria === 'string' && r.geometria.match(/POINT\(\s*([\-0-9.]+)\s+([\-0-9.]+)\s*\)/i);
+        if (!m) continue;
+        try {
+          const [lon, lat] = deCRTM05aWGS84(m[1], m[2]);
+          features.push({ type: 'Feature', properties: { id: r.id, nombre: r.nombre },
+                          geometry: { type: 'Point', coordinates: [lon, lat] } });
+        } catch (e) { /* punto con coordenadas inválidas: se omite */ }
+      }
+      return { type: 'FeatureCollection', features };
+    }
     let registros = Array.isArray(data) ? data : null;
     if (!registros && typeof data === 'object') {
       // Objetos tipo asadas.json: la lista vive bajo alguna clave ("asadas", "aprovech"...).
@@ -2306,6 +2332,7 @@
     'Zona marítimo terrestre': IC.mar, 'Curvas de nivel 10m': IC.curva,
     'Red hídrica': IC.rio, 'Red vial cantonal': IC.via, 'Red vial nacional (MOPT)': IC.via,
     'Puentes': IC.puente, 'Vía férrea': IC.tren, 'Aeropuertos': IC.avion, 'Aeródromos': IC.avion,
+    'Paradas de autobús': IC.bus,
     'Edificaciones': IC.edif, 'Infraestructura general': IC.edif,
     'Áreas silvestres protegidas': IC.area, 'Corredores biológicos': IC.bosque,
     'Patrimonio Natural del Estado': IC.bosque, 'Registro Nacional de Humedales': IC.agua,

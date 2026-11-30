@@ -2076,7 +2076,7 @@
    "atlas": "circulacion_transporte",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Falta la capa de transporte público (rutas de bus)",
+   "observacion": "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público todavía)",
    "sintesis": false
   },
   {

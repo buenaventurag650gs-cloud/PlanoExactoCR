@@ -39,6 +39,8 @@ const HOSTS_PERMITIDOS = new Set([
   // se puede leer solo la ventana del cantón sin bajar la tesela entera. El bucket
   // no manda cabeceras CORS, por eso tiene que pasar por acá y no desde el navegador.
   "copernicus-dem-30m.s3.amazonaws.com",
+  // CTP — Visor de Transporte Público: paradas de autobús (servicio JSON propio, sin CORS).
+  "visortp.ctp.go.cr",
 ]);
 
 const CORS = {

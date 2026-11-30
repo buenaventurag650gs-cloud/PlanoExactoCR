@@ -600,6 +600,9 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+<!-- Reproyección CRTM05 (EPSG:5367, la del Registro Inmobiliario/IGN y de las paradas del CTP) a
+     WGS84, para las pocas capas que llegan en esa proyección en vez de WFS en EPSG:4326. -->
+<script src="https://unpkg.com/proj4@2/dist/proj4.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -627,9 +627,11 @@ MAPAS = [
      None, ""),
     # Circulación y transporte: el atlas lo arma con red vial nacional y cantonal, vía férrea
     # y aeropuertos/aeródromos. Es el mapa correcto para los aeropuertos (no M0.0.05, que es
-    # solo vial/férrea/puentes). Falta aún la capa de transporte público (rutas de bus).
+    # solo vial/férrea/puentes). Se agregan las paradas de autobús del visor público del CTP
+    # (visortp.ctp.go.cr); no hay trazado de rutas todavía (el proyecto GTFS UCR/CTP sigue
+    # en piloto a 2026), solo los puntos de parada.
     ("M2.2.06", "Circulación y transporte", 4, "atlas", "circulacion_transporte", True, None,
-     "Falta la capa de transporte público (rutas de bus)"),
+     "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público todavía)"),
     # "vialidad" no es un id del atlas (la lámina se llama base_vial): la referencia estaba
     # rota y este código no resolvía a ninguna lámina.
     ("M2.2.07", "Jerarquía vial", 4, "atlas", "base_vial", False, None, ""),

@@ -95,6 +95,13 @@
       "relleno": 1,
       "geom": "punto"
     },
+    "Paradas de autobús": {
+      "color": "#f57f17",
+      "trazo": "solido",
+      "peso": 0.4,
+      "relleno": 1,
+      "geom": "punto"
+    },
     "Edificaciones": {
       "color": "#7a0025",
       "trazo": "solido",
