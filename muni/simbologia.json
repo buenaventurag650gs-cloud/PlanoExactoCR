@@ -271,6 +271,13 @@
       "relleno": 0.7,
       "geom": "punto"
     },
+    "Radiobases (torres de telecomunicaciones)": {
+      "color": "#d6604d",
+      "trazo": "solido",
+      "peso": 0.6,
+      "relleno": 0.85,
+      "geom": "punto"
+    },
     "ASADAS y abastecimiento de agua": {
       "color": "#6a3d9a",
       "trazo": "solido",

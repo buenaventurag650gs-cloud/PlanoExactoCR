@@ -661,10 +661,10 @@ MAPAS = [
      "unificado (M2.2.08/M2.2.10) sale sin esta capa."),
     ("M2.2.10", "Servicios públicos: energía y telecomunicaciones", 4, "atlas", "servicios",
      True, None,
-     "Red y postes eléctricos (ARESEP) y su cobertura. Sin torres de telecomunicaciones: "
-     "ARESEP solo regula infraestructura eléctrica y SUTEL no publica un inventario "
-     "georreferenciado de torres, solo cobertura de servicio agregada por operador. Mapa "
-     "unificado con M2.2.08 y M2.2.09."),
+     "Red y postes eléctricos (ARESEP) y su cobertura, más las radiobases de telecomunicaciones "
+     "(torres/antenas) de los 4 operadores (Claro, ICE, Liberty, RACSA), tomadas del visor propio "
+     "de SUTEL (sig.sutel.go.cr) — SUTEL no las publica como WFS ni archivo descargable, solo "
+     "dentro de su visor. Mapa unificado con M2.2.08 y M2.2.09."),
     ("M2.2.11", "Patrimonio urbano", 4, "equipo", None, False, None, ""),
     ("M2.2.12", "Áreas con potencial de renovación urbana", 4, "calibrador", None, True,
      None, "Alimenta el Reglamento de Renovación Urbana"),

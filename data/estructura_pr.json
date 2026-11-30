@@ -2132,7 +2132,7 @@
    "atlas": "servicios",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Red y postes eléctricos (ARESEP) y su cobertura. Sin torres de telecomunicaciones: ARESEP solo regula infraestructura eléctrica y SUTEL no publica un inventario georreferenciado de torres, solo cobertura de servicio agregada por operador. Mapa unificado con M2.2.08 y M2.2.09.",
+   "observacion": "Red y postes eléctricos (ARESEP) y su cobertura, más las radiobases de telecomunicaciones (torres/antenas) de los 4 operadores (Claro, ICE, Liberty, RACSA), tomadas del visor propio de SUTEL (sig.sutel.go.cr) — SUTEL no las publica como WFS ni archivo descargable, solo dentro de su visor. Mapa unificado con M2.2.08 y M2.2.09.",
    "sintesis": false
   },
   {

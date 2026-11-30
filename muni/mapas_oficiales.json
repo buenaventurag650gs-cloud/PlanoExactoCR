@@ -526,12 +526,13 @@
           "id": "servicios",
           "nombre": "Servicios públicos",
           "estado": "parcial",
-          "faltante": "sin saneamiento ni alcantarillado pluvial (sin fuente nacional georreferenciada); sin torres de telecomunicaciones (ARESEP solo regula postes/transformadores eléctricos, SUTEL no publica un inventario de torres, solo cobertura agregada)",
-          "descripcion": "Agua, energía y telecomunicaciones del cantón en un solo mapa: red y postes eléctricos, ASADAS, tomas y concesiones de agua. Mapa único para M2.2.08 (agua potable), M2.2.09 (saneamiento y pluvial) y M2.2.10 (energía y telecomunicaciones).",
+          "faltante": "sin saneamiento ni alcantarillado pluvial (sin fuente nacional georreferenciada)",
+          "descripcion": "Agua, energía y telecomunicaciones del cantón en un solo mapa: red y postes eléctricos, radiobases de telecomunicaciones, ASADAS, tomas y concesiones de agua. Mapa único para M2.2.08 (agua potable), M2.2.09 (saneamiento y pluvial) y M2.2.10 (energía y telecomunicaciones).",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",
             "Cobertura del tendido eléctrico (100 m)",
+            "Radiobases (torres de telecomunicaciones)",
             "ASADAS y abastecimiento de agua",
             "Tomas de agua registradas",
             "Cobertura implícita de agua (concesiones)"

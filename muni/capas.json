@@ -394,6 +394,14 @@
           "nota": "~484 000 postes a nivel nacional (sin atributos individuales: la fuente no los trae). Es la ubicación real del tendido eléctrico/alumbrado público, más precisa que la mancha de cobertura. Pesa 8-9 MB: tarda en cargar."
         },
         {
+          "nombre": "Radiobases (torres de telecomunicaciones)",
+          "archivo": "https://planoexactocr.com/data/radiobases.json",
+          "fuente": "SUTEL — SIGSutel, capas Radiobases por operador (Claro, ICE, Liberty, RACSA)",
+          "estado": "disponible",
+          "formato": "puntos_ll",
+          "nota": "6407 sitios de radiocomunicación móvil (antenas/torres), con sitio, altura, propietario, año de instalación, bandas y tecnología (2G/3G/4G/5G). SUTEL no publica esto como WFS/descarga directa: se obtuvo de su visor propio (sig.sutel.go.cr), que sí expone los datos completos capa por capa."
+        },
+        {
           "nombre": "ASADAS y abastecimiento de agua",
           "archivo": "https://planoexactocr.com/data/asadas.json",
           "fuente": "AyA / ARESEP",
