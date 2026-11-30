@@ -389,6 +389,13 @@
       datosCapa.set(nombre, fc);
       return fc;
     }
+    // Especies amenazadas (GBIF): se consulta en vivo, acotado al recuadro del cantón, no se
+    // baja de un archivo fijo. Ver gbifAmenazadasFC() para el porqué.
+    if (c && c.calculada === 'gbif_amenazadas') {
+      const fc = await gbifAmenazadasFC();
+      datosCapa.set(nombre, fc);
+      return fc;
+    }
     const archivo = archivoDeCapa(c);
     let fc = null;
     if (c && archivo && !String(archivo).startsWith('api:')) {
@@ -1273,12 +1280,18 @@
     if (e.categorias && e.categorias.campo) {
       const campo = e.categorias.campo;
       const grupos = new Map();
+      const gruposPuntos = new Map();
       (fc.features || []).forEach((f) => {
         const p = partesDe(f.geometry);
-        if (!p.anillos.length) return;
         const col = colorCategoria(e.categorias, f.properties ? f.properties[campo] : null);
-        if (!grupos.has(col)) grupos.set(col, []);
-        grupos.get(col).push(...p.anillos);
+        if (p.anillos.length) {
+          if (!grupos.has(col)) grupos.set(col, []);
+          grupos.get(col).push(...p.anillos);
+        }
+        if (p.puntos.length) {
+          if (!gruposPuntos.has(col)) gruposPuntos.set(col, []);
+          gruposPuntos.get(col).push(...p.puntos);
+        }
       });
       const borde = Math.max(peso * 0.5, 0.04);
       let sc = '';
@@ -1291,6 +1304,15 @@
         sc += `<path d="${dDe(anillos, px, true)}" fill="${col}" fill-opacity="${e.relleno || 0.7}"` +
               ` fill-rule="nonzero" stroke="${col}" stroke-width="${borde}"` +
               ` vector-effect="non-scaling-stroke" stroke-linejoin="miter"/>`;
+      }
+      // Puntos categorizados (p. ej. especies amenazadas por categoría UICN): un círculo
+      // por punto, coloreado igual que su grupo, mismo tamaño que un punto normal.
+      for (const [col, puntos] of gruposPuntos) {
+        puntos.forEach((p) => {
+          const q = px(p);
+          sc += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(vb / 900) * k}" fill="${col}"` +
+                ` stroke="#fff" stroke-width="${0.3 * k}" vector-effect="non-scaling-stroke"/>`;
+        });
       }
       return sc;
     }
@@ -3188,6 +3210,54 @@
       return fn ? fn(reg) : null;
     }
     return campo.split('.').reduce((o, k) => (o == null ? null : o[k]), reg);
+  }
+  // Especies amenazadas (M1.2.05, Bioaptitud): no existe en Costa Rica una capa oficial de
+  // "hábitat" en polígono (ni SNIT ni SINAC la publican). Lo que sí hay, público y con CORS
+  // abierto, son los registros puntuales de presencia de GBIF (que incluyen los de CRBio,
+  // biodiversidad.go.cr, el nodo costarricense) filtrados por categoría de la Lista Roja
+  // UICN (CR/EN/VU = en peligro crítico / en peligro / vulnerable). No es un mapa de hábitat:
+  // es un indicio de dónde se ha registrado la especie, así que se rotula como tal.
+  async function gbifAmenazadasFC() {
+    if (!cantonSel) return null;
+    const [lonMin, latMin, lonMax, latMax] = bboxDe(cantonSel);
+    const poly = `POLYGON((${lonMin} ${latMin},${lonMax} ${latMin},${lonMax} ${latMax},` +
+                 `${lonMin} ${latMax},${lonMin} ${latMin}))`;
+    const base = 'https://api.gbif.org/v1/occurrence/search';
+    const params = new URLSearchParams({
+      country: 'CR', hasCoordinate: 'true', geometry: poly, limit: '300',
+    });
+    params.append('iucnRedListCategory', 'CR');
+    params.append('iucnRedListCategory', 'EN');
+    params.append('iucnRedListCategory', 'VU');
+    let data;
+    try {
+      const r = await fetch(`${base}?${params.toString()}`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      data = await r.json();
+    } catch (e) {
+      console.error('[gbif] no se pudo consultar especies amenazadas', e);
+      return null;
+    }
+    const ETIQUETA_UICN = {
+      CR: 'En peligro crítico (CR)', EN: 'En peligro (EN)', VU: 'Vulnerable (VU)',
+    };
+    const porEspecie = new Map(); // un punto por especie+sitio aprox., para no apelotonar
+    (data.results || []).forEach((o) => {
+      if (typeof o.decimalLatitude !== 'number' || typeof o.decimalLongitude !== 'number') return;
+      const clave = `${o.speciesKey || o.species}|${o.decimalLatitude.toFixed(3)}|${o.decimalLongitude.toFixed(3)}`;
+      if (porEspecie.has(clave)) return;
+      porEspecie.set(clave, {
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [o.decimalLongitude, o.decimalLatitude] },
+        properties: {
+          especie: o.species || o.scientificName || 'Sin determinar',
+          nombre_comun: o.vernacularName || '',
+          iucnRedListCategory: ETIQUETA_UICN[o.iucnRedListCategory] || o.iucnRedListCategory || '',
+          anio: o.year || null,
+        },
+      });
+    });
+    return { type: 'FeatureCollection', features: Array.from(porEspecie.values()) };
   }
   async function distritalInecFC(c) {
     const fcDist = await obtenerDatos('Límites distritales');

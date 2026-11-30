@@ -1736,11 +1736,11 @@
    "componente": "1.2",
    "correlativo": "05",
    "etapa": 3,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "bio_gbif_amenazadas",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "https://www.biodiversidad.go.cr",
+   "observacion": "No es un mapa de hábitat (no existe esa capa oficial en el país): son registros puntuales de presencia de especies en categoría CR/EN/VU de la Lista Roja UICN, de GBIF (incluye los de CRBio, biodiversidad.go.cr), dentro del cantón",
    "sintesis": false
   },
   {

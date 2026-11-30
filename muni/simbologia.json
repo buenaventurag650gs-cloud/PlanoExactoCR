@@ -678,6 +678,22 @@
       "peso": 0.5,
       "relleno": 0.55,
       "geom": "poligono"
+    },
+    "Especies amenazadas (GBIF)": {
+      "color": "#e31a1c",
+      "trazo": "solido",
+      "peso": 0.6,
+      "relleno": 1,
+      "geom": "punto",
+      "categorias": {
+        "campo": "iucnRedListCategory",
+        "valores": {
+          "En peligro crítico (CR)": "#b10026",
+          "En peligro (EN)": "#e31a1c",
+          "Vulnerable (VU)": "#fd8d3c"
+        },
+        "otro": "#969696"
+      }
     }
   }
 }

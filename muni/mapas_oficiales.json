@@ -167,6 +167,16 @@
         },
         {
           "numero": "2.5",
+          "id": "bio_gbif_amenazadas",
+          "nombre": "Hábitat de especies amenazadas o endémicas",
+          "estado": "disponible",
+          "descripcion": "No es un mapa de hábitat formal (no existe esa capa oficial en Costa Rica): son registros puntuales de presencia de especies en categoría CR/EN/VU de la Lista Roja UICN, de GBIF (incluye los de CRBio, biodiversidad.go.cr), dentro del cantón.",
+          "insumos": [
+            "Especies amenazadas (GBIF)"
+          ]
+        },
+        {
+          "numero": "2.6",
           "id": "ifa_bioaptitud",
           "nombre": "IFA Bioaptitud integrado",
           "estado": "disponible",
