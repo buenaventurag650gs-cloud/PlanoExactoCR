@@ -536,11 +536,15 @@ MAPAS = [
      "geo_hidrogeologico", False, None, "Método GOD; requiere criterio SENARA"),
     ("M1.1.06", "Recarga potencial", 3, "equipo", None, False, None,
      "El Anexo 1 exige el método de Schosinsky (2006), con pruebas de infiltración"),
-    ("M1.1.07", "Amenaza sísmica y fallas", 3, "atlas", "geo_amenazas", False, None,
-     "El atlas lo resuelve junto con las demás amenazas"),
-    ("M1.1.08", "Amenaza por inundación", 3, "atlas", "geo_amenazas", False, None,
-     "El atlas lo resuelve junto con las demás amenazas"),
-    ("M1.1.09", "Amenaza volcánica", 3, "atlas", "geo_amenazas", False, "si aplica", ""),
+    # Antes los tres apuntaban al factor IFA combinado "geo_amenazas" (deslizamientos+fallas+
+    # inundación, y ni siquiera trae sismicidad/volcánica): un mismo mapa para tres amenazas
+    # distintas del manual. Ahora cada uno va a su lámina propia de una sola amenaza.
+    ("M1.1.07", "Amenaza sísmica y fallas", 3, "atlas", "amenaza_fallas", False, None,
+     "Solo fallas del cuaternario (IGN); sismicidad (RSN/UCR) no disponible en WFS público"),
+    ("M1.1.08", "Amenaza por inundación", 3, "atlas", "amenaza_inundacion", False, None,
+     ""),
+    ("M1.1.09", "Amenaza volcánica", 3, "equipo", None, False, "si aplica",
+     "Amenaza volcánica (OVSICORI/UNA) no disponible en WFS público al 2026-11"),
     ("M1.1.10", "Amenaza costera: tsunami, marejada y erosión", 3, "equipo", None, False,
      "si aplica", "Requiere línea de costa multitemporal y cotas SINAMOT"),
     ("M1.1.90", "IFA Geoaptitud", 3, "atlas", "geo_integrado", False, None,
@@ -629,12 +633,15 @@ MAPAS = [
     # "vialidad" no es un id del atlas (la lámina se llama base_vial): la referencia estaba
     # rota y este código no resolvía a ninguna lámina.
     ("M2.2.07", "Jerarquía vial", 4, "atlas", "base_vial", False, None, ""),
-    ("M2.2.08", "Servicios públicos: agua potable", 4, "atlas", "servicios", True, None,
+    # Antes los dos compartían el "servicios" unificado (agua+electricidad+salud en un solo
+    # mapa); ya existe lámina propia de una sola capa para cada uno, así que cada código va
+    # a la suya.
+    ("M2.2.08", "Servicios públicos: agua potable", 4, "atlas", "serv_agua", True, None,
      "ASADAS, concesiones y tomas registradas"),
     ("M2.2.09", "Servicios públicos: saneamiento y pluvial", 4, "equipo", None, True, None,
      ""),
     ("M2.2.10", "Servicios públicos: energía y telecomunicaciones", 4, "atlas",
-     "servicios", True, None, "Cobertura del tendido eléctrico derivada de ARESEP"),
+     "serv_electrica", True, None, "Cobertura del tendido eléctrico derivada de ARESEP"),
     ("M2.2.11", "Patrimonio urbano", 4, "equipo", None, False, None, ""),
     ("M2.2.12", "Áreas con potencial de renovación urbana", 4, "calibrador", None, True,
      None, "Alimenta el Reglamento de Renovación Urbana"),
@@ -672,8 +679,12 @@ MAPAS = [
      None, "Síntesis del componente"),
 
     # ---- Bloque 2 · Eje jurídico
+    # Estaba mal codificado: apuntaba a "amenazas_condicionantes" (deslizamientos/fallas/
+    # inundación), que no tiene nada que ver con restricciones legales. ABRE es exactamente
+    # la misma Área Bajo Régimen Especial de M0.0.09 (áreas protegidas SINAC); compartir esa
+    # lámina sí es correcto, porque este código es su vista de detalle en el eje jurídico.
     ("M2.5.01", "Restricciones legales y ABRE (detalle)", 4, "atlas",
-     "amenazas_condicionantes", False, None, ""),
+     "base_areas_protegidas", False, None, ""),
     ("M2.5.02", "Normativa y zonificación vigentes", 4, "atlas", None, False, None,
      "El atlas ya tiene la capa de planes reguladores vigentes"),
     ("M2.5.90", "Resultados del eje jurídico", 4, "equipo", None, False, None,

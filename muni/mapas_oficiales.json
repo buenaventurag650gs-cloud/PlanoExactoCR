@@ -590,10 +590,12 @@
           "numero": "8.1",
           "id": "soc_poblacion",
           "nombre": "Población y equipamientos",
-          "estado": "pendiente",
-          "faltante": "datos de población (INEC) y equipamientos",
-          "descripcion": "Distribución de población y equipamientos sociales.",
-          "insumos": []
+          "estado": "parcial",
+          "faltante": "datos de población (INEC); el equipamiento por ahora solo trae sedes de salud (CCSS), faltan centros educativos, deportivos, comunales, culturales y mercados",
+          "descripcion": "Distribución de población y equipamientos sociales. Manda M2.1.05 \"Servicios comunales\" (MAPRIOT 1.3.64): centros de salud, educativos, deportivos, comunales, etc.",
+          "insumos": [
+            "Sedes de salud"
+          ]
         }
       ]
     },
