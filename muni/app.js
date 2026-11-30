@@ -2381,22 +2381,29 @@
 
       // Tabla de valores por distrito: para los mapas "distrital_inec" (densidad, crecimiento,
       // NBI, déficit), debajo de la simbología y arriba de "Fuentes" — el dato exacto detrás
-      // del color, no solo el tramo. Si el mapa no trae ninguna capa de ese tipo, el bloque
-      // queda vacío (no ocupa espacio: el contenedor no tiene borde ni título propio).
+      // del color, no solo el tramo, y el color con el que ese distrito quedó pintado en el
+      // mapa (mismo colorRango() que usa el dibujo), para poder leer el mapa sin ir y venir
+      // a la leyenda. Solo distritos de ESTE cantón (distritalInecFC ya descarta los vecinos
+      // que el bbox puede traer de arrastre). Si el mapa no trae ninguna capa de ese tipo, el
+      // bloque queda vacío (no ocupa espacio: el contenedor no tiene borde ni título propio).
       const tablaEl = $(`tabla-${i}`);
       if (tablaEl) {
         const capaTabla = capasFC.find(({ nombre }) => (capaPorNombre[nombre] || {}).calculada === 'distrital_inec');
         if (capaTabla) {
           const unidad = (capaPorNombre[capaTabla.nombre] || {}).unidad || '';
+          const rangos = estiloDe(capaTabla.nombre).rangos;
           const filas = (capaTabla.fc.features || [])
             .map((f) => ({ distrito: (f.properties || {})._distrito || '', valor: (f.properties || {}).valor }))
             .filter((r) => r.distrito)
             .sort((a, b) => a.distrito.localeCompare(b.distrito));
           tablaEl.innerHTML = filas.length ? '<table class="tabla-dist"><thead><tr>' +
-            `<th>Distrito</th><th class="num">${esc(unidad)}</th></tr></thead><tbody>` +
-            filas.map((r) => `<tr><td>${esc(r.distrito)}</td><td class="num">` +
-              (Number.isFinite(r.valor) ? r.valor.toLocaleString('es-CR', { maximumFractionDigits: 1 }) : 's. d.') +
-              '</td></tr>').join('') + '</tbody></table>' : '';
+            `<th>Distrito</th><th class="num">${esc(unidad)}</th><th class="col"></th></tr></thead><tbody>` +
+            filas.map((r) => {
+              const color = rangos ? colorRango(rangos, r.valor) : null;
+              return `<tr><td>${esc(r.distrito)}</td><td class="num">` +
+                (Number.isFinite(r.valor) ? r.valor.toLocaleString('es-CR', { maximumFractionDigits: 1 }) : 's. d.') +
+                `</td><td class="col">${color ? `<span class="tabla-dist-sw" style="background:${esc(color)}"></span>` : ''}</td></tr>`;
+            }).join('') + '</tbody></table>' : '';
         } else {
           tablaEl.innerHTML = '';
         }
@@ -3149,17 +3156,28 @@
       if (r.nivel !== 'distrito') return;
       porDistrito.set(normNom(r.canton) + '|' + normNom(r.distrito), r);
     });
-    const features = fcDist.features.map((f) => {
-      const p = f.properties || {};
-      const canton = p['CANTÓN'] || (cantonSel && cantonSel.properties && cantonSel.properties.k) || '';
-      const distrito = p['DISTRITO'] || '';
-      const reg = porDistrito.get(normNom(canton) + '|' + normNom(distrito));
-      const valor = valorDistrital(reg, c.campo);
-      return {
-        type: 'Feature', geometry: f.geometry,
-        properties: Object.assign({}, p, { valor, _distrito: distrito, _canton: canton })
-      };
-    });
+    // "Límites distritales" se pide por el recuadro (bbox) del cantón, así que puede traer
+    // también distritos VECINOS que caen dentro de ese recuadro (igual que pasaba con los
+    // rótulos de distrito en M0.0.02). Acá hay que quedarse solo con los del cantón elegido,
+    // si no, el mapa pinta y la tabla lista distritos que no son de este cantón.
+    const metaCanton = normNom((cantonSel && cantonSel.properties && cantonSel.properties.k) || '');
+    const features = fcDist.features
+      .filter((f) => {
+        const p = f.properties || {};
+        // Si no trae CANTÓN (fuente vieja), no se filtra: se deja pasar tal cual.
+        return p['CANTÓN'] == null || normNom(p['CANTÓN']) === metaCanton;
+      })
+      .map((f) => {
+        const p = f.properties || {};
+        const canton = p['CANTÓN'] || (cantonSel && cantonSel.properties && cantonSel.properties.k) || '';
+        const distrito = p['DISTRITO'] || '';
+        const reg = porDistrito.get(normNom(canton) + '|' + normNom(distrito));
+        const valor = valorDistrital(reg, c.campo);
+        return {
+          type: 'Feature', geometry: f.geometry,
+          properties: Object.assign({}, p, { valor, _distrito: distrito, _canton: canton })
+        };
+      });
     return { type: 'FeatureCollection', features };
   }
   fetch('datos/ccss_pob_serie.json').then(r => r.json()).then(d => { datosCCSS = d; siInecVisible(); }).catch(() => {});
