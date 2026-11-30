@@ -1548,6 +1548,15 @@
       const ctx = lienzo.getContext('2d');
       if (!ctx) return null;
       ctx.drawImage(img, 0, 0, anchoPx, altoPx);
+      // El WMS manda cada predio con su color propio (urbano, no urbano, en trámite...);
+      // la lámina pide un catastro neutro, gris oscuro parejo. "source-in" recolorea todo
+      // lo ya dibujado SIN tocar su forma ni su transparencia: donde el predio era opaco
+      // queda gris opaco, donde el borde salía semitransparente (antialiasing) sigue igual
+      // de semitransparente — el trazo de las colindancias no se engrosa ni se pierde.
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.fillStyle = '#333333';
+      ctx.fillRect(0, 0, anchoPx, altoPx);
+      ctx.globalCompositeOperation = 'source-over';
       try { return { url: lienzo.toDataURL('image/png'), caja: bb.slice() }; }
       catch (e) { return null; }     // lienzo manchado
     })();
@@ -2021,15 +2030,22 @@
       }
       // Mosaico catastral (M0.0.10): el WMS de predios del SNIT, encima del relieve. Es una
       // imagen aparte (no una capa vectorial): se pide con catastroDe() y se dibuja sobre el fondo.
+      // `cat` queda en el scope de la lámina (no solo de este if) porque el recuadro de zoom
+      // más abajo la vuelve a necesitar, para traer el mismo contenido que el mapa principal.
+      let cat = null;
       if (esCatastro) {
         if (prog) { prog.paso('Cargando mosaico catastral…', '🗺️'); await new Promise(r => setTimeout(r, 20)); }
-        const cat = await catastroDe(bb);
+        cat = await catastroDe(bb);
         if (cat) {
           const sx = UV / (bb[2] - bb[0]), sy = H / (bb[3] - bb[1]);
           const x = (cat.caja[0] - bb[0]) * sx, y = (bb[3] - cat.caja[3]) * sy;
           const w = (cat.caja[2] - cat.caja[0]) * sx, h = (cat.caja[3] - cat.caja[1]) * sy;
+          // Gris oscuro al 80% (la imagen ya sale recoloreada en catastroDe): no se dibuja
+          // bajo el velo blanco de "adentro" —ese se desactiva para este mapa más abajo—,
+          // así el catastro se lee fuerte y no lavado.
           fondo += `<image href="${cat.url}" xlink:href="${cat.url}" x="${x.toFixed(2)}" ` +
-                   `y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" preserveAspectRatio="none"/>`;
+                   `y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" ` +
+                   `preserveAspectRatio="none" opacity="0.8"/>`;
         }
       }
 
@@ -2130,7 +2146,11 @@
       // las curvas de nivel se dibujen "sobre" un relieve bien visible y no sobre un lavado
       // casi blanco. El resto de las láminas conserva el velo normal, que es el que deja leer
       // las demás capas sin que el relieve distraiga.
-      const veloDentro = !relieve ? '' : esCurvas
+      // El catastro no lleva velo de adentro: es la única lámina donde el dato (los predios)
+      // tiene que leerse al 100% de su propia fuerza, no lavado por debajo de un blanco. Lo
+      // que antes hacía ese velo —separar visualmente el cantón de los vecinos— lo hace acá
+      // el velo de "afuera" (más abajo), subido de opacidad para este mapa en particular.
+      const veloDentro = !relieve || esCatastro ? '' : esCurvas
         ? `<path d="${dCanton}" fill="#ffffff" fill-opacity="0.08" fill-rule="nonzero"/>`
         : `<path d="${dCanton}" fill="#ffffff" fill-opacity="0.55" fill-rule="nonzero"/>`;
       const marco = `M0 0L${UV} 0L${UV} ${H.toFixed(2)}L0 ${H.toFixed(2)}Z`;
@@ -2187,12 +2207,16 @@
       // cantón vecino, así que en las rendijas del dataset quedaba una franja sin velo —
       // una raya clara y brillante cruzando el mapa. Ahora es un solo velo sobre la tierra
       // (contorno del país) con el cantón recortado: sin rendijas y sin velar el mar.
+      // Catastro no lleva velo de adentro (ver veloDentro arriba), así que el velo de
+      // "afuera" sube de 0.33 a 0.55: un poco más opaco, para que siga quedando claro dónde
+      // termina el cantón aunque ya no haya un lavado blanco adentro que marque esa frontera.
+      const opacidadFuera = esCatastro ? 0.55 : (relieve ? 0.33 : 1);
       const mascara = `<mask id="mfuera-${i}">` +
         tierraPaths.map((d) => `<path d="${d}" fill="white" fill-rule="nonzero"/>`).join('') +
         `<path d="${dCanton}" fill="black" fill-rule="nonzero"/>` +
         `</mask>` +
         `<rect width="${UV}" height="${H.toFixed(2)}" fill="${relieve ? '#8d8d8d' : '#ececec'}" ` +
-        `fill-opacity="${relieve ? 0.33 : 1}" mask="url(#mfuera-${i})"/>`;
+        `fill-opacity="${opacidadFuera}" mask="url(#mfuera-${i})"/>`;
       // Las capas se recortan al cantón: el área de planificación es la que se analiza, y
       // dejar que las vías o los distritos sigan de largo por fuera confunde la lectura.
       const recorte = `recorte-${i}`;
@@ -2311,6 +2335,17 @@
           fondoZ += `<image href="${relieve.url}" xlink:href="${relieve.url}" x="${x.toFixed(2)}" ` +
                     `y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" ` +
                     `preserveAspectRatio="none"/>`;
+        }
+        // Mismo catastro del mapa principal (variable `cat`, ya recoloreada en catastroDe()),
+        // re-proyectada a la ventana del zoom: antes el recuadro de detalle solo traía el
+        // relieve, así que en el mosaico catastral salía vacío (sin predios).
+        if (cat) {
+          const sxc = UVz / (bbZ[2] - bbZ[0]), syc = Hz / (bbZ[3] - bbZ[1]);
+          const xc = (cat.caja[0] - bbZ[0]) * sxc, yc = (bbZ[3] - cat.caja[3]) * syc;
+          const wc = (cat.caja[2] - cat.caja[0]) * sxc, hc = (cat.caja[3] - cat.caja[1]) * syc;
+          fondoZ += `<image href="${cat.url}" xlink:href="${cat.url}" x="${xc.toFixed(2)}" ` +
+                    `y="${yc.toFixed(2)}" width="${wc.toFixed(2)}" height="${hc.toFixed(2)}" ` +
+                    `preserveAspectRatio="none" opacity="0.8"/>`;
         }
         // Las MISMAS capas del mapa, re-proyectadas al zoom y recortadas al cantón.
         const dCantonZ = dSuaveDe(partesCanton.anillos, pxZ, true, 1);
