@@ -490,262 +490,252 @@ COMPONENTES = [
 # `condicion` : "si aplica" cuando depende del cantón.
 MAPAS = [
     # ---- Bloque 0 · Mapa Base
-    # Cada código del bloque base apunta a SU propia lámina del atlas, no al mapa base
-    # unificado. Antes M0.0.01 a M0.0.04 apuntaban todos a "base_cartografica": como el
-    # rótulo usa el primer código que encuentra, el mapa base unificado salía titulado
-    # "M0.0.01 Localización y Área de Planificación" con las ocho capas encima, y la lámina
-    # de localización (que va limpia, solo el cantón sobre imagen satelital) quedaba sin
-    # código y no se imprimía nunca. Las capas se juntan en un solo mapa únicamente en
-    # M0.9.01, que es el que la guía define como síntesis del bloque.
+    # Antes M0.0.07 (cobertura vegetal) vivía aquí; se movió a M1.2.02 (Bioaptitud).
+    # El antiguo M0.9.01 (síntesis del bloque) se renumeró a M0.1.01.
     ("M0.0.01", "Localización y Área de Planificación", 2, "atlas", "base_limites",
      False, None, "Solo el cantón y su ubicación en el país, sobre imagen satelital"),
-    ("M0.0.02", "División político-administrativa y localidades", 2, "atlas",
-     "base_distritos", True, None, ""),
-    ("M0.0.03", "Topografía: DEM y curvas de nivel", 2, "atlas", "base_curvas", True,
-     None, "El atlas dibuja las curvas; el DEM hay que conseguirlo aparte"),
-    ("M0.0.04", "Hidrografía y cuerpos de agua", 2, "atlas", "base_hidrica", True,
-     None, ""),
+    ("M0.0.02", "División político-administrativa y localidades", 2, "atlas", "base_distritos",
+     True, None, ""),
+    ("M0.0.03", "Topografía: DEM y curvas de nivel", 2, "atlas", "base_curvas",
+     True, None, "El atlas dibuja las curvas; el DEM hay que conseguirlo aparte"),
+    ("M0.0.04", "Hidrografía y cuerpos de agua", 2, "atlas", "base_hidrica",
+     True, None, ""),
     ("M0.0.05", "Infraestructura vial, vías férreas y puentes", 2, "atlas", "base_vial",
      True, None, ""),
-    ("M0.0.06", "Usos actuales y áreas urbanas (base)", 2, "atlas", "uso_urbano",
+    ("M0.0.06", "áreas urbanas (base)", 2, "atlas", "uso_urbano", True, None, ""),
+    ("M0.0.08", "Áreas de riesgo conocidas", 2, "atlas", "amenazas_condicionantes",
+     True, None, "Reúne deslizamientos, fallas e inundación: así lo pide el nombre del mapa"),
+    ("M0.0.09", "Áreas Bajo Régimen Especial (ABRE)", 2, "atlas", "base_areas_protegidas",
      True, None, ""),
-    ("M0.0.07", "Cobertura vegetal (base)", 2, "atlas", "uso_cobertura", True, None,
-     "Pendiente: la cobertura MAF2020 fue retirada del servicio"),
-    ("M0.0.08", "Áreas de riesgo conocidas", 2, "atlas", "amenazas_condicionantes", True,
-     None, "Reúne deslizamientos, fallas e inundación: así lo pide el nombre del mapa"),
-    ("M0.0.09", "Áreas Bajo Régimen Especial (ABRE)", 2, "atlas",
-     "base_areas_protegidas", True, None, ""),
-    # El atlas lo resuelve con el WMS del mosaico catastral del Registro Inmobiliario (SIRI/SNIT),
-    # el mismo que usa el visor. Antes quedaba a cargo del equipo.
-    ("M0.0.10", "Mosaico catastral", 2, "atlas", "base_catastro", False, None,
-     "Predios del Registro Inmobiliario (SIRI/SNIT) sobre relieve"),
-    ("M0.0.11", "Ortofoto u ortomosaico de dron", 2, "equipo", None, False, None,
-     "Vuelo propio en zonas urbanas o costeras de detalle"),
-    ("M0.9.01", "Mapa Base integrado", 2, "atlas", "base_cartografica", False, None,
-     "Síntesis del bloque"),
+    ("M0.0.10", "Mosaico catastral", 2, "atlas", "base_catastro",
+     False, None, "Predios del Registro Inmobiliario (SIRI/SNIT) sobre relieve"),
+    ("M0.0.11", "Ortofoto u ortomosaico de dron", 2, "equipo", None,
+     False, None, "Vuelo propio en zonas urbanas o costeras de detalle"),
+    ("M0.1.01", "Mapa Base integrado", 2, "atlas", "base_cartografica",
+     False, None, "Síntesis del bloque"),
 
     # ---- Bloque 1 · Geoaptitud
-    ("M1.1.01", "Geológico (litopetrofísica)", 3, "atlas", "geo_litopetrofisico", False,
-     None, "Falta la geología de la DGM"),
-    ("M1.1.02", "Geomorfológico", 3, "atlas", "geo_geodinamica", False, None, ""),
-    ("M1.1.03", "Pendientes", 3, "atlas", None, False, None,
-     "El atlas lo calcula cuando se le entrega un DEM"),
-    ("M1.1.04", "Susceptibilidad a deslizamientos", 3, "atlas", "geo_estabilidad", False,
-     None, "Mora-Vahrson; requiere DEM y lluvia"),
-    ("M1.1.05", "Hidrogeológico y vulnerabilidad de acuíferos", 3, "atlas",
-     "geo_hidrogeologico", False, None, "Método GOD; requiere criterio SENARA"),
-    ("M1.1.06", "Recarga potencial", 3, "equipo", None, False, None,
-     "El Anexo 1 exige el método de Schosinsky (2006), con pruebas de infiltración"),
-    # Antes los tres apuntaban al factor IFA combinado "geo_amenazas" (deslizamientos+fallas+
-    # inundación, y ni siquiera trae sismicidad/volcánica): un mismo mapa para tres amenazas
-    # distintas del manual. Ahora cada uno va a su lámina propia de una sola amenaza.
-    ("M1.1.07", "Amenaza sísmica y fallas", 3, "atlas", "amenaza_fallas", False, None,
-     "Solo fallas del cuaternario (IGN); sismicidad (RSN/UCR) no disponible en WFS público"),
-    ("M1.1.08", "Amenaza por inundación", 3, "atlas", "amenaza_inundacion", False, None,
-     ""),
-    ("M1.1.09", "Amenaza volcánica", 3, "equipo", None, False, "si aplica",
-     "Amenaza volcánica (OVSICORI/UNA) no disponible en WFS público al 2026-11"),
-    ("M1.1.10", "Amenaza costera: tsunami, marejada y erosión", 3, "equipo", None, False,
-     "si aplica", "Requiere línea de costa multitemporal y cotas SINAMOT"),
-    ("M1.1.90", "IFA Geoaptitud", 3, "atlas", "geo_integrado", False, None,
-     "Síntesis del componente"),
+    # Los antiguos M1.1.01 a M1.1.10 (un código por factor/amenaza) se retiran del
+    # índice: el manual los agrupa como insumos de la síntesis, no como mapas propios.
+    # Sus láminas reales (geo_litopetrofisico, geo_geodinamica, geo_estabilidad,
+    # geo_hidrogeologico, amenaza_fallas, amenaza_inundacion) siguen existiendo en el
+    # atlas como capas de apoyo sin código M, igual que "Pendientes" o "Factor
+    # amenazas naturales". El detalle de los 15 factores queda documentado abajo.
+    ("M1.1.90", "IFA Geoaptitud", 3, "atlas", "geo_integrado",
+     False, None,
+     "Síntesis del componente. Factores que integra — geodinámico externo: "
+     "geología, geomorfología, densidad de drenaje, erosión activa, sedimentación "
+     "activa; recurso hídrico: vulnerabilidad de acuíferos, recarga acuífera, "
+     "protección de ríos y quebradas, protección de nacientes, radios operativos de "
+     "pozos; amenazas naturales: sismicidad local, movimientos en masa, amenaza "
+     "volcánica, tsunamis, inundación."),
 
     # ---- Bloque 1 · Bioaptitud
-    ("M1.2.01", "Cobertura de la tierra", 3, "atlas", "bio_cobertura_vegetal", False, None,
-     ""),
-    ("M1.2.02", "Áreas de protección legal y ecosistemas frágiles", 3, "atlas",
-     "bio_biotopos", False, None, "Art. 33 Ley Forestal; actúa como veto en clase V"),
-    ("M1.2.03", "ASP, corredores y conectividad", 3, "atlas", "bio_categorias_manejo",
-     False, None, ""),
-    ("M1.2.04", "Hábitat de especies amenazadas o endémicas", 3, "equipo", None, False,
-     None, "Requiere registros GBIF depurados y muestreo dirigido"),
-    ("M1.2.90", "IFA Bioaptitud", 3, "atlas", "ifa_bioaptitud", False, None,
-     "Síntesis del componente"),
+    # Zonas de vida (antes M1.5.02, Cambio climático) y Cobertura vegetal (antes M0.0.07,
+    # Mapa Base) se reubican aquí. "Categorías de manejo" y "Corredores biológicos y
+    # conectividad" se renombran y renumeran; bio_categorias_manejo (antes M1.2.03) queda
+    # sin código, como capa de apoyo. Se agrega M1.2.05 (hábitat de especies), nuevo.
+    ("M1.2.01", "Zonas de vida (Holdridge)", 3, "atlas", "zonas_vida",
+     False, None, "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Bioaptitud"),
+    ("M1.2.02", "Cobertura vegetal", 3, "atlas", "uso_cobertura",
+     True, None, "Pendiente: la cobertura MAF2020 fue retirada del servicio"),
+    ("M1.2.03", "Categorías de manejo", 3, "atlas", "bio_biotopos",
+     False, None,
+     "Áreas silvestres protegidas según su categoría legal: parques nacionales, "
+     "reservas biológicas, refugios, zonas protectoras, etc."),
+    ("M1.2.04", "Corredores biológicos y conectividad", 3, "atlas", None, False, None, ""),
+    ("M1.2.05", "Hábitat de especies amenazadas o endémicas (biodiversidad)", 3, "equipo", None,
+     False, None, "https://www.biodiversidad.go.cr"),
+    ("M1.2.90", "IFA Bioaptitud", 3, "atlas", "ifa_bioaptitud",
+     False, None, "Síntesis del componente"),
 
     # ---- Bloque 1 · Edafoaptitud
-    ("M1.3.01", "Unidades de suelo", 3, "atlas", "eda_tipo_suelo", False, None,
-     "Insumo; no se clasifica en IFA"),
-    ("M1.3.02", "Capacidad de uso de las tierras", 3, "atlas", "eda_capacidad_uso", False,
-     None, "DE 23214-MAG-MIRENEM; el INTA puede no cubrir todo el cantón"),
-    ("M1.3.03", "Limitantes edáficas", 3, "atlas", "eda_fertilidad", False, None,
-     "Erosión, drenaje, profundidad, pedregosidad"),
-    ("M1.3.90", "IFA Edafoaptitud", 3, "atlas", "eda_integrado", False, None,
-     "Síntesis del componente"),
+    # M1.3.01 cambia de "Unidades de suelo" (eda_tipo_suelo) a "Uso actual de la
+    # tierra": eda_tipo_suelo queda sin código, como capa de apoyo.
+    ("M1.3.01", "Uso actual de la tierra", 3, "atlas", None,
+     False, None,
+     "Uso y aprovechamiento actual del recurso suelo. Permite identificar "
+     "conflictos y degradación. Incluye potencial agrícola por fertilidad: suelos "
+     "con mayor potencial agrícola según sus condiciones de fertilidad."),
+    ("M1.3.02", "Capacidad de uso de las tierras", 3, "atlas", "eda_capacidad_uso",
+     False, None,
+     "DE 23214-MAG-MIRENEM; el INTA puede no cubrir todo el cantón. Clasificación "
+     "de capacidad de uso, limitaciones y potencial productivo."),
+    ("M1.3.03", "Limitantes edáficas", 3, "atlas", "eda_fertilidad",
+     False, None, "Erosión, drenaje, profundidad, pedregosidad"),
+    ("M1.3.90", "IFA Edafoaptitud", 3, "atlas", "eda_integrado",
+     False, None, "Síntesis del componente"),
 
     # ---- Bloque 1 · Antropoaptitud
-    ("M1.4.01", "Uso antrópico actual", 3, "atlas", "ant_uso_antropico", False, None, ""),
-    # Lo resuelve el atlas con los 5178 sitios del MNCR y un área de influencia de 500 m
-    # alrededor de cada uno (zona donde una obra debería consultar al Museo Nacional).
+    # M1.4.01 cambia de "Uso antrópico actual" (ant_uso_antropico) a "Uso actual del
+    # suelo": ant_uso_antropico queda sin código, como capa de apoyo.
+    ("M1.4.01", "Uso actual del suelo", 3, "atlas", None,
+     False, None,
+     "Residencial, comercial, industrial, mixto, agrícola, agroindustrial y usos "
+     "especiales. Incluye desarrollo urbano (áreas urbanizadas); infraestructura y "
+     "servicios (acueductos, plantas de tratamiento, líneas eléctricas, rellenos "
+     "sanitarios y otras infraestructuras); áreas de administración especial "
+     "(territorios con régimen especial de administración y protección); y "
+     "ocupación futura a corto plazo (0-3 años) y mediano plazo (3-10 años) — esto "
+     "último lo trabaja el equipo planificador en oficina, no el atlas."),
     ("M1.4.02", "Patrimonio arqueológico e histórico", 3, "atlas", "patrimonio_arqueologico",
-     False, None, "Sitios del MNCR con área de influencia de 500 m"),
-    ("M1.4.03", "Infraestructura y servicios", 3, "atlas", "ant_vialidad", False, None,
-     "El atlas calcula cobertura por distancia a la red"),
-    ("M1.4.04", "Paisaje y presión de ocupación", 3, "atlas", "ant_paisajismo", False,
-     None, "Requiere cuencas visuales desde miradores"),
-    ("M1.4.90", "IFA Antropoaptitud", 3, "atlas", "ant_integrado", False, None,
-     "Síntesis del componente"),
+     False, None,
+     "Sitios del MNCR con área de influencia de 500 m. Sitios arqueológicos, "
+     "históricos, científicos y culturales"),
+    ("M1.4.03", "Infraestructura vial.", 3, "atlas", "ant_vialidad",
+     False, None, "Red vial nacional y cantonal, jerarquía y conectividad."),
+    ("M1.4.04", "Paisaje y presión", 3, "atlas", "ant_paisajismo",
+     False, None,
+     "Requiere cuencas visuales desde miradores. Unidades paisajísticas y "
+     "valoración del potencial paisajístico."),
+    ("M1.4.90", "IFA Antropoaptitud", 3, "atlas", "ant_integrado",
+     False, None, "Síntesis del componente"),
 
-    # ---- Bloque 1 · Cambio climático y síntesis
-    ("M1.5.01", "Exposición climática", 3, "equipo", None, False, None,
-     "Escenarios del IMN regionalizados al Área de Planificación"),
-    # El manual (2.8.1.4) pide las zonas de vida como parte del análisis de cambio climático,
-    # no solo como insumo de la IFA Bioaptitud: el atlas ahora la resuelve como mapa aparte
-    # (lámina "zonas_vida"), coloreada por zona de Holdridge.
-    ("M1.5.02", "Zonas de vida (Holdridge)", 3, "atlas", "zonas_vida", False, None,
-     "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Bioaptitud"),
-    ("M1.9.01", "IFA Integrado", 3, "atlas", "ifa_integrado", False, None,
-     "Síntesis del bloque; se reutiliza en los bloques 2 y 4 con este mismo código"),
-    ("M1.9.02", "Condicionantes ambientales", 3, "atlas", "amenazas_condicionantes", False,
-     None, "Se reutiliza en los bloques 2 y 4"),
-    ("M1.9.03", "Compatibilidad zonificación × IFA (AAA)", 6, "calibrador", None, False,
-     None, "Matriz C; requiere el borrador de zonificación M4.1.01"),
-    ("M1.9.04", "Capacidad de carga por sector", 6, "calibrador", None, False, None,
-     "AAA; el calibrador ya calcula agua, saneamiento y densidad por zona"),
+    # ---- Bloque 1 · Síntesis ambiental
+    ("M1.9.01", "IFA Integrado", 3, "atlas", "ifa_integrado",
+     False, None, "Síntesis del bloque; se reutiliza en los bloques 2 y 4 con este mismo código"),
+    ("M1.9.02", "Condicionantes ambientales", 3, "atlas", "amenazas_condicionantes",
+     False, None, "Se reutiliza en los bloques 2 y 4"),
+    ("M1.9.03", "Compatibilidad zonificación × IFA (AAA)", 6, "calibrador", None,
+     False, None, "Matriz C; requiere el borrador de zonificación M4.1.01"),
+    ("M1.9.04", "Capacidad de carga por sector", 6, "calibrador", None,
+     False, None, "AAA; el calibrador ya calcula agua, saneamiento y densidad por zona"),
 
     # ---- Bloque 2 · Eje social
     ("M2.1.01", "Densidad de población", 4, "atlas", "soc_densidad", False, None, ""),
-    ("M2.1.02", "Crecimiento y proyección de población por distrito", 4, "atlas",
-     "soc_crecimiento", False, None,
-     "Es la tasa de crecimiento intercensal del INEC por distrito (no una proyección futura "
-     "independiente: el INEC no publica series de tiempo distritales adicionales)."),
-    ("M2.1.03", "Pobreza y vulnerabilidad social", 4, "atlas", "soc_pobreza_nbi", False, None,
-     "Usa Necesidades Básicas Insatisfechas (NBI) del INEC como proxy oficial; no es la línea "
-     "de pobreza por ingreso (esa no tiene geometría distrital pública)."),
-    ("M2.1.04", "Asentamientos informales e irregulares", 4, "atlas",
-     "soc_asentamientos_informales", True, None,
-     "Fuente: MIVAH (574 asentamientos identificados a nivel nacional, capa pública GeoExplora+i)."),
-    ("M2.1.05", "Facilidades comunales", 4, "atlas", "soc_poblacion", True, None,
-     "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). Faltan "
-     "instalaciones deportivas, comunales/culturales y mercados: no se identificó todavía una "
-     "fuente nacional pública para esos usos."),
-    ("M2.1.06", "Déficit de vivienda", 4, "atlas", "soc_deficit_vivienda", False, None,
-     "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el déficit "
-     "cuantitativo (unidades nuevas que faltan), que el INEC no publica con geometría distrital."),
-    ("M2.1.90", "Resultados del eje social", 4, "equipo", None, False, None,
-     "Síntesis del componente"),
+    ("M2.1.02", "Crecimiento y proyección de población por distrito", 4, "atlas", "soc_crecimiento",
+     False, None,
+     "Es la tasa de crecimiento intercensal del INEC por distrito (no una "
+     "proyección futura independiente: el INEC no publica series de tiempo "
+     "distritales adicionales)."),
+    ("M2.1.03", "Pobreza y vulnerabilidad social", 4, "atlas", "soc_pobreza_nbi",
+     False, None,
+     "Usa Necesidades Básicas Insatisfechas (NBI) del INEC como proxy oficial; no "
+     "es la línea de pobreza por ingreso (esa no tiene geometría distrital "
+     "pública)."),
+    ("M2.1.04", "Asentamientos informales e irregulares", 4, "atlas", "soc_asentamientos_informales",
+     True, None,
+     "Fuente: MIVAH (574 asentamientos identificados a nivel nacional, capa pública "
+     "GeoExplora+i)."),
+    ("M2.1.05", "Facilidades comunales", 4, "atlas", "soc_poblacion",
+     True, None,
+     "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). "
+     "Faltan instalaciones deportivas, comunales/culturales y mercados: no se "
+     "identificó todavía una fuente nacional pública para esos usos."),
+    ("M2.1.06", "Déficit de vivienda", 4, "atlas", "soc_deficit_vivienda",
+     False, None,
+     "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el "
+     "déficit cuantitativo (unidades nuevas que faltan), que el INEC no publica con "
+     "geometría distrital."),
+    ("M2.1.90", "Resultados del eje social", 4, "equipo", None,
+     False, None, "Síntesis del componente"),
 
     # ---- Bloque 2 · Eje físico-espacial
-    ("M2.2.01", "Uso actual del suelo (detalle)", 4, "atlas", "uso_actual_suelo", True,
-     None, ""),
-    ("M2.2.02", "Huella y crecimiento urbano multitemporal", 4, "equipo", None, False,
-     None, "Requiere series históricas de cobertura"),
-    ("M2.2.03", "Estructura y morfología urbana", 4, "calibrador", None, False, None,
-     "El transecto T0-T6 del calibrador es justamente esta lectura"),
+    ("M2.2.01", "Uso actual del suelo (detalle)", 4, "atlas", "uso_actual_suelo",
+     True, None, ""),
+    ("M2.2.02", "Huella y crecimiento urbano multitemporal", 4, "equipo", None,
+     False, None, "Requiere series históricas de cobertura"),
+    ("M2.2.03", "Estructura y morfología urbana", 4, "calibrador", None,
+     False, None, "El transecto T0-T6 del calibrador es justamente esta lectura"),
     ("M2.2.04", "Espacio público y áreas verdes", 4, "equipo", None, False, None, ""),
-    ("M2.2.05", "Espacios públicos para comercio al aire libre", 4, "equipo", None, True,
-     None, ""),
-    # Circulación y transporte: el atlas lo arma con red vial nacional y cantonal, vía férrea
-    # y aeropuertos/aeródromos. Es el mapa correcto para los aeropuertos (no M0.0.05, que es
-    # solo vial/férrea/puentes). Se agregan las paradas de autobús del visor público del CTP
-    # (visortp.ctp.go.cr); no hay trazado de rutas todavía (el proyecto GTFS UCR/CTP sigue
-    # en piloto a 2026), solo los puntos de parada.
-    ("M2.2.06", "Circulación y transporte", 4, "atlas", "circulacion_transporte", True, None,
-     "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público todavía)"),
-    # "vialidad" no es un id del atlas (la lámina se llama base_vial): la referencia estaba
-    # rota y este código no resolvía a ninguna lámina.
+    ("M2.2.05", "Espacios públicos para comercio al aire libre", 4, "equipo", None,
+     True, None, ""),
+    ("M2.2.06", "Circulación y transporte", 4, "atlas", "circulacion_transporte",
+     True, None,
+     "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS "
+     "público todavía)"),
     ("M2.2.07", "Jerarquía vial", 4, "atlas", "base_vial", False, None, ""),
-    # Los tres comparten una sola lámina ("servicios"): agua, energía y telecomunicaciones del
-    # cantón en un mismo mapa, como pidió el equipo para no repartir estos servicios en tres
-    # láminas sueltas. La lámina se rotula con el nombre del PRIMER código que la referencia
-    # (ver nombreMapa() en app.js), así que M2.2.08 lleva el título genérico "Servicios
-    # públicos" en vez de su nombre específico de agua potable. M2.2.09 (saneamiento/pluvial)
-    # va "atlas" igual que los otros dos, aunque hoy no aporta ninguna capa propia: no hay
-    # fuente nacional georreferenciada de alcantarillado sanitario ni pluvial, así que el mapa
-    # sale parcial y lo dice en su propio "faltante", no hace falta otro código que lo
-    # resuelva aparte.
-    ("M2.2.08", "Servicios públicos", 4, "atlas", "servicios", True, None,
-     "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con M2.2.09 y "
-     "M2.2.10; lleva el título genérico porque es el primer código de los tres."),
-    ("M2.2.09", "Servicios públicos: saneamiento y pluvial", 4, "atlas", "servicios", True, None,
-     "Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial; el mapa "
-     "unificado (M2.2.08/M2.2.10) sale sin esta capa."),
+    ("M2.2.08", "Servicios públicos", 4, "atlas", "servicios",
+     True, None,
+     "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con "
+     "M2.2.09 y M2.2.10; lleva el título genérico porque es el primer código de los "
+     "tres."),
+    ("M2.2.09", "Servicios públicos: saneamiento y pluvial", 4, "atlas", "servicios",
+     True, None,
+     "Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial; "
+     "el mapa unificado (M2.2.08/M2.2.10) sale sin esta capa."),
     ("M2.2.10", "Servicios públicos: energía y telecomunicaciones", 4, "atlas", "servicios",
      True, None,
-     "Red y postes eléctricos (ARESEP) y su cobertura, más las radiobases de telecomunicaciones "
-     "(torres/antenas) de los 4 operadores (Claro, ICE, Liberty, RACSA), tomadas del visor propio "
-     "de SUTEL (sig.sutel.go.cr) — SUTEL no las publica como WFS ni archivo descargable, solo "
-     "dentro de su visor. Mapa unificado con M2.2.08 y M2.2.09."),
+     "Red y postes eléctricos (ARESEP) y su cobertura, más las radiobases de "
+     "telecomunicaciones (torres/antenas) de los 4 operadores (Claro, ICE, Liberty, "
+     "RACSA), tomadas del visor propio de SUTEL (sig.sutel.go.cr) — SUTEL no las "
+     "publica como WFS ni archivo descargable, solo dentro de su visor. Mapa "
+     "unificado con M2.2.08 y M2.2.09."),
     ("M2.2.11", "Patrimonio urbano", 4, "equipo", None, False, None, ""),
-    ("M2.2.12", "Áreas con potencial de renovación urbana", 4, "calibrador", None, True,
-     None, "Alimenta el Reglamento de Renovación Urbana"),
-    ("M2.2.90", "Resultados del eje físico-espacial", 4, "equipo", None, False, None,
-     "Síntesis del componente"),
+    ("M2.2.12", "Áreas con potencial de renovación urbana", 4, "calibrador", None,
+     True, None, "Alimenta el Reglamento de Renovación Urbana"),
+    ("M2.2.90", "Resultados del eje físico-espacial", 4, "equipo", None,
+     False, None, "Síntesis del componente"),
 
     # ---- Bloque 2 · Eje económico
-    ("M2.3.01", "Actividades económicas", 4, "atlas", "eco_actividades", False, None,
-     "Requiere el directorio de empresas"),
+    ("M2.3.01", "Actividades económicas", 4, "atlas", "eco_actividades",
+     False, None, "Requiere el directorio de empresas"),
     ("M2.3.02", "Turismo", 4, "equipo", None, False, "si aplica", ""),
-    ("M2.3.03", "Valores de suelo", 4, "atlas", None, False, None,
-     "PlanoExactoCR ya tiene avalúos de remates: insumo directo"),
-    ("M2.3.90", "Resultados del eje económico", 4, "equipo", None, False, None,
-     "Síntesis del componente"),
+    ("M2.3.03", "Valores de suelo", 4, "atlas", None,
+     False, None, "PlanoExactoCR ya tiene avalúos de remates: insumo directo"),
+    ("M2.3.90", "Resultados del eje económico", 4, "equipo", None,
+     False, None, "Síntesis del componente"),
 
     # ---- Bloque 2 · Eje político-institucional
-    # El eje solo traía "Actores e instituciones"; se amplía con el resto de apartados
-    # habituales de un diagnóstico político-institucional (capacidad de gestión,
-    # instrumentos vigentes, articulación interinstitucional). Es un borrador propio del
-    # equipo, no una transcripción del MAPRIOT: ver el punto correspondiente en
-    # `verificar` más abajo.
     ("M2.4.01", "Actores e instituciones", 4, "equipo", None, False, "opcional", ""),
-    ("M2.4.02", "Capacidad de gestión municipal", 4, "equipo", None, False, None,
+    ("M2.4.02", "Capacidad de gestión municipal", 4, "equipo", None,
+     False, None,
      "Personal técnico y presupuesto de la unidad de planificación, nivel de "
      "digitalización del catastro y los trámites"),
-    ("M2.4.03", "Instrumentos de planificación vigentes", 4, "equipo", None, False, None,
+    ("M2.4.03", "Instrumentos de planificación vigentes", 4, "equipo", None,
+     False, None,
      "Plan regulador anterior y reglamentos conexos que siguen rigiendo mientras se "
      "publica el nuevo, plan de desarrollo cantonal, convenios de delegación de "
      "competencias"),
-    ("M2.4.04", "Articulación interinstitucional", 4, "equipo", None, False, None,
+    ("M2.4.04", "Articulación interinstitucional", 4, "equipo", None,
+     False, None,
      "Competencias concurrentes con SETENA, INVU, AyA, ICE, MOPT, CNE y demás "
-     "instituciones con presencia en el territorio, y los mecanismos de coordinación "
-     "que ya existen"),
-    ("M2.4.90", "Resultados del eje político-institucional", 4, "equipo", None, False,
-     None, "Síntesis del componente"),
+     "instituciones con presencia en el territorio, y los mecanismos de "
+     "coordinación que ya existen"),
+    ("M2.4.90", "Resultados del eje político-institucional", 4, "equipo", None,
+     False, None, "Síntesis del componente"),
 
     # ---- Bloque 2 · Eje jurídico
-    # Estaba mal codificado: apuntaba a "amenazas_condicionantes" (deslizamientos/fallas/
-    # inundación), que no tiene nada que ver con restricciones legales. ABRE es exactamente
-    # la misma Área Bajo Régimen Especial de M0.0.09 (áreas protegidas SINAC); compartir esa
-    # lámina sí es correcto, porque este código es su vista de detalle en el eje jurídico.
-    ("M2.5.01", "Restricciones legales y ABRE (detalle)", 4, "atlas",
-     "base_areas_protegidas", False, None, ""),
-    ("M2.5.02", "Normativa y zonificación vigentes", 4, "atlas", None, False, None,
-     "El atlas ya tiene la capa de planes reguladores vigentes"),
-    ("M2.5.90", "Resultados del eje jurídico", 4, "equipo", None, False, None,
-     "Síntesis del componente"),
+    ("M2.5.01", "Restricciones legales y ABRE (detalle)", 4, "atlas", "base_areas_protegidas",
+     False, None, ""),
+    ("M2.5.02", "Normativa y zonificación vigentes", 4, "atlas", None,
+     False, None, "El atlas ya tiene la capa de planes reguladores vigentes"),
+    ("M2.5.90", "Resultados del eje jurídico", 4, "equipo", None,
+     False, None, "Síntesis del componente"),
 
     # ---- Bloque 2 · Síntesis
-    ("M2.9.01", "Mapa Unificado del Diagnóstico", 4, "equipo", None, False, None,
-     "Síntesis del bloque"),
+    ("M2.9.01", "Mapa Unificado del Diagnóstico", 4, "equipo", None,
+     False, None, "Síntesis del bloque"),
     ("M2.9.02", "Potencialidades y limitantes", 4, "equipo", None, False, None, ""),
 
     # ---- Bloque 3 · Pronóstico
     ("M3.1.01", "Tendencias de crecimiento", 5, "equipo", None, False, None, ""),
     ("M3.2.01", "Escenario tendencial", 5, "calibrador", None, False, None, ""),
-    ("M3.2.02", "Escenario deseable", 5, "calibrador", None, False, None,
-     "Se construye en taller de visión"),
-    ("M3.2.03", "Escenario posible o concertado", 5, "calibrador", None, False, None,
-     "Limitado por capacidad de carga y finanzas municipales"),
-    ("M3.3.01", "Demanda de suelo", 5, "calibrador", None, False, None,
-     "El calibrador ya calcula hectáreas por uso y densidad"),
-    ("M3.9.01", "Modelo territorial", 5, "calibrador", None, False, None,
-     "Síntesis del bloque"),
+    ("M3.2.02", "Escenario deseable", 5, "calibrador", None,
+     False, None, "Se construye en taller de visión"),
+    ("M3.2.03", "Escenario posible o concertado", 5, "calibrador", None,
+     False, None, "Limitado por capacidad de carga y finanzas municipales"),
+    ("M3.3.01", "Demanda de suelo", 5, "calibrador", None,
+     False, None, "El calibrador ya calcula hectáreas por uso y densidad"),
+    ("M3.9.01", "Modelo territorial", 5, "calibrador", None,
+     False, None, "Síntesis del bloque"),
 
     # ---- Bloque 4 · Propuesta
-    ("M4.1.01", "Zonificación", 6, "calibrador", None, True, None,
-     "Colores en códigos RGB de la Tabla 3 de la Guía de Cartografía"),
-    ("M4.1.02", "Cuadrantes urbanos y de ciudad", 6, "calibrador", None, False, None,
-     "Art. 40 Ley 4240; base de la cesión de áreas"),
-    ("M4.1.03", "Densidades", 6, "calibrador", None, False, None, ""),
-    ("M4.2.01", "Vialidad", 6, "calibrador", None, True, None,
-     "Jerarquía nacional y cantonal, vías propuestas"),
-    ("M4.3.01", "Mapa Oficial", 6, "calibrador", None, True, None,
-     "Debe coincidir con el catastro"),
-    ("M4.4.01", "Áreas de Renovación Urbana", 6, "calibrador", None, False, None,
-     "No es un uso de suelo, es una capa superpuesta"),
+    # Se retiran M4.1.03 (Densidades) y M4.9.01 (Plano síntesis del PR): el usuario los
+    # quitó del índice maestro al actualizarlo.
+    ("M4.1.02", "Cuadrantes urbanos y de ciudad", 6, "calibrador", None,
+     False, None, "Art. 40 Ley 4240; base de la cesión de áreas"),
+    ("M4.1.01", "Zonificación", 6, "calibrador", None,
+     True, None, "Colores en códigos RGB de la Tabla 3 de la Guía de Cartografía"),
+    ("M4.2.01", "Vialidad", 6, "calibrador", None,
+     True, None, "Jerarquía nacional y cantonal, vías propuestas"),
+    ("M4.3.01", "Mapa Oficial", 6, "calibrador", None,
+     True, None, "Debe coincidir con el catastro"),
+    ("M4.4.01", "Áreas de Renovación Urbana", 6, "calibrador", None,
+     False, None, "No es un uso de suelo, es una capa superpuesta"),
     ("M4.5.01", "Condicionantes normativas ambientales (RDS)", 6, "calibrador", None,
      False, None, "Deriva de M1.9.02 y de la viabilidad ambiental"),
-    ("M4.9.01", "Plano síntesis del Plan Regulador", 6, "equipo", None, False, None,
-     "Síntesis del bloque"),
+
 ]
 
 # --------------------------------------------------------------------------------------
