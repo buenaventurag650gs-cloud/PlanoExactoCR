@@ -694,6 +694,25 @@
         },
         "otro": "#969696"
       }
+    },
+    "Cobertura forestal 2023": {
+      "color": "#4caf50",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.75,
+      "geom": "poligono",
+      "categorias": {
+        "campo": "Clase",
+        "valores": {
+          "Bosque maduro": "#0b4f1c",
+          "Bosque secundario": "#4caf50",
+          "Bosque deciduo": "#9c8d36",
+          "Plantacion Forestal": "#26a69a",
+          "Manglar": "#00695c",
+          "Yolillal": "#5d4037"
+        },
+        "otro": "#bdbdbd"
+      }
     }
   }
 }

@@ -504,12 +504,11 @@
           "numero": "6.11",
           "id": "uso_cobertura",
           "nombre": "Cobertura forestal",
-          "estado": "pendiente",
-          "descripcion": "Cobertura forestal 2020 sobre relieve sombreado.",
+          "estado": "disponible",
+          "descripcion": "Cobertura forestal 2023 sobre relieve sombreado: bosque maduro, secundario, deciduo, manglar, yolillal y plantación forestal.",
           "insumos": [
-            "Cobertura MAF2020"
-          ],
-          "faltante": "fuente de cobertura de la tierra (MAF2020 se retiró de SINIA el 21-nov-2026)"
+            "Cobertura forestal 2023"
+          ]
         },
         {
           "numero": "6.12",

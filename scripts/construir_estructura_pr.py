@@ -586,7 +586,10 @@ MAPAS = [
     ("M1.2.01", "Zonas de vida (Holdridge)", 3, "atlas", "zonas_vida",
      False, None, "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Bioaptitud"),
     ("M1.2.02", "Cobertura vegetal", 3, "atlas", "uso_cobertura",
-     True, None, "Pendiente: la cobertura MAF2020 fue retirada del servicio"),
+     True, None,
+     "Cobertura forestal 2023 del SINAC (reemplaza a MAF2020, retirada el 21-nov-2026): "
+     "bosque maduro, secundario, deciduo, manglar, yolillal y plantación forestal; no "
+     "cubre pasto, cultivo ni urbano como sí hacía MAF2020"),
     ("M1.2.03", "Categorías de manejo", 3, "atlas", "bio_categorias_manejo",
      False, None,
      "Áreas silvestres protegidas según su categoría legal: parques nacionales, "

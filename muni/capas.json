@@ -117,7 +117,16 @@
           "nombre": "Cobertura forestal 2020",
           "archivo": "api:/api/cobertura",
           "fuente": "MINAE",
-          "estado": "disponible"
+          "estado": "disponible",
+          "nota": "Retirada (ver 'Cobertura forestal 2023'): el servidor de SINIA que publicaba MAF2020 se retiró el 21-nov-2026."
+        },
+        {
+          "nombre": "Cobertura forestal 2023",
+          "archivo": "https://geos1pne.sirefor.go.cr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=PNE:cobertura_forestal_2023&outputFormat=application/json&srsName=EPSG:4326",
+          "fuente": "SINAC (SNIT, capa oficial, uso libre)",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "Reemplaza a la cobertura MAF2020 (retirada). Clasifica solo tipos de bosque: Bosque maduro, Bosque secundario, Bosque deciduo, Manglar, Yolillal y Plantación Forestal — no cubre pasto, cultivo ni urbano como sí hacía MAF2020."
         },
         {
           "nombre": "Áreas silvestres protegidas",
