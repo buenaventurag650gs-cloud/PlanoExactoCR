@@ -515,28 +515,30 @@ MAPAS = [
      False, None, "Síntesis del bloque"),
 
     # ---- Bloque 1 · Geoaptitud
-    # 15 factores en 3 grupos (confirmado por el usuario 2026-11-30), cada uno con su
-    # propio código por coherencia con el resto del índice. Donde dos o más factores
-    # comparten una sola lámina real del atlas (geodinámica externa; sismicidad/fallas),
-    # se rotulan igual que "Servicios públicos" (M2.2.08-10): con el nombre genérico del
-    # primer código.
+    # 15 factores en 3 subtítulos (Geodinámico externo / Recurso hídrico / Amenazas
+    # naturales), confirmado por el usuario 2026-11-30: cada factor es SU PROPIA lámina,
+    # no un mapa unificado como "Servicios públicos". Donde el atlas ya tiene una lámina
+    # real que corresponde 1 a 1 con el factor, se reutiliza; donde no existe todavía
+    # (porque hoy solo viene integrada dentro de otra lámina, o porque falta el insumo),
+    # queda "pendiente" en el índice y sin lámina propia aún.
     #
     # Geodinámico externo
     ("M1.1.01", "Geología", 3, "atlas", "geo_litopetrofisico", False, None,
      "Litología, estratigrafía y estructuras geológicas. Falta la geología de la DGM"),
-    # Geomorfología, densidad de drenaje, erosión y sedimentación activa comparten una
-    # sola lámina real ("Factor geodinámica externa"): el atlas no las separa todavía.
-    ("M1.1.02", "Geodinámica externa", 3, "atlas", "geo_geodinamica", False, None,
-     "Unidades geomorfológicas y procesos geodinámicos; integra densidad de drenaje, "
-     "erosión y sedimentación activa (M1.1.03 a M1.1.05) en una sola lámina"),
-    ("M1.1.03", "Densidad de drenaje", 3, "atlas", "geo_geodinamica", False, None,
-     "Densidad de la red de drenaje (km/km²); mapa unificado con M1.1.02"),
-    ("M1.1.04", "Erosión activa", 3, "atlas", "geo_geodinamica", False, None,
-     "Erosión laminar, cárcavas, grietas, cicatrices, surcos y otros procesos; mapa "
-     "unificado con M1.1.02"),
-    ("M1.1.05", "Sedimentación activa", 3, "atlas", "geo_geodinamica", False, None,
-     "Conos de talus, abanicos aluviales, deltas y barras de sedimentación; mapa "
-     "unificado con M1.1.02"),
+    ("M1.1.02", "Geomorfología", 3, "atlas", "geo_geodinamica", False, None,
+     "Unidades geomorfológicas y procesos geodinámicos. Hoy esta lámina también trae "
+     "pendiente, relieve relativo, densidad de drenaje, erosión y sedimentación "
+     "combinados; falta separarlos en sus propias láminas (M1.1.03 a M1.1.05)"),
+    ("M1.1.03", "Densidad de drenaje", 3, "atlas", None, False, None,
+     "Densidad de la red de drenaje (km/km²); hoy viene combinada dentro de M1.1.02 "
+     "(Geomorfología), falta separarla en su propia lámina"),
+    ("M1.1.04", "Erosión activa", 3, "atlas", None, False, None,
+     "Erosión laminar, cárcavas, grietas, cicatrices, surcos y otros procesos; hoy "
+     "viene combinada dentro de M1.1.02 (Geomorfología), falta separarla en su propia "
+     "lámina"),
+    ("M1.1.05", "Sedimentación activa", 3, "atlas", None, False, None,
+     "Conos de talus, abanicos aluviales, deltas y barras de sedimentación; hoy viene "
+     "combinada dentro de M1.1.02 (Geomorfología), falta separarla en su propia lámina"),
     # Recurso hídrico
     ("M1.1.06", "Vulnerabilidad de acuíferos", 3, "atlas", "geo_hidrogeologico", False,
      None, "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; "

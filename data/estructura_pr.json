@@ -1465,7 +1465,7 @@
   },
   {
    "codigo": "M1.1.02",
-   "nombre": "Geodinámica externa",
+   "nombre": "Geomorfología",
    "bloque": "1",
    "componente": "1.1",
    "correlativo": "02",
@@ -1474,7 +1474,7 @@
    "atlas": "geo_geodinamica",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Unidades geomorfológicas y procesos geodinámicos; integra densidad de drenaje, erosión y sedimentación activa (M1.1.03 a M1.1.05) en una sola lámina",
+   "observacion": "Unidades geomorfológicas y procesos geodinámicos. Hoy esta lámina también trae pendiente, relieve relativo, densidad de drenaje, erosión y sedimentación combinados; falta separarlos en sus propias láminas (M1.1.03 a M1.1.05)",
    "sintesis": false
   },
   {
@@ -1485,10 +1485,10 @@
    "correlativo": "03",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": "geo_geodinamica",
+   "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Densidad de la red de drenaje (km/km²); mapa unificado con M1.1.02",
+   "observacion": "Densidad de la red de drenaje (km/km²); hoy viene combinada dentro de M1.1.02 (Geomorfología), falta separarla en su propia lámina",
    "sintesis": false
   },
   {
@@ -1499,10 +1499,10 @@
    "correlativo": "04",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": "geo_geodinamica",
+   "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Erosión laminar, cárcavas, grietas, cicatrices, surcos y otros procesos; mapa unificado con M1.1.02",
+   "observacion": "Erosión laminar, cárcavas, grietas, cicatrices, surcos y otros procesos; hoy viene combinada dentro de M1.1.02 (Geomorfología), falta separarla en su propia lámina",
    "sintesis": false
   },
   {
@@ -1513,10 +1513,10 @@
    "correlativo": "05",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": "geo_geodinamica",
+   "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Conos de talus, abanicos aluviales, deltas y barras de sedimentación; mapa unificado con M1.1.02",
+   "observacion": "Conos de talus, abanicos aluviales, deltas y barras de sedimentación; hoy viene combinada dentro de M1.1.02 (Geomorfología), falta separarla en su propia lámina",
    "sintesis": false
   },
   {

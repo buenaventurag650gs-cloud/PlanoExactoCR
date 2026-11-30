@@ -15,8 +15,9 @@
         {
           "numero": "1.1",
           "id": "geo_litopetrofisico",
-          "nombre": "Factor litopetrofísico",
+          "nombre": "Geología",
           "estado": "disponible",
+          "grupo": "Geodinámico externo",
           "descripcion": "Unidades litológicas y petrológicas (Tournon & Alvarado 1997, 1:500.000). Regiones: volcánica, sedimentaria, metamórfica, plutónica.",
           "insumos": [
             "Geología"
@@ -25,10 +26,11 @@
         {
           "numero": "1.2",
           "id": "geo_geodinamica",
-          "nombre": "Factor geodinámica externa",
+          "nombre": "Geomorfología",
           "estado": "disponible",
           "requiere_dem": true,
-          "descripcion": "Pendiente, relieve relativo, densidad de drenaje, erosión y sedimentación. La pendiente se calcula del DEM (Tabla 8).",
+          "grupo": "Geodinámico externo",
+          "descripcion": "Unidades geomorfológicas y procesos geodinámicos. Esta lámina también trae, combinados, pendiente, relieve relativo, densidad de drenaje, erosión y sedimentación (M1.1.03 a M1.1.05 del índice maestro); falta separarlos en sus propias láminas.",
           "insumos": [
             "Curvas de nivel 10m",
             "DEM del IGN"
@@ -48,28 +50,52 @@
         {
           "numero": "1.4",
           "id": "geo_hidrogeologico",
-          "nombre": "Factor hidrogeológico",
+          "nombre": "Vulnerabilidad de acuíferos",
           "estado": "pendiente",
+          "grupo": "Recurso hídrico",
           "faltante": "hidrogeología, perfil, infiltración, índice GOD",
-          "descripcion": "Hidrogeología, perfil hidrogeológico, potencial de infiltración, precipitación, índice GOD.",
+          "descripcion": "Hidrogeología, perfil hidrogeológico, potencial de infiltración, precipitación, índice GOD. Susceptibilidad de contaminación de aguas subterráneas; requiere criterio SENARA.",
           "insumos": []
         },
         {
           "numero": "1.5",
           "id": "geo_estabilidad",
-          "nombre": "Factor estabilidad de laderas",
+          "nombre": "Movimientos en masa",
           "estado": "parcial",
+          "grupo": "Amenazas naturales",
           "faltante": "IFA tres meses más lluviosos",
-          "descripcion": "Dirección de talud (del DEM) e índice de los tres meses más lluviosos.",
+          "descripcion": "Susceptibilidad a deslizamientos y procesos de remoción en masa (Mora-Vahrson). Dirección de talud (del DEM) e índice de los tres meses más lluviosos.",
           "insumos": []
         },
         {
           "numero": "1.6",
+          "id": "amenaza_fallas",
+          "nombre": "Sismicidad local",
+          "estado": "disponible",
+          "grupo": "Amenazas naturales",
+          "descripcion": "Fallas geológicas activas del cuaternario (IGN) sobre relieve sombreado, como proxy: la densidad sísmica real (RSN/UCR) no está disponible en WFS público.",
+          "insumos": [
+            "Fallas del cuaternario"
+          ]
+        },
+        {
+          "numero": "1.7",
+          "id": "amenaza_inundacion",
+          "nombre": "Inundación",
+          "estado": "disponible",
+          "grupo": "Amenazas naturales",
+          "descripcion": "Áreas con potencial a inundación sobre relieve sombreado.",
+          "insumos": [
+            "Áreas con potencial a inundación"
+          ]
+        },
+        {
+          "numero": "1.8",
           "id": "geo_amenazas",
-          "nombre": "Factor amenazas naturales",
+          "nombre": "Factor amenazas naturales (legado)",
           "estado": "parcial",
           "faltante": "sismicidad (RSN/UCR), amenaza volcánica (OVSICORI/UNA), licuefacción (SENARA/UCR), tsunami (SINAMOT/UCR) — ninguna disponible en WFS público al 2026-11",
-          "descripcion": "Deslizamientos, fallas activas, inundación, sismicidad, amenaza volcánica, licuefacción, tsunami.",
+          "descripcion": "Vista combinada anterior (deslizamientos, fallas, inundación, sismicidad, amenaza volcánica, licuefacción, tsunami) — superada por las láminas separadas de \"Amenazas naturales\" de arriba; se deja por compatibilidad.",
           "insumos": [
             "Coronas de deslizamientos",
             "Deslizamientos",
@@ -79,12 +105,12 @@
           ]
         },
         {
-          "numero": "1.7",
+          "numero": "1.9",
           "id": "geo_integrado",
           "nombre": "IFA Geoaptitud integrado",
           "estado": "parcial",
           "faltante": "faltan litopetrofísico e hidrogeológico; la pendiente y la estabilidad requieren el DEM",
-          "descripcion": "Integración de los cinco factores de geoaptitud.",
+          "descripcion": "Integración de los 15 factores de geoaptitud.",
           "insumos": []
         }
       ]

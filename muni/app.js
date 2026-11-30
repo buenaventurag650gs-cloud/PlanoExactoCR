@@ -710,7 +710,20 @@
       cab.addEventListener('click', () => g.classList.toggle('abierto'));
       const cuerpo = g.querySelector('.grupo-cuerpo');
 
+      // Subtítulo opcional dentro de una institución (p. ej. "Geodinámico externo",
+      // "Recurso hídrico", "Amenazas naturales" en Geoaptitud): cada mapa puede traer
+      // "grupo"; cuando cambia respecto al anterior se inserta un encabezado antes.
+      let subgrupoAnterior = null;
       inst.mapas.forEach((raw) => {
+        if (raw.grupo !== subgrupoAnterior) {
+          subgrupoAnterior = raw.grupo;
+          if (raw.grupo) {
+            const sub = document.createElement('div');
+            sub.className = 'subgrupo-tit';
+            sub.textContent = raw.grupo;
+            cuerpo.appendChild(sub);
+          }
+        }
         const m = Object.assign({ institucion: inst.nombre, solo_pdf: !!inst.solo_pdf }, raw);
         const verOk = sePuedeVer(m);
         const impOk = sePuedeImprimir(m);
@@ -2595,6 +2608,20 @@
       `</div>`;
   }
 
+  // Subtítulos dentro de un componente del índice maestro (hoy solo Geoaptitud: sus 15
+  // factores se leen en 3 grupos, aunque todos comparten el código de componente "1.1").
+  const SUBGRUPOS_MAPA = {
+    'M1.1.01': 'Geodinámico externo', 'M1.1.02': 'Geodinámico externo',
+    'M1.1.03': 'Geodinámico externo', 'M1.1.04': 'Geodinámico externo',
+    'M1.1.05': 'Geodinámico externo',
+    'M1.1.06': 'Recurso hídrico', 'M1.1.07': 'Recurso hídrico',
+    'M1.1.08': 'Recurso hídrico', 'M1.1.09': 'Recurso hídrico',
+    'M1.1.10': 'Recurso hídrico',
+    'M1.1.11': 'Amenazas naturales', 'M1.1.12': 'Amenazas naturales',
+    'M1.1.13': 'Amenazas naturales', 'M1.1.14': 'Amenazas naturales',
+    'M1.1.15': 'Amenazas naturales',
+  };
+
   /* Vista principal: el índice maestro del Plan Regulador, con los códigos M que comparten
      el atlas y el calibrador. Cada fila dice quién resuelve ese mapa —el atlas, el
      calibrador, o el equipo consultor a mano— y, cuando lo resuelve el atlas, en qué estado
@@ -2635,7 +2662,17 @@
              '<th style="width:36%">Insumos y de dónde salen</th>' +
              '<th style="width:120px"></th></tr></thead><tbody>';
 
+        let subgrupoAnterior = null;
         lista.forEach((mp) => {
+          // Subtítulo opcional dentro de un componente (p. ej. los tres grupos de
+          // Geoaptitud: "Geodinámico externo", "Recurso hídrico", "Amenazas naturales").
+          const subgrupo = SUBGRUPOS_MAPA[mp.codigo] || null;
+          if (subgrupo !== subgrupoAnterior) {
+            subgrupoAnterior = subgrupo;
+            if (subgrupo) {
+              h += `<tr class="est-subgrupo"><td colspan="4">${esc(subgrupo)}</td></tr>`;
+            }
+          }
           const m = mp.atlas ? defMapa(mp.atlas) : null;
           const estado = m ? m.estado : null;
           if (mp.resuelve === 'atlas') {
