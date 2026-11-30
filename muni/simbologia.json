@@ -118,16 +118,16 @@
       "categorias": {
         "campo": "cat_manejo",
         "valores": {
-          "Parque Nacional": "#1a7a3c",
-          "Reserva Biologica": "#0b5e91",
-          "Refugio Nacional de Vida Silvestre": "#59a14f",
-          "Zona Protectora": "#8cc63f",
-          "Reserva Forestal": "#b5651d",
-          "Humedal": "#2e86c1",
-          "Area Marina de Manejo": "#1b4f72",
-          "Reserva Natural Absoluta": "#145a32",
-          "Monumento Nacional": "#d4ac0d",
-          "Monumento Natural": "#d4ac0d"
+          "Parque Nacional": "#1b7837",
+          "Reserva Biologica": "#045a8d",
+          "Refugio Nacional de Vida Silvestre": "#d9a521",
+          "Zona Protectora": "#7fbf7b",
+          "Reserva Forestal": "#8c510a",
+          "Humedal": "#3690c0",
+          "Area Marina de Manejo": "#08306b",
+          "Reserva Natural Absoluta": "#00441b",
+          "Monumento Nacional": "#88419d",
+          "Monumento Natural": "#88419d"
         },
         "otro": "#7f8c8d"
       }
