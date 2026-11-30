@@ -590,7 +590,10 @@ MAPAS = [
      False, None,
      "Áreas silvestres protegidas según su categoría legal: parques nacionales, "
      "reservas biológicas, refugios, zonas protectoras, etc."),
-    ("M1.2.04", "Corredores biológicos y conectividad", 3, "atlas", None, False, None, ""),
+    ("M1.2.04", "Corredores biológicos y conectividad", 3, "atlas", "bio_corredores",
+     False, None,
+     "Red nacional de corredores biológicos (SINAC), que conecta áreas silvestres "
+     "protegidas y biotopos sensibles entre sí"),
     ("M1.2.05", "Hábitat de especies amenazadas o endémicas (biodiversidad)", 3, "equipo", None,
      False, None, "https://www.biodiversidad.go.cr"),
     ("M1.2.90", "IFA Bioaptitud", 3, "atlas", "ifa_bioaptitud",

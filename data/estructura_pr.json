@@ -1723,10 +1723,10 @@
    "correlativo": "04",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": null,
+   "atlas": "bio_corredores",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "",
+   "observacion": "Red nacional de corredores biológicos (SINAC), que conecta áreas silvestres protegidas y biotopos sensibles entre sí",
    "sintesis": false
   },
   {

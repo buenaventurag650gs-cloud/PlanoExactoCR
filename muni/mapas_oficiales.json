@@ -157,6 +157,16 @@
         },
         {
           "numero": "2.4",
+          "id": "bio_corredores",
+          "nombre": "Corredores biológicos y conectividad",
+          "estado": "disponible",
+          "descripcion": "Red nacional de corredores biológicos (SINAC), que conecta áreas silvestres protegidas y biotopos sensibles entre sí.",
+          "insumos": [
+            "Corredores biológicos"
+          ]
+        },
+        {
+          "numero": "2.5",
           "id": "ifa_bioaptitud",
           "nombre": "IFA Bioaptitud integrado",
           "estado": "disponible",
