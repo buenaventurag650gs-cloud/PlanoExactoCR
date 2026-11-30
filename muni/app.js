@@ -1830,7 +1830,15 @@
     const pedidos = soloEstos ? new Set(soloEstos) : seleccion;
     const ids = [];
     if (!mapasAdHoc) {
-      catalogo.instituciones.forEach((inst) => inst.mapas.forEach((m) => { if (pedidos.has(m.id)) ids.push(m.id); }));
+      // Un mismo atlas_id puede aparecer en más de una institución del catálogo interno
+      // (p. ej. "amenaza_fallas" y "amenaza_inundacion" están tanto en Geoaptitud como en
+      // Diagnóstico físico-espacial, porque ambos factores lo necesitan). Eso está bien para
+      // elegir UN mapa por su M-code, pero al armar el atlas completo duplicaba la lámina:
+      // se agregaba una vez por cada institución donde aparecía. Se agrega una sola vez.
+      const yaAgregados = new Set();
+      catalogo.instituciones.forEach((inst) => inst.mapas.forEach((m) => {
+        if (pedidos.has(m.id) && !yaAgregados.has(m.id)) { yaAgregados.add(m.id); ids.push(m.id); }
+      }));
       // El atlas SIEMPRE debe abrir con "0.0 · Mapa Base" (M0.0.xx), como manda el MAPRIOT,
       // aunque el catálogo interno (mapas_oficiales.json) agrupe las láminas por factor IFA
       // (Geoaptitud, Bioaptitud...) y no por el índice maestro. Reordenamos `ids` según el
