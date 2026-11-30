@@ -614,7 +614,10 @@ MAPAS = [
     ("M2.1.04", "Asentamientos informales e irregulares", 4, "atlas",
      "soc_asentamientos_informales", True, None,
      "Fuente: MIVAH (574 asentamientos identificados a nivel nacional, capa pública GeoExplora+i)."),
-    ("M2.1.05", "Servicios comunales", 4, "atlas", "soc_poblacion", True, None, ""),
+    ("M2.1.05", "Facilidades comunales", 4, "atlas", "soc_poblacion", True, None,
+     "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). Faltan "
+     "instalaciones deportivas, comunales/culturales y mercados: no se identificó todavía una "
+     "fuente nacional pública para esos usos."),
     ("M2.1.06", "Déficit de vivienda", 4, "atlas", "soc_deficit_vivienda", False, None,
      "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el déficit "
      "cuantitativo (unidades nuevas que faltan), que el INEC no publica con geometría distrital."),

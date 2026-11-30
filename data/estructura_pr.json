@@ -1955,7 +1955,7 @@
   },
   {
    "codigo": "M2.1.05",
-   "nombre": "Servicios comunales",
+   "nombre": "Facilidades comunales",
    "bloque": "2",
    "componente": "2.1",
    "correlativo": "05",
@@ -1964,7 +1964,7 @@
    "atlas": "soc_poblacion",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "",
+   "observacion": "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). Faltan instalaciones deportivas, comunales/culturales y mercados: no se identificó todavía una fuente nacional pública para esos usos.",
    "sintesis": false
   },
   {

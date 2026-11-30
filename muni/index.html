@@ -378,6 +378,18 @@
                margin-top:calc(0.25mm * var(--k)); }
   .ley-color.linea { height:0; border:none; border-top:calc(0.8mm * var(--k)) solid; }
   .ley-color.punto { width:calc(2.6mm * var(--k)); border-radius:50%; }
+  /* Tabla de valores por distrito (mapas sociales: densidad, crecimiento, NBI, déficit):
+     va debajo de la simbología y arriba de "Fuentes". flex:1 (no 0 0 auto como .caj-datos)
+     para que se coma el espacio que sobra en esa columna, pero min-height:0 + overflow:hidden
+     para que, si el cantón tiene muchos distritos, se recorte en vez de empujar el cajetín
+     y tapar la fecha/escala de abajo. */
+  .caj-tabla { flex:1 1 auto; min-height:0; overflow:hidden; }
+  .tabla-dist { width:100%; border-collapse:collapse; font-size:calc(1.85mm * var(--k)); }
+  .tabla-dist th, .tabla-dist td { padding:calc(0.35mm * var(--k)) calc(1mm * var(--k));
+                                    text-align:left; line-height:1.25; }
+  .tabla-dist th { border-bottom:calc(0.25mm * var(--k)) solid #111; font-weight:700; }
+  .tabla-dist tr:nth-child(even) td { background:#f2f2ef; }
+  .tabla-dist td.num, .tabla-dist th.num { text-align:right; white-space:nowrap; }
   .caj-datos { font-size:calc(2.05mm * var(--k)); line-height:1.35; text-align:center;
                display:flex; flex-direction:column; gap:calc(1.8mm * var(--k)); flex:0 0 auto; }
   .caj-datos .fuentes { text-align:left; font-size:calc(1.85mm * var(--k)); }

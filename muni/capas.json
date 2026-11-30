@@ -405,7 +405,13 @@
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
           "filtrar_canton": true,
-          "filtro": { "campo": "descripcio", "valores": ["camino", "vereda"] },
+          "filtro": {
+            "campo": "descripcio",
+            "valores": [
+              "camino",
+              "vereda"
+            ]
+          },
           "nota": "vias_5000 trae TODA la red (nacional + cantonal + férrea + puentes) en el campo descripcio. Acá se filtra a la red cantonal/municipal (camino, vereda); la red nacional va en su propia capa. Se pide directo (el SNIT sí manda CORS); antes iba por el proxy del Worker y el payload del cantón (~16 MB) lo tumbaba: por eso no se imprimía."
         },
         {
@@ -480,7 +486,14 @@
           "fuente": "IGN 1:5mil (SNIT) — clasificación nacional",
           "estado": "disponible",
           "filtrar_canton": true,
-          "filtro": { "campo": "descripcio", "valores": ["Red Nacional", "Autopista", "Carretera"] },
+          "filtro": {
+            "campo": "descripcio",
+            "valores": [
+              "Red Nacional",
+              "Autopista",
+              "Carretera"
+            ]
+          },
           "nota": "La jerarquía nacional sale del mismo vias_5000 que la red cantonal (campo descripcio), no del ArcGIS del MOPT: así ambas capas vienen de una sola fuente confiable y la misma descarga. Antes el MOPT iba por ArcGIS/proxy y a veces no cargaba."
         },
         {
@@ -489,7 +502,10 @@
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
           "filtrar_canton": true,
-          "filtro": { "campo": "descripcio", "patron": "puente" },
+          "filtro": {
+            "campo": "descripcio",
+            "patron": "puente"
+          },
           "como_punto": true,
           "nota": "Puentes del mismo vias_5000 (descripcio = Puentes). Vienen como tramitos de línea y se dibujan como PUNTO (centroide). Reemplaza al inventario de LANAMME (ArcGIS, poco confiable) por la misma descarga del SNIT que ya usa la red vial."
         },
@@ -499,7 +515,10 @@
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
           "filtrar_canton": true,
-          "filtro": { "campo": "descripcio", "patron": "f.*rrea" },
+          "filtro": {
+            "campo": "descripcio",
+            "patron": "f.*rrea"
+          },
           "nota": "Línea férrea del mismo vias_5000 (descripcio = Vía Férrea). Se filtra por patrón porque la fuente trae ese valor con acentos mal codificados."
         },
         {
@@ -647,7 +666,8 @@
           "estado": "disponible",
           "calculada": "distrital_inec",
           "campo": "territorio.densidad",
-          "nota": "Densidad (hab/km²) por distrito, unida a los límites distritales oficiales desde datos/inec_2022.json. Alimenta M2.1.01 Densidad de población."
+          "nota": "Densidad (hab/km²) por distrito, unida a los límites distritales oficiales desde datos/inec_2022.json. Alimenta M2.1.01 Densidad de población.",
+          "unidad": "hab/km²"
         },
         {
           "nombre": "Crecimiento de población por distrito",
@@ -655,7 +675,8 @@
           "estado": "disponible",
           "calculada": "distrital_inec",
           "campo": "territorio.tasa_crec_pob",
-          "nota": "Tasa de crecimiento poblacional intercensal por distrito (% anual), según INEC. Alimenta M2.1.02 Crecimiento y proyección de población por distrito."
+          "nota": "Tasa de crecimiento poblacional intercensal por distrito (% anual), según INEC. Alimenta M2.1.02 Crecimiento y proyección de población por distrito.",
+          "unidad": "% anual"
         },
         {
           "nombre": "Pobreza y vulnerabilidad social (NBI) por distrito",
@@ -663,7 +684,8 @@
           "estado": "disponible",
           "calculada": "distrital_inec",
           "campo": "nbi.pct_1mas_carencia",
-          "nota": "Porcentaje de hogares con al menos una Necesidad Básica Insatisfecha (NBI) por distrito. Proxy oficial del INEC para vulnerabilidad social; no es lo mismo que la línea de pobreza por ingreso. Alimenta M2.1.03 Pobreza y vulnerabilidad social."
+          "nota": "Porcentaje de hogares con al menos una Necesidad Básica Insatisfecha (NBI) por distrito. Proxy oficial del INEC para vulnerabilidad social; no es lo mismo que la línea de pobreza por ingreso. Alimenta M2.1.03 Pobreza y vulnerabilidad social.",
+          "unidad": "% hogares NBI"
         },
         {
           "nombre": "Déficit habitacional cualitativo por distrito",
@@ -671,7 +693,8 @@
           "estado": "disponible",
           "calculada": "distrital_inec",
           "campo": "_calc:deficit_pct",
-          "nota": "Déficit cualitativo de vivienda (viviendas con carencias de materiales/espacio/servicios) como % del total de viviendas del distrito. Es solo el déficit CUALITATIVO (no incluye el cuantitativo: unidades nuevas que faltan). Alimenta M2.1.06 Déficit de vivienda."
+          "nota": "Déficit cualitativo de vivienda (viviendas con carencias de materiales/espacio/servicios) como % del total de viviendas del distrito. Es solo el déficit CUALITATIVO (no incluye el cuantitativo: unidades nuevas que faltan). Alimenta M2.1.06 Déficit de vivienda.",
+          "unidad": "% viviendas"
         },
         {
           "nombre": "Asentamientos informales",
@@ -679,6 +702,14 @@
           "fuente": "Ministerio de Vivienda y Asentamientos Humanos (MIVAH) — capa pública GeoExplora+i",
           "estado": "disponible",
           "nota": "574 asentamientos informales identificados a nivel nacional (polígonos), unificando las bases MIVAH-DVAH-DDIS 2012, SIG-MIVAH, TECHO y FUPROVI sobre las UGM-INEC 2011. Trae nombre, cantón, distrito, población y viviendas estimadas. Alimenta M2.1.04 Asentamientos informales e irregulares."
+        },
+        {
+          "nombre": "Centros educativos públicos",
+          "archivo": "https://services1.arcgis.com/aWQmxJWy7lM2Qqmo/arcgis/rest/services/CE_Publicos_CR/FeatureServer/0",
+          "fuente": "Ministerio de Educación Pública (MEP) — GeoPortal SIGMEP",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "Centros educativos públicos activos (escuelas, colegios, CINDEA, CTP, etc.), con nombre, circuito, dirección regional y distrito. Alimenta M2.1.05 Facilidades comunales."
         }
       ]
     }

@@ -591,12 +591,14 @@
         {
           "numero": "8.1",
           "id": "soc_poblacion",
-          "nombre": "Población y equipamientos",
+          "nombre": "Facilidades comunales",
           "estado": "parcial",
-          "faltante": "datos de población (INEC); el equipamiento por ahora solo trae sedes de salud (CCSS), faltan centros educativos, deportivos, comunales, culturales y mercados",
-          "descripcion": "Distribución de población y equipamientos sociales. Manda M2.1.05 \"Servicios comunales\" (MAPRIOT 1.3.64): centros de salud, educativos, deportivos, comunales, etc.",
+          "faltante": "ya trae salud (CCSS + INEC) y educación (MEP); faltan instalaciones deportivas, comunales/culturales y mercados (sin fuente nacional identificada aún)",
+          "descripcion": "Equipamiento social y comunal del cantón. Manda M2.1.05 \"Facilidades comunales\" (MAPRIOT 1.3.64): EBAIS y otras sedes de salud, centros educativos públicos, áreas deportivas/comunales/culturales y mercados.",
           "insumos": [
-            "Sedes de salud"
+            "Sedes de salud",
+            "Centros de salud (INEC)",
+            "Centros educativos públicos"
           ]
         },
         {

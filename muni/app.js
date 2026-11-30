@@ -1950,6 +1950,7 @@
               <div class="caj-rot">Simbología</div>
               <div class="caj-leyenda" id="ley-${i}"></div>
             </div>
+            <div class="caj-tabla" id="tabla-${i}"></div>
             <div class="caj-datos">
               <div id="esc-${i}"><b>Escala numérica</b></div>
               ${profesional ? `<div>Profesional responsable:<br>${esc(profesional)}</div>` : ''}
@@ -2374,6 +2375,29 @@
       $(`ley-${i}`).innerHTML = leyenda.slice(0, 24).map(([etiqueta, capa]) =>
         `<div class="ley-item">${muestraHTML(capa, 'ley-color')}<em>${esc(etiqueta)}</em></div>`).join('');
 
+      // Tabla de valores por distrito: para los mapas "distrital_inec" (densidad, crecimiento,
+      // NBI, déficit), debajo de la simbología y arriba de "Fuentes" — el dato exacto detrás
+      // del color, no solo el tramo. Si el mapa no trae ninguna capa de ese tipo, el bloque
+      // queda vacío (no ocupa espacio: el contenedor no tiene borde ni título propio).
+      const tablaEl = $(`tabla-${i}`);
+      if (tablaEl) {
+        const capaTabla = capasFC.find(({ nombre }) => (capaPorNombre[nombre] || {}).calculada === 'distrital_inec');
+        if (capaTabla) {
+          const unidad = (capaPorNombre[capaTabla.nombre] || {}).unidad || '';
+          const filas = (capaTabla.fc.features || [])
+            .map((f) => ({ distrito: (f.properties || {})._distrito || '', valor: (f.properties || {}).valor }))
+            .filter((r) => r.distrito)
+            .sort((a, b) => a.distrito.localeCompare(b.distrito));
+          tablaEl.innerHTML = filas.length ? '<table class="tabla-dist"><thead><tr>' +
+            `<th>Distrito</th><th class="num">${esc(unidad)}</th></tr></thead><tbody>` +
+            filas.map((r) => `<tr><td>${esc(r.distrito)}</td><td class="num">` +
+              (Number.isFinite(r.valor) ? r.valor.toLocaleString('es-CR', { maximumFractionDigits: 1 }) : 's. d.') +
+              '</td></tr>').join('') + '</tbody></table>' : '';
+        } else {
+          tablaEl.innerHTML = '';
+        }
+      }
+
       // Recuadro de ubicación: el país en gris con el cantón en rojo.
       const ins = $(`ins-${i}`);
       if (cantonesTodos && ins) {
@@ -2494,6 +2518,7 @@
     'Cobertura implícita de agua (concesiones)': IC.agua,
     'Organismos comunitarios de agua (OCAS)': IC.agua,
     'Sedes de salud': IC.salud, 'Centros de salud (INEC)': IC.salud,
+    'Centros educativos públicos': IC.grad,
     'Densidad de población por distrito': IC.gente,
     'Crecimiento de población por distrito': IC.estadist,
     'Pobreza y vulnerabilidad social (NBI) por distrito': IC.balanza,
