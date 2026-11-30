@@ -617,24 +617,36 @@ MAPAS = [
      False, None, "Síntesis del componente"),
 
     # ---- Bloque 1 · Antropoaptitud
-    # M1.4.01 cambia de "Uso antrópico actual" (ant_uso_antropico) a "Uso actual del
-    # suelo": ant_uso_antropico queda sin código, como capa de apoyo.
-    ("M1.4.01", "Uso actual del suelo", 3, "atlas", None,
-     False, None,
+    # 2026-11-30: 8 capas propias en vez del antiguo M1.4.01 fusionado ("Uso actual del
+    # suelo" traía adentro desarrollo urbano, infraestructura y servicios, áreas de
+    # administración especial y ocupación futura, todo junto). Primero se abren los 8
+    # códigos; cuáles quedan con lámina real se decide después (varias no tienen todavía
+    # una capa 1 a 1 — "ant_uso_antropico" es un índice que MEZCLA uso + restricciones,
+    # no una clasificación simple de uso del suelo, así que no se reutiliza sin más).
+    ("M1.4.01", "Uso actual del suelo", 3, "atlas", None, False, None,
      "Residencial, comercial, industrial, mixto, agrícola, agroindustrial y usos "
-     "especiales. Incluye desarrollo urbano (áreas urbanizadas); infraestructura y "
-     "servicios (acueductos, plantas de tratamiento, líneas eléctricas, rellenos "
-     "sanitarios y otras infraestructuras); áreas de administración especial "
-     "(territorios con régimen especial de administración y protección); y "
-     "ocupación futura a corto plazo (0-3 años) y mediano plazo (3-10 años) — esto "
-     "último lo trabaja el equipo planificador en oficina, no el atlas."),
-    ("M1.4.02", "Patrimonio arqueológico e histórico", 3, "atlas", "patrimonio_arqueologico",
+     "especiales. Por definir si se arma de cero o se deriva del IFA de uso antrópico "
+     "(ant_uso_antropico), que hoy mezcla uso + restricciones."),
+    ("M1.4.02", "Desarrollo urbano", 3, "atlas", None, False, None,
+     "Áreas urbanizadas. Por definir si reutiliza la capa de uso urbano del Mapa Base "
+     "(M0.0.06) o necesita su propio criterio."),
+    ("M1.4.03", "Patrimonio arqueológico e histórico", 3, "atlas", "patrimonio_arqueologico",
      False, None,
      "Sitios del MNCR con área de influencia de 500 m. Sitios arqueológicos, "
      "históricos, científicos y culturales"),
-    ("M1.4.03", "Infraestructura vial.", 3, "atlas", "ant_vialidad",
+    ("M1.4.04", "Infraestructura vial", 3, "atlas", "ant_vialidad",
      False, None, "Red vial nacional y cantonal, jerarquía y conectividad."),
-    ("M1.4.04", "Paisaje y presión", 3, "atlas", "ant_paisajismo",
+    ("M1.4.05", "Infraestructura y servicios", 3, "atlas", None, False, None,
+     "Acueductos, plantas de tratamiento, líneas eléctricas, rellenos sanitarios y "
+     "otras infraestructuras. Por definir si reutiliza las capas de servicios públicos "
+     "(M2.2.08 a M2.2.10) o necesita las suyas."),
+    ("M1.4.06", "Áreas de administración especial", 3, "atlas", None, False, None,
+     "Territorios con régimen especial de administración y protección. Por definir si "
+     "reutiliza las Áreas Bajo Régimen Especial (M0.0.09) o necesita su propio criterio."),
+    ("M1.4.07", "Ocupación futura", 3, "equipo", None, False, None,
+     "Ocupación a corto plazo (0-3 años) y mediano plazo (3-10 años). Esto lo trabaja "
+     "el equipo planificador en oficina, no el atlas."),
+    ("M1.4.08", "Paisaje y presión", 3, "atlas", "ant_paisajismo",
      False, None,
      "Requiere cuencas visuales desde miradores. Unidades paisajísticas y "
      "valoración del potencial paisajístico."),
