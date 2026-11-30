@@ -1709,7 +1709,7 @@
    "correlativo": "03",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": "bio_biotopos",
+   "atlas": "bio_categorias_manejo",
    "guia_invu": false,
    "condicion": null,
    "observacion": "Áreas silvestres protegidas según su categoría legal: parques nacionales, reservas biológicas, refugios, zonas protectoras, etc.",

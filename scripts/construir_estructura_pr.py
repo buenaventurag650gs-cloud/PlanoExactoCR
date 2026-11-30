@@ -576,13 +576,17 @@ MAPAS = [
     # ---- Bloque 1 · Bioaptitud
     # Zonas de vida (antes M1.5.02, Cambio climático) y Cobertura vegetal (antes M0.0.07,
     # Mapa Base) se reubican aquí. "Categorías de manejo" y "Corredores biológicos y
-    # conectividad" se renombran y renumeran; bio_categorias_manejo (antes M1.2.03) queda
-    # sin código, como capa de apoyo. Se agrega M1.2.05 (hábitat de especies), nuevo.
+    # conectividad" se renombran y renumeran. Se agrega M1.2.05 (hábitat de especies), nuevo.
+    # 2026-11-30: M1.2.03 apuntaba a "bio_biotopos" (manglares/bosque ripario/humedales,
+    # un factor distinto); se corrige a "bio_categorias_manejo", que es la lámina real que
+    # sí corresponde a "Categorías de manejo" (Parque Nacional, Zona Protectora, etc.).
+    # bio_biotopos queda sin código, como capa de apoyo (misma convención que las demás
+    # láminas huérfanas del atlas).
     ("M1.2.01", "Zonas de vida (Holdridge)", 3, "atlas", "zonas_vida",
      False, None, "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Bioaptitud"),
     ("M1.2.02", "Cobertura vegetal", 3, "atlas", "uso_cobertura",
      True, None, "Pendiente: la cobertura MAF2020 fue retirada del servicio"),
-    ("M1.2.03", "Categorías de manejo", 3, "atlas", "bio_biotopos",
+    ("M1.2.03", "Categorías de manejo", 3, "atlas", "bio_categorias_manejo",
      False, None,
      "Áreas silvestres protegidas según su categoría legal: parques nacionales, "
      "reservas biológicas, refugios, zonas protectoras, etc."),
