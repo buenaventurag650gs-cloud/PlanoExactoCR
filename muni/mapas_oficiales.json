@@ -512,29 +512,6 @@
           ]
         },
         {
-          "numero": "6.17",
-          "id": "serv_electrica",
-          "nombre": "Red eléctrica",
-          "estado": "disponible",
-          "descripcion": "Tendido eléctrico y cobertura sobre relieve sombreado.",
-          "insumos": [
-            "Red eléctrica",
-            "Cobertura del tendido eléctrico (100 m)"
-          ]
-        },
-        {
-          "numero": "6.18",
-          "id": "serv_agua",
-          "nombre": "Abastecimiento de agua",
-          "estado": "disponible",
-          "descripcion": "ASADAS, tomas de agua y concesiones sobre relieve sombreado.",
-          "insumos": [
-            "ASADAS y abastecimiento de agua",
-            "Tomas de agua registradas",
-            "Cobertura implícita de agua (concesiones)"
-          ]
-        },
-        {
           "numero": "6.19",
           "id": "serv_salud",
           "nombre": "Sedes de salud",
@@ -547,16 +524,17 @@
         {
           "numero": "6.20",
           "id": "servicios",
-          "nombre": "Infraestructura y servicios unificado",
-          "estado": "disponible",
-          "descripcion": "Todas las capas de infraestructura juntas: red eléctrica, agua y salud sobre relieve sombreado.",
+          "nombre": "Servicios públicos",
+          "estado": "parcial",
+          "faltante": "sin saneamiento ni alcantarillado pluvial (sin fuente nacional georreferenciada); sin torres de telecomunicaciones (ARESEP solo regula postes/transformadores eléctricos, SUTEL no publica un inventario de torres, solo cobertura agregada)",
+          "descripcion": "Agua, energía y telecomunicaciones del cantón en un solo mapa: red y postes eléctricos, ASADAS, tomas y concesiones de agua. Mapa único para M2.2.08 (agua potable), M2.2.09 (saneamiento y pluvial) y M2.2.10 (energía y telecomunicaciones).",
           "insumos": [
             "Red eléctrica",
-            "ASADAS y abastecimiento de agua",
-            "Sedes de salud",
+            "Postes del tendido eléctrico",
             "Cobertura del tendido eléctrico (100 m)",
-            "Cobertura implícita de agua (concesiones)",
-            "Tomas de agua registradas"
+            "ASADAS y abastecimiento de agua",
+            "Tomas de agua registradas",
+            "Cobertura implícita de agua (concesiones)"
           ]
         }
       ]

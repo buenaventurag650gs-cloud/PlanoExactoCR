@@ -264,6 +264,13 @@
       "relleno": 0,
       "geom": "linea"
     },
+    "Postes del tendido eléctrico": {
+      "color": "#c98a1b",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.7,
+      "geom": "punto"
+    },
     "ASADAS y abastecimiento de agua": {
       "color": "#6a3d9a",
       "trazo": "solido",

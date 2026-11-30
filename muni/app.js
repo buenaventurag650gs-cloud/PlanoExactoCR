@@ -321,6 +321,17 @@
       }
       return { type: 'FeatureCollection', features };
     }
+    // Formato propio de postes.json: UN solo objeto con "ll": [[lon,lat], ...] —  son ~484 000
+    // puntos sin ningún atributo por poste (guardar propiedades repetidas para cada uno saldría
+    // carísimo en tamaño de archivo). Se distingue del caso de abajo (lista de REGISTROS, cada
+    // uno con su propio .ll) en que acá "ll" es la lista completa de coordenadas, no un par.
+    if (data && !Array.isArray(data) && Array.isArray(data.ll) && data.ll.length && Array.isArray(data.ll[0])) {
+      return {
+        type: 'FeatureCollection',
+        features: data.ll.map((xy) => ({ type: 'Feature', properties: {},
+                                          geometry: { type: 'Point', coordinates: [Number(xy[0]), Number(xy[1])] } }))
+      };
+    }
     let registros = Array.isArray(data) ? data : null;
     if (!registros && typeof data === 'object') {
       // Objetos tipo asadas.json: la lista vive bajo alguna clave ("asadas", "aprovech"...).
@@ -2523,7 +2534,8 @@
     'Inundaciones LiDAR (ZMT)': IC.inunda,
     'Geología': IC.geo, 'Geología general (Dirección de Agua)': IC.geo,
     'Capacidad de uso de la tierra': IC.suelo, 'Suelos de Costa Rica (tipo y orden)': IC.suelo,
-    'Red eléctrica': IC.rayo, 'Cobertura del tendido eléctrico (100 m)': IC.rayo,
+    'Red eléctrica': IC.rayo, 'Postes del tendido eléctrico': IC.rayo,
+    'Cobertura del tendido eléctrico (100 m)': IC.rayo,
     'Cobertura del tendido eléctrico (40 m)': IC.rayo,
     'ASADAS y abastecimiento de agua': IC.agua, 'Tomas de agua registradas': IC.agua,
     'Cobertura implícita de agua (concesiones)': IC.agua,

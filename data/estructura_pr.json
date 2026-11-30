@@ -2095,16 +2095,16 @@
   },
   {
    "codigo": "M2.2.08",
-   "nombre": "Servicios públicos: agua potable",
+   "nombre": "Servicios públicos",
    "bloque": "2",
    "componente": "2.2",
    "correlativo": "08",
    "etapa": 4,
    "resuelve": "atlas",
-   "atlas": "serv_agua",
+   "atlas": "servicios",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "ASADAS, concesiones y tomas registradas",
+   "observacion": "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con M2.2.09 y M2.2.10; lleva el título genérico porque es el primer código de los tres.",
    "sintesis": false
   },
   {
@@ -2114,11 +2114,11 @@
    "componente": "2.2",
    "correlativo": "09",
    "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "servicios",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "",
+   "observacion": "Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial; el mapa unificado (M2.2.08/M2.2.10) sale sin esta capa.",
    "sintesis": false
   },
   {
@@ -2129,10 +2129,10 @@
    "correlativo": "10",
    "etapa": 4,
    "resuelve": "atlas",
-   "atlas": "serv_electrica",
+   "atlas": "servicios",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Cobertura del tendido eléctrico derivada de ARESEP",
+   "observacion": "Red y postes eléctricos (ARESEP) y su cobertura. Sin torres de telecomunicaciones: ARESEP solo regula infraestructura eléctrica y SUTEL no publica un inventario georreferenciado de torres, solo cobertura de servicio agregada por operador. Mapa unificado con M2.2.08 y M2.2.09.",
    "sintesis": false
   },
   {

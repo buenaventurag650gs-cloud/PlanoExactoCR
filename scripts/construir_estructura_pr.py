@@ -644,15 +644,27 @@ MAPAS = [
     # "vialidad" no es un id del atlas (la lámina se llama base_vial): la referencia estaba
     # rota y este código no resolvía a ninguna lámina.
     ("M2.2.07", "Jerarquía vial", 4, "atlas", "base_vial", False, None, ""),
-    # Antes los dos compartían el "servicios" unificado (agua+electricidad+salud en un solo
-    # mapa); ya existe lámina propia de una sola capa para cada uno, así que cada código va
-    # a la suya.
-    ("M2.2.08", "Servicios públicos: agua potable", 4, "atlas", "serv_agua", True, None,
-     "ASADAS, concesiones y tomas registradas"),
-    ("M2.2.09", "Servicios públicos: saneamiento y pluvial", 4, "equipo", None, True, None,
-     ""),
-    ("M2.2.10", "Servicios públicos: energía y telecomunicaciones", 4, "atlas",
-     "serv_electrica", True, None, "Cobertura del tendido eléctrico derivada de ARESEP"),
+    # Los tres comparten una sola lámina ("servicios"): agua, energía y telecomunicaciones del
+    # cantón en un mismo mapa, como pidió el equipo para no repartir estos servicios en tres
+    # láminas sueltas. La lámina se rotula con el nombre del PRIMER código que la referencia
+    # (ver nombreMapa() en app.js), así que M2.2.08 lleva el título genérico "Servicios
+    # públicos" en vez de su nombre específico de agua potable. M2.2.09 (saneamiento/pluvial)
+    # va "atlas" igual que los otros dos, aunque hoy no aporta ninguna capa propia: no hay
+    # fuente nacional georreferenciada de alcantarillado sanitario ni pluvial, así que el mapa
+    # sale parcial y lo dice en su propio "faltante", no hace falta otro código que lo
+    # resuelva aparte.
+    ("M2.2.08", "Servicios públicos", 4, "atlas", "servicios", True, None,
+     "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con M2.2.09 y "
+     "M2.2.10; lleva el título genérico porque es el primer código de los tres."),
+    ("M2.2.09", "Servicios públicos: saneamiento y pluvial", 4, "atlas", "servicios", True, None,
+     "Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial; el mapa "
+     "unificado (M2.2.08/M2.2.10) sale sin esta capa."),
+    ("M2.2.10", "Servicios públicos: energía y telecomunicaciones", 4, "atlas", "servicios",
+     True, None,
+     "Red y postes eléctricos (ARESEP) y su cobertura. Sin torres de telecomunicaciones: "
+     "ARESEP solo regula infraestructura eléctrica y SUTEL no publica un inventario "
+     "georreferenciado de torres, solo cobertura de servicio agregada por operador. Mapa "
+     "unificado con M2.2.08 y M2.2.09."),
     ("M2.2.11", "Patrimonio urbano", 4, "equipo", None, False, None, ""),
     ("M2.2.12", "Áreas con potencial de renovación urbana", 4, "calibrador", None, True,
      None, "Alimenta el Reglamento de Renovación Urbana"),

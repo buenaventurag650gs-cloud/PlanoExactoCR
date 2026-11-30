@@ -386,6 +386,14 @@
           "estado": "disponible"
         },
         {
+          "nombre": "Postes del tendido eléctrico",
+          "archivo": "https://planoexactocr.com/data/postes.json",
+          "fuente": "ARESEP — Infraestructura vertical de energía eléctrica",
+          "estado": "disponible",
+          "formato": "puntos_ll_plano",
+          "nota": "~484 000 postes a nivel nacional (sin atributos individuales: la fuente no los trae). Es la ubicación real del tendido eléctrico/alumbrado público, más precisa que la mancha de cobertura. Pesa 8-9 MB: tarda en cargar."
+        },
+        {
           "nombre": "ASADAS y abastecimiento de agua",
           "archivo": "https://planoexactocr.com/data/asadas.json",
           "fuente": "AyA / ARESEP",
