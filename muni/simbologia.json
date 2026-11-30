@@ -323,11 +323,36 @@
       "geom": "poligono"
     },
     "Geología": {
-      "color": "#5d4037",
       "trazo": "solido",
-      "peso": 0.4,
-      "relleno": 0.45,
-      "geom": "poligono"
+      "peso": 0.3,
+      "relleno": 0.8,
+      "geom": "poligono",
+      "categorias": {
+        "campo": "KEY_",
+        "valores": {
+          "Qsed": "#fff2ae",
+          "Qvolc": "#ffd92f",
+          "QTvolc": "#f4a460",
+          "Tvolc": "#fc8d62",
+          "Tintru": "#e78ac3",
+          "TKsed": "#bf9b30",
+          "TJvolc": "#80cdc1",
+          "Kper": "#6b8e23",
+          "Water": "#67a9cf"
+        },
+        "etiquetas": {
+          "Qsed": "Cuaternario sedimentario",
+          "Qvolc": "Cuaternario volcánico",
+          "QTvolc": "Cuaternario-Terciario volcánico",
+          "Tvolc": "Terciario volcánico",
+          "Tintru": "Terciario intrusivo (plutónico)",
+          "TKsed": "Terciario-Cretácico sedimentario",
+          "TJvolc": "Terciario-Jurásico volcánico",
+          "Kper": "Cretácico (peridotita, complejo ultramáfico)",
+          "Water": "Cuerpo de agua"
+        },
+        "otro": "#9e9e9e"
+      }
     },
     "Sitios arqueológicos registrados": {
       "color": "#4a148c",

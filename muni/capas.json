@@ -321,7 +321,7 @@
           "fuente": "Tournon & Alvarado (1997), digitalizado ESRI Hub (belkis.ramirez)",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "Mapa 1:500.000; campos DESCRIPCION, EDAD, CLAVE; 4 regiones: volcánica, sedimentaria, metamórfica, plutónica"
+          "nota": "Mapa 1:500.000. El campo real es KEY_ (verificado en vivo), no DESCRIPCION/EDAD/CLAVE como decía antes esta nota. 9 unidades: Kper (Cretácico, peridotita/complejo ultramáfico), QTvolc, Qsed, Qvolc, TJvolc, TKsed, Tintru (intrusivo/plutónico), Tvolc, Water."
         },
         {
           "nombre": "Zona de restricción absoluta (SENARA)",

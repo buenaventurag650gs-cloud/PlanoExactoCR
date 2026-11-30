@@ -2151,9 +2151,13 @@
           if (est.categorias && est.categorias.campo) {
             // Una entrada de leyenda por categoría realmente presente en el cantón.
             const vistos = new Map();
+            // Si la categoría viene con un código críptico (p. ej. Geología: "Qvolc",
+            // "TKsed"), "etiquetas" en simbologia.json puede traducirlo a un nombre legible
+            // para la leyenda, sin tocar el dato ni el color (que siguen por el código real).
+            const traducciones = est.categorias.etiquetas || {};
             fc.features.forEach((f) => {
               const val = f.properties ? f.properties[est.categorias.campo] : null;
-              const etq = etiquetaCategoria(val);
+              const etq = traducciones[val] || etiquetaCategoria(val);
               if (!vistos.has(etq)) vistos.set(etq, colorCategoria(est.categorias, val));
             });
             [...vistos.entries()].sort((a, b) => a[0].localeCompare(b[0]))
@@ -3086,6 +3090,31 @@
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    /* Una lámina muy pesada (muchas capas nacionales juntas, como el Mapa base unificado)
+       puede hacer que el navegador "decodifique" el SVG sin avisar ningún error pero sin
+       dibujar nada adentro: el PNG sale en blanco y, como no hubo excepción, nadie se entera.
+       Se revisa una muestra de píxeles después de dibujar; si todo salió blanco puro, se
+       avisa en vez de dejar que se descargue una imagen vacía sin explicación. */
+    let todoBlanco = false;
+    try {
+      const paso = 37; // número primo: evita caer siempre en el mismo patrón de píxeles
+      const datos = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      todoBlanco = true;
+      for (let p = 0; p < datos.length; p += 4 * paso) {
+        if (datos[p] !== 255 || datos[p + 1] !== 255 || datos[p + 2] !== 255) {
+          todoBlanco = false;
+          break;
+        }
+      }
+    } catch (e) { /* getImageData puede fallar por CORS; si pasa, no se puede revisar */ }
+    if (todoBlanco) {
+      throw new Error(
+        'el mapa salió en blanco (probablemente por ser una lámina muy pesada para el ' +
+        'navegador); probá exportar esta lámina en PDF, que sí soporta mapas grandes'
+      );
+    }
+
     avance('Guardando el PNG…', '💾');
     await respirar();
     return canvas;
