@@ -598,6 +598,59 @@
           "insumos": [
             "Sedes de salud"
           ]
+        },
+        {
+          "numero": "8.2",
+          "id": "soc_densidad",
+          "nombre": "Densidad de población",
+          "estado": "disponible",
+          "descripcion": "Densidad de población por distrito (hab/km²), coloreada por rangos. Manda M2.1.01 Densidad de población.",
+          "insumos": [
+            "Densidad de población por distrito"
+          ]
+        },
+        {
+          "numero": "8.3",
+          "id": "soc_crecimiento",
+          "nombre": "Crecimiento y proyección de población por distrito",
+          "estado": "disponible",
+          "faltante": "Tasa intercensal INEC (no es una proyección a futuro independiente; el INEC no publica series de tiempo distritales adicionales).",
+          "descripcion": "Tasa de crecimiento poblacional por distrito (% anual), coloreada por rangos (pierde/estable/crece). Manda M2.1.02 Crecimiento y proyección de población por distrito.",
+          "insumos": [
+            "Crecimiento de población por distrito"
+          ]
+        },
+        {
+          "numero": "8.4",
+          "id": "soc_pobreza_nbi",
+          "nombre": "Pobreza y vulnerabilidad social",
+          "estado": "disponible",
+          "faltante": "Usa Necesidades Básicas Insatisfechas (NBI) del INEC como proxy oficial; no es la línea de pobreza por ingreso del INEC (esa no tiene geometría distrital pública).",
+          "descripcion": "Porcentaje de hogares con al menos una NBI por distrito, coloreado por rangos. Manda M2.1.03 Pobreza y vulnerabilidad social.",
+          "insumos": [
+            "Pobreza y vulnerabilidad social (NBI) por distrito"
+          ]
+        },
+        {
+          "numero": "8.5",
+          "id": "soc_asentamientos_informales",
+          "nombre": "Asentamientos informales e irregulares",
+          "estado": "disponible",
+          "descripcion": "Polígonos de asentamientos informales (MIVAH), con nombre, cantón, distrito y población/viviendas estimadas. Manda M2.1.04 Asentamientos informales e irregulares.",
+          "insumos": [
+            "Asentamientos informales"
+          ]
+        },
+        {
+          "numero": "8.6",
+          "id": "soc_deficit_vivienda",
+          "nombre": "Déficit de vivienda",
+          "estado": "disponible",
+          "faltante": "Es déficit CUALITATIVO (viviendas con carencias de materiales/espacio/servicios) por distrito; no incluye el déficit cuantitativo (unidades nuevas que faltan), que el INEC no publica con geometría distrital.",
+          "descripcion": "Déficit habitacional cualitativo por distrito (% de viviendas), coloreado por rangos. Manda M2.1.06 Déficit de vivienda.",
+          "insumos": [
+            "Déficit habitacional cualitativo por distrito"
+          ]
         }
       ]
     },

@@ -509,6 +509,49 @@
         },
         "otro": "#c9a0dc"
       }
+    },
+    "Densidad de población por distrito": {
+      "color": "#993404", "trazo": "solido", "peso": 0.3, "relleno": 0.8, "geom": "poligono",
+      "rangos": {
+        "campo": "valor",
+        "breaks": [0, 50, 150, 300, 600, 1000000],
+        "colores": ["#ffffcc", "#fed976", "#fd8d3c", "#e31a1c", "#800026"],
+        "etiquetas": ["Menos de 50 hab/km²", "50 a 150 hab/km²", "150 a 300 hab/km²", "300 a 600 hab/km²", "Más de 600 hab/km²"],
+        "otro": "#eeeeee"
+      }
+    },
+    "Crecimiento de población por distrito": {
+      "color": "#2166ac", "trazo": "solido", "peso": 0.3, "relleno": 0.8, "geom": "poligono",
+      "rangos": {
+        "campo": "valor",
+        "breaks": [-100, -1, 0, 1, 3, 100],
+        "colores": ["#b2182b", "#f4a582", "#f7f7f7", "#92c5de", "#2166ac"],
+        "etiquetas": ["Pierde población", "Casi sin cambio (baja)", "Estable", "Crece poco (0–1%)", "Crece rápido (más de 3%)"],
+        "otro": "#eeeeee"
+      }
+    },
+    "Pobreza y vulnerabilidad social (NBI) por distrito": {
+      "color": "#54278f", "trazo": "solido", "peso": 0.3, "relleno": 0.8, "geom": "poligono",
+      "rangos": {
+        "campo": "valor",
+        "breaks": [0, 10, 20, 30, 50, 100],
+        "colores": ["#f2f0f7", "#cbc9e2", "#9e9ac8", "#756bb1", "#54278f"],
+        "etiquetas": ["Menos de 10% de hogares con NBI", "10 a 20%", "20 a 30%", "30 a 50%", "Más de 50%"],
+        "otro": "#eeeeee"
+      }
+    },
+    "Déficit habitacional cualitativo por distrito": {
+      "color": "#006d2c", "trazo": "solido", "peso": 0.3, "relleno": 0.8, "geom": "poligono",
+      "rangos": {
+        "campo": "valor",
+        "breaks": [0, 5, 10, 15, 25, 100],
+        "colores": ["#edf8e9", "#bae4b3", "#74c476", "#31a354", "#006d2c"],
+        "etiquetas": ["Menos de 5% de viviendas", "5 a 10%", "10 a 15%", "15 a 25%", "Más de 25%"],
+        "otro": "#eeeeee"
+      }
+    },
+    "Asentamientos informales": {
+      "color": "#b30000", "trazo": "solido", "peso": 0.5, "relleno": 0.55, "geom": "poligono"
     }
   }
 }

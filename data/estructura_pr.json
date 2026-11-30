@@ -1904,11 +1904,11 @@
    "componente": "2.1",
    "correlativo": "01",
    "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "soc_densidad",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Requiere INEC",
+   "observacion": "",
    "sintesis": false
   },
   {
@@ -1918,11 +1918,11 @@
    "componente": "2.1",
    "correlativo": "02",
    "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "soc_crecimiento",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Requiere INEC 2011 y el censo más reciente",
+   "observacion": "Es la tasa de crecimiento intercensal del INEC por distrito (no una proyección futura independiente: el INEC no publica series de tiempo distritales adicionales).",
    "sintesis": false
   },
   {
@@ -1932,11 +1932,11 @@
    "componente": "2.1",
    "correlativo": "03",
    "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "soc_pobreza_nbi",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Requiere INEC",
+   "observacion": "Usa Necesidades Básicas Insatisfechas (NBI) del INEC como proxy oficial; no es la línea de pobreza por ingreso (esa no tiene geometría distrital pública).",
    "sintesis": false
   },
   {
@@ -1946,11 +1946,11 @@
    "componente": "2.1",
    "correlativo": "04",
    "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "soc_asentamientos_informales",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "",
+   "observacion": "Fuente: MIVAH (574 asentamientos identificados a nivel nacional, capa pública GeoExplora+i).",
    "sintesis": false
   },
   {
@@ -1974,11 +1974,11 @@
    "componente": "2.1",
    "correlativo": "06",
    "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "soc_deficit_vivienda",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Requiere INEC",
+   "observacion": "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el déficit cuantitativo (unidades nuevas que faltan), que el INEC no publica con geometría distrital.",
    "sintesis": false
   },
   {

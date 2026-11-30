@@ -39,7 +39,9 @@
     // Copernicus DEM GLO-30 (el bucket no manda cabeceras CORS).
     'copernicus-dem-30m.s3.amazonaws.com',
     // CTP: paradas de autobús (servicio JSON propio del visor, sin CORS).
-    'visortp.ctp.go.cr'
+    'visortp.ctp.go.cr',
+    // MIVAH: ArcGIS Server propio (no es *.arcgis.com) — asentamientos informales.
+    'sig.mivah.go.cr'
   ]);
   // Los servicios de ArcGIS (los de ArcGIS Hub y de varias instituciones) también van por
   // el proxy: son muchos subdominios (services1, services3, services7…), así que se
@@ -142,6 +144,26 @@
     const up = v.toUpperCase();
     for (const kk in cat.valores) if (kk.toUpperCase() === up) return cat.valores[kk];
     return cat.otro || '#d9d9d9';
+  }
+  // Color de un rango (simbología coroplética: mapas estadísticos como densidad de población,
+  // crecimiento, NBI, déficit de vivienda). `r.breaks` son los N+1 cortes de los N colores de
+  // `r.colores` (el tramo i va de breaks[i] a breaks[i+1], cerrado a la izquierda); el valor
+  // igual al último corte cae en el último color. Sin dato numérico o fuera de rango: `r.otro`.
+  function colorRango(r, valor) {
+    if (!r || !Array.isArray(r.breaks) || !Array.isArray(r.colores)) return (r && r.otro) || '#d9d9d9';
+    const v = Number(valor);
+    if (!Number.isFinite(v)) return r.otro || '#d9d9d9';
+    for (let i = 0; i < r.colores.length; i++) {
+      if (v >= r.breaks[i] && v < r.breaks[i + 1]) return r.colores[i];
+    }
+    if (v === r.breaks[r.breaks.length - 1]) return r.colores[r.colores.length - 1];
+    return r.otro || '#d9d9d9';
+  }
+  // Índice del tramo (0..N-1) al que cae un valor, para armar la leyenda en orden fijo
+  // (no alfabético, como las categorías: acá el orden de los tramos importa).
+  function indiceRango(r, valor) {
+    const col = colorRango(r, valor);
+    return (r.colores || []).indexOf(col);
   }
   // Etiqueta legible de una categoría (los campos oficiales suelen venir EN MAYÚSCULAS).
   function etiquetaCategoria(valor) {
@@ -346,6 +368,16 @@
   async function obtenerDatos(nombre) {
     if (datosCapa.has(nombre)) return datosCapa.get(nombre);
     const c = capaPorNombre[nombre];
+    // Capas "distrital_inec": no tienen archivo propio. Su geometría es la de "Límites
+    // distritales" (ya se baja para el mapa base) y su valor sale de datos/inec_2022.json
+    // (muni/datos/inec_2022.json), unido por cantón+distrito. Así se arman los mapas
+    // estadísticos del Eje Social (densidad, crecimiento, NBI, déficit) sin inventar una fuente
+    // geográfica nueva: la geometría oficial ya está, lo único que faltaba era el dato.
+    if (c && c.calculada === 'distrital_inec') {
+      const fc = await distritalInecFC(c);
+      datosCapa.set(nombre, fc);
+      return fc;
+    }
     const archivo = archivoDeCapa(c);
     let fc = null;
     if (c && archivo && !String(archivo).startsWith('api:')) {
@@ -1234,6 +1266,30 @@
       }
       return sc;
     }
+    // Simbología de rangos (coroplético): mapas estadísticos por distrito (densidad, crecimiento,
+    // NBI, déficit de vivienda). Igual mecánica que categorías —agrupar por color y un path por
+    // grupo— pero el color sale de un valor numérico binado en tramos, no de un valor exacto.
+    if (e.rangos && e.rangos.campo) {
+      const campo = e.rangos.campo;
+      const grupos = new Map();
+      (fc.features || []).forEach((f) => {
+        const p = partesDe(f.geometry);
+        if (!p.anillos.length) return;
+        const col = colorRango(e.rangos, f.properties ? f.properties[campo] : null);
+        if (!grupos.has(col)) grupos.set(col, []);
+        grupos.get(col).push(...p.anillos);
+      });
+      const borde = Math.max(peso * 0.5, 0.04);
+      let sc = '';
+      // Borde blanco (no del color del relleno): en un coroplético el borde de categorías
+      // sirve para separar distritos vecinos del mismo tramo, no para resaltar el tramo.
+      for (const [col, anillos] of grupos) {
+        sc += `<path d="${dDe(anillos, px, true)}" fill="${col}" fill-opacity="${e.relleno || 0.8}"` +
+              ` fill-rule="nonzero" stroke="#ffffff" stroke-width="${borde}"` +
+              ` vector-effect="non-scaling-stroke" stroke-linejoin="miter"/>`;
+      }
+      return sc;
+    }
     const anillos = [], lineas = [], puntos = [];
     (fc.features || []).forEach((f) => {
       const p = partesDe(f.geometry);
@@ -1701,6 +1757,42 @@
     const ids = [];
     if (!mapasAdHoc) {
       catalogo.instituciones.forEach((inst) => inst.mapas.forEach((m) => { if (pedidos.has(m.id)) ids.push(m.id); }));
+      // El atlas SIEMPRE debe abrir con "0.0 · Mapa Base" (M0.0.xx), como manda el MAPRIOT,
+      // aunque el catálogo interno (mapas_oficiales.json) agrupe las láminas por factor IFA
+      // (Geoaptitud, Bioaptitud...) y no por el índice maestro. Reordenamos `ids` según el
+      // código M del índice maestro (data/estructura_pr.json) cuando está disponible; si no
+      // se pudo cargar, se deja el orden del catálogo interno tal cual (como antes).
+      if (estructura && Array.isArray(estructura.mapas)) {
+        const codigoPorAtlasId = {};
+        estructura.mapas.forEach((mp) => {
+          if (!mp.atlas) return;
+          if (!codigoPorAtlasId[mp.atlas] || mp.codigo < codigoPorAtlasId[mp.atlas]) {
+            codigoPorAtlasId[mp.atlas] = mp.codigo;
+          }
+        });
+        const partesCodigo = (cod) => String(cod).replace(/^M/, '').split('.')
+          .map((p) => (/^\d+$/.test(p) ? Number(p) : p));
+        const compararCodigos = (a, b) => {
+          const pa = partesCodigo(a), pb = partesCodigo(b);
+          for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+            const x = pa[i], y = pb[i];
+            if (x === y) continue;
+            if (x === undefined) return -1;
+            if (y === undefined) return 1;
+            if (typeof x === 'number' && typeof y === 'number') return x - y;
+            return String(x).localeCompare(String(y));
+          }
+          return 0;
+        };
+        const orden = new Map(ids.map((id, i) => [id, i])); // posición original = desempate
+        ids.sort((a, b) => {
+          const ca = codigoPorAtlasId[a], cb = codigoPorAtlasId[b];
+          if (ca && cb) return compararCodigos(ca, cb);
+          if (ca && !cb) return -1;   // sin código conocido: al final, tras los del índice
+          if (!ca && cb) return 1;
+          return orden.get(a) - orden.get(b);
+        });
+      }
     }
 
     // Borde del cantón preciso (DTA 1:5mil) para el dibujo y la máscara; si el servicio no
@@ -1982,6 +2074,21 @@
             });
             [...vistos.entries()].sort((a, b) => a[0].localeCompare(b[0]))
               .forEach(([etq, col]) => leyenda.push([etq, { __color: col, geom: 'poligono' }]));
+          } else if (est.rangos && est.rangos.campo) {
+            // Rangos: orden fijo (de menor a mayor), no alfabético, y solo los tramos que
+            // de verdad aparecen entre los distritos del cantón.
+            const campo = est.rangos.campo;
+            const colores = est.rangos.colores || [];
+            const etiquetas = est.rangos.etiquetas || [];
+            const presentes = new Set();
+            fc.features.forEach((f) => {
+              const idx = indiceRango(est.rangos, f.properties ? f.properties[campo] : null);
+              if (idx >= 0) presentes.add(idx);
+            });
+            colores.forEach((col, idx) => {
+              if (!presentes.has(idx)) return;
+              leyenda.push([etiquetas[idx] || col, { __color: col, geom: 'poligono' }]);
+            });
           } else {
             leyenda.push([nombre, nombre]);
           }
@@ -2352,6 +2459,11 @@
     'Cobertura implícita de agua (concesiones)': IC.agua,
     'Organismos comunitarios de agua (OCAS)': IC.agua,
     'Sedes de salud': IC.salud, 'Centros de salud (INEC)': IC.salud,
+    'Densidad de población por distrito': IC.gente,
+    'Crecimiento de población por distrito': IC.estadist,
+    'Pobreza y vulnerabilidad social (NBI) por distrito': IC.balanza,
+    'Déficit habitacional cualitativo por distrito': IC.edif,
+    'Asentamientos informales': IC.urbano,
     'Sitios arqueológicos registrados': IC.arq,
     'Siniestralidad vial 2021–2025': IC.peligro, 'Estaciones de conteo vehicular (TPD)': IC.via,
     'Inventario de puentes (Red Vial Nacional)': IC.puente,
@@ -2912,6 +3024,63 @@
   let datosCCSSPirError = false;
   const siInecVisible = () => { if ($('datosInec') && !$('datosInec').hidden) construirDatosInec(); };
   fetch('datos/inec_2022.json').then(r => r.json()).then(d => { datosInec = d; siInecVisible(); }).catch(() => {});
+
+  // ---------- capas "distrital_inec": distritos + datos/inec_2022.json, unidos ----------
+  // `c.campo` es la ruta dentro de cada registro distrital (p. ej. "territorio.densidad"), o
+  // "_calc:<nombre>" para un valor derivado que no está directo en el JSON (ver CALC_DISTRITAL).
+  // El resultado queda en la propiedad "valor" de cada feature —eso es lo que lee simbologia.json
+  // en "rangos.campo"—, junto con "_distrito"/"_canton" para depurar si algo no calzó.
+  const CALC_DISTRITAL = {
+    // Déficit cualitativo de vivienda como % de las viviendas del distrito (no como conteo
+    // bruto, que solo reflejaría el tamaño del distrito): deficit.deficit_cualitativo /
+    // vivienda.viv_total * 100. Es déficit CUALITATIVO (vivienda que existe pero con carencias
+    // de materiales/espacio/servicios) — no el déficit cuantitativo (unidades que faltan).
+    deficit_pct: (r) => {
+      const def = (r.deficit || {}).deficit_cualitativo;
+      const viv = (r.vivienda || {}).viv_total;
+      if (!Number.isFinite(def) || !Number.isFinite(viv) || viv <= 0) return null;
+      return (def / viv) * 100;
+    }
+  };
+  function valorDistrital(reg, campo) {
+    if (!reg) return null;
+    if (String(campo).startsWith('_calc:')) {
+      const fn = CALC_DISTRITAL[campo.slice('_calc:'.length)];
+      return fn ? fn(reg) : null;
+    }
+    return campo.split('.').reduce((o, k) => (o == null ? null : o[k]), reg);
+  }
+  async function distritalInecFC(c) {
+    const fcDist = await obtenerDatos('Límites distritales');
+    if (!fcDist || !fcDist.features || !fcDist.features.length) return null;
+    if (!datosInec || !datosInec.registros) {
+      // Puede que la pestaña de Datos INEC todavía no haya terminado de bajar su archivo
+      // (se pide siempre al cargar la página, pero por red puede tardar); se espera un rato
+      // antes de rendirse, para no dejar la lámina sin dato solo por una carrera de tiempos.
+      await Promise.race([
+        new Promise((r) => { const iv = setInterval(() => { if (datosInec) { clearInterval(iv); r(); } }, 150); }),
+        new Promise((r) => setTimeout(r, 5000))
+      ]);
+      if (!datosInec || !datosInec.registros) return null;
+    }
+    const porDistrito = new Map();
+    datosInec.registros.forEach((r) => {
+      if (r.nivel !== 'distrito') return;
+      porDistrito.set(normNom(r.canton) + '|' + normNom(r.distrito), r);
+    });
+    const features = fcDist.features.map((f) => {
+      const p = f.properties || {};
+      const canton = p['CANTÓN'] || (cantonSel && cantonSel.properties && cantonSel.properties.k) || '';
+      const distrito = p['DISTRITO'] || '';
+      const reg = porDistrito.get(normNom(canton) + '|' + normNom(distrito));
+      const valor = valorDistrital(reg, c.campo);
+      return {
+        type: 'Feature', geometry: f.geometry,
+        properties: Object.assign({}, p, { valor, _distrito: distrito, _canton: canton })
+      };
+    });
+    return { type: 'FeatureCollection', features };
+  }
   fetch('datos/ccss_pob_serie.json').then(r => r.json()).then(d => { datosCCSS = d; siInecVisible(); }).catch(() => {});
   function cargarPiramidesCCSS() {
     datosCCSSPirError = false;

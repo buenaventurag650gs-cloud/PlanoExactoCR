@@ -637,6 +637,50 @@
           "nota": "Las 5 unidades en que la Dirección de Agua divide el país."
         }
       ]
+    },
+    {
+      "eje": "Diagnóstico social",
+      "capas": [
+        {
+          "nombre": "Densidad de población por distrito",
+          "fuente": "INEC - Estimaciones y Proyecciones de Población 2022 (distrital)",
+          "estado": "disponible",
+          "calculada": "distrital_inec",
+          "campo": "territorio.densidad",
+          "nota": "Densidad (hab/km²) por distrito, unida a los límites distritales oficiales desde datos/inec_2022.json. Alimenta M2.1.01 Densidad de población."
+        },
+        {
+          "nombre": "Crecimiento de población por distrito",
+          "fuente": "INEC - Estimaciones y Proyecciones de Población 2022 (distrital)",
+          "estado": "disponible",
+          "calculada": "distrital_inec",
+          "campo": "territorio.tasa_crec_pob",
+          "nota": "Tasa de crecimiento poblacional intercensal por distrito (% anual), según INEC. Alimenta M2.1.02 Crecimiento y proyección de población por distrito."
+        },
+        {
+          "nombre": "Pobreza y vulnerabilidad social (NBI) por distrito",
+          "fuente": "INEC - Estimaciones y Proyecciones de Población 2022 (distrital)",
+          "estado": "disponible",
+          "calculada": "distrital_inec",
+          "campo": "nbi.pct_1mas_carencia",
+          "nota": "Porcentaje de hogares con al menos una Necesidad Básica Insatisfecha (NBI) por distrito. Proxy oficial del INEC para vulnerabilidad social; no es lo mismo que la línea de pobreza por ingreso. Alimenta M2.1.03 Pobreza y vulnerabilidad social."
+        },
+        {
+          "nombre": "Déficit habitacional cualitativo por distrito",
+          "fuente": "INEC - Estimaciones y Proyecciones de Población 2022 (distrital)",
+          "estado": "disponible",
+          "calculada": "distrital_inec",
+          "campo": "_calc:deficit_pct",
+          "nota": "Déficit cualitativo de vivienda (viviendas con carencias de materiales/espacio/servicios) como % del total de viviendas del distrito. Es solo el déficit CUALITATIVO (no incluye el cuantitativo: unidades nuevas que faltan). Alimenta M2.1.06 Déficit de vivienda."
+        },
+        {
+          "nombre": "Asentamientos informales",
+          "archivo": "https://sig.mivah.go.cr/server/rest/services/geoservice_diot/Geoservicio_Asentamientos_Informales_MIVAH/FeatureServer/0/query?where=1%3D1&outFields=nom_ai,nom_cant,nom_dist,pop_est,num_viviendas,num_hogares&outSR=4326&f=geojson",
+          "fuente": "Ministerio de Vivienda y Asentamientos Humanos (MIVAH) — capa pública GeoExplora+i",
+          "estado": "disponible",
+          "nota": "574 asentamientos informales identificados a nivel nacional (polígonos), unificando las bases MIVAH-DVAH-DDIS 2012, SIG-MIVAH, TECHO y FUPROVI sobre las UGM-INEC 2011. Trae nombre, cantón, distrito, población y viviendas estimadas. Alimenta M2.1.04 Asentamientos informales e irregulares."
+        }
+      ]
     }
   ]
 }

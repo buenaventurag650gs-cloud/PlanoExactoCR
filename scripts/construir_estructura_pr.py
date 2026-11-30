@@ -603,15 +603,21 @@ MAPAS = [
      "AAA; el calibrador ya calcula agua, saneamiento y densidad por zona"),
 
     # ---- Bloque 2 · Eje social
-    ("M2.1.01", "Densidad de población", 4, "equipo", None, False, None, "Requiere INEC"),
-    ("M2.1.02", "Crecimiento y proyección de población por distrito", 4, "equipo", None,
-     False, None, "Requiere INEC 2011 y el censo más reciente"),
-    ("M2.1.03", "Pobreza y vulnerabilidad social", 4, "equipo", None, False, None,
-     "Requiere INEC"),
-    ("M2.1.04", "Asentamientos informales e irregulares", 4, "equipo", None, True, None,
-     ""),
+    ("M2.1.01", "Densidad de población", 4, "atlas", "soc_densidad", False, None, ""),
+    ("M2.1.02", "Crecimiento y proyección de población por distrito", 4, "atlas",
+     "soc_crecimiento", False, None,
+     "Es la tasa de crecimiento intercensal del INEC por distrito (no una proyección futura "
+     "independiente: el INEC no publica series de tiempo distritales adicionales)."),
+    ("M2.1.03", "Pobreza y vulnerabilidad social", 4, "atlas", "soc_pobreza_nbi", False, None,
+     "Usa Necesidades Básicas Insatisfechas (NBI) del INEC como proxy oficial; no es la línea "
+     "de pobreza por ingreso (esa no tiene geometría distrital pública)."),
+    ("M2.1.04", "Asentamientos informales e irregulares", 4, "atlas",
+     "soc_asentamientos_informales", True, None,
+     "Fuente: MIVAH (574 asentamientos identificados a nivel nacional, capa pública GeoExplora+i)."),
     ("M2.1.05", "Servicios comunales", 4, "atlas", "soc_poblacion", True, None, ""),
-    ("M2.1.06", "Déficit de vivienda", 4, "equipo", None, False, None, "Requiere INEC"),
+    ("M2.1.06", "Déficit de vivienda", 4, "atlas", "soc_deficit_vivienda", False, None,
+     "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el déficit "
+     "cuantitativo (unidades nuevas que faltan), que el INEC no publica con geometría distrital."),
     ("M2.1.90", "Resultados del eje social", 4, "equipo", None, False, None,
      "Síntesis del componente"),
 

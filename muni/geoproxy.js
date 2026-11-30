@@ -41,6 +41,8 @@ const HOSTS_PERMITIDOS = new Set([
   "copernicus-dem-30m.s3.amazonaws.com",
   // CTP — Visor de Transporte Público: paradas de autobús (servicio JSON propio, sin CORS).
   "visortp.ctp.go.cr",
+  // MIVAH — ArcGIS Server propio (no es *.arcgis.com): capa de asentamientos informales.
+  "sig.mivah.go.cr",
 ]);
 
 const CORS = {
