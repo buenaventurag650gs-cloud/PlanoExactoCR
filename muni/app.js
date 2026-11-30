@@ -2073,6 +2073,7 @@
       const esCurvas = m.id === 'base_curvas';
       const esHidrica = m.id === 'base_hidrica';
       const esCatastro = m.id === 'base_catastro';
+      const esAreasProtegidas = m.id === 'base_areas_protegidas';
       if (prog) {
         prog.paso(esLocalizacion ? 'Cargando imagen satelital…' : 'Cargando relieve sombreado…', '🏔️');
         prog.porcentaje(15); await new Promise(r => setTimeout(r, 30));
@@ -2126,7 +2127,7 @@
       const fuentes = new Set();
       // Se guardan aparte, para poder rotular distritos (M0.0.02) y ríos (M0.0.04) una vez
       // que el resto de las capas ya se dibujó.
-      let fcDistritos = null, fcHidrica = null;
+      let fcDistritos = null, fcHidrica = null, fcAreasProtegidas = null;
       // Se guardan las capas dibujadas (nombre + datos) para poder re-dibujarlas en el recuadro
       // de detalle con su propia proyección (zoom), en vez de un recuadro que solo mostraba el
       // borde del cantón. Así el zoom trae exactamente las mismas capas que el mapa.
@@ -2142,6 +2143,7 @@
         const fc = await obtenerDatos(nombre);
         if (nombre === 'Límites distritales') fcDistritos = fc;
         if (nombre === 'Red hídrica') fcHidrica = fc;
+        if (nombre === 'Áreas silvestres protegidas') fcAreasProtegidas = fc;
         if (fc && fc.features && fc.features.length) {
           capasFC.push({ nombre, fc });
           capasSVG += capaSVG(nombre, fc, px, k);
@@ -2351,6 +2353,23 @@
             rotulos += rotulosDe(delCanton, ['nombre'], 'rot-hidrica', px, UV, H);
           }
         } catch (e) { /* sin nombres de ríos, la geometría igual se dibuja */ }
+      }
+      // Nombres de las ASP (M0.0.09): el campo real es nombre_asp (SINAC, areas_silvestres_
+      // protegidas); siglas_cat (PN, RNVS, AMM...) se agrega entre paréntesis porque varias
+      // zonas distintas comparten nombre (p. ej. "Barra del Colorado" es a la vez un Área
+      // Marina de Manejo y un Refugio Nacional de Vida Silvestre, cada una con su polígono).
+      if (esAreasProtegidas && fcAreasProtegidas) {
+        const conEtiqueta = {
+          type: 'FeatureCollection',
+          features: (fcAreasProtegidas.features || []).map((f) => {
+            const p = f.properties || {};
+            const nom = p.nombre_asp || p.NOMBRE_ASP;
+            if (!nom) return null;
+            const sigla = p.siglas_cat ? ` (${p.siglas_cat})` : '';
+            return { type: 'Feature', geometry: f.geometry, properties: { nombre_etq: `${nom}${sigla}` } };
+          }).filter(Boolean)
+        };
+        rotulos += rotulosDe(conEtiqueta, ['nombre_etq'], 'rot-asp', px, UV, H);
       }
 
       // Barra de escala: el largo "redondo" en km, medido sobre el ancho real del mapa.
