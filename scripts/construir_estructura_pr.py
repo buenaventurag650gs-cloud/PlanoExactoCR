@@ -515,20 +515,61 @@ MAPAS = [
      False, None, "Síntesis del bloque"),
 
     # ---- Bloque 1 · Geoaptitud
-    # Los antiguos M1.1.01 a M1.1.10 (un código por factor/amenaza) se retiran del
-    # índice: el manual los agrupa como insumos de la síntesis, no como mapas propios.
-    # Sus láminas reales (geo_litopetrofisico, geo_geodinamica, geo_estabilidad,
-    # geo_hidrogeologico, amenaza_fallas, amenaza_inundacion) siguen existiendo en el
-    # atlas como capas de apoyo sin código M, igual que "Pendientes" o "Factor
-    # amenazas naturales". El detalle de los 15 factores queda documentado abajo.
-    ("M1.1.90", "IFA Geoaptitud", 3, "atlas", "geo_integrado",
-     False, None,
-     "Síntesis del componente. Factores que integra — geodinámico externo: "
-     "geología, geomorfología, densidad de drenaje, erosión activa, sedimentación "
-     "activa; recurso hídrico: vulnerabilidad de acuíferos, recarga acuífera, "
-     "protección de ríos y quebradas, protección de nacientes, radios operativos de "
-     "pozos; amenazas naturales: sismicidad local, movimientos en masa, amenaza "
-     "volcánica, tsunamis, inundación."),
+    # 15 factores en 3 grupos (confirmado por el usuario 2026-11-30), cada uno con su
+    # propio código por coherencia con el resto del índice. Donde dos o más factores
+    # comparten una sola lámina real del atlas (geodinámica externa; sismicidad/fallas),
+    # se rotulan igual que "Servicios públicos" (M2.2.08-10): con el nombre genérico del
+    # primer código.
+    #
+    # Geodinámico externo
+    ("M1.1.01", "Geología", 3, "atlas", "geo_litopetrofisico", False, None,
+     "Litología, estratigrafía y estructuras geológicas. Falta la geología de la DGM"),
+    # Geomorfología, densidad de drenaje, erosión y sedimentación activa comparten una
+    # sola lámina real ("Factor geodinámica externa"): el atlas no las separa todavía.
+    ("M1.1.02", "Geodinámica externa", 3, "atlas", "geo_geodinamica", False, None,
+     "Unidades geomorfológicas y procesos geodinámicos; integra densidad de drenaje, "
+     "erosión y sedimentación activa (M1.1.03 a M1.1.05) en una sola lámina"),
+    ("M1.1.03", "Densidad de drenaje", 3, "atlas", "geo_geodinamica", False, None,
+     "Densidad de la red de drenaje (km/km²); mapa unificado con M1.1.02"),
+    ("M1.1.04", "Erosión activa", 3, "atlas", "geo_geodinamica", False, None,
+     "Erosión laminar, cárcavas, grietas, cicatrices, surcos y otros procesos; mapa "
+     "unificado con M1.1.02"),
+    ("M1.1.05", "Sedimentación activa", 3, "atlas", "geo_geodinamica", False, None,
+     "Conos de talus, abanicos aluviales, deltas y barras de sedimentación; mapa "
+     "unificado con M1.1.02"),
+    # Recurso hídrico
+    ("M1.1.06", "Vulnerabilidad de acuíferos", 3, "atlas", "geo_hidrogeologico", False,
+     None, "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; "
+     "requiere criterio SENARA"),
+    ("M1.1.07", "Recarga acuífera", 3, "equipo", None, False, None,
+     "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de "
+     "Schosinsky (2006), con pruebas de infiltración"),
+    ("M1.1.08", "Protección de ríos y quebradas", 3, "atlas", None, False, None,
+     "Áreas de protección legal (Ley Forestal art. 33). Capa dinámica: falta calcular "
+     "el retiro sobre la hidrografía (base_hidrica)"),
+    ("M1.1.09", "Protección de nacientes", 3, "atlas", None, False, None,
+     "Áreas de protección legal. Capa dinámica: requiere el inventario de nacientes "
+     "(AyA/SENARA) para calcular el radio de protección"),
+    ("M1.1.10", "Radios operativos de pozos", 3, "atlas", None, False, None,
+     "Áreas de influencia de pozos. Capa dinámica: requiere el registro de pozos "
+     "(SENARA)"),
+    # Amenazas naturales
+    ("M1.1.11", "Sismicidad local", 3, "atlas", "amenaza_fallas", False, None,
+     "Densidad sísmica (sismos/km²); solo fallas del cuaternario (IGN) como proxy, la "
+     "sismicidad real (RSN/UCR) no está disponible en WFS público"),
+    ("M1.1.12", "Movimientos en masa", 3, "atlas", "geo_estabilidad", False, None,
+     "Susceptibilidad a deslizamientos y procesos de remoción en masa. Mora-Vahrson; "
+     "requiere DEM y lluvia"),
+    ("M1.1.13", "Amenaza volcánica", 3, "equipo", None, False, "si aplica",
+     "Áreas potencialmente afectadas por actividad volcánica (OVSICORI/UNA); no "
+     "disponible en WFS público al 2026-11"),
+    ("M1.1.14", "Tsunamis", 3, "equipo", None, False, "si aplica",
+     "Potencial afectación en zonas costeras; requiere línea de costa multitemporal y "
+     "cotas SINAMOT"),
+    ("M1.1.15", "Inundación", 3, "atlas", "amenaza_inundacion", False, None,
+     "Áreas susceptibles a inundación"),
+    ("M1.1.90", "IFA Geoaptitud", 3, "atlas", "geo_integrado", False, None,
+     "Síntesis del componente; integra los 15 factores anteriores (M1.1.01 a M1.1.15)"),
 
     # ---- Bloque 1 · Bioaptitud
     # Zonas de vida (antes M1.5.02, Cambio climático) y Cobertura vegetal (antes M0.0.07,
