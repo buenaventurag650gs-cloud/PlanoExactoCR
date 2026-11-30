@@ -1367,7 +1367,7 @@
   },
   {
    "codigo": "M0.0.06",
-   "nombre": "áreas urbanas (base)",
+   "nombre": "Desarrollo urbano",
    "bloque": "0",
    "componente": "0.0",
    "correlativo": "06",
@@ -1376,7 +1376,7 @@
    "atlas": "uso_urbano",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "",
+   "observacion": "Se reutiliza en Antropoaptitud (M1.4.02) con el mismo nombre y la misma lámina",
    "sintesis": false
   },
   {
@@ -1835,10 +1835,10 @@
    "correlativo": "02",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": null,
+   "atlas": "uso_urbano",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Áreas urbanizadas. Por definir si reutiliza la capa de uso urbano del Mapa Base (M0.0.06) o necesita su propio criterio.",
+   "observacion": "Áreas urbanizadas; reutiliza la capa de uso urbano del Mapa Base (M0.0.06).",
    "sintesis": false
   },
   {

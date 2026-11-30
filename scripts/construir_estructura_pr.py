@@ -502,7 +502,8 @@ MAPAS = [
      True, None, ""),
     ("M0.0.05", "Infraestructura vial, vías férreas y puentes", 2, "atlas", "base_vial",
      True, None, ""),
-    ("M0.0.06", "áreas urbanas (base)", 2, "atlas", "uso_urbano", True, None, ""),
+    ("M0.0.06", "Desarrollo urbano", 2, "atlas", "uso_urbano", True, None,
+     "Se reutiliza en Antropoaptitud (M1.4.02) con el mismo nombre y la misma lámina"),
     ("M0.0.08", "Áreas de riesgo conocidas", 2, "atlas", "amenazas_condicionantes",
      True, None, "Reúne deslizamientos, fallas e inundación: así lo pide el nombre del mapa"),
     ("M0.0.09", "Áreas Bajo Régimen Especial (ABRE)", 2, "atlas", "base_areas_protegidas",
@@ -627,9 +628,8 @@ MAPAS = [
      "Residencial, comercial, industrial, mixto, agrícola, agroindustrial y usos "
      "especiales. Por definir si se arma de cero o se deriva del IFA de uso antrópico "
      "(ant_uso_antropico), que hoy mezcla uso + restricciones."),
-    ("M1.4.02", "Desarrollo urbano", 3, "atlas", None, False, None,
-     "Áreas urbanizadas. Por definir si reutiliza la capa de uso urbano del Mapa Base "
-     "(M0.0.06) o necesita su propio criterio."),
+    ("M1.4.02", "Desarrollo urbano", 3, "atlas", "uso_urbano", False, None,
+     "Áreas urbanizadas; reutiliza la capa de uso urbano del Mapa Base (M0.0.06)."),
     ("M1.4.03", "Patrimonio arqueológico e histórico", 3, "atlas", "patrimonio_arqueologico",
      False, None,
      "Sitios del MNCR con área de influencia de 500 m. Sitios arqueológicos, "
