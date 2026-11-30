@@ -23,7 +23,7 @@
         },
         {
           "nombre": "Zona marítimo terrestre",
-          "archivo": "https://planoexactocr.com/data/zmt.geojson",
+          "archivo": "https://planoexactocr.com/data/publico/zmt.geojson",
           "fuente": "ICT / Registro Inmobiliario",
           "estado": "disponible"
         },
@@ -42,7 +42,7 @@
       "capas": [
         {
           "nombre": "Estado del plan regulador por cantón",
-          "archivo": "https://planoexactocr.com/data/planes_reguladores.geojson",
+          "archivo": "https://planoexactocr.com/data/publico/planes_reguladores.geojson",
           "fuente": "INVU (SNIT)",
           "estado": "disponible"
         },
@@ -108,7 +108,7 @@
       "capas": [
         {
           "nombre": "Zonas de vida",
-          "archivo": "https://planoexactocr.com/data/zonasvida.geojson",
+          "archivo": "https://planoexactocr.com/data/publico/zonasvida.geojson",
           "fuente": "MINAE-CENIGA",
           "estado": "disponible",
           "nota": "Actualizado nov 2026 con la capa oficial I09_ZonasVida_Holdridge_CR_2026 (CENIGA, 473 polígonos, CRTM05): trae zona de Holdridge, piso, biotemperatura y precipitación por polígono, no solo el nombre."
@@ -375,7 +375,7 @@
       "capas": [
         {
           "nombre": "Infraestructura general",
-          "archivo": "https://planoexactocr.com/data/infra.geojson",
+          "archivo": "https://planoexactocr.com/data/publico/infra.geojson",
           "fuente": "varios",
           "estado": "disponible"
         },
@@ -394,7 +394,7 @@
         },
         {
           "nombre": "Sedes de salud",
-          "archivo": "https://planoexactocr.com/data/salud.json",
+          "archivo": "https://planoexactocr.com/data/publico/salud.json",
           "fuente": "CCSS",
           "estado": "disponible",
           "formato": "puntos_ll"

@@ -2392,6 +2392,17 @@ async function manejarPeticion(request, env) {
       res = await seo(u, env).catch(() => null);
       if (!res) res = new Response("No encontramos esa página. Puede ser un remate que ya pasó.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
     } else if (p === "/data/remates.json" && !dentro) res = new Response(await rematesLibres(u, env), { headers: { "content-type": "application/json; charset=utf-8" } });
+    // Alias público para datos que SOLO_CUENTA_DATOS protege en su ruta normal (son capas
+    // premium del mapa de remates, con sesión), pero que el atlas y el calibrador —sitios
+    // sin cuenta ni login— también necesitan leer en crudo. "/data/publico/<x>" sirve
+    // exactamente el mismo archivo que "/data/<x>", sin pasar por ese candado: no es una
+    // copia (nada que resincronizar), es la misma pieza servida por una puerta sin llave.
+    // Si el archivo real también exige cuenta por OTRA razón (no por estar en
+    // SOLO_CUENTA_DATOS), esta puerta no la evita: solo evita esa lista puntual.
+    else if (p.startsWith("/data/publico/")) {
+      const real = "/data/" + p.slice("/data/publico/".length);
+      res = await env.ASSETS.fetch(new Request(new URL(real, u), request));
+    }
     else if (p.startsWith("/api/")) res = await api(u);
     else {
       // Los archivos estáticos se sirven sin «.html» (/inicio, /admin…) y index.html en «/»
