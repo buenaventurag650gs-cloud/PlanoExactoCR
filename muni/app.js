@@ -396,6 +396,21 @@
       datosCapa.set(nombre, fc);
       return fc;
     }
+    // Fertilidad y capacidad de uso aproximadas (M1.3): si el cantón tiene su propio
+    // levantamiento municipal (archivo_por_canton, hoy Montes de Oca y Liberia), se usa ese
+    // dato real y el código sigue de largo por el camino normal más abajo; si no, se deriva
+    // del orden de suelo (ver aproxPorOrden arriba) y se corta acá.
+    if (c && (c.calculada === 'eda_fertilidad_aprox' || c.calculada === 'eda_capacidad_aprox')
+        && !archivoDeCapa(c)) {
+      const fc = c.calculada === 'eda_fertilidad_aprox' ? await fertilidadAproxFC() : await capacidadAproxFC();
+      datosCapa.set(nombre, fc);
+      return fc;
+    }
+    if (c && c.calculada === 'uso_actual_tierra') {
+      const fc = await usoActualTierraFC();
+      datosCapa.set(nombre, fc);
+      return fc;
+    }
     const archivo = archivoDeCapa(c);
     let fc = null;
     if (c && archivo && !String(archivo).startsWith('api:')) {
@@ -3301,6 +3316,83 @@
       });
     return { type: 'FeatureCollection', features };
   }
+
+  // Edafoaptitud (M1.3): fertilidad y capacidad de uso nacionales, aproximadas por orden de
+  // suelo (USDA, MAG/INTA-ITCR 2015) cuando el cantón no tiene su propio levantamiento
+  // municipal (hoy solo Montes de Oca y Liberia lo tienen real, vía archivo_por_canton). No
+  // es la clasificación oficial del DE 23214 (que pide también pendiente, profundidad,
+  // drenaje y erosión, que no existen en una capa nacional): es una correspondencia razonada
+  // por pedología — orden más fértil/menos limitado → clase mejor — y en los órdenes mixtos
+  // ("X / Y") se toma el más restrictivo de los dos, por precaución. Se marca "_aprox: true"
+  // para que quede claro en el mapa que es indicativo, no el estudio oficial.
+  const FERTILIDAD_POR_ORDEN = {
+    MOLLISOLES: 'Alta fertilidad', ANDISOLES: 'Alta fertilidad', VERTISOLES: 'Alta fertilidad',
+    ALFISOLES: 'Media fertilidad', INCEPTISOLES: 'Media fertilidad', ENTISOLES: 'Media fertilidad',
+    ULTISOLES: 'Baja fertilidad', ESPODOSOLES: 'Baja fertilidad', HISTOSOLES: 'Baja fertilidad',
+  };
+  const RANGO_FERTILIDAD = { 'Alta fertilidad': 3, 'Media fertilidad': 2, 'Baja fertilidad': 1 };
+  const CAPACIDAD_POR_ORDEN = {
+    MOLLISOLES: 'Clase II', ANDISOLES: 'Clase III', ALFISOLES: 'Clase III',
+    VERTISOLES: 'Clase IV', INCEPTISOLES: 'Clase IV', ENTISOLES: 'Clase V',
+    ULTISOLES: 'Clase VI', ESPODOSOLES: 'Clase VII', HISTOSOLES: 'Clase VIII',
+  };
+  const RANGO_CAPACIDAD = { 'Clase I': 1, 'Clase II': 2, 'Clase III': 3, 'Clase IV': 4,
+    'Clase V': 5, 'Clase VI': 6, 'Clase VII': 7, 'Clase VIII': 8 };
+  function ordenesDe(valor) {
+    return String(valor || '').split('/').map((s) => s.trim().toUpperCase()).filter(Boolean);
+  }
+  function aproxPorOrden(fc, tabla, rango, campoSalida) {
+    if (!fc) return fc;
+    const features = (fc.features || []).map((f) => {
+      const partes = ordenesDe((f.properties || {}).ORDENES);
+      const vistos = partes.map((o) => tabla[o]).filter(Boolean);
+      let valor = null;
+      if (vistos.length) {
+        // el más restrictivo manda: fertilidad mínima, clase de capacidad máxima
+        valor = vistos.reduce((peor, v) => (rango[v] < rango[peor] ? v : peor));
+        if (campoSalida === 'NOMBRE') {
+          valor = vistos.reduce((peor, v) => (rango[v] > rango[peor] ? v : peor));
+        }
+      }
+      const props = Object.assign({}, f.properties, { [campoSalida]: valor, _aprox: true });
+      return { type: 'Feature', geometry: f.geometry, properties: props };
+    });
+    return { type: 'FeatureCollection', features };
+  }
+  async function fertilidadAproxFC() {
+    const base = await obtenerDatos('Órdenes del suelo');
+    return aproxPorOrden(base, FERTILIDAD_POR_ORDEN, RANGO_FERTILIDAD, 'DESCRIP');
+  }
+  async function capacidadAproxFC() {
+    const base = await obtenerDatos('Órdenes del suelo');
+    return aproxPorOrden(base, CAPACIDAD_POR_ORDEN, RANGO_CAPACIDAD, 'NOMBRE');
+  }
+
+  // Uso actual de la tierra (M1.3.01): no hay una capa nacional de uso de la tierra como tal,
+  // así que se arma uniendo tres capas 1:5mil del IGN/SNIT que sí existen por separado
+  // (bosque, urbano, cultivos) en una sola capa categórica. Lo que queda sin tocar por
+  // ninguna de las tres (pastos, charral, etc.) no aparece: es una aproximación de uso, no
+  // un mapa de cobertura completo ni el "conflicto de uso" (que compararía esto contra la
+  // capacidad de uso, y esa capa nacional tampoco existe todavía).
+  async function usoActualTierraFC() {
+    const [bosque, urbano, cultivo] = await Promise.all([
+      obtenerDatos('Cobertura forestal 2023'),
+      obtenerDatos('Uso urbano 1:5mil'),
+      obtenerDatos('Cultivos 1:5mil'),
+    ]);
+    const features = [];
+    const agregar = (fc, etiqueta) => {
+      (fc && fc.features || []).forEach((f) => {
+        features.push({ type: 'Feature', geometry: f.geometry,
+          properties: Object.assign({}, f.properties, { USO: etiqueta }) });
+      });
+    };
+    agregar(bosque, 'Bosque');
+    agregar(urbano, 'Urbano');
+    agregar(cultivo, 'Cultivo');
+    return { type: 'FeatureCollection', features };
+  }
+
   fetch('datos/ccss_pob_serie.json').then(r => r.json()).then(d => { datosCCSS = d; siInecVisible(); }).catch(() => {});
   function cargarPiramidesCCSS() {
     datosCCSSPirError = false;

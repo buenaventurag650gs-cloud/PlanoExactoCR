@@ -1765,10 +1765,10 @@
    "correlativo": "01",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": null,
+   "atlas": "eda_uso_actual",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Uso y aprovechamiento actual del recurso suelo. Permite identificar conflictos y degradación. Incluye potencial agrícola por fertilidad: suelos con mayor potencial agrícola según sus condiciones de fertilidad.",
+   "observacion": "Bosque, urbano y cultivo, uniendo capas nacionales del IGN/SNIT y SINAC. No es cobertura completa (pastos y otros usos no mapeados quedan fuera) ni mapa de conflicto de uso (eso compararía esto contra la capacidad de uso).",
    "sintesis": false
   },
   {
@@ -1782,12 +1782,12 @@
    "atlas": "eda_capacidad_uso",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "DE 23214-MAG-MIRENEM; el INTA puede no cubrir todo el cantón. Clasificación de capacidad de uso, limitaciones y potencial productivo.",
+   "observacion": "DE 23214-MAG-MIRENEM donde hay levantamiento municipal (Montes de Oca, Liberia); en el resto del país, aproximada por orden de suelo MAG/INTA-ITCR 2015 (no sustituye el estudio oficial completo, que pide también pendiente, profundidad, drenaje y erosión a nivel nacional).",
    "sintesis": false
   },
   {
    "codigo": "M1.3.03",
-   "nombre": "Limitantes edáficas",
+   "nombre": "Potencial agrícola por fertilidad",
    "bloque": "1",
    "componente": "1.3",
    "correlativo": "03",
@@ -1796,7 +1796,7 @@
    "atlas": "eda_fertilidad",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Erosión, drenaje, profundidad, pedregosidad",
+   "observacion": "Suelos con mayor potencial agrícola según sus condiciones de fertilidad, real donde hay levantamiento municipal (Montes de Oca, Liberia) y aproximado por orden de suelo en el resto del país.",
    "sintesis": false
   },
   {

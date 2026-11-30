@@ -223,8 +223,7 @@
           "id": "eda_capacidad_uso",
           "nombre": "IFA Capacidad de uso de la tierra",
           "estado": "disponible",
-          "faltante": "solo Montes de Oca: la clasificación viene del mpk del equipo (Atlas ITCR 2014). Para otros cantones falta la capa nacional de capacidad de uso.",
-          "descripcion": "Clases I-VIII de capacidad de uso de las tierras (Decreto 23214 / metodología oficial). En Montes de Oca da Clase IV y Clase VIII.",
+          "descripcion": "Clases I-VIII de capacidad de uso de las tierras (Decreto 23214 / metodología oficial) donde hay levantamiento municipal (Montes de Oca, Liberia); en el resto del país, aproximada a partir del orden de suelo MAG/INTA-ITCR 2015 (no es el estudio oficial completo: falta pendiente, profundidad, drenaje y erosión a nivel nacional).",
           "insumos": [
             "Capacidad de uso de las tierras"
           ]
@@ -234,10 +233,19 @@
           "id": "eda_fertilidad",
           "nombre": "IFA Fertilidad del suelo",
           "estado": "disponible",
-          "faltante": "solo Montes de Oca: la clasificación viene del mpk del equipo (CIA-UCR 2020). Para otros cantones falta el mapa de fertilidad nacional.",
-          "descripcion": "Potencial de uso agrícola según la fertilidad del suelo. En Montes de Oca da fertilidad media.",
+          "descripcion": "Potencial de uso agrícola según la fertilidad del suelo donde hay levantamiento municipal (Montes de Oca, Liberia); en el resto del país, aproximado por orden de suelo MAG/INTA-ITCR 2015 (criterio pedológico general, no un estudio de fertilidad real).",
           "insumos": [
             "Potencial de uso agrícola por fertilidad"
+          ]
+        },
+        {
+          "numero": "3.45",
+          "id": "eda_uso_actual",
+          "nombre": "Uso actual de la tierra",
+          "estado": "disponible",
+          "descripcion": "Bosque, urbano y cultivo, uniendo capas nacionales del IGN/SNIT y SINAC que ya existen por separado. No es cobertura completa (pastos y otros usos no mapeados quedan fuera) ni mapa de conflicto de uso.",
+          "insumos": [
+            "Uso actual de la tierra"
           ]
         },
         {

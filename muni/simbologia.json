@@ -489,6 +489,21 @@
         "otro": "#c9a0dc"
       }
     },
+    "Uso actual de la tierra": {
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.8,
+      "geom": "poligono",
+      "categorias": {
+        "campo": "USO",
+        "valores": {
+          "Bosque": "#1b7837",
+          "Urbano": "#636363",
+          "Cultivo": "#d9a521"
+        },
+        "otro": "#c9a0dc"
+      }
+    },
     "Suborden del suelo": {
       "trazo": "solido",
       "peso": 0.3,

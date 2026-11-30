@@ -229,9 +229,10 @@
         },
         {
           "nombre": "Capacidad de uso de las tierras",
-          "fuente": "Mapa de capacidad de uso del Plan Regulador (levantamiento municipal de cada cantón)",
+          "fuente": "Mapa de capacidad de uso del Plan Regulador (levantamiento municipal) o, donde no existe, aproximada desde el orden de suelo (MAG/INTA-ITCR 2015)",
           "estado": "disponible",
-          "nota": "Clasificación de capacidad de uso (clases I-VIII) del equipo del Plan Regulador, por cantón: Montes de Oca (Atlas ITCR 2014, clases IV/VIII) y Liberia (levantamiento 1:22.000, clases III-VIII). Coloreada por el campo NOMBRE. Para otros cantones falta su propio levantamiento municipal (no existe una capa nacional de capacidad de uso).",
+          "calculada": "eda_capacidad_aprox",
+          "nota": "Montes de Oca (Atlas ITCR 2014, clases IV/VIII) y Liberia (levantamiento 1:22.000, clases III-VIII) tienen su propio estudio municipal, clases I-VIII reales. Para el resto del país, sin estudio de Decreto 23214 (pendiente/profundidad/drenaje/erosión a nivel nacional), se aproxima la clase a partir del orden de suelo (MAG/INTA-ITCR 2015): orden más limitado → clase más alta, el más restrictivo manda en los órdenes mixtos. Marcada como aproximada (_aprox) para no confundirla con el estudio oficial.",
           "archivo_por_canton": {
             "Montes de Oca": "datos/capacidad_uso_mdo.geojson",
             "Liberia": "datos/edaf/liberia.geojson"
@@ -249,13 +250,21 @@
         },
         {
           "nombre": "Potencial de uso agrícola por fertilidad",
-          "fuente": "Potencial agrícola por fertilidad del Plan Regulador (levantamiento municipal de cada cantón)",
+          "fuente": "Potencial agrícola por fertilidad del Plan Regulador (levantamiento municipal) o, donde no existe, aproximado desde el orden de suelo (MAG/INTA-ITCR 2015)",
           "estado": "disponible",
-          "nota": "Potencial agrícola según la fertilidad del suelo, por cantón: Montes de Oca (Media fertilidad) y Liberia (levantamiento 1:22.000, Alta/Media/Baja). Coloreada por el campo DESCRIP. Para otros cantones falta su propio levantamiento.",
+          "calculada": "eda_fertilidad_aprox",
+          "nota": "Montes de Oca (Media fertilidad) y Liberia (levantamiento 1:22.000, Alta/Media/Baja) tienen su propio estudio municipal. Para el resto del país se aproxima la fertilidad por el orden de suelo (MAG/INTA-ITCR 2015), siguiendo criterios generales de pedología tropical: Andisoles, Mollisoles y Vertisoles alta; Alfisoles, Inceptisoles y Entisoles media; Ultisoles, Espodosoles y Histosoles baja (en órdenes mixtos manda el más bajo). Marcada como aproximada (_aprox); no sustituye un estudio de fertilidad real.",
           "archivo_por_canton": {
             "Montes de Oca": "datos/fertilidad_mdo.geojson",
             "Liberia": "datos/edaf/liberia_suelos.geojson"
           }
+        },
+        {
+          "nombre": "Uso actual de la tierra",
+          "fuente": "IGN/SNIT 1:5mil (urbano, cultivos) + SINAC (cobertura forestal 2023)",
+          "estado": "disponible",
+          "calculada": "uso_actual_tierra",
+          "nota": "Une tres capas que ya existen por separado (Cobertura forestal 2023, Uso urbano 1:5mil, Cultivos 1:5mil) en una sola capa de uso: Bosque / Urbano / Cultivo. No es una cobertura completa (pastos, charrales y otros usos no mapeados por ninguna de las tres quedan fuera) ni un mapa de conflicto de uso (eso compararía este uso contra la capacidad de uso, y esa capa nacional tampoco existe)."
         }
       ]
     },

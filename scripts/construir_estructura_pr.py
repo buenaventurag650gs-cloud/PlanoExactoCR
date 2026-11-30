@@ -607,19 +607,28 @@ MAPAS = [
      False, None, "Síntesis del componente"),
 
     # ---- Bloque 1 · Edafoaptitud
-    # M1.3.01 cambia de "Unidades de suelo" (eda_tipo_suelo) a "Uso actual de la
-    # tierra": eda_tipo_suelo queda sin código, como capa de apoyo.
-    ("M1.3.01", "Uso actual de la tierra", 3, "atlas", None,
+    # 2026-11-30: M1.3.01 cambia de "Unidades de suelo" (eda_tipo_suelo) a "Uso actual de la
+    # tierra", ahora con dato real (eda_uso_actual, une bosque/urbano/cultivo). M1.3.03 se
+    # renombra de "Limitantes edáficas" a "Potencial agrícola por fertilidad" para que el
+    # nombre calce con lo que su atlas_id (eda_fertilidad) de verdad trae — "Limitantes
+    # edáficas" (erosión, drenaje, profundidad, pedregosidad) no tiene todavía una capa propia
+    # y queda pendiente, sin código por ahora.
+    ("M1.3.01", "Uso actual de la tierra", 3, "atlas", "eda_uso_actual",
      False, None,
-     "Uso y aprovechamiento actual del recurso suelo. Permite identificar "
-     "conflictos y degradación. Incluye potencial agrícola por fertilidad: suelos "
-     "con mayor potencial agrícola según sus condiciones de fertilidad."),
+     "Bosque, urbano y cultivo, uniendo capas nacionales del IGN/SNIT y SINAC. No es "
+     "cobertura completa (pastos y otros usos no mapeados quedan fuera) ni mapa de "
+     "conflicto de uso (eso compararía esto contra la capacidad de uso)."),
     ("M1.3.02", "Capacidad de uso de las tierras", 3, "atlas", "eda_capacidad_uso",
      False, None,
-     "DE 23214-MAG-MIRENEM; el INTA puede no cubrir todo el cantón. Clasificación "
-     "de capacidad de uso, limitaciones y potencial productivo."),
-    ("M1.3.03", "Limitantes edáficas", 3, "atlas", "eda_fertilidad",
-     False, None, "Erosión, drenaje, profundidad, pedregosidad"),
+     "DE 23214-MAG-MIRENEM donde hay levantamiento municipal (Montes de Oca, Liberia); "
+     "en el resto del país, aproximada por orden de suelo MAG/INTA-ITCR 2015 (no sustituye "
+     "el estudio oficial completo, que pide también pendiente, profundidad, drenaje y "
+     "erosión a nivel nacional)."),
+    ("M1.3.03", "Potencial agrícola por fertilidad", 3, "atlas", "eda_fertilidad",
+     False, None,
+     "Suelos con mayor potencial agrícola según sus condiciones de fertilidad, real donde "
+     "hay levantamiento municipal (Montes de Oca, Liberia) y aproximado por orden de suelo "
+     "en el resto del país."),
     ("M1.3.90", "IFA Edafoaptitud", 3, "atlas", "eda_integrado",
      False, None, "Síntesis del componente"),
 
