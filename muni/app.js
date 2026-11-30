@@ -995,7 +995,11 @@
     // Todavía no se puede dibujar: se abre la estructura, que es donde se dice qué le falta.
     mostrarVista('estructura');
     const caja = document.querySelector(`#estCuerpo [data-mapa="${CSS.escape(id)}"]`);
-    if (caja) { caja.scrollIntoView({ block: 'center' }); resaltar(caja); }
+    if (caja) {
+      const eje = caja.closest('.est-eje');
+      if (eje) eje.classList.add('abierto');    // si venía plegado, se abre
+      caja.scrollIntoView({ block: 'center' }); resaltar(caja);
+    }
     avisar(`«${m.nombre}» todavía no se puede dibujar; acá se ve qué le falta.`);
   }
 
@@ -2588,15 +2592,20 @@
     estructura.componentes.forEach((c) => { nombreComp[c.codigo] = c.nombre; });
 
     let h = '';
+    let numEje = 0;
     estructura.bloques.forEach((blo) => {
       const comps = estructura.componentes.filter((c) => c.bloque === blo.codigo
         && (porComponente[c.codigo] || []).length);
       if (!comps.length) return;
       const etapa = (estructura.etapas.find((e) => e.numero === blo.etapa) || {}).nombre || '';
+      // El primer bloque arranca abierto (para que no se vea una pantalla vacía al entrar);
+      // el resto se pliega hasta que el usuario lo abra o un filtro lo necesite.
+      const abierto = numEje === 0;
+      numEje++;
 
-      h += `<div class="est-eje"><h3><span>${blo.icono}</span> Bloque ${blo.codigo} · ${blo.nombre}` +
+      h += `<div class="est-eje${abierto ? ' abierto' : ''}"><h3><span class="chev">▶</span><span>${blo.icono}</span> Bloque ${blo.codigo} · ${blo.nombre}` +
            `<span class="badge etapa">Etapa ${blo.etapa}: ${etapa}</span></h3>` +
-           `<p class="desc">${blo.descripcion}</p>`;
+           `<div class="est-eje-cuerpo"><p class="desc">${blo.descripcion}</p>`;
 
       comps.forEach((c) => {
         const lista = porComponente[c.codigo];
@@ -2647,7 +2656,7 @@
         });
         h += '</tbody></table></div>';
       });
-      h += '</div>';
+      h += '</div></div>';
     });
 
     /* Los tres primeros chips filtran la lista. Repasar 87 mapas de corrido no se puede;
@@ -2672,10 +2681,13 @@
     let listos = 0, parciales = 0, pendientes = 0, totalMapas = 0;
 
     let h = '';
+    let numEje = 0;
     catalogo.instituciones.forEach((inst) => {
-      h += `<div class="est-eje"><h3><span>${inst.icono || '🗺'}</span> ${inst.nombre}` +
+      const abierto = numEje === 0;
+      numEje++;
+      h += `<div class="est-eje${abierto ? ' abierto' : ''}"><h3><span class="chev">▶</span><span>${inst.icono || '🗺'}</span> ${inst.nombre}` +
            `${inst.solo_pdf ? ' <span class="badge pdf">solo PDF</span>' : ''}</h3>` +
-           `<p class="desc">${inst.descripcion}</p>` +
+           `<div class="est-eje-cuerpo"><p class="desc">${inst.descripcion}</p>` +
            '<table class="est-tabla"><thead><tr><th style="width:46px">#</th><th>Mapa</th>' +
            '<th style="width:40%">Insumos y de dónde salen</th><th style="width:120px"></th></tr></thead><tbody>';
       inst.mapas.forEach((raw) => {
@@ -2692,7 +2704,7 @@
              `<td>${insumosHTML(m, vistas, cuenta)}</td>` +
              `<td class="est-acc">${accionesHTML(m.id, m.estado)}</td></tr>`;
       });
-      h += '</tbody></table></div>';
+      h += '</tbody></table></div></div>';
     });
 
     $('estResumen').innerHTML =
@@ -2727,9 +2739,16 @@
       b.addEventListener('click', () => descargarMapaPNG(b.dataset.descargarPng));
     });
 
+    // Cada bloque/categoría se pliega o despliega al tocar su título (igual que los grupos
+    // del panel izquierdo). Así el índice maestro no sale entero de una pasada.
+    cuerpo.querySelectorAll('.est-eje > h3').forEach((cab) => {
+      cab.addEventListener('click', () => cab.parentElement.classList.toggle('abierto'));
+    });
+
     /* Filtro por situación: al tocar un chip la lista se queda solo con esos mapas, y las
        tablas y componentes que quedan vacíos se esconden para no dejar títulos huérfanos.
-       Tocar el chip otra vez vuelve a mostrar todo. */
+       Los bloques con resultados se despliegan solos (si venían plegados, no se verían).
+       Tocar el chip otra vez vuelve a mostrar todo (el plegado no se toca al soltar el filtro). */
     $('estResumen').querySelectorAll('.est-chip.filtro').forEach((chip) => {
       chip.addEventListener('click', () => {
         const quiero = chip.classList.contains('activo') ? null : chip.dataset.filtro;
@@ -2742,7 +2761,9 @@
           comp.hidden = !comp.querySelector('tr[data-situacion]:not([hidden])');
         });
         cuerpo.querySelectorAll('.est-eje').forEach((eje) => {
-          eje.hidden = !eje.querySelector('.est-comp:not([hidden])');
+          const conResultados = !!eje.querySelector('.est-comp:not([hidden])');
+          eje.hidden = !conResultados;
+          if (quiero && conResultados) eje.classList.add('abierto');
         });
       });
     });

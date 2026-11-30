@@ -211,8 +211,18 @@
   /* Al llegar desde el calibrador se resalta un momento el mapa buscado. */
   .resaltado { animation:destello 6s ease-out 1; }
   @keyframes destello { 0%,55% { background:#4f8cff33; } 100% { background:transparent; } }
-  .est-eje { margin-bottom:22px; }
-  .est-eje h3 { font-size:13px; margin:0 0 2px; display:flex; align-items:center; gap:7px; }
+  .est-eje { margin-bottom:10px; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  /* Bloque/categoría desplegable: mismo gesto que los grupos del panel izquierdo (chev que
+     rota, cuerpo oculto hasta abrir). Antes el índice maestro salía TODO expandido de una vez
+     -10 bloques con sus tablas- y era una pared de texto; ahora cada bloque arranca plegado
+     (salvo el primero) y el usuario abre solo lo que le interesa. */
+  .est-eje h3 { font-size:13px; margin:0; padding:9px 11px; display:flex; align-items:center; gap:7px;
+                cursor:pointer; user-select:none; background:#0e1116; }
+  .est-eje h3:hover { background:#11161d; }
+  .est-eje h3 .chev { flex:0 0 auto; width:12px; color:var(--muted); font-size:10px; transition:transform .15s; }
+  .est-eje.abierto h3 .chev { transform:rotate(90deg); }
+  .est-eje-cuerpo { display:none; padding:11px 11px 2px; border-top:1px solid var(--line); }
+  .est-eje.abierto .est-eje-cuerpo { display:block; }
   .est-eje .desc { font-size:11.5px; color:var(--muted); margin:0 0 9px; max-width:80ch; }
   .est-tabla { width:100%; border-collapse:collapse; font-size:12px; background:var(--panel);
                border:1px solid var(--line); border-radius:8px; overflow:hidden; }
