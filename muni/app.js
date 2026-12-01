@@ -123,6 +123,10 @@
   let cantonesTodos = null;
   let paisTierra = null;   // contorno de tierra firme del país (para separar mar de tierra)
   let paisesVecinos = null; // Nicaragua + Panamá (para separar país vecino de mar, ver más abajo)
+  // Contador para los id de los <filter> de desenfoque de las capas "nube" (capaSVG): cada
+  // capa dibujada necesita su propio id —puede haber varias láminas y varias capas "nube" a
+  // la vez en la misma página—, así que un id fijo no sirve.
+  let _nubeIdSeq = 0;
 
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -565,8 +569,11 @@
         color: e.color, weight: Math.max(e.peso * k, 0.08), dashArray: dash,
         fill: e.relleno > 0, fillColor: e.color, fillOpacity: e.relleno, lineJoin: 'round'
       }),
+      // Las capas "nube" (especies amenazadas, árboles endémicos) van un poco más grandes
+      // acá también; el degradado/mancha difusa de la lámina impresa (ver capaSVG) es solo
+      // para la exportación, el Visor en pantalla sigue con un círculo simple por punto.
       pointToLayer: (f, ll) => L.circleMarker(ll, {
-        pane, radius: Math.max(1.8 * k, 1.5), color: e.color, weight: 0.6 * k,
+        pane, radius: Math.max((e.nube ? 2.6 : 1.8) * k, 1.5), color: e.color, weight: 0.6 * k,
         fillColor: e.color, fillOpacity: e.relleno || 0.85
       })
     }, o.leaflet || {}));
@@ -1346,7 +1353,11 @@
         }
         if (p.puntos.length) {
           if (!gruposPuntos.has(col)) gruposPuntos.set(col, []);
-          gruposPuntos.get(col).push(...p.puntos);
+          // Se guarda el punto junto con su "reino" (animal/vegetal/otro, ver gbifAmenazadasFC
+          // y gbifEndemicosArbolesFC), no el punto suelto: la capa "nube" de más abajo lo
+          // necesita para diferenciar fauna de flora en el marcador de encima.
+          p.puntos.forEach((pt) => gruposPuntos.get(col).push(
+            { punto: pt, reino: f.properties ? f.properties.reino : null }));
         }
       });
       const borde = Math.max(peso * 0.5, 0.04);
@@ -1361,10 +1372,46 @@
               ` fill-rule="nonzero" stroke="${col}" stroke-width="${borde}"` +
               ` vector-effect="non-scaling-stroke" stroke-linejoin="miter"/>`;
       }
-      // Puntos categorizados (p. ej. especies amenazadas por categoría UICN): un círculo
-      // por punto, coloreado igual que su grupo, mismo tamaño que un punto normal.
+      // Puntos categorizados (p. ej. especies amenazadas por categoría UICN o árboles
+      // endémicos): si la capa pide "nube" en simbologia.json, cada registro se dibuja dos
+      // veces —una mancha difusa grande (semitransparente, con desenfoque) y encima un
+      // marcador chico y nítido— en vez de un único círculo suelto. Donde los registros se
+      // apelotonan, las manchas se superponen y se intensifican solas (misma opacidad sobre
+      // sí misma), sin tener que calcular aparte una grilla de densidad: se leen como una
+      // nube, más oscura donde hay más incidencia/vulnerabilidad. El marcador de encima además
+      // distingue fauna (círculo) de flora (triángulo) por el "reino" de cada registro.
+      if (e.nube) {
+        const rNube = (vb / 230) * k;
+        const rMarca = (vb / 620) * k;
+        for (const [col, puntos] of gruposPuntos) {
+          const idF = `nube${_nubeIdSeq++}`;
+          sc += `<filter id="${idF}" x="-150%" y="-150%" width="400%" height="400%">` +
+                `<feGaussianBlur stdDeviation="${(rNube * 0.55).toFixed(2)}"/></filter>`;
+          puntos.forEach(({ punto: p, reino }) => {
+            const q = px(p);
+            sc += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${rNube.toFixed(2)}" ` +
+                  `fill="${col}" fill-opacity="0.24" filter="url(#${idF})"/>`;
+            if (reino === 'vegetal') {
+              // Triángulo (flora): mismo color, mismo "peso" visual que el círculo de fauna.
+              const s = rMarca * 1.7;
+              const d = `M ${q[0].toFixed(2)} ${(q[1] - s).toFixed(2)} ` +
+                        `L ${(q[0] + s * 0.87).toFixed(2)} ${(q[1] + s * 0.5).toFixed(2)} ` +
+                        `L ${(q[0] - s * 0.87).toFixed(2)} ${(q[1] + s * 0.5).toFixed(2)} Z`;
+              sc += `<path d="${d}" fill="${col}" stroke="#fff" ` +
+                    `stroke-width="${0.3 * k}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+            } else {
+              // Círculo (fauna, o si no se sabe el reino: por defecto redondo).
+              sc += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${rMarca.toFixed(2)}" ` +
+                    `fill="${col}" stroke="#fff" stroke-width="${0.3 * k}" vector-effect="non-scaling-stroke"/>`;
+            }
+          });
+        }
+        return sc;
+      }
+      // Puntos categorizados normales (el resto de las capas): un círculo por punto,
+      // coloreado igual que su grupo, mismo tamaño que un punto normal.
       for (const [col, puntos] of gruposPuntos) {
-        puntos.forEach((p) => {
+        puntos.forEach(({ punto: p }) => {
           const q = px(p);
           sc += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(vb / 900) * k}" fill="${col}"` +
                 ` stroke="#fff" stroke-width="${0.3 * k}" vector-effect="non-scaling-stroke"/>`;
@@ -2241,6 +2288,13 @@
           capasFC.push({ nombre, fc });
           capasSVG += capaSVG(nombre, fc, px, k);
           const est = estiloDe(nombre);
+          // Las capas "nube" (ver capaSVG) dibujan un círculo para fauna y un triángulo para
+          // flora: esa convención no se explica sola en el mapa, así que se avisa en el pie
+          // de fuentes (no hay espacio en el cajetín de leyenda para una fila sin color).
+          if (est.nube) {
+            fuentes.add('Círculo = fauna, triángulo = flora; la mancha difusa marca dónde se ' +
+              'acumulan más registros (mayor incidencia/vulnerabilidad)');
+          }
           if (est.categorias && est.categorias.campo) {
             // Una entrada de leyenda por categoría realmente presente en el cantón.
             const vistos = new Map();
@@ -3454,6 +3508,10 @@
           nombre_comun: o.vernacularName || '',
           iucnRedListCategory: ETIQUETA_UICN[o.iucnRedListCategory] || o.iucnRedListCategory || '',
           anio: o.year || null,
+          // GBIF ya trae el reino de cada registro (o.kingdom): sirve para distinguir fauna
+          // de flora en el mapa sin tener que adivinarlo. Hongos/otros reinos quedan como
+          // "animal" por defecto (círculo) en el dibujo, que es lo más parecido visualmente.
+          reino: o.kingdom === 'Plantae' ? 'vegetal' : 'animal',
         },
       });
     });
@@ -3525,6 +3583,7 @@
             iucnRedListCategory: porNombre.get(especie)
               || ETIQUETA_END_CORTO[o.iucnRedListCategory] || o.iucnRedListCategory || '',
             anio: o.year || null,
+            reino: 'vegetal', // son todo árboles, por definición de esta capa
           },
         });
       });

@@ -732,6 +732,7 @@
       "peso": 0.6,
       "relleno": 1,
       "geom": "punto",
+      "nube": true,
       "categorias": {
         "campo": "iucnRedListCategory",
         "valores": {
@@ -748,6 +749,7 @@
       "peso": 0.6,
       "relleno": 1,
       "geom": "punto",
+      "nube": true,
       "categorias": {
         "campo": "iucnRedListCategory",
         "valores": {
