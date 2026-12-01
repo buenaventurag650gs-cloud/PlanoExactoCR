@@ -697,6 +697,14 @@
           "filtrar_canton": true
         },
         {
+          "nombre": "Radios operativos de pozos (M1.1.10)",
+          "archivo": null,
+          "calculada": "radios_pozos",
+          "fuente": "Dirección de Agua (MINAE), capa 'Zonas de protección de captaciones' (TIPO=POZO)",
+          "estado": "disponible",
+          "nota": "Mapa M1.1.10. Filtra 'Zonas de protección de captaciones' a los 125 polígonos nacionales con TIPO=POZO (deja fuera los de TIPO=NACIENTE, que son el insumo de M1.1.09). Cada pozo trae hasta tres anillos concéntricos oficiales: zona de protección absoluta inmediata (la más restrictiva), zona operacional y zona de captura regulada (la más amplia). La fuente trae el nombre de la zona con variantes de tipeo (con y sin guion); se normalizan a las tres categorías."
+        },
+        {
           "nombre": "Acuífero Barva (SENARA)",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:SENARA_ACUIFERO_BARVA",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",

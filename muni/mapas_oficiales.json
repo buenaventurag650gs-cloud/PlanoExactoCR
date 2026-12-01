@@ -68,6 +68,15 @@
           "insumos": ["Recarga potencial de acuíferos — balance de Schosinsky simplificado (M1.1.07)"]
         },
         {
+          "numero": "1.11",
+          "id": "geo_radios_pozos",
+          "nombre": "Radios operativos de pozos",
+          "estado": "disponible",
+          "grupo": "Recurso hídrico",
+          "descripcion": "Perímetros de protección alrededor de pozos de captación, según la Dirección de Agua (MINAE): zona de protección absoluta inmediata (anillo más restrictivo), zona operacional y zona de captura regulada (el radio más amplio). Filtra la capa nacional de zonas de protección a los polígonos de TIPO=POZO; los de TIPO=NACIENTE quedan para M1.1.09.",
+          "insumos": ["Radios operativos de pozos (M1.1.10)"]
+        },
+        {
           "numero": "1.5",
           "id": "geo_estabilidad",
           "nombre": "Movimientos en masa",

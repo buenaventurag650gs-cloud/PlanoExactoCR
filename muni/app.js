@@ -460,6 +460,13 @@
       datosCapa.set(nombre, fc);
       return fc;
     }
+    // Radios operativos de pozos (M1.1.10): filtra "Zonas de protección de captaciones"
+    // (Dirección de Agua) a TIPO=POZO (ver radiosPozosFC).
+    if (c && c.calculada === 'radios_pozos') {
+      const fc = await radiosPozosFC();
+      datosCapa.set(nombre, fc);
+      return fc;
+    }
     const archivo = archivoDeCapa(c);
     let fc = null;
     if (c && archivo && !String(archivo).startsWith('api:')) {
@@ -3895,6 +3902,32 @@
         }),
       };
     });
+    return { type: 'FeatureCollection', features };
+  }
+
+  // Radios operativos de pozos (M1.1.10). "Zonas de protección de captaciones" (Dirección de
+  // Agua) trae 202 polígonos nacionales con TIPO=POZO o TIPO=NACIENTE; acá se queda solo con
+  // los de pozo (los de naciente son el insumo de M1.1.09, que sigue pendiente). El campo ZONA
+  // trae tres anillos oficiales con variantes de tipeo en la fuente (con y sin guion, y un
+  // caso sin el prefijo "ZONA DE PROTECCION"); se normaliza a tres categorías fijas.
+  function normalizaZonaPozo(zona) {
+    const z = String(zona || '').toUpperCase();
+    if (z.indexOf('ABSOLUTA') !== -1) return 'Protección absoluta inmediata';
+    if (z.indexOf('OPERACIONAL') !== -1) return 'Zona operacional';
+    if (z.indexOf('CAPTURA') !== -1) return 'Zona de captura regulada';
+    return 'Sin clasificar';
+  }
+  async function radiosPozosFC() {
+    const base = await obtenerDatos('Zonas de protección de captaciones');
+    const features = ((base && base.features) || [])
+      .filter((f) => f.properties && String(f.properties.TIPO).toUpperCase() === 'POZO')
+      .map((f) => ({
+        type: 'Feature',
+        geometry: f.geometry,
+        properties: Object.assign({}, f.properties, {
+          _zona_pozo: normalizaZonaPozo(f.properties.ZONA),
+        }),
+      }));
     return { type: 'FeatureCollection', features };
   }
 

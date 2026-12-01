@@ -570,6 +570,22 @@
         "otro": "#969696"
       }
     },
+    "Radios operativos de pozos (M1.1.10)": {
+      "trazo": "solido",
+      "peso": 0.5,
+      "relleno": 0.55,
+      "geom": "poligono",
+      "categorias": {
+        "campo": "_zona_pozo",
+        "valores": {
+          "Protección absoluta inmediata": "#08306b",
+          "Zona operacional": "#4292c6",
+          "Zona de captura regulada": "#c6dbef",
+          "Sin clasificar": "#969696"
+        },
+        "otro": "#969696"
+      }
+    },
     "Suborden del suelo": {
       "trazo": "solido",
       "peso": 0.3,

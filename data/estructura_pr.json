@@ -1555,10 +1555,10 @@
    "correlativo": "10",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": null,
+   "atlas": "geo_radios_pozos",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Áreas de influencia de pozos. Capa dinámica: requiere el registro de pozos (SENARA)",
+   "observacion": "Perímetros de protección oficiales alrededor de pozos (Dirección de Agua, MINAE): zona de protección absoluta inmediata, zona operacional y zona de captura regulada",
    "sintesis": false
   },
   {
