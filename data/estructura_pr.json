@@ -2290,20 +2290,6 @@
    "sintesis": true
   },
   {
-   "codigo": "M4.1.02",
-   "nombre": "Cuadrantes urbanos y de ciudad",
-   "bloque": "4",
-   "componente": "4.1",
-   "correlativo": "02",
-   "etapa": 6,
-   "resuelve": "calibrador",
-   "atlas": null,
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Art. 40 Ley 4240; base de la cesión de áreas",
-   "sintesis": false
-  },
-  {
    "codigo": "M4.1.01",
    "nombre": "Zonificación",
    "bloque": "4",
@@ -2315,6 +2301,20 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "Colores en códigos RGB de la Tabla 3 de la Guía de Cartografía",
+   "sintesis": false
+  },
+  {
+   "codigo": "M4.1.02",
+   "nombre": "Cuadrantes urbanos y de ciudad",
+   "bloque": "4",
+   "componente": "4.1",
+   "correlativo": "02",
+   "etapa": 6,
+   "resuelve": "calibrador",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Art. 40 Ley 4240; base de la cesión de áreas",
    "sintesis": false
   },
   {

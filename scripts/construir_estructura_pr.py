@@ -753,10 +753,10 @@ MAPAS = [
     # ---- Bloque 4 · Propuesta
     # Se retiran M4.1.03 (Densidades) y M4.9.01 (Plano síntesis del PR): el usuario los
     # quitó del índice maestro al actualizarlo.
-    ("M4.1.02", "Cuadrantes urbanos y de ciudad", 6, "calibrador", None,
-     False, None, "Art. 40 Ley 4240; base de la cesión de áreas"),
     ("M4.1.01", "Zonificación", 6, "calibrador", None,
      True, None, "Colores en códigos RGB de la Tabla 3 de la Guía de Cartografía"),
+    ("M4.1.02", "Cuadrantes urbanos y de ciudad", 6, "calibrador", None,
+     False, None, "Art. 40 Ley 4240; base de la cesión de áreas"),
     ("M4.2.01", "Vialidad", 6, "calibrador", None,
      True, None, "Jerarquía nacional y cantonal, vías propuestas"),
     ("M4.3.01", "Mapa Oficial", 6, "calibrador", None,
@@ -989,6 +989,17 @@ def construir() -> dict:
             "observacion": obs,
             "sintesis": partes[2] == "90" or partes[1] == "9",
         })
+
+    # El índice maestro se lee y se muestra por código M (la pestaña Mapas lo agrupa por
+    # componente y adentro espera orden numérico); MAPAS arriba sigue el orden del Excel
+    # fuente, que no siempre coincide (ya pasó con M4.1.01/M4.1.02). Se ordena acá, una sola
+    # vez, para que ese desorden no se cuele de nuevo en un futuro ajuste manual de MAPAS.
+    def _clave_codigo(mp: dict) -> tuple:
+        return tuple(
+            int(p) if p.isdigit() else p
+            for p in mp["codigo"].lstrip("M").split(".")
+        )
+    mapas.sort(key=_clave_codigo)
 
     matriz_c = {
         "leyenda": {
