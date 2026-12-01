@@ -362,6 +362,14 @@
           "filtrar_canton": true
         },
         {
+          "nombre": "Vulnerabilidad de acuíferos — permeabilidad litológica (M1.1.06)",
+          "archivo": null,
+          "calculada": "litologia_permeabilidad",
+          "fuente": "Clasificación propia sobre Geología general (Dirección de Agua, MINAE)",
+          "estado": "parcial",
+          "nota": "Mapa M1.1.06. Clasifica las 25 unidades litológicas nacionales de 'Geología general (Dirección de Agua)' en cuatro clases de permeabilidad relativa (Alta/Media-alta/Media-baja/Baja), según el tipo de roca o sedimento dominante (ver permeabilidad_litologica.json). Esto es solo el factor O (litología) del método GOD de vulnerabilidad de acuíferos; faltan los factores G (tipo de acuífero: libre/confinado) y D (profundidad del nivel freático), que requieren criterio hidrogeológico de SENARA. No reemplaza un estudio GOD oficial, y hereda los huecos de cobertura de la capa de origen."
+        },
+        {
           "nombre": "Amenaza por eventos secos (IMN)",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:IMN_AMENAZA_EVENTOS_SECOS",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",

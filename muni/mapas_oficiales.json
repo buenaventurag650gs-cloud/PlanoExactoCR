@@ -51,11 +51,11 @@
           "numero": "1.4",
           "id": "geo_hidrogeologico",
           "nombre": "Vulnerabilidad de acuíferos",
-          "estado": "pendiente",
+          "estado": "parcial",
           "grupo": "Recurso hídrico",
-          "faltante": "hidrogeología, perfil, infiltración, índice GOD",
-          "descripcion": "Hidrogeología, perfil hidrogeológico, potencial de infiltración, precipitación, índice GOD. Susceptibilidad de contaminación de aguas subterráneas; requiere criterio SENARA.",
-          "insumos": []
+          "faltante": "tipo de acuífero (G) y profundidad del nivel freático (D) del método GOD; criterio SENARA",
+          "descripcion": "Susceptibilidad de contaminación de aguas subterráneas (índice GOD). Por ahora solo se resuelve el factor O (litología): se clasifica la geología general de la Dirección de Agua en cuatro clases de permeabilidad relativa según el tipo de roca o sedimento. Los factores G (tipo de acuífero) y D (profundidad del nivel freático) siguen pendientes y requieren criterio SENARA.",
+          "insumos": ["Vulnerabilidad de acuíferos — permeabilidad litológica (M1.1.06)"]
         },
         {
           "numero": "1.5",

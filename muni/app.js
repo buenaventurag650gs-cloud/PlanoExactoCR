@@ -90,7 +90,7 @@
      Si no se puede leer, el atlas sigue funcionando con su propio catálogo. */
   const ESTRUCTURA_URL = 'https://planoexactocr.com/data/estructura_pr.json';
 
-  const [cap, catalogo, escudosDoc, simbDoc, estructura, arbolesDoc] = await Promise.all([
+  const [cap, catalogo, escudosDoc, simbDoc, estructura, arbolesDoc, permeabilidadDoc] = await Promise.all([
     fetch('capas.json').then((r) => r.json()),
     fetch('mapas_oficiales.json').then((r) => r.json()),
     fetch('escudos.json').then((r) => r.json()).catch(() => ({ escudos: {} })),
@@ -99,8 +99,12 @@
     // Lista cerrada de 553 árboles endémicos de Costa Rica con categoría UICN, del Geovisor
     // de la Lista Roja de Árboles de Costa Rica (ver gbifEndemicosArbolesFC más abajo).
     fetch('arboles_endemicos.json').then((r) => r.json()).catch(() => null),
+    // Tabla de permeabilidad relativa por unidad litológica (factor O del método GOD, M1.1.06).
+    // Ver litologiaPermeabilidadFC más abajo.
+    fetch('permeabilidad_litologica.json').then((r) => r.json()).catch(() => null),
   ]);
   const arbolesEndemicos = (arbolesDoc && arbolesDoc.especies) || [];
+  const permeabilidadLitologica = permeabilidadDoc || {};
   const escudosDB = (escudosDoc && escudosDoc.escudos) || {};
   const SIMB = simbDoc.capas || {};
   const BASE_UI = simbDoc.base_visible_siempre || [];
@@ -430,6 +434,17 @@
     }
     if (c && c.calculada === 'uso_actual_tierra') {
       const fc = await usoActualTierraFC();
+      datosCapa.set(nombre, fc);
+      return fc;
+    }
+    // Vulnerabilidad de acuíferos (M1.1.06, factor O del método GOD): toma la geología general
+    // de la Dirección de Agua (ya recortada al cantón por el camino normal de arriba) y le
+    // agrega, por cada polígono, la clase de permeabilidad relativa de su unidad litológica
+    // (ver litologiaPermeabilidadFC). Esto es SOLO el factor O; los factores G (tipo de
+    // acuífero) y D (profundidad del nivel freático) del GOD completo requieren criterio de
+    // SENARA y no están disponibles en una fuente pública.
+    if (c && c.calculada === 'litologia_permeabilidad') {
+      const fc = await litologiaPermeabilidadFC();
       datosCapa.set(nombre, fc);
       return fc;
     }
@@ -3707,6 +3722,33 @@
     agregar(bosque, 'Bosque');
     agregar(urbano, 'Urbano');
     agregar(cultivo, 'Cultivo');
+    return { type: 'FeatureCollection', features };
+  }
+
+  // Permeabilidad relativa por unidad litológica (M1.1.06, factor O del método GOD). La
+  // geología general de la Dirección de Agua trae el código de unidad en ETIQUETA (p. ej.
+  // "Qal", "Boc"); permeabilidad_litologica.json clasifica cada una de las 25 unidades del
+  // país en 4 clases (Alta/Media-alta/Media-baja/Baja) según el tipo de roca o sedimento
+  // dominante. Es sensible a mayúsculas (SCp y ScP son unidades distintas): primero se prueba
+  // el código tal cual, y solo si no aparece se intenta sin distinguir mayúsculas, por si la
+  // fuente trae alguna variante de tipeo que no esté en la tabla.
+  async function litologiaPermeabilidadFC() {
+    const base = await obtenerDatos('Geología general (Dirección de Agua)');
+    const tabla = permeabilidadLitologica || {};
+    const porMinuscula = {};
+    Object.keys(tabla).forEach((k) => { if (k !== '_meta') porMinuscula[k.toLowerCase()] = tabla[k]; });
+    const features = (base && base.features || []).map((f) => {
+      const etiqueta = f.properties ? f.properties.ETIQUETA : null;
+      const clave = etiqueta ? String(etiqueta).trim() : '';
+      const info = tabla[clave] || porMinuscula[clave.toLowerCase()] || null;
+      return {
+        type: 'Feature',
+        geometry: f.geometry,
+        properties: Object.assign({}, f.properties, {
+          _clase_permeabilidad: info ? info.clase : 'Sin clasificar',
+        }),
+      };
+    });
     return { type: 'FeatureCollection', features };
   }
 

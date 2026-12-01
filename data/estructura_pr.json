@@ -1502,7 +1502,7 @@
    "atlas": "geo_hidrogeologico",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; requiere criterio SENARA",
+   "observacion": "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; ya se resuelve el factor O (litología, clasificada en 4 clases de permeabilidad relativa desde la geología general de la Dirección de Agua); faltan G y D, que requieren criterio SENARA",
    "sintesis": false
   },
   {

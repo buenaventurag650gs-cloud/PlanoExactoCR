@@ -1,0 +1,30 @@
+{
+  "_meta": {
+    "fuente": "Dirección de Agua (MINAE), capa WFS DA_GEOLOGIA_GENERAL (Geología general), 25 unidades litológicas nacionales",
+    "nota": "Clasificación propia de permeabilidad relativa por tipo de roca/sedimento dominante, para el factor O (litología/vulnerabilidad del acuífero) del método GOD. No es una tabla oficial de SENARA/DGM: es una interpretación hidrogeológica razonable para ordenar el territorio, mientras no exista un estudio GOD formal. Clave = ETIQUETA tal como viene en la fuente (sensible a mayúsculas: SCp y ScP son unidades distintas)."
+  },
+  "Boc": {"clase": "Baja", "unidad": "Basamento oceánico", "litologia": "Basaltos, diabasas, brechas, gabros, plagiogranitos, pedernales", "razon": "Roca ígnea/volcánica masiva: permeabilidad primaria baja, solo secundaria por fracturas"},
+  "SCp": {"clase": "Media-baja", "unidad": "Sedimentos del Cretácico-Paleoceno", "litologia": "Conglomerados, areniscas, areniscas calcáreas, lutitas, brechas", "razon": "Secuencia mixta con lutitas intercaladas que reducen la permeabilidad promedio"},
+  "Qal": {"clase": "Alta", "unidad": "Depósitos aluviales", "litologia": "Arenas, gravas", "razon": "Sedimentos sueltos de alta porosidad y permeabilidad; acuíferos someros típicos"},
+  "ScC": {"clase": "Media-alta", "unidad": "Sedimentos carbonatados del Cretácico", "litologia": "Calizas, calcarenitas, calcilutitas, areniscas", "razon": "Calizas con posible porosidad/karst secundario, aunque variable"},
+  "Spe": {"clase": "Media-baja", "unidad": "Sedimentos del Paleoceno-Eoceno", "litologia": "Areniscas, conglomerados, lutitas, basaltos", "razon": "Intercalación con lutitas y basaltos que limitan la permeabilidad"},
+  "Qc": {"clase": "Alta", "unidad": "Depósitos coluviales", "litologia": "Arenas, gravas, bloques", "razon": "Material suelto y heterogéneo, generalmente permeable"},
+  "Qa": {"clase": "Alta", "unidad": "Depósitos arenosos litorales", "litologia": "Arenas", "razon": "Arenas sueltas: alta porosidad y permeabilidad"},
+  "ScP": {"clase": "Media-alta", "unidad": "Sedimentos carbonatados del Paleógeno", "litologia": "Calizas, calcarenitas, areniscas", "razon": "Calizas con posible porosidad secundaria"},
+  "Sm": {"clase": "Media-baja", "unidad": "Sedimentos del Mioceno", "litologia": "Conglomerados, areniscas, brechas, lutitas, lodolitas, tobas, tobitas", "razon": "Secuencia heterogénea con abundantes finos (lutitas, lodolitas)"},
+  "Vmp": {"clase": "Media-alta", "unidad": "Vulcanismo del Mio-Plioceno", "litologia": "Lavas, brechas, tobas", "razon": "Rocas volcánicas con permeabilidad secundaria por fracturas y brechas"},
+  "Eppl": {"clase": "Media-baja", "unidad": "Depósitos epiclásticos", "litologia": "Areniscas, lutitas", "razon": "Presencia de lutitas reduce la permeabilidad frente a un depósito puramente arenoso"},
+  "Igppl": {"clase": "Media-alta", "unidad": "Ignimbritas del Plio-Pleistoceno", "litologia": "Tobas", "razon": "Ignimbritas con porosidad y fracturamiento, permeabilidad secundaria relevante"},
+  "Sppl": {"clase": "Media-alta", "unidad": "Sedimentos del Plio-Pleistoceno", "litologia": "Areniscas, conglomerados", "razon": "Sedimentos poco consolidados, dominantemente gruesos"},
+  "Imp": {"clase": "Baja", "unidad": "Intrusivos del Mio-Plioceno", "litologia": "Gabros, monzonitas, dioritas", "razon": "Roca ígnea intrusiva sana: permeabilidad primaria muy baja"},
+  "Qp": {"clase": "Alta", "unidad": "Paleoterrazas", "litologia": "Arenas, gravas", "razon": "Sedimentos sueltos de alta permeabilidad"},
+  "Sol": {"clase": "Media-baja", "unidad": "Sedimentos del Oligoceno", "litologia": "Lutitas, limolitas, arcillolitas, conglomerados, areniscas, brechas", "razon": "Predominan los finos (lutitas, limolitas, arcillolitas)"},
+  "IT": {"clase": "Baja", "unidad": "Intrusivo Talamanca", "litologia": "Dioritas, granodioritas, tonalitas, gabros, monzonitas", "razon": "Roca ígnea intrusiva sana: permeabilidad primaria muy baja"},
+  "Igpl": {"clase": "Media-alta", "unidad": "Ignimbritas del Pleistoceno", "litologia": "Tobas", "razon": "Ignimbritas con porosidad y fracturamiento"},
+  "VC": {"clase": "Media-alta", "unidad": "Vulcanismo del Cuaternario", "litologia": "Lavas, tobas, tefras", "razon": "Rocas y depósitos volcánicos recientes, permeabilidad secundaria por fracturas y vesículas"},
+  "Mom": {"clase": "Media-baja", "unidad": "Melange del Oligoceno-Mioceno", "litologia": "Basaltos, gabros, calizas, areniscas, lutitas, brechas, pedernales", "razon": "Mezcla tectonizada muy heterogénea, con bloques de baja permeabilidad dominando"},
+  "Svppl": {"clase": "Media-baja", "unidad": "Sedimentos volcánicos del Plio-Pleistoceno", "litologia": "Mesobrecha, conglomerados, arcillas, arenas, lutitas", "razon": "Mezcla con fracción fina (arcillas, lutitas) relevante"},
+  "SvPpl": {"clase": "Media-baja", "unidad": "Sedimentos volcánicos del Plio-Pleistoceno", "litologia": "Mesobrecha, conglomerados, arcillas, arenas, lutitas", "razon": "Mezcla con fracción fina (arcillas, lutitas) relevante"},
+  "Ql": {"clase": "Baja", "unidad": "Depósitos lacustres", "litologia": "Lutitas", "razon": "Sedimento fino de muy baja permeabilidad"},
+  "Qs": {"clase": "Baja", "unidad": "Suelos residuales", "litologia": "Arcillas, limos", "razon": "Material fino de baja permeabilidad"}
+}

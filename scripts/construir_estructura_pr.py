@@ -543,8 +543,10 @@ MAPAS = [
      "para el detalle urbano."),
     # Recurso hídrico
     ("M1.1.06", "Vulnerabilidad de acuíferos", 3, "atlas", "geo_hidrogeologico", False,
-     None, "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; "
-     "requiere criterio SENARA"),
+     None, "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; ya se "
+     "resuelve el factor O (litología, clasificada en 4 clases de permeabilidad relativa "
+     "desde la geología general de la Dirección de Agua); faltan G y D, que requieren "
+     "criterio SENARA"),
     ("M1.1.07", "Recarga acuífera", 3, "equipo", None, False, None,
      "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de "
      "Schosinsky (2006), con pruebas de infiltración"),
