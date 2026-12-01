@@ -528,18 +528,19 @@ MAPAS = [
      "Litología, estratigrafía y estructuras geológicas. Falta la geología de la DGM"),
     ("M1.1.02", "Geomorfología", 3, "atlas", "geo_geodinamica", False, None,
      "Unidades geomorfológicas y procesos geodinámicos. Hoy esta lámina también trae "
-     "pendiente, relieve relativo, densidad de drenaje, erosión y sedimentación "
-     "combinados; falta separarlos en sus propias láminas (M1.1.03 a M1.1.05)"),
-    ("M1.1.03", "Densidad de drenaje", 3, "atlas", None, False, None,
-     "Densidad de la red de drenaje (km/km²); hoy viene combinada dentro de M1.1.02 "
-     "(Geomorfología), falta separarla en su propia lámina"),
-    ("M1.1.04", "Erosión activa", 3, "atlas", None, False, None,
-     "Erosión laminar, cárcavas, grietas, cicatrices, surcos y otros procesos; hoy "
-     "viene combinada dentro de M1.1.02 (Geomorfología), falta separarla en su propia "
-     "lámina"),
-    ("M1.1.05", "Sedimentación activa", 3, "atlas", None, False, None,
-     "Conos de talus, abanicos aluviales, deltas y barras de sedimentación; hoy viene "
-     "combinada dentro de M1.1.02 (Geomorfología), falta separarla en su propia lámina"),
+     "relieve relativo, densidad de drenaje, erosión y sedimentación combinados; falta "
+     "separarlos en sus propias láminas"),
+    # 2026-11-30: "Pendientes" ya tenía su propia lámina en el visor (geo_pendientes, las 5
+    # clases del Anexo 1 del DE 44710) pero sin código del índice maestro; se le asigna
+    # M1.1.03 porque es, de los componentes de Geomorfología, el que ya está resuelto de
+    # verdad. Densidad de drenaje, erosión y sedimentación activa siguen sin lámina propia
+    # (solo combinadas dentro de M1.1.02) y por eso quedan sin código todavía, como
+    # "Limitantes edáficas" en Edafoaptitud.
+    ("M1.1.03", "Pendientes", 3, "atlas", "geo_pendientes", False, None,
+     "Pendiente del terreno en las cinco clases del Anexo 1 del Decreto Ejecutivo 44710 "
+     "(0-5, 5-15, 15-30, 30-60 y más de 60 %), calculada del modelo de elevación (SRTM "
+     "~30 m) por el método de Horn. Resolución de 30 m: sirve para lectura cantonal, no "
+     "para el detalle urbano."),
     # Recurso hídrico
     ("M1.1.06", "Vulnerabilidad de acuíferos", 3, "atlas", "geo_hidrogeologico", False,
      None, "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; "
