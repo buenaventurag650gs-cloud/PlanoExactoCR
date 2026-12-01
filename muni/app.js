@@ -933,7 +933,10 @@
   construirCatalogo();
   // La pestaña de arranque es "Mapas" (índice maestro), no el Visor: es donde se generan
   // las láminas oficiales, que es lo que se usa la mayor parte del tiempo.
-  mostrarVista('estructura');
+  // Se difiere con setTimeout a que termine de ejecutarse todo este script: construirEstructura()
+  // usa SUBGRUPOS_MAPA, declarada más abajo, y llamarla de una vez caía en la zona muerta
+  // temporal de esa constante (el script se cortaba a medias y la tabla quedaba vacía).
+  setTimeout(() => mostrarVista('estructura'), 0);
 
   const baseCantones = await fetch('https://planoexactocr.com/data/cantones.geojson').then((r) => r.json()).catch(() => null);
   cantonesTodos = baseCantones;
