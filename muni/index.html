@@ -13,7 +13,9 @@
           --ok:#3fb950; --warn:#d29922; --off:#8b949e; --bad:#f85149; }
   * { box-sizing: border-box; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, sans-serif; }
-  #app { display:grid; grid-template-columns: 380px 1fr; grid-template-rows: auto 1fr; height:100%; }
+  /* Por defecto (pestaña Mapas) no hay panel lateral: una sola columna. mostrarVista() lo
+     cambia a "380px 1fr" cuando se entra al Visor, que sí lo necesita. */
+  #app { display:grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr; height:100%; }
   #barraCanton { grid-column: 1 / -1; display:flex; align-items:center; gap:10px; padding:8px 16px;
                  background:var(--panel); border-bottom:1px solid var(--line); }
   #barraCanton label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.03em;
@@ -506,7 +508,7 @@
     <select id="selCanton"><option value="">Elegí el cantón…</option></select>
     <p class="sub">La municipalidad y su escudo se completan solos según el cantón. Se puede cambiar desde cualquier pestaña.</p>
   </div>
-  <div id="panel">
+  <div id="panel" hidden>
     <h1>Tablero de mapas</h1>
     <p class="sub">Configurá los mapas que piden SETENA (decreto 44710 / IFA) y el INVU (MAPRIOT) y exportalos en PDF o PNG. Uso interno del equipo.</p>
 
@@ -531,20 +533,20 @@
       <div class="fila-botones">
         <button id="btnReset" class="sec">Reiniciar</button>
       </div>
-      <p class="sub" style="margin-top:8px">Para generar los mapas oficiales (uno por uno o el atlas completo con índice y cajetín), andá a la pestaña <b>Estructura cartográfica</b>.</p>
+      <p class="sub" style="margin-top:8px">Para generar los mapas oficiales (uno por uno o el atlas completo con índice y cajetín), andá a la pestaña <b>Mapas</b>.</p>
     </div>
   </div>
 
   <div id="derecha">
     <div id="pestanas">
-      <button class="pest activa" data-vista="visor">🗺 Visor</button>
-      <button class="pest" data-vista="estructura">🧩 Estructura cartográfica</button>
+      <button class="pest activa" data-vista="estructura">🧩 Mapas</button>
+      <button class="pest" data-vista="visor">🗺 Visor</button>
       <button class="pest" data-vista="datosInec">📊 Datos INEC</button>
       <button class="pest" data-vista="matrizPr">📋 Matriz PR</button>
       <span class="pest-nota" id="pestNota"></span>
     </div>
     <div id="vistas">
-  <div id="map">
+  <div id="map" hidden>
     <div id="avisos"></div>
     <div id="leyenda"><h3>Simbología</h3><div class="vacia">Elegí un cantón para empezar.</div></div>
     <div id="cajetinPreview" hidden>
@@ -559,9 +561,9 @@
 
       <!-- Estructura cartográfica: toda la obra de un vistazo. Cada mapa con las capas que
            necesita, de dónde sale cada una, y un botón que lo genera en el momento. -->
-      <div id="estructura" hidden>
+      <div id="estructura">
         <div class="est-cab">
-          <h2>Estructura cartográfica</h2>
+          <h2>Mapas</h2>
           <p>Todos los mapas que pide la normativa, con los insumos de cada uno y de dónde salen. <b>Descargar lámina</b> compone un mapa en el momento; el atlas completo junta todos los que estén disponibles con su índice.</p>
           <div class="exp-cfg">
             <div class="campo">

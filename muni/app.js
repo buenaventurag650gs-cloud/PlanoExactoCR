@@ -931,6 +931,9 @@
   // ---------- selector de cantón ----------
   construirCapasBase();
   construirCatalogo();
+  // La pestaña de arranque es "Mapas" (índice maestro), no el Visor: es donde se generan
+  // las láminas oficiales, que es lo que se usa la mayor parte del tiempo.
+  mostrarVista('estructura');
 
   const baseCantones = await fetch('https://planoexactocr.com/data/cantones.geojson').then((r) => r.json()).catch(() => null);
   cantonesTodos = baseCantones;
