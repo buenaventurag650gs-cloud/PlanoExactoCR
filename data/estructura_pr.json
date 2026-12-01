@@ -1540,11 +1540,11 @@
    "componente": "1.1",
    "correlativo": "07",
    "etapa": 3,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "geo_recarga",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de Schosinsky (2006), con pruebas de infiltración",
+   "observacion": "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de Schosinsky (2006) con pruebas de infiltración de campo; se aproxima con datos nacionales (pendiente del DEM, cobertura, zona de vida y una clasificación propia de textura por suborden de suelo), sin pruebas de infiltración reales ni el balance mensual completo",
    "sintesis": false
   },
   {
@@ -1583,10 +1583,10 @@
    "correlativo": "10",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": null,
+   "atlas": "geo_radios_pozos",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Áreas de influencia de pozos. Capa dinámica: requiere el registro de pozos (SENARA)",
+   "observacion": "Ubicación de pozos y manantiales según el registro de concesiones de agua subterránea de la Dirección de Agua (MINAE)",
    "sintesis": false
   },
   {
@@ -1660,6 +1660,20 @@
    "sintesis": false
   },
   {
+   "codigo": "1.1.16",
+   "nombre": "Pendientes",
+   "bloque": "1",
+   "componente": "1.1",
+   "correlativo": "16",
+   "etapa": 3,
+   "resuelve": "atlas",
+   "atlas": "geo_pendientes",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Pendiente del terreno en las cinco clases del Anexo 1 del Decreto Ejecutivo 44710 (0-5, 5-15, 15-30, 30-60 y más de 60 %), calculada del modelo de elevación por el método de Horn. Capa de apoyo (no es un factor con código del índice maestro)",
+   "sintesis": false
+  },
+  {
    "codigo": "M1.1.90",
    "nombre": "IFA Geoaptitud",
    "bloque": "1",
@@ -1670,7 +1684,7 @@
    "atlas": "geo_integrado",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Síntesis del componente; integra los 15 factores anteriores (1.1.01 a 1.1.15), que quedan en el atlas como láminas de apoyo sin código propio del índice maestro",
+   "observacion": "Síntesis del componente; integra los factores anteriores (1.1.01 a 1.1.16), que quedan en el atlas como láminas de apoyo sin código propio del índice maestro",
    "sintesis": true
   },
   {

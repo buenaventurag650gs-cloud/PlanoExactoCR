@@ -783,6 +783,21 @@
   function codigoOficial(m) {
     return (m && CODIGO_DE[m.id]) || '';
   }
+  // Número interno de las láminas de APOYO (los factores de Geoaptitud: "1.1.07",
+  // "1.1.10", "1.1.16"...). No es un código M oficial —no se cita en el INVU— pero sí
+  // identifica la lámina para organizar los exports. Solo entran los códigos que NO
+  // empiezan con "M"; los que sí (oficiales) se resuelven por codigoOficial.
+  const CODIGO_APOYO_DE = {};
+  if (estructura && Array.isArray(estructura.mapas)) {
+    estructura.mapas.forEach((mp) => {
+      if (mp.atlas && !/^M/.test(mp.codigo) && !CODIGO_APOYO_DE[mp.atlas]) {
+        CODIGO_APOYO_DE[mp.atlas] = mp.codigo;
+      }
+    });
+  }
+  function codigoApoyo(m) {
+    return (m && CODIGO_APOYO_DE[m.id]) || '';
+  }
   // Bloque del índice maestro (0 Mapa Base, 1 EsIVA, 2 Diagnóstico...) de cada mapa, para
   // agrupar el índice del atlas igual que el índice maestro y no por institución del
   // catálogo interno: un mismo bloque (p. ej. "0 · Mapa Base") reúne mapas que en
@@ -2242,8 +2257,12 @@
             filas += `<tr class="idx-grupo"><td colspan="3">${esc(grupo.icono)} ${esc(grupo.etiqueta)}</td></tr>`;
           }
           num++;
-          const cod = codigoOficial(m);
-          filas += `<tr><td class="idx-num">${num}</td><td class="idx-cod">${cod ? esc(cod) : ''}</td><td>${esc(nombreMapa(m))}</td></tr>`;
+          // Código oficial (M...) si lo tiene; si no, el número de apoyo (1.1.07...) en gris.
+          const codOf = codigoOficial(m);
+          const codAp = codOf ? '' : codigoApoyo(m);
+          const celdaCod = codOf ? esc(codOf)
+            : codAp ? `<span class="idx-apoyo">${esc(codAp)}</span>` : '';
+          filas += `<tr><td class="idx-num">${num}</td><td class="idx-cod">${celdaCod}</td><td>${esc(nombreMapa(m))}</td></tr>`;
         });
         return filas;
       })();
@@ -2304,17 +2323,25 @@
     hojas.forEach(({ i, m }, n) => {
       const lam = document.createElement('div');
       lam.className = 'lamina';
-      // Nombre de archivo de esta lámina dentro del .zip exportado: código M oficial (o
-      // "Apoyo" si no tiene) + nombre del mapa, para que cada PNG se identifique solo con
-      // el código con que ese mapa se cita en el EsIVA/Diagnóstico/Propuesta o el INVU.
-      const codArchivo = codigoOficial(m) || 'Apoyo';
+      // Nombre de archivo de esta lámina dentro del .zip exportado: código M oficial si lo
+      // tiene; si es de apoyo pero con número interno (1.1.07...), ese número; si no, "Apoyo".
+      // Más el nombre del mapa. Así cada PNG se identifica con su código/número.
+      const codArchivo = codigoOficial(m) || codigoApoyo(m) || 'Apoyo';
       lam.dataset.archivo = `${codArchivo} ${nombreMapa(m)}`.replace(/[\/\\:*?"<>|]/g, '_');
+      // Encabezado: código M oficial (negro, grande) si lo tiene; si es de apoyo con número
+      // interno, ese número marcado "apoyo" (gris, para que no se confunda con un M oficial);
+      // si no tiene ningún número, solo "Mapa de apoyo".
+      const subtitCod = codigoOficial(m)
+        ? `<span class="lam-codigo">${esc(codigoOficial(m))}</span>`
+        : codigoApoyo(m)
+          ? `<span class="lam-codigo lam-codigo-apoyo">${esc(codigoApoyo(m))} · apoyo</span>`
+          : `<span class="lam-codigo lam-codigo-apoyo">Mapa de apoyo</span>`;
       lam.innerHTML = `
         <div class="lam-hoja">
           <div class="lam-izq">
             <div class="lam-cab">
               <div class="lam-titulo">${esc(nombreMapa(m))}</div>
-              <div class="lam-subtit">${codigoOficial(m) ? `<span class="lam-codigo">${esc(codigoOficial(m))}</span> · ` : `<span class="lam-codigo lam-codigo-apoyo">Mapa de apoyo</span> · `}${esc(grupoLamina(m))}</div>
+              <div class="lam-subtit">${subtitCod} · ${esc(grupoLamina(m))}</div>
             </div>
             <div class="lam-mapa-zona" id="zona-${i}">
               <div class="lam-mapa-wrap" id="wrap-${i}">
@@ -3083,6 +3110,9 @@
     '1.1.11': 'Amenazas naturales', '1.1.12': 'Amenazas naturales',
     '1.1.13': 'Amenazas naturales', '1.1.14': 'Amenazas naturales',
     '1.1.15': 'Amenazas naturales',
+    // Pendientes es una capa de apoyo adicional (no uno de los 15 factores del Excel):
+    // su propio subtítulo, para no mezclarla con "Amenazas naturales".
+    '1.1.16': 'Relieve (capa de apoyo adicional)',
   };
 
   /* Vista principal: el índice maestro del Plan Regulador, con los códigos M que comparten

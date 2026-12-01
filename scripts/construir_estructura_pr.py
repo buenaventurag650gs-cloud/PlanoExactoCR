@@ -551,18 +551,28 @@ MAPAS = [
     ("1.1.06", "Vulnerabilidad de acuíferos", 3, "atlas", "geo_hidrogeologico", False,
      None, "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; "
      "requiere criterio SENARA"),
-    ("1.1.07", "Recarga acuífera", 3, "equipo", None, False, None,
+    # Recarga acuífera YA tiene lámina real en el atlas (geo_recarga). El enlace se había
+    # perdido en la reorganización del 2026-12-01 al reescribir el bloque desde el Excel
+    # (la columna "ID en el atlas" del Excel trae aquí el NOMBRE del factor, no el id de la
+    # capa, así que el enlace había que recuperarlo del catálogo, no borrarlo). Es de apoyo
+    # (sin código M), pero construida: no debe aparecer como "sin insumos".
+    ("1.1.07", "Recarga acuífera", 3, "atlas", "geo_recarga", False, None,
      "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de "
-     "Schosinsky (2006), con pruebas de infiltración"),
+     "Schosinsky (2006) con pruebas de infiltración de campo; se aproxima con datos "
+     "nacionales (pendiente del DEM, cobertura, zona de vida y una clasificación propia "
+     "de textura por suborden de suelo), sin pruebas de infiltración reales ni el balance "
+     "mensual completo"),
     ("1.1.08", "Protección de ríos y quebradas", 3, "atlas", None, False, None,
      "Áreas de protección legal (Ley Forestal art. 33). Capa dinámica: falta calcular "
      "el retiro sobre la hidrografía (base_hidrica)"),
     ("1.1.09", "Protección de nacientes", 3, "atlas", None, False, None,
      "Áreas de protección legal. Capa dinámica: requiere el inventario de nacientes "
      "(AyA/SENARA) para calcular el radio de protección"),
-    ("1.1.10", "Radios operativos de pozos", 3, "atlas", None, False, None,
-     "Áreas de influencia de pozos. Capa dinámica: requiere el registro de pozos "
-     "(SENARA)"),
+    # Radios operativos de pozos también tiene lámina real (geo_radios_pozos); mismo caso
+    # que 1.1.07: el enlace se recupera del catálogo, no se inventa. De apoyo pero construida.
+    ("1.1.10", "Radios operativos de pozos", 3, "atlas", "geo_radios_pozos", False, None,
+     "Ubicación de pozos y manantiales según el registro de concesiones de agua subterránea "
+     "de la Dirección de Agua (MINAE)"),
     # Amenazas naturales
     ("1.1.11", "Sismicidad local", 3, "atlas", "amenaza_fallas", False, None,
      "Densidad sísmica (sismos/km²); solo fallas del cuaternario (IGN) como proxy, la "
@@ -578,8 +588,18 @@ MAPAS = [
      "cotas SINAMOT"),
     ("1.1.15", "Inundación", 3, "atlas", "amenaza_inundacion", False, None,
      "Áreas susceptibles a inundación"),
+    # Capa de apoyo adicional: Pendientes (geo_pendientes) está armada en el atlas pero NO es
+    # uno de los 15 factores que lista el Excel (va aparte, con su propio subtítulo, para no
+    # pretender que es un factor del índice maestro). Antes de la reorganización del
+    # 2026-12-01 ocupaba el slot M1.1.03 como arreglo temporal; al alinear con el Excel ese
+    # slot pasó a ser "Densidad de drenaje", así que Pendientes se re-ubica aquí, al final,
+    # sin código M, para no perderla.
+    ("1.1.16", "Pendientes", 3, "atlas", "geo_pendientes", False, None,
+     "Pendiente del terreno en las cinco clases del Anexo 1 del Decreto Ejecutivo 44710 "
+     "(0-5, 5-15, 15-30, 30-60 y más de 60 %), calculada del modelo de elevación por el "
+     "método de Horn. Capa de apoyo (no es un factor con código del índice maestro)"),
     ("M1.1.90", "IFA Geoaptitud", 3, "atlas", "geo_integrado", False, None,
-     "Síntesis del componente; integra los 15 factores anteriores (1.1.01 a 1.1.15), que "
+     "Síntesis del componente; integra los factores anteriores (1.1.01 a 1.1.16), que "
      "quedan en el atlas como láminas de apoyo sin código propio del índice maestro"),
 
     # ---- Bloque 1 · Bioaptitud
