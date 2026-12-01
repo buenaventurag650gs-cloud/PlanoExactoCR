@@ -675,6 +675,15 @@
           "faltante": "fuente de actividades/empleo",
           "descripcion": "Distribución de las actividades productivas.",
           "insumos": []
+        },
+        {
+          "numero": "7.2",
+          "id": "eco_valores_zh",
+          "nombre": "Valores de suelo (zonas homogéneas ONT)",
+          "estado": "parcial",
+          "faltante": "plataforma ONT completa del cantón (hoy solo muestra puntual por remates)",
+          "descripcion": "Valor unitario del terreno (colones/m²) por zona homogénea del ONT, en los puntos donde ya hay un remate judicial con finca inscrita.",
+          "insumos": ["Valores de suelo (zonas homogéneas ONT)"]
         }
       ]
     },

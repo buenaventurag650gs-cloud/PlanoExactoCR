@@ -2381,10 +2381,10 @@
    "correlativo": "03",
    "etapa": 4,
    "resuelve": "atlas",
-   "atlas": null,
+   "atlas": "eco_valores_zh",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "PlanoExactoCR ya tiene avalúos de remates: insumo directo",
+   "observacion": "Muestra puntual (no la plataforma ONT completa): valor unitario de zona homogénea tomado de los remates judiciales con finca inscrita que ya trae PlanoExactoCR. Donde no hubo remates en el cantón, no hay punto; se puede completar con la plataforma real del ONT si la municipalidad la comparte.",
    "sintesis": false
   },
   {

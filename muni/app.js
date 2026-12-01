@@ -1635,12 +1635,18 @@
     if (e.rangos && e.rangos.campo) {
       const campo = e.rangos.campo;
       const grupos = new Map();
+      const gruposPuntos = new Map();
       (fc.features || []).forEach((f) => {
         const p = partesDe(f.geometry);
-        if (!p.anillos.length) return;
         const col = colorRango(e.rangos, f.properties ? f.properties[campo] : null);
-        if (!grupos.has(col)) grupos.set(col, []);
-        grupos.get(col).push(...p.anillos);
+        if (p.anillos.length) {
+          if (!grupos.has(col)) grupos.set(col, []);
+          grupos.get(col).push(...p.anillos);
+        }
+        if (p.puntos.length) {
+          if (!gruposPuntos.has(col)) gruposPuntos.set(col, []);
+          gruposPuntos.get(col).push(...p.puntos);
+        }
       });
       const borde = Math.max(peso * 0.5, 0.04);
       let sc = '';
@@ -1650,6 +1656,17 @@
         sc += `<path d="${dDe(anillos, px, true)}" fill="${col}" fill-opacity="${e.relleno || 0.8}"` +
               ` fill-rule="nonzero" stroke="#ffffff" stroke-width="${borde}"` +
               ` vector-effect="non-scaling-stroke" stroke-linejoin="miter"/>`;
+      }
+      // Rangos sobre geometría de PUNTO (p. ej. valor unitario de terreno por finca): un
+      // círculo algo más grande que un punto normal, con borde blanco, para que se note sobre
+      // el fondo de contexto. Misma mecánica de color que los polígonos de arriba, distinta
+      // geometría (una capa de rangos solo tiene una u otra, nunca ambas a la vez).
+      for (const [col, puntos] of gruposPuntos) {
+        puntos.forEach((p) => {
+          const q = px(p);
+          sc += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(vb / 650) * k}" fill="${col}"` +
+                ` stroke="#fff" stroke-width="${0.4 * k}" vector-effect="non-scaling-stroke"/>`;
+        });
       }
       return sc;
     }
@@ -2629,7 +2646,7 @@
             });
             colores.forEach((col, idx) => {
               if (!presentes.has(idx)) return;
-              leyenda.push([etiquetas[idx] || col, { __color: col, geom: 'poligono' }]);
+              leyenda.push([etiquetas[idx] || col, { __color: col, geom: est.geom || 'poligono' }]);
             });
           } else {
             leyenda.push([nombre, nombre]);

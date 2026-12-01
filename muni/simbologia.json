@@ -830,6 +830,39 @@
         },
         "otro": "#bdbdbd"
       }
+    },
+    "Valores de suelo (zonas homogéneas ONT)": {
+      "color": "#3182bd",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.9,
+      "geom": "punto",
+      "rangos": {
+        "campo": "valor",
+        "breaks": [
+          0,
+          15000,
+          30000,
+          60000,
+          120000,
+          100000000
+        ],
+        "colores": [
+          "#eff3ff",
+          "#bdd7e7",
+          "#6baed6",
+          "#3182bd",
+          "#08519c"
+        ],
+        "etiquetas": [
+          "Menos de ₡15 000/m²",
+          "₡15 000 a 30 000/m²",
+          "₡30 000 a 60 000/m²",
+          "₡60 000 a 120 000/m²",
+          "Más de ₡120 000/m²"
+        ],
+        "otro": "#eeeeee"
+      }
     }
   }
 }

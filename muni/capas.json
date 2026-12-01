@@ -791,6 +791,18 @@
           "nota": "Centros educativos públicos activos (escuelas, colegios, CINDEA, CTP, etc.), con nombre, circuito, dirección regional y distrito. Alimenta M2.1.05 Facilidades comunales."
         }
       ]
+    },
+    {
+      "eje": "Eje económico",
+      "capas": [
+        {
+          "nombre": "Valores de suelo (zonas homogéneas ONT)",
+          "archivo": "datos/valores_zh_remates.geojson",
+          "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — vía avalúos de remates judiciales de PlanoExactoCR",
+          "estado": "disponible",
+          "nota": "Alimenta M2.3.03 Valores de suelo. El ONT aprueba una Plataforma de Valores de Terrenos por Zonas Homogéneas por cantón, pero no existe como geoservicio nacional: cada municipalidad la publica por su lado, casi siempre como PDF estático, no como capa descargable. En vez de esperar a conseguir ese archivo cantón por cantón, se usa el valor unitario ONT (colones/m²) que ya trae cada remate judicial con finca inscrita (ent.zh en data/remates.json), con su punto exacto. Es una MUESTRA puntual, no la plataforma completa: solo hay dato donde hubo un remate en ese cantón: cantones sin remates no muestran nada acá. No reemplaza la plataforma oficial completa del ONT si se consigue con la municipalidad; se regenera con scripts/construir_valores_zh.py."
+        }
+      ]
     }
   ]
 }

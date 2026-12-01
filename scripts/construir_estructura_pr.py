@@ -806,8 +806,12 @@ MAPAS = [
     ("M2.3.01", "Actividades económicas", 4, "atlas", "eco_actividades",
      False, None, "Requiere el directorio de empresas"),
     ("M2.3.02", "Turismo", 4, "equipo", None, False, "si aplica", ""),
-    ("M2.3.03", "Valores de suelo", 4, "atlas", None,
-     False, None, "PlanoExactoCR ya tiene avalúos de remates: insumo directo"),
+    ("M2.3.03", "Valores de suelo", 4, "atlas", "eco_valores_zh",
+     False, None,
+     "Muestra puntual (no la plataforma ONT completa): valor unitario de zona homogénea "
+     "tomado de los remates judiciales con finca inscrita que ya trae PlanoExactoCR. Donde "
+     "no hubo remates en el cantón, no hay punto; se puede completar con la plataforma real "
+     "del ONT si la municipalidad la comparte."),
     ("M2.3.90", "Resultados del eje económico", 4, "equipo", None,
      False, None, "Síntesis del componente"),
 
