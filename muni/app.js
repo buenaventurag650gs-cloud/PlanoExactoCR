@@ -793,6 +793,30 @@
   if (estructura && Array.isArray(estructura.bloques)) {
     estructura.bloques.forEach((b) => { BLOQUE_INFO[b.codigo] = b; });
   }
+  // Componente del índice maestro (0.0 Mapa Base, 1.1 Geoaptitud, 1.2 Bioaptitud...) de
+  // cada mapa: es el mismo agrupado, más fino que el bloque, que ya usa "el generador de
+  // mapas" (la vista de índice maestro de la pestaña Mapas, construirIndiceMaestro). El
+  // encabezado de cada lámina exportada debe decir lo mismo que esa vista — antes decía la
+  // institución cruda del catálogo interno (p. ej. "6. Diagnóstico físico-espacial" para
+  // M0.0.01, que en el índice maestro es "0.0 · Mapa Base") y no coincidía.
+  const COMPONENTE_DE = {};
+  const COMPONENTE_INFO = {};
+  if (estructura && Array.isArray(estructura.mapas)) {
+    estructura.mapas.forEach((mp) => {
+      if (mp.atlas && mp.componente && !COMPONENTE_DE[mp.atlas]) COMPONENTE_DE[mp.atlas] = mp.componente;
+    });
+  }
+  if (estructura && Array.isArray(estructura.componentes)) {
+    estructura.componentes.forEach((c) => { COMPONENTE_INFO[c.codigo] = c; });
+  }
+  // Rótulo del encabezado de la lámina: "0.0 · Mapa Base" si el mapa tiene componente del
+  // índice maestro (igual que en "el generador de mapas"); si no (mapa de apoyo, sin
+  // código oficial), se cae a la institución del catálogo interno, que es lo único que hay.
+  function grupoLamina(m) {
+    const comp = m && COMPONENTE_DE[m.id];
+    if (comp && COMPONENTE_INFO[comp]) return `${comp} · ${COMPONENTE_INFO[comp].nombre}`;
+    return (m && m.institucion) || '';
+  }
   // Grupo bajo el que cae un mapa en el índice del atlas: el bloque del índice maestro
   // (rotulado "0 · Mapa Base", etc.) para los que tienen código oficial; todos los que NO
   // tienen código oficial —sin importar su institución del catálogo interno— caen juntos en
@@ -2248,7 +2272,7 @@
           <div class="lam-izq">
             <div class="lam-cab">
               <div class="lam-titulo">${esc(nombreMapa(m))}</div>
-              <div class="lam-subtit">${codigoOficial(m) ? `<span class="lam-codigo">${esc(codigoOficial(m))}</span> · ` : `<span class="lam-codigo lam-codigo-apoyo">Mapa de apoyo</span> · `}${esc(m.institucion)}</div>
+              <div class="lam-subtit">${codigoOficial(m) ? `<span class="lam-codigo">${esc(codigoOficial(m))}</span> · ` : `<span class="lam-codigo lam-codigo-apoyo">Mapa de apoyo</span> · `}${esc(grupoLamina(m))}</div>
             </div>
             <div class="lam-mapa-zona" id="zona-${i}">
               <div class="lam-mapa-wrap" id="wrap-${i}">
