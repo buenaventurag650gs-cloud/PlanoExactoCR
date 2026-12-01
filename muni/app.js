@@ -769,6 +769,31 @@
     if (!m) return '';
     return CODIGO_DE[m.id] || m.numero || '';
   }
+  // Bloque del índice maestro (0 Mapa Base, 1 EsIVA, 2 Diagnóstico...) de cada mapa, para
+  // agrupar el índice del atlas igual que el índice maestro y no por institución del
+  // catálogo interno: un mismo bloque (p. ej. "0 · Mapa Base") reúne mapas que en
+  // mapas_oficiales.json quedan repartidos entre Antropoaptitud y Diagnóstico, y agruparlos
+  // por institución ahí se veía como si el bloque cambiara mapa a mapa.
+  const BLOQUE_DE = {};
+  const BLOQUE_INFO = {};
+  if (estructura && Array.isArray(estructura.mapas)) {
+    estructura.mapas.forEach((mp) => {
+      if (mp.atlas && mp.bloque && !BLOQUE_DE[mp.atlas]) BLOQUE_DE[mp.atlas] = mp.bloque;
+    });
+  }
+  if (estructura && Array.isArray(estructura.bloques)) {
+    estructura.bloques.forEach((b) => { BLOQUE_INFO[b.codigo] = b; });
+  }
+  // Grupo bajo el que cae un mapa en el índice del atlas: el bloque del índice maestro si se
+  // conoce (rotulado "0 · Mapa Base", etc.), o la institución del catálogo si no hay bloque.
+  function grupoIndice(m) {
+    const bloque = m && BLOQUE_DE[m.id];
+    if (bloque && BLOQUE_INFO[bloque]) {
+      const b = BLOQUE_INFO[bloque];
+      return { clave: 'b' + bloque, etiqueta: `${bloque} · ${b.nombre}`, icono: b.icono || '🗺' };
+    }
+    return { clave: 'i' + (m && m.institucion), etiqueta: (m && m.institucion) || '', icono: '🗺' };
+  }
   // Nombre con el que se rotula la lámina: el oficial del índice maestro si el mapa tiene
   // código asignado; si no, el nombre propio del atlas.
   function nombreMapa(m) {
@@ -1243,7 +1268,11 @@
       // cajetín y la cabecera no se aprieten demasiado).
       h = Math.min(hNom, Math.max(hNom * 0.55, altoIdeal));
     }
-    return { nombre, w, h, vertical, k: w / ANCHO_BASE };
+    // hNom (alto nominal, SIN el recorte por forma del cantón) se expone aparte porque la
+    // portada/índice del atlas no es un mapa: no debe heredar el recorte pensado para que el
+    // mapa no deje aire de sobra, o el índice se queda sin espacio y las últimas filas se
+    // cortan (justo lo que se veía al exportar en horizontal con un cantón alargado).
+    return { nombre, w, h, hNom, vertical, k: w / ANCHO_BASE };
   }
 
   function aplicarPapel() {
@@ -2127,22 +2156,38 @@
     // 0) Portada/índice del atlas (solo si es el atlas completo, no una lámina suelta ni ad hoc).
     if (!soloEstos && !mapasAdHoc) {
       const indiceHTML = (() => {
+        // El índice tiene que seguir el MISMO orden que las láminas de verdad (ids, ya
+        // reordenado arriba para que el atlas abra con 0.0 · Mapa Base / M0.0.xx según el
+        // índice maestro) y no el orden crudo del catálogo interno (mapas_oficiales.json),
+        // que agrupa por factor IFA y antes dejaba el Bloque 0 fuera del orden de salida.
         let filas = '';
         let num = 0;
-        catalogo.instituciones.forEach((inst) => {
-          const mapasInst = inst.mapas.filter((m) => pedidos.has(m.id));
-          if (!mapasInst.length) return;
-          filas += `<tr class="idx-grupo"><td colspan="3">${esc(inst.icono || '🗺')} ${esc(inst.nombre)}</td></tr>`;
-          mapasInst.forEach((m) => {
-            num++;
-            const cod = codigoDe(m);
-            filas += `<tr><td class="idx-num">${num}</td><td class="idx-cod">${cod ? esc(cod) : ''}</td><td>${esc(nombreMapa(m))}</td></tr>`;
-          });
+        let grupoActual = null;
+        ids.forEach((id) => {
+          const m = defMapa(id);
+          if (!m) return;
+          const grupo = grupoIndice(m);
+          if (grupo.clave !== grupoActual) {
+            grupoActual = grupo.clave;
+            filas += `<tr class="idx-grupo"><td colspan="3">${esc(grupo.icono)} ${esc(grupo.etiqueta)}</td></tr>`;
+          }
+          num++;
+          const cod = codigoDe(m);
+          filas += `<tr><td class="idx-num">${num}</td><td class="idx-cod">${cod ? esc(cod) : ''}</td><td>${esc(nombreMapa(m))}</td></tr>`;
         });
         return filas;
       })();
       const portada = document.createElement('div');
       portada.className = 'lamina';
+      // La portada no es un mapa: siempre a la altura NOMINAL de la hoja (papel.hNom), aunque
+      // esta impresión use una hoja más corta que la nominal porque el cantón es alargado
+      // (ver papelActual) — si no, el índice hereda ese recorte y las últimas filas no caben.
+      portada.style.setProperty('--ph', papel.hNom + 'mm');
+      // Con muchas láminas (atlas completo, ~60 mapas) el índice igual puede quedar muy
+      // apretado incluso a la altura nominal: se reduce un poco la letra por fila de más
+      // allá de 40, hasta un 78 % como piso, para que todo el índice quepa en una sola hoja.
+      const filasIndice = indiceHTML.split('<tr').length - 1;
+      const escalaIndice = filasIndice > 40 ? Math.max(0.78, 1 - (filasIndice - 40) * 0.008) : 1;
       portada.innerHTML = `
         <div class="lam-hoja lam-portada">
           <div class="portada-contenido">
@@ -2158,7 +2203,7 @@
               ${profesional ? `<div>Profesional responsable: <b>${esc(profesional)}</b></div>` : ''}
               <div>${esc(mesAnio)}</div>
             </div>
-            <table class="portada-indice">
+            <table class="portada-indice" style="font-size:calc(${escalaIndice} * 2.2mm * var(--k))">
               <thead><tr><th>#</th><th>Código</th><th>Mapa</th></tr></thead>
               <tbody>${indiceHTML}</tbody>
             </table>

@@ -30,7 +30,7 @@
           "estado": "disponible",
           "requiere_dem": true,
           "grupo": "Geodinámico externo",
-          "descripcion": "Unidades geomorfológicas y procesos geodinámicos. Esta lámina también trae, combinados, pendiente, relieve relativo, densidad de drenaje, erosión y sedimentación (M1.1.03 a M1.1.05 del índice maestro); falta separarlos en sus propias láminas.",
+          "descripcion": "Unidades geomorfológicas y procesos geodinámicos; incluye también pendiente, relieve relativo, densidad de drenaje, erosión y sedimentación (M1.1.03 a M1.1.05), aún sin separar en láminas propias.",
           "insumos": [
             "Curvas de nivel 10m",
             "DEM del IGN"
@@ -53,9 +53,11 @@
           "nombre": "Vulnerabilidad de acuíferos",
           "estado": "parcial",
           "grupo": "Recurso hídrico",
-          "faltante": "tipo de acuífero (G) y profundidad del nivel freático (D) del método GOD; criterio SENARA",
-          "descripcion": "Susceptibilidad de contaminación de aguas subterráneas (índice GOD). Por ahora solo se resuelve el factor O (litología): se clasifica la geología general de la Dirección de Agua en cuatro clases de permeabilidad relativa según el tipo de roca o sedimento. Los factores G (tipo de acuífero) y D (profundidad del nivel freático) siguen pendientes y requieren criterio SENARA.",
-          "insumos": ["Vulnerabilidad de acuíferos — permeabilidad litológica (M1.1.06)"]
+          "faltante": "Factores G (tipo de acuífero) y D (profundidad del nivel freático): requieren criterio SENARA.",
+          "descripcion": "Índice GOD de vulnerabilidad de acuíferos. Solo resuelve el factor O (litología), clasificando la geología de la Dirección de Agua en 4 clases de permeabilidad.",
+          "insumos": [
+            "Vulnerabilidad de acuíferos — permeabilidad litológica (M1.1.06)"
+          ]
         },
         {
           "numero": "1.10",
@@ -63,9 +65,11 @@
           "nombre": "Recarga potencial de acuíferos",
           "estado": "parcial",
           "grupo": "Recurso hídrico",
-          "faltante": "pruebas de infiltración de campo (Fc real); balance mensual completo (intercepción, evapotranspiración, humedad del suelo)",
-          "descripcion": "Recarga potencial aproximada por el balance de Schosinsky (2006): Ci = Kp (pendiente) + Kv (cobertura) + Kfc (textura del suelo), multiplicado por la precipitación anual. Kp y Kv salen de la tabla oficial del método; Kfc es una clasificación propia por suborden de suelo (no hay pruebas de infiltración de campo); la precipitación es la banda representativa de la zona de vida. Es una aproximación anual de primer orden, no el balance mensual completo que pide el Anexo 1.",
-          "insumos": ["Recarga potencial de acuíferos — balance de Schosinsky simplificado (M1.1.07)"]
+          "faltante": "Pruebas de infiltración de campo (Fc real) y balance mensual completo.",
+          "descripcion": "Recarga potencial por el balance de Schosinsky (2006): Ci = Kp (pendiente) + Kv (cobertura) + Kfc (suelo), por la precipitación anual. Aproximación de primer orden con datos nacionales, no el balance mensual completo del Anexo 1.",
+          "insumos": [
+            "Recarga potencial de acuíferos — balance de Schosinsky simplificado (M1.1.07)"
+          ]
         },
         {
           "numero": "1.11",
@@ -74,7 +78,9 @@
           "estado": "disponible",
           "grupo": "Recurso hídrico",
           "descripcion": "Ubicación de pozos y manantiales según el registro de concesiones de aprovechamiento de agua de la Dirección de Agua (MINAE): un punto por cada captación subterránea otorgada, solicitada o vencida, clasificada como pozo o manantial.",
-          "insumos": ["Radios operativos de pozos (M1.1.10)"]
+          "insumos": [
+            "Radios operativos de pozos (M1.1.10)"
+          ]
         },
         {
           "numero": "1.5",
@@ -113,8 +119,8 @@
           "id": "geo_amenazas",
           "nombre": "Factor amenazas naturales (legado)",
           "estado": "parcial",
-          "faltante": "sismicidad (RSN/UCR), amenaza volcánica (OVSICORI/UNA), licuefacción (SENARA/UCR), tsunami (SINAMOT/UCR) — ninguna disponible en WFS público al 2026-11",
-          "descripcion": "Vista combinada anterior (deslizamientos, fallas, inundación, sismicidad, amenaza volcánica, licuefacción, tsunami) — superada por las láminas separadas de \"Amenazas naturales\" de arriba; se deja por compatibilidad.",
+          "faltante": "Sismicidad, volcánica, licuefacción y tsunami: sin fuente pública en WFS a 2026-11.",
+          "descripcion": "Vista combinada anterior de amenazas naturales; superada por las láminas separadas de arriba, se deja solo por compatibilidad.",
           "insumos": [
             "Coronas de deslizamientos",
             "Deslizamientos",
@@ -189,7 +195,7 @@
           "id": "bio_gbif_amenazadas",
           "nombre": "Hábitat de especies amenazadas o endémicas",
           "estado": "disponible",
-          "descripcion": "No es un mapa de hábitat formal (no existe esa capa oficial en Costa Rica): son registros puntuales de presencia dentro del cantón, de dos fuentes — especies en categoría CR/EN/VU de la Lista Roja UICN (GBIF, incluye los de CRBio) y árboles endémicos de Costa Rica evaluados en la Lista Roja (Geovisor del Grupo de Árboles Amenazados).",
+          "descripcion": "Registros puntuales de presencia en el cantón (no un mapa de hábitat formal, que no existe en Costa Rica): especies CR/EN/VU de la Lista Roja UICN (GBIF/CRBio) y árboles endémicos evaluados (Geovisor de Árboles Amenazados).",
           "insumos": [
             "Especies amenazadas (GBIF)",
             "Árboles endémicos (Lista Roja)"
@@ -223,7 +229,7 @@
           "id": "eda_tipo_suelo",
           "nombre": "Órdenes del suelo",
           "estado": "disponible",
-          "descripcion": "Órdenes de suelo según la taxonomía USDA (Mapa de Órdenes y Subórdenes de Suelos de Costa Rica, MAG/INTA-ITCR 2015, nacional, mismo detalle que usan los estudios profesionales de Plan Regulador), coloreados por categoría. Incluye clases mixtas (ej. Alfisoles/Entisoles).",
+          "descripcion": "Órdenes de suelo (taxonomía USDA, Mapa de Órdenes y Subórdenes MAG/INTA-ITCR 2015, el mismo detalle que usan los estudios profesionales de Plan Regulador), coloreados por categoría; incluye clases mixtas.",
           "insumos": [
             "Órdenes del suelo"
           ]
@@ -243,7 +249,7 @@
           "id": "eda_capacidad_uso",
           "nombre": "IFA Capacidad de uso de la tierra",
           "estado": "disponible",
-          "descripcion": "Clases I-VIII de capacidad de uso de las tierras (Decreto 23214 / metodología oficial) donde hay levantamiento municipal (Montes de Oca, Liberia); en el resto del país, aproximada a partir del orden de suelo MAG/INTA-ITCR 2015 (no es el estudio oficial completo: falta pendiente, profundidad, drenaje y erosión a nivel nacional).",
+          "descripcion": "Clases I-VIII de capacidad de uso (Decreto 23214) donde hay levantamiento municipal (Montes de Oca, Liberia); en el resto del país, aproximada por orden de suelo MAG/INTA-ITCR 2015 (falta pendiente, profundidad, drenaje y erosión a nivel nacional).",
           "insumos": [
             "Capacidad de uso de las tierras"
           ]
@@ -253,7 +259,7 @@
           "id": "eda_fertilidad",
           "nombre": "IFA Fertilidad del suelo",
           "estado": "disponible",
-          "descripcion": "Potencial de uso agrícola según la fertilidad del suelo donde hay levantamiento municipal (Montes de Oca, Liberia); en el resto del país, aproximado por orden de suelo MAG/INTA-ITCR 2015 (criterio pedológico general, no un estudio de fertilidad real).",
+          "descripcion": "Potencial de uso agrícola por fertilidad donde hay levantamiento municipal (Montes de Oca, Liberia); en el resto del país, aproximado por orden de suelo MAG/INTA-ITCR 2015 (criterio general, no un estudio de fertilidad real).",
           "insumos": [
             "Potencial de uso agrícola por fertilidad"
           ]
@@ -273,7 +279,7 @@
           "id": "eda_integrado",
           "nombre": "IFA Edafoaptitud integrado",
           "estado": "disponible",
-          "faltante": "solo Montes de Oca por ahora (depende de capacidad de uso y fertilidad, que vienen del mpk del equipo).",
+          "faltante": "Solo Montes de Oca por ahora: depende de capacidad de uso y fertilidad del equipo.",
           "descripcion": "Integración de edafoaptitud: categoría de fragilidad IFA (Muy alta / Moderada) por unidad de capacidad de uso y fertilidad.",
           "insumos": [
             "Categorías de uso de la tierra (IFA)"
@@ -295,7 +301,7 @@
           "id": "ant_uso_antropico",
           "nombre": "IFA Uso antrópico",
           "estado": "parcial",
-          "faltante": "Cobertura MAF2020 (el servidor de SINIA que la publicaba se retiró; sitios arqueológicos ya está disponible desde nov 2026)",
+          "faltante": "Cobertura MAF2020: el servidor de SINIA que la publicaba se retiró.",
           "descripcion": "Uso del suelo según qué tan intervenido está (urbano, cultivos, cobertura MAF), con las áreas protegidas y el patrimonio como restricción encima.",
           "insumos": [
             "Uso urbano 1:5mil",
@@ -321,7 +327,7 @@
           "nombre": "Patrimonio arqueológico e histórico",
           "estado": "disponible",
           "solo_pdf": false,
-          "descripcion": "Sitios arqueológicos registrados por el Museo Nacional (MNCR), cada uno con un área de influencia de 500 m donde una obra debería consultar al MNCR antes de intervenir. Dato protegido por el acceso del atlas (coordenadas exactas, riesgo de huaqueo).",
+          "descripcion": "Sitios arqueológicos del Museo Nacional (MNCR), cada uno con 500 m de área de influencia donde una obra debe consultar al MNCR antes de intervenir. Coordenadas protegidas (riesgo de huaqueo).",
           "insumos": [
             "Área de influencia arqueológica (500 m)",
             "Sitios arqueológicos registrados"
@@ -361,8 +367,8 @@
           "id": "servicios",
           "nombre": "Infraestructura y servicios",
           "estado": "parcial",
-          "faltante": "sin saneamiento ni alcantarillado pluvial (sin fuente nacional georreferenciada); sin rellenos sanitarios ni plantas de tratamiento (sin fuente nacional)",
-          "descripcion": "Reutiliza la misma lámina de Servicios públicos de M2.2.08 a M2.2.10 (agua, energía y telecomunicaciones), vista acá como el componente de infraestructura y servicios de la antropoaptitud.",
+          "faltante": "Saneamiento, alcantarillado pluvial, rellenos sanitarios y plantas de tratamiento: sin fuente nacional georreferenciada.",
+          "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.08-M2.2.10: agua, energía, telecomunicaciones) como componente de infraestructura de la antropoaptitud.",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",
@@ -491,8 +497,8 @@
           "id": "circulacion_transporte",
           "nombre": "Circulación y transporte",
           "estado": "disponible",
-          "descripcion": "Red vial nacional y cantonal, vía férrea, aeropuertos/aeródromos y paradas de autobús (CTP) sobre relieve sombreado. Es el mapa del índice maestro para transporte (M2.2.06); los aeropuertos van acá, no en M0.0.05.",
-          "faltante": "no hay trazado de las rutas de bus (solo paradas): el proyecto GTFS de la UCR/CTP para digitalizar los recorridos sigue en piloto a 2026",
+          "descripcion": "Red vial nacional y cantonal, vía férrea, aeropuertos/aeródromos y paradas de autobús (CTP) sobre relieve sombreado. Mapa del índice maestro para transporte (M2.2.06).",
+          "faltante": "Rutas de bus (solo hay paradas): el proyecto GTFS de UCR/CTP sigue en piloto a 2026.",
           "insumos": [
             "Red vial nacional (MOPT)",
             "Red vial cantonal",
@@ -638,8 +644,8 @@
           "id": "servicios",
           "nombre": "Servicios públicos",
           "estado": "parcial",
-          "faltante": "sin saneamiento ni alcantarillado pluvial (sin fuente nacional georreferenciada)",
-          "descripcion": "Agua, energía y telecomunicaciones del cantón en un solo mapa: red y postes eléctricos, radiobases de telecomunicaciones, ASADAS, tomas y concesiones de agua. Mapa único para M2.2.08 (agua potable), M2.2.09 (saneamiento y pluvial) y M2.2.10 (energía y telecomunicaciones).",
+          "faltante": "Saneamiento y alcantarillado pluvial: sin fuente nacional georreferenciada.",
+          "descripcion": "Agua, energía y telecomunicaciones en un solo mapa: red y postes eléctricos, radiobases, ASADAS, tomas y concesiones de agua. Mapa único para M2.2.08 a M2.2.10.",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",
@@ -684,8 +690,8 @@
           "id": "soc_poblacion",
           "nombre": "Facilidades comunales",
           "estado": "parcial",
-          "faltante": "ya trae salud (CCSS + INEC) y educación (MEP); faltan instalaciones deportivas, comunales/culturales y mercados (sin fuente nacional identificada aún)",
-          "descripcion": "Equipamiento social y comunal del cantón. Manda M2.1.05 \"Facilidades comunales\" (MAPRIOT 1.3.64): EBAIS y otras sedes de salud, centros educativos públicos, áreas deportivas/comunales/culturales y mercados.",
+          "faltante": "Áreas deportivas/comunales/culturales y mercados: sin fuente nacional identificada aún.",
+          "descripcion": "Equipamiento social y comunal: EBAIS/salud (CCSS+INEC) y centros educativos (MEP). Manda M2.1.05 \"Facilidades comunales\" (MAPRIOT 1.3.64).",
           "insumos": [
             "Sedes de salud",
             "Centros de salud (INEC)",
@@ -707,8 +713,8 @@
           "id": "soc_crecimiento",
           "nombre": "Crecimiento y proyección de población por distrito",
           "estado": "disponible",
-          "faltante": "Tasa intercensal INEC (no es una proyección a futuro independiente; el INEC no publica series de tiempo distritales adicionales).",
-          "descripcion": "Tasa de crecimiento poblacional por distrito (% anual), coloreada por rangos (pierde/estable/crece). Manda M2.1.02 Crecimiento y proyección de población por distrito.",
+          "faltante": "No es una proyección a futuro: el INEC no publica series de tiempo distritales adicionales.",
+          "descripcion": "Tasa de crecimiento poblacional por distrito (% anual, intercensal INEC), coloreada por rangos. Manda M2.1.02.",
           "insumos": [
             "Crecimiento de población por distrito"
           ]
@@ -718,8 +724,8 @@
           "id": "soc_pobreza_nbi",
           "nombre": "Pobreza y vulnerabilidad social",
           "estado": "disponible",
-          "faltante": "Usa Necesidades Básicas Insatisfechas (NBI) del INEC como proxy oficial; no es la línea de pobreza por ingreso del INEC (esa no tiene geometría distrital pública).",
-          "descripcion": "Porcentaje de hogares con al menos una NBI por distrito, coloreado por rangos. Manda M2.1.03 Pobreza y vulnerabilidad social.",
+          "faltante": "Es un proxy (NBI); la línea de pobreza por ingreso del INEC no tiene geometría distrital.",
+          "descripcion": "Porcentaje de hogares con al menos una NBI (Necesidades Básicas Insatisfechas, INEC) por distrito, coloreado por rangos. Manda M2.1.03.",
           "insumos": [
             "Pobreza y vulnerabilidad social (NBI) por distrito"
           ]
@@ -739,8 +745,8 @@
           "id": "soc_deficit_vivienda",
           "nombre": "Déficit de vivienda",
           "estado": "disponible",
-          "faltante": "Es déficit CUALITATIVO (viviendas con carencias de materiales/espacio/servicios) por distrito; no incluye el déficit cuantitativo (unidades nuevas que faltan), que el INEC no publica con geometría distrital.",
-          "descripcion": "Déficit habitacional cualitativo por distrito (% de viviendas), coloreado por rangos. Manda M2.1.06 Déficit de vivienda.",
+          "faltante": "Déficit cuantitativo (unidades nuevas): el INEC no lo publica con geometría distrital.",
+          "descripcion": "Déficit habitacional cualitativo por distrito (% de viviendas con carencias de materiales/espacio/servicios), coloreado por rangos. Manda M2.1.06.",
           "insumos": [
             "Déficit habitacional cualitativo por distrito"
           ]
@@ -760,7 +766,7 @@
           "id": "zonas_vida",
           "nombre": "Zonas de vida (Holdridge)",
           "estado": "disponible",
-          "descripcion": "Zonas de vida de Holdridge del cantón (CENIGA, I09_ZonasVida_Holdridge_CR_2026), coloreadas por zona. El manual la pide como mapa aparte dentro del análisis de cambio climático, no solo como insumo de la IFA Bioaptitud.",
+          "descripcion": "Zonas de vida de Holdridge (CENIGA, I09_ZonasVida_Holdridge_CR_2026), coloreadas por zona; el manual la pide como mapa aparte de cambio climático, no solo como insumo de Bioaptitud.",
           "insumos": [
             "Zonas de vida"
           ]
