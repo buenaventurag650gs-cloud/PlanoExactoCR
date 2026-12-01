@@ -797,10 +797,11 @@
       "capas": [
         {
           "nombre": "Valores de suelo (zonas homogéneas ONT)",
-          "archivo": "datos/valores_suelo_zh.geojson",
-          "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — vía avalúos de remates judiciales de PlanoExactoCR",
+          "archivo": "https://sig.hacienda.go.cr/server/rest/services/Zonas_Homogeneas_ONT/MapServer/0",
+          "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — geoservicio ArcGIS",
           "estado": "disponible",
-          "nota": "Alimenta M2.3.03 Valores de suelo. El ONT aprueba una Plataforma de Valores de Terrenos por Zonas Homogéneas por cantón, pero no existe como geoservicio nacional: cada municipalidad la publica por su lado, casi siempre como PDF estático, no como capa descargable. En vez de esperar a conseguir ese archivo cantón por cantón, se usa el valor unitario ONT (colones/m²) que ya trae cada remate judicial con finca inscrita (ent.zh en data/remates.json), con su punto exacto. Es una MUESTRA puntual, no la plataforma completa: solo hay dato donde hubo un remate en ese cantón: cantones sin remates no muestran nada acá. Este archivo (datos/valores_suelo_zh.geojson) es un ARCHIVO propio, ya desvinculado de los remates activos: scripts/construir_valores_zh.py solo le SUMA puntos nuevos cada vez que corre, nunca lo regenera de cero, así que no pierde datos cuando un remate se retira del listado vigente. No reemplaza la plataforma oficial completa del ONT si se consigue con la municipalidad."
+          "filtrar_canton": true,
+          "nota": "Alimenta M2.3.03 Valores de suelo. Es la Plataforma de Valores de Terrenos por Zonas Homogéneas real del ONT (polígonos, no una muestra): campo VALOR en colones/m², COD_ZONAH y NOMBRE_ZONAH identifican la zona, TIPO_DE_USO el tipo de vía. Este geoservicio ya se usaba puntualmente en PlanoExactoCR para enriquecer cada remate judicial (scripts/actualizar.py, zona_homogenea()); acá se consulta completo, recortado al cantón, como cualquier otra capa nacional del ArcGIS de una institución. No se usan los valores de los remates como indicador (son una muestra sesgada: solo donde hubo un remate, no representativa del mercado)."
         }
       ]
     }

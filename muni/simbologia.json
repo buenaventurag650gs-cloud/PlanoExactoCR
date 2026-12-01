@@ -835,10 +835,10 @@
       "color": "#3182bd",
       "trazo": "solido",
       "peso": 0.3,
-      "relleno": 0.9,
-      "geom": "punto",
+      "relleno": 0.75,
+      "geom": "poligono",
       "rangos": {
-        "campo": "valor",
+        "campo": "VALOR",
         "breaks": [
           0,
           15000,

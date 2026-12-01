@@ -2384,7 +2384,7 @@
    "atlas": "eco_valores_zh",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Muestra puntual (no la plataforma ONT completa): valor unitario de zona homogénea tomado de los remates judiciales con finca inscrita que ya trae PlanoExactoCR. Donde no hubo remates en el cantón, no hay punto; se puede completar con la plataforma real del ONT si la municipalidad la comparte.",
+   "observacion": "Plataforma de Valores de Terrenos por Zonas Homogéneas del ONT (Ministerio de Hacienda), geoservicio ArcGIS, recortada al cantón. No se usan los valores de los remates judiciales: son una muestra sesgada (solo donde hubo un remate), no representativa del mercado.",
    "sintesis": false
   },
   {

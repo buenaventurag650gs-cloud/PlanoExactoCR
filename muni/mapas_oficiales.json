@@ -680,9 +680,8 @@
           "numero": "7.2",
           "id": "eco_valores_zh",
           "nombre": "Valores de suelo (zonas homogéneas ONT)",
-          "estado": "parcial",
-          "faltante": "plataforma ONT completa del cantón (hoy solo muestra puntual por remates)",
-          "descripcion": "Valor unitario del terreno (colones/m²) por zona homogénea del ONT, en los puntos donde ya hay un remate judicial con finca inscrita.",
+          "estado": "disponible",
+          "descripcion": "Plataforma de Valores de Terrenos por Zonas Homogéneas del ONT (Ministerio de Hacienda): valor unitario del terreno (colones/m²) por zona homogénea.",
           "insumos": ["Valores de suelo (zonas homogéneas ONT)"]
         }
       ]
