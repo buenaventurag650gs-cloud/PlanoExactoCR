@@ -460,10 +460,11 @@
       datosCapa.set(nombre, fc);
       return fc;
     }
-    // Radios operativos de pozos (M1.1.10): filtra "Zonas de protección de captaciones"
-    // (Dirección de Agua) a TIPO=POZO (ver radiosPozosFC).
+    // Pozos y manantiales (M1.1.10): registro de concesiones de agua subterránea de la
+    // Dirección de Agua, filtrado a captaciones tipo pozo y manantial (ver
+    // pozosManantialesConcesionesFC).
     if (c && c.calculada === 'radios_pozos') {
-      const fc = await radiosPozosFC();
+      const fc = await pozosManantialesConcesionesFC();
       datosCapa.set(nombre, fc);
       return fc;
     }
@@ -3905,30 +3906,91 @@
     return { type: 'FeatureCollection', features };
   }
 
-  // Radios operativos de pozos (M1.1.10). "Zonas de protección de captaciones" (Dirección de
-  // Agua) trae 202 polígonos nacionales con TIPO=POZO o TIPO=NACIENTE; acá se queda solo con
-  // los de pozo (los de naciente son el insumo de M1.1.09, que sigue pendiente). El campo ZONA
-  // trae tres anillos oficiales con variantes de tipeo en la fuente (con y sin guion, y un
-  // caso sin el prefijo "ZONA DE PROTECCION"); se normaliza a tres categorías fijas.
-  function normalizaZonaPozo(zona) {
-    const z = String(zona || '').toUpperCase();
-    if (z.indexOf('ABSOLUTA') !== -1) return 'Protección absoluta inmediata';
-    if (z.indexOf('OPERACIONAL') !== -1) return 'Zona operacional';
-    if (z.indexOf('CAPTURA') !== -1) return 'Zona de captura regulada';
-    return 'Sin clasificar';
-  }
-  async function radiosPozosFC() {
-    const base = await obtenerDatos('Zonas de protección de captaciones');
-    const features = ((base && base.features) || [])
-      .filter((f) => f.properties && String(f.properties.TIPO).toUpperCase() === 'POZO')
-      .map((f) => ({
+  // Pozos y manantiales (M1.1.10). La fuente que se usaba antes, "Zonas de protección de
+  // captaciones" (Dirección de Agua, capa ZONAS_DE_PROTECCION), apenas trae 125 pozos en TODO
+  // el país porque es un listado de anillos de protección OFICIALES —un trámite aparte, no el
+  // registro completo de pozos—, y además es polígono (anillo), no punto; la lámina de
+  // referencia que compartió el usuario (SNIT 2024 / Dirección de Agua / SINIGIRH) muestra
+  // puntos de pozos y manantiales, muchos más de los que esa capa alcanza a cubrir.
+  //
+  // La fuente correcta y completa es el registro de CONCESIONES de aprovechamiento de agua
+  // (Aguas:DA_Concesiones_P): ~41 mil puntos nacionales, uno por cada concesión otorgada,
+  // solicitada o vencida. El campo TIPO_FUENTE distingue el tipo de captación: "ACUIFERO" es
+  // agua subterránea (pozo) y "NACIMIENTO" es manantial/naciente — los demás valores (QUEBRADA,
+  // RIO, OCEANO, CAUCE...) son captaciones de agua superficial y no interesan acá.
+  //
+  // OJO — bug de georreferenciación de esta capa en el servidor: su geometría propia
+  // (GEOMETRIA) da coordenadas sin sentido al pedirla en EPSG:4326 (cerca de lon -88/lat 0,
+  // en pleno Pacífico), así que NO se puede filtrar por bbox ni por CQL_FILTER=BBOX(...) como
+  // con el resto de capas de este visor. Lo que SÍ es confiable son las columnas numéricas
+  // LATITUD_CRTM05/LONGITUD_CRTM05 (la posición real, en el sistema oficial del país): se
+  // filtra por esas dos columnas con una comparación numérica simple (BETWEEN), y la posición
+  // de cada punto se reconstruye reproyectando esas columnas de CRTM05 a WGS84 con proj4 (la
+  // misma herramienta que ya se usa arriba para las paradas del CTP, que tienen el mismo
+  // problema de fuente).
+  async function pozosManantialesConcesionesFC() {
+    if (!cantonSel) return null;
+    const [lonMin, latMin, lonMax, latMax] = bboxDe(cantonSel);
+    const margen = 0.01; // ~1,1 km de holgura, por si algún punto cae justo en el borde
+    const esquinas = [
+      [lonMin - margen, latMin - margen], [lonMin - margen, latMax + margen],
+      [lonMax + margen, latMin - margen], [lonMax + margen, latMax + margen],
+    ].map(([lon, lat]) => aCRTM05(lon, lat));
+    const eMin = Math.min(...esquinas.map((e) => e[0]));
+    const eMax = Math.max(...esquinas.map((e) => e[0]));
+    const nMin = Math.min(...esquinas.map((e) => e[1]));
+    const nMax = Math.max(...esquinas.map((e) => e[1]));
+    const propiedades = 'NUMERO_POZO,NOMBRE_FUENTE,RAZON_SOCIAL,ESTADO_EXPEDIENTE,'
+      + 'TIPO_EXPEDIENTE,TIPO_FUENTE,ID_EXPEDIENTE,LATITUD_CRTM05,LONGITUD_CRTM05';
+    const filtro = "TIPO_FUENTE IN ('ACUIFERO','NACIMIENTO') AND "
+      + `LONGITUD_CRTM05 BETWEEN ${eMin} AND ${eMax} AND LATITUD_CRTM05 BETWEEN ${nMin} AND ${nMax}`;
+    const params = new URLSearchParams({
+      service: 'WFS', version: '2.0.0', request: 'GetFeature', outputFormat: 'application/json',
+      typeName: 'Aguas:DA_Concesiones_P', propertyName: propiedades, CQL_FILTER: filtro, count: '5000',
+    });
+    const url = viaProxy(`https://visor.da.go.cr/geoserver/Aguas/wfs?${params.toString()}`);
+    let data;
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      data = await r.json();
+    } catch (e) {
+      console.error('[pozos] no se pudo consultar concesiones de agua subterránea', e);
+      return null;
+    }
+    // Estados del trámite agrupados en tres categorías simples para la simbología (vigente /
+    // en trámite / cancelado o rechazado), sin perder ni un punto: todos se dibujan igual, solo
+    // cambia cómo se agrupan para el símbolo.
+    const ESTADO_SIMPLE = {
+      OTORGADO: 'Vigente', RESUELTO: 'Vigente', INSCRITO: 'Vigente', 'INSCRITO-ARTESANAL': 'Vigente',
+      'SOLICITUD NUEVA': 'En trámite',
+      CANCELADO: 'Cancelado o rechazado', 'CANCELADO POR VENCIMIENTO': 'Cancelado o rechazado',
+      DENEGADO: 'Cancelado o rechazado', 'MOROSO PAGO DE CANON': 'Cancelado o rechazado',
+    };
+    const features = [];
+    ((data && data.features) || []).forEach((f) => {
+      const p = f.properties || {};
+      const este = Number(p.LONGITUD_CRTM05), norte = Number(p.LATITUD_CRTM05);
+      if (!Number.isFinite(este) || !Number.isFinite(norte)) return;
+      let coords;
+      try { coords = deCRTM05aWGS84(este, norte); } catch (e) { return; }
+      features.push({
         type: 'Feature',
-        geometry: f.geometry,
-        properties: Object.assign({}, f.properties, {
-          _zona_pozo: normalizaZonaPozo(f.properties.ZONA),
-        }),
-      }));
-    return { type: 'FeatureCollection', features };
+        geometry: { type: 'Point', coordinates: coords },
+        properties: {
+          _tipo_fuente: p.TIPO_FUENTE === 'ACUIFERO' ? 'Pozo' : 'Manantial',
+          _estado: ESTADO_SIMPLE[p.ESTADO_EXPEDIENTE] || 'Otro',
+          numero_pozo: p.NUMERO_POZO || null,
+          nombre_fuente: p.NOMBRE_FUENTE || null,
+          razon_social: p.RAZON_SOCIAL || null,
+          estado_expediente: p.ESTADO_EXPEDIENTE || null,
+          id_expediente: p.ID_EXPEDIENTE || null,
+        },
+      });
+    });
+    // El filtro de arriba usa un rectángulo (con holgura) en vez del contorno real del cantón,
+    // así que puede traer puntos de fuera; soloCanton() recorta al polígono exacto.
+    return soloCanton({ type: 'FeatureCollection', features });
   }
 
   // Permeabilidad relativa por unidad litológica (M1.1.06, factor O del método GOD). La

@@ -700,9 +700,9 @@
           "nombre": "Radios operativos de pozos (M1.1.10)",
           "archivo": null,
           "calculada": "radios_pozos",
-          "fuente": "Dirección de Agua (MINAE), capa 'Zonas de protección de captaciones' (TIPO=POZO)",
+          "fuente": "Dirección de Agua (MINAE), capa 'Concesiones de aprovechamiento de agua' (Aguas:DA_Concesiones_P), filtrada a TIPO_FUENTE='ACUIFERO' (pozo) o 'NACIMIENTO' (manantial)",
           "estado": "disponible",
-          "nota": "Mapa M1.1.10. Filtra 'Zonas de protección de captaciones' a los 125 polígonos nacionales con TIPO=POZO (deja fuera los de TIPO=NACIENTE, que son el insumo de M1.1.09). Cada pozo trae hasta tres anillos concéntricos oficiales: zona de protección absoluta inmediata (la más restrictiva), zona operacional y zona de captura regulada (la más amplia). La fuente trae el nombre de la zona con variantes de tipeo (con y sin guion); se normalizan a las tres categorías."
+          "nota": "Mapa M1.1.10. Antes se usaba 'Zonas de protección de captaciones' (apenas 125 pozos a nivel nacional, y en polígono/anillo, no en punto). Esa capa son los anillos de protección OFICIALES de un trámite aparte, no el registro completo de pozos, y por eso dejaba fuera la mayoría de los puntos que trae la lámina de referencia de Dirección de Agua/SNIT/SINIGIRH. Ahora se usa el registro de concesiones de agua (~31 mil puntos nacionales entre pozo y manantial), que sí es el listado completo. Nota técnica: la geometría propia de esa capa (GEOMETRIA) está mal georreferenciada en el servidor —dan coordenadas sin sentido si se piden en WGS84 o si se filtra por bbox espacial—, así que se filtra por las columnas numéricas LATITUD_CRTM05/LONGITUD_CRTM05 y la posición real se reconstruye reproyectando esas dos columnas de CRTM05 a WGS84."
         },
         {
           "nombre": "Acuífero Barva (SENARA)",

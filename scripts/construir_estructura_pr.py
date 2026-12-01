@@ -560,8 +560,8 @@ MAPAS = [
      "Áreas de protección legal. Capa dinámica: requiere el inventario de nacientes "
      "(AyA/SENARA) para calcular el radio de protección"),
     ("M1.1.10", "Radios operativos de pozos", 3, "atlas", "geo_radios_pozos", False, None,
-     "Perímetros de protección oficiales alrededor de pozos (Dirección de Agua, MINAE): "
-     "zona de protección absoluta inmediata, zona operacional y zona de captura regulada"),
+     "Ubicación de pozos y manantiales según el registro de concesiones de agua subterránea "
+     "de la Dirección de Agua (MINAE)"),
     # Amenazas naturales
     ("M1.1.11", "Sismicidad local", 3, "atlas", "amenaza_fallas", False, None,
      "Densidad sísmica (sismos/km²); solo fallas del cuaternario (IGN) como proxy, la "

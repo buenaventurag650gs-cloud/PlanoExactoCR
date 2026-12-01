@@ -73,7 +73,7 @@
           "nombre": "Radios operativos de pozos",
           "estado": "disponible",
           "grupo": "Recurso hídrico",
-          "descripcion": "Perímetros de protección alrededor de pozos de captación, según la Dirección de Agua (MINAE): zona de protección absoluta inmediata (anillo más restrictivo), zona operacional y zona de captura regulada (el radio más amplio). Filtra la capa nacional de zonas de protección a los polígonos de TIPO=POZO; los de TIPO=NACIENTE quedan para M1.1.09.",
+          "descripcion": "Ubicación de pozos y manantiales según el registro de concesiones de aprovechamiento de agua de la Dirección de Agua (MINAE): un punto por cada captación subterránea otorgada, solicitada o vencida, clasificada como pozo o manantial.",
           "insumos": ["Radios operativos de pozos (M1.1.10)"]
         },
         {

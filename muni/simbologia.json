@@ -571,17 +571,17 @@
       }
     },
     "Radios operativos de pozos (M1.1.10)": {
+      "color": "#08519c",
       "trazo": "solido",
       "peso": 0.5,
-      "relleno": 0.55,
-      "geom": "poligono",
+      "relleno": 1,
+      "geom": "punto",
+      "nube": true,
       "categorias": {
-        "campo": "_zona_pozo",
+        "campo": "_tipo_fuente",
         "valores": {
-          "Protección absoluta inmediata": "#08306b",
-          "Zona operacional": "#4292c6",
-          "Zona de captura regulada": "#c6dbef",
-          "Sin clasificar": "#969696"
+          "Pozo": "#08519c",
+          "Manantial": "#41b6c4"
         },
         "otro": "#969696"
       }
