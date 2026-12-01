@@ -1685,54 +1685,61 @@
      Una mancha urbana tenue y una vialidad base suave, para ubicarse dentro del cantón
      sin competir con la información propia del mapa. Se dibuja POR DEBAJO de las capas del
      mapa (más abajo en la pila SVG) y recortado al cantón, en gris/beige de baja opacidad.
-     Qué mapas lo llevan se decide en CONTEXTO_BASE_IDS: por ahora solo M0.0.04 (Hidrografía),
-     a modo de prueba; se irá sumando a los que convenga. No entra a la leyenda (es contexto,
-     no dato); sí se declara en el pie de fuentes. */
-  const CONTEXTO_BASE_IDS = new Set(['base_hidrica']);
-  function llevaContextoBase(m) { return !!(m && CONTEXTO_BASE_IDS.has(m.id)); }
-  // Devuelve el SVG del contexto (string) y si usó algo, para el pie de fuentes. nombresPropios
-  // son las capas que el mapa YA dibuja, para no repetir (si el mapa en sí es de vías o urbano,
-  // no tiene sentido ponerlo también de contexto tenue).
-  async function contextoBaseSVG(px, k, nombresPropios) {
-    let svg = '', usoAlgo = false;
+     Va en casi todos los mapas temáticos; se EXCLUYE donde el fondo ya está cargado o el
+     mapa ES de vías/urbano (ahí el contexto sobraría): Localización (satelital), Topografía
+     (relieve fuerte), Catastro (mosaico de predios), Pendientes (ráster), Red vial y
+     Desarrollo urbano. No entra a la leyenda (es contexto, no dato); sí al pie de fuentes.
+     Se dibuja igual en el mapa principal y en el recuadro de zoom (misma lista de capas,
+     distinta proyección). */
+  const CONTEXTO_EXCLUIR = new Set([
+    'base_limites',   // Localización: fondo satelital
+    'base_curvas',    // Topografía: relieve fuerte + curvas de nivel
+    'base_catastro',  // Catastro: mosaico de predios de fondo
+    'geo_pendientes', // Pendientes: ráster de pendiente
+    'base_vial',      // ES la red vial (M0.0.05 / M2.2.07)
+    'uso_urbano',     // ES la mancha urbana (M0.0.06)
+  ]);
+  function llevaContextoBase(m) { return !!(m && !CONTEXTO_EXCLUIR.has(m.id)); }
+  // Baja las capas de contexto (mancha urbana + vías) una vez por lámina; devuelve la lista
+  // para poder dibujarla con la proyección que sea (mapa principal y recuadro de zoom). Omite
+  // las que el mapa YA dibuja (nombresPropios), para no repetir.
+  async function contextoBaseFCs(nombresPropios) {
     const propios = new Set(nombresPropios || []);
-    // 1) Mancha urbana: polígono beige-gris, sin borde, muy tenue.
-    if (!propios.has('Uso urbano 1:5mil')) {
-      try {
-        const fcU = await obtenerDatos('Uso urbano 1:5mil');
-        if (fcU && fcU.features && fcU.features.length) {
-          let d = '';
-          fcU.features.forEach((f) => { d += dDe(partesDe(f.geometry).anillos, px, true); });
-          if (d) {
-            svg += `<path d="${d}" fill="#b7a98d" fill-opacity="0.18" fill-rule="nonzero" stroke="none"/>`;
-            usoAlgo = true;
-          }
-        }
-      } catch (e) { /* sin mancha urbana si la capa no baja */ }
-    }
-    // 2) Vialidad base: líneas gris finas. La nacional un pelín más marcada que la cantonal,
-    //    pero ambas bien tenues para no robarle protagonismo al dato del mapa.
-    const vias = [
-      { nombre: 'Red vial cantonal', ancho: 0.35, op: 0.28 },
-      { nombre: 'Red vial nacional (MOPT)', ancho: 0.6, op: 0.38 },
+    const defs = [
+      { kind: 'urbano', nombre: 'Uso urbano 1:5mil' },
+      { kind: 'vial_cantonal', nombre: 'Red vial cantonal' },
+      { kind: 'vial_nacional', nombre: 'Red vial nacional (MOPT)' },
     ];
-    for (const v of vias) {
-      if (propios.has(v.nombre)) continue;
+    const out = [];
+    for (const d of defs) {
+      if (propios.has(d.nombre)) continue;
       try {
-        const fcV = await obtenerDatos(v.nombre);
-        if (fcV && fcV.features && fcV.features.length) {
-          let d = '';
-          fcV.features.forEach((f) => { d += dDe(partesDe(f.geometry).lineas, px, false); });
-          if (d) {
-            svg += `<path d="${d}" fill="none" stroke="#7d7d7d" stroke-opacity="${v.op}" ` +
-                   `stroke-width="${(v.ancho * k).toFixed(2)}" vector-effect="non-scaling-stroke" ` +
-                   `stroke-linecap="round" stroke-linejoin="round"/>`;
-            usoAlgo = true;
-          }
-        }
-      } catch (e) { /* sin esa vía si no baja */ }
+        const fc = await obtenerDatos(d.nombre);
+        if (fc && fc.features && fc.features.length) out.push({ kind: d.kind, fc });
+      } catch (e) { /* esa capa de contexto no baja: se omite */ }
     }
-    return { svg, usoAlgo };
+    return out;
+  }
+  // Dibuja el contexto (ya bajado) con la proyección px dada. Beige tenue para la mancha
+  // urbana; gris fino para las vías (la nacional un pelín más marcada que la cantonal).
+  function contextoDibujar(capas, px, k) {
+    let svg = '';
+    for (const c of capas) {
+      if (c.kind === 'urbano') {
+        let d = '';
+        c.fc.features.forEach((f) => { d += dDe(partesDe(f.geometry).anillos, px, true); });
+        if (d) svg += `<path d="${d}" fill="#b7a98d" fill-opacity="0.18" fill-rule="nonzero" stroke="none"/>`;
+      } else {
+        const nacional = c.kind === 'vial_nacional';
+        const op = nacional ? 0.38 : 0.28, ancho = nacional ? 0.6 : 0.35;
+        let d = '';
+        c.fc.features.forEach((f) => { d += dDe(partesDe(f.geometry).lineas, px, false); });
+        if (d) svg += `<path d="${d}" fill="none" stroke="#7d7d7d" stroke-opacity="${op}" ` +
+                      `stroke-width="${(ancho * k).toFixed(2)}" vector-effect="non-scaling-stroke" ` +
+                      `stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+    }
+    return svg;
   }
 
   // Barra de escala: largo "redondo" en km y qué porcentaje del ancho ocupa.
@@ -2631,15 +2638,16 @@
           if (f) fuentes.add(String(f).trim().replace(/\.$/, ''));
         }
       }
-      // Contexto transversal (mancha urbana + vialidad base) para los mapas marcados. Se
-      // calcula acá —ya se tiene el proyector px y la lista de capas propias (nombres)— y se
-      // inserta más abajo, por debajo de las capas del mapa.
-      let contextoSVG = '', contextoUso = false;
+      // Contexto transversal (mancha urbana + vialidad base) para los mapas que lo llevan.
+      // Se bajan las capas una vez acá y se dibujan dos veces: en el mapa principal (px) y en
+      // el recuadro de zoom (pxZ, más abajo). Van por debajo de las capas propias del mapa.
+      let contextoCapas = [];
       if (llevaContextoBase(m)) {
         if (prog) { prog.paso('Agregando contexto (vías y mancha urbana)…', '🧭'); }
-        const ctx = await contextoBaseSVG(px, k, nombres);
-        contextoSVG = ctx.svg; contextoUso = ctx.usoAlgo;
+        contextoCapas = await contextoBaseFCs(nombres);
       }
+      const contextoUso = contextoCapas.length > 0;
+      const contextoSVG = contextoCapas.length ? contextoDibujar(contextoCapas, px, k) : '';
       // Las fuentes del cajetín son las de las capas que se dibujaron de verdad, no una
       // lista fija: así la lámina declara exactamente de dónde salió lo que muestra.
       const fuenteEl = $(`fuentes-${i}`);
@@ -2935,16 +2943,18 @@
         // Las MISMAS capas del mapa, re-proyectadas al zoom y recortadas al cantón.
         const dCantonZ = dSuaveDe(partesCanton.anillos, pxZ, true, 1);
         const capasZ = capasFC.map(({ nombre, fc }) => capaSVG(nombre, fc, pxZ, k)).join('');
+        // Mismo contexto (mancha urbana + vías) del mapa principal, re-proyectado al zoom.
+        const contextoZ = contextoCapas.length ? contextoDibujar(contextoCapas, pxZ, k) : '';
         const recorteZ = `recz-${i}`;
-        const capasZRec = capasZ
-          ? `<clipPath id="${recorteZ}"><path d="${dCantonZ}" clip-rule="nonzero"/></clipPath>` +
-            `<g clip-path="url(#${recorteZ})">${capasZ}</g>`
-          : '';
+        const clipCantonZ = (capasZ || contextoZ)
+          ? `<clipPath id="${recorteZ}"><path d="${dCantonZ}" clip-rule="nonzero"/></clipPath>` : '';
+        const contextoZRec = contextoZ ? `<g clip-path="url(#${recorteZ})">${contextoZ}</g>` : '';
+        const capasZRec = capasZ ? `<g clip-path="url(#${recorteZ})">${capasZ}</g>` : '';
         const limiteZ = `<path d="${dCantonZ}" fill="none" stroke="${estiloDe('Límites cantonales').color}" ` +
                         `stroke-width="${2.5 * k}" stroke-dasharray="${dashDe('guion', k)}" vector-effect="non-scaling-stroke"/>`;
         const svgZ = `<svg viewBox="0 0 ${UVz} ${Hz}" preserveAspectRatio="xMidYMid slice" ` +
                      'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">' +
-                     fondoZ + capasZRec + limiteZ + '</svg>';
+                     fondoZ + clipCantonZ + contextoZRec + capasZRec + limiteZ + '</svg>';
         const multiplo = Math.max(3, Math.round(anchoMapa * relBox / lado));
         zoomEl.innerHTML = `<div class="lam-zoom-tit">${esc(cabeceraZoom.nombre)} · cabecera</div>` +
           svgZ + `<div class="lam-zoom-pie">detalle ~${multiplo}×</div>`;
@@ -3632,16 +3642,16 @@
     return canvas;
   }
 
-  // Dibuja todas las láminas del contenedor #laminas y las descarga como PNG, empaquetadas
-  // en una sola carpeta (.zip) con `nombreBase` como nombre de carpeta y de archivo: así el
-  // navegador entrega UN solo archivo .zip en vez de, por ejemplo, 44 PNG sueltos cayendo uno
-  // a uno en Descargas. Dentro, cada lámina queda con su propio nombre (código M oficial del
-  // índice maestro + nombre del mapa, puesto en `lam.dataset.archivo` al armar la lámina),
-  // no un número de secuencia genérico.
+  // Dibuja todas las láminas del contenedor #laminas y las descarga como PNG.
+  // `agrupar`: solo para el ATLAS completo. Con agrupar=true, las láminas se empaquetan en UN
+  // solo .zip (carpeta con `nombreBase`), para no tirar decenas de PNG sueltos a Descargas;
+  // dentro, cada una lleva su propio nombre (código + nombre del mapa, de `lam.dataset.archivo`).
+  // Sin agrupar (un mapa suelto o la vista del visor), se descarga un PNG directo con el
+  // nombre descriptivo completo (incluye el cantón), sin zip.
   // `progExistente`: si quien llama ya tiene un panel de progreso abierto, se sigue usando
   // ese mismo en vez de cerrarlo y abrir otro (así el usuario ve un hilo continuo de avisos
   // y nunca queda la pantalla muda mientras se arma una lámina pesada).
-  async function capturarLaminasPNG(nombreBase, progExistente) {
+  async function capturarLaminasPNG(nombreBase, progExistente, agrupar) {
     const contenedor = $('laminas');
     const laminas = contenedor.querySelectorAll('.lamina');
     if (!laminas.length) { avisar('No hay láminas para exportar.'); return; }
@@ -3651,9 +3661,10 @@
     const prog = progExistente ||
       mostrarProgreso(`Exportando ${total} lámina${total > 1 ? 's' : ''} a PNG`);
 
-    // Si el CDN de JSZip no cargó (bloqueado por un firewall municipal, por ejemplo), se cae
-    // al modo anterior —un PNG suelto por lámina— para no dejar al usuario sin nada.
-    const zip = (typeof JSZip !== 'undefined') ? new JSZip() : null;
+    // Solo el atlas completo se empaqueta en .zip (agrupar=true); un mapa suelto o la vista
+    // del visor se descargan como un PNG directo, sin carpeta. Si el CDN de JSZip no cargó,
+    // se cae al PNG suelto para no dejar al usuario sin nada.
+    const zip = (agrupar && typeof JSZip !== 'undefined') ? new JSZip() : null;
     const carpeta = zip ? zip.folder(nombreBase) : null;
     const usados = new Set(); // por si dos láminas terminan con el mismo nombre de archivo
 
@@ -3664,15 +3675,18 @@
 
       try {
         const canvas = await laminaEnCanvas(laminas[i], ESCALA, prog);
-        let nombreLamina = laminas[i].dataset.archivo ||
-          `${nombreBase}${total > 1 ? '_' + String(i + 1).padStart(2, '0') : ''}`;
-        if (usados.has(nombreLamina)) nombreLamina = `${nombreLamina} (${i + 1})`;
-        usados.add(nombreLamina);
-
         if (carpeta) {
+          // Dentro del zip: cada lámina con su nombre propio (código + nombre del mapa).
+          let nombreLamina = laminas[i].dataset.archivo ||
+            `${nombreBase}_${String(i + 1).padStart(2, '0')}`;
+          if (usados.has(nombreLamina)) nombreLamina = `${nombreLamina} (${i + 1})`;
+          usados.add(nombreLamina);
           const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
           carpeta.file(`${nombreLamina}.png`, blob);
         } else {
+          // PNG suelto: el nombre descriptivo completo (con cantón); si por alguna razón hay
+          // más de una lámina sin agrupar, se le agrega un sufijo numérico.
+          const nombreLamina = `${nombreBase}${total > 1 ? '_' + String(i + 1).padStart(2, '0') : ''}`;
           const enlace = document.createElement('a');
           enlace.download = `${nombreLamina}.png`;
           enlace.href = canvas.toDataURL('image/png');
@@ -4982,7 +4996,7 @@
     prog.paso(`Armando ${seleccion.size} láminas para ${canton}…`, '📚');
     await respirar();
     await construirLaminas(null, prog);
-    await capturarLaminasPNG(nombreArchivo, prog);
+    await capturarLaminasPNG(nombreArchivo, prog, true); // true = empaqueta el atlas en .zip
     $('btnAtlasPNG').disabled = false;
   });
 
