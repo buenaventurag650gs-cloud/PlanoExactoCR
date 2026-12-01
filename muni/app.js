@@ -122,6 +122,7 @@
   let muniLogoListo = Promise.resolve();  // se resuelve cuando el escudo terminó de cargar (o falló del todo)
   let cantonesTodos = null;
   let paisTierra = null;   // contorno de tierra firme del país (para separar mar de tierra)
+  let paisesVecinos = null; // Nicaragua + Panamá (para separar país vecino de mar, ver más abajo)
 
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -192,7 +193,12 @@
     const tipo = e.trazo === 'guion' ? 'dashed' : e.trazo === 'punteado' ? 'dotted' : 'solid';
     if (e.geom === 'linea') return `<span class="${c} linea" style="border-top-color:${e.color};border-top-style:${tipo}"></span>`;
     if (e.geom === 'punto') return `<span class="${c} punto" style="background:${e.color}"></span>`;
-    return `<span class="${c}" style="background:${e.color}99;border-color:${e.color}"></span>`;
+    // Antes llevaba un "99" de transparencia en el relleno (pensado para que se pareciera al
+    // relleno real del polígono en el mapa, que casi siempre es semitransparente) pero eso
+    // hacía que el cuadrito se viera "solo de contorno": con el fondo oscuro del panel detrás,
+    // un relleno al 60% se lee casi como un borde hueco. La leyenda es una referencia de color,
+    // no una miniatura exacta del relleno del mapa: va sólida, como el punto y la línea.
+    return `<span class="${c}" style="background:${e.color};border-color:${e.color}"></span>`;
   }
 
   // ---------- geometría ----------
@@ -961,6 +967,14 @@
   paisTierra = await fetch('https://planoexactocr.com/data/pais.geojson')
     .then((r) => r.json())
     .then((fc) => (fc && fc.features && fc.features[0] ? fc.features[0] : null))
+    .catch(() => null);
+  // Panamá y Nicaragua, solo para que en los cantones fronterizos ese territorio salga gris
+  // oscuro (país vecino) y no azul (mar): sin esto, "tierra" era nada más Costa Rica, y
+  // cualquier terreno fuera del contorno del país —aunque fuera tierra firme real al otro
+  // lado de la frontera— se leía como mar. Dato bajo de world-countries (npm), liviano,
+  // no hace falta más detalle porque es solo contexto de fondo, no una capa que se analiza.
+  paisesVecinos = await fetch('https://planoexactocr.com/data/paises_vecinos.geojson')
+    .then((r) => r.json())
     .catch(() => null);
   if (baseCantones) {
     const sel = $('selCanton');
@@ -1799,7 +1813,11 @@
         histograma[ci]++; validos++;
         const col = CLASES_PENDIENTE[ci].color;
         const p = i * 4;
-        out[p] = col[0]; out[p + 1] = col[1]; out[p + 2] = col[2]; out[p + 3] = 150;
+        // Antes 150 (~59%): dejaba asomar el relieve de fondo, pero sumado al velo blanco de
+        // "adentro" de la lámina impresa el cantón se veía lavado/opaco en vez de nítido. Ya
+        // no hay velo de adentro para este mapa (ver esPendientes en construirLaminas), así
+        // que el color de cada clase puede ir casi sólido.
+        out[p] = col[0]; out[p + 1] = col[1]; out[p + 2] = col[2]; out[p + 3] = 235;
       }
     }
     if (!validos) return null;
@@ -2108,6 +2126,13 @@
       const esCurvas = m.id === 'base_curvas';
       const esHidrica = m.id === 'base_hidrica';
       const esCatastro = m.id === 'base_catastro';
+      // Pendientes (M1.1.03): el dato es un ráster clasificado (no un polígono vectorial), y
+      // ya trae su propia transparencia para dejar asomar el relieve debajo (ver
+      // pendientesDesdeElevacion). Si encima se le suma el velo blanco de "adentro" (pensado
+      // para vectores que se dibujan después, a toda opacidad), las dos transparencias se
+      // acumulan y el cantón se ve lavado/opaco en vez de nítido. Se trata como Catastro: sin
+      // velo de adentro, con el de "afuera" compensado más abajo.
+      const esPendientes = m.id === 'geo_pendientes';
       // Rotular las ASP con su nombre tiene sentido en cualquier lámina donde son el tema
       // central (M0.0.09 "Áreas bajo régimen especial", M1.2.03 "Categorías de manejo"...),
       // no solo en una. Se reconoce porque esas láminas la traen en su propio `insumos`; el
@@ -2290,7 +2315,7 @@
       // tiene que leerse al 100% de su propia fuerza, no lavado por debajo de un blanco. Lo
       // que antes hacía ese velo —separar visualmente el cantón de los vecinos— lo hace acá
       // el velo de "afuera" (más abajo), subido de opacidad para este mapa en particular.
-      const veloDentro = !relieve || esCatastro ? '' : esCurvas
+      const veloDentro = !relieve || esCatastro || esPendientes ? '' : esCurvas
         ? `<path d="${dCanton}" fill="#ffffff" fill-opacity="0.08" fill-rule="nonzero"/>`
         : `<path d="${dCanton}" fill="#ffffff" fill-opacity="0.55" fill-rule="nonzero"/>`;
       const marco = `M0 0L${UV} 0L${UV} ${H.toFixed(2)}L0 ${H.toFixed(2)}Z`;
@@ -2315,18 +2340,35 @@
       // Si pais.geojson no cargó, se vuelve al método viejo (cantón + vecinos) para no
       // quedarse sin mapa: se verá la rendija, pero sale la lámina.
       const tierraPaths = dTierra ? [dTierra] : [dCantonCrudo].concat(dsVecinosCrudos);
+      // Panamá/Nicaragua: tierra real, pero NO territorio costarricense. Van aparte de
+      // tierraPaths (que es solo Costa Rica y decide el recorte del relieve y el velo de
+      // "afuera", más abajo) porque a ellos no les toca relieve ni el gris liviano de los
+      // cantones vecinos: les toca su propio gris oscuro fijo (ver paisesVecinosFill). Donde
+      // sí importa que cuenten como tierra es en la máscara del mar (marPaths): si no, ese
+      // territorio quedaba pintado de azul, como si fuera océano.
+      const dsPaisesVecinos = ((paisesVecinos && paisesVecinos.features) || [])
+        .map((f) => dDe(partesDe(f.geometry).anillos, px, true));
+      const marPaths = tierraPaths.concat(dsPaisesVecinos);
       // Máscara SVG: blanco = mostrar, negro = esconder. La tierra se pinta negra sobre fondo
       // blanco → el azul del mar solo aparece FUERA de ella.
       const mascaraMar = `<mask id="mmar-${i}">` +
         `<rect width="${UV}" height="${H.toFixed(2)}" fill="white"/>` +
-        tierraPaths.map((d) => `<path d="${d}" fill="black" fill-rule="nonzero"/>`).join('') +
+        marPaths.map((d) => `<path d="${d}" fill="black" fill-rule="nonzero"/>`).join('') +
         `</mask>`;
+      // Azul bien pálido: antes (#bcdcf2) se confundía a simple vista con el azul de las capas
+      // de amenaza de inundación (#2b9fd8 / #1565c0 en simbologia.json) en los cantones costeros
+      // que además tienen esa capa. El mar ahora es un celeste casi blanco, claramente distinto.
       const fondoMar = mascaraMar +
-        `<rect width="${UV}" height="${H.toFixed(2)}" fill="#bcdcf2" mask="url(#mmar-${i})"/>`;
+        `<rect width="${UV}" height="${H.toFixed(2)}" fill="#eaf5fb" mask="url(#mmar-${i})"/>`;
       // tierraBase: respaldo gris, por si algo se escapa de la máscara lo que asome sea gris
       // de tierra y no azul de mar.
-      const tierraBase = tierraPaths.map((d) =>
+      const tierraBase = marPaths.map((d) =>
         `<path d="${d}" fill="#d6d6d2" fill-rule="nonzero"/>`).join('');
+      // País vecino: gris oscuro fijo, encima del respaldo gris claro de arriba. No lleva
+      // relieve ni velo (esas dos cosas se recortan/enmascaran solo a tierraPaths, que es
+      // nada más Costa Rica), así que este color queda como el definitivo para esa área.
+      const paisesVecinosFill = dsPaisesVecinos.map((d) =>
+        `<path d="${d}" fill="#4d4d4d" fill-rule="nonzero"/>`).join('');
       const recorteTierra = `tierra-${i}`;
       // clip-rule/fill-rule "nonzero" (no "evenodd") en el límite cantonal y de vecinos: el
       // suavizado (suavizarAnillo) corta esquinas sin comprobar si el trazo resultante se
@@ -2350,7 +2392,7 @@
       // Catastro no lleva velo de adentro (ver veloDentro arriba), así que el velo de
       // "afuera" sube de 0.33 a 0.55: un poco más opaco, para que siga quedando claro dónde
       // termina el cantón aunque ya no haya un lavado blanco adentro que marque esa frontera.
-      const opacidadFuera = esCatastro ? 0.55 : (relieve ? 0.33 : 1);
+      const opacidadFuera = (esCatastro || esPendientes) ? 0.55 : (relieve ? 0.33 : 1);
       const mascara = `<mask id="mfuera-${i}">` +
         tierraPaths.map((d) => `<path d="${d}" fill="white" fill-rule="nonzero"/>`).join('') +
         `<path d="${dCanton}" fill="black" fill-rule="nonzero"/>` +
@@ -2376,7 +2418,7 @@
       const svg = `<svg class="lam-svg" viewBox="0 0 ${UV} ${H.toFixed(2)}" preserveAspectRatio="none" ` +
                   `xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ` +
                   `shape-rendering="geometricPrecision">` +
-                  fondoGris + fondoMar + tierraBase + fondoRecortado + veloDentro + capasRecortadas + mascara + svgVecinos +
+                  fondoGris + fondoMar + tierraBase + paisesVecinosFill + fondoRecortado + veloDentro + capasRecortadas + mascara + svgVecinos +
                   grilla.lineas + limite + '</svg>';
 
       // Rótulos de los cantones vecinos, como HTML (así la letra no se deforma).
@@ -2499,7 +2541,7 @@
         const half = lado / 2;
         const bbZ = [ctrMerc[0] - half, ctrMerc[1] - half, ctrMerc[0] + half, ctrMerc[1] + half];
         const pxZ = proyector(bbZ, UVz, Hz);
-        let fondoZ = `<rect width="${UVz}" height="${Hz}" fill="#bcdcf2"/>`;
+        let fondoZ = `<rect width="${UVz}" height="${Hz}" fill="#eaf5fb"/>`;
         if (relieve) {
           const sx = UVz / (bbZ[2] - bbZ[0]), sy = Hz / (bbZ[3] - bbZ[1]);
           const x = (relieve.caja[0] - bbZ[0]) * sx, y = (bbZ[3] - relieve.caja[3]) * sy;
