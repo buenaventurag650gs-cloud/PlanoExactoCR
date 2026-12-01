@@ -1681,6 +1681,60 @@
     return s;
   }
 
+  /* ---------- Contexto transversal ----------
+     Una mancha urbana tenue y una vialidad base suave, para ubicarse dentro del cantón
+     sin competir con la información propia del mapa. Se dibuja POR DEBAJO de las capas del
+     mapa (más abajo en la pila SVG) y recortado al cantón, en gris/beige de baja opacidad.
+     Qué mapas lo llevan se decide en CONTEXTO_BASE_IDS: por ahora solo M0.0.04 (Hidrografía),
+     a modo de prueba; se irá sumando a los que convenga. No entra a la leyenda (es contexto,
+     no dato); sí se declara en el pie de fuentes. */
+  const CONTEXTO_BASE_IDS = new Set(['base_hidrica']);
+  function llevaContextoBase(m) { return !!(m && CONTEXTO_BASE_IDS.has(m.id)); }
+  // Devuelve el SVG del contexto (string) y si usó algo, para el pie de fuentes. nombresPropios
+  // son las capas que el mapa YA dibuja, para no repetir (si el mapa en sí es de vías o urbano,
+  // no tiene sentido ponerlo también de contexto tenue).
+  async function contextoBaseSVG(px, k, nombresPropios) {
+    let svg = '', usoAlgo = false;
+    const propios = new Set(nombresPropios || []);
+    // 1) Mancha urbana: polígono beige-gris, sin borde, muy tenue.
+    if (!propios.has('Uso urbano 1:5mil')) {
+      try {
+        const fcU = await obtenerDatos('Uso urbano 1:5mil');
+        if (fcU && fcU.features && fcU.features.length) {
+          let d = '';
+          fcU.features.forEach((f) => { d += dDe(partesDe(f.geometry).anillos, px, true); });
+          if (d) {
+            svg += `<path d="${d}" fill="#b7a98d" fill-opacity="0.18" fill-rule="nonzero" stroke="none"/>`;
+            usoAlgo = true;
+          }
+        }
+      } catch (e) { /* sin mancha urbana si la capa no baja */ }
+    }
+    // 2) Vialidad base: líneas gris finas. La nacional un pelín más marcada que la cantonal,
+    //    pero ambas bien tenues para no robarle protagonismo al dato del mapa.
+    const vias = [
+      { nombre: 'Red vial cantonal', ancho: 0.35, op: 0.28 },
+      { nombre: 'Red vial nacional (MOPT)', ancho: 0.6, op: 0.38 },
+    ];
+    for (const v of vias) {
+      if (propios.has(v.nombre)) continue;
+      try {
+        const fcV = await obtenerDatos(v.nombre);
+        if (fcV && fcV.features && fcV.features.length) {
+          let d = '';
+          fcV.features.forEach((f) => { d += dDe(partesDe(f.geometry).lineas, px, false); });
+          if (d) {
+            svg += `<path d="${d}" fill="none" stroke="#7d7d7d" stroke-opacity="${v.op}" ` +
+                   `stroke-width="${(v.ancho * k).toFixed(2)}" vector-effect="non-scaling-stroke" ` +
+                   `stroke-linecap="round" stroke-linejoin="round"/>`;
+            usoAlgo = true;
+          }
+        }
+      } catch (e) { /* sin esa vía si no baja */ }
+    }
+    return { svg, usoAlgo };
+  }
+
   // Barra de escala: largo "redondo" en km y qué porcentaje del ancho ocupa.
   function calcularEscala(bb, latMedia) {
     const metros = (bb[2] - bb[0]) * 111320 * Math.cos(latMedia * Math.PI / 180);
@@ -2577,6 +2631,15 @@
           if (f) fuentes.add(String(f).trim().replace(/\.$/, ''));
         }
       }
+      // Contexto transversal (mancha urbana + vialidad base) para los mapas marcados. Se
+      // calcula acá —ya se tiene el proyector px y la lista de capas propias (nombres)— y se
+      // inserta más abajo, por debajo de las capas del mapa.
+      let contextoSVG = '', contextoUso = false;
+      if (llevaContextoBase(m)) {
+        if (prog) { prog.paso('Agregando contexto (vías y mancha urbana)…', '🧭'); }
+        const ctx = await contextoBaseSVG(px, k, nombres);
+        contextoSVG = ctx.svg; contextoUso = ctx.usoAlgo;
+      }
       // Las fuentes del cajetín son las de las capas que se dibujaron de verdad, no una
       // lista fija: así la lámina declara exactamente de dónde salió lo que muestra.
       const fuenteEl = $(`fuentes-${i}`);
@@ -2585,6 +2648,7 @@
           ([...fuentes].sort().join('. ') || 'Sistema Nacional de Información Territorial (SNIT)') +
           '.' + (relieve ? (esLocalizacion ? ' Imagen satelital: Esri World Imagery.' : ' Relieve sombreado: Esri World Hillshade.') : '') +
           (esCatastro ? ' Mosaico catastral: Registro Inmobiliario (SNIT).' : '') +
+          (contextoUso ? ' Vialidad y mancha urbana de contexto: IGN 1:5mil (SNIT).' : '') +
           ' Elaboración propia con PlanoExactoCR.';
       }
 
@@ -2701,10 +2765,16 @@
         `fill-opacity="${opacidadFuera}" mask="url(#mfuera-${i})"/>`;
       // Las capas se recortan al cantón: el área de planificación es la que se analiza, y
       // dejar que las vías o los distritos sigan de largo por fuera confunde la lectura.
+      // El contexto (mancha urbana + vialidad base) usa el MISMO recorte y va en su propio
+      // grupo, que se dibuja antes que las capas del mapa (más abajo en la pila) para que
+      // quede de fondo, sin tapar el dato.
       const recorte = `recorte-${i}`;
+      const clipCanton = (capasSVG || contextoSVG)
+        ? `<clipPath id="${recorte}"><path d="${dCanton}" clip-rule="nonzero"/></clipPath>` : '';
+      const contextoRecortado = contextoSVG
+        ? `<g clip-path="url(#${recorte})">${contextoSVG}</g>` : '';
       const capasRecortadas = capasSVG
-        ? `<clipPath id="${recorte}"><path d="${dCanton}" clip-rule="nonzero"/></clipPath>` +
-          `<g clip-path="url(#${recorte})">${capasSVG}</g>`
+        ? `<g clip-path="url(#${recorte})">${capasSVG}</g>`
         : '';
       // Vecinos: solo el contorno, sobre el gris.
       const svgVecinos = dsVecinos.map((d) =>
@@ -2718,7 +2788,7 @@
       const svg = `<svg class="lam-svg" viewBox="0 0 ${UV} ${H.toFixed(2)}" preserveAspectRatio="none" ` +
                   `xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ` +
                   `shape-rendering="geometricPrecision">` +
-                  fondoGris + fondoMar + tierraBase + paisesVecinosFill + fondoRecortado + veloDentro + capasRecortadas + mascara + svgVecinos +
+                  fondoGris + fondoMar + tierraBase + paisesVecinosFill + fondoRecortado + veloDentro + clipCanton + contextoRecortado + capasRecortadas + mascara + svgVecinos +
                   grilla.lineas + limite + '</svg>';
 
       // Rótulos de los cantones vecinos, como HTML (así la letra no se deforma).
