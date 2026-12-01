@@ -16,6 +16,11 @@
   /* Por defecto (pestaña Mapas) no hay panel lateral: una sola columna. mostrarVista() lo
      cambia a "380px 1fr" cuando se entra al Visor, que sí lo necesita. */
   #app { display:grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr; height:100%; }
+  /* Siempre fuera del flujo del grid (position:fixed), para que nunca compitan por una celda
+     con #panel/#derecha; solo se ven y actúan en celular (ver "@media (max-width: 780px)"). */
+  #panelFondo { display:none; position:fixed; inset:0; z-index:2050; background:rgba(0,0,0,0);
+                pointer-events:none; transition:background .22s ease; }
+  .btn-panel-movil { display:none; }
   #barraCanton { grid-column: 1 / -1; display:flex; align-items:center; gap:10px; padding:8px 16px;
                  background:var(--panel); border-bottom:1px solid var(--line); }
   #barraCanton label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.03em;
@@ -497,6 +502,94 @@
     .lamina { page-break-after: always; }
     .lamina:last-child { page-break-after: auto; }
   }
+
+  /* =====================================================================
+     CELULAR — el resto del CSS arriba es el diseño de escritorio; acá solo
+     se reacomoda lo que no cabe en una pantalla angosta. No cambia nada del
+     tamaño de página de las láminas (eso es para imprimir, no para ver). */
+  @media (max-width: 780px) {
+    html, body { font-size: 15px; }
+
+    /* Barra del cantón: el texto de ayuda sobra en una pantalla angosta;
+       el selector pasa a ocupar todo el ancho que queda. */
+    #barraCanton { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+    #barraCanton select { flex: 1 1 auto; min-width: 0; }
+    #barraCanton p.sub { display: none; }
+
+    /* Pestañas: cuando no caben las 4, se deslizan de lado en vez de apretarse
+       o partirse en dos líneas. */
+    #pestanas { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0 8px; }
+    #pestanas::-webkit-scrollbar { display: none; }
+    .pest { padding: 10px 10px; font-size: 12.5px; flex: 0 0 auto; white-space: nowrap; }
+    .pest-nota { display: none; }  /* nota secundaria; no hay espacio y no es esencial */
+
+    /* Botón flotante que abre el panel de capas/mapas (Visor) como gaveta — ver app.js.
+       position:fixed siempre (también acá), para que nunca compita por una celda del grid
+       de #app: por eso basta con mostrarlo, sin tocar el resto del layout. */
+    .btn-panel-movil:not([hidden]) {
+      display: inline-flex; position: fixed; left: 14px; bottom: 18px; z-index: 2100;
+      align-items: center; gap: 6px; width: auto; margin: 0; padding: 11px 16px;
+      font-size: 13px; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,.45);
+    }
+
+    /* El panel dejó de ir al lado del mapa (no cabe): en celular es una gaveta
+       que se desliza desde la izquierda, con un telón oscuro detrás. */
+    #app { grid-template-columns: 1fr !important; }
+    #panel:not([hidden]) {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 2100; width: 82vw; max-width: 340px;
+      box-shadow: 3px 0 20px rgba(0,0,0,.5);
+      transform: translateX(-104%); transition: transform .22s ease;
+    }
+    #app.panel-movil-abierto #panel:not([hidden]) { transform: translateX(0); }
+    #app.panel-movil-abierto .btn-panel-movil { display: none; }
+    #panelFondo { display: block; }
+    #app.panel-movil-abierto #panelFondo { background: rgba(0,0,0,.55); pointer-events: auto; }
+    .btn-cerrar-panel-movil { display: none; }
+    #panel .btn-cerrar-panel-movil {
+      display: flex; align-items: center; justify-content: center; position: absolute;
+      top: 8px; right: 8px; width: 30px; height: 30px; padding: 0; margin: 0;
+      background: #0e1116; border: 1px solid var(--line); border-radius: 6px; font-size: 15px;
+    }
+
+    /* Botones/controles un poco más grandes para el dedo. */
+    input[type=text], select, button { padding: 10px 10px; font-size: 14px; }
+    .ctrl { width: 32px; height: 30px; }
+    .grupo-cab { padding: 10px 9px; }
+
+    /* Los ajustes de exportación (tamaño de página, orientación, etc.) se apilan
+       en una sola columna en vez de ir varios por fila. */
+    .exp-cfg { flex-direction: column; align-items: stretch; gap: 10px; }
+    .exp-cfg .campo { width: 100%; }
+    .exp-cfg select, .exp-cfg input { width: 100%; min-width: 0; }
+    .exp-cfg .fila-botones { flex-direction: column; }
+    .exp-cfg button { width: 100%; }
+
+    #estructura, #datosInec, #matrizPr { padding: 14px 12px 32px; }
+    .est-cab h2 { font-size: 16px; }
+    .est-cab p { font-size: 12px; }
+
+    /* Tablas anchas (índice maestro, INEC, matriz): en vez de achicar las columnas
+       hasta que no se lean, se deja la tabla a su ancho normal y se desliza de
+       lado dentro de su propio recuadro — como una hoja de cálculo. */
+    .est-comp { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+    .est-tabla { min-width: 640px; }
+    .inec-tabla { min-width: 480px; }
+    .inec-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+    .mpr-fila { grid-template-columns: 60px 1fr; }
+    .mpr-fila > div:nth-child(3) { grid-column: 1 / -1; margin-top: 4px; }
+
+    /* Leyenda y cajetín del visor: más chicos y sin chocar entre sí en una
+       pantalla angosta (antes competían por el mismo ancho). */
+    #leyenda { max-width: 48vw; font-size: 10.5px; padding: 7px 8px; }
+    #cajetinPreview { max-width: 50vw; padding: 6px 8px; gap: 7px; }
+    #cajetinPreview .cp-escudo { width: 34px; height: 34px; }
+    #cajetinPreview .cp-muni { font-size: 11.5px; }
+    #cajetinPreview .cp-canton { font-size: 10.5px; }
+    #cajetinPreview .cp-nota { display: none; }
+
+    #progresoMapa .prog-caja { min-width: 0; width: 88vw; padding: 18px 18px; }
+  }
 </style>
 <!-- app.js escribe aquí la regla @page con el tamaño de papel elegido (Carta / A3 / A2). -->
 <style id="estiloPapel">@page { size: letter; margin: 0; }</style>
@@ -508,7 +601,12 @@
     <select id="selCanton"><option value="">Elegí el cantón…</option></select>
     <p class="sub">La municipalidad y su escudo se completan solos según el cantón. Se puede cambiar desde cualquier pestaña.</p>
   </div>
+  <!-- En celular el panel de capas/mapas (Visor) se vuelve una gaveta que se abre con este
+       botón, en vez de ir al lado del mapa (no cabe). Ver btnPanelMovil en app.js. -->
+  <button id="btnPanelMovil" class="btn-panel-movil" type="button" hidden>☰ Capas y mapas</button>
+  <div id="panelFondo"></div>
   <div id="panel" hidden>
+    <button id="btnCerrarPanelMovil" class="btn-cerrar-panel-movil" type="button" aria-label="Cerrar panel">✕</button>
     <h1>Tablero de mapas</h1>
     <p class="sub">Configurá los mapas que piden SETENA (decreto 44710 / IFA) y el INVU (MAPRIOT) y exportalos en PDF o PNG. Uso interno del equipo.</p>
 

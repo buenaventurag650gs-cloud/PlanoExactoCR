@@ -1160,6 +1160,15 @@
   }
   $('btnReset').addEventListener('click', () => location.reload());
 
+  // ---------- gaveta del panel en celular (ver CSS "@media (max-width: 780px)") ----------
+  // En pantalla ancha el panel va fijo al lado del mapa; en celular no cabe, así que se
+  // desliza encima como una gaveta que este botón abre y cierra. Tocar el telón de fondo
+  // u ✕ también la cierra. En pantalla ancha estos tres controles no hacen nada visible
+  // (el panel ya está siempre donde debe, y btnPanelMovil queda oculto por mostrarVista()).
+  $('btnPanelMovil').addEventListener('click', () => $('app').classList.toggle('panel-movil-abierto'));
+  $('panelFondo').addEventListener('click', () => $('app').classList.remove('panel-movil-abierto'));
+  $('btnCerrarPanelMovil').addEventListener('click', () => $('app').classList.remove('panel-movil-abierto'));
+
   /* ---------- dibujo vectorial de las láminas ----------
      Antes las láminas eran mapas de Leaflet. El problema: Leaflet redondea cada coordenada
      al píxel entero del contenedor (latLngToLayerPoint hace _round), así que al acercarse en
@@ -3291,6 +3300,10 @@
     const esVisor = cual === 'visor';
     $('panel').hidden = !esVisor;
     $('app').style.gridTemplateColumns = esVisor ? '380px 1fr' : '1fr';
+    // En celular el panel es una gaveta (ver CSS "@media (max-width: 780px)"): el botón que
+    // la abre solo tiene sentido en el visor, y al salir de esa pestaña se cierra sola.
+    $('btnPanelMovil').hidden = !esVisor;
+    if (!esVisor) $('app').classList.remove('panel-movil-abierto');
     document.querySelectorAll('.pest').forEach((b) => b.classList.toggle('activa', b.dataset.vista === cual));
     if (cual === 'visor') setTimeout(() => map.invalidateSize(), 60);
     else if (cual === 'estructura') construirEstructura();
