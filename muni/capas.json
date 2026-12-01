@@ -173,6 +173,13 @@
           "nota": "No existe en Costa Rica una capa oficial de hábitat de especies (ni SNIT ni SINAC la publican). Esto son registros puntuales de presencia (avistamientos/colectas) de especies en categoría CR/EN/VU de la Lista Roja UICN, consultados en vivo a la API de GBIF y acotados al cantón. Es un indicio de dónde se ha registrado la especie, no un mapa de hábitat."
         },
         {
+          "nombre": "Árboles endémicos (Lista Roja)",
+          "calculada": "gbif_endemicos_arboles",
+          "fuente": "Geovisor de la Lista Roja de Árboles de Costa Rica (Grupo de Árboles Amenazados, arboles-costarica-listaroja.shinyapps.io/geovisor), datos de GBIF acotados a esa lista",
+          "estado": "disponible",
+          "nota": "GBIF no distingue especies endémicas (no es un campo que se pueda filtrar). Esto cruza una lista cerrada de 553 árboles endémicos de Costa Rica evaluados en la Lista Roja UICN (dato en arboles_endemicos.json) contra los registros de presencia de GBIF, acotados al cantón. Solo árboles, no cubre fauna ni otras plantas endémicas."
+        },
+        {
           "nombre": "Fincas bajo Pago por Servicios Ambientales",
           "archivo": "https://geodatos.sinia.go.cr/geoserver/FONAFIFO/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=FONAFIFO:psa2023&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "FONAFIFO (SINIA, capa oficial)",

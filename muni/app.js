@@ -90,13 +90,17 @@
      Si no se puede leer, el atlas sigue funcionando con su propio catálogo. */
   const ESTRUCTURA_URL = 'https://planoexactocr.com/data/estructura_pr.json';
 
-  const [cap, catalogo, escudosDoc, simbDoc, estructura] = await Promise.all([
+  const [cap, catalogo, escudosDoc, simbDoc, estructura, arbolesDoc] = await Promise.all([
     fetch('capas.json').then((r) => r.json()),
     fetch('mapas_oficiales.json').then((r) => r.json()),
     fetch('escudos.json').then((r) => r.json()).catch(() => ({ escudos: {} })),
     fetch('simbologia.json').then((r) => r.json()),
-    fetch(ESTRUCTURA_URL).then((r) => { if (!r.ok) throw 0; return r.json(); }).catch(() => null)
+    fetch(ESTRUCTURA_URL).then((r) => { if (!r.ok) throw 0; return r.json(); }).catch(() => null),
+    // Lista cerrada de 553 árboles endémicos de Costa Rica con categoría UICN, del Geovisor
+    // de la Lista Roja de Árboles de Costa Rica (ver gbifEndemicosArbolesFC más abajo).
+    fetch('arboles_endemicos.json').then((r) => r.json()).catch(() => null),
   ]);
+  const arbolesEndemicos = (arbolesDoc && arbolesDoc.especies) || [];
   const escudosDB = (escudosDoc && escudosDoc.escudos) || {};
   const SIMB = simbDoc.capas || {};
   const BASE_UI = simbDoc.base_visible_siempre || [];
@@ -393,6 +397,14 @@
     // baja de un archivo fijo. Ver gbifAmenazadasFC() para el porqué.
     if (c && c.calculada === 'gbif_amenazadas') {
       const fc = await gbifAmenazadasFC();
+      datosCapa.set(nombre, fc);
+      return fc;
+    }
+    // Árboles endémicos de Costa Rica (Lista Roja UICN): misma idea que gbif_amenazadas, pero
+    // en vez de filtrar por categoría se filtra por una lista cerrada de 553 especies (ver
+    // gbifEndemicosArbolesFC). Esta sí resuelve "endémicas" de verdad (GBIF no lo distingue).
+    if (c && c.calculada === 'gbif_endemicos_arboles') {
+      const fc = await gbifEndemicosArbolesFC();
       datosCapa.set(nombre, fc);
       return fc;
     }
@@ -3405,6 +3417,79 @@
     });
     return { type: 'FeatureCollection', features: Array.from(porEspecie.values()) };
   }
+
+  // Árboles endémicos de Costa Rica (Lista Roja UICN): GBIF no distingue "especie endémica"
+  // (no es un campo que se pueda filtrar), así que en vez de eso se filtra por una lista
+  // cerrada de 553 especies —la del Geovisor de la Lista Roja de Árboles de Costa Rica,
+  // cargada en arboles_endemicos.json— y se consulta a GBIF cuáles de ellas tienen registros
+  // dentro del cantón. Por el tamaño de la lista, la consulta se manda en tandas (GBIF acepta
+  // "scientificName" repetido, pero una sola tanda con las 553 especies haría una URL
+  // demasiado larga).
+  async function gbifEndemicosArbolesFC() {
+    if (!cantonSel || !arbolesEndemicos.length) return null;
+    const [lonMin, latMin, lonMax, latMax] = bboxDe(cantonSel);
+    const poly = `POLYGON((${lonMin} ${latMin},${lonMax} ${latMin},${lonMax} ${latMax},` +
+                 `${lonMin} ${latMax},${lonMin} ${latMin}))`;
+    const base = 'https://api.gbif.org/v1/occurrence/search';
+    // arboles_endemicos.json trae la categoría en inglés tal cual la da el geovisor; se
+    // traduce a la misma convención que ya usa "Especies amenazadas (GBIF)" (ver más arriba),
+    // agregando "Casi amenazada (NT)" porque esa capa no tenía esa categoría y esta sí.
+    const ETIQUETA_END = {
+      'Critically Endangered': 'En peligro crítico (CR)',
+      Endangered: 'En peligro (EN)',
+      Vulnerable: 'Vulnerable (VU)',
+      'Near Threatened': 'Casi amenazada (NT)',
+    };
+    const porNombre = new Map(
+      arbolesEndemicos.map((e) => [e.especie, ETIQUETA_END[e.categoria] || e.categoria]),
+    );
+    const ETIQUETA_END_CORTO = {
+      CR: 'En peligro crítico (CR)', EN: 'En peligro (EN)', VU: 'Vulnerable (VU)', NT: 'Casi amenazada (NT)',
+    };
+    const TANDA = 100;
+    const porEspecie = new Map(); // un punto por especie+sitio aprox., para no apelotonar
+    for (let i = 0; i < arbolesEndemicos.length; i += TANDA) {
+      const tanda = arbolesEndemicos.slice(i, i + TANDA);
+      const params = new URLSearchParams({
+        country: 'CR', hasCoordinate: 'true', geometry: poly, limit: '300',
+      });
+      tanda.forEach((e) => params.append('scientificName', e.especie));
+      let data;
+      try {
+        const r = await fetch(`${base}?${params.toString()}`);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        data = await r.json();
+      } catch (e) {
+        console.error('[gbif] no se pudo consultar árboles endémicos (tanda)', e);
+        continue; // una tanda que falla no debe tumbar las demás
+      }
+      (data.results || []).forEach((o) => {
+        if (typeof o.decimalLatitude !== 'number' || typeof o.decimalLongitude !== 'number') return;
+        const clave = `${o.speciesKey || o.species}|${o.decimalLatitude.toFixed(3)}|${o.decimalLongitude.toFixed(3)}`;
+        if (porEspecie.has(clave)) return;
+        const especie = o.species || o.scientificName || 'Sin determinar';
+        porEspecie.set(clave, {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [o.decimalLongitude, o.decimalLatitude] },
+          properties: {
+            especie,
+            nombre_comun: o.vernacularName || '',
+            // La categoría de la Lista Roja de árboles endémicos (porNombre) es la autoridad
+            // acá, no la que GBIF trae por su cuenta (o.iucnRedListCategory): es la curada
+            // específicamente para endemismo, GBIF trae la genérica (cuando la trae).
+            // Si GBIF resolvió el nombre buscado a un sinónimo y "especie" no calza exacto
+            // con la lista curada, se cae al código corto que trae GBIF (CR/EN/VU/NT), con
+            // la misma traducción corta que usa "Especies amenazadas (GBIF)".
+            iucnRedListCategory: porNombre.get(especie)
+              || ETIQUETA_END_CORTO[o.iucnRedListCategory] || o.iucnRedListCategory || '',
+            anio: o.year || null,
+          },
+        });
+      });
+    }
+    return { type: 'FeatureCollection', features: Array.from(porEspecie.values()) };
+  }
+
   async function distritalInecFC(c) {
     const fcDist = await obtenerDatos('Límites distritales');
     if (!fcDist || !fcDist.features || !fcDist.features.length) return null;

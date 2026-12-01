@@ -742,6 +742,23 @@
         "otro": "#969696"
       }
     },
+    "Árboles endémicos (Lista Roja)": {
+      "color": "#238b45",
+      "trazo": "solido",
+      "peso": 0.6,
+      "relleno": 1,
+      "geom": "punto",
+      "categorias": {
+        "campo": "iucnRedListCategory",
+        "valores": {
+          "En peligro crítico (CR)": "#54278f",
+          "En peligro (EN)": "#756bb1",
+          "Vulnerable (VU)": "#9e9ac8",
+          "Casi amenazada (NT)": "#cbc9e2"
+        },
+        "otro": "#969696"
+      }
+    },
     "Cobertura forestal 2023": {
       "color": "#4caf50",
       "trazo": "solido",

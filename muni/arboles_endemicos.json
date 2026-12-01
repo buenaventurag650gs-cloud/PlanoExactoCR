@@ -1,0 +1,2777 @@
+{
+  "fuente": "Geovisor de la Lista Roja de Árboles de Costa Rica (Grupo de Árboles Amenazados / arboles-costarica-listaroja.shinyapps.io), basado en datos del Global Tree Assessment / GlobalTreeSearch (BGCI)",
+  "nota": "Lista cerrada de 553 especies de árboles endémicos de Costa Rica evaluadas en la Lista Roja UICN (incluye categorías por debajo de Vulnerable). \"registros_gbif\" es la cantidad de registros de presencia que esa especie tiene en GBIF a nivel nacional, no por cantón.",
+  "categorias": {
+    "Critically Endangered": "En peligro crítico (CR)",
+    "Endangered": "En peligro (EN)",
+    "Vulnerable": "Vulnerable (VU)",
+    "Near Threatened": "Casi amenazada (NT)"
+  },
+  "especies": [
+    {
+      "especie": "Acanthosyris annonagustata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Agonandra macrocarpa",
+      "categoria": "Near Threatened",
+      "registros_gbif": 49
+    },
+    {
+      "especie": "Aiouea brenesii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 56
+    },
+    {
+      "especie": "Aiouea chavarriana",
+      "categoria": "Vulnerable",
+      "registros_gbif": 28
+    },
+    {
+      "especie": "Aiouea obscura",
+      "categoria": "Vulnerable",
+      "registros_gbif": 37
+    },
+    {
+      "especie": "Alchornea guatemalensis",
+      "categoria": "Endangered",
+      "registros_gbif": 9
+    },
+    {
+      "especie": "Alfaroa manningii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 92
+    },
+    {
+      "especie": "Alibertia utleyorum",
+      "categoria": "Vulnerable",
+      "registros_gbif": 31
+    },
+    {
+      "especie": "Alseis costaricensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 47
+    },
+    {
+      "especie": "Amaioua pedicellata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 45
+    },
+    {
+      "especie": "Amphipterygium simplicifolium",
+      "categoria": "Near Threatened",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Amphitecna gentryi",
+      "categoria": "Vulnerable",
+      "registros_gbif": 44
+    },
+    {
+      "especie": "Amphitecna isthmica",
+      "categoria": "Near Threatened",
+      "registros_gbif": 44
+    },
+    {
+      "especie": "Amyris brenesii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 44
+    },
+    {
+      "especie": "Amyris magnifolia",
+      "categoria": "Endangered",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Andersoniodoxa hammelii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 59
+    },
+    {
+      "especie": "Annona pruinosa",
+      "categoria": "Vulnerable",
+      "registros_gbif": 29
+    },
+    {
+      "especie": "Anthodiscus chocoensis",
+      "categoria": "Endangered",
+      "registros_gbif": 42
+    },
+    {
+      "especie": "Arachnothryx aspera",
+      "categoria": "Near Threatened",
+      "registros_gbif": 71
+    },
+    {
+      "especie": "Arachnothryx brenesii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 48
+    },
+    {
+      "especie": "Arachnothryx calycosa",
+      "categoria": "Vulnerable",
+      "registros_gbif": 36
+    },
+    {
+      "especie": "Arachnothryx chaconii",
+      "categoria": "Endangered",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Arachnothryx costaricensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 75
+    },
+    {
+      "especie": "Arachnothryx monteverdensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 100
+    },
+    {
+      "especie": "Arachnothryx povedae",
+      "categoria": "Endangered",
+      "registros_gbif": 14
+    },
+    {
+      "especie": "Arachnothryx tayloriae",
+      "categoria": "Endangered",
+      "registros_gbif": 14
+    },
+    {
+      "especie": "Ardisia alajuelae",
+      "categoria": "Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Ardisia angucianensis",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Ardisia blepharodes",
+      "categoria": "Endangered",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Ardisia brenesii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 53
+    },
+    {
+      "especie": "Ardisia capitellata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Ardisia cartagoana",
+      "categoria": "Endangered",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Ardisia crassiramea",
+      "categoria": "Endangered",
+      "registros_gbif": 48
+    },
+    {
+      "especie": "Ardisia dodgei",
+      "categoria": "Endangered",
+      "registros_gbif": 56
+    },
+    {
+      "especie": "Ardisia dunlapiana",
+      "categoria": "Endangered",
+      "registros_gbif": 55
+    },
+    {
+      "especie": "Ardisia furfuracea",
+      "categoria": "Endangered",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Ardisia generalensis",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Ardisia geniculata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Ardisia liesneri",
+      "categoria": "Endangered",
+      "registros_gbif": 39
+    },
+    {
+      "especie": "Ardisia pleurobotrya",
+      "categoria": "Vulnerable",
+      "registros_gbif": 105
+    },
+    {
+      "especie": "Ardisia tarariae",
+      "categoria": "Endangered",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Astrocaryum alatum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 35
+    },
+    {
+      "especie": "Astrocaryum confertum",
+      "categoria": "Endangered",
+      "registros_gbif": 9
+    },
+    {
+      "especie": "Ateleia herbert-smithii",
+      "categoria": "Endangered",
+      "registros_gbif": 23
+    },
+    {
+      "especie": "Bactris herrerana",
+      "categoria": "Endangered",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Bactris militaris",
+      "categoria": "Endangered",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Bakeridesia nelsonii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Balizia elegans",
+      "categoria": "Near Threatened",
+      "registros_gbif": 29
+    },
+    {
+      "especie": "Bartlettina sordida",
+      "categoria": "Near Threatened",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Beilschmiedia immersinervis",
+      "categoria": "Endangered",
+      "registros_gbif": 14
+    },
+    {
+      "especie": "Beilschmiedia osacola",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Beilschmiedia ovalis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 34
+    },
+    {
+      "especie": "Beilschmiedia tilaranensis",
+      "categoria": "Endangered",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Blakea amplifolia",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Blakea chlorantha",
+      "categoria": "Vulnerable",
+      "registros_gbif": 56
+    },
+    {
+      "especie": "Blakea grandiflora",
+      "categoria": "Vulnerable",
+      "registros_gbif": 45
+    },
+    {
+      "especie": "Blakea wilsoniorum",
+      "categoria": "Endangered",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Bourreria grandicalyx",
+      "categoria": "Endangered",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Bourreria grayumii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 27
+    },
+    {
+      "especie": "Bourreria huanita",
+      "categoria": "Vulnerable",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Bourreria rinconensis",
+      "categoria": "Endangered",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Bribria crenata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 66
+    },
+    {
+      "especie": "Brunellia costaricensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 58
+    },
+    {
+      "especie": "Brunellia standleyana",
+      "categoria": "Vulnerable",
+      "registros_gbif": 31
+    },
+    {
+      "especie": "Bunchosia grayumii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 27
+    },
+    {
+      "especie": "Bunchosia mesoamericana",
+      "categoria": "Near Threatened",
+      "registros_gbif": 26
+    },
+    {
+      "especie": "Bunchosia ternata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 45
+    },
+    {
+      "especie": "Bunchosia ursana",
+      "categoria": "Near Threatened",
+      "registros_gbif": 84
+    },
+    {
+      "especie": "Bunchosia veluticarpa",
+      "categoria": "Near Threatened",
+      "registros_gbif": 33
+    },
+    {
+      "especie": "Bunchosia volcanica",
+      "categoria": "Vulnerable",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Bursera glabra",
+      "categoria": "Near Threatened",
+      "registros_gbif": 26
+    },
+    {
+      "especie": "Bursera standleyana",
+      "categoria": "Vulnerable",
+      "registros_gbif": 55
+    },
+    {
+      "especie": "Byrsonima herrerae",
+      "categoria": "Vulnerable",
+      "registros_gbif": 7
+    },
+    {
+      "especie": "Calliandra grandifolia",
+      "categoria": "Endangered",
+      "registros_gbif": 16
+    },
+    {
+      "especie": "Caryocar costaricense",
+      "categoria": "Endangered",
+      "registros_gbif": 59
+    },
+    {
+      "especie": "Caryodaphnopsis burgeri",
+      "categoria": "Near Threatened",
+      "registros_gbif": 40
+    },
+    {
+      "especie": "Caryodendron angustifolium",
+      "categoria": "Endangered",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Casearia standleyana",
+      "categoria": "Near Threatened",
+      "registros_gbif": 46
+    },
+    {
+      "especie": "Cecropia pittieri",
+      "categoria": "Vulnerable",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Cedrela fissilis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Cestrum poasanum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 132
+    },
+    {
+      "especie": "Chromolucuma cespedisiiformis",
+      "categoria": "Endangered",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Chrysochlamys skutchii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 52
+    },
+    {
+      "especie": "Clethra consimilis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Clethra formosa",
+      "categoria": "Vulnerable",
+      "registros_gbif": 47
+    },
+    {
+      "especie": "Clethra pyrogena",
+      "categoria": "Near Threatened",
+      "registros_gbif": 29
+    },
+    {
+      "especie": "Clethra talamancana",
+      "categoria": "Endangered",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Clusia latipes",
+      "categoria": "Near Threatened",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Coccoloba escuintlensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Coccoloba guanacastensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 44
+    },
+    {
+      "especie": "Coccoloba liportizii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 57
+    },
+    {
+      "especie": "Coccoloba porphyrostachys",
+      "categoria": "Near Threatened",
+      "registros_gbif": 53
+    },
+    {
+      "especie": "Cojoba costaricensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 52
+    },
+    {
+      "especie": "Colpothrinax aphanopetala",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Copaifera camibar",
+      "categoria": "Endangered",
+      "registros_gbif": 48
+    },
+    {
+      "especie": "Cordia liesneri",
+      "categoria": "Vulnerable",
+      "registros_gbif": 46
+    },
+    {
+      "especie": "Cordia megalantha",
+      "categoria": "Vulnerable",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Couepia hallwachsiae",
+      "categoria": "Endangered",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Couepia janzenii",
+      "categoria": "Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Couepia osaensis",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Couratari scottmorii",
+      "categoria": "Endangered",
+      "registros_gbif": 48
+    },
+    {
+      "especie": "Coussapoa glaberrima",
+      "categoria": "Near Threatened",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Coussapoa macerrima",
+      "categoria": "Near Threatened",
+      "registros_gbif": 27
+    },
+    {
+      "especie": "Coussapoa nymphaeifolia",
+      "categoria": "Near Threatened",
+      "registros_gbif": 60
+    },
+    {
+      "especie": "Coussarea duplex",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Cremastosperma osicola",
+      "categoria": "Near Threatened",
+      "registros_gbif": 16
+    },
+    {
+      "especie": "Crossopetalum enervium",
+      "categoria": "Near Threatened",
+      "registros_gbif": 69
+    },
+    {
+      "especie": "Croton corinthius",
+      "categoria": "Endangered",
+      "registros_gbif": 9
+    },
+    {
+      "especie": "Croton hoffmannii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 48
+    },
+    {
+      "especie": "Croton jimenezii",
+      "categoria": "Endangered",
+      "registros_gbif": 28
+    },
+    {
+      "especie": "Croton speciosus",
+      "categoria": "Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Croton tonduzii",
+      "categoria": "Endangered",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Croton yucatanensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 26
+    },
+    {
+      "especie": "Cryosophila cookii",
+      "categoria": "Endangered",
+      "registros_gbif": 7
+    },
+    {
+      "especie": "Cryosophila guagara",
+      "categoria": "Vulnerable",
+      "registros_gbif": 27
+    },
+    {
+      "especie": "Cupania grandiflora",
+      "categoria": "Endangered",
+      "registros_gbif": 16
+    },
+    {
+      "especie": "Cupania largifolia",
+      "categoria": "Endangered",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Cupania moralesii",
+      "categoria": "Endangered",
+      "registros_gbif": 9
+    },
+    {
+      "especie": "Cybianthus montanus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 7
+    },
+    {
+      "especie": "Dacryodes talamancensis",
+      "categoria": "Endangered",
+      "registros_gbif": 7
+    },
+    {
+      "especie": "Dahlia imperialis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 24
+    },
+    {
+      "especie": "Dahlstedtia calcarata",
+      "categoria": "Endangered",
+      "registros_gbif": 24
+    },
+    {
+      "especie": "Damburneya longipetiolata",
+      "categoria": "Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Damburneya smithii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 65
+    },
+    {
+      "especie": "Daphnopsis hammelii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 11
+    },
+    {
+      "especie": "Decazyx esparzae",
+      "categoria": "Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Deherainia matudae",
+      "categoria": "Vulnerable",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Dendropanax latilobus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 29
+    },
+    {
+      "especie": "Dendropanax ravenii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 42
+    },
+    {
+      "especie": "Desmopsis biseriata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Desmopsis dukei",
+      "categoria": "Vulnerable",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Desmopsis heteropetala",
+      "categoria": "Near Threatened",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Desmopsis oerstedii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Desmopsis talamancana",
+      "categoria": "Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Dichapetalum moralesii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Dichapetalum morenoi",
+      "categoria": "Near Threatened",
+      "registros_gbif": 37
+    },
+    {
+      "especie": "Dichapetalum nevermannianum",
+      "categoria": "Vulnerable",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Dilodendron elegans",
+      "categoria": "Near Threatened",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Drypetes asymmetricarpa",
+      "categoria": "Endangered",
+      "registros_gbif": 7
+    },
+    {
+      "especie": "Elaeagia chiriquina",
+      "categoria": "Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Elaeagia glossostipula",
+      "categoria": "Vulnerable",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Elaeagia nitidifolia",
+      "categoria": "Vulnerable",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Erythrina chiriquensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Erythrina cochleata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 16
+    },
+    {
+      "especie": "Erythrina globocalyx",
+      "categoria": "Vulnerable",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Erythrina thyrsiflora",
+      "categoria": "Near Threatened",
+      "registros_gbif": 28
+    },
+    {
+      "especie": "Erythrochiton gymnanthus",
+      "categoria": "Vulnerable",
+      "registros_gbif": 62
+    },
+    {
+      "especie": "Eschweilera aguilarii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 42
+    },
+    {
+      "especie": "Eschweilera biflava",
+      "categoria": "Near Threatened",
+      "registros_gbif": 37
+    },
+    {
+      "especie": "Eschweilera collinsii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 91
+    },
+    {
+      "especie": "Eschweilera costaricensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 37
+    },
+    {
+      "especie": "Eschweilera harmonii",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Eschweilera hondurensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Eschweilera panamensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Eugenia basilaris",
+      "categoria": "Vulnerable",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Eugenia belloi",
+      "categoria": "Endangered",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Eugenia cararensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Eugenia cerrocacaoensis",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 11
+    },
+    {
+      "especie": "Eugenia chavarriae",
+      "categoria": "Endangered",
+      "registros_gbif": 16
+    },
+    {
+      "especie": "Eugenia cocosensis",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Eugenia corusca",
+      "categoria": "Vulnerable",
+      "registros_gbif": 20
+    },
+    {
+      "especie": "Eugenia earthiana",
+      "categoria": "Endangered",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Eugenia glandulosopunctata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 36
+    },
+    {
+      "especie": "Eugenia gomezii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 43
+    },
+    {
+      "especie": "Eugenia grayumii",
+      "categoria": "Endangered",
+      "registros_gbif": 14
+    },
+    {
+      "especie": "Eugenia haberi",
+      "categoria": "Endangered",
+      "registros_gbif": 11
+    },
+    {
+      "especie": "Eugenia hammelii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Eugenia hartshornii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 28
+    },
+    {
+      "especie": "Eugenia herrerae",
+      "categoria": "Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Eugenia lepidota",
+      "categoria": "Endangered",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Eugenia lithosperma",
+      "categoria": "Endangered",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Eugenia magniflora",
+      "categoria": "Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Eugenia monteverdensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 28
+    },
+    {
+      "especie": "Eugenia pacifica",
+      "categoria": "Endangered",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Eugenia paloverdensis",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Eugenia pittieri",
+      "categoria": "Near Threatened",
+      "registros_gbif": 31
+    },
+    {
+      "especie": "Eugenia riosiae",
+      "categoria": "Vulnerable",
+      "registros_gbif": 23
+    },
+    {
+      "especie": "Eugenia sancarlosensis",
+      "categoria": "Endangered",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Eugenia sarapiquensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Eugenia selvana",
+      "categoria": "Endangered",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Eugenia teresae",
+      "categoria": "Vulnerable",
+      "registros_gbif": 37
+    },
+    {
+      "especie": "Eugenia tilarana",
+      "categoria": "Endangered",
+      "registros_gbif": 14
+    },
+    {
+      "especie": "Eugenia truncata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 104
+    },
+    {
+      "especie": "Eugenia verruculata",
+      "categoria": "Endangered",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Eugenia zuchowskiae",
+      "categoria": "Endangered",
+      "registros_gbif": 15
+    },
+    {
+      "especie": "Faramea lehmannii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Faramea permagnifolia",
+      "categoria": "Endangered",
+      "registros_gbif": 28
+    },
+    {
+      "especie": "Ficus lasiosyce",
+      "categoria": "Endangered",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Ficus osensis",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Ficus richteri",
+      "categoria": "Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Ficus trachelosyce",
+      "categoria": "Near Threatened",
+      "registros_gbif": 47
+    },
+    {
+      "especie": "Forchhammeria iltisii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Forestiera cartaginensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 15
+    },
+    {
+      "especie": "Forestiera isabeliae",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Frangula circumscissa",
+      "categoria": "Vulnerable",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Freziera friedrichsthaliana",
+      "categoria": "Vulnerable",
+      "registros_gbif": 52
+    },
+    {
+      "especie": "Galipea dasysperma",
+      "categoria": "Near Threatened",
+      "registros_gbif": 55
+    },
+    {
+      "especie": "Gamanthera herrerae",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Geobalanus riverae",
+      "categoria": "Vulnerable",
+      "registros_gbif": 48
+    },
+    {
+      "especie": "Gonzalagunia longithyrsa",
+      "categoria": "Vulnerable",
+      "registros_gbif": 25
+    },
+    {
+      "especie": "Guarea aguilarii",
+      "categoria": "Endangered",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Guarea constricta",
+      "categoria": "Endangered",
+      "registros_gbif": 7
+    },
+    {
+      "especie": "Guarea corticosa",
+      "categoria": "Endangered",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Guarea donnell-smithii",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Guarea grossa",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Guarea inesiana",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Guarea macrocalyx",
+      "categoria": "Vulnerable",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Guarea pyriformis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Guarea subsessilifolia",
+      "categoria": "Endangered",
+      "registros_gbif": 14
+    },
+    {
+      "especie": "Guarea tafae-malekui",
+      "categoria": "Endangered",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Guarea talamancana",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Guarea zarceroensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Guatteria pudica",
+      "categoria": "Endangered",
+      "registros_gbif": 23
+    },
+    {
+      "especie": "Guatteria rostrata",
+      "categoria": "Endangered",
+      "registros_gbif": 14
+    },
+    {
+      "especie": "Guatteria talamancana",
+      "categoria": "Endangered",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Guatteria turrialbana",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Guettarda brenesii",
+      "categoria": "Endangered",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Gustavia brachycarpa",
+      "categoria": "Near Threatened",
+      "registros_gbif": 52
+    },
+    {
+      "especie": "Handroanthus chrysanthus",
+      "categoria": "Vulnerable",
+      "registros_gbif": 59
+    },
+    {
+      "especie": "Handroanthus impetiginosus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 38
+    },
+    {
+      "especie": "Hasseltiopsis dioica",
+      "categoria": "Near Threatened",
+      "registros_gbif": 68
+    },
+    {
+      "especie": "Haydenoxylon haberianum",
+      "categoria": "Endangered",
+      "registros_gbif": 56
+    },
+    {
+      "especie": "Heisteria skutchii",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Hintonia lumana",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Hirtella papillata",
+      "categoria": "Endangered",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Hirtella trichotoma",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Hoffmannia micrantha",
+      "categoria": "Vulnerable",
+      "registros_gbif": 34
+    },
+    {
+      "especie": "Huberodendron allenii",
+      "categoria": "Endangered",
+      "registros_gbif": 23
+    },
+    {
+      "especie": "Hymenopus arachicarpa",
+      "categoria": "Endangered",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Hymenopus costaricensis",
+      "categoria": "Endangered",
+      "registros_gbif": 11
+    },
+    {
+      "especie": "Hymenopus operculipetalus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 36
+    },
+    {
+      "especie": "Hyperbaena eladioana",
+      "categoria": "Near Threatened",
+      "registros_gbif": 31
+    },
+    {
+      "especie": "Ilex haberi",
+      "categoria": "Vulnerable",
+      "registros_gbif": 25
+    },
+    {
+      "especie": "Ilex hemiepiphytica",
+      "categoria": "Near Threatened",
+      "registros_gbif": 55
+    },
+    {
+      "especie": "Inga allenii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 34
+    },
+    {
+      "especie": "Inga bella",
+      "categoria": "Near Threatened",
+      "registros_gbif": 37
+    },
+    {
+      "especie": "Inga bracteifera",
+      "categoria": "Endangered",
+      "registros_gbif": 9
+    },
+    {
+      "especie": "Inga canonegrensis",
+      "categoria": "Endangered",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Inga golfodulcensis",
+      "categoria": "Endangered",
+      "registros_gbif": 25
+    },
+    {
+      "especie": "Inga herrerae",
+      "categoria": "Endangered",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Inga jimenezii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 36
+    },
+    {
+      "especie": "Inga latipes",
+      "categoria": "Vulnerable",
+      "registros_gbif": 14
+    },
+    {
+      "especie": "Inga litoralis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 72
+    },
+    {
+      "especie": "Inga skutchii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 55
+    },
+    {
+      "especie": "Inga stenophylla",
+      "categoria": "Endangered",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Inga tenuiloba",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Inga umbilicata",
+      "categoria": "Endangered",
+      "registros_gbif": 7
+    },
+    {
+      "especie": "Isertia scorpioides",
+      "categoria": "Vulnerable",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Jatropha costaricensis",
+      "categoria": "Endangered",
+      "registros_gbif": 29
+    },
+    {
+      "especie": "Jatropha stevensii",
+      "categoria": "Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Juglans olanchana",
+      "categoria": "Near Threatened",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Karwinskia pluvialis",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Klarobelia stipitata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 46
+    },
+    {
+      "especie": "Koanophyllon wetmorei",
+      "categoria": "Vulnerable",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Lacmellea zamorae",
+      "categoria": "Near Threatened",
+      "registros_gbif": 73
+    },
+    {
+      "especie": "Ladenbergia laurifolia",
+      "categoria": "Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Lepidonia lankesteri",
+      "categoria": "Vulnerable",
+      "registros_gbif": 35
+    },
+    {
+      "especie": "Leptobalanus diegogomezii",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Leptobalanus sparsipilis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 26
+    },
+    {
+      "especie": "Leptobalanus stevensii",
+      "categoria": "Endangered",
+      "registros_gbif": 23
+    },
+    {
+      "especie": "Leucaena multicapitula",
+      "categoria": "Near Threatened",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Licaria brenesii",
+      "categoria": "Endangered",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Licaria caribaea",
+      "categoria": "Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Licaria multinervis",
+      "categoria": "Endangered",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Licaria pergamentacea",
+      "categoria": "Near Threatened",
+      "registros_gbif": 36
+    },
+    {
+      "especie": "Licaria sarapiquensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Lonchocarpus brenesii",
+      "categoria": "Endangered",
+      "registros_gbif": 9
+    },
+    {
+      "especie": "Lonchocarpus chiangii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 44
+    },
+    {
+      "especie": "Lonchocarpus costaricensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 36
+    },
+    {
+      "especie": "Lonchocarpus ferrugineus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 29
+    },
+    {
+      "especie": "Lonchocarpus haberi",
+      "categoria": "Endangered",
+      "registros_gbif": 39
+    },
+    {
+      "especie": "Lonchocarpus hughesii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Lonchocarpus monteviridis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 30
+    },
+    {
+      "especie": "Lonchocarpus peninsularis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 20
+    },
+    {
+      "especie": "Lubaria aroensis",
+      "categoria": "Endangered",
+      "registros_gbif": 23
+    },
+    {
+      "especie": "Macoubea mesoamericana",
+      "categoria": "Endangered",
+      "registros_gbif": 9
+    },
+    {
+      "especie": "Macrocarpaea auriculata",
+      "categoria": "Endangered",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Macrolobium hartshornii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Macrolobium herrerae",
+      "categoria": "Endangered",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Manilkara spectabilis",
+      "categoria": "Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Matisia pacifica",
+      "categoria": "Vulnerable",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Matisia tinamastiana",
+      "categoria": "Endangered",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Maytenus grisea",
+      "categoria": "Endangered",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Maytenus woodsonii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Meliosma clandestina",
+      "categoria": "Vulnerable",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Meliosma cresstolina",
+      "categoria": "Endangered",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Meliosma depressiva",
+      "categoria": "Near Threatened",
+      "registros_gbif": 54
+    },
+    {
+      "especie": "Meliosma isthmensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Meliosma laxiflora",
+      "categoria": "Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Meliosma oligantha",
+      "categoria": "Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Meliosma subcordata",
+      "categoria": "Endangered",
+      "registros_gbif": 20
+    },
+    {
+      "especie": "Meliosma vernicosa",
+      "categoria": "Near Threatened",
+      "registros_gbif": 54
+    },
+    {
+      "especie": "Meriania grandiflora",
+      "categoria": "Near Threatened",
+      "registros_gbif": 11
+    },
+    {
+      "especie": "Meriania odorata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Meriania panamensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Mespilodaphne morae",
+      "categoria": "Endangered",
+      "registros_gbif": 14
+    },
+    {
+      "especie": "Mespilodaphne paradoxa",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Miconia bigibbosa",
+      "categoria": "Near Threatened",
+      "registros_gbif": 46
+    },
+    {
+      "especie": "Miconia calocoma",
+      "categoria": "Vulnerable",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Miconia colliculosa",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Miconia commutata",
+      "categoria": "Endangered",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Miconia coriacea",
+      "categoria": "Endangered",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Miconia cuspidatissima",
+      "categoria": "Vulnerable",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Miconia diegogomezii",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Miconia dissita",
+      "categoria": "Near Threatened",
+      "registros_gbif": 15
+    },
+    {
+      "especie": "Miconia dissitinervia",
+      "categoria": "Vulnerable",
+      "registros_gbif": 24
+    },
+    {
+      "especie": "Miconia friedmaniorum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 37
+    },
+    {
+      "especie": "Miconia grayumii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 43
+    },
+    {
+      "especie": "Miconia incurva",
+      "categoria": "Near Threatened",
+      "registros_gbif": 35
+    },
+    {
+      "especie": "Miconia kappellei",
+      "categoria": "Endangered",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Miconia latidecurrens",
+      "categoria": "Near Threatened",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Miconia muriculata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Miconia osaensis",
+      "categoria": "Endangered",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Miconia povedae",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Miconia subpeltata",
+      "categoria": "Endangered",
+      "registros_gbif": 16
+    },
+    {
+      "especie": "Miconia talamancensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Miconia vestita",
+      "categoria": "Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Miconia vulcanicola",
+      "categoria": "Near Threatened",
+      "registros_gbif": 33
+    },
+    {
+      "especie": "Mollinedia maxima",
+      "categoria": "Endangered",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Monnina crepinii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 20
+    },
+    {
+      "especie": "Monteverdia recondita",
+      "categoria": "Near Threatened",
+      "registros_gbif": 87
+    },
+    {
+      "especie": "Moquilea belloi",
+      "categoria": "Vulnerable",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Moquilea corniculata",
+      "categoria": "Endangered",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Moquilea kallunkiae",
+      "categoria": "Near Threatened",
+      "registros_gbif": 37
+    },
+    {
+      "especie": "Mortoniella pittieri",
+      "categoria": "Near Threatened",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Mortoniodendron abelianum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Mortoniodendron apetalum",
+      "categoria": "Vulnerable",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Mortoniodendron hirsutum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Mosannona costaricensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Mouriri osaensis",
+      "categoria": "Endangered",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Mouriri tuberculata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 26
+    },
+    {
+      "especie": "Nectandra belizensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Nectandra hypoleuca",
+      "categoria": "Endangered",
+      "registros_gbif": 30
+    },
+    {
+      "especie": "Nectandra ramonensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 11
+    },
+    {
+      "especie": "Nyssa talamancana",
+      "categoria": "Vulnerable",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Ocotea atlantica",
+      "categoria": "Near Threatened",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Ocotea fulvescens",
+      "categoria": "Endangered",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Ocotea haberi",
+      "categoria": "Near Threatened",
+      "registros_gbif": 27
+    },
+    {
+      "especie": "Ocotea holdridgeana",
+      "categoria": "Vulnerable",
+      "registros_gbif": 23
+    },
+    {
+      "especie": "Ocotea lentii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 27
+    },
+    {
+      "especie": "Ocotea macrantha",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Ocotea mollicella",
+      "categoria": "Near Threatened",
+      "registros_gbif": 51
+    },
+    {
+      "especie": "Ocotea multiflora",
+      "categoria": "Vulnerable",
+      "registros_gbif": 26
+    },
+    {
+      "especie": "Ocotea patula",
+      "categoria": "Endangered",
+      "registros_gbif": 16
+    },
+    {
+      "especie": "Ocotea pharomachrosorum",
+      "categoria": "Endangered",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Ocotea pittieri",
+      "categoria": "Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Ocotea producta",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Ocotea rivularis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 40
+    },
+    {
+      "especie": "Ocotea rufescens",
+      "categoria": "Endangered",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Ocotea tonduzii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 31
+    },
+    {
+      "especie": "Ocotea viridiflora",
+      "categoria": "Vulnerable",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Oecopetalum greenmanii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Oreomunnea pterocarpa",
+      "categoria": "Near Threatened",
+      "registros_gbif": 49
+    },
+    {
+      "especie": "Oreopanax anomalus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 41
+    },
+    {
+      "especie": "Oreopanax compactus",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Oreopanax donnell-smithii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 47
+    },
+    {
+      "especie": "Oreopanax nubigenus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 46
+    },
+    {
+      "especie": "Oreopanax paramicola",
+      "categoria": "Near Threatened",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Oreopanax pycnocarpus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 60
+    },
+    {
+      "especie": "Oreopanax standleyi",
+      "categoria": "Near Threatened",
+      "registros_gbif": 44
+    },
+    {
+      "especie": "Oreopanax striatus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 32
+    },
+    {
+      "especie": "Ormosia intermedia",
+      "categoria": "Endangered",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Ormosia panamensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 9
+    },
+    {
+      "especie": "Orthion guatemalense",
+      "categoria": "Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Osa pulchra",
+      "categoria": "Endangered",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Palicourea albocaerulea",
+      "categoria": "Vulnerable",
+      "registros_gbif": 35
+    },
+    {
+      "especie": "Palicourea beachiana",
+      "categoria": "Near Threatened",
+      "registros_gbif": 58
+    },
+    {
+      "especie": "Palicourea carnosocarpa",
+      "categoria": "Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Palicourea croceovenosa",
+      "categoria": "Vulnerable",
+      "registros_gbif": 14
+    },
+    {
+      "especie": "Palicourea discolor",
+      "categoria": "Near Threatened",
+      "registros_gbif": 39
+    },
+    {
+      "especie": "Palicourea grandifructa",
+      "categoria": "Vulnerable",
+      "registros_gbif": 30
+    },
+    {
+      "especie": "Palicourea hammelii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Palicourea horquetensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Palicourea lancifera",
+      "categoria": "Near Threatened",
+      "registros_gbif": 31
+    },
+    {
+      "especie": "Palicourea macrocalyx",
+      "categoria": "Vulnerable",
+      "registros_gbif": 34
+    },
+    {
+      "especie": "Palicourea orosiana",
+      "categoria": "Near Threatened",
+      "registros_gbif": 38
+    },
+    {
+      "especie": "Palicourea pereziana",
+      "categoria": "Endangered",
+      "registros_gbif": 16
+    },
+    {
+      "especie": "Palicourea salicifolia",
+      "categoria": "Vulnerable",
+      "registros_gbif": 49
+    },
+    {
+      "especie": "Palicourea spathacea",
+      "categoria": "Near Threatened",
+      "registros_gbif": 74
+    },
+    {
+      "especie": "Palicourea tilaranensis",
+      "categoria": "Endangered",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Paramachaerium gruberi",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Parathesis acostensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 31
+    },
+    {
+      "especie": "Parathesis cartagoana",
+      "categoria": "Endangered",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Parathesis crassiramea",
+      "categoria": "Vulnerable",
+      "registros_gbif": 29
+    },
+    {
+      "especie": "Parathesis glendae",
+      "categoria": "Endangered",
+      "registros_gbif": 7
+    },
+    {
+      "especie": "Parinari parvifolia",
+      "categoria": "Near Threatened",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Parmentiera dressleri",
+      "categoria": "Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Parmentiera valerii",
+      "categoria": "Endangered",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Peltanthera floribunda",
+      "categoria": "Near Threatened",
+      "registros_gbif": 52
+    },
+    {
+      "especie": "Peltogyne purpurea",
+      "categoria": "Vulnerable",
+      "registros_gbif": 51
+    },
+    {
+      "especie": "Pentagonia angustifolia",
+      "categoria": "Vulnerable",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Pentagonia lobata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 39
+    },
+    {
+      "especie": "Pentagonia osaensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Pentaplaris doroteae",
+      "categoria": "Endangered",
+      "registros_gbif": 15
+    },
+    {
+      "especie": "Persea albida",
+      "categoria": "Endangered",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Persea albiramea",
+      "categoria": "Endangered",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Persea brenesii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Persea laevifolia",
+      "categoria": "Endangered",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Persea obtusifolia",
+      "categoria": "Near Threatened",
+      "registros_gbif": 35
+    },
+    {
+      "especie": "Persea schiedeana",
+      "categoria": "Endangered",
+      "registros_gbif": 29
+    },
+    {
+      "especie": "Persea silvatica",
+      "categoria": "Vulnerable",
+      "registros_gbif": 16
+    },
+    {
+      "especie": "Phyllanthus skutchii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 54
+    },
+    {
+      "especie": "Piper dotanum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 107
+    },
+    {
+      "especie": "Piper fimbriulatum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 43
+    },
+    {
+      "especie": "Piper pittieri",
+      "categoria": "Vulnerable",
+      "registros_gbif": 20
+    },
+    {
+      "especie": "Pithecellobium bipinnatum",
+      "categoria": "Vulnerable",
+      "registros_gbif": 15
+    },
+    {
+      "especie": "Pithecellobium furcatum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Pithecellobium johansenii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 16
+    },
+    {
+      "especie": "Platymiscium curuense",
+      "categoria": "Near Threatened",
+      "registros_gbif": 57
+    },
+    {
+      "especie": "Platymiscium parviflorum",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 50
+    },
+    {
+      "especie": "Pleodendron costaricense",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 11
+    },
+    {
+      "especie": "Pleurothyrium golfodulcense",
+      "categoria": "Near Threatened",
+      "registros_gbif": 68
+    },
+    {
+      "especie": "Pleurothyrium guindonii",
+      "categoria": "Endangered",
+      "registros_gbif": 23
+    },
+    {
+      "especie": "Pleurothyrium hexaglandulosum",
+      "categoria": "Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Pleurothyrium immersum",
+      "categoria": "Endangered",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Pleurothyrium oblongum",
+      "categoria": "Endangered",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Pleurothyrium palmanum",
+      "categoria": "Vulnerable",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Pleurothyrium pauciflorum",
+      "categoria": "Vulnerable",
+      "registros_gbif": 20
+    },
+    {
+      "especie": "Plinia cuspidata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 9
+    },
+    {
+      "especie": "Plinia guanacastensis",
+      "categoria": "Endangered",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Plinia moralesii",
+      "categoria": "Endangered",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Plinia nicaraguensis",
+      "categoria": "Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Plinia povedae",
+      "categoria": "Near Threatened",
+      "registros_gbif": 25
+    },
+    {
+      "especie": "Plinia puriscalensis",
+      "categoria": "Endangered",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Porcelia magnifructa",
+      "categoria": "Near Threatened",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Posoqueria costaricensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 25
+    },
+    {
+      "especie": "Posoqueria grandifructa",
+      "categoria": "Near Threatened",
+      "registros_gbif": 54
+    },
+    {
+      "especie": "Posoqueria robusta",
+      "categoria": "Near Threatened",
+      "registros_gbif": 33
+    },
+    {
+      "especie": "Potalia turbinata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 30
+    },
+    {
+      "especie": "Pouteria austin-smithii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 24
+    },
+    {
+      "especie": "Pouteria chiricana",
+      "categoria": "Near Threatened",
+      "registros_gbif": 23
+    },
+    {
+      "especie": "Pouteria exfoliata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 70
+    },
+    {
+      "especie": "Pouteria filiformis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 24
+    },
+    {
+      "especie": "Pouteria foveolata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 25
+    },
+    {
+      "especie": "Pouteria lecythidicarpa",
+      "categoria": "Vulnerable",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Pouteria leptopedicellata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 20
+    },
+    {
+      "especie": "Pouteria silvestris",
+      "categoria": "Vulnerable",
+      "registros_gbif": 20
+    },
+    {
+      "especie": "Pouteria spicata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Pouteria triplarifolia",
+      "categoria": "Endangered",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Povedadaphne quadriporata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 25
+    },
+    {
+      "especie": "Prioria peninsulae",
+      "categoria": "Endangered",
+      "registros_gbif": 9
+    },
+    {
+      "especie": "Prockia costaricensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 26
+    },
+    {
+      "especie": "Protium aguilarii",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Protium brenesii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 56
+    },
+    {
+      "especie": "Protium hammelii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 26
+    },
+    {
+      "especie": "Protium pecuniosum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 59
+    },
+    {
+      "especie": "Protium pittieri",
+      "categoria": "Vulnerable",
+      "registros_gbif": 107
+    },
+    {
+      "especie": "Protium santamariae",
+      "categoria": "Near Threatened",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Prunus fortunensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 35
+    },
+    {
+      "especie": "Psychotria calophylla",
+      "categoria": "Near Threatened",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Psychotria jefensis",
+      "categoria": "Endangered",
+      "registros_gbif": 5
+    },
+    {
+      "especie": "Psychotria monteverdensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 54
+    },
+    {
+      "especie": "Psychotria sixaolensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Pterocarpus michelianus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 34
+    },
+    {
+      "especie": "Pterocarpus officinalis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 56
+    },
+    {
+      "especie": "Pterygota excelsa",
+      "categoria": "Vulnerable",
+      "registros_gbif": 44
+    },
+    {
+      "especie": "Quadrella morenoi",
+      "categoria": "Endangered",
+      "registros_gbif": 11
+    },
+    {
+      "especie": "Quararibea aurantiocalyx",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Quararibea gomeziana",
+      "categoria": "Vulnerable",
+      "registros_gbif": 24
+    },
+    {
+      "especie": "Quararibea parvifolia",
+      "categoria": "Near Threatened",
+      "registros_gbif": 63
+    },
+    {
+      "especie": "Quararibea pendula",
+      "categoria": "Endangered",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Quararibea platyphylla",
+      "categoria": "Vulnerable",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Quararibea pumila",
+      "categoria": "Endangered",
+      "registros_gbif": 24
+    },
+    {
+      "especie": "Quercus benthamii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 77
+    },
+    {
+      "especie": "Quercus cortesii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 23
+    },
+    {
+      "especie": "Quercus costaricensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 126
+    },
+    {
+      "especie": "Quercus gulielmi-treleasei",
+      "categoria": "Vulnerable",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Quercus insignis",
+      "categoria": "Endangered",
+      "registros_gbif": 55
+    },
+    {
+      "especie": "Quercus oleoides",
+      "categoria": "Near Threatened",
+      "registros_gbif": 63
+    },
+    {
+      "especie": "Randia calycosa",
+      "categoria": "Near Threatened",
+      "registros_gbif": 58
+    },
+    {
+      "especie": "Randia grayumii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 15
+    },
+    {
+      "especie": "Randia mira",
+      "categoria": "Near Threatened",
+      "registros_gbif": 21
+    },
+    {
+      "especie": "Randia pittieri",
+      "categoria": "Endangered",
+      "registros_gbif": 8
+    },
+    {
+      "especie": "Recchia simplicifolia",
+      "categoria": "Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Rensonia salvadorica",
+      "categoria": "Near Threatened",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Roupala sessiliflora",
+      "categoria": "Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Rudgea laevis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 24
+    },
+    {
+      "especie": "Rudgea monofructus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 85
+    },
+    {
+      "especie": "Rudgea raveniana",
+      "categoria": "Vulnerable",
+      "registros_gbif": 100
+    },
+    {
+      "especie": "Rudgea trifurcata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 42
+    },
+    {
+      "especie": "Ruprechtia costaricensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 25
+    },
+    {
+      "especie": "Sapium allenii",
+      "categoria": "Endangered",
+      "registros_gbif": 15
+    },
+    {
+      "especie": "Sciodaphyllum albocapitatum",
+      "categoria": "Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Sciodaphyllum cartagoense",
+      "categoria": "Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Sciodaphyllum institum",
+      "categoria": "Endangered",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Sciodaphyllum seibertii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 20
+    },
+    {
+      "especie": "Senna cajamarcae",
+      "categoria": "Vulnerable",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Sideroxylon contrerasii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Sinclairia discolor",
+      "categoria": "Near Threatened",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Sloanea brenesii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 46
+    },
+    {
+      "especie": "Sloanea cararaensis",
+      "categoria": "Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Sloanea ensiformis",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Sloanea garcia-cossioi",
+      "categoria": "Vulnerable",
+      "registros_gbif": 26
+    },
+    {
+      "especie": "Sloanea geniculata",
+      "categoria": "Endangered",
+      "registros_gbif": 24
+    },
+    {
+      "especie": "Sloanea guapilensis",
+      "categoria": "Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Sloanea herrerae",
+      "categoria": "Endangered",
+      "registros_gbif": 6
+    },
+    {
+      "especie": "Sloanea laevigata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Sloanea petenensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 10
+    },
+    {
+      "especie": "Sloanea rugosa",
+      "categoria": "Near Threatened",
+      "registros_gbif": 30
+    },
+    {
+      "especie": "Solanum fortunense",
+      "categoria": "Near Threatened",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Solanum incomptum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Spachea correae",
+      "categoria": "Near Threatened",
+      "registros_gbif": 59
+    },
+    {
+      "especie": "Stauranthus perforatus",
+      "categoria": "Near Threatened",
+      "registros_gbif": 46
+    },
+    {
+      "especie": "Stenanona carrillensis",
+      "categoria": "Critically Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Stenanona panamensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Stenostomum turrialbanum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 35
+    },
+    {
+      "especie": "Stephanopodium gentryi",
+      "categoria": "Endangered",
+      "registros_gbif": 2
+    },
+    {
+      "especie": "Styphnolobium monteviridis",
+      "categoria": "Endangered",
+      "registros_gbif": 28
+    },
+    {
+      "especie": "Styphnolobium sporadicum",
+      "categoria": "Endangered",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Styrax nicaraguensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 11
+    },
+    {
+      "especie": "Styrax steyermarkii",
+      "categoria": "Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Swartzia maquenqueana",
+      "categoria": "Endangered",
+      "registros_gbif": 14
+    },
+    {
+      "especie": "Swartzia picramnioides",
+      "categoria": "Near Threatened",
+      "registros_gbif": 32
+    },
+    {
+      "especie": "Swartzia zeledonensis",
+      "categoria": "Vulnerable",
+      "registros_gbif": 35
+    },
+    {
+      "especie": "Swietenia humilis",
+      "categoria": "Endangered",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Swietenia macrophylla",
+      "categoria": "Endangered",
+      "registros_gbif": 63
+    },
+    {
+      "especie": "Symplocos naniflora",
+      "categoria": "Near Threatened",
+      "registros_gbif": 32
+    },
+    {
+      "especie": "Symplocos oreophila",
+      "categoria": "Endangered",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Symplocos povedae",
+      "categoria": "Vulnerable",
+      "registros_gbif": 26
+    },
+    {
+      "especie": "Symplocos retusa",
+      "categoria": "Vulnerable",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Symplocos striata",
+      "categoria": "Vulnerable",
+      "registros_gbif": 24
+    },
+    {
+      "especie": "Symplocos tribracteolata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 66
+    },
+    {
+      "especie": "Synechanthus fibrosus",
+      "categoria": "Vulnerable",
+      "registros_gbif": 40
+    },
+    {
+      "especie": "Tabernaemontana pauli",
+      "categoria": "Near Threatened",
+      "registros_gbif": 87
+    },
+    {
+      "especie": "Tachigali costaricensis",
+      "categoria": "Near Threatened",
+      "registros_gbif": 43
+    },
+    {
+      "especie": "Tachigali versicolor",
+      "categoria": "Endangered",
+      "registros_gbif": 39
+    },
+    {
+      "especie": "Tapirira lepidota",
+      "categoria": "Vulnerable",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Terminalia costaricensis",
+      "categoria": "Endangered",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Ternstroemia multiovulata",
+      "categoria": "Near Threatened",
+      "registros_gbif": 72
+    },
+    {
+      "especie": "Tetrorchidium costaricense",
+      "categoria": "Near Threatened",
+      "registros_gbif": 29
+    },
+    {
+      "especie": "Theobroma mammosum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 37
+    },
+    {
+      "especie": "Ticodendron incognitum",
+      "categoria": "Near Threatened",
+      "registros_gbif": 143
+    },
+    {
+      "especie": "Trichilia pittieri",
+      "categoria": "Near Threatened",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Unonopsis hammelii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 22
+    },
+    {
+      "especie": "Unonopsis osae",
+      "categoria": "Near Threatened",
+      "registros_gbif": 53
+    },
+    {
+      "especie": "Unonopsis penduliflora",
+      "categoria": "Vulnerable",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Unonopsis stevensii",
+      "categoria": "Endangered",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Uribea tamarindoides",
+      "categoria": "Near Threatened",
+      "registros_gbif": 46
+    },
+    {
+      "especie": "Vachellia allenii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 41
+    },
+    {
+      "especie": "Vatairea lundellii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 4
+    },
+    {
+      "especie": "Verbesina tapantiana",
+      "categoria": "Endangered",
+      "registros_gbif": 17
+    },
+    {
+      "especie": "Virola allenii",
+      "categoria": "Vulnerable",
+      "registros_gbif": 13
+    },
+    {
+      "especie": "Virola amistadensis",
+      "categoria": "Endangered",
+      "registros_gbif": 1
+    },
+    {
+      "especie": "Virola chrysocarpa",
+      "categoria": "Near Threatened",
+      "registros_gbif": 19
+    },
+    {
+      "especie": "Virola fosteri",
+      "categoria": "Vulnerable",
+      "registros_gbif": 3
+    },
+    {
+      "especie": "Weinmannia karsteniana",
+      "categoria": "Near Threatened",
+      "registros_gbif": 20
+    },
+    {
+      "especie": "Weinmannia vulcanicola",
+      "categoria": "Endangered",
+      "registros_gbif": 30
+    },
+    {
+      "especie": "Wercklea lutea",
+      "categoria": "Vulnerable",
+      "registros_gbif": 35
+    },
+    {
+      "especie": "Williamodendron glaucophyllum",
+      "categoria": "Endangered",
+      "registros_gbif": 32
+    },
+    {
+      "especie": "Wimmeria sternii",
+      "categoria": "Endangered",
+      "registros_gbif": 12
+    },
+    {
+      "especie": "Zygia brenesii",
+      "categoria": "Near Threatened",
+      "registros_gbif": 38
+    },
+    {
+      "especie": "Zygia confusa",
+      "categoria": "Endangered",
+      "registros_gbif": 18
+    },
+    {
+      "especie": "Zygia rubiginosa",
+      "categoria": "Endangered",
+      "registros_gbif": 18
+    }
+  ]
+}

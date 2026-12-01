@@ -602,8 +602,10 @@ MAPAS = [
     ("M1.2.05", "Hábitat de especies amenazadas o endémicas (biodiversidad)", 3, "atlas",
      "bio_gbif_amenazadas", False, None,
      "No es un mapa de hábitat (no existe esa capa oficial en el país): son registros "
-     "puntuales de presencia de especies en categoría CR/EN/VU de la Lista Roja UICN, "
-     "de GBIF (incluye los de CRBio, biodiversidad.go.cr), dentro del cantón"),
+     "puntuales de presencia dentro del cantón, de dos fuentes — especies en categoría "
+     "CR/EN/VU de la Lista Roja UICN (GBIF, incluye los de CRBio) y árboles endémicos de "
+     "Costa Rica evaluados en la Lista Roja (Geovisor del Grupo de Árboles Amenazados, "
+     "arboles-costarica-listaroja.shinyapps.io)"),
     ("M1.2.90", "IFA Bioaptitud", 3, "atlas", "ifa_bioaptitud",
      False, None, "Síntesis del componente"),
 
