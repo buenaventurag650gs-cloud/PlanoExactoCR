@@ -3110,9 +3110,11 @@
     '1.1.11': 'Amenazas naturales', '1.1.12': 'Amenazas naturales',
     '1.1.13': 'Amenazas naturales', '1.1.14': 'Amenazas naturales',
     '1.1.15': 'Amenazas naturales',
-    // Pendientes es una capa de apoyo adicional (no uno de los 15 factores del Excel):
-    // su propio subtítulo, para no mezclarla con "Amenazas naturales".
-    '1.1.16': 'Relieve (capa de apoyo adicional)',
+    // Pendientes y Deslizamientos son capas de apoyo adicionales (no son parte de los 15
+    // factores del Excel): comparten un subtítulo propio al final, para no mezclarlas con
+    // "Amenazas naturales" ni duplicar ese encabezado.
+    '1.1.16': 'Capas de apoyo adicionales',
+    '1.1.17': 'Capas de apoyo adicionales',
   };
 
   /* Vista principal: el índice maestro del Plan Regulador, con los códigos M que comparten

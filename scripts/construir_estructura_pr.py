@@ -512,6 +512,15 @@ MAPAS = [
      False, None, "Predios del Registro Inmobiliario (SIRI/SNIT) sobre relieve"),
     ("M0.0.11", "Ortofoto u ortomosaico de dron", 2, "equipo", None,
      False, None, "Vuelo propio en zonas urbanas o costeras de detalle"),
+    # Capas de apoyo del Mapa Base: armadas en el atlas pero sin código M oficial (no son
+    # mapas del índice maestro). Correlativo 20+ para que se vea que son extras, no parte de
+    # la secuencia oficial 01-11. Zona marítimo terrestre acompaña a ABRE (M0.0.09): ambas
+    # son zonas de régimen especial.
+    ("0.0.20", "Zona marítimo terrestre", 2, "atlas", "base_zmt", False, None,
+     "Delimitación de la ZMT (zona pública de 50 m y zona restringida de 150 m) donde el "
+     "cantón es costero. Régimen especial, complementa ABRE (M0.0.09)"),
+    ("0.0.21", "Edificaciones", 2, "atlas", "base_edificaciones", False, None,
+     "Huella de edificaciones del cantón; capa base de apoyo para lectura urbana y catastral"),
     ("M0.1.01", "Mapa Base integrado", 2, "atlas", "base_cartografica",
      False, None, "Síntesis del bloque"),
 
@@ -598,8 +607,11 @@ MAPAS = [
      "Pendiente del terreno en las cinco clases del Anexo 1 del Decreto Ejecutivo 44710 "
      "(0-5, 5-15, 15-30, 30-60 y más de 60 %), calculada del modelo de elevación por el "
      "método de Horn. Capa de apoyo (no es un factor con código del índice maestro)"),
+    ("1.1.17", "Deslizamientos", 3, "atlas", "amenaza_deslizamientos", False, None,
+     "Inventario de deslizamientos y procesos de remoción en masa registrados; complementa "
+     "el factor Movimientos en masa (1.1.12, susceptibilidad). Capa de apoyo"),
     ("M1.1.90", "IFA Geoaptitud", 3, "atlas", "geo_integrado", False, None,
-     "Síntesis del componente; integra los factores anteriores (1.1.01 a 1.1.16), que "
+     "Síntesis del componente; integra los factores anteriores (1.1.01 a 1.1.17), que "
      "quedan en el atlas como láminas de apoyo sin código propio del índice maestro"),
 
     # ---- Bloque 1 · Bioaptitud
@@ -666,6 +678,16 @@ MAPAS = [
      "Suelos con mayor potencial agrícola según sus condiciones de fertilidad, real donde "
      "hay levantamiento municipal (Montes de Oca, Liberia) y aproximado por orden de suelo "
      "en el resto del país."),
+    # Capas de apoyo de Edafoaptitud: taxonomía del suelo y cultivos, armadas en el atlas,
+    # sin código M (son insumos que sustentan los mapas edáficos, no mapas del índice).
+    ("1.3.20", "Órdenes del suelo", 3, "atlas", "eda_tipo_suelo", False, None,
+     "Órdenes taxonómicos del suelo (MAG/INTA-ITCR); insumo base de la capacidad de uso y "
+     "la fertilidad. Capa de apoyo"),
+    ("1.3.21", "Suborden del suelo", 3, "atlas", "eda_suborden", False, None,
+     "Subórdenes del suelo (mayor detalle que los órdenes); insumo edáfico. Capa de apoyo"),
+    ("1.3.22", "Cultivos", 3, "atlas", "uso_cultivos", False, None,
+     "Áreas de cultivo del cantón; complementa el uso actual de la tierra y la lectura "
+     "edáfica. Capa de apoyo"),
     ("M1.3.90", "IFA Edafoaptitud", 3, "atlas", "eda_integrado",
      False, None, "Síntesis del componente"),
 
@@ -690,6 +712,12 @@ MAPAS = [
      False, None,
      "Requiere cuencas visuales desde miradores. Unidades paisajísticas y "
      "valoración del potencial paisajístico."),
+    # Capa de apoyo: el IFA de uso antrópico combinado (uso + restricciones), ya armado. Es
+    # el borrador del que se derivaría M1.4.01 "Uso actual del suelo"; se deja disponible como
+    # apoyo mientras M1.4.01 se consolida. Sin código M.
+    ("1.4.20", "Uso antrópico (capa combinada)", 3, "atlas", "ant_uso_antropico", False, None,
+     "Capa IFA que combina uso del suelo y restricciones antrópicas; borrador del que se "
+     "deriva M1.4.01. Capa de apoyo"),
     ("M1.4.90", "IFA Antropoaptitud", 3, "atlas", "ant_integrado",
      False, None, "Síntesis del componente"),
 
@@ -766,6 +794,11 @@ MAPAS = [
     ("M2.2.11", "Patrimonio urbano", 4, "equipo", None, False, None, ""),
     ("M2.2.12", "Áreas con potencial de renovación urbana", 4, "calibrador", None,
      True, None, "Alimenta el Reglamento de Renovación Urbana"),
+    # Capa de apoyo de infraestructura: sedes de salud (puntos), ya armada. Complementa los
+    # servicios públicos (M2.2.08) y las facilidades comunales (M2.1.05). Sin código M.
+    ("2.2.20", "Sedes de salud", 4, "atlas", "serv_salud", False, None,
+     "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales); "
+     "infraestructura de servicios. Capa de apoyo"),
     ("M2.2.90", "Resultados del eje físico-espacial", 4, "equipo", None,
      False, None, "Síntesis del componente"),
 
