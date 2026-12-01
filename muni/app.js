@@ -836,6 +836,35 @@
     if (!m) return '';
     return NOMBRE_OFICIAL[m.id] || m.nombre || '';
   }
+  // Siglas cortas del cantón, para nombres de archivo: iniciales de cada palabra del nombre
+  // (sin contar artículos/preposiciones), p. ej. "San José" → "SJ", "Pérez Zeledón" → "PZ",
+  // "Vázquez de Coronado" → "VC". Un nombre de una sola palabra usa sus 3 primeras letras
+  // ("Puntarenas" → "PUN"). No hay una tabla oficial de siglas por cantón en Costa Rica: esto
+  // es una abreviatura que se genera, pensada para que el archivo quede corto y legible.
+  function siglasCanton(nombre) {
+    if (!nombre) return '';
+    const sinTildes = nombre.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const PREPOSICIONES = new Set(['de', 'del', 'la', 'las', 'los', 'el']);
+    const palabras = sinTildes.split(/\s+/).filter((p) => p && !PREPOSICIONES.has(p.toLowerCase()));
+    if (palabras.length >= 2) return palabras.map((p) => p[0].toUpperCase()).join('');
+    return sinTildes.slice(0, 3).toUpperCase();
+  }
+  // Número de cantón oficial (código político-administrativo del IGN/INEC: provincia×100 +
+  // cantón, p. ej. 101 = San José/San José, 601 = Puntarenas/Puntarenas): se usa solo la
+  // parte de cantón, en dos dígitos ("01"), que es el número con que ese cantón se cita en
+  // trámites oficiales (EsIVA, expediente INVU, etc.).
+  function numeroCantonOficial() {
+    const c = cantonSel && cantonSel.properties && cantonSel.properties.c;
+    if (!c && c !== 0) return '';
+    return String(c % 100).padStart(2, '0');
+  }
+  // Identificador compacto del cantón para nombres de archivo y de carpeta: "SJ-01".
+  function identificadorCanton() {
+    const nombre = $('selCanton') ? $('selCanton').value : '';
+    const siglas = siglasCanton(nombre);
+    const numero = numeroCantonOficial();
+    return siglas && numero ? `${siglas}-${numero}` : (siglas || numero || '');
+  }
   // Capas de insumo de un mapa (ya resuelto) que existen de verdad en capas.json y se pueden dibujar.
   function insumosRealesDe(m) {
     return (m?.insumos || []).filter((n) => {
@@ -2215,6 +2244,9 @@
       })();
       const portada = document.createElement('div');
       portada.className = 'lamina';
+      // Nombre de archivo de la portada dentro del .zip exportado: "00 " la deja primera al
+      // ordenar alfabéticamente, antes que las láminas M0.0.01, M0.0.02...
+      portada.dataset.archivo = '00 Índice y portada';
       // La portada no es un mapa: siempre a la altura NOMINAL de la hoja (papel.hNom), aunque
       // esta impresión use una hoja más corta que la nominal porque el cantón es alargado
       // (ver papelActual) — si no, el índice hereda ese recorte y las últimas filas no caben.
@@ -2267,6 +2299,11 @@
     hojas.forEach(({ i, m }, n) => {
       const lam = document.createElement('div');
       lam.className = 'lamina';
+      // Nombre de archivo de esta lámina dentro del .zip exportado: código M oficial (o
+      // "Apoyo" si no tiene) + nombre del mapa, para que cada PNG se identifique solo con
+      // el código con que ese mapa se cita en el EsIVA/Diagnóstico/Propuesta o el INVU.
+      const codArchivo = codigoOficial(m) || 'Apoyo';
+      lam.dataset.archivo = `${codArchivo} ${nombreMapa(m)}`.replace(/[\/\\:*?"<>|]/g, '_');
       lam.innerHTML = `
         <div class="lam-hoja">
           <div class="lam-izq">
@@ -3484,7 +3521,12 @@
     return canvas;
   }
 
-  // Dibuja todas las láminas del contenedor #laminas y las descarga como PNG.
+  // Dibuja todas las láminas del contenedor #laminas y las descarga como PNG, empaquetadas
+  // en una sola carpeta (.zip) con `nombreBase` como nombre de carpeta y de archivo: así el
+  // navegador entrega UN solo archivo .zip en vez de, por ejemplo, 44 PNG sueltos cayendo uno
+  // a uno en Descargas. Dentro, cada lámina queda con su propio nombre (código M oficial del
+  // índice maestro + nombre del mapa, puesto en `lam.dataset.archivo` al armar la lámina),
+  // no un número de secuencia genérico.
   // `progExistente`: si quien llama ya tiene un panel de progreso abierto, se sigue usando
   // ese mismo en vez de cerrarlo y abrir otro (así el usuario ve un hilo continuo de avisos
   // y nunca queda la pantalla muda mientras se arma una lámina pesada).
@@ -3498,6 +3540,12 @@
     const prog = progExistente ||
       mostrarProgreso(`Exportando ${total} lámina${total > 1 ? 's' : ''} a PNG`);
 
+    // Si el CDN de JSZip no cargó (bloqueado por un firewall municipal, por ejemplo), se cae
+    // al modo anterior —un PNG suelto por lámina— para no dejar al usuario sin nada.
+    const zip = (typeof JSZip !== 'undefined') ? new JSZip() : null;
+    const carpeta = zip ? zip.folder(nombreBase) : null;
+    const usados = new Set(); // por si dos láminas terminan con el mismo nombre de archivo
+
     for (let i = 0; i < total; i++) {
       prog.paso(total > 1 ? `Lámina ${i + 1} de ${total}` : 'Pasando el mapa a imagen', '🖼️');
       prog.porcentaje(Math.round(((i + 0.2) / total) * 100));
@@ -3505,13 +3553,22 @@
 
       try {
         const canvas = await laminaEnCanvas(laminas[i], ESCALA, prog);
-        const enlace = document.createElement('a');
-        const sufijo = total > 1 ? `_${String(i + 1).padStart(2, '0')}` : '';
-        enlace.download = `${nombreBase}${sufijo}.png`;
-        enlace.href = canvas.toDataURL('image/png');
-        document.body.appendChild(enlace);
-        enlace.click();
-        document.body.removeChild(enlace);
+        let nombreLamina = laminas[i].dataset.archivo ||
+          `${nombreBase}${total > 1 ? '_' + String(i + 1).padStart(2, '0') : ''}`;
+        if (usados.has(nombreLamina)) nombreLamina = `${nombreLamina} (${i + 1})`;
+        usados.add(nombreLamina);
+
+        if (carpeta) {
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+          carpeta.file(`${nombreLamina}.png`, blob);
+        } else {
+          const enlace = document.createElement('a');
+          enlace.download = `${nombreLamina}.png`;
+          enlace.href = canvas.toDataURL('image/png');
+          document.body.appendChild(enlace);
+          enlace.click();
+          document.body.removeChild(enlace);
+        }
 
         prog.porcentaje(Math.round(((i + 1) / total) * 100));
       } catch (err) {
@@ -3519,8 +3576,24 @@
         avisar(`No se pudo exportar la lámina ${i + 1}: ${err.message}`);
       }
 
-      // Pequeña pausa entre descargas para no saturar el navegador
-      if (i < total - 1) await new Promise(r => setTimeout(r, 600));
+      // Pequeña pausa entre láminas para no saturar el navegador (solo hace falta si cada
+      // una dispara su propia descarga; empaquetando en el zip no hace falta esperar).
+      if (!carpeta && i < total - 1) await new Promise(r => setTimeout(r, 600));
+    }
+
+    if (carpeta) {
+      prog.paso('Empaquetando la carpeta (.zip)…', '🗜️');
+      await respirar();
+      const contenidoZip = await zip.generateAsync({ type: 'blob' }, (meta) => {
+        prog.porcentaje(Math.round(meta.percent));
+      });
+      const enlace = document.createElement('a');
+      enlace.download = `${nombreBase}.zip`;
+      enlace.href = URL.createObjectURL(contenidoZip);
+      document.body.appendChild(enlace);
+      enlace.click();
+      document.body.removeChild(enlace);
+      setTimeout(() => URL.revokeObjectURL(enlace.href), 10000);
     }
 
     prog.paso('¡Listo!', '✅');
@@ -3538,7 +3611,8 @@
     const papel = papelActual().nombre;
     const nomOf = nombreMapa(m);
     const codigo = codigoDe(m) ? codigoDe(m) + '. ' : '';
-    const nombreArchivo = `${codigo}${nomOf} ${canton} ${papel}`.replace(/[\/\\:*?"<>|]/g, '_');
+    const nombreArchivo = `${codigo}${nomOf} ${canton} (${identificadorCanton()}) ${papel}`
+      .replace(/[\/\\:*?"<>|]/g, '_');
 
     const prog = mostrarProgreso(`Componiendo: ${nomOf}`);
     prog.paso('Preparando la lámina…', '📐');
@@ -3564,7 +3638,8 @@
     };
     const canton = $('selCanton').value;
     const papel = papelActual().nombre;
-    const nombreArchivo = `${mapaAdHoc.nombre} ${canton} ${papel}`.replace(/[\/\\:*?"<>|]/g, '_');
+    const nombreArchivo = `${mapaAdHoc.nombre} ${canton} (${identificadorCanton()}) ${papel}`
+      .replace(/[\/\\:*?"<>|]/g, '_');
 
     const prog = mostrarProgreso(`Componiendo: ${mapaAdHoc.nombre}`);
     prog.paso('Preparando la lámina…', '📐');
@@ -4786,7 +4861,8 @@
     if (!seleccion.size) { avisar('No hay mapas disponibles para generar.'); return; }
     const canton = $('selCanton').value;
     const papel = papelActual().nombre;
-    const nombreArchivo = `Atlas ${canton} ${papel}`.replace(/[\/\\:*?"<>|]/g, '_');
+    const nombreArchivo = `Atlas ${canton} (${identificadorCanton()}) ${papel}`
+      .replace(/[\/\\:*?"<>|]/g, '_');
     $('btnAtlasPNG').disabled = true;
     // Un solo panel de progreso para todo el atlas: primero se arman las láminas (bajando
     // capas, relieve y escudos) y después se pasan a imagen. Son varios minutos, así que lo
