@@ -656,13 +656,15 @@ MAPAS = [
      "históricos, científicos y culturales"),
     ("M1.4.04", "Infraestructura vial", 3, "atlas", "ant_vialidad",
      False, None, "Red vial nacional y cantonal, jerarquía y conectividad."),
-    ("M1.4.05", "Infraestructura y servicios", 3, "atlas", None, False, None,
+    ("M1.4.05", "Infraestructura y servicios", 3, "atlas", "servicios", False, None,
      "Acueductos, plantas de tratamiento, líneas eléctricas, rellenos sanitarios y "
-     "otras infraestructuras. Por definir si reutiliza las capas de servicios públicos "
-     "(M2.2.08 a M2.2.10) o necesita las suyas."),
-    ("M1.4.06", "Áreas de administración especial", 3, "atlas", None, False, None,
-     "Territorios con régimen especial de administración y protección. Por definir si "
-     "reutiliza las Áreas Bajo Régimen Especial (M0.0.09) o necesita su propio criterio."),
+     "otras infraestructuras. Reutiliza la misma lámina de Servicios públicos de "
+     "M2.2.08 a M2.2.10 (agua potable, energía/telecom; sin fuente nacional de "
+     "alcantarillado); no hay capa propia de rellenos sanitarios."),
+    ("M1.4.06", "Áreas de administración especial", 3, "atlas", "base_areas_protegidas",
+     False, None,
+     "Territorios con régimen especial de administración y protección. Reutiliza la "
+     "misma lámina de Áreas Bajo Régimen Especial (ABRE) de M0.0.09."),
     ("M1.4.07", "Ocupación futura", 3, "equipo", None, False, None,
      "Ocupación a corto plazo (0-3 años) y mediano plazo (3-10 años). Esto lo trabaja "
      "el equipo planificador en oficina, no el atlas."),

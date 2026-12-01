@@ -336,6 +336,34 @@
           "faltante": "falta el paisajismo (4.3, pendiente del todo) y que 4.1 cierre su cobertura forestal",
           "descripcion": "Integración de los sub-mapas de antropoaptitud disponibles.",
           "insumos": []
+        },
+        {
+          "numero": "4.7",
+          "id": "servicios",
+          "nombre": "Infraestructura y servicios",
+          "estado": "parcial",
+          "faltante": "sin saneamiento ni alcantarillado pluvial (sin fuente nacional georreferenciada); sin rellenos sanitarios ni plantas de tratamiento (sin fuente nacional)",
+          "descripcion": "Reutiliza la misma lámina de Servicios públicos de M2.2.08 a M2.2.10 (agua, energía y telecomunicaciones), vista acá como el componente de infraestructura y servicios de la antropoaptitud.",
+          "insumos": [
+            "Red eléctrica",
+            "Postes del tendido eléctrico",
+            "Cobertura del tendido eléctrico (100 m)",
+            "Radiobases (torres de telecomunicaciones)",
+            "ASADAS y abastecimiento de agua",
+            "Tomas de agua registradas",
+            "Cobertura implícita de agua (concesiones)"
+          ]
+        },
+        {
+          "numero": "4.8",
+          "id": "base_areas_protegidas",
+          "nombre": "Áreas de administración especial",
+          "estado": "disponible",
+          "descripcion": "Reutiliza la misma lámina de Áreas Bajo Régimen Especial (ABRE) de M0.0.09: áreas protegidas del SINAC y territorios indígenas (ICE/CONAI) sobre relieve sombreado.",
+          "insumos": [
+            "Áreas silvestres protegidas",
+            "Territorios indígenas"
+          ]
         }
       ]
     },

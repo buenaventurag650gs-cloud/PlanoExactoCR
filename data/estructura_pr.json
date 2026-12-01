@@ -1849,10 +1849,10 @@
    "correlativo": "05",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": null,
+   "atlas": "servicios",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Acueductos, plantas de tratamiento, líneas eléctricas, rellenos sanitarios y otras infraestructuras. Por definir si reutiliza las capas de servicios públicos (M2.2.08 a M2.2.10) o necesita las suyas.",
+   "observacion": "Acueductos, plantas de tratamiento, líneas eléctricas, rellenos sanitarios y otras infraestructuras. Reutiliza la misma lámina de Servicios públicos de M2.2.08 a M2.2.10 (agua potable, energía/telecom; sin fuente nacional de alcantarillado); no hay capa propia de rellenos sanitarios.",
    "sintesis": false
   },
   {
@@ -1863,10 +1863,10 @@
    "correlativo": "06",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": null,
+   "atlas": "base_areas_protegidas",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Territorios con régimen especial de administración y protección. Por definir si reutiliza las Áreas Bajo Régimen Especial (M0.0.09) o necesita su propio criterio.",
+   "observacion": "Territorios con régimen especial de administración y protección. Reutiliza la misma lámina de Áreas Bajo Régimen Especial (ABRE) de M0.0.09.",
    "sintesis": false
   },
   {
