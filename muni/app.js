@@ -2156,6 +2156,30 @@
           prog.porcentaje(pct);
           await new Promise(r => setTimeout(r, 20));
         }
+        // Pendientes (M1.3): no es una geometría que bajar, es un ráster que se calcula al
+        // vuelo desde el modelo de elevación (igual que ya se hacía en el visor en pantalla,
+        // vía L.imageOverlay) y que acá hay que incrustar como <image> en la lámina, igual
+        // que el relieve sombreado de fondo. obtenerDatos() no sabe de esto (está pensado
+        // para geometrías), así que se resuelve aparte y no se le pasa por la rama de abajo.
+        const capaPend = capaPorNombre[nombre];
+        if (capaPend && capaPend.calculada === 'pendientes') {
+          const elev = await elevacionDe(bb, Math.round((TESELAS_POR_PAPEL[papel.nombre] || 120) * 0.5));
+          const rPend = elev && pendientesDesdeElevacion(elev);
+          if (rPend) {
+            const sxP = UV / (bb[2] - bb[0]), syP = H / (bb[3] - bb[1]);
+            const xP = (rPend.caja[0] - bb[0]) * sxP, yP = (bb[3] - rPend.caja[3]) * syP;
+            const wP = (rPend.caja[2] - rPend.caja[0]) * sxP;
+            const hP = (rPend.caja[3] - rPend.caja[1]) * syP;
+            capasSVG += `<image href="${rPend.url}" xlink:href="${rPend.url}" x="${xP.toFixed(2)}" ` +
+              `y="${yP.toFixed(2)}" width="${wP.toFixed(2)}" height="${hP.toFixed(2)}" ` +
+              `preserveAspectRatio="none"/>`;
+            rPend.reparto.forEach((r) => {
+              if (r.pct > 0) leyenda.push([`${r.etiqueta} (clase ${r.clase})`, { __color: r.color, geom: 'poligono' }]);
+            });
+            fuentes.add('Pendiente calculada del modelo de elevación (SRTM ~30 m, método de Horn)');
+          }
+          continue;
+        }
         const fc = await obtenerDatos(nombre);
         if (nombre === 'Límites distritales') fcDistritos = fc;
         if (nombre === 'Red hídrica') fcHidrica = fc;
