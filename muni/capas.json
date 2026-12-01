@@ -135,6 +135,13 @@
           "estado": "disponible"
         },
         {
+          "nombre": "Territorios indígenas",
+          "archivo": "https://geoportal.ice.go.cr/servertele/rest/services/Premisas_Modelo_K/MapServer/188/query?where=1=1&outFields=*&f=geojson&outSR=4326",
+          "fuente": "ICE (geoportal institucional); 24 territorios indígenas por decreto ejecutivo",
+          "estado": "disponible",
+          "nota": "Capa nacional pequeña (24 polígonos); se trae completa y se recorta al cantón en el navegador. Ese servidor de ICE no admite resultRecordCount/paginación, por eso no lleva filtrar_canton (eso activaría la consulta por bbox, que sí la pide y el servidor la rechaza)."
+        },
+        {
           "nombre": "Corredores biológicos",
           "archivo": "https://geos1pne.sirefor.go.cr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=corredoresbiologicos&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "SINAC (SNIT, capa oficial, uso libre)",

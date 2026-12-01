@@ -2087,6 +2087,9 @@
       // resto de los mapas la dibujan nada más como fondo (base_visible_siempre) y ahí sí
       // saturaría la lámina de texto sin ser el tema del mapa.
       const esAreasProtegidas = (m.insumos || []).includes('Áreas silvestres protegidas');
+      // Mismo criterio para los territorios indígenas (ICE/CONAI): se rotulan con su nombre
+      // solo donde son insumo propio del mapa, como en M0.0.09.
+      const esTerritoriosIndigenas = (m.insumos || []).includes('Territorios indígenas');
       if (prog) {
         prog.paso(esLocalizacion ? 'Cargando imagen satelital…' : 'Cargando relieve sombreado…', '🏔️');
         prog.porcentaje(15); await new Promise(r => setTimeout(r, 30));
@@ -2140,7 +2143,7 @@
       const fuentes = new Set();
       // Se guardan aparte, para poder rotular distritos (M0.0.02) y ríos (M0.0.04) una vez
       // que el resto de las capas ya se dibujó.
-      let fcDistritos = null, fcHidrica = null, fcAreasProtegidas = null;
+      let fcDistritos = null, fcHidrica = null, fcAreasProtegidas = null, fcTerritoriosIndigenas = null;
       // Se guardan las capas dibujadas (nombre + datos) para poder re-dibujarlas en el recuadro
       // de detalle con su propia proyección (zoom), en vez de un recuadro que solo mostraba el
       // borde del cantón. Así el zoom trae exactamente las mismas capas que el mapa.
@@ -2157,6 +2160,7 @@
         if (nombre === 'Límites distritales') fcDistritos = fc;
         if (nombre === 'Red hídrica') fcHidrica = fc;
         if (nombre === 'Áreas silvestres protegidas') fcAreasProtegidas = fc;
+        if (nombre === 'Territorios indígenas') fcTerritoriosIndigenas = fc;
         if (fc && fc.features && fc.features.length) {
           capasFC.push({ nombre, fc });
           capasSVG += capaSVG(nombre, fc, px, k);
@@ -2384,6 +2388,22 @@
             if (!nom) return null;
             const sigla = p.siglas_cat ? ` (${p.siglas_cat})` : '';
             return { type: 'Feature', geometry: f.geometry, properties: { nombre_etq: `${nom}${sigla}` } };
+          }).filter(Boolean)
+        };
+        rotulos += rotulosDe(conEtiqueta, ['nombre_etq'], 'rot-asp', px, UV, H);
+      }
+      // Nombres de los territorios indígenas (ICE: NOMBRE y PUEBLO). El pueblo entre
+      // paréntesis porque el nombre oficial de la reserva no siempre deja claro cuál es
+      // (p. ej. "Reserva Indígena Cabécar de Ujarrás" sí, pero no todas lo dicen igual).
+      if (esTerritoriosIndigenas && fcTerritoriosIndigenas) {
+        const conEtiqueta = {
+          type: 'FeatureCollection',
+          features: (fcTerritoriosIndigenas.features || []).map((f) => {
+            const p = f.properties || {};
+            const nom = p.NOMBRE;
+            if (!nom) return null;
+            const pueblo = p.PUEBLO ? ` (${p.PUEBLO})` : '';
+            return { type: 'Feature', geometry: f.geometry, properties: { nombre_etq: `${nom}${pueblo}` } };
           }).filter(Boolean)
         };
         rotulos += rotulosDe(conEtiqueta, ['nombre_etq'], 'rot-asp', px, UV, H);

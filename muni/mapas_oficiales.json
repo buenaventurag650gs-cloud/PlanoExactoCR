@@ -409,9 +409,10 @@
           "id": "base_areas_protegidas",
           "nombre": "Áreas silvestres protegidas",
           "estado": "disponible",
-          "descripcion": "Áreas protegidas del SINAC sobre relieve sombreado.",
+          "descripcion": "Áreas protegidas del SINAC y territorios indígenas (ICE/CONAI) sobre relieve sombreado.",
           "insumos": [
-            "Áreas silvestres protegidas"
+            "Áreas silvestres protegidas",
+            "Territorios indígenas"
           ]
         },
         {

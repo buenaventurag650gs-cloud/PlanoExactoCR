@@ -132,6 +132,13 @@
         "otro": "#7f8c8d"
       }
     },
+    "Territorios indígenas": {
+      "color": "#b35806",
+      "trazo": "guion",
+      "peso": 0.9,
+      "relleno": 0.16,
+      "geom": "poligono"
+    },
     "Patrimonio Natural del Estado": {
       "color": "#7fbc41",
       "trazo": "solido",
