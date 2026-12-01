@@ -518,17 +518,69 @@ MAPAS = [
     # ---- Bloque 1 · Geoaptitud
     # 2026-12-01: según el Índice_Maestro_PlanRegulador.xlsx (fuente que ahora manda sobre
     # este archivo), Geoaptitud NO lleva un código M1.1.0X por cada factor — solo la síntesis
-    # (M1.1.90) es oficial. Los 15 factores (Geología, Geomorfología, Pendientes,
-    # Vulnerabilidad de acuíferos, Recarga, Protección de ríos/nacientes, Radios de pozos,
-    # Sismicidad, Movimientos en masa, Amenaza volcánica, Tsunamis, Inundación) siguen en el
-    # atlas como láminas de apoyo —son el desglose técnico que sustenta la síntesis y el
-    # usuario las pidió disponibles para descarga—, pero sin código del índice maestro: el
-    # encabezado de esas láminas debe marcarlas como "sin código oficial", no inventarles uno.
+    # (M1.1.90) es oficial. Los 15 factores siguen en el atlas como láminas de apoyo (son el
+    # desglose técnico que sustenta la síntesis, agrupado en 3 subtítulos: Geodinámico
+    # externo / Recurso hídrico / Amenazas naturales — ver SUBGRUPOS_MAPA en app.js), pero SIN
+    # código M propio: se listan aquí con su número "1.1.0X" sin la "M" adelante, a propósito,
+    # para que construir() los siga agrupando bajo el componente 1.1 y la pestaña Mapas los
+    # siga mostrando (antes de este ajuste del 2026-12-01 se habían borrado por completo del
+    # índice y de la exportación en PNG, que es un bug, no lo que se quería: "de apoyo" debía
+    # significar "sin código oficial citable", nunca "invisible"). app.js (CODIGO_DE) solo
+    # registra como código OFICIAL los que de verdad empiezan con "M"; estos 15 no entran ahí,
+    # así que el encabezado de su lámina y el índice del atlas los marcan "Mapa de apoyo", no
+    # un M1.1.0X inventado.
+    #
+    # Geodinámico externo
+    ("1.1.01", "Geología", 3, "atlas", "geo_litopetrofisico", False, None,
+     "Litología, estratigrafía y estructuras geológicas. Falta la geología de la DGM"),
+    ("1.1.02", "Geomorfología", 3, "atlas", "geo_geodinamica", False, None,
+     "Unidades geomorfológicas y procesos geodinámicos. Hoy esta lámina también trae "
+     "pendiente, relieve relativo, densidad de drenaje, erosión y sedimentación "
+     "combinados; falta separarlos en sus propias láminas (1.1.03 a 1.1.05)"),
+    ("1.1.03", "Densidad de drenaje", 3, "atlas", None, False, None,
+     "Densidad de la red de drenaje (km/km²); hoy viene combinada dentro de 1.1.02 "
+     "(Geomorfología), falta separarla en su propia lámina"),
+    ("1.1.04", "Erosión activa", 3, "atlas", None, False, None,
+     "Erosión laminar, cárcavas, grietas, cicatrices, surcos y otros procesos; hoy "
+     "viene combinada dentro de 1.1.02 (Geomorfología), falta separarla en su propia "
+     "lámina"),
+    ("1.1.05", "Sedimentación activa", 3, "atlas", None, False, None,
+     "Conos de talus, abanicos aluviales, deltas y barras de sedimentación; hoy viene "
+     "combinada dentro de 1.1.02 (Geomorfología), falta separarla en su propia lámina"),
+    # Recurso hídrico
+    ("1.1.06", "Vulnerabilidad de acuíferos", 3, "atlas", "geo_hidrogeologico", False,
+     None, "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; "
+     "requiere criterio SENARA"),
+    ("1.1.07", "Recarga acuífera", 3, "equipo", None, False, None,
+     "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de "
+     "Schosinsky (2006), con pruebas de infiltración"),
+    ("1.1.08", "Protección de ríos y quebradas", 3, "atlas", None, False, None,
+     "Áreas de protección legal (Ley Forestal art. 33). Capa dinámica: falta calcular "
+     "el retiro sobre la hidrografía (base_hidrica)"),
+    ("1.1.09", "Protección de nacientes", 3, "atlas", None, False, None,
+     "Áreas de protección legal. Capa dinámica: requiere el inventario de nacientes "
+     "(AyA/SENARA) para calcular el radio de protección"),
+    ("1.1.10", "Radios operativos de pozos", 3, "atlas", None, False, None,
+     "Áreas de influencia de pozos. Capa dinámica: requiere el registro de pozos "
+     "(SENARA)"),
+    # Amenazas naturales
+    ("1.1.11", "Sismicidad local", 3, "atlas", "amenaza_fallas", False, None,
+     "Densidad sísmica (sismos/km²); solo fallas del cuaternario (IGN) como proxy, la "
+     "sismicidad real (RSN/UCR) no está disponible en WFS público"),
+    ("1.1.12", "Movimientos en masa", 3, "atlas", "geo_estabilidad", False, None,
+     "Susceptibilidad a deslizamientos y procesos de remoción en masa. Mora-Vahrson; "
+     "requiere DEM y lluvia"),
+    ("1.1.13", "Amenaza volcánica", 3, "equipo", None, False, "si aplica",
+     "Áreas potencialmente afectadas por actividad volcánica (OVSICORI/UNA); no "
+     "disponible en WFS público al 2026-11"),
+    ("1.1.14", "Tsunamis", 3, "equipo", None, False, "si aplica",
+     "Potencial afectación en zonas costeras; requiere línea de costa multitemporal y "
+     "cotas SINAMOT"),
+    ("1.1.15", "Inundación", 3, "atlas", "amenaza_inundacion", False, None,
+     "Áreas susceptibles a inundación"),
     ("M1.1.90", "IFA Geoaptitud", 3, "atlas", "geo_integrado", False, None,
-     "Síntesis del componente; integra los factores geodinámicos, hídricos y de amenazas "
-     "naturales del cantón (geología, geomorfología, pendientes, acuíferos, sismicidad, "
-     "movimientos en masa, inundación...), que quedan en el atlas como láminas de apoyo "
-     "sin código propio del índice maestro"),
+     "Síntesis del componente; integra los 15 factores anteriores (1.1.01 a 1.1.15), que "
+     "quedan en el atlas como láminas de apoyo sin código propio del índice maestro"),
 
     # ---- Bloque 1 · Bioaptitud
     # Zonas de vida (antes M1.5.02, Cambio climático) y Cobertura vegetal (antes M0.0.07,

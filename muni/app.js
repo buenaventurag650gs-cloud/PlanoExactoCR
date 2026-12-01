@@ -756,7 +756,12 @@
   const NOMBRE_OFICIAL = {};
   if (estructura && Array.isArray(estructura.mapas)) {
     estructura.mapas.forEach((mp) => {
-      if (mp.atlas && !CODIGO_DE[mp.atlas]) {
+      // Solo un código que de verdad empieza con "M" es un código OFICIAL del índice
+      // maestro. Unas pocas entradas (los 15 factores de Geoaptitud, p. ej. "1.1.01") son
+      // láminas de apoyo que se agrupan junto a su componente pero no tienen código M
+      // propio; si se registraran aquí, codigoOficial()/el encabezado de la lámina/el
+      // nombre del PNG exportado las mostrarían como si tuvieran un M1.1.0X inventado.
+      if (mp.atlas && /^M/.test(mp.codigo) && !CODIGO_DE[mp.atlas]) {
         CODIGO_DE[mp.atlas] = mp.codigo;
         // El nombre oficial del mapa lo fija el índice maestro (manual INVU/SETENA), no el
         // nombre interno del atlas: M1.4.03 es "Infraestructura y servicios", no
@@ -3064,16 +3069,20 @@
 
   // Subtítulos dentro de un componente del índice maestro (hoy solo Geoaptitud: sus 15
   // factores se leen en 3 grupos, aunque todos comparten el código de componente "1.1").
+  // Estos 15 son láminas de apoyo (sin código M oficial: ver el comentario en
+  // scripts/construir_estructura_pr.py, Bloque 1 · Geoaptitud) — su "codigo" en
+  // estructura.mapas es el número sin la "M" ("1.1.01"), a propósito, para no confundirlos
+  // con un M1.1.0X real.
   const SUBGRUPOS_MAPA = {
-    'M1.1.01': 'Geodinámico externo', 'M1.1.02': 'Geodinámico externo',
-    'M1.1.03': 'Geodinámico externo', 'M1.1.04': 'Geodinámico externo',
-    'M1.1.05': 'Geodinámico externo',
-    'M1.1.06': 'Recurso hídrico', 'M1.1.07': 'Recurso hídrico',
-    'M1.1.08': 'Recurso hídrico', 'M1.1.09': 'Recurso hídrico',
-    'M1.1.10': 'Recurso hídrico',
-    'M1.1.11': 'Amenazas naturales', 'M1.1.12': 'Amenazas naturales',
-    'M1.1.13': 'Amenazas naturales', 'M1.1.14': 'Amenazas naturales',
-    'M1.1.15': 'Amenazas naturales',
+    '1.1.01': 'Geodinámico externo', '1.1.02': 'Geodinámico externo',
+    '1.1.03': 'Geodinámico externo', '1.1.04': 'Geodinámico externo',
+    '1.1.05': 'Geodinámico externo',
+    '1.1.06': 'Recurso hídrico', '1.1.07': 'Recurso hídrico',
+    '1.1.08': 'Recurso hídrico', '1.1.09': 'Recurso hídrico',
+    '1.1.10': 'Recurso hídrico',
+    '1.1.11': 'Amenazas naturales', '1.1.12': 'Amenazas naturales',
+    '1.1.13': 'Amenazas naturales', '1.1.14': 'Amenazas naturales',
+    '1.1.15': 'Amenazas naturales',
   };
 
   /* Vista principal: el índice maestro del Plan Regulador, con los códigos M que comparten
