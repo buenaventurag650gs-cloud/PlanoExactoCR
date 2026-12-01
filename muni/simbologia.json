@@ -553,6 +553,23 @@
         "otro": "#969696"
       }
     },
+    "Recarga potencial de acuíferos — balance de Schosinsky simplificado (M1.1.07)": {
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.78,
+      "geom": "poligono",
+      "categorias": {
+        "campo": "_clase_recarga",
+        "valores": {
+          "Muy alta": "#08519c",
+          "Alta": "#4292c6",
+          "Media": "#9ecae1",
+          "Baja": "#deebf7",
+          "Sin datos suficientes": "#969696"
+        },
+        "otro": "#969696"
+      }
+    },
     "Suborden del suelo": {
       "trazo": "solido",
       "peso": 0.3,

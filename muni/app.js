@@ -90,7 +90,7 @@
      Si no se puede leer, el atlas sigue funcionando con su propio catálogo. */
   const ESTRUCTURA_URL = 'https://planoexactocr.com/data/estructura_pr.json';
 
-  const [cap, catalogo, escudosDoc, simbDoc, estructura, arbolesDoc, permeabilidadDoc] = await Promise.all([
+  const [cap, catalogo, escudosDoc, simbDoc, estructura, arbolesDoc, permeabilidadDoc, recargaSuelosDoc] = await Promise.all([
     fetch('capas.json').then((r) => r.json()),
     fetch('mapas_oficiales.json').then((r) => r.json()),
     fetch('escudos.json').then((r) => r.json()).catch(() => ({ escudos: {} })),
@@ -102,9 +102,13 @@
     // Tabla de permeabilidad relativa por unidad litológica (factor O del método GOD, M1.1.06).
     // Ver litologiaPermeabilidadFC más abajo.
     fetch('permeabilidad_litologica.json').then((r) => r.json()).catch(() => null),
+    // Tabla de capacidad de infiltración (Kfc) por suborden de suelo, para el balance de
+    // Schosinsky de recarga potencial de acuíferos (M1.1.07). Ver recargaPotencialFC más abajo.
+    fetch('recarga_suelos.json').then((r) => r.json()).catch(() => null),
   ]);
   const arbolesEndemicos = (arbolesDoc && arbolesDoc.especies) || [];
   const permeabilidadLitologica = permeabilidadDoc || {};
+  const recargaSuelos = recargaSuelosDoc || {};
   const escudosDB = (escudosDoc && escudosDoc.escudos) || {};
   const SIMB = simbDoc.capas || {};
   const BASE_UI = simbDoc.base_visible_siempre || [];
@@ -445,6 +449,14 @@
     // SENARA y no están disponibles en una fuente pública.
     if (c && c.calculada === 'litologia_permeabilidad') {
       const fc = await litologiaPermeabilidadFC();
+      datosCapa.set(nombre, fc);
+      return fc;
+    }
+    // Recarga potencial de acuíferos (M1.1.07): balance de Schosinsky simplificado, calculado
+    // por polígono de suelo (ver recargaPotencialFC). Solo una aproximación anual de primer
+    // orden; no sustituye pruebas de infiltración de campo.
+    if (c && c.calculada === 'recarga_potencial') {
+      const fc = await recargaPotencialFC();
       datosCapa.set(nombre, fc);
       return fc;
     }
@@ -3722,6 +3734,167 @@
     agregar(bosque, 'Bosque');
     agregar(urbano, 'Urbano');
     agregar(cultivo, 'Cultivo');
+    return { type: 'FeatureCollection', features };
+  }
+
+  /* ---------- recarga potencial de acuíferos (M1.1.07, balance de Schosinsky) ----------
+     El Anexo 1 del DE 44710 exige el método de Schosinsky (2006) con pruebas de infiltración
+     de campo. Sin esas pruebas, se arma una aproximación con lo que hay a nivel nacional:
+     Ci = Kp (pendiente) + Kv (cobertura) + Kfc (textura del suelo), y la recarga anual
+     aproximada = Ci × precipitación. Cada polígono de "Suborden del suelo" se muestrea en su
+     centroide contra la pendiente (DEM), la cobertura ("Uso actual de la tierra") y la zona
+     de vida (precipitación). Es una aproximación anual de primer orden: el balance completo
+     de Schosinsky es mensual (intercepción, evapotranspiración real, humedad del suelo
+     mes a mes), que no se intenta acá. */
+
+  // Coeficiente de pendiente Kp (Cuadro de Schosinsky 2006): OJO, son bandas propias del
+  // método (no las 5 clases del IFA que usa "Pendientes (5 clases IFA)", M1.1.03 — esa capa
+  // es para el mapa de pendientes exigido aparte, esta tabla es solo para este balance).
+  const KP_SCHOSINSKY = [
+    { max: 0.20,     kp: 0.30 },  // muy regular
+    { max: 1,        kp: 0.20 },  // regular
+    { max: 2,        kp: 0.15 },  // algo regular
+    { max: 7,        kp: 0.10 },  // poco regular
+    { max: Infinity, kp: 0.06 },  // muy irregular
+  ];
+  function kpDePendiente(pct) {
+    if (pct == null || Number.isNaN(pct)) return 0.10;  // sin dato de elevación en ese punto: valor medio
+    for (const b of KP_SCHOSINSKY) if (pct <= b.max) return b.kp;
+    return 0.06;
+  }
+
+  // Coeficiente de cobertura Kv (mismo cuadro de Schosinsky 2006). "Uso actual de la tierra"
+  // solo distingue Bosque/Urbano/Cultivo; lo que no cae en ninguna de las tres (pastos,
+  // charrales) se asume Pastizal, el uso más común en el resto del territorio rural.
+  const KV_COBERTURA = {
+    Bosque: 0.20,
+    Cultivo: 0.10,
+    // Urbano no está en la tabla original de Schosinsky (pensada para cobertura natural/agrícola);
+    // se asigna un valor bajo propio, razonable para una superficie mayormente impermeabilizada.
+    Urbano: 0.02,
+    Pastizal: 0.18,
+  };
+
+  // Precipitación anual representativa por banda de Zonas de Vida (Holdridge), tomando el
+  // punto medio de cada rango nacional real (ver precipit en zonasvida.geojson).
+  function precipRepresentativo(rango) {
+    if (!rango) return null;
+    const s = String(rango).replace('--', '-').trim();
+    if (s.indexOf('1000-2000') !== -1) return 1500;
+    if (s.indexOf('2000-4000') !== -1) return 3000;
+    if (s.indexOf('4000-8000') !== -1) return 6000;
+    return null;
+  }
+
+  // Pendiente puntual (%) por el mismo método de Horn que usa pendientesDesdeElevacion, pero
+  // muestreado en un solo punto en vez de pintar todo el mosaico — así cada polígono de suelo
+  // recibe su propia pendiente sin tener que convertir el mosaico raster en vectores.
+  function pendienteEnPunto(elev, lon, lat) {
+    if (!elev || lon == null || lat == null) return null;
+    const { alturas, ancho, alto, caja, z } = elev;
+    const aTx = (lo, zz) => (lo + 180) / 360 * Math.pow(2, zz);
+    const aTy = (la, zz) => {
+      const r = la * Math.PI / 180;
+      return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * Math.pow(2, zz);
+    };
+    const x0px = Math.round(aTx(caja[0], z) * 256);
+    const y0px = Math.round(aTy(caja[3], z) * 256);
+    const px = Math.round(aTx(lon, z) * 256) - x0px;
+    const py = Math.round(aTy(lat, z) * 256) - y0px;
+    if (px < 1 || px >= ancho - 1 || py < 1 || py >= alto - 1) return null;
+    const latMedia = (caja[1] + caja[3]) / 2;
+    const metrosPorPixel = 156543.03392 * Math.cos(latMedia * Math.PI / 180) / Math.pow(2, z);
+    const h = (x, y) => alturas[y * ancho + x];
+    const a = h(px - 1, py - 1), b = h(px, py - 1), c = h(px + 1, py - 1);
+    const d = h(px - 1, py),                        f = h(px + 1, py);
+    const g = h(px - 1, py + 1), hh = h(px, py + 1), k = h(px + 1, py + 1);
+    if ([a, b, c, d, f, g, hh, k].some(Number.isNaN)) return null;
+    const dzdx = ((c + 2 * f + k) - (a + 2 * d + g)) / (8 * metrosPorPixel);
+    const dzdy = ((g + 2 * hh + k) - (a + 2 * b + c)) / (8 * metrosPorPixel);
+    return Math.sqrt(dzdx * dzdx + dzdy * dzdy) * 100;
+  }
+
+  async function recargaPotencialFC() {
+    const [suelo, cobertura, zonasVida] = await Promise.all([
+      obtenerDatos('Suborden del suelo'),
+      obtenerDatos('Uso actual de la tierra'),
+      obtenerDatos('Zonas de vida'),
+    ]);
+    const elev = cantonSel ? await elevacionDe(bboxDe(cantonSel), 64) : null;
+    const tabla = recargaSuelos || {};
+    const porMinuscula = {};
+    Object.keys(tabla).forEach((k) => { if (k !== '_meta') porMinuscula[k.toLowerCase()] = tabla[k]; });
+    const coberturaFeatures = (cobertura && cobertura.features) || [];
+    const zonasVidaFeatures = (zonasVida && zonasVida.features) || [];
+
+    const features = ((suelo && suelo.features) || []).map((f) => {
+      let centro = null;
+      try { centro = turf.centroid(f).geometry.coordinates; } catch (e) { centro = null; }
+      const lon = centro ? centro[0] : null;
+      const lat = centro ? centro[1] : null;
+      const pt = centro ? { type: 'Feature', geometry: { type: 'Point', coordinates: centro }, properties: {} } : null;
+
+      // Kfc: por suborden de suelo del propio polígono (no hace falta muestrear nada, ya es
+      // su propiedad directa).
+      const suborden = f.properties ? f.properties.SUBORDEN : null;
+      const clave = suborden ? String(suborden).trim() : '';
+      const info = tabla[clave] || porMinuscula[clave.toLowerCase()] || null;
+      const kfc = (info && typeof info.kfc === 'number') ? info.kfc : null;
+
+      // Kp: pendiente muestreada en el centroide.
+      const pct = pendienteEnPunto(elev, lon, lat);
+      const kp = kpDePendiente(pct);
+
+      // Kv: cobertura que contiene el centroide; si no cae en bosque/urbano/cultivo, pastizal.
+      let uso = 'Pastizal';
+      if (pt) {
+        for (const cf of coberturaFeatures) {
+          try {
+            if (turf.booleanPointInPolygon(pt, cf)) { uso = cf.properties.USO; break; }
+          } catch (e) { /* geometría inválida: se ignora ese polígono */ }
+        }
+      }
+      const kv = KV_COBERTURA[uso] != null ? KV_COBERTURA[uso] : 0.18;
+
+      // Precipitación: zona de vida que contiene el centroide.
+      let precipMm = null;
+      if (pt) {
+        for (const zf of zonasVidaFeatures) {
+          try {
+            if (turf.booleanPointInPolygon(pt, zf)) {
+              precipMm = precipRepresentativo(zf.properties && zf.properties.precipit);
+              break;
+            }
+          } catch (e) { /* geometría inválida: se ignora esa zona */ }
+        }
+      }
+
+      let claseRecarga = 'Sin datos suficientes';
+      let recargaMm = null;
+      if (kfc != null && precipMm != null) {
+        // El Kp de Schosinsky viene solo de la pendiente: una superficie urbana plana se
+        // lleva el mismo crédito de infiltración que un potrero plano, aunque esté
+        // pavimentada. El método original no trae un término aparte para suelo impermeable,
+        // así que acá se topa Ci cuando la cobertura es Urbano, para no sobreestimar la
+        // recarga bajo zonas construidas.
+        let ci = Math.min(1, kp + kv + kfc);
+        if (uso === 'Urbano') ci = Math.min(ci, 0.08);
+        recargaMm = Math.round(ci * precipMm);
+        if (recargaMm < 200) claseRecarga = 'Baja';
+        else if (recargaMm < 500) claseRecarga = 'Media';
+        else if (recargaMm < 1000) claseRecarga = 'Alta';
+        else claseRecarga = 'Muy alta';
+      }
+
+      return {
+        type: 'Feature',
+        geometry: f.geometry,
+        properties: Object.assign({}, f.properties, {
+          _kp: kp, _kv: kv, _kfc: kfc, _precip_mm: precipMm,
+          _recarga_mm_aprox: recargaMm, _clase_recarga: claseRecarga,
+        }),
+      };
+    });
     return { type: 'FeatureCollection', features };
   }
 

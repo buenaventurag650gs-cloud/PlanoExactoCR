@@ -58,6 +58,16 @@
           "insumos": ["Vulnerabilidad de acuíferos — permeabilidad litológica (M1.1.06)"]
         },
         {
+          "numero": "1.10",
+          "id": "geo_recarga",
+          "nombre": "Recarga potencial de acuíferos",
+          "estado": "parcial",
+          "grupo": "Recurso hídrico",
+          "faltante": "pruebas de infiltración de campo (Fc real); balance mensual completo (intercepción, evapotranspiración, humedad del suelo)",
+          "descripcion": "Recarga potencial aproximada por el balance de Schosinsky (2006): Ci = Kp (pendiente) + Kv (cobertura) + Kfc (textura del suelo), multiplicado por la precipitación anual. Kp y Kv salen de la tabla oficial del método; Kfc es una clasificación propia por suborden de suelo (no hay pruebas de infiltración de campo); la precipitación es la banda representativa de la zona de vida. Es una aproximación anual de primer orden, no el balance mensual completo que pide el Anexo 1.",
+          "insumos": ["Recarga potencial de acuíferos — balance de Schosinsky simplificado (M1.1.07)"]
+        },
+        {
           "numero": "1.5",
           "id": "geo_estabilidad",
           "nombre": "Movimientos en masa",

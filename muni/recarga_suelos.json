@@ -1,0 +1,201 @@
+{
+  "_meta": {
+    "fuente": "Suborden del suelo (MAG/INTA-ITCR 2015, 39 subordenes USDA), capa nacional ya usada en el atlas",
+    "nota": "Clasificacion propia del coeficiente Kfc (capacidad de infiltracion) del metodo de balance hidrico de Schosinsky (2006), para el factor de textura del suelo del calculo de recarga potencial de acuiferos (M1.1.07). El metodo original pide Fc medido en campo (anillo infiltrometro, permeametro de Guelph o prueba de Porchet); aqui se usa un Fc tipico asumido por suborden segun su textura y drenaje conocidos (arenosos y volcanicos de ceniza = alto; arcillas expansivas y suelos con saturacion = bajo), pasado por la formula publicada de Kfc (ecuacion 2, Schosinsky 2006). En subordenes mixtos (ej. Aquents / Saprists) se pondera 70/30 hacia el componente mas limitante (saturado, arcilloso o urbano) cuando aplica, porque ese suele ser el que de verdad restringe la infiltracion real. No sustituye pruebas de infiltracion de campo."
+  },
+  "Orthents": {
+    "fc_mm_dia": 150,
+    "kfc": 0.5917,
+    "clase": "Alta"
+  },
+  "Aquents": {
+    "fc_mm_dia": 8,
+    "kfc": 0.0074,
+    "clase": "Baja"
+  },
+  "Ustepts": {
+    "fc_mm_dia": 50,
+    "kfc": 0.3138,
+    "clase": "Alta"
+  },
+  "Aquepts": {
+    "fc_mm_dia": 10,
+    "kfc": 0.0093,
+    "clase": "Baja"
+  },
+  "Aquents / Saprists": {
+    "fc_mm_dia": 6.5,
+    "kfc": 0.006,
+    "clase": "Baja"
+  },
+  "Humults": {
+    "fc_mm_dia": 65,
+    "kfc": 0.3816,
+    "clase": "Alta"
+  },
+  "Udepts": {
+    "fc_mm_dia": 55,
+    "kfc": 0.3385,
+    "clase": "Alta"
+  },
+  "Psamments": {
+    "fc_mm_dia": 500,
+    "kfc": 0.8593,
+    "clase": "Alta"
+  },
+  "Urbano": {
+    "fc_mm_dia": 3,
+    "kfc": 0.0028,
+    "clase": "Baja"
+  },
+  "Usterts": {
+    "fc_mm_dia": 8,
+    "kfc": 0.0074,
+    "clase": "Baja"
+  },
+  "Ustalfs": {
+    "fc_mm_dia": 22,
+    "kfc": 0.0989,
+    "clase": "Media-baja"
+  },
+  "Orthents / Udepts": {
+    "fc_mm_dia": 102.5,
+    "kfc": 0.4974,
+    "clase": "Alta"
+  },
+  "Saprists": {
+    "fc_mm_dia": 5,
+    "kfc": 0.0046,
+    "clase": "Baja"
+  },
+  "Ustults": {
+    "fc_mm_dia": 20,
+    "kfc": 0.0738,
+    "clase": "Baja"
+  },
+  "Ustands": {
+    "fc_mm_dia": 400,
+    "kfc": 0.8151,
+    "clase": "Alta"
+  },
+  "Udults": {
+    "fc_mm_dia": 25,
+    "kfc": 0.1326,
+    "clase": "Media-baja"
+  },
+  "Udands": {
+    "fc_mm_dia": 400,
+    "kfc": 0.8151,
+    "clase": "Alta"
+  },
+  "Aquents / Aquepts": {
+    "fc_mm_dia": 9.0,
+    "kfc": 0.0083,
+    "clase": "Baja"
+  },
+  "Orthents / Ustepts": {
+    "fc_mm_dia": 100.0,
+    "kfc": 0.4912,
+    "clase": "Alta"
+  },
+  "Fluvents": {
+    "fc_mm_dia": 130,
+    "kfc": 0.5566,
+    "clase": "Alta"
+  },
+  "Fluvents / Ustepts": {
+    "fc_mm_dia": 90.0,
+    "kfc": 0.4646,
+    "clase": "Alta"
+  },
+  "Aquerts": {
+    "fc_mm_dia": 4,
+    "kfc": 0.0037,
+    "clase": "Baja"
+  },
+  "Aquents / Psamments": {
+    "fc_mm_dia": 155.6,
+    "kfc": 0.6007,
+    "clase": "Alta"
+  },
+  "Ustolls": {
+    "fc_mm_dia": 90,
+    "kfc": 0.4646,
+    "clase": "Alta"
+  },
+  "Fluvents / Udepts": {
+    "fc_mm_dia": 92.5,
+    "kfc": 0.4715,
+    "clase": "Alta"
+  },
+  "Lago": {
+    "fc_mm_dia": null,
+    "kfc": null,
+    "clase": "No aplica (cuerpo de agua)"
+  },
+  "Udults / Udepts": {
+    "fc_mm_dia": 40.0,
+    "kfc": 0.2558,
+    "clase": "Alta"
+  },
+  "Ustalfs / Orthents": {
+    "fc_mm_dia": 86.0,
+    "kfc": 0.4531,
+    "clase": "Alta"
+  },
+  "Orthents / Udands": {
+    "fc_mm_dia": 275.0,
+    "kfc": 0.7343,
+    "clase": "Alta"
+  },
+  "Ustolls / Ustepts": {
+    "fc_mm_dia": 70.0,
+    "kfc": 0.4006,
+    "clase": "Alta"
+  },
+  "Ustalfs / Ustepts": {
+    "fc_mm_dia": 36.0,
+    "kfc": 0.2283,
+    "clase": "Alta"
+  },
+  "Humults / Ustepts": {
+    "fc_mm_dia": 57.5,
+    "kfc": 0.35,
+    "clase": "Alta"
+  },
+  "Udands / Humults": {
+    "fc_mm_dia": 232.5,
+    "kfc": 0.696,
+    "clase": "Alta"
+  },
+  "Orthents / Folists": {
+    "fc_mm_dia": 115.0,
+    "kfc": 0.5262,
+    "clase": "Alta"
+  },
+  "Aquents / Ustepts": {
+    "fc_mm_dia": 20.6,
+    "kfc": 0.0816,
+    "clase": "Media-baja"
+  },
+  "Humods": {
+    "fc_mm_dia": 70,
+    "kfc": 0.4006,
+    "clase": "Alta"
+  },
+  "Udepts / Udands": {
+    "fc_mm_dia": 227.5,
+    "kfc": 0.691,
+    "clase": "Alta"
+  },
+  "Ustolls / Ustalfs": {
+    "fc_mm_dia": 56.0,
+    "kfc": 0.3431,
+    "clase": "Alta"
+  },
+  "Humults / Udepts": {
+    "fc_mm_dia": 60.0,
+    "kfc": 0.3609,
+    "clase": "Alta"
+  }
+}

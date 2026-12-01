@@ -1512,11 +1512,11 @@
    "componente": "1.1",
    "correlativo": "07",
    "etapa": 3,
-   "resuelve": "equipo",
-   "atlas": null,
+   "resuelve": "atlas",
+   "atlas": "geo_recarga",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de Schosinsky (2006), con pruebas de infiltración",
+   "observacion": "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de Schosinsky (2006) con pruebas de infiltración de campo; se aproxima con datos nacionales (pendiente del DEM, cobertura, zona de vida y una clasificación propia de textura por suborden de suelo), sin pruebas de infiltración reales ni el balance mensual completo",
    "sintesis": false
   },
   {

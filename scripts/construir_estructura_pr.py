@@ -547,9 +547,12 @@ MAPAS = [
      "resuelve el factor O (litología, clasificada en 4 clases de permeabilidad relativa "
      "desde la geología general de la Dirección de Agua); faltan G y D, que requieren "
      "criterio SENARA"),
-    ("M1.1.07", "Recarga acuífera", 3, "equipo", None, False, None,
+    ("M1.1.07", "Recarga acuífera", 3, "atlas", "geo_recarga", False, None,
      "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de "
-     "Schosinsky (2006), con pruebas de infiltración"),
+     "Schosinsky (2006) con pruebas de infiltración de campo; se aproxima con datos "
+     "nacionales (pendiente del DEM, cobertura, zona de vida y una clasificación propia "
+     "de textura por suborden de suelo), sin pruebas de infiltración reales ni el balance "
+     "mensual completo"),
     ("M1.1.08", "Protección de ríos y quebradas", 3, "atlas", None, False, None,
      "Áreas de protección legal (Ley Forestal art. 33). Capa dinámica: falta calcular "
      "el retiro sobre la hidrografía (base_hidrica)"),

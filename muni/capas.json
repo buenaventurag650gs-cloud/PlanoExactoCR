@@ -370,6 +370,14 @@
           "nota": "Mapa M1.1.06. Clasifica las 25 unidades litológicas nacionales de 'Geología general (Dirección de Agua)' en cuatro clases de permeabilidad relativa (Alta/Media-alta/Media-baja/Baja), según el tipo de roca o sedimento dominante (ver permeabilidad_litologica.json). Esto es solo el factor O (litología) del método GOD de vulnerabilidad de acuíferos; faltan los factores G (tipo de acuífero: libre/confinado) y D (profundidad del nivel freático), que requieren criterio hidrogeológico de SENARA. No reemplaza un estudio GOD oficial, y hereda los huecos de cobertura de la capa de origen."
         },
         {
+          "nombre": "Recarga potencial de acuíferos — balance de Schosinsky simplificado (M1.1.07)",
+          "archivo": null,
+          "calculada": "recarga_potencial",
+          "fuente": "Balance hídrico de suelos de Schosinsky (2006) aplicado con datos nacionales: Suborden del suelo (MAG/INTA-ITCR), Uso actual de la tierra, Zonas de vida (precipitación) y pendiente del DEM",
+          "estado": "parcial",
+          "nota": "Mapa M1.1.07. El Anexo 1 del DE 44710 pide el método de Schosinsky (2006) con pruebas de infiltración de campo (anillo infiltrómetro, permeámetro de Guelph o Porchet). Acá se aproxima: la fórmula Ci = Kp + Kv + Kfc se calcula por polígono de suelo, muestreando en su centroide la pendiente (coeficiente Kp, tabla de Schosinsky), la cobertura de 'Uso actual de la tierra' (coeficiente Kv; fuera de bosque/urbano/cultivo se asume pastizal) y la precipitación anual representativa de su zona de vida; el coeficiente de textura Kfc sale de una tabla propia por suborden de suelo (ver recarga_suelos.json), no de pruebas de infiltración reales. La recarga potencial (Ci × precipitación) es solo una aproximación anual de primer orden: no incluye el balance mensual completo (intercepción, evapotranspiración real, humedad del suelo mes a mes) que pide el método original. Donde la cobertura es Urbano se topa Ci a un valor bajo (0.08): el coeficiente Kp de Schosinsky depende solo de la pendiente, así que sin este tope una superficie urbana plana recibiría el mismo crédito de infiltración que un potrero plano, pese a estar pavimentada. No sustituye un estudio de recarga con pruebas de campo."
+        },
+        {
           "nombre": "Amenaza por eventos secos (IMN)",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:IMN_AMENAZA_EVENTOS_SECOS",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
