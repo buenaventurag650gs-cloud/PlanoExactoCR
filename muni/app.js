@@ -2081,7 +2081,12 @@
       const esCurvas = m.id === 'base_curvas';
       const esHidrica = m.id === 'base_hidrica';
       const esCatastro = m.id === 'base_catastro';
-      const esAreasProtegidas = m.id === 'base_areas_protegidas';
+      // Rotular las ASP con su nombre tiene sentido en cualquier lámina donde son el tema
+      // central (M0.0.09 "Áreas bajo régimen especial", M1.2.03 "Categorías de manejo"...),
+      // no solo en una. Se reconoce porque esas láminas la traen en su propio `insumos`; el
+      // resto de los mapas la dibujan nada más como fondo (base_visible_siempre) y ahí sí
+      // saturaría la lámina de texto sin ser el tema del mapa.
+      const esAreasProtegidas = (m.insumos || []).includes('Áreas silvestres protegidas');
       if (prog) {
         prog.paso(esLocalizacion ? 'Cargando imagen satelital…' : 'Cargando relieve sombreado…', '🏔️');
         prog.porcentaje(15); await new Promise(r => setTimeout(r, 30));
@@ -2770,9 +2775,16 @@
             : estado === 'disponible' ? 'listo' : estado === 'parcial' ? 'parcial' : 'falta';
           h += `<tr${mp.atlas ? ` data-mapa="${mp.atlas}"` : ''} data-situacion="${situacion}">` +
                `<td class="est-cod">${mp.codigo}</td>` +
+               // Antes se mostraban `m.descripcion` (mapas_oficiales.json, cara al usuario
+               // del atlas) Y `mp.observacion` (estructura_pr.json, nota metodológica del
+               // índice maestro) una debajo de la otra. Casi siempre dicen lo mismo con
+               // palabras distintas porque las escribí por separado para cada archivo, y
+               // juntas alargaban la fila y le rompían la forma a la tabla. Se deja una
+               // sola: la observación (más específica al propósito de esta tabla) si existe,
+               // si no la descripción.
                `<td><div class="est-nom">${mp.nombre} ${quien} ${marcas}</div>` +
-               `${m && m.descripcion ? `<div class="est-desc">${m.descripcion}</div>` : ''}` +
-               `${mp.observacion ? `<div class="est-obs">${mp.observacion}</div>` : ''}` +
+               `${mp.observacion ? `<div class="est-obs">${mp.observacion}</div>`
+                 : m && m.descripcion ? `<div class="est-desc">${m.descripcion}</div>` : ''}` +
                `${m && m.faltante ? `<div class="est-falta">Falta: ${m.faltante}</div>` : ''}</td>` +
                `<td>${mp.resuelve === 'atlas' ? insumosHTML(m, vistas, cuenta)
                  : '<div class="est-calc">Lo resuelve ' +
