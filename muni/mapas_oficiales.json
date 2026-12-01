@@ -152,9 +152,9 @@
         {
           "numero": "2.1",
           "id": "bio_biotopos",
-          "nombre": "IFA Biotopos sensibles",
+          "nombre": "IFA Biotopos sensibles (fusionado en M1.2.02 Cobertura vegetal)",
           "estado": "disponible",
-          "descripcion": "Manglares, bosque ripario, humedales.",
+          "descripcion": "Manglares, bosque ripario, humedales (Lineamiento 4.1, Tipo de Cobertura Vegetal). Se unificó dentro de \"Cobertura vegetal\" (M1.2.02 / uso_cobertura), que ya trae este mismo insumo (Registro Nacional de Humedales); se deja acá solo por compatibilidad con selecciones anteriores.",
           "insumos": [
             "Registro Nacional de Humedales"
           ]
@@ -568,9 +568,10 @@
           "id": "uso_cobertura",
           "nombre": "Cobertura forestal",
           "estado": "disponible",
-          "descripcion": "Cobertura forestal 2023 sobre relieve sombreado: bosque maduro, secundario, deciduo, manglar, yolillal y plantación forestal.",
+          "descripcion": "Cobertura forestal 2023 sobre relieve sombreado: bosque maduro, secundario, deciduo, manglar, yolillal y plantación forestal. Incluye también el Registro Nacional de Humedales (biotopos sensibles: manglares, bosque ripario, marismas), por el Lineamiento 4.1 (Tipo de Cobertura Vegetal) de la Ley Orgánica del Ambiente.",
           "insumos": [
-            "Cobertura forestal 2023"
+            "Cobertura forestal 2023",
+            "Registro Nacional de Humedales"
           ]
         },
         {

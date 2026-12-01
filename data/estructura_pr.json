@@ -1488,7 +1488,7 @@
    "atlas": "uso_cobertura",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Cobertura forestal 2023 del SINAC (reemplaza a MAF2020, retirada el 21-nov-2026): bosque maduro, secundario, deciduo, manglar, yolillal y plantación forestal; no cubre pasto, cultivo ni urbano como sí hacía MAF2020",
+   "observacion": "Cobertura forestal 2023 del SINAC (reemplaza a MAF2020, retirada el 21-nov-2026): bosque maduro, secundario, deciduo, manglar, yolillal y plantación forestal. Incluye también el Registro Nacional de Humedales (biotopos sensibles: manglares, bosque ripario, marismas) del Lineamiento 4.1; no cubre pasto, cultivo ni urbano como sí hacía MAF2020",
    "sintesis": false
   },
   {
@@ -1502,7 +1502,7 @@
    "atlas": "bio_categorias_manejo",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Áreas silvestres protegidas según su categoría legal: parques nacionales, reservas biológicas, refugios, zonas protectoras, etc.",
+   "observacion": "Áreas protegidas por su categoría de manejo legal (Ley Orgánica del Ambiente N.º 7554, Lineamiento 4.2): parques nacionales, reservas biológicas, refugios, zonas protectoras, etc., y las limitantes de uso del suelo que implica cada categoría.",
    "sintesis": false
   },
   {

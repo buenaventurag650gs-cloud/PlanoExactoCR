@@ -534,22 +534,29 @@ MAPAS = [
     # Zonas de vida (antes M1.5.02, Cambio climático) y Cobertura vegetal (antes M0.0.07,
     # Mapa Base) se reubican aquí. "Categorías de manejo" y "Corredores biológicos y
     # conectividad" se renombran y renumeran. Se agrega M1.2.05 (hábitat de especies), nuevo.
-    # 2026-11-30: M1.2.03 apuntaba a "bio_biotopos" (manglares/bosque ripario/humedales,
-    # un factor distinto); se corrige a "bio_categorias_manejo", que es la lámina real que
-    # sí corresponde a "Categorías de manejo" (Parque Nacional, Zona Protectora, etc.).
-    # bio_biotopos queda sin código, como capa de apoyo (misma convención que las demás
-    # láminas huérfanas del atlas).
+    # 2026-12-01: confirmado con el usuario, citando el documento fuente (Lineamientos
+    # 4.1 "Tipo de Cobertura Vegetal" y 4.2 "Categorías de Manejo" de la Ley Orgánica del
+    # Ambiente N.º 7554): M1.2.03 "Categorías de manejo" es bio_categorias_manejo (áreas
+    # protegidas por su categoría legal: parques nacionales, zonas protectoras, etc. — NO
+    # bio_biotopos, que el Índice_Maestro_PlanRegulador.xlsx había apuntado por error de
+    # captura en esa celda). Los biotopos sensibles (manglares, bosque ripario, humedales)
+    # son del Lineamiento 4.1, por eso se fusionaron como insumo dentro de M1.2.02
+    # "Cobertura vegetal" (uso_cobertura ya trae el Registro Nacional de Humedales);
+    # bio_biotopos queda en el catálogo solo por compatibilidad, marcado como fusionado.
     ("M1.2.01", "Zonas de vida (Holdridge)", 3, "atlas", "zonas_vida",
      False, None, "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Bioaptitud"),
     ("M1.2.02", "Cobertura vegetal", 3, "atlas", "uso_cobertura",
      True, None,
      "Cobertura forestal 2023 del SINAC (reemplaza a MAF2020, retirada el 21-nov-2026): "
-     "bosque maduro, secundario, deciduo, manglar, yolillal y plantación forestal; no "
-     "cubre pasto, cultivo ni urbano como sí hacía MAF2020"),
+     "bosque maduro, secundario, deciduo, manglar, yolillal y plantación forestal. Incluye "
+     "también el Registro Nacional de Humedales (biotopos sensibles: manglares, bosque "
+     "ripario, marismas) del Lineamiento 4.1; no cubre pasto, cultivo ni urbano como sí "
+     "hacía MAF2020"),
     ("M1.2.03", "Categorías de manejo", 3, "atlas", "bio_categorias_manejo",
      False, None,
-     "Áreas silvestres protegidas según su categoría legal: parques nacionales, "
-     "reservas biológicas, refugios, zonas protectoras, etc."),
+     "Áreas protegidas por su categoría de manejo legal (Ley Orgánica del Ambiente N.º "
+     "7554, Lineamiento 4.2): parques nacionales, reservas biológicas, refugios, zonas "
+     "protectoras, etc., y las limitantes de uso del suelo que implica cada categoría."),
     ("M1.2.04", "Corredores biológicos y conectividad", 3, "atlas", "bio_corredores",
      False, None,
      "Red nacional de corredores biológicos (SINAC), que conecta áreas silvestres "
