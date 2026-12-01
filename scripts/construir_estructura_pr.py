@@ -516,69 +516,19 @@ MAPAS = [
      False, None, "Síntesis del bloque"),
 
     # ---- Bloque 1 · Geoaptitud
-    # 15 factores en 3 subtítulos (Geodinámico externo / Recurso hídrico / Amenazas
-    # naturales), confirmado por el usuario 2026-11-30: cada factor es SU PROPIA lámina,
-    # no un mapa unificado como "Servicios públicos". Donde el atlas ya tiene una lámina
-    # real que corresponde 1 a 1 con el factor, se reutiliza; donde no existe todavía
-    # (porque hoy solo viene integrada dentro de otra lámina, o porque falta el insumo),
-    # queda "pendiente" en el índice y sin lámina propia aún.
-    #
-    # Geodinámico externo
-    ("M1.1.01", "Geología", 3, "atlas", "geo_litopetrofisico", False, None,
-     "Litología, estratigrafía y estructuras geológicas. Falta la geología de la DGM"),
-    ("M1.1.02", "Geomorfología", 3, "atlas", "geo_geodinamica", False, None,
-     "Unidades geomorfológicas y procesos geodinámicos. Hoy esta lámina también trae "
-     "relieve relativo, densidad de drenaje, erosión y sedimentación combinados; falta "
-     "separarlos en sus propias láminas"),
-    # 2026-11-30: "Pendientes" ya tenía su propia lámina en el visor (geo_pendientes, las 5
-    # clases del Anexo 1 del DE 44710) pero sin código del índice maestro; se le asigna
-    # M1.1.03 porque es, de los componentes de Geomorfología, el que ya está resuelto de
-    # verdad. Densidad de drenaje, erosión y sedimentación activa siguen sin lámina propia
-    # (solo combinadas dentro de M1.1.02) y por eso quedan sin código todavía, como
-    # "Limitantes edáficas" en Edafoaptitud.
-    ("M1.1.03", "Pendientes", 3, "atlas", "geo_pendientes", False, None,
-     "Pendiente del terreno en las cinco clases del Anexo 1 del Decreto Ejecutivo 44710 "
-     "(0-5, 5-15, 15-30, 30-60 y más de 60 %), calculada del modelo de elevación (SRTM "
-     "~30 m) por el método de Horn. Resolución de 30 m: sirve para lectura cantonal, no "
-     "para el detalle urbano."),
-    # Recurso hídrico
-    ("M1.1.06", "Vulnerabilidad de acuíferos", 3, "atlas", "geo_hidrogeologico", False,
-     None, "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; ya se "
-     "resuelve el factor O (litología, clasificada en 4 clases de permeabilidad relativa "
-     "desde la geología general de la Dirección de Agua); faltan G y D, que requieren "
-     "criterio SENARA"),
-    ("M1.1.07", "Recarga acuífera", 3, "atlas", "geo_recarga", False, None,
-     "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de "
-     "Schosinsky (2006) con pruebas de infiltración de campo; se aproxima con datos "
-     "nacionales (pendiente del DEM, cobertura, zona de vida y una clasificación propia "
-     "de textura por suborden de suelo), sin pruebas de infiltración reales ni el balance "
-     "mensual completo"),
-    ("M1.1.08", "Protección de ríos y quebradas", 3, "atlas", None, False, None,
-     "Áreas de protección legal (Ley Forestal art. 33). Capa dinámica: falta calcular "
-     "el retiro sobre la hidrografía (base_hidrica)"),
-    ("M1.1.09", "Protección de nacientes", 3, "atlas", None, False, None,
-     "Áreas de protección legal. Capa dinámica: requiere el inventario de nacientes "
-     "(AyA/SENARA) para calcular el radio de protección"),
-    ("M1.1.10", "Radios operativos de pozos", 3, "atlas", "geo_radios_pozos", False, None,
-     "Ubicación de pozos y manantiales según el registro de concesiones de agua subterránea "
-     "de la Dirección de Agua (MINAE)"),
-    # Amenazas naturales
-    ("M1.1.11", "Sismicidad local", 3, "atlas", "amenaza_fallas", False, None,
-     "Densidad sísmica (sismos/km²); solo fallas del cuaternario (IGN) como proxy, la "
-     "sismicidad real (RSN/UCR) no está disponible en WFS público"),
-    ("M1.1.12", "Movimientos en masa", 3, "atlas", "geo_estabilidad", False, None,
-     "Susceptibilidad a deslizamientos y procesos de remoción en masa. Mora-Vahrson; "
-     "requiere DEM y lluvia"),
-    ("M1.1.13", "Amenaza volcánica", 3, "equipo", None, False, "si aplica",
-     "Áreas potencialmente afectadas por actividad volcánica (OVSICORI/UNA); no "
-     "disponible en WFS público al 2026-11"),
-    ("M1.1.14", "Tsunamis", 3, "equipo", None, False, "si aplica",
-     "Potencial afectación en zonas costeras; requiere línea de costa multitemporal y "
-     "cotas SINAMOT"),
-    ("M1.1.15", "Inundación", 3, "atlas", "amenaza_inundacion", False, None,
-     "Áreas susceptibles a inundación"),
+    # 2026-12-01: según el Índice_Maestro_PlanRegulador.xlsx (fuente que ahora manda sobre
+    # este archivo), Geoaptitud NO lleva un código M1.1.0X por cada factor — solo la síntesis
+    # (M1.1.90) es oficial. Los 15 factores (Geología, Geomorfología, Pendientes,
+    # Vulnerabilidad de acuíferos, Recarga, Protección de ríos/nacientes, Radios de pozos,
+    # Sismicidad, Movimientos en masa, Amenaza volcánica, Tsunamis, Inundación) siguen en el
+    # atlas como láminas de apoyo —son el desglose técnico que sustenta la síntesis y el
+    # usuario las pidió disponibles para descarga—, pero sin código del índice maestro: el
+    # encabezado de esas láminas debe marcarlas como "sin código oficial", no inventarles uno.
     ("M1.1.90", "IFA Geoaptitud", 3, "atlas", "geo_integrado", False, None,
-     "Síntesis del componente; integra los 15 factores anteriores (M1.1.01 a M1.1.15)"),
+     "Síntesis del componente; integra los factores geodinámicos, hídricos y de amenazas "
+     "naturales del cantón (geología, geomorfología, pendientes, acuíferos, sismicidad, "
+     "movimientos en masa, inundación...), que quedan en el atlas como láminas de apoyo "
+     "sin código propio del índice maestro"),
 
     # ---- Bloque 1 · Bioaptitud
     # Zonas de vida (antes M1.5.02, Cambio climático) y Cobertura vegetal (antes M0.0.07,
@@ -641,37 +591,23 @@ MAPAS = [
      False, None, "Síntesis del componente"),
 
     # ---- Bloque 1 · Antropoaptitud
-    # 2026-11-30: 8 capas propias en vez del antiguo M1.4.01 fusionado ("Uso actual del
-    # suelo" traía adentro desarrollo urbano, infraestructura y servicios, áreas de
-    # administración especial y ocupación futura, todo junto). Primero se abren los 8
-    # códigos; cuáles quedan con lámina real se decide después (varias no tienen todavía
-    # una capa 1 a 1 — "ant_uso_antropico" es un índice que MEZCLA uso + restricciones,
-    # no una clasificación simple de uso del suelo, así que no se reutiliza sin más).
+    # 2026-12-01: según el Índice_Maestro_PlanRegulador.xlsx, Antropoaptitud queda en solo
+    # 4 códigos (M1.4.01 sin mapa aún, M1.4.02-04, M1.4.90), no los 8 que traía antes. Lo que
+    # se cayó (Desarrollo urbano, Infraestructura y servicios, Áreas de administración
+    # especial, Ocupación futura) no pierde su mapa: sigue disponible por sus otros códigos
+    # (M0.0.06, M2.2.08-10, M0.0.09/M2.5.01) o, Ocupación futura, como tarea del equipo sin
+    # código numerado todavía.
     ("M1.4.01", "Uso actual del suelo", 3, "atlas", None, False, None,
      "Residencial, comercial, industrial, mixto, agrícola, agroindustrial y usos "
      "especiales. Por definir si se arma de cero o se deriva del IFA de uso antrópico "
      "(ant_uso_antropico), que hoy mezcla uso + restricciones."),
-    ("M1.4.02", "Desarrollo urbano", 3, "atlas", "uso_urbano", False, None,
-     "Áreas urbanizadas; reutiliza la capa de uso urbano del Mapa Base (M0.0.06)."),
-    ("M1.4.03", "Patrimonio arqueológico e histórico", 3, "atlas", "patrimonio_arqueologico",
+    ("M1.4.02", "Patrimonio arqueológico e histórico", 3, "atlas", "patrimonio_arqueologico",
      False, None,
      "Sitios del MNCR con área de influencia de 500 m. Sitios arqueológicos, "
      "históricos, científicos y culturales"),
-    ("M1.4.04", "Infraestructura vial", 3, "atlas", "ant_vialidad",
+    ("M1.4.03", "Infraestructura vial", 3, "atlas", "ant_vialidad",
      False, None, "Red vial nacional y cantonal, jerarquía y conectividad."),
-    ("M1.4.05", "Infraestructura y servicios", 3, "atlas", "servicios", False, None,
-     "Acueductos, plantas de tratamiento, líneas eléctricas, rellenos sanitarios y "
-     "otras infraestructuras. Reutiliza la misma lámina de Servicios públicos de "
-     "M2.2.08 a M2.2.10 (agua potable, energía/telecom; sin fuente nacional de "
-     "alcantarillado); no hay capa propia de rellenos sanitarios."),
-    ("M1.4.06", "Áreas de administración especial", 3, "atlas", "base_areas_protegidas",
-     False, None,
-     "Territorios con régimen especial de administración y protección. Reutiliza la "
-     "misma lámina de Áreas Bajo Régimen Especial (ABRE) de M0.0.09."),
-    ("M1.4.07", "Ocupación futura", 3, "equipo", None, False, None,
-     "Ocupación a corto plazo (0-3 años) y mediano plazo (3-10 años). Esto lo trabaja "
-     "el equipo planificador en oficina, no el atlas."),
-    ("M1.4.08", "Paisaje y presión", 3, "atlas", "ant_paisajismo",
+    ("M1.4.04", "Paisaje y presión", 3, "atlas", "ant_paisajismo",
      False, None,
      "Requiere cuencas visuales desde miradores. Unidades paisajísticas y "
      "valoración del potencial paisajístico."),

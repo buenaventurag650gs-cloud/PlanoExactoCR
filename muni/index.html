@@ -326,6 +326,15 @@
   .lam-titulo { font-size:calc(5.2mm * var(--k)); font-weight:800; line-height:1.05;
                 text-transform:uppercase; letter-spacing:0.02em; }
   .lam-subtit { font-size:calc(2.1mm * var(--k)); color:#555; margin-top:calc(0.6mm * var(--k)); }
+  /* El código oficial (M1.1.07...) es el dato que hay que poder citar de un vistazo en el
+     EsIVA/Diagnóstico/Propuesta/expediente del INVU: 1.5x más grande que el resto del
+     subtítulo y en negro, no gris, para que no se pierda junto a la institución. */
+  .lam-codigo { font-size:calc(3.15mm * var(--k)); font-weight:700; color:#222; }
+  /* Mapa sin código oficial del índice maestro (Índice_Maestro_PlanRegulador.xlsx): de
+     apoyo, no citable como M#.#.## en el EsIVA/Diagnóstico/Propuesta/INVU. Letra normal
+     e itálica, no el tamaño/peso de un código real, para que no se confunda con uno. */
+  .lam-codigo-apoyo { font-size:calc(2.1mm * var(--k)); font-weight:400; font-style:italic;
+                       color:#888; }
 
   /* Zona del mapa: el marco va adentro y alrededor queda el aire para los rótulos de la
      grilla de coordenadas, como en una lámina de QGIS. */

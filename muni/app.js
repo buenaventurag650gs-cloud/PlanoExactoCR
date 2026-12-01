@@ -769,6 +769,15 @@
     if (!m) return '';
     return CODIGO_DE[m.id] || m.numero || '';
   }
+  // Código OFICIAL del índice maestro, sin caer al número interno del catálogo (a
+  // diferencia de codigoDe): mostrar un "2.1" o "6.13" propio del catálogo como si fuera
+  // un código M (formato MX.X.XX) en el encabezado o el índice del atlas confunde al
+  // profesional que lo cita en el EsIVA/Diagnóstico/Propuesta o el expediente del INVU.
+  // Cuando un mapa no tiene código oficial es un mapa "de apoyo": el encabezado y el
+  // índice deben decirlo, no disimularlo con un número que parece oficial y no lo es.
+  function codigoOficial(m) {
+    return (m && CODIGO_DE[m.id]) || '';
+  }
   // Bloque del índice maestro (0 Mapa Base, 1 EsIVA, 2 Diagnóstico...) de cada mapa, para
   // agrupar el índice del atlas igual que el índice maestro y no por institución del
   // catálogo interno: un mismo bloque (p. ej. "0 · Mapa Base") reúne mapas que en
@@ -784,15 +793,18 @@
   if (estructura && Array.isArray(estructura.bloques)) {
     estructura.bloques.forEach((b) => { BLOQUE_INFO[b.codigo] = b; });
   }
-  // Grupo bajo el que cae un mapa en el índice del atlas: el bloque del índice maestro si se
-  // conoce (rotulado "0 · Mapa Base", etc.), o la institución del catálogo si no hay bloque.
+  // Grupo bajo el que cae un mapa en el índice del atlas: el bloque del índice maestro
+  // (rotulado "0 · Mapa Base", etc.) para los que tienen código oficial; todos los que NO
+  // tienen código oficial —sin importar su institución del catálogo interno— caen juntos en
+  // un único grupo "Mapas de apoyo" al final del índice, para que quede clara la distinción
+  // que pidió el usuario entre los mapas oficiales del índice maestro y los de apoyo.
   function grupoIndice(m) {
     const bloque = m && BLOQUE_DE[m.id];
     if (bloque && BLOQUE_INFO[bloque]) {
       const b = BLOQUE_INFO[bloque];
       return { clave: 'b' + bloque, etiqueta: `${bloque} · ${b.nombre}`, icono: b.icono || '🗺' };
     }
-    return { clave: 'i' + (m && m.institucion), etiqueta: (m && m.institucion) || '', icono: '🗺' };
+    return { clave: 'apoyo', etiqueta: 'Mapas de apoyo (sin código oficial del índice maestro)', icono: '🧭' };
   }
   // Nombre con el que se rotula la lámina: el oficial del índice maestro si el mapa tiene
   // código asignado; si no, el nombre propio del atlas.
@@ -2172,7 +2184,7 @@
             filas += `<tr class="idx-grupo"><td colspan="3">${esc(grupo.icono)} ${esc(grupo.etiqueta)}</td></tr>`;
           }
           num++;
-          const cod = codigoDe(m);
+          const cod = codigoOficial(m);
           filas += `<tr><td class="idx-num">${num}</td><td class="idx-cod">${cod ? esc(cod) : ''}</td><td>${esc(nombreMapa(m))}</td></tr>`;
         });
         return filas;
@@ -2236,7 +2248,7 @@
           <div class="lam-izq">
             <div class="lam-cab">
               <div class="lam-titulo">${esc(nombreMapa(m))}</div>
-              <div class="lam-subtit">${codigoDe(m) ? esc(codigoDe(m)) + ' · ' : ''}${esc(m.institucion)}</div>
+              <div class="lam-subtit">${codigoOficial(m) ? `<span class="lam-codigo">${esc(codigoOficial(m))}</span> · ` : `<span class="lam-codigo lam-codigo-apoyo">Mapa de apoyo</span> · `}${esc(m.institucion)}</div>
             </div>
             <div class="lam-mapa-zona" id="zona-${i}">
               <div class="lam-mapa-wrap" id="wrap-${i}">
