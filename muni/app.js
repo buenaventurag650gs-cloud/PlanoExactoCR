@@ -397,6 +397,64 @@
       c.archivo_por_canton[cantonSel.properties.k] === archivo);
   }
 
+  // Si una capa usa un archivo propio por cantón (archivo_por_canton: un levantamiento
+  // municipal), ese archivo puede no cubrir el cantón completo. Es el caso de Liberia:
+  // "datos/edaf/liberia_suelos.geojson" es el levantamiento 1:22.000 que hizo el equipo para
+  // el Plan Regulador, y ese trabajo EXCLUYE a propósito las zonas ABRE (parques nacionales y
+  // otras áreas bajo régimen especial), porque esos terrenos no son objeto de la zonificación
+  // municipal — es una decisión correcta para los mapas que hace el equipo a mano. Pero en el
+  // atlas (que sí necesita el cantón completo, sin huecos) esa exclusión se heredaba sin querer
+  // y dejaba en blanco justo esas zonas en los mapas que se calculan a partir de "Suborden del
+  // suelo" (M1.1.07, recarga potencial de acuíferos). Acá se completan esos huecos con la capa
+  // nacional equivalente (c.archivo, la misma que se usa para cualquier otro cantón): por cada
+  // polígono nacional cuyo centroide NO cae dentro de ningún polígono del levantamiento
+  // municipal, se agrega tal cual. Donde el levantamiento municipal sí tiene dato, ese dato más
+  // detallado manda y no se toca.
+  async function completarConNacional(c, archivoUsado, fc) {
+    if (!c || !c.archivo || c.archivo === archivoUsado) return fc;
+    if (!(fc && Array.isArray(fc.features) && fc.features.length)) return fc;
+    let nacional;
+    try {
+      const url = viaProxy(c.archivo);
+      let data;
+      if (crudoPorUrl.has(url)) {
+        data = await crudoPorUrl.get(url);
+      } else {
+        const prom = (async () => {
+          const r = await fetch(url);
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })();
+        crudoPorUrl.set(url, prom);
+        data = await prom;
+      }
+      nacional = soloCanton(aFeatureCollection(data));
+    } catch (e) {
+      console.warn('[capa] no se pudo completar los huecos del levantamiento municipal con la capa nacional', e);
+      return fc;
+    }
+    if (!nacional || !nacional.features || !nacional.features.length) return fc;
+    // Unión de todo lo que ya cubre el levantamiento municipal. Restando esta unión de cada
+    // polígono nacional (en vez de solo mirar si su centroide cae adentro o afuera) se evita
+    // tanto duplicar/tapar el dato municipal —más detallado— donde sí existe, como dejar sin
+    // rellenar la parte de un polígono nacional grande que solo cruza el hueco a medias.
+    let union = null;
+    for (const fm of fc.features) {
+      try {
+        union = union ? turf.union(union, fm) : { type: 'Feature', properties: {}, geometry: fm.geometry };
+      } catch (e) { /* geometría inválida: se deja fuera de la unión */ }
+    }
+    const relleno = [];
+    nacional.features.forEach((f) => {
+      if (!union) { relleno.push(f); return; }
+      let resto;
+      try { resto = turf.difference(f, union); } catch (e) { resto = f; }
+      if (resto) relleno.push(Object.assign({}, resto, { properties: f.properties || {} }));
+    });
+    if (!relleno.length) return fc;
+    return Object.assign({}, fc, { features: fc.features.concat(relleno) });
+  }
+
   // ---------- datos de una capa, recortados al cantón (con cache) ----------
   async function obtenerDatos(nombre) {
     if (datosCapa.has(nombre)) return datosCapa.get(nombre);
@@ -532,6 +590,9 @@
           });
         }
         fc = recortar ? soloCanton(bruto) : bruto;
+        if (esArchivoPorCanton(c, archivo)) {
+          fc = await completarConNacional(c, archivo, fc);
+        }
         // Buffer (área de influencia) alrededor de cada feature, en metros. P. ej. los sitios
         // arqueológicos (punto) se dibujan con un área de 500 m para el mapa de patrimonio. Se
         // hace después de recortar al cantón, sobre los pocos features que quedan.
@@ -4017,6 +4078,36 @@
         }),
       };
     });
+    // La geología general de la Dirección de Agua (fuente nacional, sin levantamiento propio
+    // por cantón) tiene huecos REALES en algunas zonas —comprobado con una rejilla de muestreo,
+    // no solo contando features en el recuadro—, sobre todo dentro de parques nacionales (donde
+    // ese estudio hidrogeológico no llegó a levantarse) y en algunas franjas costeras angostas.
+    // No hay otra fuente pública con la que rellenar ese vacío, así que en vez de dejarlo en
+    // blanco sin explicación se pinta como "Sin datos en la fuente" —una categoría más, visible
+    // en la leyenda— para que se note que es un vacío real de la Dirección de Agua y no un
+    // error de esta capa.
+    if (cantonSel && features.length) {
+      try {
+        let union = null;
+        features.forEach((f) => {
+          try {
+            union = union ? turf.union(union, f) : { type: 'Feature', properties: {}, geometry: f.geometry };
+          } catch (e) { /* geometría inválida: se ignora para la unión */ }
+        });
+        const vacio = union ? turf.difference(cantonSel, union) : cantonSel;
+        if (vacio) {
+          const geoms = vacio.geometry.type === 'GeometryCollection' ? vacio.geometry.geometries : [vacio.geometry];
+          geoms.forEach((g) => {
+            if (g.type === 'Polygon' || g.type === 'MultiPolygon') {
+              features.push({
+                type: 'Feature', geometry: g,
+                properties: { _clase_permeabilidad: 'Sin datos en la fuente' },
+              });
+            }
+          });
+        }
+      } catch (e) { console.warn('[M1.1.06] no se pudo calcular el vacío de la fuente', e); }
+    }
     return { type: 'FeatureCollection', features };
   }
 

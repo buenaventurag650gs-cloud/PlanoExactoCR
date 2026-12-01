@@ -548,7 +548,8 @@
           "Media-alta": "#fc8d59",
           "Media-baja": "#91cf60",
           "Baja": "#1a9850",
-          "Sin clasificar": "#969696"
+          "Sin clasificar": "#969696",
+          "Sin datos en la fuente": "#e0e0e0"
         },
         "otro": "#969696"
       }
