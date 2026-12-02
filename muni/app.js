@@ -2018,7 +2018,9 @@
       // queda gris opaco, donde el borde salía semitransparente (antialiasing) sigue igual
       // de semitransparente — el trazo de las colindancias no se engrosa ni se pierde.
       ctx.globalCompositeOperation = 'source-in';
-      ctx.fillStyle = '#333333';
+      // Gris más claro (antes #333333, casi negro): se veía demasiado oscuro para distinguir
+      // bien las colindancias de cada predio en la lámina impresa.
+      ctx.fillStyle = '#525252';
       ctx.fillRect(0, 0, anchoPx, altoPx);
       ctx.globalCompositeOperation = 'source-over';
       try { return { url: lienzo.toDataURL('image/png'), caja: bb.slice() }; }
