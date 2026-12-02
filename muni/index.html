@@ -269,10 +269,14 @@
   .est-ins .icono-capa { flex:0 0 auto; display:inline-flex; align-items:center; }
   .est-ins .icono-capa .ic { width:14px; height:14px; display:block; }
   .est-calc { font-size:11px; color:var(--muted); font-style:italic; }
-  .est-acc { white-space:nowrap; text-align:right; }
-  .est-acc button { width:auto; margin:0 0 4px; padding:5px 11px; font-size:11.5px; display:inline-block; }
-  .est-acc .fila-exp { display:flex; gap:4px; justify-content:flex-end; }
-  .est-acc .fila-exp button { margin:0; }
+  /* 2026-12-02: los botones PDF/PNG ya no van en una columna aparte a la derecha (esa
+     columna se quedaba sin espacio cuando "Insumos" crecía y el botón terminaba fuera de
+     la pantalla). Ahora viven debajo del código, en la columna de la izquierda, que es
+     angosta y de ancho fijo: nunca se mueve ni desaparece sin importar cuánto crezca el
+     resto de la fila. */
+  .est-cod .fila-exp, .est-num .fila-exp { display:flex; flex-direction:column; gap:3px; margin-top:5px; }
+  .est-cod .fila-exp button, .est-num .fila-exp button {
+    width:100%; margin:0; padding:3px 4px; font-size:10px; white-space:nowrap; }
   .est-aviso { background:#1b2430; border:1px solid var(--line); border-radius:8px; padding:11px 13px;
                font-size:12px; color:var(--muted); margin-bottom:16px; }
   /* Índice maestro: bloque > componente > mapas, con los códigos M compartidos. */

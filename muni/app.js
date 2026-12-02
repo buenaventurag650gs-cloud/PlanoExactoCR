@@ -3477,10 +3477,9 @@
       comps.forEach((c) => {
         const lista = porComponente[c.codigo];
         h += `<div class="est-comp"><h4>${c.codigo} · ${nombreComp[c.codigo]}</h4>` +
-             '<table class="est-tabla"><thead><tr><th style="width:74px">Código</th>' +
-             '<th style="width:38%">Mapa</th>' +
-             '<th style="width:36%">Insumos y de dónde salen</th>' +
-             '<th style="width:120px"></th></tr></thead><tbody>';
+             '<table class="est-tabla"><thead><tr><th style="width:92px">Código</th>' +
+             '<th style="width:46%">Mapa</th>' +
+             '<th style="width:44%">Insumos y de dónde salen</th></tr></thead><tbody>';
 
         let subgrupoAnterior = null;
         lista.forEach((mp) => {
@@ -3490,7 +3489,7 @@
           if (subgrupo !== subgrupoAnterior) {
             subgrupoAnterior = subgrupo;
             if (subgrupo) {
-              h += `<tr class="est-subgrupo"><td colspan="4">${esc(subgrupo)}</td></tr>`;
+              h += `<tr class="est-subgrupo"><td colspan="3">${esc(subgrupo)}</td></tr>`;
             }
           }
           const m = mp.atlas ? defMapa(mp.atlas) : null;
@@ -3521,7 +3520,7 @@
           const situacion = mp.resuelve !== 'atlas' ? 'otro'
             : estado === 'disponible' ? 'listo' : estado === 'parcial' ? 'parcial' : 'falta';
           h += `<tr${mp.atlas ? ` data-mapa="${mp.atlas}"` : ''} data-situacion="${situacion}">` +
-               `<td class="est-cod">${mp.codigo}</td>` +
+               `<td class="est-cod">${mp.codigo}${accionesHTML(mp.atlas, estado)}</td>` +
                // Antes se mostraban `m.descripcion` (mapas_oficiales.json, cara al usuario
                // del atlas) Y `mp.observacion` (estructura_pr.json, nota metodológica del
                // índice maestro) una debajo de la otra. Casi siempre dicen lo mismo con
@@ -3536,8 +3535,7 @@
                `<td>${mp.resuelve === 'atlas' ? insumosHTML(m, vistas, cuenta)
                  : '<div class="est-calc">Lo resuelve ' +
                    (mp.resuelve === 'calibrador' ? 'el calibrador' : 'el equipo consultor') +
-                   '.</div>'}</td>` +
-               `<td class="est-acc">${accionesHTML(mp.atlas, estado)}</td></tr>`;
+                   '.</div>'}</td></tr>`;
         });
         h += '</tbody></table></div>';
       });
@@ -3573,9 +3571,9 @@
       h += `<div class="est-eje${abierto ? ' abierto' : ''}"><h3><span class="chev">▶</span><span>${inst.icono || '🗺'}</span> ${inst.nombre}` +
            `${inst.solo_pdf ? ' <span class="badge pdf">solo PDF</span>' : ''}</h3>` +
            `<div class="est-eje-cuerpo"><p class="desc">${inst.descripcion}</p>` +
-           '<table class="est-tabla"><thead><tr><th style="width:46px">#</th>' +
-           '<th style="width:36%">Mapa</th>' +
-           '<th style="width:40%">Insumos y de dónde salen</th><th style="width:120px"></th></tr></thead><tbody>';
+           '<table class="est-tabla"><thead><tr><th style="width:92px">#</th>' +
+           '<th style="width:46%">Mapa</th>' +
+           '<th style="width:44%">Insumos y de dónde salen</th></tr></thead><tbody>';
       inst.mapas.forEach((raw) => {
         const m = Object.assign({ institucion: inst.nombre, solo_pdf: !!inst.solo_pdf }, raw);
         totalMapas++;
@@ -3583,12 +3581,11 @@
         else if (m.estado === 'parcial') parciales++;
         else pendientes++;
 
-        h += `<tr><td class="est-num">${esc(codigoDe(m) || m.numero || '')}</td>` +
+        h += `<tr><td class="est-num">${esc(codigoDe(m) || m.numero || '')}${accionesHTML(m.id, m.estado)}</td>` +
              `<td><div class="est-nom">${esc(nombreMapa(m))} <span class="badge ${m.estado}">${m.estado}</span></div>` +
              `<div class="est-desc">${m.descripcion}</div>` +
              `${m.faltante ? `<div class="est-falta">Falta: ${m.faltante}</div>` : ''}</td>` +
-             `<td>${insumosHTML(m, vistas, cuenta)}</td>` +
-             `<td class="est-acc">${accionesHTML(m.id, m.estado)}</td></tr>`;
+             `<td>${insumosHTML(m, vistas, cuenta)}</td></tr>`;
       });
       h += '</tbody></table></div></div>';
     });
