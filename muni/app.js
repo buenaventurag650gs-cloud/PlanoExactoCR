@@ -1719,18 +1719,18 @@
      mapa (más abajo en la pila SVG) y recortado al cantón, en gris/beige de baja opacidad.
      Va en casi todos los mapas temáticos; se EXCLUYE donde el fondo ya está cargado o el
      mapa ES de vías (ahí el contexto sobraría): Localización (satelital), Topografía
-     (relieve fuerte), Catastro (mosaico de predios), Pendientes (ráster) y Red vial. No entra
-     a la leyenda (es contexto, no dato); sí al pie de fuentes. Se dibuja igual en el mapa
-     principal y en el recuadro de zoom (misma lista de capas, distinta proyección).
-     Desarrollo urbano (uso_urbano, M0.0.06) YA NO está en esta lista: ese mapa sí quiere la
-     vialidad tenue, para ubicarse. La mancha urbana no se duplica solo porque esté acá: más
-     abajo, contextoBaseFCs() omite cualquier capa de contexto que el propio mapa ya traiga
-     entre sus insumos (acá, "Uso urbano 1:5mil" es justamente el insumo de M0.0.06). */
+     (relieve fuerte), Catastro (mosaico de predios) y Red vial. No entra a la leyenda (es
+     contexto, no dato); sí al pie de fuentes. Se dibuja igual en el mapa principal y en el
+     recuadro de zoom (misma lista de capas, distinta proyección).
+     Desarrollo urbano (uso_urbano, M0.0.06) y Pendientes (geo_pendientes) YA NO están en esta
+     lista: ambos quieren la mancha urbana (Pendientes además la vialidad), para ubicarse. La
+     mancha urbana no se duplica en M0.0.06 solo porque esté acá: más abajo, contextoBaseFCs()
+     omite cualquier capa de contexto que el propio mapa ya traiga entre sus insumos (acá,
+     "Uso urbano 1:5mil" es justamente el insumo de M0.0.06). */
   const CONTEXTO_EXCLUIR = new Set([
     'base_limites',   // Localización: fondo satelital
     'base_curvas',    // Topografía: relieve fuerte + curvas de nivel
     'base_catastro',  // Catastro: mosaico de predios de fondo
-    'geo_pendientes', // Pendientes: ráster de pendiente
     'base_vial',      // ES la red vial (M0.0.05 / M2.2.07)
   ]);
   function llevaContextoBase(m) { return !!(m && !CONTEXTO_EXCLUIR.has(m.id)); }
@@ -1762,7 +1762,12 @@
       if (c.kind === 'urbano') {
         let d = '';
         c.fc.features.forEach((f) => { d += dDe(partesDe(f.geometry).anillos, px, true); });
-        if (d) svg += `<path d="${d}" fill="#b7a98d" fill-opacity="0.18" fill-rule="nonzero" stroke="none"/>`;
+        // Un poco más marcada que antes (0.18 → 0.3) y con un borde fino propio: sobre mapas
+        // de amenaza/geología, con su propio relleno de color encima, la mancha urbana muy
+        // tenue se perdía — quedaba en el código pero no se notaba en la lámina.
+        if (d) svg += `<path d="${d}" fill="#b7a98d" fill-opacity="0.3" fill-rule="nonzero" ` +
+                      `stroke="#8a7a56" stroke-opacity="0.4" stroke-width="${(0.25 * k).toFixed(2)}" ` +
+                      `vector-effect="non-scaling-stroke"/>`;
       } else {
         const nacional = c.kind === 'vial_nacional';
         const op = nacional ? 0.38 : 0.28, ancho = nacional ? 0.6 : 0.35;
@@ -2571,6 +2576,12 @@
       const esHidrica = m.id === 'base_hidrica';
       const esCatastro = m.id === 'base_catastro';
       const esUsoUrbano = m.id === 'uso_urbano';
+      // Mapas categóricos (geología, permeabilidad) donde además del color se quiere, en el
+      // cajetín, cuánto % del cantón ocupa cada categoría y una descripción corta de qué es.
+      const mapaTablaCategorias = {
+        geo_litopetrofisico: 'Geología',
+        geo_hidrogeologico: 'Vulnerabilidad de acuíferos — permeabilidad litológica (M1.1.06)',
+      }[m.id] || null;
       // Pendientes (M1.1.03): el dato es un ráster clasificado (no un polígono vectorial), y
       // ya trae su propia transparencia para dejar asomar el relieve debajo (ver
       // pendientesDesdeElevacion). Si encima se le suma el velo blanco de "adentro" (pensado
@@ -3122,7 +3133,44 @@
       // que el bbox puede traer de arrastre). Si el mapa no trae ninguna capa de ese tipo, el
       // bloque queda vacío (no ocupa espacio: el contenedor no tiene borde ni título propio).
       const tablaEl = $(`tabla-${i}`);
-      if (tablaEl && esUsoUrbano) {
+      if (tablaEl && mapaTablaCategorias) {
+        // Geología / Vulnerabilidad de acuíferos: % del cantón por categoría + descripción
+        // corta de cada una (viene de simbologia.json, categorias.descripciones), para no
+        // depender solo del color de la leyenda para entender qué es cada unidad.
+        const capaCat = capasFC.find(({ nombre }) => nombre === mapaTablaCategorias);
+        const est = estiloDe(mapaTablaCategorias);
+        if (capaCat && est.categorias && est.categorias.campo) {
+          const campo = est.categorias.campo;
+          const descripciones = est.categorias.descripciones || {};
+          // Se agrupa por el VALOR crudo del campo (p. ej. "Qsed"), no por la etiqueta ya
+          // traducida: así "descripciones" (en simbologia.json) calza por la misma llave que
+          // "etiquetas" y "valores", sin tener que repetir el texto largo como clave.
+          const porCategoria = new Map();
+          let areaTotal = 0;
+          (capaCat.fc.features || []).forEach((f) => {
+            const val = f.properties ? f.properties[campo] : null;
+            const llave = val == null ? '' : String(val);
+            let a = 0;
+            try { a = turf.area(f); } catch (e) { a = 0; }
+            areaTotal += a;
+            porCategoria.set(llave, (porCategoria.get(llave) || 0) + a);
+          });
+          const filasCat = [...porCategoria.entries()]
+            .map(([val, a]) => ({
+              etq: (est.categorias.etiquetas || {})[val] || etiquetaCategoria(val || null),
+              pct: areaTotal > 0 ? (a / areaTotal * 100) : 0,
+              desc: descripciones[val] || ''
+            }))
+            .sort((a, b) => b.pct - a.pct);
+          tablaEl.innerHTML = filasCat.length ? '<table class="tabla-dist tabla-dist-desc"><thead><tr>' +
+            '<th>Unidad</th><th class="num">%</th><th>Descripción</th></tr></thead><tbody>' +
+            filasCat.map((r) => `<tr><td>${esc(r.etq)}</td><td class="num">` +
+              `${r.pct.toLocaleString('es-CR', { maximumFractionDigits: 1 })}</td>` +
+              `<td>${esc(r.desc)}</td></tr>`).join('') + '</tbody></table>' : '';
+        } else {
+          tablaEl.innerHTML = '';
+        }
+      } else if (tablaEl && esUsoUrbano) {
         // M0.0.06: cuánto del cantón es, de verdad, suelo urbano — el dato detrás del mapa,
         // no solo la mancha pintada. "Uso urbano 1:5mil" ya viene recortada al cantón (se
         // fetchea igual que cualquier capa); si por lo que sea no bajó nada, la tabla queda

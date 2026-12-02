@@ -425,6 +425,10 @@
   .tabla-dist tr:nth-child(even) td { background:#f2f2ef; }
   .tabla-dist td.num, .tabla-dist th.num { text-align:right; white-space:nowrap; }
   .tabla-dist td.col, .tabla-dist th.col { width:calc(4mm * var(--k)); padding-left:calc(0.5mm * var(--k)); }
+  /* Geología / Vulnerabilidad de acuíferos: columna de descripción, más angosta de letra
+     para que quepa el texto largo sin desbordar el cajetín. */
+  .tabla-dist-desc { font-size:calc(1.6mm * var(--k)); }
+  .tabla-dist-desc td:first-child, .tabla-dist-desc th:first-child { width:28%; font-weight:600; }
   .tabla-dist-sw { display:inline-block; width:calc(3mm * var(--k)); height:calc(2.2mm * var(--k));
                    border:calc(0.2mm * var(--k)) solid #0004; border-radius:1px; vertical-align:middle; }
   .caj-datos { font-size:calc(2.05mm * var(--k)); line-height:1.35; text-align:center;

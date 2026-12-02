@@ -358,7 +358,18 @@
           "Kper": "Cretácico (peridotita, complejo ultramáfico)",
           "Water": "Cuerpo de agua"
         },
-        "otro": "#9e9e9e"
+        "otro": "#9e9e9e",
+        "descripciones": {
+          "Qsed": "Depósitos aluviales, coluviales y de llanura recientes (menos de 2,6 millones de años); suelos jóvenes, en general con buena permeabilidad.",
+          "Qvolc": "Lavas, piroclastos y lahares de volcanes activos o recientes; buena infiltración, pero expuestos a amenaza volcánica.",
+          "QTvolc": "Rocas volcánicas de transición Terciario-Cuaternario, algo más antiguas y meteorizadas que las del Cuaternario puro.",
+          "Tvolc": "Rocas volcánicas más antiguas (2,6 a 66 millones de años); suelos residuales profundos, típicos de cordillera.",
+          "Tintru": "Rocas ígneas enfriadas en profundidad (granitos, dioritas); muy resistentes, afloran donde la erosión quitó la cobertura volcánica.",
+          "TKsed": "Secuencias sedimentarias marinas de transición Cretácico-Terciario; asociadas a menudo a relieve de colinas.",
+          "TJvolc": "Rocas volcánicas muy antiguas (hasta 200 millones de años); poco frecuentes, de basamento.",
+          "Kper": "Basamento oceánico muy antiguo (complejo de Nicoya); rocas densas, poco comunes en superficie.",
+          "Water": "Lago, embalse o mar dentro del polígono cartografiado; no es una unidad litológica."
+        }
       }
     },
     "Sitios arqueológicos registrados": {
@@ -551,7 +562,15 @@
           "Sin clasificar": "#969696",
           "Sin datos en la fuente": "#e0e0e0"
         },
-        "otro": "#969696"
+        "otro": "#969696",
+        "descripciones": {
+          "Alta": "Roca o sedimento muy permeable: el agua se infiltra rápido hacia el acuífero — mayor vulnerabilidad ante un contaminante en superficie.",
+          "Media-alta": "Permeabilidad considerable; la infiltración hacia el acuífero es relativamente rápida.",
+          "Media-baja": "Permeabilidad moderada a baja; la infiltración es más lenta, con cierta protección natural del acuífero.",
+          "Baja": "Roca poco permeable (p. ej. arcillas o rocas poco fracturadas): actúa como barrera natural, menor vulnerabilidad del acuífero.",
+          "Sin clasificar": "Unidad litológica presente, pero sin clase de permeabilidad asignada en la fuente.",
+          "Sin datos en la fuente": "El mapa geológico base no trae dato de litología para este polígono."
+        }
       }
     },
     "Recarga potencial de acuíferos — balance de Schosinsky simplificado (M1.1.07)": {
