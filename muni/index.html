@@ -231,19 +231,27 @@
   .est-eje-cuerpo { display:none; padding:11px 11px 2px; border-top:1px solid var(--line); }
   .est-eje.abierto .est-eje-cuerpo { display:block; }
   .est-eje .desc { font-size:11.5px; color:var(--muted); margin:0 0 9px; max-width:80ch; }
-  .est-tabla { width:100%; border-collapse:collapse; font-size:12px; background:var(--panel);
-               border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  /* 2026-12-02: table-layout:fixed para que los anchos de columna (los "width" que trae
+     cada <th>) manden siempre, sin importar cuánto contenido traiga una fila — antes, una
+     fila con varios insumos o un origen/nombre largo hacía crecer SU columna y se
+     desalineaba con el resto de filas de la tabla ("se desarma la estructura" a partir de
+     cierto punto). Con layout fijo, el contenido que no quepa debe truncar o envolverse
+     DENTRO del ancho de su columna (ver .est-insumos/.est-ins más abajo), nunca estirarla. */
+  .est-tabla { width:100%; table-layout:fixed; border-collapse:collapse; font-size:12px;
+               background:var(--panel); border:1px solid var(--line); border-radius:8px;
+               overflow:hidden; }
   .est-tabla th { text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:.04em;
                   color:var(--muted); padding:7px 10px; background:#0e1116; border-bottom:1px solid var(--line); font-weight:700; }
-  .est-tabla td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .est-tabla td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top;
+                  overflow:hidden; }
   .est-tabla tr:last-child td { border-bottom:none; }
   .est-tabla tr:hover td { background:#1b222c; }
   .est-num { color:var(--accent); font-weight:700; white-space:nowrap; }
   .est-nom { font-weight:600; }
   .est-desc { color:var(--muted); font-size:10.5px; margin-top:2px; max-width:46ch; }
   .est-falta { color:var(--warn); font-size:10.5px; margin-top:3px; }
-  .est-insumos { display:flex; flex-direction:column; gap:3px; min-width:230px; max-width:100%; }
-  .est-ins { display:flex; align-items:center; gap:6px; font-size:11px; max-width:100%; }
+  .est-insumos { display:flex; flex-direction:column; gap:3px; min-width:0; width:100%; }
+  .est-ins { display:flex; align-items:center; gap:6px; font-size:11px; min-width:0; width:100%; }
   .est-ins .punto { flex:0 0 auto; width:7px; height:7px; border-radius:50%; }
   .est-ins .punto.ok { background:var(--ok); }
   .est-ins .punto.parcial { background:var(--warn); }

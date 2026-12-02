@@ -3477,7 +3477,8 @@
       comps.forEach((c) => {
         const lista = porComponente[c.codigo];
         h += `<div class="est-comp"><h4>${c.codigo} · ${nombreComp[c.codigo]}</h4>` +
-             '<table class="est-tabla"><thead><tr><th style="width:74px">Código</th><th>Mapa</th>' +
+             '<table class="est-tabla"><thead><tr><th style="width:74px">Código</th>' +
+             '<th style="width:38%">Mapa</th>' +
              '<th style="width:36%">Insumos y de dónde salen</th>' +
              '<th style="width:120px"></th></tr></thead><tbody>';
 
@@ -3572,7 +3573,8 @@
       h += `<div class="est-eje${abierto ? ' abierto' : ''}"><h3><span class="chev">▶</span><span>${inst.icono || '🗺'}</span> ${inst.nombre}` +
            `${inst.solo_pdf ? ' <span class="badge pdf">solo PDF</span>' : ''}</h3>` +
            `<div class="est-eje-cuerpo"><p class="desc">${inst.descripcion}</p>` +
-           '<table class="est-tabla"><thead><tr><th style="width:46px">#</th><th>Mapa</th>' +
+           '<table class="est-tabla"><thead><tr><th style="width:46px">#</th>' +
+           '<th style="width:36%">Mapa</th>' +
            '<th style="width:40%">Insumos y de dónde salen</th><th style="width:120px"></th></tr></thead><tbody>';
       inst.mapas.forEach((raw) => {
         const m = Object.assign({ institucion: inst.nombre, solo_pdf: !!inst.solo_pdf }, raw);
