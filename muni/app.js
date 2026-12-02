@@ -1718,18 +1718,20 @@
      sin competir con la información propia del mapa. Se dibuja POR DEBAJO de las capas del
      mapa (más abajo en la pila SVG) y recortado al cantón, en gris/beige de baja opacidad.
      Va en casi todos los mapas temáticos; se EXCLUYE donde el fondo ya está cargado o el
-     mapa ES de vías/urbano (ahí el contexto sobraría): Localización (satelital), Topografía
-     (relieve fuerte), Catastro (mosaico de predios), Pendientes (ráster), Red vial y
-     Desarrollo urbano. No entra a la leyenda (es contexto, no dato); sí al pie de fuentes.
-     Se dibuja igual en el mapa principal y en el recuadro de zoom (misma lista de capas,
-     distinta proyección). */
+     mapa ES de vías (ahí el contexto sobraría): Localización (satelital), Topografía
+     (relieve fuerte), Catastro (mosaico de predios), Pendientes (ráster) y Red vial. No entra
+     a la leyenda (es contexto, no dato); sí al pie de fuentes. Se dibuja igual en el mapa
+     principal y en el recuadro de zoom (misma lista de capas, distinta proyección).
+     Desarrollo urbano (uso_urbano, M0.0.06) YA NO está en esta lista: ese mapa sí quiere la
+     vialidad tenue, para ubicarse. La mancha urbana no se duplica solo porque esté acá: más
+     abajo, contextoBaseFCs() omite cualquier capa de contexto que el propio mapa ya traiga
+     entre sus insumos (acá, "Uso urbano 1:5mil" es justamente el insumo de M0.0.06). */
   const CONTEXTO_EXCLUIR = new Set([
     'base_limites',   // Localización: fondo satelital
     'base_curvas',    // Topografía: relieve fuerte + curvas de nivel
     'base_catastro',  // Catastro: mosaico de predios de fondo
     'geo_pendientes', // Pendientes: ráster de pendiente
     'base_vial',      // ES la red vial (M0.0.05 / M2.2.07)
-    'uso_urbano',     // ES la mancha urbana (M0.0.06)
   ]);
   function llevaContextoBase(m) { return !!(m && !CONTEXTO_EXCLUIR.has(m.id)); }
   // Baja las capas de contexto (mancha urbana + vías) una vez por lámina; devuelve la lista
@@ -1981,7 +1983,11 @@
     const tarea = (async () => {
       const bbox = [bb[0] * M_POR_GRADO_EC, bb[1] * M_POR_GRADO_EC,
                     bb[2] * M_POR_GRADO_EC, bb[3] * M_POR_GRADO_EC];
-      const anchoPx = 3200;
+      // 2400px (antes 3200): el WMS de predios del Registro Inmobiliario es pesado de por
+      // sí, y un cantón grande pedía una imagen enorme que muchas veces no llegaba a tiempo
+      // (ver el plazo de espera más abajo) — esa era la causa de que el mosaico catastral
+      // saliera en blanco en la lámina exportada. Sigue de sobra de nítido a escala impresa.
+      const anchoPx = 2400;
       const altoPx = Math.max(1, Math.round(anchoPx * (bb[3] - bb[1]) / (bb[2] - bb[0])));
       const q = new URLSearchParams({
         service: 'WMS', version: '1.1.1', request: 'GetMap',
@@ -1990,10 +1996,12 @@
         format: 'image/png', transparent: 'true'
       });
       const url = '/geoproxy?url=' + encodeURIComponent(CATASTRO_WMS + '?' + q.toString());
+      // 20s → 45s: ese WMS puede tardar, sobre todo en cantones grandes; 20s se quedaba corto
+      // y el mosaico simplemente no aparecía (sin aviso) en vez de esperar un poco más.
       const img = await new Promise((resolve) => {
         const im = new Image();
         im.crossOrigin = 'anonymous';
-        const reloj = setTimeout(() => resolve(null), 20000);
+        const reloj = setTimeout(() => resolve(null), 45000);
         im.onload = () => { clearTimeout(reloj); resolve(im); };
         im.onerror = () => { clearTimeout(reloj); resolve(null); };
         im.src = url;
@@ -2560,6 +2568,7 @@
       const esCurvas = m.id === 'base_curvas';
       const esHidrica = m.id === 'base_hidrica';
       const esCatastro = m.id === 'base_catastro';
+      const esUsoUrbano = m.id === 'uso_urbano';
       // Pendientes (M1.1.03): el dato es un ráster clasificado (no un polígono vectorial), y
       // ya trae su propia transparencia para dejar asomar el relieve debajo (ver
       // pendientesDesdeElevacion). Si encima se le suma el velo blanco de "adentro" (pensado
@@ -3111,7 +3120,27 @@
       // que el bbox puede traer de arrastre). Si el mapa no trae ninguna capa de ese tipo, el
       // bloque queda vacío (no ocupa espacio: el contenedor no tiene borde ni título propio).
       const tablaEl = $(`tabla-${i}`);
-      if (tablaEl && esDistritos && fcDistritos) {
+      if (tablaEl && esUsoUrbano) {
+        // M0.0.06: cuánto del cantón es, de verdad, suelo urbano — el dato detrás del mapa,
+        // no solo la mancha pintada. "Uso urbano 1:5mil" ya viene recortada al cantón (se
+        // fetchea igual que cualquier capa); si por lo que sea no bajó nada, la tabla queda
+        // vacía (no inventa un cero).
+        const capaUrbano = capasFC.find(({ nombre }) => nombre === 'Uso urbano 1:5mil');
+        let areaUrbana = null, areaCanton = null;
+        if (capaUrbano && capaUrbano.fc && capaUrbano.fc.features && capaUrbano.fc.features.length) {
+          try {
+            areaUrbana = capaUrbano.fc.features.reduce((acc, f) => acc + turf.area(f), 0) / 1e6;
+          } catch (e) { areaUrbana = null; }
+        }
+        try { areaCanton = turf.area({ type: 'Feature', geometry: geomCantonDibujo }) / 1e6; }
+        catch (e) { areaCanton = null; }
+        const pct = (Number.isFinite(areaUrbana) && Number.isFinite(areaCanton) && areaCanton > 0)
+          ? (areaUrbana / areaCanton * 100) : null;
+        tablaEl.innerHTML = Number.isFinite(areaUrbana) ? '<table class="tabla-dist"><tbody>' +
+          `<tr><td>Área de uso urbano</td><td class="num">${areaUrbana.toLocaleString('es-CR', { maximumFractionDigits: 1 })} km²</td></tr>` +
+          (Number.isFinite(pct) ? `<tr><td>Del área del cantón</td><td class="num">${pct.toLocaleString('es-CR', { maximumFractionDigits: 1 })} %</td></tr>` : '') +
+          '</tbody></table>' : '';
+      } else if (tablaEl && esDistritos && fcDistritos) {
         // M0.0.02: tabla de área por distrito, en el orden OFICIAL (01, 02, 03...), que es el
         // último par de dígitos de CÓDIGO_DTA (01 siempre la cabecera). El área sale de la
         // geometría misma (turf.area, m² → km²): esta capa no trae un campo de área ya listo.

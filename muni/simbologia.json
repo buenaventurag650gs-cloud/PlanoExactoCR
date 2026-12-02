@@ -26,10 +26,10 @@
       "geom": "linea"
     },
     "Zona marítimo terrestre": {
-      "color": "#00a0a8",
+      "color": "#e8720c",
       "trazo": "solido",
       "peso": 1.1,
-      "relleno": 0.12,
+      "relleno": 0.18,
       "geom": "poligono"
     },
     "Curvas de nivel 10m": {
