@@ -531,82 +531,78 @@ MAPAS = [
     ("M0.1.01", "Mapa Base integrado", 2, "atlas", "base_cartografica",
      False, None, "Síntesis del bloque"),
 
-    # ---- Bloque 1 · Geoaptitud
-    # 2026-12-01: según el Índice_Maestro_PlanRegulador.xlsx (fuente que ahora manda sobre
-    # este archivo), Geoaptitud NO lleva un código M1.1.0X por cada factor — solo la síntesis
-    # (M1.1.90) es oficial. Los 15 factores siguen en el atlas como láminas de apoyo (son el
-    # desglose técnico que sustenta la síntesis, agrupado en 3 subtítulos: Geodinámico
-    # externo / Recurso hídrico / Amenazas naturales — ver SUBGRUPOS_MAPA en app.js), pero SIN
-    # código M propio: se listan aquí con su número "1.1.0X" sin la "M" adelante, a propósito,
-    # para que construir() los siga agrupando bajo el componente 1.1 y la pestaña Mapas los
-    # siga mostrando (antes de este ajuste del 2026-12-01 se habían borrado por completo del
-    # índice y de la exportación en PNG, que es un bug, no lo que se quería: "de apoyo" debía
-    # significar "sin código oficial citable", nunca "invisible"). app.js (CODIGO_DE) solo
-    # registra como código OFICIAL los que de verdad empiezan con "M"; estos 15 no entran ahí,
-    # así que el encabezado de su lámina y el índice del atlas los marcan "Mapa de apoyo", no
-    # un M1.1.0X inventado.
+    # ---- Bloque 1 · Geológico
+    # 2026-12-01: según el Índice_Maestro_PlanRegulador.xlsx, Geoaptitud había quedado sin
+    # código M1.1.0X por factor, solo con la síntesis (M1.1.90) oficial.
+    # 2026-12-02: corregido a pedido del usuario, por coherencia con el resto de la
+    # cartografía — "M" significa Mapa, y cada factor de abajo SÍ es un mapa real del
+    # índice maestro (igual que M1.3.01-03 en Edafológico), no un simple insumo. La regla
+    # que se queda, pareja en todo el índice: un mapa con contenido propio lleva "M"; una
+    # capa que es puro insumo/apoyo de OTRO mapa (como Pendientes 1.1.16 y Deslizamientos
+    # 1.1.17, fusionada dentro de Movimientos en masa) se queda sin "M". Los 15 factores
+    # siguen agrupados en 3 subtítulos (Geodinámico externo / Recurso hídrico / Amenazas
+    # naturales — ver SUBGRUPOS_MAPA en app.js, también actualizado con los códigos M).
     #
     # Geodinámico externo
-    ("1.1.01", "Geología", 3, "atlas", "geo_litopetrofisico", False, None,
+    ("M1.1.01", "Geología", 3, "atlas", "geo_litopetrofisico", False, None,
      "Litología, estratigrafía y estructuras geológicas. Falta la geología de la DGM"),
-    ("1.1.02", "Geomorfología", 3, "atlas", "geo_geodinamica", False, None,
+    ("M1.1.02", "Geomorfología", 3, "atlas", "geo_geodinamica", False, None,
      "Unidades geomorfológicas y procesos geodinámicos. Hoy esta lámina también trae "
      "pendiente, relieve relativo, densidad de drenaje, erosión y sedimentación "
      "combinados; falta separarlos en sus propias láminas (1.1.03 a 1.1.05)"),
-    ("1.1.03", "Densidad de drenaje", 3, "atlas", None, False, None,
+    ("M1.1.03", "Densidad de drenaje", 3, "atlas", None, False, None,
      "Densidad de la red de drenaje (km/km²); hoy viene combinada dentro de 1.1.02 "
      "(Geomorfología), falta separarla en su propia lámina"),
-    ("1.1.04", "Erosión activa", 3, "atlas", None, False, None,
+    ("M1.1.04", "Erosión activa", 3, "atlas", None, False, None,
      "Erosión laminar, cárcavas, grietas, cicatrices, surcos y otros procesos; hoy "
      "viene combinada dentro de 1.1.02 (Geomorfología), falta separarla en su propia "
      "lámina"),
-    ("1.1.05", "Sedimentación activa", 3, "atlas", None, False, None,
+    ("M1.1.05", "Sedimentación activa", 3, "atlas", None, False, None,
      "Conos de talus, abanicos aluviales, deltas y barras de sedimentación; hoy viene "
      "combinada dentro de 1.1.02 (Geomorfología), falta separarla en su propia lámina"),
     # Recurso hídrico
-    ("1.1.06", "Vulnerabilidad de acuíferos", 3, "atlas", "geo_hidrogeologico", False,
+    ("M1.1.06", "Vulnerabilidad de acuíferos", 3, "atlas", "geo_hidrogeologico", False,
      None, "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; "
      "requiere criterio SENARA"),
     # Recarga acuífera YA tiene lámina real en el atlas (geo_recarga). El enlace se había
     # perdido en la reorganización del 2026-12-01 al reescribir el bloque desde el Excel
     # (la columna "ID en el atlas" del Excel trae aquí el NOMBRE del factor, no el id de la
-    # capa, así que el enlace había que recuperarlo del catálogo, no borrarlo). Es de apoyo
-    # (sin código M), pero construida: no debe aparecer como "sin insumos".
-    ("1.1.07", "Recarga acuífera", 3, "atlas", "geo_recarga", False, None,
+    # capa, así que el enlace había que recuperarlo del catálogo, no borrarlo).
+    ("M1.1.07", "Recarga acuífera", 3, "atlas", "geo_recarga", False, None,
      "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de "
      "Schosinsky (2006) con pruebas de infiltración de campo; se aproxima con datos "
      "nacionales (pendiente del DEM, cobertura, zona de vida y una clasificación propia "
      "de textura por suborden de suelo), sin pruebas de infiltración reales ni el balance "
      "mensual completo"),
-    ("1.1.08", "Protección de ríos y quebradas", 3, "atlas", None, False, None,
+    ("M1.1.08", "Protección de ríos y quebradas", 3, "atlas", None, False, None,
      "Áreas de protección legal (Ley Forestal art. 33). Capa dinámica: falta calcular "
      "el retiro sobre la hidrografía (base_hidrica)"),
-    ("1.1.09", "Protección de nacientes", 3, "atlas", None, False, None,
+    ("M1.1.09", "Protección de nacientes", 3, "atlas", None, False, None,
      "Áreas de protección legal. Capa dinámica: requiere el inventario de nacientes "
      "(AyA/SENARA) para calcular el radio de protección"),
     # Radios operativos de pozos también tiene lámina real (geo_radios_pozos); mismo caso
-    # que 1.1.07: el enlace se recupera del catálogo, no se inventa. De apoyo pero construida.
-    ("1.1.10", "Radios operativos de pozos", 3, "atlas", "geo_radios_pozos", False, None,
+    # que 1.1.07: el enlace se recupera del catálogo, no se inventa.
+    ("M1.1.10", "Radios operativos de pozos", 3, "atlas", "geo_radios_pozos", False, None,
      "Ubicación de pozos y manantiales según el registro de concesiones de agua subterránea "
      "de la Dirección de Agua (MINAE)"),
     # Amenazas naturales
-    ("1.1.11", "Sismicidad local", 3, "atlas", "amenaza_fallas", False, None,
+    ("M1.1.11", "Sismicidad local", 3, "atlas", "amenaza_fallas", False, None,
      "Densidad sísmica (sismos/km²); solo fallas del cuaternario (IGN) como proxy, la "
      "sismicidad real (RSN/UCR) no está disponible en WFS público"),
     # 2026-12-02: según la Matriz de entregables cartográficos, Deslizamientos (1.1.17) se
     # fusiona acá como insumo (el inventario de deslizamientos registrados complementa la
     # susceptibilidad Mora-Vahrson); geo_estabilidad gana por fin insumos reales.
-    ("1.1.12", "Movimientos en masa", 3, "atlas", "geo_estabilidad", False, None,
+    ("M1.1.12", "Movimientos en masa", 3, "atlas", "geo_estabilidad", False, None,
      "Susceptibilidad a deslizamientos y procesos de remoción en masa (Mora-Vahrson; "
      "requiere DEM y lluvia) junto con el inventario de deslizamientos y coronas "
      "registrados (fusionado desde 1.1.17)"),
-    ("1.1.13", "Amenaza volcánica", 3, "equipo", None, False, "si aplica",
+    ("M1.1.13", "Amenaza volcánica", 3, "equipo", None, False, "si aplica",
      "Áreas potencialmente afectadas por actividad volcánica (OVSICORI/UNA); no "
      "disponible en WFS público al 2026-11"),
-    ("1.1.14", "Tsunamis", 3, "equipo", None, False, "si aplica",
+    ("M1.1.14", "Tsunamis", 3, "equipo", None, False, "si aplica",
      "Potencial afectación en zonas costeras; requiere línea de costa multitemporal y "
      "cotas SINAMOT"),
-    ("1.1.15", "Inundación", 3, "atlas", "amenaza_inundacion", False, None,
+    ("M1.1.15", "Inundación", 3, "atlas", "amenaza_inundacion", False, None,
      "Áreas susceptibles a inundación"),
     # Capa de apoyo adicional: Pendientes (geo_pendientes) está armada en el atlas pero NO es
     # uno de los 15 factores que lista el Excel (va aparte, con su propio subtítulo, para no
@@ -622,8 +618,9 @@ MAPAS = [
      "Inventario de deslizamientos y procesos de remoción en masa registrados; fusionado "
      "dentro de Movimientos en masa (1.1.12). Capa de apoyo"),
     ("M1.1.90", "IFA Geológico", 3, "atlas", "geo_integrado", False, None,
-     "Síntesis del componente; integra los factores anteriores (1.1.01 a 1.1.17), que "
-     "quedan en el atlas como láminas de apoyo sin código propio del índice maestro"),
+     "Síntesis del componente; integra los 15 factores anteriores (M1.1.01 a M1.1.15), "
+     "más Pendientes (1.1.16) y Deslizamientos (1.1.17), que son insumos de apoyo sin "
+     "código M propio"),
 
     # ---- Bloque 1 · Bioaptitud
     # Zonas de vida (antes M1.5.02, Cambio climático) y Cobertura vegetal (antes M0.0.07,
