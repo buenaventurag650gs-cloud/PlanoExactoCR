@@ -86,5 +86,13 @@
     "descripcion": "10. Aprueba remate/APRUEBA REMATE // FALTA PUESTA /EV=11/11/2026 15:36",
     "fecha": "2026-11-12T17:03:02.06",
     "detectado": "2026-11-26"
+  },
+  {
+    "ref": "2026212755",
+    "exp": "26-000713-1044-CJ",
+    "nom": "Lote · Pavas",
+    "descripcion": "10. Aprueba remate/NO APRUEBA/EV=19/11/2026 19:29",
+    "fecha": "2026-11-20T09:27:52.17",
+    "detectado": "2026-12-02"
   }
 ]
