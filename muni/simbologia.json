@@ -980,6 +980,20 @@
         },
         "otro": "#c9a0dc"
       }
+    },
+    "Centros de salud (INEC)": {
+      "color": "#c0392b",
+      "trazo": "solido",
+      "peso": 0.6,
+      "relleno": 0.9,
+      "geom": "punto"
+    },
+    "Centros educativos públicos": {
+      "color": "#558b2f",
+      "trazo": "solido",
+      "peso": 0.6,
+      "relleno": 0.9,
+      "geom": "punto"
     }
   }
 }

@@ -4338,7 +4338,7 @@
      mes a mes), que no se intenta acá. */
 
   // Coeficiente de pendiente Kp (Cuadro de Schosinsky 2006): OJO, son bandas propias del
-  // método (no las 5 clases del IFA que usa "Pendientes (5 clases IFA)", M1.1.03 — esa capa
+  // método (no las 5 clases del IFA que usa "Pendientes (5 clases IFA)", 1.1.16 — esa capa
   // es para el mapa de pendientes exigido aparte, esta tabla es solo para este balance).
   const KP_SCHOSINSKY = [
     { max: 0.20,     kp: 0.30 },  // muy regular
