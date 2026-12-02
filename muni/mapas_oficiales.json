@@ -376,7 +376,8 @@
             "Radiobases (torres de telecomunicaciones)",
             "ASADAS y abastecimiento de agua",
             "Tomas de agua registradas",
-            "Cobertura implícita de agua (concesiones)"
+            "Cobertura implícita de agua (concesiones)",
+            "Sedes de salud"
           ]
         },
         {
@@ -633,9 +634,9 @@
         {
           "numero": "6.19",
           "id": "serv_salud",
-          "nombre": "Sedes de salud",
+          "nombre": "Sedes de salud (fusionado en M2.2.08 Servicios públicos)",
           "estado": "disponible",
-          "descripcion": "Centros y sedes de salud sobre relieve sombreado.",
+          "descripcion": "Ubicación de sedes y establecimientos de salud (CCSS). Se unificó dentro de \"Servicios públicos\" (M2.2.08-M2.2.10 / servicios), que ya trae este mismo insumo; se deja acá solo por compatibilidad con selecciones anteriores.",
           "insumos": [
             "Sedes de salud"
           ]
@@ -654,7 +655,8 @@
             "Radiobases (torres de telecomunicaciones)",
             "ASADAS y abastecimiento de agua",
             "Tomas de agua registradas",
-            "Cobertura implícita de agua (concesiones)"
+            "Cobertura implícita de agua (concesiones)",
+            "Sedes de salud"
           ]
         }
       ]
@@ -682,7 +684,9 @@
           "nombre": "Valores de suelo (zonas homogéneas ONT)",
           "estado": "disponible",
           "descripcion": "Plataforma de Valores de Terrenos por Zonas Homogéneas del ONT (Ministerio de Hacienda): valor unitario del terreno (colones/m²) por zona homogénea.",
-          "insumos": ["Valores de suelo (zonas homogéneas ONT)"]
+          "insumos": [
+            "Valores de suelo (zonas homogéneas ONT)"
+          ]
         }
       ]
     },

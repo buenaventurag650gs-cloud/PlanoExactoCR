@@ -126,7 +126,8 @@
           "fuente": "SINAC (SNIT, capa oficial, uso libre)",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "Reemplaza a la cobertura MAF2020 (retirada). Clasifica solo tipos de bosque: Bosque maduro, Bosque secundario, Bosque deciduo, Manglar, Yolillal y Plantación Forestal — no cubre pasto, cultivo ni urbano como sí hacía MAF2020."
+          "simplificar": 0.00008,
+          "nota": "Reemplaza a la cobertura MAF2020 (retirada). Clasifica solo tipos de bosque: Bosque maduro, Bosque secundario, Bosque deciduo, Manglar, Yolillal y Plantación Forestal — no cubre pasto, cultivo ni urbano como sí hacía MAF2020. 2026-12-02: en M1.2.02 solo salían los humedales y nada de bosque — mismo síntoma que las curvas de nivel (dato nacional pesado); se simplifica por lo mismo. Si tras esto sigue sin salir nada, revisar si el typeName de verdad necesita el prefijo 'PNE:' (puede que el workspace real del WFS sea otro, o que no haga falta namespace, como con 'registro_nacional_humedales' del mismo servidor)."
         },
         {
           "nombre": "Áreas silvestres protegidas",

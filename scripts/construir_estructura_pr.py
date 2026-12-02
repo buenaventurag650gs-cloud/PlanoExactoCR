@@ -794,11 +794,14 @@ MAPAS = [
     ("M2.2.11", "Patrimonio urbano", 4, "equipo", None, False, None, ""),
     ("M2.2.12", "Áreas con potencial de renovación urbana", 4, "calibrador", None,
      True, None, "Alimenta el Reglamento de Renovación Urbana"),
-    # Capa de apoyo de infraestructura: sedes de salud (puntos), ya armada. Complementa los
-    # servicios públicos (M2.2.08) y las facilidades comunales (M2.1.05). Sin código M.
-    ("2.2.20", "Sedes de salud", 4, "atlas", "serv_salud", False, None,
-     "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales); "
-     "infraestructura de servicios. Capa de apoyo"),
+    # Capa de apoyo de infraestructura: sedes de salud (puntos). 2026-12-02: se fusiona como
+    # insumo dentro de "servicios" (M2.2.08 Servicios públicos), igual que los biotopos
+    # sensibles se fusionaron en M1.2.02 — se apunta este código al mismo atlas_id para que
+    # el índice maestro lleve a la lámina ya unificada, en vez de a una lámina aparte solo con
+    # los puntos de salud. Complementa también las facilidades comunales (M2.1.05).
+    ("2.2.20", "Sedes de salud", 4, "atlas", "servicios", False, None,
+     "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales), fusionada "
+     "dentro de Servicios públicos (M2.2.08-M2.2.10). Capa de apoyo"),
     ("M2.2.90", "Resultados del eje físico-espacial", 4, "equipo", None,
      False, None, "Síntesis del componente"),
 

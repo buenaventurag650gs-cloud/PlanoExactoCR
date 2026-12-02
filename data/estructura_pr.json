@@ -2325,10 +2325,10 @@
    "correlativo": "20",
    "etapa": 4,
    "resuelve": "atlas",
-   "atlas": "serv_salud",
+   "atlas": "servicios",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales); infraestructura de servicios. Capa de apoyo",
+   "observacion": "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales), fusionada dentro de Servicios públicos (M2.2.08-M2.2.10). Capa de apoyo",
    "sintesis": false
   },
   {
