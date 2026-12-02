@@ -439,8 +439,9 @@ ENTREGABLES = [
 BLOQUES = [
     ("0", "Mapa Base", 2, "🗺", "La capa sobre la que se montan el EsIVA, el Diagnóstico y "
      "la Propuesta."),
-    ("1", "Variable ambiental (EsIVA)", 3, "🌱", "Los cuatro componentes del IFA, su "
-     "integración y las condicionantes ambientales."),
+    ("1", "Variable ambiental (EsIVA)", 3, "🌱", "Los cinco componentes del IFA "
+     "(Geológico, Biológico, Edafológico, Cambio climático y Antropoaptitud), su "
+     "integración, el sobreuso ambiental y las condicionantes ambientales."),
     ("2", "Diagnóstico", 4, "🔍", "Seis ejes de lectura del territorio; el ambiental no se "
      "duplica, importa el IFA."),
     ("3", "Pronóstico", 5, "🔮", "Escenarios y modelo territorial elegido."),
@@ -454,14 +455,16 @@ COMPONENTES = [
     ("0.0", "0", "Mapa Base"),
     ("0.9", "0", "Síntesis del Mapa Base"),
     # 2026-12-02: renombrados según la Matriz de entregables cartográficos — Geoaptitud,
-    # Bioaptitud y Edafoaptitud pasan a Geológico, Biológico y Edafológico (el componente
-    # 1.4 Antropoaptitud y el 1.5 Cambio climático se quedan como estaban por ahora; la
-    # matriz los reordena de otra forma, pendiente de confirmar antes de tocarlos).
+    # Bioaptitud y Edafoaptitud pasan a Geológico, Biológico y Edafológico. Antropoaptitud
+    # (antes 1.4) corre a 1.6 para dejarle el puesto a los dos componentes nuevos que pide
+    # la matriz: Cambio climático (1.4) y Sobreuso ambiental y PRAI (1.5). Confirmado con
+    # el usuario.
     ("1.1", "1", "Geológico"),
     ("1.2", "1", "Biológico"),
     ("1.3", "1", "Edafológico"),
-    ("1.4", "1", "Antropoaptitud"),
-    ("1.5", "1", "Cambio climático"),
+    ("1.4", "1", "Cambio climático"),
+    ("1.5", "1", "Sobreuso ambiental y PRAI"),
+    ("1.6", "1", "Antropoaptitud"),
     ("1.9", "1", "Síntesis ambiental"),
     ("2.1", "2", "Eje social"),
     ("2.2", "2", "Eje físico-espacial"),
@@ -635,13 +638,8 @@ MAPAS = [
     # son del Lineamiento 4.1, por eso se fusionaron como insumo dentro de M1.2.02
     # "Cobertura vegetal" (uso_cobertura ya trae el Registro Nacional de Humedales);
     # bio_biotopos queda en el catálogo solo por compatibilidad, marcado como fusionado.
-    # 2026-12-02: la Matriz de entregables pide trasladar este mapa al componente "IFA
-    # Cambio Climático" — pendiente: ese componente chocaría de número con el 1.4
-    # Antropoaptitud que ya existe (ver comentario antes de Antropoaptitud), así que no se
-    # mueve todavía. Se queda aquí, documentado, hasta resolver la numeración.
-    ("M1.2.01", "Zonas de vida (Holdridge)", 3, "atlas", "zonas_vida",
-     False, None, "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Biológico. "
-     "Pendiente de trasladarse a IFA Cambio Climático (ver nota arriba)"),
+    # 2026-12-02: Zonas de vida (antes aquí, M1.2.01) se trasladó al nuevo componente IFA
+    # Cambio Climático — ver M1.4.01, más abajo.
     ("M1.2.02", "Cobertura vegetal", 3, "atlas", "uso_cobertura",
      True, None,
      "Cobertura forestal 2023 del SINAC (reemplaza a MAF2020, retirada el 21-nov-2026): "
@@ -720,34 +718,74 @@ MAPAS = [
     ("M1.3.90", "IFA de Aspectos Edafológicos", 3, "atlas", "eda_integrado",
      False, None, "Síntesis del componente"),
 
+    # ---- Bloque 1 · Cambio climático (nuevo, 2026-12-02, Matriz de entregables)
+    # Zonas de vida (antes M1.2.01, Biológico) se traslada aquí como insumo/mapa aparte.
+    # Los otros tres son "Incorporar" según la matriz: no hay fuente de datos disponible
+    # todavía (afectación por nivel del mar, sequía/desertificación, escenarios de cambio
+    # climático requieren modelos/series que no están en WFS público al 2026-12), así que
+    # quedan como tareas del equipo, sin mapa en el atlas por ahora.
+    ("M1.4.01", "Zonas de vida (Holdridge)", 3, "atlas", "zonas_vida",
+     False, None, "Mapa aparte, además de usarse como insumo de M1.4.90 IFA Cambio "
+     "Climático. Trasladado desde M1.2.01 (Biológico) el 2026-12-02"),
+    ("M1.4.02", "Afectación por aumento del nivel del mar", 3, "equipo", None, False,
+     "si aplica", "Zonas costeras bajas expuestas a inundación por aumento del nivel del "
+     "mar; requiere modelo de elevación costera y escenarios IPCC, no disponible en WFS "
+     "público al 2026-12"),
+    ("M1.4.03", "Sequía y desertificación", 3, "equipo", None, False, None,
+     "Áreas con riesgo de sequía/desertificación; requiere series climáticas históricas "
+     "y balance hídrico, no disponible en WFS público al 2026-12"),
+    ("M1.4.04", "Escenarios de cambio climático", 3, "equipo", None, False, None,
+     "Proyecciones climáticas (temperatura, precipitación) para el cantón; requiere datos "
+     "de downscaling del IMN/CRRH, no disponible en WFS público al 2026-12"),
+    ("M1.4.90", "IFA Cambio Climático", 3, "equipo", None, False, None,
+     "Síntesis del componente; pendiente de armar hasta tener al menos una de las capas "
+     "nuevas además de Zonas de vida"),
+
+    # ---- Bloque 1 · Sobreuso ambiental y PRAI (nuevo, 2026-12-02, Matriz de entregables)
+    # Los tres son "Incorporar" según la matriz, ninguno existe todavía. Sobreuso ambiental
+    # se construiría comparando M1.3.01 (uso actual) contra la capacidad/aptitud de los
+    # otros componentes del IFA; el PRAI y la Matriz Síntesis dependen de que el sobreuso
+    # ya exista. Quedan documentados como tareas del equipo.
+    ("M1.5.01", "Sobreuso ambiental actual", 3, "equipo", None, False, None,
+     "Compara el uso actual de la tierra (M1.3.01) contra la capacidad/aptitud de los "
+     "componentes del IFA; insumo base del PRAI. Por armar"),
+    ("M1.5.02", "PRAI: áreas de readecuación, ajuste e incentivos", 3, "equipo", None,
+     False, "cuando corresponda",
+     "Áreas donde el uso actual excede la aptitud (sobreuso) y requieren medidas de "
+     "readecuación, ajuste o incentivos; depende de M1.5.01"),
+    ("M1.5.03", "Matriz Síntesis ambiental", 3, "equipo", None, False, None,
+     "Producto documental (no es una lámina cartográfica): resume los hallazgos de los "
+     "cinco componentes del IFA y el sobreuso ambiental"),
+
     # ---- Bloque 1 · Antropoaptitud
     # 2026-12-01: según el Índice_Maestro_PlanRegulador.xlsx, Antropoaptitud queda en solo
-    # 4 códigos (M1.4.01 sin mapa aún, M1.4.02-04, M1.4.90), no los 8 que traía antes. Lo que
-    # se cayó (Desarrollo urbano, Infraestructura y servicios, Áreas de administración
-    # especial, Ocupación futura) no pierde su mapa: sigue disponible por sus otros códigos
-    # (M0.0.06, M2.2.08-10, M0.0.09/M2.5.01) o, Ocupación futura, como tarea del equipo sin
-    # código numerado todavía.
-    ("M1.4.01", "Uso actual del suelo", 3, "atlas", None, False, None,
+    # 4 códigos (sin los 8 que traía antes). Lo que se cayó (Desarrollo urbano,
+    # Infraestructura y servicios, Áreas de administración especial, Ocupación futura) no
+    # pierde su mapa: sigue disponible por sus otros códigos (M0.0.06, M2.2.08-10,
+    # M0.0.09/M2.5.01) o, Ocupación futura, como tarea del equipo sin código numerado
+    # todavía. 2026-12-02: corre de M1.4 a M1.6 (Matriz de entregables, confirmado con el
+    # usuario) para dejarle el puesto a Cambio climático (M1.4) y Sobreuso/PRAI (M1.5).
+    ("M1.6.01", "Uso actual del suelo", 3, "atlas", None, False, None,
      "Residencial, comercial, industrial, mixto, agrícola, agroindustrial y usos "
      "especiales. Por definir si se arma de cero o se deriva del IFA de uso antrópico "
      "(ant_uso_antropico), que hoy mezcla uso + restricciones."),
-    ("M1.4.02", "Patrimonio arqueológico e histórico", 3, "atlas", "patrimonio_arqueologico",
+    ("M1.6.02", "Patrimonio arqueológico e histórico", 3, "atlas", "patrimonio_arqueologico",
      False, None,
      "Sitios del MNCR con área de influencia de 500 m. Sitios arqueológicos, "
      "históricos, científicos y culturales"),
-    ("M1.4.03", "Infraestructura vial", 3, "atlas", "ant_vialidad",
+    ("M1.6.03", "Infraestructura vial", 3, "atlas", "ant_vialidad",
      False, None, "Red vial nacional y cantonal, jerarquía y conectividad."),
-    ("M1.4.04", "Paisaje y presión", 3, "atlas", "ant_paisajismo",
+    ("M1.6.04", "Paisaje y presión", 3, "atlas", "ant_paisajismo",
      False, None,
      "Requiere cuencas visuales desde miradores. Unidades paisajísticas y "
      "valoración del potencial paisajístico."),
     # Capa de apoyo: el IFA de uso antrópico combinado (uso + restricciones), ya armado. Es
-    # el borrador del que se derivaría M1.4.01 "Uso actual del suelo"; se deja disponible como
-    # apoyo mientras M1.4.01 se consolida. Sin código M.
-    ("1.4.20", "Uso antrópico (capa combinada)", 3, "atlas", "ant_uso_antropico", False, None,
+    # el borrador del que se derivaría M1.6.01 "Uso actual del suelo"; se deja disponible como
+    # apoyo mientras M1.6.01 se consolida. Sin código M.
+    ("1.6.20", "Uso antrópico (capa combinada)", 3, "atlas", "ant_uso_antropico", False, None,
      "Capa IFA que combina uso del suelo y restricciones antrópicas; borrador del que se "
-     "deriva M1.4.01. Capa de apoyo"),
-    ("M1.4.90", "IFA Antropoaptitud", 3, "atlas", "ant_integrado",
+     "deriva M1.6.01. Capa de apoyo"),
+    ("M1.6.90", "IFA Antropoaptitud", 3, "atlas", "ant_integrado",
      False, None, "Síntesis del componente"),
 
     # ---- Bloque 1 · Síntesis ambiental

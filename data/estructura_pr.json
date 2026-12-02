@@ -1141,7 +1141,7 @@
    "nombre": "Variable ambiental (EsIVA)",
    "etapa": 3,
    "icono": "🌱",
-   "descripcion": "Los cuatro componentes del IFA, su integración y las condicionantes ambientales."
+   "descripcion": "Los cinco componentes del IFA (Geológico, Biológico, Edafológico, Cambio climático y Antropoaptitud), su integración, el sobreuso ambiental y las condicionantes ambientales."
   },
   {
    "codigo": "2",
@@ -1201,12 +1201,17 @@
   {
    "codigo": "1.4",
    "bloque": "1",
-   "nombre": "Antropoaptitud"
+   "nombre": "Cambio climático"
   },
   {
    "codigo": "1.5",
    "bloque": "1",
-   "nombre": "Cambio climático"
+   "nombre": "Sobreuso ambiental y PRAI"
+  },
+  {
+   "codigo": "1.6",
+   "bloque": "1",
+   "nombre": "Antropoaptitud"
   },
   {
    "codigo": "1.9",
@@ -1730,20 +1735,6 @@
    "sintesis": true
   },
   {
-   "codigo": "M1.2.01",
-   "nombre": "Zonas de vida (Holdridge)",
-   "bloque": "1",
-   "componente": "1.2",
-   "correlativo": "01",
-   "etapa": 3,
-   "resuelve": "atlas",
-   "atlas": "zonas_vida",
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Biológico. Pendiente de trasladarse a IFA Cambio Climático (ver nota arriba)",
-   "sintesis": false
-  },
-  {
    "codigo": "M1.2.02",
    "nombre": "Cobertura vegetal",
    "bloque": "1",
@@ -1927,9 +1918,121 @@
   },
   {
    "codigo": "M1.4.01",
-   "nombre": "Uso actual del suelo",
+   "nombre": "Zonas de vida (Holdridge)",
    "bloque": "1",
    "componente": "1.4",
+   "correlativo": "01",
+   "etapa": 3,
+   "resuelve": "atlas",
+   "atlas": "zonas_vida",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Mapa aparte, además de usarse como insumo de M1.4.90 IFA Cambio Climático. Trasladado desde M1.2.01 (Biológico) el 2026-12-02",
+   "sintesis": false
+  },
+  {
+   "codigo": "M1.4.02",
+   "nombre": "Afectación por aumento del nivel del mar",
+   "bloque": "1",
+   "componente": "1.4",
+   "correlativo": "02",
+   "etapa": 3,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": "si aplica",
+   "observacion": "Zonas costeras bajas expuestas a inundación por aumento del nivel del mar; requiere modelo de elevación costera y escenarios IPCC, no disponible en WFS público al 2026-12",
+   "sintesis": false
+  },
+  {
+   "codigo": "M1.4.03",
+   "nombre": "Sequía y desertificación",
+   "bloque": "1",
+   "componente": "1.4",
+   "correlativo": "03",
+   "etapa": 3,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Áreas con riesgo de sequía/desertificación; requiere series climáticas históricas y balance hídrico, no disponible en WFS público al 2026-12",
+   "sintesis": false
+  },
+  {
+   "codigo": "M1.4.04",
+   "nombre": "Escenarios de cambio climático",
+   "bloque": "1",
+   "componente": "1.4",
+   "correlativo": "04",
+   "etapa": 3,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Proyecciones climáticas (temperatura, precipitación) para el cantón; requiere datos de downscaling del IMN/CRRH, no disponible en WFS público al 2026-12",
+   "sintesis": false
+  },
+  {
+   "codigo": "M1.4.90",
+   "nombre": "IFA Cambio Climático",
+   "bloque": "1",
+   "componente": "1.4",
+   "correlativo": "90",
+   "etapa": 3,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Síntesis del componente; pendiente de armar hasta tener al menos una de las capas nuevas además de Zonas de vida",
+   "sintesis": true
+  },
+  {
+   "codigo": "M1.5.01",
+   "nombre": "Sobreuso ambiental actual",
+   "bloque": "1",
+   "componente": "1.5",
+   "correlativo": "01",
+   "etapa": 3,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Compara el uso actual de la tierra (M1.3.01) contra la capacidad/aptitud de los componentes del IFA; insumo base del PRAI. Por armar",
+   "sintesis": false
+  },
+  {
+   "codigo": "M1.5.02",
+   "nombre": "PRAI: áreas de readecuación, ajuste e incentivos",
+   "bloque": "1",
+   "componente": "1.5",
+   "correlativo": "02",
+   "etapa": 3,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": "cuando corresponda",
+   "observacion": "Áreas donde el uso actual excede la aptitud (sobreuso) y requieren medidas de readecuación, ajuste o incentivos; depende de M1.5.01",
+   "sintesis": false
+  },
+  {
+   "codigo": "M1.5.03",
+   "nombre": "Matriz Síntesis ambiental",
+   "bloque": "1",
+   "componente": "1.5",
+   "correlativo": "03",
+   "etapa": 3,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Producto documental (no es una lámina cartográfica): resume los hallazgos de los cinco componentes del IFA y el sobreuso ambiental",
+   "sintesis": false
+  },
+  {
+   "codigo": "M1.6.01",
+   "nombre": "Uso actual del suelo",
+   "bloque": "1",
+   "componente": "1.6",
    "correlativo": "01",
    "etapa": 3,
    "resuelve": "atlas",
@@ -1940,10 +2043,10 @@
    "sintesis": false
   },
   {
-   "codigo": "M1.4.02",
+   "codigo": "M1.6.02",
    "nombre": "Patrimonio arqueológico e histórico",
    "bloque": "1",
-   "componente": "1.4",
+   "componente": "1.6",
    "correlativo": "02",
    "etapa": 3,
    "resuelve": "atlas",
@@ -1954,10 +2057,10 @@
    "sintesis": false
   },
   {
-   "codigo": "M1.4.03",
+   "codigo": "M1.6.03",
    "nombre": "Infraestructura vial",
    "bloque": "1",
-   "componente": "1.4",
+   "componente": "1.6",
    "correlativo": "03",
    "etapa": 3,
    "resuelve": "atlas",
@@ -1968,10 +2071,10 @@
    "sintesis": false
   },
   {
-   "codigo": "M1.4.04",
+   "codigo": "M1.6.04",
    "nombre": "Paisaje y presión",
    "bloque": "1",
-   "componente": "1.4",
+   "componente": "1.6",
    "correlativo": "04",
    "etapa": 3,
    "resuelve": "atlas",
@@ -1982,24 +2085,24 @@
    "sintesis": false
   },
   {
-   "codigo": "1.4.20",
+   "codigo": "1.6.20",
    "nombre": "Uso antrópico (capa combinada)",
    "bloque": "1",
-   "componente": "1.4",
+   "componente": "1.6",
    "correlativo": "20",
    "etapa": 3,
    "resuelve": "atlas",
    "atlas": "ant_uso_antropico",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Capa IFA que combina uso del suelo y restricciones antrópicas; borrador del que se deriva M1.4.01. Capa de apoyo",
+   "observacion": "Capa IFA que combina uso del suelo y restricciones antrópicas; borrador del que se deriva M1.6.01. Capa de apoyo",
    "sintesis": false
   },
   {
-   "codigo": "M1.4.90",
+   "codigo": "M1.6.90",
    "nombre": "IFA Antropoaptitud",
    "bloque": "1",
-   "componente": "1.4",
+   "componente": "1.6",
    "correlativo": "90",
    "etapa": 3,
    "resuelve": "atlas",
