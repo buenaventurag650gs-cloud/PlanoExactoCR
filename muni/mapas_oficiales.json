@@ -89,8 +89,11 @@
           "estado": "parcial",
           "grupo": "Amenazas naturales",
           "faltante": "IFA tres meses más lluviosos",
-          "descripcion": "Susceptibilidad a deslizamientos y procesos de remoción en masa (Mora-Vahrson). Dirección de talud (del DEM) e índice de los tres meses más lluviosos.",
-          "insumos": []
+          "descripcion": "Susceptibilidad a deslizamientos y procesos de remoción en masa (Mora-Vahrson). Dirección de talud (del DEM) e índice de los tres meses más lluviosos. 2026-12-02: incorpora además el inventario de deslizamientos y coronas registrados (fusionado desde 1.1.17 Deslizamientos, Matriz de entregables).",
+          "insumos": [
+            "Coronas de deslizamientos",
+            "Deslizamientos"
+          ]
         },
         {
           "numero": "1.6",
@@ -117,22 +120,23 @@
         {
           "numero": "1.8",
           "id": "geo_amenazas",
-          "nombre": "Factor amenazas naturales (legado)",
+          "nombre": "Factor amenazas naturales (legado, retirado como mapa independiente)",
           "estado": "parcial",
           "faltante": "Sismicidad, volcánica, licuefacción y tsunami: sin fuente pública en WFS a 2026-11.",
-          "descripcion": "Vista combinada anterior de amenazas naturales; superada por las láminas separadas de arriba, se deja solo por compatibilidad.",
+          "descripcion": "Vista combinada anterior de amenazas naturales; superada por las láminas separadas de arriba (Sismicidad, Movimientos en masa, Inundación...). 2026-12-02: según la Matriz de entregables, se retira como mapa independiente — ya no se ofrece para ver/exportar por separado, se deja solo por compatibilidad interna con selecciones anteriores.",
           "insumos": [
             "Coronas de deslizamientos",
             "Deslizamientos",
             "Fallas del cuaternario",
             "Áreas con potencial a inundación",
             "Inundaciones LiDAR (ZMT)"
-          ]
+          ],
+          "solo_pdf": true
         },
         {
           "numero": "1.9",
           "id": "geo_integrado",
-          "nombre": "IFA Geoaptitud integrado",
+          "nombre": "IFA Geológico integrado",
           "estado": "parcial",
           "faltante": "faltan litopetrofísico e hidrogeológico; la pendiente y la estabilidad requieren el DEM",
           "descripcion": "Integración de los 15 factores de geoaptitud.",
@@ -204,7 +208,7 @@
         {
           "numero": "2.6",
           "id": "ifa_bioaptitud",
-          "nombre": "IFA Bioaptitud integrado",
+          "nombre": "IFA Biológico integrado",
           "estado": "disponible",
           "descripcion": "Integración de los sub-mapas de bioaptitud.",
           "insumos": [
@@ -227,9 +231,9 @@
         {
           "numero": "3.1",
           "id": "eda_tipo_suelo",
-          "nombre": "Órdenes del suelo",
+          "nombre": "Órdenes del suelo (fusionado en Tipos de suelo / zonificación edafológica)",
           "estado": "disponible",
-          "descripcion": "Órdenes de suelo (taxonomía USDA, Mapa de Órdenes y Subórdenes MAG/INTA-ITCR 2015, el mismo detalle que usan los estudios profesionales de Plan Regulador), coloreados por categoría; incluye clases mixtas.",
+          "descripcion": "Órdenes de suelo (taxonomía USDA, Mapa de Órdenes y Subórdenes MAG/INTA-ITCR 2015); 2026-12-02: fusionada junto con Suborden del suelo dentro de \"Tipos de suelo (zonificación edafológica)\", que muestra el suborden (más detalle) con su orden como atributo. Se deja acá solo por compatibilidad con selecciones anteriores.",
           "insumos": [
             "Órdenes del suelo"
           ]
@@ -237,11 +241,21 @@
         {
           "numero": "3.2",
           "id": "eda_suborden",
-          "nombre": "Suborden del suelo",
+          "nombre": "Suborden del suelo (fusionado en Tipos de suelo / zonificación edafológica)",
           "estado": "disponible",
-          "descripcion": "Subórdenes de suelo (USDA) de la misma capa nacional MAG/INTA-ITCR 2015, coloreados por categoría (39 subórdenes posibles).",
+          "descripcion": "Subórdenes de suelo (USDA) de la misma capa nacional MAG/INTA-ITCR 2015; 2026-12-02: fusionada dentro de \"Tipos de suelo (zonificación edafológica)\". Se deja acá solo por compatibilidad con selecciones anteriores.",
           "insumos": [
             "Suborden del suelo"
+          ]
+        },
+        {
+          "numero": "3.3",
+          "id": "eda_tipos_suelo",
+          "nombre": "Tipos de suelo (zonificación edafológica)",
+          "estado": "disponible",
+          "descripcion": "Fusión de Órdenes y Subórdenes del suelo (Matriz de entregables cartográficos, 2026-12-02): coloreado por suborden (39 categorías, el detalle) con el orden taxonómico como atributo en cada etiqueta — mismo archivo nacional MAG/INTA-ITCR 2015.",
+          "insumos": [
+            "Tipos de suelo (zonificación edafológica)"
           ]
         },
         {
@@ -269,7 +283,7 @@
           "id": "eda_uso_actual",
           "nombre": "Uso actual de la tierra",
           "estado": "disponible",
-          "descripcion": "Bosque, urbano y cultivo, uniendo capas nacionales del IGN/SNIT y SINAC que ya existen por separado. No es cobertura completa (pastos y otros usos no mapeados quedan fuera) ni mapa de conflicto de uso.",
+          "descripcion": "Bosque, urbano y cultivo, uniendo capas nacionales del IGN/SNIT y SINAC que ya existen por separado. No es cobertura completa (pastos y otros usos no mapeados quedan fuera) ni mapa de conflicto de uso. Insumo base de Sobreuso ambiental actual (M1.5, pendiente de incorporar).",
           "insumos": [
             "Uso actual de la tierra"
           ]
@@ -277,7 +291,7 @@
         {
           "numero": "3.5",
           "id": "eda_integrado",
-          "nombre": "IFA Edafoaptitud integrado",
+          "nombre": "IFA de Aspectos Edafológicos integrado",
           "estado": "disponible",
           "faltante": "Solo Montes de Oca por ahora: depende de capacidad de uso y fertilidad del equipo.",
           "descripcion": "Integración de edafoaptitud: categoría de fragilidad IFA (Muy alta / Moderada) por unidad de capacidad de uso y fertilidad.",
@@ -559,7 +573,7 @@
           "id": "uso_cultivos",
           "nombre": "Cultivos",
           "estado": "disponible",
-          "descripcion": "Distribución de cultivos sobre relieve sombreado.",
+          "descripcion": "Distribución de cultivos sobre relieve sombreado. 2026-12-02: según la Matriz de entregables, se traslada conceptualmente al diagnóstico productivo; se deja acá como capa de apoyo mientras ese bloque se define.",
           "insumos": [
             "Cultivos 1:5mil"
           ]
@@ -590,9 +604,9 @@
         {
           "numero": "6.13",
           "id": "amenaza_deslizamientos",
-          "nombre": "Deslizamientos",
+          "nombre": "Deslizamientos (fusionado en 1.1.12 Movimientos en masa)",
           "estado": "disponible",
-          "descripcion": "Coronas y áreas de deslizamiento sobre relieve sombreado.",
+          "descripcion": "Coronas y áreas de deslizamiento sobre relieve sombreado. 2026-12-02: fusionada dentro de Movimientos en masa (geo_estabilidad), Matriz de entregables cartográficos. Se deja acá solo por compatibilidad con selecciones anteriores.",
           "insumos": [
             "Coronas de deslizamientos",
             "Deslizamientos"

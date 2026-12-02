@@ -236,7 +236,18 @@
           "archivo": "datos/suelos_subordenes_cr_2015.geojson",
           "fuente": "MAG/INTA-ITCR, Mapa de Órdenes y Subórdenes de Suelos de Costa Rica (2015)",
           "estado": "disponible",
-          "nota": "Misma capa nacional de suelos, coloreada por el campo SUBORDEN (39 categorías), con la paleta oficial del estudio de 2015. En Liberia usa el levantamiento municipal 1:22.000 (Plan Regulador) en vez del nacional.",
+          "nota": "Misma capa nacional de suelos, coloreada por el campo SUBORDEN (39 categorías), con la paleta oficial del estudio de 2015. En Liberia usa el levantamiento municipal 1:22.000 (Plan Regulador) en vez del nacional. 2026-12-02: fusionada junto con 'Órdenes del suelo' dentro de 'Tipos de suelo (zonificación edafológica)' (ver esa capa, más abajo).",
+          "filtrar_canton": false,
+          "archivo_por_canton": {
+            "Liberia": "datos/edaf/liberia_suelos.geojson"
+          }
+        },
+        {
+          "nombre": "Tipos de suelo (zonificación edafológica)",
+          "archivo": "datos/suelos_subordenes_cr_2015.geojson",
+          "fuente": "MAG/INTA-ITCR, Mapa de Órdenes y Subórdenes de Suelos de Costa Rica (2015)",
+          "estado": "disponible",
+          "nota": "Fusión de 'Órdenes del suelo' y 'Suborden del suelo' (Matriz de entregables cartográficos, 2026-12-02): el mismo archivo trae ambos campos (ORDENES y SUBORDEN) en cada polígono, así que se colorea por SUBORDEN (el detalle, 39 categorías) y la etiqueta de cada uno incluye su Orden entre paréntesis — el orden queda como atributo visible, no como una capa aparte.",
           "filtrar_canton": false,
           "archivo_por_canton": {
             "Liberia": "datos/edaf/liberia_suelos.geojson"

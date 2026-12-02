@@ -453,9 +453,13 @@ BLOQUES = [
 COMPONENTES = [
     ("0.0", "0", "Mapa Base"),
     ("0.9", "0", "Síntesis del Mapa Base"),
-    ("1.1", "1", "Geoaptitud"),
-    ("1.2", "1", "Bioaptitud"),
-    ("1.3", "1", "Edafoaptitud"),
+    # 2026-12-02: renombrados según la Matriz de entregables cartográficos — Geoaptitud,
+    # Bioaptitud y Edafoaptitud pasan a Geológico, Biológico y Edafológico (el componente
+    # 1.4 Antropoaptitud y el 1.5 Cambio climático se quedan como estaban por ahora; la
+    # matriz los reordena de otra forma, pendiente de confirmar antes de tocarlos).
+    ("1.1", "1", "Geológico"),
+    ("1.2", "1", "Biológico"),
+    ("1.3", "1", "Edafológico"),
     ("1.4", "1", "Antropoaptitud"),
     ("1.5", "1", "Cambio climático"),
     ("1.9", "1", "Síntesis ambiental"),
@@ -586,9 +590,13 @@ MAPAS = [
     ("1.1.11", "Sismicidad local", 3, "atlas", "amenaza_fallas", False, None,
      "Densidad sísmica (sismos/km²); solo fallas del cuaternario (IGN) como proxy, la "
      "sismicidad real (RSN/UCR) no está disponible en WFS público"),
+    # 2026-12-02: según la Matriz de entregables cartográficos, Deslizamientos (1.1.17) se
+    # fusiona acá como insumo (el inventario de deslizamientos registrados complementa la
+    # susceptibilidad Mora-Vahrson); geo_estabilidad gana por fin insumos reales.
     ("1.1.12", "Movimientos en masa", 3, "atlas", "geo_estabilidad", False, None,
-     "Susceptibilidad a deslizamientos y procesos de remoción en masa. Mora-Vahrson; "
-     "requiere DEM y lluvia"),
+     "Susceptibilidad a deslizamientos y procesos de remoción en masa (Mora-Vahrson; "
+     "requiere DEM y lluvia) junto con el inventario de deslizamientos y coronas "
+     "registrados (fusionado desde 1.1.17)"),
     ("1.1.13", "Amenaza volcánica", 3, "equipo", None, False, "si aplica",
      "Áreas potencialmente afectadas por actividad volcánica (OVSICORI/UNA); no "
      "disponible en WFS público al 2026-11"),
@@ -607,10 +615,10 @@ MAPAS = [
      "Pendiente del terreno en las cinco clases del Anexo 1 del Decreto Ejecutivo 44710 "
      "(0-5, 5-15, 15-30, 30-60 y más de 60 %), calculada del modelo de elevación por el "
      "método de Horn. Capa de apoyo (no es un factor con código del índice maestro)"),
-    ("1.1.17", "Deslizamientos", 3, "atlas", "amenaza_deslizamientos", False, None,
-     "Inventario de deslizamientos y procesos de remoción en masa registrados; complementa "
-     "el factor Movimientos en masa (1.1.12, susceptibilidad). Capa de apoyo"),
-    ("M1.1.90", "IFA Geoaptitud", 3, "atlas", "geo_integrado", False, None,
+    ("1.1.17", "Deslizamientos", 3, "atlas", "geo_estabilidad", False, None,
+     "Inventario de deslizamientos y procesos de remoción en masa registrados; fusionado "
+     "dentro de Movimientos en masa (1.1.12). Capa de apoyo"),
+    ("M1.1.90", "IFA Geológico", 3, "atlas", "geo_integrado", False, None,
      "Síntesis del componente; integra los factores anteriores (1.1.01 a 1.1.17), que "
      "quedan en el atlas como láminas de apoyo sin código propio del índice maestro"),
 
@@ -627,8 +635,13 @@ MAPAS = [
     # son del Lineamiento 4.1, por eso se fusionaron como insumo dentro de M1.2.02
     # "Cobertura vegetal" (uso_cobertura ya trae el Registro Nacional de Humedales);
     # bio_biotopos queda en el catálogo solo por compatibilidad, marcado como fusionado.
+    # 2026-12-02: la Matriz de entregables pide trasladar este mapa al componente "IFA
+    # Cambio Climático" — pendiente: ese componente chocaría de número con el 1.4
+    # Antropoaptitud que ya existe (ver comentario antes de Antropoaptitud), así que no se
+    # mueve todavía. Se queda aquí, documentado, hasta resolver la numeración.
     ("M1.2.01", "Zonas de vida (Holdridge)", 3, "atlas", "zonas_vida",
-     False, None, "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Bioaptitud"),
+     False, None, "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Biológico. "
+     "Pendiente de trasladarse a IFA Cambio Climático (ver nota arriba)"),
     ("M1.2.02", "Cobertura vegetal", 3, "atlas", "uso_cobertura",
      True, None,
      "Cobertura forestal 2023 del SINAC (reemplaza a MAF2020, retirada el 21-nov-2026): "
@@ -652,7 +665,7 @@ MAPAS = [
      "CR/EN/VU de la Lista Roja UICN (GBIF, incluye los de CRBio) y árboles endémicos de "
      "Costa Rica evaluados en la Lista Roja (Geovisor del Grupo de Árboles Amenazados, "
      "arboles-costarica-listaroja.shinyapps.io)"),
-    ("M1.2.90", "IFA Bioaptitud", 3, "atlas", "ifa_bioaptitud",
+    ("M1.2.90", "IFA Biológico", 3, "atlas", "ifa_bioaptitud",
      False, None, "Síntesis del componente"),
 
     # ---- Bloque 1 · Edafoaptitud
@@ -666,7 +679,9 @@ MAPAS = [
      False, None,
      "Bosque, urbano y cultivo, uniendo capas nacionales del IGN/SNIT y SINAC. No es "
      "cobertura completa (pastos y otros usos no mapeados quedan fuera) ni mapa de "
-     "conflicto de uso (eso compararía esto contra la capacidad de uso)."),
+     "conflicto de uso (eso compararía esto contra la capacidad de uso). 2026-12-02: según "
+     "la Matriz de entregables, se mantiene además como insumo de Sobreuso ambiental "
+     "actual (M1.5, pendiente de incorporar)."),
     ("M1.3.02", "Capacidad de uso de las tierras", 3, "atlas", "eda_capacidad_uso",
      False, None,
      "DE 23214-MAG-MIRENEM donde hay levantamiento municipal (Montes de Oca, Liberia); "
@@ -678,17 +693,31 @@ MAPAS = [
      "Suelos con mayor potencial agrícola según sus condiciones de fertilidad, real donde "
      "hay levantamiento municipal (Montes de Oca, Liberia) y aproximado por orden de suelo "
      "en el resto del país."),
-    # Capas de apoyo de Edafoaptitud: taxonomía del suelo y cultivos, armadas en el atlas,
+    # Capas de apoyo de Edafológico: taxonomía del suelo y cultivos, armadas en el atlas,
     # sin código M (son insumos que sustentan los mapas edáficos, no mapas del índice).
+    # 2026-12-02: según la Matriz de entregables, Órdenes y Subórdenes se fusionan como
+    # atributo dentro de la nueva "Tipos de suelo" (1.3.23) — se dejan aquí solo por
+    # compatibilidad con selecciones anteriores.
     ("1.3.20", "Órdenes del suelo", 3, "atlas", "eda_tipo_suelo", False, None,
-     "Órdenes taxonómicos del suelo (MAG/INTA-ITCR); insumo base de la capacidad de uso y "
-     "la fertilidad. Capa de apoyo"),
+     "Órdenes taxonómicos del suelo (MAG/INTA-ITCR); fusionado dentro de Tipos de suelo "
+     "(1.3.23). Capa de apoyo"),
     ("1.3.21", "Suborden del suelo", 3, "atlas", "eda_suborden", False, None,
-     "Subórdenes del suelo (mayor detalle que los órdenes); insumo edáfico. Capa de apoyo"),
+     "Subórdenes del suelo (mayor detalle que los órdenes); fusionado dentro de Tipos de "
+     "suelo (1.3.23). Capa de apoyo"),
     ("1.3.22", "Cultivos", 3, "atlas", "uso_cultivos", False, None,
      "Áreas de cultivo del cantón; complementa el uso actual de la tierra y la lectura "
-     "edáfica. Capa de apoyo"),
-    ("M1.3.90", "IFA Edafoaptitud", 3, "atlas", "eda_integrado",
+     "edáfica. Capa de apoyo. 2026-12-02: la Matriz de entregables la traslada "
+     "conceptualmente al diagnóstico productivo; se deja acá mientras ese bloque se "
+     "define."),
+    # Nueva (2026-12-02, Matriz de entregables): "Tipos de suelo / zonificación
+    # edafológica" — fusiona Órdenes (1.3.20) y Subórdenes (1.3.21) en un solo mapa: el
+    # mismo archivo nacional trae ambos campos, se colorea por suborden (detalle) y el
+    # orden queda como atributo en la etiqueta.
+    ("1.3.23", "Tipos de suelo (zonificación edafológica)", 3, "atlas", "eda_tipos_suelo",
+     False, None,
+     "Suborden del suelo (39 categorías, MAG/INTA-ITCR 2015) con su orden taxonómico como "
+     "atributo visible en cada etiqueta. Fusión de Órdenes y Subórdenes. Capa de apoyo"),
+    ("M1.3.90", "IFA de Aspectos Edafológicos", 3, "atlas", "eda_integrado",
      False, None, "Síntesis del componente"),
 
     # ---- Bloque 1 · Antropoaptitud

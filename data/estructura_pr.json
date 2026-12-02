@@ -1186,17 +1186,17 @@
   {
    "codigo": "1.1",
    "bloque": "1",
-   "nombre": "Geoaptitud"
+   "nombre": "Geológico"
   },
   {
    "codigo": "1.2",
    "bloque": "1",
-   "nombre": "Bioaptitud"
+   "nombre": "Biológico"
   },
   {
    "codigo": "1.3",
    "bloque": "1",
-   "nombre": "Edafoaptitud"
+   "nombre": "Edafológico"
   },
   {
    "codigo": "1.4",
@@ -1642,7 +1642,7 @@
    "atlas": "geo_estabilidad",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Susceptibilidad a deslizamientos y procesos de remoción en masa. Mora-Vahrson; requiere DEM y lluvia",
+   "observacion": "Susceptibilidad a deslizamientos y procesos de remoción en masa (Mora-Vahrson; requiere DEM y lluvia) junto con el inventario de deslizamientos y coronas registrados (fusionado desde 1.1.17)",
    "sintesis": false
   },
   {
@@ -1709,15 +1709,15 @@
    "correlativo": "17",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": "amenaza_deslizamientos",
+   "atlas": "geo_estabilidad",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Inventario de deslizamientos y procesos de remoción en masa registrados; complementa el factor Movimientos en masa (1.1.12, susceptibilidad). Capa de apoyo",
+   "observacion": "Inventario de deslizamientos y procesos de remoción en masa registrados; fusionado dentro de Movimientos en masa (1.1.12). Capa de apoyo",
    "sintesis": false
   },
   {
    "codigo": "M1.1.90",
-   "nombre": "IFA Geoaptitud",
+   "nombre": "IFA Geológico",
    "bloque": "1",
    "componente": "1.1",
    "correlativo": "90",
@@ -1740,7 +1740,7 @@
    "atlas": "zonas_vida",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Bioaptitud",
+   "observacion": "Mapa aparte, además de usarse como insumo de M1.2.90 IFA Biológico. Pendiente de trasladarse a IFA Cambio Climático (ver nota arriba)",
    "sintesis": false
   },
   {
@@ -1801,7 +1801,7 @@
   },
   {
    "codigo": "M1.2.90",
-   "nombre": "IFA Bioaptitud",
+   "nombre": "IFA Biológico",
    "bloque": "1",
    "componente": "1.2",
    "correlativo": "90",
@@ -1824,7 +1824,7 @@
    "atlas": "eda_uso_actual",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Bosque, urbano y cultivo, uniendo capas nacionales del IGN/SNIT y SINAC. No es cobertura completa (pastos y otros usos no mapeados quedan fuera) ni mapa de conflicto de uso (eso compararía esto contra la capacidad de uso).",
+   "observacion": "Bosque, urbano y cultivo, uniendo capas nacionales del IGN/SNIT y SINAC. No es cobertura completa (pastos y otros usos no mapeados quedan fuera) ni mapa de conflicto de uso (eso compararía esto contra la capacidad de uso). 2026-12-02: según la Matriz de entregables, se mantiene además como insumo de Sobreuso ambiental actual (M1.5, pendiente de incorporar).",
    "sintesis": false
   },
   {
@@ -1866,7 +1866,7 @@
    "atlas": "eda_tipo_suelo",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Órdenes taxonómicos del suelo (MAG/INTA-ITCR); insumo base de la capacidad de uso y la fertilidad. Capa de apoyo",
+   "observacion": "Órdenes taxonómicos del suelo (MAG/INTA-ITCR); fusionado dentro de Tipos de suelo (1.3.23). Capa de apoyo",
    "sintesis": false
   },
   {
@@ -1880,7 +1880,7 @@
    "atlas": "eda_suborden",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Subórdenes del suelo (mayor detalle que los órdenes); insumo edáfico. Capa de apoyo",
+   "observacion": "Subórdenes del suelo (mayor detalle que los órdenes); fusionado dentro de Tipos de suelo (1.3.23). Capa de apoyo",
    "sintesis": false
   },
   {
@@ -1894,12 +1894,26 @@
    "atlas": "uso_cultivos",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Áreas de cultivo del cantón; complementa el uso actual de la tierra y la lectura edáfica. Capa de apoyo",
+   "observacion": "Áreas de cultivo del cantón; complementa el uso actual de la tierra y la lectura edáfica. Capa de apoyo. 2026-12-02: la Matriz de entregables la traslada conceptualmente al diagnóstico productivo; se deja acá mientras ese bloque se define.",
+   "sintesis": false
+  },
+  {
+   "codigo": "1.3.23",
+   "nombre": "Tipos de suelo (zonificación edafológica)",
+   "bloque": "1",
+   "componente": "1.3",
+   "correlativo": "23",
+   "etapa": 3,
+   "resuelve": "atlas",
+   "atlas": "eda_tipos_suelo",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Suborden del suelo (39 categorías, MAG/INTA-ITCR 2015) con su orden taxonómico como atributo visible en cada etiqueta. Fusión de Órdenes y Subórdenes. Capa de apoyo",
    "sintesis": false
   },
   {
    "codigo": "M1.3.90",
-   "nombre": "IFA Edafoaptitud",
+   "nombre": "IFA de Aspectos Edafológicos",
    "bloque": "1",
    "componente": "1.3",
    "correlativo": "90",
