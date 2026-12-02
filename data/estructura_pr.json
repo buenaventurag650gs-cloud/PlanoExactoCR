@@ -2029,6 +2029,20 @@
    "sintesis": false
   },
   {
+   "codigo": "1.5.04",
+   "nombre": "Uso antrópico (capa combinada)",
+   "bloque": "1",
+   "componente": "1.5",
+   "correlativo": "04",
+   "etapa": 3,
+   "resuelve": "atlas",
+   "atlas": "ant_uso_antropico",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Capa IFA que combina uso del suelo y restricciones antrópicas; insumo de apoyo para Uso actual de la tierra (M1.3.01) y Sobreuso ambiental actual (M1.5.01). Capa de apoyo",
+   "sintesis": false
+  },
+  {
    "codigo": "M1.6.01",
    "nombre": "Uso actual del suelo",
    "bloque": "1",
@@ -2053,7 +2067,7 @@
    "atlas": "patrimonio_arqueologico",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Sitios del MNCR con área de influencia de 500 m. Sitios arqueológicos, históricos, científicos y culturales",
+   "observacion": "Sitios del MNCR con área de influencia de 500 m. Sitios arqueológicos, históricos, científicos y culturales. 2026-12-02: la Matriz de entregables lo conserva, mostrado además como condicionante (insumo de M1.9.02 Condicionantes ambientales): los sitios con su área de influencia de 500 m restringen el uso del suelo alrededor.",
    "sintesis": false
   },
   {
@@ -2064,10 +2078,10 @@
    "correlativo": "03",
    "etapa": 3,
    "resuelve": "atlas",
-   "atlas": "ant_vialidad",
+   "atlas": "base_vial",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Red vial nacional y cantonal, jerarquía y conectividad.",
+   "observacion": "Fusionada con la cartografía base (M0.0.05 Infraestructura vial, vías férreas y puentes) desde el 2026-12-02; esa lámina ya traía los mismos insumos. Retirada como lámina independiente",
    "sintesis": false
   },
   {
@@ -2085,22 +2099,8 @@
    "sintesis": false
   },
   {
-   "codigo": "1.6.20",
-   "nombre": "Uso antrópico (capa combinada)",
-   "bloque": "1",
-   "componente": "1.6",
-   "correlativo": "20",
-   "etapa": 3,
-   "resuelve": "atlas",
-   "atlas": "ant_uso_antropico",
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Capa IFA que combina uso del suelo y restricciones antrópicas; borrador del que se deriva M1.6.01. Capa de apoyo",
-   "sintesis": false
-  },
-  {
    "codigo": "M1.6.90",
-   "nombre": "IFA Antropoaptitud",
+   "nombre": "IFA Antropoaptitud (retirada como lámina independiente)",
    "bloque": "1",
    "componente": "1.6",
    "correlativo": "90",
@@ -2109,7 +2109,7 @@
    "atlas": "ant_integrado",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Síntesis del componente",
+   "observacion": "Síntesis del componente. Retirada como lámina independiente desde el 2026-12-02; se deja en el catálogo solo por compatibilidad con selecciones anteriores.",
    "sintesis": true
   },
   {
@@ -2333,7 +2333,7 @@
    "atlas": null,
    "guia_invu": true,
    "condicion": null,
-   "observacion": "",
+   "observacion": "Ya estaba pendiente para el equipo; confirmado por la Matriz de entregables del 2026-12-02 (la pedía como 'Nuevo: Incorporar').",
    "sintesis": false
   },
   {
@@ -2431,7 +2431,7 @@
    "atlas": null,
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Alimenta el Reglamento de Renovación Urbana",
+   "observacion": "Alimenta el Reglamento de Renovación Urbana. Ya cubría lo que la Matriz de entregables del 2026-12-02 pedía como 'Nuevo: Áreas de renovación urbana — Incorporar'.",
    "sintesis": false
   },
   {
@@ -2445,7 +2445,7 @@
    "atlas": "servicios",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales), fusionada dentro de Servicios públicos (M2.2.08-M2.2.10). Capa de apoyo",
+   "observacion": "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales), fusionada dentro de Servicios públicos (M2.2.08-M2.2.10) y de Facilidades comunales (M2.1.05). Capa de apoyo",
    "sintesis": false
   },
   {

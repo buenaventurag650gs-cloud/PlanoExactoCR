@@ -316,7 +316,7 @@
           "nombre": "IFA Uso antrópico",
           "estado": "parcial",
           "faltante": "Cobertura MAF2020: el servidor de SINIA que la publicaba se retiró.",
-          "descripcion": "Uso del suelo según qué tan intervenido está (urbano, cultivos, cobertura MAF), con las áreas protegidas y el patrimonio como restricción encima.",
+          "descripcion": "Uso del suelo según qué tan intervenido está (urbano, cultivos, cobertura MAF), con las áreas protegidas y el patrimonio como restricción encima. 2026-12-02: según la Matriz de entregables, se reclasifica como insumo de Uso actual de la tierra (M1.3.01) y Sobreuso ambiental actual (M1.5.01, pendiente de armar), en vez de capa de apoyo exclusiva de Antropoaptitud.",
           "insumos": [
             "Uso urbano 1:5mil",
             "Cultivos 1:5mil",
@@ -350,9 +350,9 @@
         {
           "numero": "4.4",
           "id": "ant_vialidad",
-          "nombre": "IFA Accesibilidad vial",
+          "nombre": "IFA Accesibilidad vial (fusionado en M0.0.05 Red vial)",
           "estado": "disponible",
-          "descripcion": "Distancia a la red vial existente, por anillos (100 m, 300 m, 1 km). Lo ya servido por una vía está intervenido y es menos frágil.",
+          "descripcion": "Distancia a la red vial existente, por anillos (100 m, 300 m, 1 km). Lo ya servido por una vía está intervenido y es menos frágil. 2026-12-02: según la Matriz de entregables, se fusiona con la cartografía base (M0.0.05 Red vial) — ya traía los mismos insumos. Se deja acá solo por compatibilidad con selecciones anteriores.",
           "insumos": [
             "Red vial cantonal",
             "Red vial nacional (MOPT)"
@@ -370,11 +370,12 @@
         {
           "numero": "4.6",
           "id": "ant_integrado",
-          "nombre": "IFA Antropoaptitud integrado",
+          "nombre": "IFA Antropoaptitud integrado (retirado como lámina independiente)",
           "estado": "parcial",
           "faltante": "falta el paisajismo (4.3, pendiente del todo) y que 4.1 cierre su cobertura forestal",
-          "descripcion": "Integración de los sub-mapas de antropoaptitud disponibles.",
-          "insumos": []
+          "descripcion": "Integración de los sub-mapas de antropoaptitud disponibles. 2026-12-02: la Matriz de entregables cartográficos lo retira como lámina independiente — ya no se ofrece para ver/exportar aparte, se deja solo por compatibilidad interna.",
+          "insumos": [],
+          "solo_pdf": true
         },
         {
           "numero": "4.7",

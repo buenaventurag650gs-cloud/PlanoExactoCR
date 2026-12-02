@@ -765,6 +765,11 @@ MAPAS = [
     # M0.0.09/M2.5.01) o, Ocupación futura, como tarea del equipo sin código numerado
     # todavía. 2026-12-02: corre de M1.4 a M1.6 (Matriz de entregables, confirmado con el
     # usuario) para dejarle el puesto a Cambio climático (M1.4) y Sobreuso/PRAI (M1.5).
+    # 2026-12-02 (segunda entrega de la matriz, Bloque M2 Diagnóstico): se desarma el
+    # componente. M1.6.90 (síntesis) se retira como lámina independiente — ya no hace
+    # falta, porque M1.6.02, M1.6.03 y 1.6.20 se redistribuyen hacia el Diagnóstico y la
+    # cartografía base. M1.6.01 "Uso actual del suelo" no viene en esta entrega de la
+    # matriz, así que se deja como estaba (sin insumo propio todavía).
     ("M1.6.01", "Uso actual del suelo", 3, "atlas", None, False, None,
      "Residencial, comercial, industrial, mixto, agrícola, agroindustrial y usos "
      "especiales. Por definir si se arma de cero o se deriva del IFA de uso antrópico "
@@ -772,21 +777,39 @@ MAPAS = [
     ("M1.6.02", "Patrimonio arqueológico e histórico", 3, "atlas", "patrimonio_arqueologico",
      False, None,
      "Sitios del MNCR con área de influencia de 500 m. Sitios arqueológicos, "
-     "históricos, científicos y culturales"),
-    ("M1.6.03", "Infraestructura vial", 3, "atlas", "ant_vialidad",
-     False, None, "Red vial nacional y cantonal, jerarquía y conectividad."),
+     "históricos, científicos y culturales. 2026-12-02: la Matriz de entregables lo "
+     "conserva, mostrado además como condicionante (insumo de M1.9.02 Condicionantes "
+     "ambientales): los sitios con su área de influencia de 500 m restringen el uso del "
+     "suelo alrededor."),
+    # 2026-12-02: según la Matriz de entregables, se fusiona con la cartografía base — la
+    # Red vial de M0.0.05 ya trae exactamente los mismos insumos (Red vial cantonal y
+    # nacional MOPT), así que no hay nada nuevo que agregar allá; este código se retira
+    # como lámina independiente y queda apuntando al mismo atlas_id de M0.0.05.
+    ("M1.6.03", "Infraestructura vial", 3, "atlas", "base_vial",
+     False, None, "Fusionada con la cartografía base (M0.0.05 Infraestructura vial, vías "
+     "férreas y puentes) desde el 2026-12-02; esa lámina ya traía los mismos insumos. "
+     "Retirada como lámina independiente"),
     ("M1.6.04", "Paisaje y presión", 3, "atlas", "ant_paisajismo",
      False, None,
      "Requiere cuencas visuales desde miradores. Unidades paisajísticas y "
      "valoración del potencial paisajístico."),
-    # Capa de apoyo: el IFA de uso antrópico combinado (uso + restricciones), ya armado. Es
-    # el borrador del que se derivaría M1.6.01 "Uso actual del suelo"; se deja disponible como
-    # apoyo mientras M1.6.01 se consolida. Sin código M.
-    ("1.6.20", "Uso antrópico (capa combinada)", 3, "atlas", "ant_uso_antropico", False, None,
-     "Capa IFA que combina uso del suelo y restricciones antrópicas; borrador del que se "
-     "deriva M1.6.01. Capa de apoyo"),
-    ("M1.6.90", "IFA Antropoaptitud", 3, "atlas", "ant_integrado",
-     False, None, "Síntesis del componente"),
+    # 2026-12-02: según la Matriz de entregables, se reclasifica como insumo de "uso
+    # actual / sobreuso" en vez de capa de apoyo de Antropoaptitud — complementa tanto
+    # M1.3.01 (Uso actual de la tierra) como M1.5.01 (Sobreuso ambiental actual, pendiente
+    # de armar), con la mirada antrópica (uso + restricciones) que esas dos capas no traen
+    # todavía. Se mueve de "1.6.20" a este código, cerca de Sobreuso.
+    ("1.5.04", "Uso antrópico (capa combinada)", 3, "atlas", "ant_uso_antropico", False, None,
+     "Capa IFA que combina uso del suelo y restricciones antrópicas; insumo de apoyo para "
+     "Uso actual de la tierra (M1.3.01) y Sobreuso ambiental actual (M1.5.01). Capa de "
+     "apoyo"),
+    # 2026-12-02: según la Matriz de entregables, se retira como lámina independiente — ya
+    # no hace falta como síntesis propia de Antropoaptitud, porque sus factores se
+    # redistribuyeron (M1.6.02 a condicionantes, M1.6.03 a cartografía base, 1.6.20/1.5.04
+    # a uso actual/sobreuso). Se deja documentada solo por compatibilidad.
+    ("M1.6.90", "IFA Antropoaptitud (retirada como lámina independiente)", 3, "atlas",
+     "ant_integrado", False, None,
+     "Síntesis del componente. Retirada como lámina independiente desde el 2026-12-02; "
+     "se deja en el catálogo solo por compatibilidad con selecciones anteriores."),
 
     # ---- Bloque 1 · Síntesis ambiental
     ("M1.9.01", "IFA Integrado", 3, "atlas", "ifa_integrado",
@@ -836,7 +859,8 @@ MAPAS = [
      False, None, "El transecto T0-T6 del calibrador es justamente esta lectura"),
     ("M2.2.04", "Espacio público y áreas verdes", 4, "equipo", None, False, None, ""),
     ("M2.2.05", "Espacios públicos para comercio al aire libre", 4, "equipo", None,
-     True, None, ""),
+     True, None, "Ya estaba pendiente para el equipo; confirmado por la Matriz de "
+     "entregables del 2026-12-02 (la pedía como 'Nuevo: Incorporar')."),
     ("M2.2.06", "Circulación y transporte", 4, "atlas", "circulacion_transporte",
      True, None,
      "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS "
@@ -860,15 +884,20 @@ MAPAS = [
      "unificado con M2.2.08 y M2.2.09."),
     ("M2.2.11", "Patrimonio urbano", 4, "equipo", None, False, None, ""),
     ("M2.2.12", "Áreas con potencial de renovación urbana", 4, "calibrador", None,
-     True, None, "Alimenta el Reglamento de Renovación Urbana"),
+     True, None, "Alimenta el Reglamento de Renovación Urbana. Ya cubría lo que la Matriz "
+     "de entregables del 2026-12-02 pedía como 'Nuevo: Áreas de renovación urbana — "
+     "Incorporar'."),
     # Capa de apoyo de infraestructura: sedes de salud (puntos). 2026-12-02: se fusiona como
     # insumo dentro de "servicios" (M2.2.08 Servicios públicos), igual que los biotopos
     # sensibles se fusionaron en M1.2.02 — se apunta este código al mismo atlas_id para que
     # el índice maestro lleve a la lámina ya unificada, en vez de a una lámina aparte solo con
-    # los puntos de salud. Complementa también las facilidades comunales (M2.1.05).
+    # los puntos de salud. La Matriz de entregables (2026-12-02) pide además fusionarla con
+    # Facilidades comunales "si procede": ya estaba — soc_poblacion (M2.1.05) ya trae "Sedes
+    # de salud" entre sus insumos desde antes, así que queda fusionada en ambos destinos.
     ("2.2.20", "Sedes de salud", 4, "atlas", "servicios", False, None,
      "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales), fusionada "
-     "dentro de Servicios públicos (M2.2.08-M2.2.10). Capa de apoyo"),
+     "dentro de Servicios públicos (M2.2.08-M2.2.10) y de Facilidades comunales (M2.1.05). "
+     "Capa de apoyo"),
     ("M2.2.90", "Resultados del eje físico-espacial", 4, "equipo", None,
      False, None, "Síntesis del componente"),
 
