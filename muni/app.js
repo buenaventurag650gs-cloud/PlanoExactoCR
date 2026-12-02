@@ -2293,6 +2293,29 @@
             cabecera = { nombre: (featCab.properties || {})['DISTRITO'] || canton,
                          centro: turf.centroid(featCab).geometry.coordinates, caja: cajaMerc([featCab]) };
           } catch (e) { cabecera = null; }
+          // El centroide GEOMÉTRICO del distrito (arriba) es el centro de su forma, no el
+          // centro de su gente: en un distrito alargado o con una cola rural, el centroide
+          // cae fácilmente fuera del casco urbano, lejos de la plaza/municipalidad. Para que
+          // el recuadro de detalle realmente enfoque la parte más densa, se busca el polígono
+          // de mancha urbana más grande que caiga dentro del distrito cabecera y se usa SU
+          // centro (y su caja, para encuadrar justo ese polígono, no el distrito completo).
+          try {
+            const fcUrbano = await obtenerDatos('Uso urbano 1:5mil');
+            const propios = (fcUrbano && fcUrbano.features || []).filter((f) => {
+              try { return turf.booleanIntersects(f, featCab); } catch (e) { return false; }
+            });
+            if (propios.length) {
+              const mayor = propios.reduce((a, b) => {
+                let aa = 0, ab = 0;
+                try { aa = turf.area(a); } catch (e) { aa = 0; }
+                try { ab = turf.area(b); } catch (e) { ab = 0; }
+                return ab > aa ? b : a;
+              });
+              const centroUrbano = turf.centroid(mayor).geometry.coordinates;
+              cabecera = { nombre: cabecera ? cabecera.nombre : ((featCab.properties || {})['DISTRITO'] || canton),
+                           centro: centroUrbano, caja: cajaMerc([mayor]) };
+            }
+          } catch (e) { /* si falla, se queda con el centroide del distrito de arriba */ }
         }
         if (datosInec && datosInec.registros) {
           const propios = datosInec.registros.filter((r) => r.nivel === 'distrito' && r.canton === canton);
@@ -2318,12 +2341,15 @@
 
     // 0) Portada/índice del atlas (solo si es el atlas completo, no una lámina suelta ni ad hoc).
     if (!soloEstos && !mapasAdHoc) {
-      const indiceHTML = (() => {
+      // Un arreglo de filas (no un solo string largo) para poder repartirlas en columnas
+      // cuando la hoja va acostada (ver más abajo): acostada da mucho ancho pero poca
+      // altura, así que un índice de ~100 filas en una sola columna no cabe y se corta.
+      const filasIndiceArr = (() => {
         // El índice tiene que seguir el MISMO orden que las láminas de verdad (ids, ya
         // reordenado arriba para que el atlas abra con 0.0 · Mapa Base / M0.0.xx según el
         // índice maestro) y no el orden crudo del catálogo interno (mapas_oficiales.json),
         // que agrupa por factor IFA y antes dejaba el Bloque 0 fuera del orden de salida.
-        let filas = '';
+        const filas = [];
         let num = 0;
         let grupoActual = null;
         ids.forEach((id) => {
@@ -2332,7 +2358,7 @@
           const grupo = grupoIndice(m);
           if (grupo.clave !== grupoActual) {
             grupoActual = grupo.clave;
-            filas += `<tr class="idx-grupo"><td colspan="3">${esc(grupo.icono)} ${esc(grupo.etiqueta)}</td></tr>`;
+            filas.push(`<tr class="idx-grupo"><td colspan="3">${esc(grupo.icono)} ${esc(grupo.etiqueta)}</td></tr>`);
           }
           num++;
           // Código oficial (M...) si lo tiene; si no, el número de apoyo (1.1.07...) en gris.
@@ -2340,10 +2366,11 @@
           const codAp = codOf ? '' : codigoApoyo(m);
           const celdaCod = codOf ? esc(codOf)
             : codAp ? `<span class="idx-apoyo">${esc(codAp)}</span>` : '';
-          filas += `<tr><td class="idx-num">${num}</td><td class="idx-cod">${celdaCod}</td><td>${esc(nombreMapa(m))}</td></tr>`;
+          filas.push(`<tr><td class="idx-num">${num}</td><td class="idx-cod">${celdaCod}</td><td>${esc(nombreMapa(m))}</td></tr>`);
         });
         return filas;
       })();
+      const indiceHTML = filasIndiceArr.join('');
       const portada = document.createElement('div');
       portada.className = 'lamina';
       // Nombre de archivo de la portada dentro del .zip exportado: "00 " la deja primera al
@@ -2353,11 +2380,29 @@
       // esta impresión use una hoja más corta que la nominal porque el cantón es alargado
       // (ver papelActual) — si no, el índice hereda ese recorte y las últimas filas no caben.
       portada.style.setProperty('--ph', papel.hNom + 'mm');
-      // Con muchas láminas (atlas completo, ~60 mapas) el índice igual puede quedar muy
-      // apretado incluso a la altura nominal: se reduce un poco la letra por fila de más
-      // allá de 40, hasta un 78 % como piso, para que todo el índice quepa en una sola hoja.
-      const filasIndice = indiceHTML.split('<tr').length - 1;
-      const escalaIndice = filasIndice > 40 ? Math.max(0.78, 1 - (filasIndice - 40) * 0.008) : 1;
+      // Acostada (horizontal) da mucho ancho pero poca altura (el alto nominal es el lado
+      // CORTO del papel): un índice de ~100 filas en una sola columna, por angosta que se
+      // haga la letra, no cabe ahí y las últimas filas quedan cortadas. Por eso en horizontal
+      // el índice se reparte en 2 columnas lado a lado (mismo ancho total, la mitad de alto
+      // cada una); en vertical sigue siendo una sola columna, como antes.
+      const columnas = papel.vertical ? 1 : (filasIndiceArr.length > 15 ? 2 : 1);
+      const porColumna = Math.ceil(filasIndiceArr.length / columnas);
+      const tablasIndice = [];
+      for (let c = 0; c < columnas; c++) {
+        tablasIndice.push(filasIndiceArr.slice(c * porColumna, (c + 1) * porColumna).join(''));
+      }
+      // Con muchas láminas (atlas completo, ~60-100 mapas) el índice igual puede quedar muy
+      // apretado incluso a la altura nominal: se reduce un poco la letra por fila de más allá
+      // de 40 POR COLUMNA, hasta un 78 % como piso, para que todo el índice quepa en una hoja.
+      const escalaIndice = porColumna > 40 ? Math.max(0.78, 1 - (porColumna - 40) * 0.008) : 1;
+      const tablaHTML = (filas) => `
+            <table class="portada-indice" style="font-size:calc(${escalaIndice} * 2.2mm * var(--k))">
+              <thead><tr><th>#</th><th>Código</th><th>Mapa</th></tr></thead>
+              <tbody>${filas}</tbody>
+            </table>`;
+      const indiceBloque = columnas > 1
+        ? `<div class="portada-indice-cols">${tablasIndice.map(tablaHTML).join('')}</div>`
+        : tablaHTML(tablasIndice[0] || '');
       portada.innerHTML = `
         <div class="lam-hoja lam-portada">
           <div class="portada-contenido">
@@ -2373,10 +2418,7 @@
               ${profesional ? `<div>Profesional responsable: <b>${esc(profesional)}</b></div>` : ''}
               <div>${esc(mesAnio)}</div>
             </div>
-            <table class="portada-indice" style="font-size:calc(${escalaIndice} * 2.2mm * var(--k))">
-              <thead><tr><th>#</th><th>Código</th><th>Mapa</th></tr></thead>
-              <tbody>${indiceHTML}</tbody>
-            </table>
+            ${indiceBloque}
             <div class="portada-pie">
               ${esc(muni)} · Sistema CRSIRGAS / CRTM05 (EPSG:5367)<br>
               Generado con PlanoExactoCR · atlas.planoexactocr.com
@@ -2704,7 +2746,11 @@
       // tiene que leerse al 100% de su propia fuerza, no lavado por debajo de un blanco. Lo
       // que antes hacía ese velo —separar visualmente el cantón de los vecinos— lo hace acá
       // el velo de "afuera" (más abajo), subido de opacidad para este mapa en particular.
-      const veloDentro = !relieve || esCatastro || esPendientes ? '' : esCurvas
+      // Localización (M0.0.01) es al revés que el resto: es un mapa para UBICAR el cantón
+      // dentro del país, así que el área de estudio tiene que verse nítida (imagen satelital
+      // a toda su fuerza) y lo que hay que atenuar es el RESTO del territorio, no el cantón.
+      // Por eso no lleva velo de adentro (va de afuera, ver "mascara" más abajo).
+      const veloDentro = !relieve || esCatastro || esPendientes || esLocalizacion ? '' : esCurvas
         ? `<path d="${dCanton}" fill="#ffffff" fill-opacity="0.08" fill-rule="nonzero"/>`
         : `<path d="${dCanton}" fill="#ffffff" fill-opacity="0.55" fill-rule="nonzero"/>`;
       const marco = `M0 0L${UV} 0L${UV} ${H.toFixed(2)}L0 ${H.toFixed(2)}Z`;
@@ -2781,13 +2827,39 @@
       // Catastro no lleva velo de adentro (ver veloDentro arriba), así que el velo de
       // "afuera" sube de 0.33 a 0.55: un poco más opaco, para que siga quedando claro dónde
       // termina el cantón aunque ya no haya un lavado blanco adentro que marque esa frontera.
-      const opacidadFuera = (esCatastro || esPendientes) ? 0.55 : (relieve ? 0.33 : 1);
+      // En Localización el velo de "afuera" es blanco (no gris) y bastante más opaco: es ESE
+      // lavado blanco transparente el que marca "esto no es el área de estudio", sobre el
+      // resto del país — nunca sobre el cantón, que se deja ver a toda su nitidez satelital.
+      const opacidadFuera = esLocalizacion ? 0.7 : (esCatastro || esPendientes) ? 0.55 : (relieve ? 0.33 : 1);
+      const colorFuera = esLocalizacion ? '#ffffff' : (relieve ? '#8d8d8d' : '#ececec');
       const mascara = `<mask id="mfuera-${i}">` +
         tierraPaths.map((d) => `<path d="${d}" fill="white" fill-rule="nonzero"/>`).join('') +
         `<path d="${dCanton}" fill="black" fill-rule="nonzero"/>` +
         `</mask>` +
-        `<rect width="${UV}" height="${H.toFixed(2)}" fill="${relieve ? '#8d8d8d' : '#ececec'}" ` +
+        `<rect width="${UV}" height="${H.toFixed(2)}" fill="${colorFuera}" ` +
         `fill-opacity="${opacidadFuera}" mask="url(#mfuera-${i})"/>`;
+      // El mar, cuando se ve, siempre lleva su nombre (Océano Pacífico al oeste, Mar Caribe
+      // al este) — no solo el azul sin rotular. Se detecta mirando si el borde izquierdo o
+      // derecho del recuadro del mapa (a la latitud media) cae en tierra o en mar (paisTierra
+      // viene de data/pais.geojson, el mismo contorno que ya decide tierra/mar arriba). La
+      // "x" de bb es longitud directa (ver mercator(): no se transforma el eje X), así que no
+      // hace falta destransformar nada para la comprobación.
+      let etiquetasMar = '';
+      if (paisTierra) {
+        let marIzq = false, marDer = false;
+        try { marIzq = !turf.booleanPointInPolygon(turf.point([bb[0], latMedia]), paisTierra); } catch (e) { /* sin dato: no se rotula */ }
+        try { marDer = !turf.booleanPointInPolygon(turf.point([bb[2], latMedia]), paisTierra); } catch (e) { /* sin dato: no se rotula */ }
+        const eMar = `font-family:'Libre Baskerville',serif; font-style:italic; fill:#6a8aa0; ` +
+                     `font-size:${(UV / 42).toFixed(1)}px; letter-spacing:0.04em;`;
+        if (marIzq) {
+          etiquetasMar += `<text x="${(UV * 0.035).toFixed(1)}" y="${(H * 0.5).toFixed(1)}" ` +
+            `style="${eMar}" text-anchor="start">Océano Pacífico</text>`;
+        }
+        if (marDer) {
+          etiquetasMar += `<text x="${(UV * 0.965).toFixed(1)}" y="${(H * 0.5).toFixed(1)}" ` +
+            `style="${eMar}" text-anchor="end">Mar Caribe</text>`;
+        }
+      }
       // Las capas se recortan al cantón: el área de planificación es la que se analiza, y
       // dejar que las vías o los distritos sigan de largo por fuera confunde la lectura.
       // El contexto (mancha urbana + vialidad base) usa el MISMO recorte y va en su propio
@@ -2813,7 +2885,7 @@
       const svg = `<svg class="lam-svg" viewBox="0 0 ${UV} ${H.toFixed(2)}" preserveAspectRatio="none" ` +
                   `xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ` +
                   `shape-rendering="geometricPrecision">` +
-                  fondoGris + fondoMar + tierraBase + paisesVecinosFill + fondoRecortado + veloDentro + clipCanton + contextoRecortado + capasRecortadas + mascara + svgVecinos +
+                  fondoGris + fondoMar + tierraBase + paisesVecinosFill + fondoRecortado + veloDentro + clipCanton + contextoRecortado + capasRecortadas + mascara + etiquetasMar + svgVecinos +
                   grilla.lineas + limite + '</svg>';
 
       // Rótulos de los cantones vecinos, como HTML (así la letra no se deforma).
@@ -2914,6 +2986,13 @@
       // del mapa re-dibujadas a esa escala. Antes solo mostraba el borde del cantón y un punto;
       // ahora re-proyecta cada capa ya descargada (capasFC) con la proyección del zoom.
       const zoomEl = $(`zoom-${i}`);
+      // Localización (M0.0.01) ya ES un mapa de ubicación a escala país/región: un recuadro
+      // de zoom a la cabecera ahí no aporta (y compite con el propio propósito del mapa, que
+      // es mostrar dónde queda el cantón, no acercarse a su centro poblado). El resto de
+      // láminas sí lo lleva.
+      if (esLocalizacion) {
+        if (zoomEl) zoomEl.remove();
+      } else {
       // La cabecera ya se calculó arriba (una vez por lámina). Si no se pudo, cae a la zona
       // más poblada.
       const cabeceraZoom = cabecera ||
@@ -2977,6 +3056,7 @@
           svgZ + `<div class="lam-zoom-pie">detalle ~${multiplo}×</div>`;
       } else if (zoomEl) {
         zoomEl.remove();
+      }
       }
       // Los rótulos de la grilla van por fuera del marco, en una capa calcada sobre él.
       if (zona) zona.insertAdjacentHTML('beforeend', `<div class="lam-rej">${grilla.rotulos}</div>`);

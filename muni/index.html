@@ -466,6 +466,11 @@
                     margin:0 0 calc(4mm * var(--k)); }
   .portada-meta { font-size:calc(2.6mm * var(--k)); color:#555; margin-bottom:calc(5mm * var(--k)); }
   .portada-meta div { margin-bottom:calc(0.6mm * var(--k)); }
+  /* Hoja acostada: el índice se reparte en 2 columnas lado a lado (ver app.js), cada una
+     con su propio ancho fijo, para que la mitad de filas quepa en la mitad de alto. */
+  .portada-indice-cols { display:flex; gap:calc(4mm * var(--k)); width:100%;
+                          margin:0 auto calc(4mm * var(--k)); align-items:flex-start; }
+  .portada-indice-cols .portada-indice { margin:0; flex:1 1 0; }
   .portada-indice { width:100%; border-collapse:collapse; font-size:calc(2.2mm * var(--k));
                     text-align:left; margin:0 auto calc(4mm * var(--k)); }
   .portada-indice th { border-bottom:calc(0.4mm * var(--k)) solid #111; padding:calc(0.6mm * var(--k)) calc(1mm * var(--k));
