@@ -327,7 +327,8 @@
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "de aquí se calcula la pendiente del terreno; capa nacional, se recorta al cantón; copyright/científico; alternativa: DEM descargable del IGN (ver FUENTES_SNIT.md)"
+          "nota": "de aquí se calcula la pendiente del terreno; capa nacional, se recorta al cantón; copyright/científico; alternativa: DEM descargable del IGN (ver FUENTES_SNIT.md)",
+          "simplificar": 8e-05
         },
         {
           "nombre": "Geología",

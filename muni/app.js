@@ -593,6 +593,21 @@
         if (esArchivoPorCanton(c, archivo)) {
           fc = await completarConNacional(c, archivo, fc);
         }
+        // Simplificación de geometría (p. ej. curvas de nivel cada 10 m: cubren TODO el
+        // relieve del cantón, con tramos de miles de vértices). Sin esto el <path> que arma
+        // cada lámina puede quedar tan pesado que el navegador tarda muchísimo en pintarlo o,
+        // en cantones grandes y montañosos, directamente no lo termina a tiempo para la
+        // exportación — se ve el resto del mapa pero esa capa sale en blanco. "simplificar" en
+        // capas.json es una tolerancia en grados (°), no en metros: ~0.00008° ≈ 9 m, que para
+        // un trazo con 10 m de equidistancia no se nota a escala de lámina impresa.
+        if (fc && c.simplificar && fc.features && fc.features.length) {
+          fc = Object.assign({}, fc, {
+            features: fc.features.map((f) => {
+              try { return turf.simplify(f, { tolerance: c.simplificar, highQuality: false, mutate: false }); }
+              catch (e) { return f; }
+            })
+          });
+        }
         // Buffer (área de influencia) alrededor de cada feature, en metros. P. ej. los sitios
         // arqueológicos (punto) se dibujan con un área de 500 m para el mapa de patrimonio. Se
         // hace después de recortar al cantón, sobre los pocos features que quedan.
@@ -2504,6 +2519,12 @@
       const zona = $(`zona-${i}`);
       if (!wrap) continue;
 
+      // Toda la lámina va en try/catch: si algo puntual de ESTE mapa falla (una capa rara,
+      // un recuadro de zoom sin cabecera, lo que sea), se avisa en consola y se sigue con la
+      // siguiente lámina — antes, un error acá podía dejar sin armar TODO el resto del atlas
+      // (las láminas que venían después en el mismo export).
+      try {
+
       /* Tamaño impreso del recuadro del mapa, en milímetros. La proporción entre el recuadro
          y la hoja es la misma en píxeles que en milímetros, así que basta una regla de tres
          contra el ancho de la hoja (que sí se conoce en mm). Si el navegador todavía no midió
@@ -2621,6 +2642,12 @@
           prog.porcentaje(pct);
           await new Promise(r => setTimeout(r, 20));
         }
+        // Todo lo que sigue va en try/catch: una capa puntual que falle (dato enorme como las
+        // curvas de nivel, una geometría rara, lo que sea) no debe tumbar el resto de la
+        // lámina — ni las demás capas, ni el contorno del cantón ni la cuadrícula, que se
+        // arman después y no dependen de esto. Antes, un error acá simplemente dejaba la
+        // lámina entera en blanco sin aviso.
+        try {
         // Pendientes (M1.3): no es una geometría que bajar, es un ráster que se calcula al
         // vuelo desde el modelo de elevación (igual que ya se hacía en el visor en pantalla,
         // vía L.imageOverlay) y que acá hay que incrustar como <image> en la lámina, igual
@@ -2695,6 +2722,11 @@
           }
           const f = (capaPorNombre[nombre] || {}).fuente;
           if (f) fuentes.add(String(f).trim().replace(/\.$/, ''));
+        }
+        } catch (e) {
+          // Se avisa en consola (para poder depurar) y se sigue con la siguiente capa: el
+          // resto de la lámina (y su contorno de cantón) no se pierde por una sola que falle.
+          console.error(`[lámina] ${nombre}: fallo al dibujar —`, e);
         }
       }
       // Contexto transversal (mancha urbana + vialidad base) para los mapas que lo llevan.
@@ -2923,10 +2955,15 @@
         try {
           const fcNombres = await obtenerDatos('Red hídrica (nombres)');
           if (fcNombres && fcNombres.features) {
+            // Esta capa trae nombre de ríos Y de quebradas juntos. Con todas rotuladas el mapa
+            // se satura (un cantón puede tener decenas de quebradas con nombre, casi todas
+            // cortas); se deja solo el nombre si empieza con "Río/Rio" — las quebradas y lo
+            // demás (canales, lagunas, etc.) se dibujan igual, solo que sin rótulo.
+            const esRio = (nom) => /^r[ií]o\b/i.test((nom || '').trim());
             const delCanton = {
               type: 'FeatureCollection',
               features: fcNombres.features.filter((f) => {
-                if (!f.properties || !f.properties.nombre) return false;
+                if (!f.properties || !esRio(f.properties.nombre)) return false;
                 try { return turf.booleanIntersects(f, { type: 'Feature', geometry: geomCantonDibujo }); }
                 catch (e) { return true; }
               })
@@ -3074,7 +3111,29 @@
       // que el bbox puede traer de arrastre). Si el mapa no trae ninguna capa de ese tipo, el
       // bloque queda vacío (no ocupa espacio: el contenedor no tiene borde ni título propio).
       const tablaEl = $(`tabla-${i}`);
-      if (tablaEl) {
+      if (tablaEl && esDistritos && fcDistritos) {
+        // M0.0.02: tabla de área por distrito, en el orden OFICIAL (01, 02, 03...), que es el
+        // último par de dígitos de CÓDIGO_DTA (01 siempre la cabecera). El área sale de la
+        // geometría misma (turf.area, m² → km²): esta capa no trae un campo de área ya listo.
+        const metaCanton = normNom(canton);
+        const propios = (fcDistritos.features || []).filter((f) => {
+          const p = f.properties || {};
+          return p['CANTÓN'] == null || normNom(p['CANTÓN']) === metaCanton;
+        });
+        const filasDist = propios.map((f) => {
+          const p = f.properties || {};
+          const cod = Number(p['CÓDIGO_DTA']);
+          let areaKm2 = null;
+          try { areaKm2 = turf.area(f) / 1e6; } catch (e) { areaKm2 = null; }
+          return { numero: Number.isFinite(cod) ? cod % 100 : 999,
+                   nombre: p['DISTRITO'] || p.d || p.nombre || '', area: areaKm2 };
+        }).filter((r) => r.nombre).sort((a, b) => a.numero - b.numero);
+        tablaEl.innerHTML = filasDist.length ? '<table class="tabla-dist"><thead><tr>' +
+          '<th>#</th><th>Distrito</th><th class="num">Área (km²)</th></tr></thead><tbody>' +
+          filasDist.map((r) => `<tr><td>${String(r.numero).padStart(2, '0')}</td><td>${esc(r.nombre)}</td>` +
+            `<td class="num">${Number.isFinite(r.area) ? r.area.toLocaleString('es-CR', { maximumFractionDigits: 1 }) : 's. d.'}</td></tr>`
+          ).join('') + '</tbody></table>' : '';
+      } else if (tablaEl) {
         const capaTabla = capasFC.find(({ nombre }) => (capaPorNombre[nombre] || {}).calculada === 'distrital_inec');
         if (capaTabla) {
           const unidad = (capaPorNombre[capaTabla.nombre] || {}).unidad || '';
@@ -3118,6 +3177,9 @@
           `xmlns="http://www.w3.org/2000/svg"><path d="${dPais}" fill="#ededed" stroke="#c4c4c4" ` +
           `stroke-width="0.3" vector-effect="non-scaling-stroke"/><path d="${dSuaveDe(partesCanton.anillos, pxi, true, 1)}" ` +
           `fill="${eC.color}" stroke="${eC.color}" stroke-width="0.5" vector-effect="non-scaling-stroke"/></svg>`);
+      }
+      } catch (e) {
+        console.error(`[lámina] ${nombreMapa(m)} (${codigoOficial(m) || codigoApoyo(m) || m.id}): fallo al armar —`, e);
       }
     }
   }
