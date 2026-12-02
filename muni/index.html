@@ -242,13 +242,21 @@
   .est-nom { font-weight:600; }
   .est-desc { color:var(--muted); font-size:10.5px; margin-top:2px; max-width:46ch; }
   .est-falta { color:var(--warn); font-size:10.5px; margin-top:3px; }
-  .est-insumos { display:flex; flex-direction:column; gap:3px; min-width:230px; }
-  .est-ins { display:flex; align-items:center; gap:6px; font-size:11px; }
+  .est-insumos { display:flex; flex-direction:column; gap:3px; min-width:230px; max-width:100%; }
+  .est-ins { display:flex; align-items:center; gap:6px; font-size:11px; max-width:100%; }
   .est-ins .punto { flex:0 0 auto; width:7px; height:7px; border-radius:50%; }
   .est-ins .punto.ok { background:var(--ok); }
   .est-ins .punto.parcial { background:var(--warn); }
   .est-ins .punto.falta { background:#f85149; }
-  .est-ins .origen { color:var(--muted); font-size:10px; margin-left:auto; padding-left:8px; white-space:nowrap; }
+  /* 2026-12-02: el nombre de la capa y el origen ya no corren libres (white-space:nowrap
+     sin límite de ancho desarmaba la fila cuando alguno era largo — una cita de fuente
+     completa, un nombre de capa fusionada). Cada uno trunca con "…" dentro de su propio
+     espacio y se ve completo en el title al pasar el mouse; así la fila mantiene siempre
+     la misma forma, sin importar cuánto mida el texto real. */
+  .est-ins .est-ins-nom { flex:1 1 auto; min-width:40px; overflow:hidden; text-overflow:ellipsis;
+    white-space:nowrap; }
+  .est-ins .origen { color:var(--muted); font-size:10px; flex:0 1 auto; max-width:40%;
+    margin-left:auto; padding-left:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .est-ins .origen.propio { color:var(--accent); }
   .est-ins .icono-capa { flex:0 0 auto; display:inline-flex; align-items:center; }
   .est-ins .icono-capa .ic { width:14px; height:14px; display:block; }

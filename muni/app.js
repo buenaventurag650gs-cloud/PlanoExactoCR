@@ -3399,9 +3399,13 @@
         vistas.add(n);
         if (e.propio) cuenta.propias++; else if (e.nivel === 'ok') cuenta.nacionales++;
       }
+      // 2026-12-02: tanto el nombre de la capa como el "origen" (ahora que algunas fuentes
+      // son una cita completa, no solo "SNIT") pueden ser largos — con title+ellipsis en
+      // vez de dejarlos correr, la fila no se desarma ni le cambia la forma a la tabla.
       return `<div class="est-ins"><span class="punto ${e.nivel}"></span>` +
              `<span class="icono-capa">${iconoCapa(n)}</span>` +
-             `<span>${n}</span><span class="origen${e.propio ? ' propio' : ''}">${e.origen}</span></div>`;
+             `<span class="est-ins-nom" title="${esc(n)}">${n}</span>` +
+             `<span class="origen${e.propio ? ' propio' : ''}" title="${esc(e.origen)}">${e.origen}</span></div>`;
     }).join('') + '</div>';
   }
 
