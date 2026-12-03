@@ -93,6 +93,14 @@
     "nom": "Lote · Pavas",
     "descripcion": "10. Aprueba remate/NO APRUEBA/EV=19/11/2026 19:29",
     "fecha": "2026-11-20T09:27:52.17",
-    "detectado": "2026-12-02"
+    "detectado": "2026-12-03"
+  },
+  {
+    "ref": "2026193770",
+    "exp": "25-009012-1158-CJ",
+    "nom": "Finca agrícola · Santo Domingo",
+    "descripcion": "10. Aprueba remate/EV=23/11/2026 12:24",
+    "fecha": "2026-11-25T11:39:48.757",
+    "detectado": "2026-12-03"
   }
 ]
