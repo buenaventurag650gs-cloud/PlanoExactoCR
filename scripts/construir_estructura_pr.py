@@ -913,8 +913,10 @@ MAPAS = [
      True, None,
      "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público "
      "todavía). Corresponde a DAE-006 'Estudio Básico de Circulación y Transporte' "
-     "(Tabla 11, MAPRIOT); la Jerarquía vial (mapa de apoyo M2.2.00) queda como "
-     "detalle del mismo entregable. Renumerado desde M2.2.06 el 2026-12-05."),
+     "(Tabla 11, MAPRIOT). 2026-12-05: se retira 'Jerarquía vial (apoyo)' como mapa "
+     "aparte del índice — la clasificación funcional de la red vial ya se describía "
+     "como detalle de este mismo entregable; mantenerla como entrada propia solo "
+     "duplicaba el insumo. Renumerado desde M2.2.06 el 2026-12-05."),
     ("M2.2.05", "Servicios públicos", 4, "atlas", "servicios",
      True, None,
      "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con el "
@@ -952,9 +954,6 @@ MAPAS = [
      "El transecto T0-T6 del calibrador es justamente esta lectura. Contenido de "
      "DAE-003 ('estructura urbana'), pero no es en sí mismo uno de los 7 entregables "
      "con nombre propio: queda de apoyo de M2.2.01 (antes M2.2.03)."),
-    ("M2.2.00", "Jerarquía vial (apoyo)", 4, "atlas", "base_vial", False, None,
-     "Clasificación funcional de la red vial. Detalle de apoyo de M2.2.04 Circulación "
-     "y transporte (antes M2.2.07), mismo entregable DAE-006."),
     ("M2.2.00", "Servicios públicos: saneamiento y pluvial (apoyo)", 4, "atlas", "servicios",
      False, None,
      "Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial; "

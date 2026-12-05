@@ -2352,21 +2352,6 @@
   },
   {
    "codigo": "M2.2.00",
-   "nombre": "Jerarquía vial (apoyo)",
-   "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "00",
-   "etapa": 4,
-   "resuelve": "atlas",
-   "atlas": "base_vial",
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Clasificación funcional de la red vial. Detalle de apoyo de M2.2.04 Circulación y transporte (antes M2.2.07), mismo entregable DAE-006.",
-   "sintesis": false,
-   "apoyo": true
-  },
-  {
-   "codigo": "M2.2.00",
    "nombre": "Servicios públicos: saneamiento y pluvial (apoyo)",
    "bloque": "2",
    "componente": "2.2",
@@ -2481,7 +2466,7 @@
    "atlas": "circulacion_transporte",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público todavía). Corresponde a DAE-006 'Estudio Básico de Circulación y Transporte' (Tabla 11, MAPRIOT); la Jerarquía vial (mapa de apoyo M2.2.00) queda como detalle del mismo entregable. Renumerado desde M2.2.06 el 2026-12-05.",
+   "observacion": "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público todavía). Corresponde a DAE-006 'Estudio Básico de Circulación y Transporte' (Tabla 11, MAPRIOT). 2026-12-05: se retira 'Jerarquía vial (apoyo)' como mapa aparte del índice — la clasificación funcional de la red vial ya se describía como detalle de este mismo entregable; mantenerla como entrada propia solo duplicaba el insumo. Renumerado desde M2.2.06 el 2026-12-05.",
    "sintesis": false,
    "apoyo": false
   },
