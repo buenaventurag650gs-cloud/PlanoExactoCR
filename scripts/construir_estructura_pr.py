@@ -453,7 +453,11 @@ BLOQUES = [
 
 COMPONENTES = [
     ("0.0", "0", "Mapa Base"),
-    ("0.9", "0", "Síntesis del Mapa Base"),
+    # 2026-12-05: el mapa de síntesis (antes M0.9.01) se renumeró a M0.1.01 en algún punto
+    # anterior, pero este componente se quedó en "0.9" — como `componente` se deriva del
+    # propio código ("0.1"), ese mapa no calzaba con ningún componente de esta lista y
+    # quedaba invisible (ni en la pestaña Mapas ni en la Matriz PR). Corregido.
+    ("0.1", "0", "Síntesis del Mapa Base"),
     # 2026-12-02: renombrados según la Matriz de entregables cartográficos — Geoaptitud,
     # Bioaptitud y Edafoaptitud pasan a Geológico, Biológico y Edafológico. Antropoaptitud
     # (antes 1.4) corre a 1.6 para dejarle el puesto a los dos componentes nuevos que pide
