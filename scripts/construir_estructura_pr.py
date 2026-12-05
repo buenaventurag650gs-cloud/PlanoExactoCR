@@ -919,12 +919,19 @@ MAPAS = [
      "duplicaba el insumo. Renumerado desde M2.2.06 el 2026-12-05."),
     ("M2.2.05", "Servicios públicos", 4, "atlas", "servicios",
      True, None,
-     "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con el "
-     "detalle de apoyo (M2.2.00) de energía/telecomunicaciones. Sin fuente nacional "
-     "georreferenciada de alcantarillado sanitario ni pluvial todavía, así que este "
-     "mapa sale sin esa capa (2026-12-05: se retira 'Servicios públicos: saneamiento "
-     "y pluvial (apoyo)' como mapa aparte del índice — no había insumo propio que "
-     "mostrar, solo la ausencia documentada aquí mismo). Corresponde a DAE-007 "
+     "Agua potable (ASADAS, concesiones y tomas registradas), red y postes "
+     "eléctricos (ARESEP) con su cobertura, y radiobases de telecomunicaciones "
+     "(torres/antenas de los 4 operadores: Claro, ICE, Liberty, RACSA; tomadas del "
+     "visor propio de SUTEL, sig.sutel.go.cr, que no las publica como WFS ni "
+     "archivo descargable). Sin fuente nacional georreferenciada de alcantarillado "
+     "sanitario ni pluvial todavía, así que este mapa sale sin esa capa. 2026-12-05: "
+     "se retiran como mapas aparte del índice 'Servicios públicos: saneamiento y "
+     "pluvial (apoyo)' (no había insumo propio que mostrar, solo la ausencia "
+     "documentada aquí mismo) y 'Servicios públicos: energía y telecomunicaciones "
+     "(apoyo)' (ya descrito arriba) — cada capa (agua, energía, radiobases) sigue "
+     "con su propio color en simbologia.json, así que al fusionarlas en un solo "
+     "mapa no se pierde la diferenciación en la leyenda, solo se deja de duplicar "
+     "la entrada en el índice. Corresponde a DAE-007 "
      "'Informe de Servicios Públicos' (Tabla 11, MAPRIOT). Renumerado desde M2.2.08 "
      "el 2026-12-05."),
     ("M2.2.06", "Facilidades comunales", 4, "atlas", "soc_poblacion",
@@ -958,13 +965,6 @@ MAPAS = [
      "El transecto T0-T6 del calibrador es justamente esta lectura. Contenido de "
      "DAE-003 ('estructura urbana'), pero no es en sí mismo uno de los 7 entregables "
      "con nombre propio: queda de apoyo de M2.2.01 (antes M2.2.03)."),
-    ("M2.2.00", "Servicios públicos: energía y telecomunicaciones (apoyo)", 4, "atlas", "servicios",
-     False, None,
-     "Red y postes eléctricos (ARESEP) y su cobertura, más las radiobases de "
-     "telecomunicaciones (torres/antenas) de los 4 operadores (Claro, ICE, Liberty, "
-     "RACSA), tomadas del visor propio de SUTEL (sig.sutel.go.cr) — SUTEL no las "
-     "publica como WFS ni archivo descargable, solo dentro de su visor. Detalle de "
-     "apoyo del mismo entregable DAE-007 (antes M2.2.10)."),
     ("M2.2.00", "Patrimonio urbano (apoyo)", 4, "equipo", None, False, None,
      "Ningún DAE del eje físico-espacial lo pide con nombre propio: queda de apoyo "
      "(antes M2.2.11)."),
