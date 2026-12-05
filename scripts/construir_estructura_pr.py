@@ -1214,6 +1214,102 @@ REGLAMENTOS = [
 ]
 
 # --------------------------------------------------------------------------------------
+# Checklist de fuentes pendientes — datos que fortalecerían un mapa de apoyo pero que no
+# tienen geoservicio público: hay que pedirlos aparte, a una institución o a la propia
+# municipalidad. `tipo_fuente` separa las dos canastas porque se piden distinto: lo
+# institucional (CFIA, SINAC, ICT) casi siempre es un trámite o una descarga pública; lo
+# municipal exige un oficio, porque la municipalidad es la contraparte del propio plan
+# regulador (art. 15, Ley 4240), no un tercero al que hay que convencer.
+# `estado` se actualiza a mano conforme se va consiguiendo cada dato real: pendiente ->
+# solicitado -> disponible. Nace en "pendiente" para los once.
+# --------------------------------------------------------------------------------------
+# (id, nombre, fuente, tipo_fuente, fortalece, para_que_sirve, como_solicitarlo,
+#  formato_esperado, estado)
+FUENTES_PENDIENTES = [
+    ("FP01", "Metros cuadrados tramitados por uso y cantón", "CFIA",
+     "institucional", ["M2.3.01 Actividades económicas", "M2.3.00 Valores de suelo (apoyo)"],
+     "Intención de construcción por cantón/año y por uso (vivienda, comercio, industria, "
+     "turismo): dinamismo económico real, más fino que un valor de zona homogénea estático.",
+     "Descarga directa en cfia.or.cr (estadísticas del sector construcción, áreas "
+     "tramitadas); es información pública, no necesita oficio.",
+     "Excel por cantón/año/uso", "pendiente"),
+    ("FP02", "Informe de obras sin permiso", "CFIA",
+     "institucional", ["M2.2.01 Uso actual del suelo (detalle)"],
+     "Cuánta construcción no tiene licencia municipal, por cantón: mide dónde la "
+     "municipalidad perdió control del territorio, algo que un plan regulador necesita "
+     "nombrar.",
+     "Mismo portal de estadísticas del CFIA que FP01.",
+     "Tabla por cantón con m² y etapa de obra", "pendiente"),
+    ("FP03", "Visitación del SINAC por área protegida", "SINAC (MINAE)",
+     "institucional", ["M2.3.00 Turismo (apoyo)"],
+     "Magnitud y estacionalidad real de la demanda turística por área protegida — la "
+     "cuarta pregunta (DEMANDA) que hoy falta en el mapa de Turismo.",
+     "Solicitud directa al Área de Conservación del cantón o a la oficina central de "
+     "SINAC; no hay geoservicio ni API, la cifra se transcribe a mano.",
+     "Tabla mensual o anual por ASP, residentes y no residentes", "pendiente"),
+    ("FP04", "Oferta de hospedaje con declaratoria o CST", "ICT",
+     "institucional", ["M2.3.00 Turismo (apoyo)"],
+     "Universo formal de hospedaje declarado. No sustituye un dato de ocupación o precio: "
+     "el ICT no cubre alquiler vacacional (Airbnb/Booking) y hay criterio legal que le "
+     "impide informar sobre negocios sin declaratoria ni CST.",
+     "Consulta directa a la Dirección de Planeamiento del ICT, aclarando que se busca el "
+     "listado de establecimientos declarados del cantón, no el universo completo.",
+     "Listado de establecimientos por cantón", "pendiente"),
+    ("FM01", "Valor declarado de bienes inmuebles (Plataforma de Valores)", "Municipalidad",
+     "municipal", ["M2.3.00 Valores de suelo (apoyo)"],
+     "Valor real declarado por finca para el impuesto de bienes inmuebles: a nivel de "
+     "predio, no de zona homogénea. Compara contra el valor del ONT y evidencia "
+     "subdeclaración, que es un hallazgo propio del diagnóstico.",
+     "Oficio a la Plataforma de Valores municipal, citando la Ley del Impuesto sobre "
+     "Bienes Inmuebles (Ley 7509) y el propio convenio de elaboración del PR: la "
+     "municipalidad es contraparte, no un tercero.",
+     "Tabla o capa por finca (valor, área, fecha de declaración)", "pendiente"),
+    ("FM02", "Huella de construcciones año a año (SHP)", "Municipalidad",
+     "municipal", ["M2.2.00 Huella y crecimiento urbano multitemporal (apoyo)"],
+     "Serie histórica real de crecimiento urbano, con fecha o año de registro por "
+     "edificación: hoy ese mapa de apoyo no tiene series, solo una cobertura puntual.",
+     "Oficio a la Dirección de Ingeniería o Catastro municipal; preguntar si lo llevan "
+     "georreferenciado por permiso de construcción o solo en expediente físico.",
+     "SHP o geodatabase, por año de registro", "pendiente"),
+    ("FM03", "Patentes municipales (directorio de actividades económicas)", "Municipalidad",
+     "municipal", ["M2.3.01 Actividades económicas"],
+     "Universo formal de actividad económica con ubicación, tipo de patente y vigencia — "
+     "lo que OSM no puede dar (empleo formal, actividad declarada, si sigue activa).",
+     "Oficio al Departamento de Patentes; pedir el padrón con dirección o coordenadas, "
+     "actividad (CIIU si lo manejan así) y estado (activa/suspendida).",
+     "Tabla (Excel o CSV) con dirección o coordenadas", "pendiente"),
+    ("FM04", "Red vial cantonal (inventario municipal)", "Municipalidad",
+     "municipal", ["M2.2.04 Circulación y transporte",
+                   "M0.0.05 Infraestructura vial, vías férreas y puentes"],
+     "El atlas ya trae la red nacional del MOPT; la cantonal con clasificación y estado de "
+     "superficie (asfalto, lastre, tierra) solo la tiene la municipalidad, vía su Unidad "
+     "Técnica de Gestión Vial (UTGV), y es la que de verdad ordena el plan regulador.",
+     "Oficio a la UTGV municipal, que por ley (N.º 9329 y N.º 8114) debe mantener el "
+     "inventario de la red cantonal.",
+     "SHP o geodatabase con clasificación y estado", "pendiente"),
+    ("FM05", "Permisos de construcción municipales (bitácora)", "Municipalidad",
+     "municipal", ["M2.2.00 Huella y crecimiento urbano multitemporal (apoyo)",
+                   "M2.3.01 Actividades económicas"],
+     "El CFIA (FP01) da intención de construir; la municipalidad da el permiso realmente "
+     "otorgado. La brecha entre ambos mide cuánto de lo tramitado se construye de verdad.",
+     "Oficio a la Dirección de Ingeniería o Ventanilla Única municipal.",
+     "Tabla o SHP por expediente, con fecha, uso y área", "pendiente"),
+    ("FM06", "Catastro municipal actualizado (fincas)", "Municipalidad",
+     "municipal", ["M0.0.10 Mosaico catastral", "M2.3.00 Resultados del eje económico (apoyo)"],
+     "El SNIT/Registro Inmobiliario da catastro nacional, pero suele ir rezagado frente al "
+     "catastro propio de la municipalidad (segregaciones y fincas nuevas recientes).",
+     "Oficio a la Plataforma de Valores o Catastro municipal (suele ser la misma oficina "
+     "que atiende FM01).",
+     "SHP o geodatabase de fincas", "pendiente"),
+    ("FM07", "Cobertura y rutas de recolección de residuos", "Municipalidad",
+     "municipal", ["M2.2.05 Servicios públicos"],
+     "Completa el eje de servicios públicos (hoy agua, energía, hidrantes) con el servicio "
+     "que falta, aseo urbano. Rutas y cobertura casi nunca están en una fuente nacional.",
+     "Oficio a la Unidad de Gestión Ambiental o Aseo de Vías municipal.",
+     "SHP de rutas/cobertura o tabla de distritos cubiertos", "pendiente"),
+]
+
+# --------------------------------------------------------------------------------------
 # Procesos transversales y puntos a verificar
 # --------------------------------------------------------------------------------------
 TRANSVERSALES = [
@@ -1452,6 +1548,20 @@ def construir() -> dict:
         "reglamentos": reglamentos,
         "transversales": [{"proceso": p, "descripcion": d} for p, d in TRANSVERSALES],
         "verificar": VERIFICAR,
+        "fuentes_pendientes": [
+            {
+                "id": fid, "nombre": nom, "fuente": fue, "tipo_fuente": tf,
+                "fortalece": fort, "para_que_sirve": pqs, "como_solicitarlo": cs,
+                "formato_esperado": fe, "estado": est,
+            }
+            for fid, nom, fue, tf, fort, pqs, cs, fe, est in FUENTES_PENDIENTES
+        ],
+        "fuentes_pendientes_nota": "Checklist de datos que fortalecerían un mapa de apoyo "
+            "pero no tienen geoservicio público: 'institucional' (CFIA, SINAC, ICT) se "
+            "pide por descarga o trámite directo; 'municipal' exige oficio, porque la "
+            "municipalidad es contraparte del propio plan regulador (art. 15, Ley 4240), "
+            "no un tercero. `estado` se actualiza a mano conforme se consigue cada dato: "
+            "pendiente -> solicitado -> disponible.",
     }
 
 
