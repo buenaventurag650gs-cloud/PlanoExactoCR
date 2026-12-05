@@ -2352,21 +2352,6 @@
   },
   {
    "codigo": "M2.2.00",
-   "nombre": "Espacio público y áreas verdes (apoyo)",
-   "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "00",
-   "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Contenido de DAE-008 ('áreas de parque, juegos infantiles, áreas verdes, plazas'), pero no es en sí mismo el entregable con nombre propio: queda de apoyo de M2.2.06 Facilidades comunales (antes M2.2.04).",
-   "sintesis": false,
-   "apoyo": true
-  },
-  {
-   "codigo": "M2.2.00",
    "nombre": "Jerarquía vial (apoyo)",
    "bloque": "2",
    "componente": "2.2",
@@ -2526,7 +2511,7 @@
    "atlas": "soc_poblacion",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). 2026-12-05: se retira 'Sedes de salud (apoyo)' como mapa aparte del índice — su contenido ya estaba fusionado aquí (y en Servicios públicos, M2.2.05), así que mantenerlo como entrada propia solo duplicaba el mismo insumo dos veces. Desde el 2026-12-05 suma 'Facilidades comunales: deporte, cultura y mercados (OSM)' (Overpass API): canchas, gimnasios, salones comunales, museos, mercados y similares, tomados de OpenStreetMap — cierra, con la salvedad de que la cobertura de OSM es despareja por cantón, el vacío que tenía de instalaciones deportivas, comunales/culturales y mercados (no hay fuente nacional OFICIAL para esos usos). Corresponde a DAE-008 'Informe de Servicios Comunales' (Tabla 11, MAPRIOT); movido del Eje social el 2026-12-05 (pasó por M2.1.05 y M2.2.14) y renumerado a M2.2.06 en la revisión de ese mismo día.",
+   "observacion": "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). 2026-12-05: se retiran como mapas aparte del índice 'Sedes de salud (apoyo)' (fusionada aquí y en Servicios públicos, M2.2.05) y 'Espacio público y áreas verdes (apoyo)' (contenido de DAE-008: áreas de parque, juegos infantiles, áreas verdes, plazas) — mantenerlas como entradas propias solo duplicaba el mismo insumo. Desde el 2026-12-05 suma 'Facilidades comunales: deporte, cultura y mercados (OSM)' (Overpass API): canchas, gimnasios, salones comunales, museos, mercados y similares, tomados de OpenStreetMap — cierra, con la salvedad de que la cobertura de OSM es despareja por cantón, el vacío que tenía de instalaciones deportivas, comunales/culturales y mercados (no hay fuente nacional OFICIAL para esos usos). Corresponde a DAE-008 'Informe de Servicios Comunales' (Tabla 11, MAPRIOT); movido del Eje social el 2026-12-05 (pasó por M2.1.05 y M2.2.14) y renumerado a M2.2.06 en la revisión de ese mismo día.",
    "sintesis": false,
    "apoyo": false
   },

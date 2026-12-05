@@ -924,10 +924,11 @@ MAPAS = [
     ("M2.2.06", "Facilidades comunales", 4, "atlas", "soc_poblacion",
      True, None,
      "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). "
-     "2026-12-05: se retira 'Sedes de salud (apoyo)' como mapa aparte del índice — "
-     "su contenido ya estaba fusionado aquí (y en Servicios públicos, M2.2.05), así "
-     "que mantenerlo como entrada propia solo duplicaba el mismo insumo dos veces. "
-     "Desde el 2026-12-05 suma 'Facilidades comunales: deporte, cultura y mercados "
+     "2026-12-05: se retiran como mapas aparte del índice 'Sedes de salud (apoyo)' "
+     "(fusionada aquí y en Servicios públicos, M2.2.05) y 'Espacio público y áreas "
+     "verdes (apoyo)' (contenido de DAE-008: áreas de parque, juegos infantiles, "
+     "áreas verdes, plazas) — mantenerlas como entradas propias solo duplicaba el "
+     "mismo insumo. Desde el 2026-12-05 suma 'Facilidades comunales: deporte, cultura y mercados "
      "(OSM)' (Overpass API): canchas, gimnasios, salones comunales, museos, mercados "
      "y similares, tomados de OpenStreetMap — cierra, con la salvedad de que la "
      "cobertura de OSM es despareja por cantón, el vacío que tenía de instalaciones "
@@ -951,10 +952,6 @@ MAPAS = [
      "El transecto T0-T6 del calibrador es justamente esta lectura. Contenido de "
      "DAE-003 ('estructura urbana'), pero no es en sí mismo uno de los 7 entregables "
      "con nombre propio: queda de apoyo de M2.2.01 (antes M2.2.03)."),
-    ("M2.2.00", "Espacio público y áreas verdes (apoyo)", 4, "equipo", None, False, None,
-     "Contenido de DAE-008 ('áreas de parque, juegos infantiles, áreas verdes, "
-     "plazas'), pero no es en sí mismo el entregable con nombre propio: queda de "
-     "apoyo de M2.2.06 Facilidades comunales (antes M2.2.04)."),
     ("M2.2.00", "Jerarquía vial (apoyo)", 4, "atlas", "base_vial", False, None,
      "Clasificación funcional de la red vial. Detalle de apoyo de M2.2.04 Circulación "
      "y transporte (antes M2.2.07), mismo entregable DAE-006."),
