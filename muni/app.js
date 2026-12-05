@@ -807,13 +807,16 @@
   const NOMBRE_OFICIAL = {};
   if (estructura && Array.isArray(estructura.mapas)) {
     estructura.mapas.forEach((mp) => {
-      // Solo un código que de verdad empieza con "M" es un código OFICIAL del índice
-      // maestro. Unas pocas entradas (p. ej. Pendientes "1.1.16" o Deslizamientos
-      // "1.1.17", fusionado en Movimientos en masa) son láminas de apoyo que se agrupan
-      // junto a su componente pero no tienen código M propio; si se registraran aquí,
-      // codigoOficial()/el encabezado de la lámina/el nombre del PNG exportado las
-      // mostrarían como si tuvieran un código M inventado.
-      if (mp.atlas && /^M/.test(mp.codigo) && !CODIGO_DE[mp.atlas]) {
+      // Un mapa es OFICIAL cuando el índice maestro lo marca así (mp.apoyo === false), no
+      // por si su código "parece" un M exacto: desde el 2026-12-05 los mapas de apoyo
+      // TAMBIÉN llevan "M" (terminan en ".00", compartido entre todos los de apoyo de un
+      // componente), así que mirar solo el prefijo "M" ya no alcanza para distinguirlos.
+      // Unas pocas entradas viejas (p. ej. Pendientes "1.1.16", de antes de esa fecha)
+      // siguen sin "M" del todo; mp.apoyo cubre ambas convenciones (ver construir() en
+      // scripts/construir_estructura_pr.py). Si un mapa de apoyo se registrara aquí,
+      // codigoOficial()/el encabezado de la lámina/el nombre del PNG exportado lo
+      // mostrarían como si tuviera un código oficial exacto que no tiene.
+      if (mp.atlas && !mp.apoyo && !CODIGO_DE[mp.atlas]) {
         CODIGO_DE[mp.atlas] = mp.codigo;
         // El nombre oficial del mapa lo fija el índice maestro (manual INVU/SETENA), no el
         // nombre interno del atlas: M1.4.03 es "Infraestructura y servicios", no
@@ -835,15 +838,18 @@
   function codigoOficial(m) {
     return (m && CODIGO_DE[m.id]) || '';
   }
-  // Número interno de las láminas de APOYO (capas de apoyo puras, sin factor propio:
-  // "1.1.16" Pendientes, "1.1.17" Deslizamientos, "1.3.20-23" del suelo, "1.5.04" uso
-  // antrópico...). No es un código M oficial —no se cita en el INVU— pero sí identifica
-  // la lámina para organizar los exports. Solo entran los códigos que NO empiezan con
-  // "M"; los que sí (oficiales) se resuelven por codigoOficial.
+  // Código (o "código no exacto") de las láminas de APOYO: capas de detalle o síntesis
+  // interna que alimentan a un mapa oficial pero no son ellas mismas el entregable. No se
+  // cita en el INVU, pero sí identifica la lámina para organizar los exports. Desde el
+  // 2026-12-05 la mayoría SÍ llevan "M" (terminan en ".00", el mismo código para todos los
+  // de apoyo de un componente — se distinguen por el nombre, no por el código); unas pocas
+  // entradas viejas ("1.1.16" Pendientes, "1.1.17" Deslizamientos...) siguen sin "M" del
+  // todo. mp.apoyo === true cubre ambas convenciones; los oficiales se resuelven por
+  // codigoOficial.
   const CODIGO_APOYO_DE = {};
   if (estructura && Array.isArray(estructura.mapas)) {
     estructura.mapas.forEach((mp) => {
-      if (mp.atlas && !/^M/.test(mp.codigo) && !CODIGO_APOYO_DE[mp.atlas]) {
+      if (mp.atlas && mp.apoyo && !CODIGO_APOYO_DE[mp.atlas]) {
         CODIGO_APOYO_DE[mp.atlas] = mp.codigo;
       }
     });

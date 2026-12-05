@@ -1008,6 +1008,13 @@
       "peso": 0.6,
       "relleno": 0.9,
       "geom": "punto"
+    },
+    "Turismo (OSM)": {
+      "color": "#16a085",
+      "trazo": "solido",
+      "peso": 0.6,
+      "relleno": 0.9,
+      "geom": "punto"
     }
   }
 }

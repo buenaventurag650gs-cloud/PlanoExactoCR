@@ -383,7 +383,7 @@
           "nombre": "Infraestructura y servicios",
           "estado": "parcial",
           "faltante": "Saneamiento, alcantarillado pluvial, rellenos sanitarios y plantas de tratamiento: sin fuente nacional georreferenciada.",
-          "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.05, con el detalle de apoyo en 2.2.25/2.2.26: agua, energía, telecomunicaciones) como componente de infraestructura de la antropoaptitud.",
+          "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.05, con el detalle de apoyo en M2.2.00 \"Servicios públicos: saneamiento y pluvial\"/\"energía y telecomunicaciones\": agua, energía, telecomunicaciones) como componente de infraestructura de la antropoaptitud.",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",
@@ -651,7 +651,7 @@
           "id": "serv_salud",
           "nombre": "Sedes de salud (fusionado en M2.2.05 Servicios públicos)",
           "estado": "disponible",
-          "descripcion": "Ubicación de sedes y establecimientos de salud (CCSS). Se unificó dentro de \"Servicios públicos\" (M2.2.05, con detalle de apoyo en 2.2.25/2.2.26 / servicios), que ya trae este mismo insumo; se deja acá solo por compatibilidad con selecciones anteriores.",
+          "descripcion": "Ubicación de sedes y establecimientos de salud (CCSS). Se unificó dentro de \"Servicios públicos\" (M2.2.05 / servicios), que ya trae este mismo insumo; se deja acá solo por compatibilidad con selecciones anteriores.",
           "insumos": [
             "Sedes de salud"
           ]
@@ -662,7 +662,7 @@
           "nombre": "Servicios públicos",
           "estado": "parcial",
           "faltante": "Saneamiento y alcantarillado pluvial: sin fuente nacional georreferenciada.",
-          "descripcion": "Agua, energía y telecomunicaciones en un solo mapa: red y postes eléctricos, radiobases, ASADAS, tomas y concesiones de agua. Mapa único para M2.2.05, con el detalle de apoyo en 2.2.25 y 2.2.26.",
+          "descripcion": "Agua, energía y telecomunicaciones en un solo mapa: red y postes eléctricos, radiobases, ASADAS, tomas y concesiones de agua. Mapa único para M2.2.05, con el detalle de apoyo (M2.2.00) de saneamiento y de energía/telecomunicaciones.",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",
@@ -690,7 +690,7 @@
           "nombre": "Actividades económicas",
           "estado": "parcial",
           "faltante": "Falta el directorio de empresas/patentes municipal (empleo formal por actividad); OSM aporta ubicación de comercios y servicios, no cifras de empleo.",
-          "descripcion": "Distribución de las actividades productivas. Corresponde a DAE-010 'Informe de Diagnóstico Económico' (Tabla 11, MAPRIOT) junto con 2.3.20 (turismo) y 2.3.21 (valor del suelo). Desde el 2026-12-05 trae 'Actividades económicas (OSM)': comercios, oficinas, talleres y servicios georreferenciados en OpenStreetMap.",
+          "descripcion": "Distribución de las actividades productivas. Corresponde a DAE-010 'Informe de Diagnóstico Económico' (Tabla 11, MAPRIOT) junto con Turismo y Valores de suelo (mapas de apoyo M2.3.00). Desde el 2026-12-05 trae 'Actividades económicas (OSM)': comercios, oficinas, talleres y servicios georreferenciados en OpenStreetMap.",
           "insumos": [
             "Actividades económicas (OSM)"
           ]
@@ -703,6 +703,17 @@
           "descripcion": "Plataforma de Valores de Terrenos por Zonas Homogéneas del ONT (Ministerio de Hacienda): valor unitario del terreno (colones/m²) por zona homogénea.",
           "insumos": [
             "Valores de suelo (zonas homogéneas ONT)"
+          ]
+        },
+        {
+          "numero": "7.3",
+          "id": "eco_turismo",
+          "nombre": "Turismo (apoyo)",
+          "estado": "parcial",
+          "faltante": "Registro oficial del ICT por categoría/declaratoria; OSM da ubicación, no clasificación turística oficial.",
+          "descripcion": "Hospedaje, atracciones, playas, monumentos y renta de carro, tomados de OpenStreetMap (Overpass API). Mapa de apoyo de M2.3.01 Actividades económicas (DAE-010); antes puramente narrativo, desde el 2026-12-05 tiene lámina propia.",
+          "insumos": [
+            "Turismo (OSM)"
           ]
         }
       ]
@@ -756,7 +767,7 @@
           "nombre": "Pobreza y vulnerabilidad social",
           "estado": "disponible",
           "faltante": "Es un proxy (NBI); la línea de pobreza por ingreso del INEC no tiene geometría distrital.",
-          "descripcion": "Porcentaje de hogares con al menos una NBI (Necesidades Básicas Insatisfechas, INEC) por distrito, coloreado por rangos. Manda 2.1.20 (mapa de apoyo; antes M2.1.03 — DAE-001 ya lo cubren M2.1.01/M2.1.02).",
+          "descripcion": "Porcentaje de hogares con al menos una NBI (Necesidades Básicas Insatisfechas, INEC) por distrito, coloreado por rangos. Manda M2.1.00, mapa de apoyo (antes M2.1.03 — DAE-001 ya lo cubren M2.1.01/M2.1.02).",
           "insumos": [
             "Pobreza y vulnerabilidad social (NBI) por distrito"
           ]
@@ -777,7 +788,7 @@
           "nombre": "Déficit de vivienda",
           "estado": "disponible",
           "faltante": "Déficit cuantitativo (unidades nuevas): el INEC no lo publica con geometría distrital.",
-          "descripcion": "Déficit habitacional cualitativo por distrito (% de viviendas con carencias de materiales/espacio/servicios), coloreado por rangos. Manda 2.1.21 (mapa de apoyo; antes M2.1.06 — ningún DAE del eje social lo pide con nombre propio).",
+          "descripcion": "Déficit habitacional cualitativo por distrito (% de viviendas con carencias de materiales/espacio/servicios), coloreado por rangos. Manda M2.1.00, mapa de apoyo (antes M2.1.06 — ningún DAE del eje social lo pide con nombre propio).",
           "insumos": [
             "Déficit habitacional cualitativo por distrito"
           ]

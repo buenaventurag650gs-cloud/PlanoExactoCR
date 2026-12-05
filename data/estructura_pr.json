@@ -1312,7 +1312,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Solo el cantón y su ubicación en el país, sobre imagen satelital",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M0.0.02",
@@ -1326,7 +1327,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M0.0.03",
@@ -1340,7 +1342,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "El atlas dibuja las curvas; el DEM hay que conseguirlo aparte",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M0.0.04",
@@ -1354,7 +1357,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M0.0.05",
@@ -1368,7 +1372,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M0.0.06",
@@ -1382,7 +1387,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "Se reutiliza en Antropoaptitud (M1.4.02) con el mismo nombre y la misma lámina",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M0.0.08",
@@ -1396,7 +1402,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "Reúne deslizamientos, fallas e inundación: así lo pide el nombre del mapa",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M0.0.09",
@@ -1410,7 +1417,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M0.0.10",
@@ -1424,7 +1432,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Predios del Registro Inmobiliario (SIRI/SNIT) sobre relieve",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M0.0.11",
@@ -1438,7 +1447,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Vuelo propio en zonas urbanas o costeras de detalle",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "0.0.20",
@@ -1452,7 +1462,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Delimitación de la ZMT (zona pública de 50 m y zona restringida de 150 m) donde el cantón es costero. Régimen especial, complementa ABRE (M0.0.09)",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "0.0.21",
@@ -1466,7 +1477,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Huella de edificaciones del cantón; capa base de apoyo para lectura urbana y catastral",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "M0.1.01",
@@ -1480,7 +1492,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Síntesis del bloque",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.01",
@@ -1494,7 +1507,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Litología, estratigrafía y estructuras geológicas. Falta la geología de la DGM",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.02",
@@ -1508,7 +1522,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Unidades geomorfológicas y procesos geodinámicos. Hoy esta lámina también trae pendiente, relieve relativo, densidad de drenaje, erosión y sedimentación combinados; falta separarlos en sus propias láminas (1.1.03 a 1.1.05)",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.03",
@@ -1522,7 +1537,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Densidad de la red de drenaje (km/km²); hoy viene combinada dentro de 1.1.02 (Geomorfología), falta separarla en su propia lámina",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.04",
@@ -1536,7 +1552,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Erosión laminar, cárcavas, grietas, cicatrices, surcos y otros procesos; hoy viene combinada dentro de 1.1.02 (Geomorfología), falta separarla en su propia lámina",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.05",
@@ -1550,7 +1567,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Conos de talus, abanicos aluviales, deltas y barras de sedimentación; hoy viene combinada dentro de 1.1.02 (Geomorfología), falta separarla en su propia lámina",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.06",
@@ -1564,7 +1582,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; requiere criterio SENARA",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.07",
@@ -1578,7 +1597,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Áreas de recarga y potencial de infiltración. El Anexo 1 exige el método de Schosinsky (2006) con pruebas de infiltración de campo; se aproxima con datos nacionales (pendiente del DEM, cobertura, zona de vida y una clasificación propia de textura por suborden de suelo), sin pruebas de infiltración reales ni el balance mensual completo",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.08",
@@ -1592,7 +1612,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Áreas de protección legal (Ley Forestal art. 33). Capa dinámica: falta calcular el retiro sobre la hidrografía (base_hidrica)",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.09",
@@ -1606,7 +1627,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Áreas de protección legal. Capa dinámica: requiere el inventario de nacientes (AyA/SENARA) para calcular el radio de protección",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.10",
@@ -1620,7 +1642,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Ubicación de pozos y manantiales según el registro de concesiones de agua subterránea de la Dirección de Agua (MINAE)",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.11",
@@ -1634,7 +1657,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Densidad sísmica (sismos/km²); solo fallas del cuaternario (IGN) como proxy, la sismicidad real (RSN/UCR) no está disponible en WFS público",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.12",
@@ -1648,7 +1672,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Susceptibilidad a deslizamientos y procesos de remoción en masa (Mora-Vahrson; requiere DEM y lluvia) junto con el inventario de deslizamientos y coronas registrados (fusionado desde 1.1.17)",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.13",
@@ -1662,7 +1687,8 @@
    "guia_invu": false,
    "condicion": "si aplica",
    "observacion": "Áreas potencialmente afectadas por actividad volcánica (OVSICORI/UNA); no disponible en WFS público al 2026-11",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.14",
@@ -1676,7 +1702,8 @@
    "guia_invu": false,
    "condicion": "si aplica",
    "observacion": "Potencial afectación en zonas costeras; requiere línea de costa multitemporal y cotas SINAMOT",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.1.15",
@@ -1690,7 +1717,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Áreas susceptibles a inundación",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "1.1.16",
@@ -1704,7 +1732,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Pendiente del terreno en las cinco clases del Anexo 1 del Decreto Ejecutivo 44710 (0-5, 5-15, 15-30, 30-60 y más de 60 %), calculada del modelo de elevación por el método de Horn. Capa de apoyo (no es un factor con código del índice maestro)",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "1.1.17",
@@ -1718,7 +1747,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Inventario de deslizamientos y procesos de remoción en masa registrados; fusionado dentro de Movimientos en masa (1.1.12). Capa de apoyo",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "M1.1.90",
@@ -1732,7 +1762,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Síntesis del componente; integra los 15 factores anteriores (M1.1.01 a M1.1.15), más Pendientes (1.1.16) y Deslizamientos (1.1.17), que son insumos de apoyo sin código M propio",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
   },
   {
    "codigo": "M1.2.02",
@@ -1746,7 +1777,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "Cobertura forestal 2023 del SINAC (reemplaza a MAF2020, retirada el 21-nov-2026): bosque maduro, secundario, deciduo, manglar, yolillal y plantación forestal. Incluye también el Registro Nacional de Humedales (biotopos sensibles: manglares, bosque ripario, marismas) del Lineamiento 4.1; no cubre pasto, cultivo ni urbano como sí hacía MAF2020",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.2.03",
@@ -1760,7 +1792,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Áreas protegidas por su categoría de manejo legal (Ley Orgánica del Ambiente N.º 7554, Lineamiento 4.2): parques nacionales, reservas biológicas, refugios, zonas protectoras, etc., y las limitantes de uso del suelo que implica cada categoría.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.2.04",
@@ -1774,7 +1807,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Red nacional de corredores biológicos (SINAC), que conecta áreas silvestres protegidas y biotopos sensibles entre sí",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.2.05",
@@ -1788,7 +1822,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "No es un mapa de hábitat (no existe esa capa oficial en el país): son registros puntuales de presencia dentro del cantón, de dos fuentes — especies en categoría CR/EN/VU de la Lista Roja UICN (GBIF, incluye los de CRBio) y árboles endémicos de Costa Rica evaluados en la Lista Roja (Geovisor del Grupo de Árboles Amenazados, arboles-costarica-listaroja.shinyapps.io)",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.2.90",
@@ -1802,7 +1837,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Síntesis del componente",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
   },
   {
    "codigo": "M1.3.01",
@@ -1816,7 +1852,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Bosque, urbano y cultivo, uniendo capas nacionales del IGN/SNIT y SINAC. No es cobertura completa (pastos y otros usos no mapeados quedan fuera) ni mapa de conflicto de uso (eso compararía esto contra la capacidad de uso). 2026-12-02: según la Matriz de entregables, se mantiene además como insumo de Sobreuso ambiental actual (M1.5, pendiente de incorporar).",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.3.02",
@@ -1830,7 +1867,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "DE 23214-MAG-MIRENEM donde hay levantamiento municipal (Montes de Oca, Liberia); en el resto del país, aproximada por orden de suelo MAG/INTA-ITCR 2015 (no sustituye el estudio oficial completo, que pide también pendiente, profundidad, drenaje y erosión a nivel nacional).",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.3.03",
@@ -1844,7 +1882,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Suelos con mayor potencial agrícola según sus condiciones de fertilidad, real donde hay levantamiento municipal (Montes de Oca, Liberia) y aproximado por orden de suelo en el resto del país.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "1.3.20",
@@ -1858,7 +1897,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Órdenes taxonómicos del suelo (MAG/INTA-ITCR); fusionado dentro de Tipos de suelo (1.3.23). Capa de apoyo",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "1.3.21",
@@ -1872,7 +1912,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Subórdenes del suelo (mayor detalle que los órdenes); fusionado dentro de Tipos de suelo (1.3.23). Capa de apoyo",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "1.3.22",
@@ -1886,7 +1927,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Áreas de cultivo del cantón; complementa el uso actual de la tierra y la lectura edáfica. Capa de apoyo. 2026-12-02: la Matriz de entregables la traslada conceptualmente al diagnóstico productivo; se deja acá mientras ese bloque se define.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "1.3.23",
@@ -1900,7 +1942,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Suborden del suelo (39 categorías, MAG/INTA-ITCR 2015) con su orden taxonómico como atributo visible en cada etiqueta. Fusión de Órdenes y Subórdenes. Capa de apoyo",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "M1.3.90",
@@ -1914,7 +1957,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Síntesis del componente",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
   },
   {
    "codigo": "M1.4.01",
@@ -1928,7 +1972,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Mapa aparte, además de usarse como insumo de M1.4.90 IFA Cambio Climático. Trasladado desde M1.2.01 (Biológico) el 2026-12-02",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.4.02",
@@ -1942,7 +1987,8 @@
    "guia_invu": false,
    "condicion": "si aplica",
    "observacion": "Zonas costeras bajas expuestas a inundación por aumento del nivel del mar; requiere modelo de elevación costera y escenarios IPCC, no disponible en WFS público al 2026-12",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.4.03",
@@ -1956,7 +2002,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Áreas con riesgo de sequía/desertificación; requiere series climáticas históricas y balance hídrico, no disponible en WFS público al 2026-12",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.4.04",
@@ -1970,7 +2017,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Proyecciones climáticas (temperatura, precipitación) para el cantón; requiere datos de downscaling del IMN/CRRH, no disponible en WFS público al 2026-12",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.4.90",
@@ -1984,7 +2032,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Síntesis del componente; pendiente de armar hasta tener al menos una de las capas nuevas además de Zonas de vida",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
   },
   {
    "codigo": "M1.5.01",
@@ -1998,7 +2047,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Compara el uso actual de la tierra (M1.3.01) contra la capacidad/aptitud de los componentes del IFA; insumo base del PRAI. Por armar",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.5.02",
@@ -2012,7 +2062,8 @@
    "guia_invu": false,
    "condicion": "cuando corresponda",
    "observacion": "Áreas donde el uso actual excede la aptitud (sobreuso) y requieren medidas de readecuación, ajuste o incentivos; depende de M1.5.01",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.5.03",
@@ -2026,7 +2077,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Producto documental (no es una lámina cartográfica): resume los hallazgos de los cinco componentes del IFA y el sobreuso ambiental",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "1.5.04",
@@ -2040,7 +2092,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Capa IFA que combina uso del suelo y restricciones antrópicas; insumo de apoyo para Uso actual de la tierra (M1.3.01) y Sobreuso ambiental actual (M1.5.01). Capa de apoyo",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "M1.6.01",
@@ -2054,7 +2107,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Residencial, comercial, industrial, mixto, agrícola, agroindustrial y usos especiales. Por definir si se arma de cero o se deriva del IFA de uso antrópico (ant_uso_antropico), que hoy mezcla uso + restricciones.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.6.02",
@@ -2068,7 +2122,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Sitios del MNCR con área de influencia de 500 m. Sitios arqueológicos, históricos, científicos y culturales. 2026-12-02: la Matriz de entregables lo conserva, mostrado además como condicionante (insumo de M1.9.02 Condicionantes ambientales): los sitios con su área de influencia de 500 m restringen el uso del suelo alrededor.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.6.03",
@@ -2082,7 +2137,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Fusionada con la cartografía base (M0.0.05 Infraestructura vial, vías férreas y puentes) desde el 2026-12-02; esa lámina ya traía los mismos insumos. Retirada como lámina independiente",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.6.04",
@@ -2096,7 +2152,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Requiere cuencas visuales desde miradores. Unidades paisajísticas y valoración del potencial paisajístico.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M1.6.90",
@@ -2110,7 +2167,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Síntesis del componente. Retirada como lámina independiente desde el 2026-12-02; se deja en el catálogo solo por compatibilidad con selecciones anteriores.",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
   },
   {
    "codigo": "M1.9.01",
@@ -2124,7 +2182,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Síntesis del bloque; se reutiliza en los bloques 2 y 4 con este mismo código",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
   },
   {
    "codigo": "M1.9.02",
@@ -2138,7 +2197,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Se reutiliza en los bloques 2 y 4",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
   },
   {
    "codigo": "M1.9.03",
@@ -2152,7 +2212,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Matriz C; requiere el borrador de zonificación M4.1.01",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
   },
   {
    "codigo": "M1.9.04",
@@ -2166,7 +2227,53 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "AAA; el calibrador ya calcula agua, saneamiento y densidad por zona",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
+  },
+  {
+   "codigo": "M2.1.00",
+   "nombre": "Pobreza y vulnerabilidad social (apoyo)",
+   "bloque": "2",
+   "componente": "2.1",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "soc_pobreza_nbi",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Usa Necesidades Básicas Insatisfechas (NBI) del INEC como proxy oficial; no es la línea de pobreza por ingreso (esa no tiene geometría distrital pública). Ningún DAE del eje social lo pide con nombre propio: queda de apoyo (antes M2.1.03) complementando el Diagnóstico de Población.",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.1.00",
+   "nombre": "Déficit de vivienda (apoyo)",
+   "bloque": "2",
+   "componente": "2.1",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "soc_deficit_vivienda",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el déficit cuantitativo (unidades nuevas que faltan), que el INEC no publica con geometría distrital. Ningún DAE del eje social lo pide con nombre propio: queda de apoyo (antes M2.1.04).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.1.00",
+   "nombre": "Resultados del eje social (apoyo)",
+   "bloque": "2",
+   "componente": "2.1",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Síntesis interna del componente, paso previo a M2.9.01 (Mapa Unificado del Diagnóstico, que sí es oficial). No es en sí misma un entregable del MAPRIOT: queda de apoyo (antes M2.1.90).",
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "M2.1.01",
@@ -2180,7 +2287,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Junto con M2.1.02, corresponde a DAE-001 'Diagnóstico de Población' (Tabla 11, MAPRIOT): población total y distribución por edad/sexo salen de la estimación INEC 2022 por distrito; urbana/rural, de la UGM 2025.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M2.1.02",
@@ -2194,7 +2302,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Es la tasa de crecimiento intercensal del INEC por distrito (no una proyección futura independiente: el INEC no publica series de tiempo distritales adicionales). Junto con M2.1.01, corresponde a DAE-001.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M2.1.03",
@@ -2208,49 +2317,143 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Corresponde a DAE-002 'Análisis Cultural y Social del Territorio' (Tabla 11, MAPRIOT): prácticas culturales dominantes, sitios históricos, estructura social, actores clave (comunales y económicos) y, donde existan, territorios indígenas. Es sobre todo un informe narrativo (talleres, entrevistas, fuentes documentales); la única pieza con geometría propia ya cargada en el atlas son los Territorios indígenas (ICE/CONAI), reutilizados de M0.0.09 ABRE. Renumerado desde M2.1.05 el 2026-12-05 para dejar contiguos los tres oficiales del eje.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
-   "codigo": "2.1.20",
-   "nombre": "Pobreza y vulnerabilidad social (apoyo)",
+   "codigo": "M2.2.00",
+   "nombre": "Sedes de salud (apoyo)",
    "bloque": "2",
-   "componente": "2.1",
-   "correlativo": "20",
+   "componente": "2.2",
+   "correlativo": "00",
    "etapa": 4,
    "resuelve": "atlas",
-   "atlas": "soc_pobreza_nbi",
+   "atlas": "servicios",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Usa Necesidades Básicas Insatisfechas (NBI) del INEC como proxy oficial; no es la línea de pobreza por ingreso (esa no tiene geometría distrital pública). Ningún DAE del eje social lo pide con nombre propio: queda como mapa de apoyo (antes M2.1.03) que complementa el Diagnóstico de Población.",
-   "sintesis": false
+   "observacion": "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales), fusionada dentro de Servicios públicos (M2.2.05) y de Facilidades comunales (M2.2.06). Mapa de apoyo.",
+   "sintesis": false,
+   "apoyo": true
   },
   {
-   "codigo": "2.1.21",
-   "nombre": "Déficit de vivienda (apoyo)",
+   "codigo": "M2.2.00",
+   "nombre": "Huella y crecimiento urbano multitemporal (apoyo)",
    "bloque": "2",
-   "componente": "2.1",
-   "correlativo": "21",
-   "etapa": 4,
-   "resuelve": "atlas",
-   "atlas": "soc_deficit_vivienda",
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el déficit cuantitativo (unidades nuevas que faltan), que el INEC no publica con geometría distrital. Ningún DAE del eje social lo pide con nombre propio: queda como mapa de apoyo (antes M2.1.04).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.1.22",
-   "nombre": "Resultados del eje social (apoyo)",
-   "bloque": "2",
-   "componente": "2.1",
-   "correlativo": "22",
+   "componente": "2.2",
+   "correlativo": "00",
    "etapa": 4,
    "resuelve": "equipo",
    "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Síntesis interna del componente, paso previo a M2.9.01 (Mapa Unificado del Diagnóstico, que sí es oficial). No es en sí misma un entregable del MAPRIOT: queda como mapa de apoyo (antes M2.1.90).",
-   "sintesis": false
+   "observacion": "Requiere series históricas de cobertura. Contenido de DAE-003 ('patrones de crecimiento urbano'), pero no es en sí mismo uno de los 7 entregables con nombre propio: queda de apoyo de M2.2.01 (antes M2.2.02).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.2.00",
+   "nombre": "Estructura y morfología urbana (apoyo)",
+   "bloque": "2",
+   "componente": "2.2",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "calibrador",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "El transecto T0-T6 del calibrador es justamente esta lectura. Contenido de DAE-003 ('estructura urbana'), pero no es en sí mismo uno de los 7 entregables con nombre propio: queda de apoyo de M2.2.01 (antes M2.2.03).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.2.00",
+   "nombre": "Espacio público y áreas verdes (apoyo)",
+   "bloque": "2",
+   "componente": "2.2",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Contenido de DAE-008 ('áreas de parque, juegos infantiles, áreas verdes, plazas'), pero no es en sí mismo el entregable con nombre propio: queda de apoyo de M2.2.06 Facilidades comunales (antes M2.2.04).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.2.00",
+   "nombre": "Jerarquía vial (apoyo)",
+   "bloque": "2",
+   "componente": "2.2",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "base_vial",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Clasificación funcional de la red vial. Detalle de apoyo de M2.2.04 Circulación y transporte (antes M2.2.07), mismo entregable DAE-006.",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.2.00",
+   "nombre": "Servicios públicos: saneamiento y pluvial (apoyo)",
+   "bloque": "2",
+   "componente": "2.2",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "servicios",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial; el mapa unificado (M2.2.05) sale sin esta capa. Detalle de apoyo del mismo entregable DAE-007 (antes M2.2.09).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.2.00",
+   "nombre": "Servicios públicos: energía y telecomunicaciones (apoyo)",
+   "bloque": "2",
+   "componente": "2.2",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "servicios",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Red y postes eléctricos (ARESEP) y su cobertura, más las radiobases de telecomunicaciones (torres/antenas) de los 4 operadores (Claro, ICE, Liberty, RACSA), tomadas del visor propio de SUTEL (sig.sutel.go.cr) — SUTEL no las publica como WFS ni archivo descargable, solo dentro de su visor. Detalle de apoyo del mismo entregable DAE-007 (antes M2.2.10).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.2.00",
+   "nombre": "Patrimonio urbano (apoyo)",
+   "bloque": "2",
+   "componente": "2.2",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Ningún DAE del eje físico-espacial lo pide con nombre propio: queda de apoyo (antes M2.2.11).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.2.00",
+   "nombre": "Resultados del eje físico-espacial (apoyo)",
+   "bloque": "2",
+   "componente": "2.2",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Síntesis interna del componente, paso previo a M2.9.01. No es en sí misma un entregable del MAPRIOT: queda de apoyo (antes M2.2.90).",
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "M2.2.01",
@@ -2263,8 +2466,9 @@
    "atlas": "uso_actual_suelo",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Corresponde a DAE-003 'Informe del Uso Actual del Suelo' (Tabla 11, MAPRIOT): usos urbanos y no urbanos, agropecuarios, Áreas Silvestres Protegidas y régimen especial. El resto de lo que pide ese informe (estructura urbana, expansión, amenazas, pendientes, costo del suelo) sale en los mapas de apoyo de este componente y en otros bloques (M1.x, M1.1.16, 2.3.20) y se junta en 2.2.28 Resultados del eje (apoyo).",
-   "sintesis": false
+   "observacion": "Corresponde a DAE-003 'Informe del Uso Actual del Suelo' (Tabla 11, MAPRIOT): usos urbanos y no urbanos, agropecuarios, Áreas Silvestres Protegidas y régimen especial. El resto de lo que pide ese informe (estructura urbana, expansión, amenazas, pendientes, costo del suelo) sale en los mapas de apoyo de este componente (M2.2.00) y en otros bloques (M1.x, M1.1.16, M2.3.00).",
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M2.2.02",
@@ -2278,7 +2482,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "Fuente: MIVAH (574 asentamientos identificados a nivel nacional, capa pública GeoExplora+i). Corresponde a DAE-004 'Informe de Asentamientos Informales e Irregulares' (Tabla 11, MAPRIOT); movido del Eje social el 2026-12-05 (pasó por M2.1.04 y M2.2.13) porque el MAPRIOT lo ubica en el Eje Físico-Espacial, y renumerado a M2.2.02 en la revisión de ese mismo día para dejar contiguos los 7 oficiales del eje.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M2.2.03",
@@ -2292,7 +2497,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "Alimenta el Reglamento de Renovación Urbana. Corresponde a DAE-005 'Informe de Intervención Potencial por Renovación Urbana' (Tabla 11, MAPRIOT). Renumerado desde M2.2.12 el 2026-12-05 para dejar contiguos los 7 oficiales del eje.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M2.2.04",
@@ -2305,8 +2511,9 @@
    "atlas": "circulacion_transporte",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público todavía). Corresponde a DAE-006 'Estudio Básico de Circulación y Transporte' (Tabla 11, MAPRIOT); la Jerarquía vial (2.2.24) queda como detalle de apoyo del mismo entregable. Renumerado desde M2.2.06 el 2026-12-05.",
-   "sintesis": false
+   "observacion": "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público todavía). Corresponde a DAE-006 'Estudio Básico de Circulación y Transporte' (Tabla 11, MAPRIOT); la Jerarquía vial (mapa de apoyo M2.2.00) queda como detalle del mismo entregable. Renumerado desde M2.2.06 el 2026-12-05.",
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M2.2.05",
@@ -2319,8 +2526,9 @@
    "atlas": "servicios",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con el detalle de saneamiento (2.2.25) y energía/telecomunicaciones (2.2.26), que quedan como apoyo del mismo entregable. Corresponde a DAE-007 'Informe de Servicios Públicos' (Tabla 11, MAPRIOT). Renumerado desde M2.2.08 el 2026-12-05.",
-   "sintesis": false
+   "observacion": "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con el detalle de apoyo (M2.2.00) de saneamiento y de energía/telecomunicaciones. Corresponde a DAE-007 'Informe de Servicios Públicos' (Tabla 11, MAPRIOT). Renumerado desde M2.2.08 el 2026-12-05.",
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M2.2.06",
@@ -2334,7 +2542,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). Desde el 2026-12-05 suma 'Facilidades comunales: deporte, cultura y mercados (OSM)' (Overpass API): canchas, gimnasios, salones comunales, museos, mercados y similares, tomados de OpenStreetMap — cierra, con la salvedad de que la cobertura de OSM es despareja por cantón, el vacío que tenía de instalaciones deportivas, comunales/culturales y mercados (no hay fuente nacional OFICIAL para esos usos). Corresponde a DAE-008 'Informe de Servicios Comunales' (Tabla 11, MAPRIOT); movido del Eje social el 2026-12-05 (pasó por M2.1.05 y M2.2.14) y renumerado a M2.2.06 en la revisión de ese mismo día.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M2.2.07",
@@ -2348,133 +2557,53 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "Confirmado por la Matriz de entregables del 2026-12-02 (la pedía como 'Nuevo: Incorporar') y corresponde a DAE-009 'Informe de Espacios Públicos para Comercio al Aire Libre' (Tabla 11, MAPRIOT). Renumerado desde M2.2.05 el 2026-12-05 para dejar contiguos los 7 oficiales del eje.",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
-   "codigo": "2.2.20",
-   "nombre": "Sedes de salud (apoyo)",
+   "codigo": "M2.3.00",
+   "nombre": "Turismo (apoyo)",
    "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "20",
+   "componente": "2.3",
+   "correlativo": "00",
    "etapa": 4,
    "resuelve": "atlas",
-   "atlas": "servicios",
+   "atlas": "eco_turismo",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales), fusionada dentro de Servicios públicos (M2.2.05) y de Facilidades comunales (M2.2.06). Mapa de apoyo, sin cambio de código.",
-   "sintesis": false
+   "observacion": "Desde el 2026-12-05 trae 'Turismo (OSM)' (Overpass API): hoteles, hostales y otros hospedajes, más puntos de interés turístico (miradores, playas con nombre, atracciones, sitios históricos). Parte de DAE-010 (actividades agropecuarias y turísticas); apoyo de M2.3.01.",
+   "sintesis": false,
+   "apoyo": true
   },
   {
-   "codigo": "2.2.21",
-   "nombre": "Huella y crecimiento urbano multitemporal (apoyo)",
+   "codigo": "M2.3.00",
+   "nombre": "Valores de suelo (apoyo)",
    "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "21",
+   "componente": "2.3",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "eco_valores_zh",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Plataforma de Valores de Terrenos por Zonas Homogéneas del ONT (Ministerio de Hacienda), geoservicio ArcGIS, recortada al cantón. No se usan los valores de los remates judiciales: son una muestra sesgada (solo donde hubo un remate), no representativa del mercado. Parte de DAE-010 (valor del suelo urbano y rural); apoyo de M2.3.01 (antes M2.3.03).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.3.00",
+   "nombre": "Resultados del eje económico (apoyo)",
+   "bloque": "2",
+   "componente": "2.3",
+   "correlativo": "00",
    "etapa": 4,
    "resuelve": "equipo",
    "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Requiere series históricas de cobertura. Contenido de DAE-003 ('patrones de crecimiento urbano'), pero no es en sí mismo uno de los 7 entregables con nombre propio: queda como apoyo de M2.2.01 (antes M2.2.02).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.2.22",
-   "nombre": "Estructura y morfología urbana (apoyo)",
-   "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "22",
-   "etapa": 4,
-   "resuelve": "calibrador",
-   "atlas": null,
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "El transecto T0-T6 del calibrador es justamente esta lectura. Contenido de DAE-003 ('estructura urbana'), pero no es en sí mismo uno de los 7 entregables con nombre propio: queda como apoyo de M2.2.01 (antes M2.2.03).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.2.23",
-   "nombre": "Espacio público y áreas verdes (apoyo)",
-   "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "23",
-   "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Contenido de DAE-008 ('áreas de parque, juegos infantiles, áreas verdes, plazas'), pero no es en sí mismo el entregable con nombre propio: queda como apoyo de M2.2.06 Facilidades comunales (antes M2.2.04).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.2.24",
-   "nombre": "Jerarquía vial (apoyo)",
-   "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "24",
-   "etapa": 4,
-   "resuelve": "atlas",
-   "atlas": "base_vial",
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Clasificación funcional de la red vial. Detalle de apoyo de M2.2.04 Circulación y transporte (antes M2.2.07), mismo entregable DAE-006.",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.2.25",
-   "nombre": "Servicios públicos: saneamiento y pluvial (apoyo)",
-   "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "25",
-   "etapa": 4,
-   "resuelve": "atlas",
-   "atlas": "servicios",
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial; el mapa unificado (M2.2.05) sale sin esta capa. Detalle de apoyo del mismo entregable DAE-007 (antes M2.2.09).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.2.26",
-   "nombre": "Servicios públicos: energía y telecomunicaciones (apoyo)",
-   "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "26",
-   "etapa": 4,
-   "resuelve": "atlas",
-   "atlas": "servicios",
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Red y postes eléctricos (ARESEP) y su cobertura, más las radiobases de telecomunicaciones (torres/antenas) de los 4 operadores (Claro, ICE, Liberty, RACSA), tomadas del visor propio de SUTEL (sig.sutel.go.cr) — SUTEL no las publica como WFS ni archivo descargable, solo dentro de su visor. Detalle de apoyo del mismo entregable DAE-007 (antes M2.2.10).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.2.27",
-   "nombre": "Patrimonio urbano (apoyo)",
-   "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "27",
-   "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Ningún DAE del eje físico-espacial lo pide con nombre propio: queda como mapa de apoyo (antes M2.2.11).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.2.28",
-   "nombre": "Resultados del eje físico-espacial (apoyo)",
-   "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "28",
-   "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Síntesis interna del componente, paso previo a M2.9.01. No es en sí misma un entregable del MAPRIOT: queda como mapa de apoyo (antes M2.2.90).",
-   "sintesis": false
+   "observacion": "Síntesis interna del componente; cierra DAE-010. De lo que pide ese entregable, falta por armar: tendencia del mercado del suelo (serie histórica, no solo el valor puntual), tenencia de la tierra (catastro ya cargado en M0.0.10, falta cruzarlo por régimen de propiedad) y la relación economía-uso del suelo, que se redacta a mano cruzando este eje con M2.2.01. No es en sí misma un entregable del MAPRIOT: queda de apoyo (antes M2.3.90).",
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "M2.3.01",
@@ -2487,50 +2616,69 @@
    "atlas": "eco_actividades",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Desde el 2026-12-05 trae 'Actividades económicas (OSM)' (Overpass API): comercios, oficinas, talleres y servicios (restaurantes, bancos, gasolineras, hospedaje) georreferenciados en OpenStreetMap. Sigue faltando el directorio de empresas/patentes municipal para cifras de empleo formal por actividad; OSM da ubicación, no empleo. Corresponde a DAE-010 'Informe de Diagnóstico Económico' (Tabla 11, MAPRIOT); Turismo (2.3.20) y Valores de suelo (2.3.21) quedan como apoyo del mismo entregable — ver 2.3.22 para lo que falta de él.",
-   "sintesis": false
+   "observacion": "Desde el 2026-12-05 trae 'Actividades económicas (OSM)' (Overpass API): comercios, oficinas, talleres y servicios (restaurantes, bancos, gasolineras, hospedaje) georreferenciados en OpenStreetMap. Sigue faltando el directorio de empresas/patentes municipal para cifras de empleo formal por actividad; OSM da ubicación, no empleo. Corresponde a DAE-010 'Informe de Diagnóstico Económico' (Tabla 11, MAPRIOT); Turismo y Valores de suelo quedan de apoyo del mismo entregable (M2.3.00) — ver el mapa de Resultados del eje para lo que falta de él.",
+   "sintesis": false,
+   "apoyo": false
   },
   {
-   "codigo": "2.3.20",
-   "nombre": "Turismo (apoyo)",
+   "codigo": "M2.4.00",
+   "nombre": "Capacidad de gestión municipal (apoyo)",
    "bloque": "2",
-   "componente": "2.3",
-   "correlativo": "20",
-   "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
-   "guia_invu": false,
-   "condicion": "si aplica",
-   "observacion": "Parte de DAE-010 (actividades agropecuarias y turísticas); apoyo de M2.3.01 (sin cambio de código).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.3.21",
-   "nombre": "Valores de suelo (apoyo)",
-   "bloque": "2",
-   "componente": "2.3",
-   "correlativo": "21",
-   "etapa": 4,
-   "resuelve": "atlas",
-   "atlas": "eco_valores_zh",
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Plataforma de Valores de Terrenos por Zonas Homogéneas del ONT (Ministerio de Hacienda), geoservicio ArcGIS, recortada al cantón. No se usan los valores de los remates judiciales: son una muestra sesgada (solo donde hubo un remate), no representativa del mercado. Parte de DAE-010 (valor del suelo urbano y rural); apoyo de M2.3.01 (antes M2.3.03).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.3.22",
-   "nombre": "Resultados del eje económico (apoyo)",
-   "bloque": "2",
-   "componente": "2.3",
-   "correlativo": "22",
+   "componente": "2.4",
+   "correlativo": "00",
    "etapa": 4,
    "resuelve": "equipo",
    "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Síntesis interna del componente; cierra DAE-010. De lo que pide ese entregable, falta por armar: tendencia del mercado del suelo (serie histórica, no solo el valor puntual de 2.3.21), tenencia de la tierra (catastro ya cargado en M0.0.10, falta cruzarlo por régimen de propiedad) y la relación economía-uso del suelo, que se redacta a mano cruzando este eje con M2.2.01. No es en sí misma un entregable del MAPRIOT: queda como mapa de apoyo (antes M2.3.90).",
-   "sintesis": false
+   "observacion": "Personal técnico y presupuesto de la unidad de planificación, nivel de digitalización del catastro y los trámites. Parte de DAE-011; apoyo de M2.4.01.",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.4.00",
+   "nombre": "Instrumentos de planificación vigentes (apoyo)",
+   "bloque": "2",
+   "componente": "2.4",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Plan regulador anterior y reglamentos conexos que siguen rigiendo mientras se publica el nuevo, plan de desarrollo cantonal, convenios de delegación de competencias. Parte de DAE-011; apoyo de M2.4.01 (antes M2.4.03).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.4.00",
+   "nombre": "Articulación interinstitucional (apoyo)",
+   "bloque": "2",
+   "componente": "2.4",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Competencias concurrentes con SETENA, INVU, AyA, ICE, MOPT, CNE y demás instituciones con presencia en el territorio, y los mecanismos de coordinación que ya existen. Parte de DAE-011; apoyo de M2.4.01 (antes M2.4.04).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.4.00",
+   "nombre": "Resultados del eje político-institucional (apoyo)",
+   "bloque": "2",
+   "componente": "2.4",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Síntesis interna del componente; cierra DAE-011 con las políticas públicas vigentes que inciden en el territorio, su eficacia y áreas de mejora (Ley N.°4240, art. 16 inc. a; Ley N.°7554, art. 28). No es en sí misma un entregable del MAPRIOT: queda de apoyo (antes M2.4.90).",
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "M2.4.01",
@@ -2543,64 +2691,39 @@
    "atlas": null,
    "guia_invu": true,
    "condicion": "opcional",
-   "observacion": "Corresponde a DAE-011 'Informe Político Institucional' (Tabla 11, MAPRIOT): entidades políticas y administrativas (local, regional, nacional) con competencia directa sobre el territorio. Capacidad de gestión municipal (2.4.20), instrumentos de planificación (2.4.21) y articulación interinstitucional (2.4.22) son partes del mismo informe, no mapas aparte: quedan como apoyo.",
-   "sintesis": false
+   "observacion": "Corresponde a DAE-011 'Informe Político Institucional' (Tabla 11, MAPRIOT): entidades políticas y administrativas (local, regional, nacional) con competencia directa sobre el territorio. Capacidad de gestión municipal, instrumentos de planificación y articulación interinstitucional son partes del mismo informe, no mapas aparte: quedan de apoyo (M2.4.00).",
+   "sintesis": false,
+   "apoyo": false
   },
   {
-   "codigo": "2.4.20",
-   "nombre": "Capacidad de gestión municipal (apoyo)",
+   "codigo": "M2.5.00",
+   "nombre": "Restricciones legales y ABRE, detalle (apoyo)",
    "bloque": "2",
-   "componente": "2.4",
-   "correlativo": "20",
+   "componente": "2.5",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "base_areas_protegidas",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Dónde rigen las restricciones (ABRE, zonas de protección, retiros). Parte espacial de apoyo de DAE-012 / M2.5.01 (antes M2.5.01 era el código oficial; pasado a apoyo el 2026-12-05 porque el entregable en sí es la revisión normativa, no el mapa de restricciones).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.5.00",
+   "nombre": "Resultados del eje jurídico (apoyo)",
+   "bloque": "2",
+   "componente": "2.5",
+   "correlativo": "00",
    "etapa": 4,
    "resuelve": "equipo",
    "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Personal técnico y presupuesto de la unidad de planificación, nivel de digitalización del catastro y los trámites. Parte de DAE-011; apoyo de M2.4.01 (sin cambio de código).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.4.21",
-   "nombre": "Instrumentos de planificación vigentes (apoyo)",
-   "bloque": "2",
-   "componente": "2.4",
-   "correlativo": "21",
-   "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Plan regulador anterior y reglamentos conexos que siguen rigiendo mientras se publica el nuevo, plan de desarrollo cantonal, convenios de delegación de competencias. Parte de DAE-011; apoyo de M2.4.01 (antes M2.4.03).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.4.22",
-   "nombre": "Articulación interinstitucional (apoyo)",
-   "bloque": "2",
-   "componente": "2.4",
-   "correlativo": "22",
-   "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Competencias concurrentes con SETENA, INVU, AyA, ICE, MOPT, CNE y demás instituciones con presencia en el territorio, y los mecanismos de coordinación que ya existen. Parte de DAE-011; apoyo de M2.4.01 (antes M2.4.04).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.4.23",
-   "nombre": "Resultados del eje político-institucional (apoyo)",
-   "bloque": "2",
-   "componente": "2.4",
-   "correlativo": "23",
-   "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Síntesis interna del componente; cierra DAE-011 con las políticas públicas vigentes que inciden en el territorio, su eficacia y áreas de mejora (Ley N.°4240, art. 16 inc. a; Ley N.°7554, art. 28). No es en sí misma un entregable del MAPRIOT: queda como mapa de apoyo (antes M2.4.90).",
-   "sintesis": false
+   "observacion": "Síntesis interna del componente; cierra DAE-012. No es en sí misma un entregable del MAPRIOT: queda de apoyo (antes M2.5.90).",
+   "sintesis": false,
+   "apoyo": true
   },
   {
    "codigo": "M2.5.01",
@@ -2613,36 +2736,9 @@
    "atlas": null,
    "guia_invu": true,
    "condicion": null,
-   "observacion": "El atlas ya tiene la capa de planes reguladores vigentes. Corresponde a DAE-012 'Análisis Legal del Área a Planificar' (Tabla 11, MAPRIOT): revisión de leyes, decretos, reglamentos municipales, jurisprudencia y demás regulaciones que afectan el desarrollo y uso del suelo; falta la revisión documental propiamente (jurisprudencia, reglamentos conexos), que no tiene geometría y se redacta a mano. Renumerado desde M2.5.02 el 2026-12-05: es el entregable en sí (revisión normativa), y Restricciones legales y ABRE (2.5.20) es su parte espacial de apoyo.",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.5.20",
-   "nombre": "Restricciones legales y ABRE, detalle (apoyo)",
-   "bloque": "2",
-   "componente": "2.5",
-   "correlativo": "20",
-   "etapa": 4,
-   "resuelve": "atlas",
-   "atlas": "base_areas_protegidas",
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Dónde rigen las restricciones (ABRE, zonas de protección, retiros). Parte espacial de apoyo de DAE-012 / M2.5.01 (antes M2.5.01 era el código oficial; renombrado y pasado a apoyo el 2026-12-05 porque el entregable en sí es la revisión normativa, no el mapa de restricciones).",
-   "sintesis": false
-  },
-  {
-   "codigo": "2.5.21",
-   "nombre": "Resultados del eje jurídico (apoyo)",
-   "bloque": "2",
-   "componente": "2.5",
-   "correlativo": "21",
-   "etapa": 4,
-   "resuelve": "equipo",
-   "atlas": null,
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Síntesis interna del componente; cierra DAE-012. No es en sí misma un entregable del MAPRIOT: queda como mapa de apoyo (antes M2.5.90).",
-   "sintesis": false
+   "observacion": "El atlas ya tiene la capa de planes reguladores vigentes. Corresponde a DAE-012 'Análisis Legal del Área a Planificar' (Tabla 11, MAPRIOT): revisión de leyes, decretos, reglamentos municipales, jurisprudencia y demás regulaciones que afectan el desarrollo y uso del suelo; falta la revisión documental propiamente (jurisprudencia, reglamentos conexos), que no tiene geometría y se redacta a mano. Renumerado desde M2.5.02 el 2026-12-05: es el entregable en sí (revisión normativa), y Restricciones legales y ABRE (mapa de apoyo M2.5.00) es su parte espacial de apoyo.",
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M2.9.01",
@@ -2656,7 +2752,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Síntesis del bloque",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
   },
   {
    "codigo": "M2.9.02",
@@ -2670,7 +2767,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
   },
   {
    "codigo": "M3.1.01",
@@ -2684,7 +2782,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M3.2.01",
@@ -2698,7 +2797,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M3.2.02",
@@ -2712,7 +2812,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Se construye en taller de visión",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M3.2.03",
@@ -2726,7 +2827,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Limitado por capacidad de carga y finanzas municipales",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M3.3.01",
@@ -2740,7 +2842,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "El calibrador ya calcula hectáreas por uso y densidad",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M3.9.01",
@@ -2754,7 +2857,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Síntesis del bloque",
-   "sintesis": true
+   "sintesis": true,
+   "apoyo": false
   },
   {
    "codigo": "M4.1.01",
@@ -2768,7 +2872,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "Colores en códigos RGB de la Tabla 3 de la Guía de Cartografía",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M4.1.02",
@@ -2782,7 +2887,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Art. 40 Ley 4240; base de la cesión de áreas",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M4.2.01",
@@ -2796,7 +2902,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "Jerarquía nacional y cantonal, vías propuestas",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M4.3.01",
@@ -2810,7 +2917,8 @@
    "guia_invu": true,
    "condicion": null,
    "observacion": "Debe coincidir con el catastro",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M4.4.01",
@@ -2824,7 +2932,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "No es un uso de suelo, es una capa superpuesta",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   },
   {
    "codigo": "M4.5.01",
@@ -2838,7 +2947,8 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Deriva de M1.9.02 y de la viabilidad ambiental",
-   "sintesis": false
+   "sintesis": false,
+   "apoyo": false
   }
  ],
  "matriz_compatibilidad": {

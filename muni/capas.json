@@ -355,7 +355,7 @@
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:SENARA_ZONA_DE_RESTRICCION_ABSOLUTA",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
-          "nota": "Restricción legal para construir sobre acuífero. Alimenta M1.1.05 y 2.5.20 (apoyo, restricciones legales y ABRE): no es solo insumo ambiental, es limitante jurídica.",
+          "nota": "Restricción legal para construir sobre acuífero. Alimenta M1.1.05 y M2.5.00 (mapa de apoyo: Restricciones legales y ABRE): no es solo insumo ambiental, es limitante jurídica.",
           "filtrar_canton": true
         },
         {
@@ -776,7 +776,7 @@
           "estado": "disponible",
           "calculada": "distrital_inec",
           "campo": "nbi.pct_1mas_carencia",
-          "nota": "Porcentaje de hogares con al menos una Necesidad Básica Insatisfecha (NBI) por distrito. Proxy oficial del INEC para vulnerabilidad social; no es lo mismo que la línea de pobreza por ingreso. Alimenta 2.1.20 Pobreza y vulnerabilidad social (apoyo).",
+          "nota": "Porcentaje de hogares con al menos una Necesidad Básica Insatisfecha (NBI) por distrito. Proxy oficial del INEC para vulnerabilidad social; no es lo mismo que la línea de pobreza por ingreso. Alimenta M2.1.00, mapa de apoyo: Pobreza y vulnerabilidad social.",
           "unidad": "% hogares NBI"
         },
         {
@@ -785,7 +785,7 @@
           "estado": "disponible",
           "calculada": "distrital_inec",
           "campo": "_calc:deficit_pct",
-          "nota": "Déficit cualitativo de vivienda (viviendas con carencias de materiales/espacio/servicios) como % del total de viviendas del distrito. Es solo el déficit CUALITATIVO (no incluye el cuantitativo: unidades nuevas que faltan). Alimenta 2.1.21 Déficit de vivienda (apoyo).",
+          "nota": "Déficit cualitativo de vivienda (viviendas con carencias de materiales/espacio/servicios) como % del total de viviendas del distrito. Es solo el déficit CUALITATIVO (no incluye el cuantitativo: unidades nuevas que faltan). Alimenta M2.1.00, mapa de apoyo: Déficit de vivienda.",
           "unidad": "% viviendas"
         },
         {
@@ -822,7 +822,7 @@
           "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — geoservicio ArcGIS",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "Alimenta 2.3.21 Valores de suelo (apoyo). Es la Plataforma de Valores de Terrenos por Zonas Homogéneas real del ONT (polígonos, no una muestra): campo VALOR en colones/m², COD_ZONAH y NOMBRE_ZONAH identifican la zona, TIPO_DE_USO el tipo de vía. Este geoservicio ya se usaba puntualmente en PlanoExactoCR para enriquecer cada remate judicial (scripts/actualizar.py, zona_homogenea()); acá se consulta completo, recortado al cantón, como cualquier otra capa nacional del ArcGIS de una institución. No se usan los valores de los remates como indicador (son una muestra sesgada: solo donde hubo un remate, no representativa del mercado)."
+          "nota": "Alimenta M2.3.00, mapa de apoyo: Valores de suelo. Es la Plataforma de Valores de Terrenos por Zonas Homogéneas real del ONT (polígonos, no una muestra): campo VALOR en colones/m², COD_ZONAH y NOMBRE_ZONAH identifican la zona, TIPO_DE_USO el tipo de vía. Este geoservicio ya se usaba puntualmente en PlanoExactoCR para enriquecer cada remate judicial (scripts/actualizar.py, zona_homogenea()); acá se consulta completo, recortado al cantón, como cualquier otra capa nacional del ArcGIS de una institución. No se usan los valores de los remates como indicador (son una muestra sesgada: solo donde hubo un remate, no representativa del mercado)."
         },
         {
           "nombre": "Actividades económicas (OSM)",
@@ -831,6 +831,14 @@
           "estado": "disponible",
           "filtrar_canton": true,
           "nota": "Comercios (shop=*), oficinas y servicios profesionales (office=*), talleres y pequeña industria (craft=*), y una lista de amenities/tourism típicamente comerciales (restaurantes, bancos, gasolineras, hospedaje, etc.). Es la fuente de actividades económicas que le faltaba a M2.3.01 (antes 'pendiente': sin fuente de actividades/empleo). La cobertura de OSM en Costa Rica es despareja por cantón —buena en zonas con mapeo comunitario activo, floja en otras— así que esto complementa, no sustituye, un censo de patentes municipal."
+        },
+        {
+          "nombre": "Turismo (OSM)",
+          "archivo": "overpass:node[\"tourism\"~\"^(hotel|guest_house|hostel|motel|apartment|camp_site)$\"];way[\"tourism\"~\"^(hotel|guest_house|hostel|motel|apartment|camp_site)$\"];node[\"tourism\"~\"^(attraction|viewpoint|theme_park|zoo|artwork)$\"];way[\"tourism\"~\"^(attraction|viewpoint|theme_park|zoo|artwork)$\"];node[\"natural\"=\"beach\"];way[\"natural\"=\"beach\"];node[\"historic\"~\"^(monument|memorial)$\"];way[\"historic\"~\"^(monument|memorial)$\"];node[\"amenity\"=\"car_rental\"];way[\"amenity\"=\"car_rental\"];node[\"zoo\"=\"butterfly\"];way[\"zoo\"=\"butterfly\"];",
+          "fuente": "OpenStreetMap (Overpass API) — mapeo colaborativo, no es un registro oficial",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "Hospedaje (hoteles, hostales, cabinas, campings), puntos de interés turístico (miradores, atracciones, parques temáticos, zoológicos y mariposarios con zoo=butterfly), playas con nombre, monumentos y sitios conmemorativos, y renta de carro. Es la fuente que le faltaba a 'Turismo' (mapa de apoyo de M2.3.01, DAE-010): antes era puramente narrativo ('si aplica'), ahora tiene una lámina propia. Mismo matiz de cobertura despareja por cantón que las otras capas de OSM del atlas."
         }
       ]
     }
