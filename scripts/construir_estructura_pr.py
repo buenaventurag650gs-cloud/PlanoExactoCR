@@ -819,7 +819,15 @@ MAPAS = [
      False, None, "AAA; el calibrador ya calcula agua, saneamiento y densidad por zona"),
 
     # ---- Bloque 2 · Eje social
-    ("M2.1.01", "Densidad de población", 4, "atlas", "soc_densidad", False, None, ""),
+    # 2026-12-05: resto de la Tabla 11 del MAPRIOT — DAE-001 y DAE-002 (Eje Social). Igual
+    # que con el Eje Físico-Espacial, se omite "DAE" como código propio y se deja la
+    # referencia en la observación.
+    #  DAE-001 Diagnóstico de Población          -> M2.1.01 + M2.1.02 (ya existían)
+    #  DAE-002 Análisis Cultural y Social         -> M2.1.05 (nuevo: nada lo cubría todavía)
+    ("M2.1.01", "Densidad de población", 4, "atlas", "soc_densidad", False, None,
+     "Junto con M2.1.02, corresponde a DAE-001 'Diagnóstico de Población' (Tabla 11, "
+     "MAPRIOT): población total y distribución por edad/sexo salen de la estimación "
+     "INEC 2022 por distrito; urbana/rural, de la UGM 2025."),
     ("M2.1.02", "Crecimiento y proyección de población por distrito", 4, "atlas", "soc_crecimiento",
      False, None,
      "Es la tasa de crecimiento intercensal del INEC por distrito (no una "
@@ -835,6 +843,14 @@ MAPAS = [
      "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el "
      "déficit cuantitativo (unidades nuevas que faltan), que el INEC no publica con "
      "geometría distrital."),
+    ("M2.1.05", "Análisis cultural y social del territorio", 4, "equipo", None,
+     False, None,
+     "Corresponde a DAE-002 'Análisis Cultural y Social del Territorio' (Tabla 11, "
+     "MAPRIOT): prácticas culturales dominantes, sitios históricos, estructura "
+     "social, actores clave (comunales y económicos) y, donde existan, territorios "
+     "indígenas. Es sobre todo un informe narrativo (talleres, entrevistas, fuentes "
+     "documentales); la única pieza con geometría propia ya cargada en el atlas son "
+     "los Territorios indígenas (ICE/CONAI), reutilizados de M0.0.09 ABRE."),
     ("M2.1.90", "Resultados del eje social", 4, "equipo", None,
      False, None, "Síntesis del componente"),
 
@@ -937,8 +953,16 @@ MAPAS = [
      False, None, "Síntesis del componente"),
 
     # ---- Bloque 2 · Eje económico
+    # 2026-12-05: Tabla 11 del MAPRIOT — a diferencia del Eje Físico-Espacial y el Social
+    # (varios DAE repartidos entre varios mapas), acá un solo entregable (DAE-010) cubre
+    # todo el eje completo. Se referencia en M2.3.01 (el mapa más cercano al contenido
+    # pedido) y se deja el detalle de lo que falta en la síntesis (M2.3.90).
     ("M2.3.01", "Actividades económicas", 4, "atlas", "eco_actividades",
-     False, None, "Requiere el directorio de empresas"),
+     False, None,
+     "Requiere el directorio de empresas. Corresponde a DAE-010 'Informe de "
+     "Diagnóstico Económico' (Tabla 11, MAPRIOT) junto con M2.3.02 (agropecuario y "
+     "turístico) y M2.3.03 (valor del suelo); ver M2.3.90 para lo que falta de ese "
+     "entregable."),
     ("M2.3.02", "Turismo", 4, "equipo", None, False, "si aplica", ""),
     ("M2.3.03", "Valores de suelo", 4, "atlas", "eco_valores_zh",
      False, None,
@@ -947,14 +971,27 @@ MAPAS = [
      "remates judiciales: son una muestra sesgada (solo donde hubo un remate), no "
      "representativa del mercado."),
     ("M2.3.90", "Resultados del eje económico", 4, "equipo", None,
-     False, None, "Síntesis del componente"),
+     False, None,
+     "Síntesis del componente; cierra DAE-010 'Informe de Diagnóstico Económico' "
+     "(Tabla 11, MAPRIOT). De lo que pide ese entregable, falta por armar: tendencia "
+     "del mercado del suelo (serie histórica, no solo el valor puntual de M2.3.03), "
+     "tenencia de la tierra (catastro ya cargado en M0.0.10, falta cruzarlo por "
+     "régimen de propiedad) y la relación economía-uso del suelo, que se redacta a "
+     "mano cruzando este eje con M2.2.01."),
 
     # ---- Bloque 2 · Eje político-institucional
-    ("M2.4.01", "Actores e instituciones", 4, "equipo", None, False, "opcional", ""),
+    # 2026-12-05: DAE-011 cubre el eje completo; es casi enteramente un informe narrativo
+    # (no hay geometría propia), así que se referencia en M2.4.01 (lo más cercano:
+    # identificación de entidades) y en la síntesis M2.4.90.
+    ("M2.4.01", "Actores e instituciones", 4, "equipo", None, False, "opcional",
+     "Corresponde a DAE-011 'Informe Político Institucional' (Tabla 11, MAPRIOT): "
+     "entidades políticas y administrativas (local, regional, nacional) con "
+     "competencia directa sobre el territorio."),
     ("M2.4.02", "Capacidad de gestión municipal", 4, "equipo", None,
      False, None,
      "Personal técnico y presupuesto de la unidad de planificación, nivel de "
-     "digitalización del catastro y los trámites"),
+     "digitalización del catastro y los trámites. Parte de DAE-011: capacidad "
+     "institucional para implementar políticas y gestionar proyectos."),
     ("M2.4.03", "Instrumentos de planificación vigentes", 4, "equipo", None,
      False, None,
      "Plan regulador anterior y reglamentos conexos que siguen rigiendo mientras se "
@@ -964,15 +1001,28 @@ MAPAS = [
      False, None,
      "Competencias concurrentes con SETENA, INVU, AyA, ICE, MOPT, CNE y demás "
      "instituciones con presencia en el territorio, y los mecanismos de "
-     "coordinación que ya existen"),
+     "coordinación que ya existen. Parte de DAE-011: colaboración entre niveles de "
+     "gobierno."),
     ("M2.4.90", "Resultados del eje político-institucional", 4, "equipo", None,
-     False, None, "Síntesis del componente"),
+     False, None,
+     "Síntesis del componente; cierra DAE-011 con las políticas públicas vigentes "
+     "que inciden en el territorio, su eficacia y áreas de mejora (Ley N.°4240, art. "
+     "16 inc. a; Ley N.°7554, art. 28)."),
 
     # ---- Bloque 2 · Eje jurídico
+    # 2026-12-05: DAE-012 cubre el eje completo. M2.5.01 es la parte con geometría propia
+    # (restricciones espaciales); M2.5.02 es la revisión documental de normativa.
     ("M2.5.01", "Restricciones legales y ABRE (detalle)", 4, "atlas", "base_areas_protegidas",
-     False, None, ""),
+     False, None,
+     "Parte espacial de DAE-012 'Análisis Legal del Área a Planificar' (Tabla 11, "
+     "MAPRIOT): dónde rigen las restricciones (ABRE, zonas de protección, retiros)."),
     ("M2.5.02", "Normativa y zonificación vigentes", 4, "atlas", None,
-     False, None, "El atlas ya tiene la capa de planes reguladores vigentes"),
+     False, None,
+     "El atlas ya tiene la capa de planes reguladores vigentes. Corresponde a "
+     "DAE-012: revisión de leyes, decretos, reglamentos municipales, jurisprudencia "
+     "y demás regulaciones que afectan el desarrollo y uso del suelo; falta la "
+     "revisión documental propiamente (jurisprudencia, reglamentos conexos), que no "
+     "tiene geometría y se redacta a mano."),
     ("M2.5.90", "Resultados del eje jurídico", 4, "equipo", None,
      False, None, "Síntesis del componente"),
 

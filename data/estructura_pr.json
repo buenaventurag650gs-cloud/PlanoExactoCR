@@ -2179,7 +2179,7 @@
    "atlas": "soc_densidad",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "",
+   "observacion": "Junto con M2.1.02, corresponde a DAE-001 'Diagnóstico de Población' (Tabla 11, MAPRIOT): población total y distribución por edad/sexo salen de la estimación INEC 2022 por distrito; urbana/rural, de la UGM 2025.",
    "sintesis": false
   },
   {
@@ -2222,6 +2222,20 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el déficit cuantitativo (unidades nuevas que faltan), que el INEC no publica con geometría distrital.",
+   "sintesis": false
+  },
+  {
+   "codigo": "M2.1.05",
+   "nombre": "Análisis cultural y social del territorio",
+   "bloque": "2",
+   "componente": "2.1",
+   "correlativo": "05",
+   "etapa": 4,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Corresponde a DAE-002 'Análisis Cultural y Social del Territorio' (Tabla 11, MAPRIOT): prácticas culturales dominantes, sitios históricos, estructura social, actores clave (comunales y económicos) y, donde existan, territorios indígenas. Es sobre todo un informe narrativo (talleres, entrevistas, fuentes documentales); la única pieza con geometría propia ya cargada en el atlas son los Territorios indígenas (ICE/CONAI), reutilizados de M0.0.09 ABRE.",
    "sintesis": false
   },
   {
@@ -2473,7 +2487,7 @@
    "atlas": "eco_actividades",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Requiere el directorio de empresas",
+   "observacion": "Requiere el directorio de empresas. Corresponde a DAE-010 'Informe de Diagnóstico Económico' (Tabla 11, MAPRIOT) junto con M2.3.02 (agropecuario y turístico) y M2.3.03 (valor del suelo); ver M2.3.90 para lo que falta de ese entregable.",
    "sintesis": false
   },
   {
@@ -2515,7 +2529,7 @@
    "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Síntesis del componente",
+   "observacion": "Síntesis del componente; cierra DAE-010 'Informe de Diagnóstico Económico' (Tabla 11, MAPRIOT). De lo que pide ese entregable, falta por armar: tendencia del mercado del suelo (serie histórica, no solo el valor puntual de M2.3.03), tenencia de la tierra (catastro ya cargado en M0.0.10, falta cruzarlo por régimen de propiedad) y la relación economía-uso del suelo, que se redacta a mano cruzando este eje con M2.2.01.",
    "sintesis": true
   },
   {
@@ -2529,7 +2543,7 @@
    "atlas": null,
    "guia_invu": false,
    "condicion": "opcional",
-   "observacion": "",
+   "observacion": "Corresponde a DAE-011 'Informe Político Institucional' (Tabla 11, MAPRIOT): entidades políticas y administrativas (local, regional, nacional) con competencia directa sobre el territorio.",
    "sintesis": false
   },
   {
@@ -2543,7 +2557,7 @@
    "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Personal técnico y presupuesto de la unidad de planificación, nivel de digitalización del catastro y los trámites",
+   "observacion": "Personal técnico y presupuesto de la unidad de planificación, nivel de digitalización del catastro y los trámites. Parte de DAE-011: capacidad institucional para implementar políticas y gestionar proyectos.",
    "sintesis": false
   },
   {
@@ -2571,7 +2585,7 @@
    "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Competencias concurrentes con SETENA, INVU, AyA, ICE, MOPT, CNE y demás instituciones con presencia en el territorio, y los mecanismos de coordinación que ya existen",
+   "observacion": "Competencias concurrentes con SETENA, INVU, AyA, ICE, MOPT, CNE y demás instituciones con presencia en el territorio, y los mecanismos de coordinación que ya existen. Parte de DAE-011: colaboración entre niveles de gobierno.",
    "sintesis": false
   },
   {
@@ -2585,7 +2599,7 @@
    "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Síntesis del componente",
+   "observacion": "Síntesis del componente; cierra DAE-011 con las políticas públicas vigentes que inciden en el territorio, su eficacia y áreas de mejora (Ley N.°4240, art. 16 inc. a; Ley N.°7554, art. 28).",
    "sintesis": true
   },
   {
@@ -2599,7 +2613,7 @@
    "atlas": "base_areas_protegidas",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "",
+   "observacion": "Parte espacial de DAE-012 'Análisis Legal del Área a Planificar' (Tabla 11, MAPRIOT): dónde rigen las restricciones (ABRE, zonas de protección, retiros).",
    "sintesis": false
   },
   {
@@ -2613,7 +2627,7 @@
    "atlas": null,
    "guia_invu": false,
    "condicion": null,
-   "observacion": "El atlas ya tiene la capa de planes reguladores vigentes",
+   "observacion": "El atlas ya tiene la capa de planes reguladores vigentes. Corresponde a DAE-012: revisión de leyes, decretos, reglamentos municipales, jurisprudencia y demás regulaciones que afectan el desarrollo y uso del suelo; falta la revisión documental propiamente (jurisprudencia, reglamentos conexos), que no tiene geometría y se redacta a mano.",
    "sintesis": false
   },
   {
