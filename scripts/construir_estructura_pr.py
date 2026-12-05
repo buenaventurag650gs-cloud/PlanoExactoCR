@@ -916,7 +916,11 @@ MAPAS = [
      "(Tabla 11, MAPRIOT). 2026-12-05: se retira 'Jerarquía vial (apoyo)' como mapa "
      "aparte del índice — la clasificación funcional de la red vial ya se describía "
      "como detalle de este mismo entregable; mantenerla como entrada propia solo "
-     "duplicaba el insumo. Renumerado desde M2.2.06 el 2026-12-05."),
+     "duplicaba el insumo. Renumerado desde M2.2.06 el 2026-12-05. Sigue faltando el "
+     "conteo de tránsito promedio diario (TPDA): el MOPT (Dirección de Planificación "
+     "Sectorial) solo mantiene 13 estaciones permanentes y publica el dato en el "
+     "Anuario Estadístico del Sector Transporte (tabla, no geoservicio); LANAMME hace "
+     "conteos puntuales por proyecto, tampoco como capa pública. Checklist: FP05."),
     ("M2.2.05", "Servicios públicos", 4, "atlas", "servicios",
      True, None,
      "Agua potable (ASADAS, concesiones y tomas registradas, más —desde el "
@@ -974,6 +978,15 @@ MAPAS = [
     ("M2.2.00", "Patrimonio urbano (apoyo)", 4, "equipo", None, False, None,
      "Ningún DAE del eje físico-espacial lo pide con nombre propio: queda de apoyo "
      "(antes M2.2.11)."),
+    ("M2.2.00", "Alumbrado público (apoyo)", 4, "equipo", None, False, None,
+     "ARESEP regula la tarifa y la calidad del servicio, pero el inventario "
+     "georreferenciado de luminarias lo lleva cada distribuidora eléctrica (ICE, "
+     "CNFL, ESPH o la cooperativa rural según el cantón), no una fuente nacional "
+     "única; no hay geoservicio público. Complementa la red y postes eléctricos que "
+     "ya trae M2.2.05 (Servicios públicos): esos son la infraestructura de "
+     "distribución, esto sería la cobertura real del servicio de iluminación de "
+     "calles y espacio público, útil para los informes de seguridad y espacio "
+     "público del eje físico-espacial. Checklist: FP06."),
     ("M2.2.00", "Resultados del eje físico-espacial (apoyo)", 4, "equipo", None,
      False, None,
      "Síntesis interna del componente, paso previo a M2.9.01. No es en sí misma un "
@@ -1378,6 +1391,29 @@ FUENTES_PENDIENTES = [
      "Consulta directa a la Dirección de Planeamiento del ICT, aclarando que se busca el "
      "listado de establecimientos declarados del cantón, no el universo completo.",
      "Listado de establecimientos por cantón", "pendiente", []),
+    ("FP05", "Conteos de tránsito promedio diario (TPDA) por estación", "MOPT",
+     "institucional", ["M2.2.04 Circulación y transporte"],
+     "Volumen vehicular real en los puntos de mayor flujo del cantón: hoy el mapa de "
+     "circulación solo tiene paradas de autobús y la red vial, sin ninguna medida de "
+     "demanda o congestión.",
+     "El MOPT (Dirección de Planificación Sectorial) solo opera 13 estaciones "
+     "permanentes a nivel nacional y publica el dato en el Anuario Estadístico del "
+     "Sector Transporte (tabla, no geoservicio); para cantones sin estación permanente, "
+     "LANAMME hace conteos puntuales por proyecto — consultar si hay alguno reciente "
+     "del cantón en su repositorio institucional.",
+     "Tabla por estación/punto con coordenadas y TPDA del año más reciente disponible",
+     "pendiente", []),
+    ("FP06", "Inventario de alumbrado público", "Distribuidora eléctrica (ICE, CNFL, ESPH "
+     "o cooperativa rural, según el cantón)",
+     "institucional", ["M2.2.00 Alumbrado público (apoyo)"],
+     "Cobertura real del servicio de iluminación de calles y espacio público — un "
+     "insumo típico de los informes de seguridad urbana y espacio público, distinto de "
+     "la red y postes eléctricos (infraestructura de distribución) que ya trae M2.2.05.",
+     "ARESEP regula la tarifa y calidad del servicio pero no publica el inventario "
+     "georreferenciado; hay que pedirlo directo a la distribuidora que atiende el "
+     "cantón (ICE, CNFL, ESPH o la cooperativa rural correspondiente).",
+     "Tabla o capa de puntos de luminarias, con estado si lo manejan así",
+     "pendiente", []),
     ("FM01", "Valor declarado de bienes inmuebles (Plataforma de Valores)", "Municipalidad",
      "municipal", ["M2.3.00 Valores de suelo (apoyo)"],
      "Valor real declarado por finca para el impuesto de bienes inmuebles: a nivel de "

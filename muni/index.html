@@ -381,6 +381,12 @@
   .rot-asp { position:absolute; transform:translate(-50%,-50%); color:#1b5e20;
              font-size:calc(2.1mm * var(--k)); font-weight:700; white-space:nowrap;
              text-shadow:0 0 2px #fff, 0 0 2px #fff; }
+  /* País vecino (Nicaragua/Panamá): texto claro sobre el gris oscuro fijo del polígono
+     (paisesVecinosFill, #4d4d4d), por eso la sombra es oscura y no blanca como el resto. */
+  .rot-pais { position:absolute; transform:translate(-50%,-50%); color:#f2f2f2;
+              font-size:calc(2.4mm * var(--k)); font-weight:700; font-style:italic;
+              letter-spacing:0.03em; white-space:nowrap;
+              text-shadow:0 0 2px #000, 0 0 2px #000; }
   /* Rótulos de la grilla CRTM05: van por fuera del marco, en los cuatro lados. */
   .lam-rej { position:absolute; top:calc(3.6mm * var(--k)); bottom:calc(3.6mm * var(--k));
              left:calc(4.8mm * var(--k)); right:calc(4.8mm * var(--k)); pointer-events:none; }

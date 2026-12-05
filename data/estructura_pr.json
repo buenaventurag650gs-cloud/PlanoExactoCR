@@ -2367,6 +2367,21 @@
   },
   {
    "codigo": "M2.2.00",
+   "nombre": "Alumbrado público (apoyo)",
+   "bloque": "2",
+   "componente": "2.2",
+   "correlativo": "00",
+   "etapa": 4,
+   "resuelve": "equipo",
+   "atlas": null,
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "ARESEP regula la tarifa y la calidad del servicio, pero el inventario georreferenciado de luminarias lo lleva cada distribuidora eléctrica (ICE, CNFL, ESPH o la cooperativa rural según el cantón), no una fuente nacional única; no hay geoservicio público. Complementa la red y postes eléctricos que ya trae M2.2.05 (Servicios públicos): esos son la infraestructura de distribución, esto sería la cobertura real del servicio de iluminación de calles y espacio público, útil para los informes de seguridad y espacio público del eje físico-espacial. Checklist: FP06.",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.2.00",
    "nombre": "Resultados del eje físico-espacial (apoyo)",
    "bloque": "2",
    "componente": "2.2",
@@ -2436,7 +2451,7 @@
    "atlas": "circulacion_transporte",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público todavía). Corresponde a DAE-006 'Estudio Básico de Circulación y Transporte' (Tabla 11, MAPRIOT). 2026-12-05: se retira 'Jerarquía vial (apoyo)' como mapa aparte del índice — la clasificación funcional de la red vial ya se describía como detalle de este mismo entregable; mantenerla como entrada propia solo duplicaba el insumo. Renumerado desde M2.2.06 el 2026-12-05.",
+   "observacion": "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público todavía). Corresponde a DAE-006 'Estudio Básico de Circulación y Transporte' (Tabla 11, MAPRIOT). 2026-12-05: se retira 'Jerarquía vial (apoyo)' como mapa aparte del índice — la clasificación funcional de la red vial ya se describía como detalle de este mismo entregable; mantenerla como entrada propia solo duplicaba el insumo. Renumerado desde M2.2.06 el 2026-12-05. Sigue faltando el conteo de tránsito promedio diario (TPDA): el MOPT (Dirección de Planificación Sectorial) solo mantiene 13 estaciones permanentes y publica el dato en el Anuario Estadístico del Sector Transporte (tabla, no geoservicio); LANAMME hace conteos puntuales por proyecto, tampoco como capa pública. Checklist: FP05.",
    "sintesis": false,
    "apoyo": false
   },
@@ -4000,6 +4015,34 @@
    "para_que_sirve": "Universo formal de hospedaje declarado. No sustituye un dato de ocupación o precio: el ICT no cubre alquiler vacacional (Airbnb/Booking) y hay criterio legal que le impide informar sobre negocios sin declaratoria ni CST.",
    "como_solicitarlo": "Consulta directa a la Dirección de Planeamiento del ICT, aclarando que se busca el listado de establecimientos declarados del cantón, no el universo completo.",
    "formato_esperado": "Listado de establecimientos por cantón",
+   "estado": "pendiente",
+   "municipalidades": []
+  },
+  {
+   "id": "FP05",
+   "nombre": "Conteos de tránsito promedio diario (TPDA) por estación",
+   "fuente": "MOPT",
+   "tipo_fuente": "institucional",
+   "fortalece": [
+    "M2.2.04 Circulación y transporte"
+   ],
+   "para_que_sirve": "Volumen vehicular real en los puntos de mayor flujo del cantón: hoy el mapa de circulación solo tiene paradas de autobús y la red vial, sin ninguna medida de demanda o congestión.",
+   "como_solicitarlo": "El MOPT (Dirección de Planificación Sectorial) solo opera 13 estaciones permanentes a nivel nacional y publica el dato en el Anuario Estadístico del Sector Transporte (tabla, no geoservicio); para cantones sin estación permanente, LANAMME hace conteos puntuales por proyecto — consultar si hay alguno reciente del cantón en su repositorio institucional.",
+   "formato_esperado": "Tabla por estación/punto con coordenadas y TPDA del año más reciente disponible",
+   "estado": "pendiente",
+   "municipalidades": []
+  },
+  {
+   "id": "FP06",
+   "nombre": "Inventario de alumbrado público",
+   "fuente": "Distribuidora eléctrica (ICE, CNFL, ESPH o cooperativa rural, según el cantón)",
+   "tipo_fuente": "institucional",
+   "fortalece": [
+    "M2.2.00 Alumbrado público (apoyo)"
+   ],
+   "para_que_sirve": "Cobertura real del servicio de iluminación de calles y espacio público — un insumo típico de los informes de seguridad urbana y espacio público, distinto de la red y postes eléctricos (infraestructura de distribución) que ya trae M2.2.05.",
+   "como_solicitarlo": "ARESEP regula la tarifa y calidad del servicio pero no publica el inventario georreferenciado; hay que pedirlo directo a la distribuidora que atiende el cantón (ICE, CNFL, ESPH o la cooperativa rural correspondiente).",
+   "formato_esperado": "Tabla o capa de puntos de luminarias, con estado si lo manejan así",
    "estado": "pendiente",
    "municipalidades": []
   },

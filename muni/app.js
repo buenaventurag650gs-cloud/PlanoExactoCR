@@ -3006,6 +3006,26 @@
                      `top:${(q[1] / H * 100).toFixed(2)}%">${esc(String(v.properties.k).toUpperCase())}</span>`;
         } catch (e) { /* sin rótulo */ }
       });
+      // Rótulos de Nicaragua/Panamá (gris oscuro, ver paisesVecinosFill). El centroide del
+      // país ENTERO casi siempre cae fuera de la lámina (la lámina solo muestra un cantón),
+      // así que no sirve el mismo truco que con los cantones vecinos: hay que rotular el
+      // centroide de la PARTE del país que de verdad entra en el recuadro visible (bb).
+      // turf.bboxClip recorta el polígono contra bb antes de sacar el centroide; si no hay
+      // intersección (el país no asoma en esta lámina), bboxClip da un polígono vacío y no
+      // se pone rótulo.
+      ((paisesVecinos && paisesVecinos.features) || []).forEach((f) => {
+        try {
+          const nombre = f.properties && f.properties.pais;
+          if (!nombre) return;
+          const recortado = turf.bboxClip(f, bb);
+          if (!recortado || !recortado.geometry || !recortado.geometry.coordinates.length) return;
+          const ctr = turf.centroid(recortado).geometry.coordinates;
+          const q = px(ctr);
+          if (q[0] < 0 || q[0] > UV || q[1] < 0 || q[1] > H) return;
+          rotulos += `<span class="rot-pais" style="left:${(q[0] / UV * 100).toFixed(2)}%;` +
+                     `top:${(q[1] / H * 100).toFixed(2)}%">${esc(nombre)}</span>`;
+        } catch (e) { /* sin rótulo */ }
+      });
       // Nombres de distrito (M0.0.02) y de ríos/cuerpos de agua (M0.0.04). El campo real
       // Nombres de distrito: el campo real es DISTRITO (capa DTA del IGN). Se rotulan SOLO los
       // distritos del cantón elegido (campo CANTÓN), no los vecinos que entran en el recuadro.
