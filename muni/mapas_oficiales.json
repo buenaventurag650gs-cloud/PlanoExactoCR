@@ -688,10 +688,12 @@
           "numero": "7.1",
           "id": "eco_actividades",
           "nombre": "Actividades económicas",
-          "estado": "pendiente",
-          "faltante": "fuente de actividades/empleo",
-          "descripcion": "Distribución de las actividades productivas.",
-          "insumos": []
+          "estado": "parcial",
+          "faltante": "Falta el directorio de empresas/patentes municipal (empleo formal por actividad); OSM aporta ubicación de comercios y servicios, no cifras de empleo.",
+          "descripcion": "Distribución de las actividades productivas. Corresponde a DAE-010 'Informe de Diagnóstico Económico' (Tabla 11, MAPRIOT) junto con 2.3.20 (turismo) y 2.3.21 (valor del suelo). Desde el 2026-12-05 trae 'Actividades económicas (OSM)': comercios, oficinas, talleres y servicios georreferenciados en OpenStreetMap.",
+          "insumos": [
+            "Actividades económicas (OSM)"
+          ]
         },
         {
           "numero": "7.2",
@@ -718,12 +720,13 @@
           "id": "soc_poblacion",
           "nombre": "Facilidades comunales",
           "estado": "parcial",
-          "faltante": "Áreas deportivas/comunales/culturales y mercados: sin fuente nacional identificada aún.",
-          "descripcion": "Equipamiento social y comunal: EBAIS/salud (CCSS+INEC) y centros educativos (MEP). Manda M2.2.06 \"Facilidades comunales\" (MAPRIOT 1.3.64, Tabla 11 DAE-008); movido del Eje social (antes M2.1.05) al Eje físico-espacial y renumerado (pasó por M2.2.14) el 2026-12-05.",
+          "faltante": "Instalaciones deportivas, comunales/culturales y mercados ya los cubre OSM (ver insumos); falta aún una fuente nacional OFICIAL para contrastar su cobertura, que en OSM es despareja por cantón.",
+          "descripcion": "Equipamiento social y comunal: EBAIS/salud (CCSS+INEC) y centros educativos (MEP). Manda M2.2.06 \"Facilidades comunales\" (MAPRIOT 1.3.64, Tabla 11 DAE-008); movido del Eje social (antes M2.1.05) al Eje físico-espacial y renumerado (pasó por M2.2.14) el 2026-12-05 Desde el 2026-12-05 suma 'Facilidades comunales: deporte, cultura y mercados (OSM)', que cierra (parcialmente, sujeto a qué tan mapeado esté cada cantón en OpenStreetMap) el vacío que tenía de instalaciones deportivas, comunales/culturales y mercados.",
           "insumos": [
             "Sedes de salud",
             "Centros de salud (INEC)",
-            "Centros educativos públicos"
+            "Centros educativos públicos",
+            "Facilidades comunales: deporte, cultura y mercados (OSM)"
           ]
         },
         {

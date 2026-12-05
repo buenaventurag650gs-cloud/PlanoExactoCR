@@ -994,6 +994,20 @@
       "peso": 0.6,
       "relleno": 0.9,
       "geom": "punto"
+    },
+    "Actividades económicas (OSM)": {
+      "color": "#8e44ad",
+      "trazo": "solido",
+      "peso": 0.6,
+      "relleno": 0.9,
+      "geom": "punto"
+    },
+    "Facilidades comunales: deporte, cultura y mercados (OSM)": {
+      "color": "#d35400",
+      "trazo": "solido",
+      "peso": 0.6,
+      "relleno": 0.9,
+      "geom": "punto"
     }
   }
 }

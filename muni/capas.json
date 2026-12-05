@@ -126,7 +126,7 @@
           "fuente": "SINAC (SNIT, capa oficial, uso libre)",
           "estado": "disponible",
           "filtrar_canton": true,
-          "simplificar": 0.00008,
+          "simplificar": 8e-05,
           "nota": "Reemplaza a la cobertura MAF2020 (retirada). Clasifica solo tipos de bosque: Bosque maduro, Bosque secundario, Bosque deciduo, Manglar, Yolillal y Plantación Forestal — no cubre pasto, cultivo ni urbano como sí hacía MAF2020. 2026-12-02: en M1.2.02 solo salían los humedales y nada de bosque — mismo síntoma que las curvas de nivel (dato nacional pesado); se simplifica por lo mismo. Si tras esto sigue sin salir nada, revisar si el typeName de verdad necesita el prefijo 'PNE:' (puede que el workspace real del WFS sea otro, o que no haga falta namespace, como con 'registro_nacional_humedales' del mismo servidor)."
         },
         {
@@ -802,6 +802,14 @@
           "estado": "disponible",
           "filtrar_canton": true,
           "nota": "Centros educativos públicos activos (escuelas, colegios, CINDEA, CTP, etc.), con nombre, circuito, dirección regional y distrito. Alimenta M2.2.06 Facilidades comunales."
+        },
+        {
+          "nombre": "Facilidades comunales: deporte, cultura y mercados (OSM)",
+          "archivo": "overpass:node[\"leisure\"~\"^(sports_centre|pitch|stadium|track|swimming_pool|fitness_centre)$\"];way[\"leisure\"~\"^(sports_centre|pitch|stadium|track|swimming_pool|fitness_centre)$\"];node[\"amenity\"~\"^(community_centre|social_facility|marketplace|arts_centre|theatre|cinema|townhall)$\"];way[\"amenity\"~\"^(community_centre|social_facility|marketplace|arts_centre|theatre|cinema|townhall)$\"];node[\"tourism\"=\"museum\"];way[\"tourism\"=\"museum\"];",
+          "fuente": "OpenStreetMap (Overpass API) — mapeo colaborativo, no es un registro oficial",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "Instalaciones deportivas (canchas, gimnasios, piscinas, estadios), espacios comunales y culturales (salones comunales, casas de la cultura, bibliotecas declaradas como centro comunal, museos, teatros, cines, municipalidad) y mercados. Es justo lo que M2.2.06 Facilidades comunales marcaba como faltante ('sin fuente nacional identificada aún'): se suma a salud y educación, que ya traía. Mismo matiz de cobertura despareja que la capa de Actividades económicas (OSM)."
         }
       ]
     },
@@ -815,6 +823,14 @@
           "estado": "disponible",
           "filtrar_canton": true,
           "nota": "Alimenta 2.3.21 Valores de suelo (apoyo). Es la Plataforma de Valores de Terrenos por Zonas Homogéneas real del ONT (polígonos, no una muestra): campo VALOR en colones/m², COD_ZONAH y NOMBRE_ZONAH identifican la zona, TIPO_DE_USO el tipo de vía. Este geoservicio ya se usaba puntualmente en PlanoExactoCR para enriquecer cada remate judicial (scripts/actualizar.py, zona_homogenea()); acá se consulta completo, recortado al cantón, como cualquier otra capa nacional del ArcGIS de una institución. No se usan los valores de los remates como indicador (son una muestra sesgada: solo donde hubo un remate, no representativa del mercado)."
+        },
+        {
+          "nombre": "Actividades económicas (OSM)",
+          "archivo": "overpass:node[\"shop\"];way[\"shop\"];node[\"office\"];way[\"office\"];node[\"craft\"];way[\"craft\"];node[\"amenity\"~\"^(restaurant|cafe|bar|fast_food|pub|bank|fuel|pharmacy|marketplace|money_transfer|car_wash|casino)$\"];way[\"amenity\"~\"^(restaurant|cafe|bar|fast_food|pub|bank|fuel|pharmacy|marketplace|money_transfer|car_wash|casino)$\"];node[\"tourism\"~\"^(hotel|guest_house|hostel|motel)$\"];way[\"tourism\"~\"^(hotel|guest_house|hostel|motel)$\"];",
+          "fuente": "OpenStreetMap (Overpass API) — mapeo colaborativo, no es un registro oficial",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "Comercios (shop=*), oficinas y servicios profesionales (office=*), talleres y pequeña industria (craft=*), y una lista de amenities/tourism típicamente comerciales (restaurantes, bancos, gasolineras, hospedaje, etc.). Es la fuente de actividades económicas que le faltaba a M2.3.01 (antes 'pendiente': sin fuente de actividades/empleo). La cobertura de OSM en Costa Rica es despareja por cantón —buena en zonas con mapeo comunitario activo, floja en otras— así que esto complementa, no sustituye, un censo de patentes municipal."
         }
       ]
     }

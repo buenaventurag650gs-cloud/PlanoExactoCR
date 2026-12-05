@@ -224,7 +224,25 @@
     })(feat.geometry.coordinates);
     return [a, b, c, d];
   }
+  // Overpass API (OpenStreetMap), 2026-12-05: en capas.json, "archivo" empieza con
+  // "overpass:" seguido de una lista de selectores Overpass QL separados por ";", SIN el
+  // recuadro — se le agrega acá, uno por selector, antes de mandar la consulta. Ej.:
+  //   "overpass:node[\"shop\"];way[\"shop\"];node[\"office\"];"
+  // Se pide "out center tags" para que una vía (p. ej. un mercado mapeado como polígono)
+  // también salga como un único punto (su centroide) con sus etiquetas, igual que un nodo;
+  // así la capa siempre se dibuja como símbolo puntual. Se consulta DIRECTO desde el
+  // navegador (no por /geoproxy): Overpass limita cuántas consultas concurrentes acepta por
+  // IP, y si todo el cantón pasara por la IP del Worker, un solo "atasco" de visitas
+  // compartiría ese límite entre todos los usuarios del sitio.
+  function urlOverpass(selectores, bbox) {
+    const [s, w, n, e] = [bbox[1], bbox[0], bbox[3], bbox[2]];
+    const cuerpo = selectores.split(';').map((s) => s.trim()).filter(Boolean)
+      .map((sel) => `${sel}(${s},${w},${n},${e});`).join('');
+    const ql = `[out:json][timeout:25];(${cuerpo});out center tags;`;
+    return 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(ql);
+  }
   function urlConBbox(url, bbox) {
+    if (url.startsWith('overpass:')) return urlOverpass(url.slice('overpass:'.length), bbox);
     /* Un servicio ArcGIS no se consulta como un WFS: en vez de `bbox` lleva una geometría
        de sobre, y hay que pedirle explícitamente la respuesta en GeoJSON. Se reconoce por
        terminar en /FeatureServer/<n> o /MapServer/<n>. */
@@ -328,6 +346,24 @@
   function aFeatureCollection(data) {
     if (!data) return null;
     if (data.type === 'FeatureCollection') return data;
+    // Respuesta de Overpass API (OpenStreetMap), pedida con "out center tags": { version,
+    // elements:[{type, id, lat, lon, tags:{...}}, ...] } para un nodo, o
+    // {type, id, center:{lat,lon}, tags:{...}} para una vía/relación (su centroide, no la
+    // geometría completa: para un ícono de punto no hace falta más). Ver urlOverpass().
+    if (data && Array.isArray(data.elements)) {
+      const features = [];
+      for (const el of data.elements) {
+        const lat = el.lat != null ? el.lat : (el.center && el.center.lat);
+        const lon = el.lon != null ? el.lon : (el.center && el.center.lon);
+        if (lat == null || lon == null) continue;
+        features.push({
+          type: 'Feature',
+          properties: Object.assign({ osm_id: el.id, osm_tipo: el.type }, el.tags || {}),
+          geometry: { type: 'Point', coordinates: [lon, lat] }
+        });
+      }
+      return { type: 'FeatureCollection', features };
+    }
     // Formato propio del visor del CTP (paradas de autobús): { result:true, data:[{id, nombre,
     // geometria:"POINT(x y)"}] }, con x/y en CRTM05 (metros), no en WGS84.
     if (data.result === true && Array.isArray(data.data)) {

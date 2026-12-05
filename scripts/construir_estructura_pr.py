@@ -926,11 +926,14 @@ MAPAS = [
     ("M2.2.06", "Facilidades comunales", 4, "atlas", "soc_poblacion",
      True, None,
      "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). "
-     "Faltan instalaciones deportivas, comunales/culturales y mercados: no se "
-     "identificó todavía una fuente nacional pública para esos usos. Corresponde a "
-     "DAE-008 'Informe de Servicios Comunales' (Tabla 11, MAPRIOT); movido del Eje "
-     "social el 2026-12-05 (pasó por M2.1.05 y M2.2.14) y renumerado a M2.2.06 en la "
-     "revisión de ese mismo día."),
+     "Desde el 2026-12-05 suma 'Facilidades comunales: deporte, cultura y mercados "
+     "(OSM)' (Overpass API): canchas, gimnasios, salones comunales, museos, mercados "
+     "y similares, tomados de OpenStreetMap — cierra, con la salvedad de que la "
+     "cobertura de OSM es despareja por cantón, el vacío que tenía de instalaciones "
+     "deportivas, comunales/culturales y mercados (no hay fuente nacional OFICIAL "
+     "para esos usos). Corresponde a DAE-008 'Informe de Servicios Comunales' (Tabla "
+     "11, MAPRIOT); movido del Eje social el 2026-12-05 (pasó por M2.1.05 y M2.2.14) "
+     "y renumerado a M2.2.06 en la revisión de ese mismo día."),
     ("M2.2.07", "Espacios públicos para comercio al aire libre", 4, "equipo", None,
      True, None,
      "Confirmado por la Matriz de entregables del 2026-12-02 (la pedía como 'Nuevo: "
@@ -984,10 +987,13 @@ MAPAS = [
     # y Valores de suelo pasan a apoyo del mismo entregable, igual que la síntesis interna.
     ("M2.3.01", "Actividades económicas", 4, "atlas", "eco_actividades",
      True, None,
-     "Requiere el directorio de empresas. Corresponde a DAE-010 'Informe de "
-     "Diagnóstico Económico' (Tabla 11, MAPRIOT); Turismo (2.3.20) y Valores de "
-     "suelo (2.3.21) quedan como apoyo del mismo entregable — ver 2.3.22 para lo que "
-     "falta de él."),
+     "Desde el 2026-12-05 trae 'Actividades económicas (OSM)' (Overpass API): "
+     "comercios, oficinas, talleres y servicios (restaurantes, bancos, gasolineras, "
+     "hospedaje) georreferenciados en OpenStreetMap. Sigue faltando el directorio de "
+     "empresas/patentes municipal para cifras de empleo formal por actividad; OSM da "
+     "ubicación, no empleo. Corresponde a DAE-010 'Informe de Diagnóstico Económico' "
+     "(Tabla 11, MAPRIOT); Turismo (2.3.20) y Valores de suelo (2.3.21) quedan como "
+     "apoyo del mismo entregable — ver 2.3.22 para lo que falta de él."),
     ("2.3.20", "Turismo (apoyo)", 4, "equipo", None, False, "si aplica",
      "Parte de DAE-010 (actividades agropecuarias y turísticas); apoyo de M2.3.01 "
      "(sin cambio de código)."),
