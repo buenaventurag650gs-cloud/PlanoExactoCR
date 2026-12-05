@@ -383,7 +383,7 @@
           "nombre": "Infraestructura y servicios",
           "estado": "parcial",
           "faltante": "Saneamiento, alcantarillado pluvial, rellenos sanitarios y plantas de tratamiento: sin fuente nacional georreferenciada.",
-          "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.05: agua, energía, telecomunicaciones e hidrantes) como componente de infraestructura de la antropoaptitud.",
+          "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.05: agua —AyA y ASADAS—, energía, telecomunicaciones e hidrantes) como componente de infraestructura de la antropoaptitud.",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",
@@ -393,7 +393,8 @@
             "Tomas de agua registradas",
             "Cobertura implícita de agua (concesiones)",
             "Sedes de salud",
-            "Hidrantes"
+            "Hidrantes",
+            "Sistemas de agua potable: AyA y ASADAS (ARESEP)"
           ]
         },
         {
@@ -663,7 +664,7 @@
           "nombre": "Servicios públicos",
           "estado": "parcial",
           "faltante": "Saneamiento y alcantarillado pluvial: sin fuente nacional georreferenciada.",
-          "descripcion": "Agua, energía, telecomunicaciones e hidrantes en un solo mapa: red y postes eléctricos, radiobases, ASADAS, tomas y concesiones de agua, e hidrantes (ARESEP/AyA/ESPH/Bomberos). Mapa único para M2.2.05; sin fuente nacional georreferenciada de saneamiento ni alcantarillado pluvial todavía.",
+          "descripcion": "Agua, energía, telecomunicaciones e hidrantes en un solo mapa: red y postes eléctricos, radiobases, ASADAS, tomas y concesiones de agua, sistemas de AyA y Asadas consolidados (ARESEP) e hidrantes (ARESEP/AyA/ESPH/Bomberos). Mapa único para M2.2.05; sin fuente nacional georreferenciada de saneamiento ni alcantarillado pluvial todavía.",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",
@@ -673,7 +674,8 @@
             "Tomas de agua registradas",
             "Cobertura implícita de agua (concesiones)",
             "Sedes de salud",
-            "Hidrantes"
+            "Hidrantes",
+            "Sistemas de agua potable: AyA y ASADAS (ARESEP)"
           ]
         }
       ]

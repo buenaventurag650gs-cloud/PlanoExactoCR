@@ -477,6 +477,14 @@
           "formato": "puntos_ll"
         },
         {
+          "nombre": "Sistemas de agua potable: AyA y ASADAS (ARESEP)",
+          "archivo": "https://mapas.aresep.go.cr/server/rest/services/Base_de_datos_Geogr%C3%A1fica_ARESEP_MIL1/MapServer/12",
+          "fuente": "ARESEP — Negocio de Agua Potable e Hidrantes, geoservicio ArcGIS (capa \"PR05 AYA ASADAS\")",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "2025-12-05: capa nueva para M2.2.05 Servicios públicos, a pedido del usuario (\"datos del AyA, que además incluye datos de ASADAS\"). Es la capa consolidada de sistemas de agua potable de ARESEP que junta puntos administrados por el AyA y por las Asadas en un mismo registro (distinta de 'ASADAS y abastecimiento de agua', que viene de un archivo propio ya procesado). No se pudo inspeccionar el detalle de sus campos ni probarla en vivo desde este entorno (el geoservicio de ARESEP no es alcanzable desde el sandbox); se consulta igual que la capa de Hidrantes — verificar en el sitio ya desplegado que carga y revisar qué campos trae (probablemente un operador/administrador por punto, útil para diferenciar AyA de Asadas en la leyenda más adelante)."
+        },
+        {
           "nombre": "Sedes de salud",
           "archivo": "https://planoexactocr.com/data/publico/salud.json",
           "fuente": "CCSS",

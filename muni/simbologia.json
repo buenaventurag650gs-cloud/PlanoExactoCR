@@ -1031,6 +1031,14 @@
       "relleno": 0.9,
       "geom": "punto",
       "escala_punto": 1.7
+    },
+    "Sistemas de agua potable: AyA y ASADAS (ARESEP)": {
+      "color": "#00897b",
+      "trazo": "solido",
+      "peso": 0.6,
+      "relleno": 0.85,
+      "geom": "punto",
+      "escala_punto": 1.7
     }
   }
 }
