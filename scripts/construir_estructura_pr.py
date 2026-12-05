@@ -920,9 +920,13 @@ MAPAS = [
     ("M2.2.05", "Servicios públicos", 4, "atlas", "servicios",
      True, None,
      "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con el "
-     "detalle de apoyo (M2.2.00) de saneamiento y de energía/telecomunicaciones. "
-     "Corresponde a DAE-007 'Informe de Servicios Públicos' (Tabla 11, MAPRIOT). "
-     "Renumerado desde M2.2.08 el 2026-12-05."),
+     "detalle de apoyo (M2.2.00) de energía/telecomunicaciones. Sin fuente nacional "
+     "georreferenciada de alcantarillado sanitario ni pluvial todavía, así que este "
+     "mapa sale sin esa capa (2026-12-05: se retira 'Servicios públicos: saneamiento "
+     "y pluvial (apoyo)' como mapa aparte del índice — no había insumo propio que "
+     "mostrar, solo la ausencia documentada aquí mismo). Corresponde a DAE-007 "
+     "'Informe de Servicios Públicos' (Tabla 11, MAPRIOT). Renumerado desde M2.2.08 "
+     "el 2026-12-05."),
     ("M2.2.06", "Facilidades comunales", 4, "atlas", "soc_poblacion",
      True, None,
      "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). "
@@ -954,11 +958,6 @@ MAPAS = [
      "El transecto T0-T6 del calibrador es justamente esta lectura. Contenido de "
      "DAE-003 ('estructura urbana'), pero no es en sí mismo uno de los 7 entregables "
      "con nombre propio: queda de apoyo de M2.2.01 (antes M2.2.03)."),
-    ("M2.2.00", "Servicios públicos: saneamiento y pluvial (apoyo)", 4, "atlas", "servicios",
-     False, None,
-     "Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial; "
-     "el mapa unificado (M2.2.05) sale sin esta capa. Detalle de apoyo del mismo "
-     "entregable DAE-007 (antes M2.2.09)."),
     ("M2.2.00", "Servicios públicos: energía y telecomunicaciones (apoyo)", 4, "atlas", "servicios",
      False, None,
      "Red y postes eléctricos (ARESEP) y su cobertura, más las radiobases de "

@@ -383,7 +383,7 @@
           "nombre": "Infraestructura y servicios",
           "estado": "parcial",
           "faltante": "Saneamiento, alcantarillado pluvial, rellenos sanitarios y plantas de tratamiento: sin fuente nacional georreferenciada.",
-          "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.05, con el detalle de apoyo en M2.2.00 \"Servicios públicos: saneamiento y pluvial\"/\"energía y telecomunicaciones\": agua, energía, telecomunicaciones) como componente de infraestructura de la antropoaptitud.",
+          "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.05, con el detalle de apoyo en M2.2.00 \"energía y telecomunicaciones\": agua, energía, telecomunicaciones) como componente de infraestructura de la antropoaptitud.",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",

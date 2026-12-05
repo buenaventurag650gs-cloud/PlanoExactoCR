@@ -2352,21 +2352,6 @@
   },
   {
    "codigo": "M2.2.00",
-   "nombre": "Servicios públicos: saneamiento y pluvial (apoyo)",
-   "bloque": "2",
-   "componente": "2.2",
-   "correlativo": "00",
-   "etapa": 4,
-   "resuelve": "atlas",
-   "atlas": "servicios",
-   "guia_invu": false,
-   "condicion": null,
-   "observacion": "Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial; el mapa unificado (M2.2.05) sale sin esta capa. Detalle de apoyo del mismo entregable DAE-007 (antes M2.2.09).",
-   "sintesis": false,
-   "apoyo": true
-  },
-  {
-   "codigo": "M2.2.00",
    "nombre": "Servicios públicos: energía y telecomunicaciones (apoyo)",
    "bloque": "2",
    "componente": "2.2",
@@ -2481,7 +2466,7 @@
    "atlas": "servicios",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con el detalle de apoyo (M2.2.00) de saneamiento y de energía/telecomunicaciones. Corresponde a DAE-007 'Informe de Servicios Públicos' (Tabla 11, MAPRIOT). Renumerado desde M2.2.08 el 2026-12-05.",
+   "observacion": "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con el detalle de apoyo (M2.2.00) de energía/telecomunicaciones. Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial todavía, así que este mapa sale sin esa capa (2026-12-05: se retira 'Servicios públicos: saneamiento y pluvial (apoyo)' como mapa aparte del índice — no había insumo propio que mostrar, solo la ausencia documentada aquí mismo). Corresponde a DAE-007 'Informe de Servicios Públicos' (Tabla 11, MAPRIOT). Renumerado desde M2.2.08 el 2026-12-05.",
    "sintesis": false,
    "apoyo": false
   },
