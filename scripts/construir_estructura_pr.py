@@ -995,10 +995,24 @@ MAPAS = [
      "entregable (M2.3.00) — ver el mapa de Resultados del eje para lo que falta de "
      "él."),
     ("M2.3.00", "Turismo (apoyo)", 4, "atlas", "eco_turismo", False, None,
-     "Desde el 2026-12-05 trae 'Turismo (OSM)' (Overpass API): hoteles, hostales y "
-     "otros hospedajes, más puntos de interés turístico (miradores, playas con "
-     "nombre, atracciones, sitios históricos). Parte de DAE-010 (actividades "
-     "agropecuarias y turísticas); apoyo de M2.3.01."),
+     "Parte de DAE-010 (actividades agropecuarias y turísticas); apoyo de M2.3.01. "
+     "2026-12-05: nace con una sola capa de OSM y ese mismo día se refuerza a 11 "
+     "insumos, organizados en las cuatro preguntas que un plan regulador necesita "
+     "contestar sobre turismo. OFERTA: 'Turismo (OSM)' (Overpass API), ampliada de 6 "
+     "a 24 selectores — hospedaje, atracciones, cultura visitable, naturaleza "
+     "(playas, termales, volcanes, cuevas, cataratas), patrimonio, servicios al "
+     "turista, deporte y aventura, marinas, mariposarios y centros de visitantes. "
+     "ATRACTIVO: áreas silvestres protegidas, humedales, corredores biológicos y "
+     "sitios arqueológicos (capas que el atlas ya traía para otros mapas y acá se "
+     "reutilizan). COSTA: zona marítimo terrestre y playas con Bandera Azul. ACCESO: "
+     "aeropuertos, aeródromos, red vial nacional y paradas de autobús — sin acceso no "
+     "hay turismo, y el acceso es lo que el plan sí puede ordenar. Falta la cuarta "
+     "pregunta, DEMANDA: la visitación del SINAC por área protegida (mensual/anual, "
+     "residentes y no residentes) daría magnitud y estacionalidad, pero no hay "
+     "geoservicio y la tabla hay que armarla a mano. Del ICT no se espera una capa de "
+     "puntos: sus cifras de hospedaje salen de registros voluntarios (declaratoria, "
+     "contrato, CST), no incluyen alquiler vacacional, y hay criterio legal que le "
+     "impide informar sobre empresas sin declaratoria ni CST."),
     ("M2.3.00", "Valores de suelo (apoyo)", 4, "atlas", "eco_valores_zh",
      False, None,
      "Plataforma de Valores de Terrenos por Zonas Homogéneas del ONT (Ministerio de "

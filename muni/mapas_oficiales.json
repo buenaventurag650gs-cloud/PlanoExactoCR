@@ -714,10 +714,20 @@
           "id": "eco_turismo",
           "nombre": "Turismo (apoyo)",
           "estado": "parcial",
-          "faltante": "Registro oficial del ICT por categoría/declaratoria; OSM da ubicación, no clasificación turística oficial.",
-          "descripcion": "Hospedaje, atracciones, playas, monumentos y renta de carro, tomados de OpenStreetMap (Overpass API). Mapa de apoyo de M2.3.01 Actividades económicas (DAE-010); antes puramente narrativo, desde el 2026-12-05 tiene lámina propia.",
+          "faltante": "Dos vacíos: (1) DEMANDA — la visitación del SINAC por área silvestre protegida (mensual/anual, residentes y no residentes) es el dato que convertiría cada polígono de parque en una magnitud con estacionalidad; no hay geoservicio, hay que armar la tabla a mano. (2) CALIDAD DE PLAYA — el listado anual de Bandera Azul (playa + estrellas) está declarado como insumo pero todavía sin archivo. Del ICT no hay que esperar una capa de puntos: sus cifras de hospedaje salen de registros administrativos voluntarios (declaratoria turística, contrato, CST), no incluyen alquiler vacacional, y hay un criterio legal que le impide dar información de empresas sin declaratoria ni CST. Por eso el punto por punto se queda en OSM. Tampoco se piden senderos ni rutas ciclísticas: son líneas y el motor de Overpass del atlas devuelve puntos.",
+          "descripcion": "Mapa de apoyo de M2.3.01 Actividades económicas (DAE-010). Lee el turismo del cantón en cuatro planos: OFERTA (hospedaje y servicios al turista, de OSM), ATRACTIVO natural (áreas silvestres protegidas, humedales, corredores biológicos) y cultural (sitios arqueológicos), COSTA (zona marítimo terrestre y playas con Bandera Azul) y ACCESO (aeropuertos, aeródromos, red vial nacional, paradas de autobús) — sin acceso no hay turismo, y el acceso es justamente lo que un plan regulador sí puede ordenar. 2026-12-05: pasó de 1 a 11 insumos; la mayoría son capas que el atlas ya traía para otros mapas y acá se reutilizan.",
           "insumos": [
-            "Turismo (OSM)"
+            "Turismo (OSM)",
+            "Áreas silvestres protegidas",
+            "Registro Nacional de Humedales",
+            "Corredores biológicos",
+            "Zona marítimo terrestre",
+            "Playas con Bandera Azul",
+            "Sitios arqueológicos registrados",
+            "Aeropuertos",
+            "Aeródromos",
+            "Red vial nacional (MOPT)",
+            "Paradas de autobús"
           ]
         }
       ]

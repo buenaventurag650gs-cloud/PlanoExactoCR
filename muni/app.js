@@ -238,7 +238,11 @@
     const [s, w, n, e] = [bbox[1], bbox[0], bbox[3], bbox[2]];
     const cuerpo = selectores.split(';').map((s) => s.trim()).filter(Boolean)
       .map((sel) => `${sel}(${s},${w},${n},${e});`).join('');
-    const ql = `[out:json][timeout:25];(${cuerpo});out center tags;`;
+    // timeout 60 (no 25): la capa de Turismo pasó a 24 selectores el 2026-12-05 y la de
+    // Actividades económicas pide shop/office/craft completos, que en un cantón grande no
+    // siempre resuelven en 25 s. Es el tope que acepta Overpass antes de cortar la consulta,
+    // no una espera fija: si resuelve en 3 s, contesta en 3 s.
+    const ql = `[out:json][timeout:60];(${cuerpo});out center tags;`;
     return 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(ql);
   }
   function urlConBbox(url, bbox) {

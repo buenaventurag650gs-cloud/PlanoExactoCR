@@ -1022,7 +1022,8 @@
       "trazo": "solido",
       "peso": 0.6,
       "relleno": 0.9,
-      "geom": "punto"
+      "geom": "punto",
+      "escala_punto": 1.6
     },
     "Hidrantes": {
       "color": "#c62828",
@@ -1039,6 +1040,14 @@
       "relleno": 0.85,
       "geom": "punto",
       "escala_punto": 1.7
+    },
+    "Playas con Bandera Azul": {
+      "color": "#0d47a1",
+      "trazo": "solido",
+      "peso": 0.7,
+      "relleno": 0.95,
+      "geom": "punto",
+      "escala_punto": 2.1
     }
   }
 }
