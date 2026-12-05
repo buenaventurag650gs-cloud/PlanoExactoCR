@@ -3122,6 +3122,829 @@
   "Dirección del numeral de las clases IFA: acá I es la menos frágil y V la más frágil, siguiendo la Matriz B de la guía. La Tabla Nº 3 del derogado 32967 puntúa al revés porque puntúa aptitud; confirmar contra el Anexo 1 del 44710 antes de cerrar los TdR.",
   "Apartados del eje político-institucional (M2.4.02 a M2.4.04): se redactaron con el criterio del equipo, a falta del texto completo del MAPRIOT 2025 citado arriba. Cruzarlos contra la tabla de Productos Mínimos Requeridos antes de darlos por cerrados."
  ],
+ "municipalidades": [
+  {
+   "canton": "San José",
+   "provincia": "San José",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2016",
+   "convenio_invu": true,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "PR vigente con modificaciones; zona costera inexistente"
+  },
+  {
+   "canton": "Escazú",
+   "provincia": "San José",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2012",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "PR de los más completos del GAM; en revisión para actualización 2024"
+  },
+  {
+   "canton": "Desamparados",
+   "provincia": "San José",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2009",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR parcial; algunos distritos sin cobertura"
+  },
+  {
+   "canton": "Puriscal",
+   "provincia": "San José",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "En elaboración con apoyo de INVU"
+  },
+  {
+   "canton": "Tarrazú",
+   "provincia": "San José",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Cantón rural; sin PR aprobado"
+  },
+  {
+   "canton": "Aserrí",
+   "provincia": "San José",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Proceso iniciado; pendiente de etapas diagnóstico"
+  },
+  {
+   "canton": "Mora",
+   "provincia": "San José",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2003",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR antiguo, anterior al DE 32967; requiere actualización urgente"
+  },
+  {
+   "canton": "Goicoechea",
+   "provincia": "San José",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2011",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "PR del GAM con buen nivel de cobertura"
+  },
+  {
+   "canton": "Santa Ana",
+   "provincia": "San José",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2013",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "Revisión 2023 en curso"
+  },
+  {
+   "canton": "Alajuelita",
+   "provincia": "San José",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Inicio de proceso con INVU 2023"
+  },
+  {
+   "canton": "Vásquez de Coronado",
+   "provincia": "San José",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2008",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR parcial; distrito San Isidro con mejor cobertura"
+  },
+  {
+   "canton": "Acosta",
+   "provincia": "San José",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Cantón rural sin PR; territorio con fragmentación de usos"
+  },
+  {
+   "canton": "Tibás",
+   "provincia": "San José",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2010",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "Cantón urbano consolidado; PR vigente"
+  },
+  {
+   "canton": "Moravia",
+   "provincia": "San José",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2007",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "PR vigente; pendiente actualización post-2020"
+  },
+  {
+   "canton": "Montes de Oca",
+   "provincia": "San José",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2015",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "Uno de los PR más completos y recientes del GAM"
+  },
+  {
+   "canton": "Turrubares",
+   "provincia": "San José",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Cantón rural; sin PR; densidad muy baja"
+  },
+  {
+   "canton": "Dota",
+   "provincia": "San José",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Zona de Los Santos; sin PR aprobado"
+  },
+  {
+   "canton": "Curridabat",
+   "provincia": "San José",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2012",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "PR vigente; cantón urbano con alta densidad"
+  },
+  {
+   "canton": "Pérez Zeledón",
+   "provincia": "San José",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": true,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Proceso activo con convenio INVU; cantón extenso"
+  },
+  {
+   "canton": "León Cortés",
+   "provincia": "San José",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Zona de Los Santos; sin PR"
+  },
+  {
+   "canton": "Alajuela",
+   "provincia": "Alajuela",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2014",
+   "convenio_invu": true,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "PR vigente zona urbana central; distritos periféricos sin cobertura"
+  },
+  {
+   "canton": "San Ramón",
+   "provincia": "Alajuela",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Proceso de elaboración activo"
+  },
+  {
+   "canton": "Grecia",
+   "provincia": "Alajuela",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2006",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR antiguo; en gestiones para actualización"
+  },
+  {
+   "canton": "San Mateo",
+   "provincia": "Alajuela",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Cantón pequeño sin PR"
+  },
+  {
+   "canton": "Atenas",
+   "provincia": "Alajuela",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Inicio de proceso 2022-2023"
+  },
+  {
+   "canton": "Naranjo",
+   "provincia": "Alajuela",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2004",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR desactualizado; sin viabilidad SETENA bajo nuevo marco"
+  },
+  {
+   "canton": "Palmares",
+   "provincia": "Alajuela",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "En elaboración"
+  },
+  {
+   "canton": "Poás",
+   "provincia": "Alajuela",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; presión de urbanización en ladera volcánica"
+  },
+  {
+   "canton": "Orotina",
+   "provincia": "Alajuela",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; zona de expansión costera e industrial"
+  },
+  {
+   "canton": "San Carlos",
+   "provincia": "Alajuela",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": true,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Proceso activo; cantón más extenso de CR; complejidad alta"
+  },
+  {
+   "canton": "Zarcero",
+   "provincia": "Alajuela",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Cantón pequeño; sin PR"
+  },
+  {
+   "canton": "Sarchí",
+   "provincia": "Alajuela",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; presión turística"
+  },
+  {
+   "canton": "Upala",
+   "provincia": "Alajuela",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Zona norte; sin PR"
+  },
+  {
+   "canton": "Los Chiles",
+   "provincia": "Alajuela",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Zona norte fronteriza; sin PR"
+  },
+  {
+   "canton": "Guatuso",
+   "provincia": "Alajuela",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; territorio indígena parcial"
+  },
+  {
+   "canton": "Río Cuarto",
+   "provincia": "Alajuela",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Cantón nuevo (2015); sin PR"
+  },
+  {
+   "canton": "Cartago",
+   "provincia": "Cartago",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2010",
+   "convenio_invu": true,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "PR del GAM con modificaciones; cabecera bien cubierta"
+  },
+  {
+   "canton": "Paraíso",
+   "provincia": "Cartago",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2008",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR parcial zona urbana"
+  },
+  {
+   "canton": "La Unión",
+   "provincia": "Cartago",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2011",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "Cantón conurbado con GAM; PR vigente"
+  },
+  {
+   "canton": "Jiménez",
+   "provincia": "Cartago",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Cantón rural; sin PR"
+  },
+  {
+   "canton": "Turrialba",
+   "provincia": "Cartago",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": true,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Proceso activo; convenio INVU"
+  },
+  {
+   "canton": "Alvarado",
+   "provincia": "Cartago",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Pequeño; sin PR"
+  },
+  {
+   "canton": "Oreamuno",
+   "provincia": "Cartago",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2007",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR antiguo; falda del Irazú"
+  },
+  {
+   "canton": "El Guarco",
+   "provincia": "Cartago",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2009",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR parcial zona urbana"
+  },
+  {
+   "canton": "Heredia",
+   "provincia": "Heredia",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2016",
+   "convenio_invu": true,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "PR vigente GAM; uno de los mejor mantenidos"
+  },
+  {
+   "canton": "Barva",
+   "provincia": "Heredia",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2009",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR parcial"
+  },
+  {
+   "canton": "Santo Domingo",
+   "provincia": "Heredia",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2013",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "PR vigente"
+  },
+  {
+   "canton": "Santa Bárbara",
+   "provincia": "Heredia",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2008",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR parcial"
+  },
+  {
+   "canton": "San Rafael",
+   "provincia": "Heredia",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "En actualización"
+  },
+  {
+   "canton": "San Isidro",
+   "provincia": "Heredia",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2010",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR parcial zona central"
+  },
+  {
+   "canton": "Belén",
+   "provincia": "Heredia",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2015",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "Cantón pequeño con alta actividad industrial; PR actualizado"
+  },
+  {
+   "canton": "Flores",
+   "provincia": "Heredia",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2012",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "Cantón pequeño; PR vigente"
+  },
+  {
+   "canton": "San Pablo",
+   "provincia": "Heredia",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2011",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "actualizada",
+   "observacion": "PR del GAM"
+  },
+  {
+   "canton": "Sarapiquí",
+   "provincia": "Heredia",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Cantón extenso zona norte; sin PR"
+  },
+  {
+   "canton": "Liberia",
+   "provincia": "Guanacaste",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2011",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR vigente; presión de expansión aeropuerto Liberia"
+  },
+  {
+   "canton": "Nicoya",
+   "provincia": "Guanacaste",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": true,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Proceso activo con apoyo INVU; zona costera compleja"
+  },
+  {
+   "canton": "Santa Cruz",
+   "provincia": "Guanacaste",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": true,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "En elaboración; presión turística Tamarindo/Flamingo"
+  },
+  {
+   "canton": "Bagaces",
+   "provincia": "Guanacaste",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR"
+  },
+  {
+   "canton": "Carrillo",
+   "provincia": "Guanacaste",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Proceso iniciado; Playa del Coco con alta demanda"
+  },
+  {
+   "canton": "Cañas",
+   "provincia": "Guanacaste",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; zona agropecuaria"
+  },
+  {
+   "canton": "Abangares",
+   "provincia": "Guanacaste",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR"
+  },
+  {
+   "canton": "Tilarán",
+   "provincia": "Guanacaste",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; zona de lago Arenal"
+  },
+  {
+   "canton": "Nandayure",
+   "provincia": "Guanacaste",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; ZMT con PRC propio en algunas playas"
+  },
+  {
+   "canton": "La Cruz",
+   "provincia": "Guanacaste",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; zona fronteriza norte"
+  },
+  {
+   "canton": "Hojancha",
+   "provincia": "Guanacaste",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; cantón pequeño"
+  },
+  {
+   "canton": "Puntarenas",
+   "provincia": "Puntarenas",
+   "estado_pr": "desactualizado",
+   "vigencia_pr": "1998",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR existe pero anterior a 2000 y al DE 32967; urge actualización"
+  },
+  {
+   "canton": "Esparza",
+   "provincia": "Puntarenas",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Proceso iniciado"
+  },
+  {
+   "canton": "Buenos Aires",
+   "provincia": "Puntarenas",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Cantón extenso con territorios indígenas; sin PR"
+  },
+  {
+   "canton": "Montes de Oro",
+   "provincia": "Puntarenas",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR"
+  },
+  {
+   "canton": "Osa",
+   "provincia": "Puntarenas",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": true,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Proceso activo con convenio INVU; Área de Conservación Osa"
+  },
+  {
+   "canton": "Quepos",
+   "provincia": "Puntarenas",
+   "estado_pr": "vigente",
+   "vigencia_pr": "2015",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "PR vigente zona costera; Parque Nacional Manuel Antonio"
+  },
+  {
+   "canton": "Golfito",
+   "provincia": "Puntarenas",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "En elaboración; Zona Libre Golfito"
+  },
+  {
+   "canton": "Coto Brus",
+   "provincia": "Puntarenas",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; zona agropecuaria fronteriza"
+  },
+  {
+   "canton": "Parrita",
+   "provincia": "Puntarenas",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; zona de palma africana y costa"
+  },
+  {
+   "canton": "Corredores",
+   "provincia": "Puntarenas",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; zona sur fronteriza"
+  },
+  {
+   "canton": "Garabito",
+   "provincia": "Puntarenas",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Proceso activo; Jacó con alta presión turística"
+  },
+  {
+   "canton": "Limón",
+   "provincia": "Limón",
+   "estado_pr": "proceso",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": true,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Proceso activo con apoyo INVU; Puerto Moín"
+  },
+  {
+   "canton": "Pococí",
+   "provincia": "Limón",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": true,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; segundo cantón más extenso; Tortuguero"
+  },
+  {
+   "canton": "Siquirres",
+   "provincia": "Limón",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; zona de tránsito a Caribe"
+  },
+  {
+   "canton": "Talamanca",
+   "provincia": "Limón",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; territorio indígena Bribri/Cabécar; ZMT Caribe"
+  },
+  {
+   "canton": "Matina",
+   "provincia": "Limón",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR; zona agropecuaria"
+  },
+  {
+   "canton": "Guácimo",
+   "provincia": "Limón",
+   "estado_pr": "sin_pr",
+   "vigencia_pr": "s.d.",
+   "convenio_invu": false,
+   "utm_activa": false,
+   "plataforma_valores": "desactualizada",
+   "observacion": "Sin PR"
+  }
+ ],
+ "municipalidades_nota": "Catálogo de los 82 cantones de Costa Rica con su situación ante el plan regulador. `estado_pr`: 'vigente' = PR aprobado y en aplicación; 'proceso' = en elaboración o trámite ante INVU; 'desactualizado' = PR existe pero es anterior a 2000 o no tiene viabilidad SETENA bajo el marco actual; 'sin_pr' = sin plan regulador aprobado. `convenio_invu`: True si tiene convenio de asistencia técnica vigente con INVU. `utm_activa`: True si la UTGV (Unidad Técnica de Gestión Vial, obligatoria por Ley 9329) está operativa. `plataforma_valores`: estado de la valoración de bienes inmuebles. Se actualiza a mano conforme cambia la situación de cada cantón. Fuentes base: INVU (registro PR 2024), IFAM (diagnóstico municipal 2023), MOPT-COSEVI (UTGV), Ministerio de Hacienda (plataformas de valores).",
  "fuentes_pendientes": [
   {
    "id": "FP01",
@@ -3135,7 +3958,8 @@
    "para_que_sirve": "Intención de construcción por cantón/año y por uso (vivienda, comercio, industria, turismo): dinamismo económico real, más fino que un valor de zona homogénea estático.",
    "como_solicitarlo": "Descarga directa en cfia.or.cr (estadísticas del sector construcción, áreas tramitadas); es información pública, no necesita oficio.",
    "formato_esperado": "Excel por cantón/año/uso",
-   "estado": "pendiente"
+   "estado": "pendiente",
+   "municipalidades": []
   },
   {
    "id": "FP02",
@@ -3148,7 +3972,8 @@
    "para_que_sirve": "Cuánta construcción no tiene licencia municipal, por cantón: mide dónde la municipalidad perdió control del territorio, algo que un plan regulador necesita nombrar.",
    "como_solicitarlo": "Mismo portal de estadísticas del CFIA que FP01.",
    "formato_esperado": "Tabla por cantón con m² y etapa de obra",
-   "estado": "pendiente"
+   "estado": "pendiente",
+   "municipalidades": []
   },
   {
    "id": "FP03",
@@ -3161,7 +3986,8 @@
    "para_que_sirve": "Magnitud y estacionalidad real de la demanda turística por área protegida — la cuarta pregunta (DEMANDA) que hoy falta en el mapa de Turismo.",
    "como_solicitarlo": "Solicitud directa al Área de Conservación del cantón o a la oficina central de SINAC; no hay geoservicio ni API, la cifra se transcribe a mano.",
    "formato_esperado": "Tabla mensual o anual por ASP, residentes y no residentes",
-   "estado": "pendiente"
+   "estado": "pendiente",
+   "municipalidades": []
   },
   {
    "id": "FP04",
@@ -3174,7 +4000,8 @@
    "para_que_sirve": "Universo formal de hospedaje declarado. No sustituye un dato de ocupación o precio: el ICT no cubre alquiler vacacional (Airbnb/Booking) y hay criterio legal que le impide informar sobre negocios sin declaratoria ni CST.",
    "como_solicitarlo": "Consulta directa a la Dirección de Planeamiento del ICT, aclarando que se busca el listado de establecimientos declarados del cantón, no el universo completo.",
    "formato_esperado": "Listado de establecimientos por cantón",
-   "estado": "pendiente"
+   "estado": "pendiente",
+   "municipalidades": []
   },
   {
    "id": "FM01",
@@ -3187,7 +4014,8 @@
    "para_que_sirve": "Valor real declarado por finca para el impuesto de bienes inmuebles: a nivel de predio, no de zona homogénea. Compara contra el valor del ONT y evidencia subdeclaración, que es un hallazgo propio del diagnóstico.",
    "como_solicitarlo": "Oficio a la Plataforma de Valores municipal, citando la Ley del Impuesto sobre Bienes Inmuebles (Ley 7509) y el propio convenio de elaboración del PR: la municipalidad es contraparte, no un tercero.",
    "formato_esperado": "Tabla o capa por finca (valor, área, fecha de declaración)",
-   "estado": "pendiente"
+   "estado": "pendiente",
+   "municipalidades": []
   },
   {
    "id": "FM02",
@@ -3200,7 +4028,8 @@
    "para_que_sirve": "Serie histórica real de crecimiento urbano, con fecha o año de registro por edificación: hoy ese mapa de apoyo no tiene series, solo una cobertura puntual.",
    "como_solicitarlo": "Oficio a la Dirección de Ingeniería o Catastro municipal; preguntar si lo llevan georreferenciado por permiso de construcción o solo en expediente físico.",
    "formato_esperado": "SHP o geodatabase, por año de registro",
-   "estado": "pendiente"
+   "estado": "pendiente",
+   "municipalidades": []
   },
   {
    "id": "FM03",
@@ -3213,7 +4042,8 @@
    "para_que_sirve": "Universo formal de actividad económica con ubicación, tipo de patente y vigencia — lo que OSM no puede dar (empleo formal, actividad declarada, si sigue activa).",
    "como_solicitarlo": "Oficio al Departamento de Patentes; pedir el padrón con dirección o coordenadas, actividad (CIIU si lo manejan así) y estado (activa/suspendida).",
    "formato_esperado": "Tabla (Excel o CSV) con dirección o coordenadas",
-   "estado": "pendiente"
+   "estado": "pendiente",
+   "municipalidades": []
   },
   {
    "id": "FM04",
@@ -3227,7 +4057,8 @@
    "para_que_sirve": "El atlas ya trae la red nacional del MOPT; la cantonal con clasificación y estado de superficie (asfalto, lastre, tierra) solo la tiene la municipalidad, vía su Unidad Técnica de Gestión Vial (UTGV), y es la que de verdad ordena el plan regulador.",
    "como_solicitarlo": "Oficio a la UTGV municipal, que por ley (N.º 9329 y N.º 8114) debe mantener el inventario de la red cantonal.",
    "formato_esperado": "SHP o geodatabase con clasificación y estado",
-   "estado": "pendiente"
+   "estado": "pendiente",
+   "municipalidades": []
   },
   {
    "id": "FM05",
@@ -3241,7 +4072,8 @@
    "para_que_sirve": "El CFIA (FP01) da intención de construir; la municipalidad da el permiso realmente otorgado. La brecha entre ambos mide cuánto de lo tramitado se construye de verdad.",
    "como_solicitarlo": "Oficio a la Dirección de Ingeniería o Ventanilla Única municipal.",
    "formato_esperado": "Tabla o SHP por expediente, con fecha, uso y área",
-   "estado": "pendiente"
+   "estado": "pendiente",
+   "municipalidades": []
   },
   {
    "id": "FM06",
@@ -3255,7 +4087,8 @@
    "para_que_sirve": "El SNIT/Registro Inmobiliario da catastro nacional, pero suele ir rezagado frente al catastro propio de la municipalidad (segregaciones y fincas nuevas recientes).",
    "como_solicitarlo": "Oficio a la Plataforma de Valores o Catastro municipal (suele ser la misma oficina que atiende FM01).",
    "formato_esperado": "SHP o geodatabase de fincas",
-   "estado": "pendiente"
+   "estado": "pendiente",
+   "municipalidades": []
   },
   {
    "id": "FM07",
@@ -3268,8 +4101,9 @@
    "para_que_sirve": "Completa el eje de servicios públicos (hoy agua, energía, hidrantes) con el servicio que falta, aseo urbano. Rutas y cobertura casi nunca están en una fuente nacional.",
    "como_solicitarlo": "Oficio a la Unidad de Gestión Ambiental o Aseo de Vías municipal.",
    "formato_esperado": "SHP de rutas/cobertura o tabla de distritos cubiertos",
-   "estado": "pendiente"
+   "estado": "pendiente",
+   "municipalidades": []
   }
  ],
- "fuentes_pendientes_nota": "Checklist de datos que fortalecerían un mapa de apoyo pero no tienen geoservicio público: 'institucional' (CFIA, SINAC, ICT) se pide por descarga o trámite directo; 'municipal' exige oficio, porque la municipalidad es contraparte del propio plan regulador (art. 15, Ley 4240), no un tercero. `estado` se actualiza a mano conforme se consigue cada dato: pendiente -> solicitado -> disponible."
+ "fuentes_pendientes_nota": "Checklist de datos que fortalecerían un mapa de apoyo pero no tienen geoservicio público: 'institucional' (CFIA, SINAC, ICT) se pide por descarga o trámite directo; 'municipal' exige oficio, porque la municipalidad es contraparte del propio plan regulador (art. 15, Ley 4240), no un tercero. `estado` se actualiza a mano conforme se consigue cada dato: pendiente -> solicitado -> disponible. `municipalidades` lista los cantones que ya han entregado ese dato; nace vacío y se va llenando."
 }

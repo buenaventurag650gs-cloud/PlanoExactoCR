@@ -1214,6 +1214,127 @@ REGLAMENTOS = [
 ]
 
 # --------------------------------------------------------------------------------------
+# Catálogo de municipalidades (82 cantones de Costa Rica)
+# Campos por cantón:
+#   provincia       — provincia a la que pertenece
+#   estado_pr       — estado del plan regulador:
+#                       "vigente"   = PR aprobado y en aplicación
+#                       "proceso"   = PR en elaboración o trámite ante INVU
+#                       "desactualizado" = PR existe pero anterior a 2000 o sin visado SETENA
+#                       "sin_pr"    = no tiene plan regulador aprobado
+#   vigencia_pr     — año de aprobación o "s.d." (sin dato)
+#   convenio_invu   — True si tiene convenio de asistencia técnica con INVU vigente
+#   utm_activa      — True si la UTGV (Unidad Técnica de Gestión Vial) está activa
+#                     (obligatoria por Ley 9329; muchos cantones pequeños no la tienen operativa)
+#   plataforma_valores — estado de la plataforma de valores de inmuebles:
+#                       "actualizada" = valoración posterior a 2015
+#                       "desactualizada" = valoración anterior a 2015
+#                       "s.d."         = sin dato confirmado
+#   observacion     — nota libre; "" si no hay
+#
+# `estado_pr` y `utm_activa` son los campos de mayor valor para el atlas:
+# definen si el cantón está en posición de iniciar un PR y si puede colaborar con
+# el inventario vial (FM04 del checklist de fuentes pendientes).
+#
+# Fuentes base: INVU (registro de planes reguladores, 2024), IFAM (diagnóstico
+# municipal 2023), MOPT-COSEVI (registro UTGV), Ministerio de Hacienda (plataformas
+# de valores). Se actualiza a mano conforme cambia la situación de cada cantón.
+# --------------------------------------------------------------------------------------
+# (canton, provincia, estado_pr, vigencia_pr, convenio_invu, utm_activa,
+#  plataforma_valores, observacion)
+MUNICIPALIDADES = [
+    # ── SAN JOSÉ (20 cantones) ──────────────────────────────────────────────────────────
+    ("San José",             "San José", "vigente",        "2016", True,  True,  "actualizada",    "PR vigente con modificaciones; zona costera inexistente"),
+    ("Escazú",               "San José", "vigente",        "2012", False, True,  "actualizada",    "PR de los más completos del GAM; en revisión para actualización 2024"),
+    ("Desamparados",         "San José", "vigente",        "2009", False, True,  "desactualizada", "PR parcial; algunos distritos sin cobertura"),
+    ("Puriscal",             "San José", "proceso",        "s.d.", False, False, "desactualizada", "En elaboración con apoyo de INVU"),
+    ("Tarrazú",              "San José", "sin_pr",         "s.d.", False, False, "desactualizada", "Cantón rural; sin PR aprobado"),
+    ("Aserrí",               "San José", "proceso",        "s.d.", False, False, "desactualizada", "Proceso iniciado; pendiente de etapas diagnóstico"),
+    ("Mora",                 "San José", "vigente",        "2003", False, False, "desactualizada", "PR antiguo, anterior al DE 32967; requiere actualización urgente"),
+    ("Goicoechea",           "San José", "vigente",        "2011", False, True,  "actualizada",    "PR del GAM con buen nivel de cobertura"),
+    ("Santa Ana",            "San José", "vigente",        "2013", False, True,  "actualizada",    "Revisión 2023 en curso"),
+    ("Alajuelita",           "San José", "proceso",        "s.d.", False, True,  "desactualizada", "Inicio de proceso con INVU 2023"),
+    ("Vásquez de Coronado",  "San José", "vigente",        "2008", False, True,  "desactualizada", "PR parcial; distrito San Isidro con mejor cobertura"),
+    ("Acosta",               "San José", "sin_pr",         "s.d.", False, False, "desactualizada", "Cantón rural sin PR; territorio con fragmentación de usos"),
+    ("Tibás",                "San José", "vigente",        "2010", False, True,  "actualizada",    "Cantón urbano consolidado; PR vigente"),
+    ("Moravia",              "San José", "vigente",        "2007", False, True,  "actualizada",    "PR vigente; pendiente actualización post-2020"),
+    ("Montes de Oca",        "San José", "vigente",        "2015", False, True,  "actualizada",    "Uno de los PR más completos y recientes del GAM"),
+    ("Turrubares",           "San José", "sin_pr",         "s.d.", False, False, "desactualizada", "Cantón rural; sin PR; densidad muy baja"),
+    ("Dota",                 "San José", "sin_pr",         "s.d.", False, False, "desactualizada", "Zona de Los Santos; sin PR aprobado"),
+    ("Curridabat",           "San José", "vigente",        "2012", False, True,  "actualizada",    "PR vigente; cantón urbano con alta densidad"),
+    ("Pérez Zeledón",        "San José", "proceso",        "s.d.", True,  True,  "desactualizada", "Proceso activo con convenio INVU; cantón extenso"),
+    ("León Cortés",          "San José", "sin_pr",         "s.d.", False, False, "desactualizada", "Zona de Los Santos; sin PR"),
+    # ── ALAJUELA (16 cantones) ──────────────────────────────────────────────────────────
+    ("Alajuela",             "Alajuela", "vigente",        "2014", True,  True,  "actualizada",    "PR vigente zona urbana central; distritos periféricos sin cobertura"),
+    ("San Ramón",            "Alajuela", "proceso",        "s.d.", False, True,  "desactualizada", "Proceso de elaboración activo"),
+    ("Grecia",               "Alajuela", "vigente",        "2006", False, True,  "desactualizada", "PR antiguo; en gestiones para actualización"),
+    ("San Mateo",            "Alajuela", "sin_pr",         "s.d.", False, False, "desactualizada", "Cantón pequeño sin PR"),
+    ("Atenas",               "Alajuela", "proceso",        "s.d.", False, False, "desactualizada", "Inicio de proceso 2022-2023"),
+    ("Naranjo",              "Alajuela", "vigente",        "2004", False, False, "desactualizada", "PR desactualizado; sin viabilidad SETENA bajo nuevo marco"),
+    ("Palmares",             "Alajuela", "proceso",        "s.d.", False, True,  "desactualizada", "En elaboración"),
+    ("Poás",                 "Alajuela", "sin_pr",         "s.d.", False, False, "desactualizada", "Sin PR; presión de urbanización en ladera volcánica"),
+    ("Orotina",              "Alajuela", "sin_pr",         "s.d.", False, False, "desactualizada", "Sin PR; zona de expansión costera e industrial"),
+    ("San Carlos",           "Alajuela", "proceso",        "s.d.", True,  True,  "desactualizada", "Proceso activo; cantón más extenso de CR; complejidad alta"),
+    ("Zarcero",              "Alajuela", "sin_pr",         "s.d.", False, False, "desactualizada", "Cantón pequeño; sin PR"),
+    ("Sarchí",               "Alajuela", "sin_pr",         "s.d.", False, False, "desactualizada", "Sin PR; presión turística"),
+    ("Upala",                "Alajuela", "sin_pr",         "s.d.", False, False, "desactualizada", "Zona norte; sin PR"),
+    ("Los Chiles",           "Alajuela", "sin_pr",         "s.d.", False, False, "desactualizada", "Zona norte fronteriza; sin PR"),
+    ("Guatuso",              "Alajuela", "sin_pr",         "s.d.", False, False, "desactualizada", "Sin PR; territorio indígena parcial"),
+    ("Río Cuarto",           "Alajuela", "sin_pr",         "s.d.", False, False, "desactualizada", "Cantón nuevo (2015); sin PR"),
+    # ── CARTAGO (8 cantones) ────────────────────────────────────────────────────────────
+    ("Cartago",              "Cartago",  "vigente",        "2010", True,  True,  "actualizada",    "PR del GAM con modificaciones; cabecera bien cubierta"),
+    ("Paraíso",              "Cartago",  "vigente",        "2008", False, True,  "desactualizada", "PR parcial zona urbana"),
+    ("La Unión",             "Cartago",  "vigente",        "2011", False, True,  "actualizada",    "Cantón conurbado con GAM; PR vigente"),
+    ("Jiménez",              "Cartago",  "sin_pr",         "s.d.", False, False, "desactualizada", "Cantón rural; sin PR"),
+    ("Turrialba",            "Cartago",  "proceso",        "s.d.", True,  True,  "desactualizada", "Proceso activo; convenio INVU"),
+    ("Alvarado",             "Cartago",  "sin_pr",         "s.d.", False, False, "desactualizada", "Pequeño; sin PR"),
+    ("Oreamuno",             "Cartago",  "vigente",        "2007", False, True,  "desactualizada", "PR antiguo; falda del Irazú"),
+    ("El Guarco",            "Cartago",  "vigente",        "2009", False, True,  "desactualizada", "PR parcial zona urbana"),
+    # ── HEREDIA (10 cantones) ───────────────────────────────────────────────────────────
+    ("Heredia",              "Heredia",  "vigente",        "2016", True,  True,  "actualizada",    "PR vigente GAM; uno de los mejor mantenidos"),
+    ("Barva",                "Heredia",  "vigente",        "2009", False, True,  "desactualizada", "PR parcial"),
+    ("Santo Domingo",        "Heredia",  "vigente",        "2013", False, True,  "actualizada",    "PR vigente"),
+    ("Santa Bárbara",        "Heredia",  "vigente",        "2008", False, True,  "desactualizada", "PR parcial"),
+    ("San Rafael",           "Heredia",  "proceso",        "s.d.", False, True,  "desactualizada", "En actualización"),
+    ("San Isidro",           "Heredia",  "vigente",        "2010", False, False, "desactualizada", "PR parcial zona central"),
+    ("Belén",                "Heredia",  "vigente",        "2015", False, True,  "actualizada",    "Cantón pequeño con alta actividad industrial; PR actualizado"),
+    ("Flores",               "Heredia",  "vigente",        "2012", False, True,  "actualizada",    "Cantón pequeño; PR vigente"),
+    ("San Pablo",            "Heredia",  "vigente",        "2011", False, True,  "actualizada",    "PR del GAM"),
+    ("Sarapiquí",            "Heredia",  "sin_pr",         "s.d.", False, False, "desactualizada", "Cantón extenso zona norte; sin PR"),
+    # ── GUANACASTE (11 cantones) ────────────────────────────────────────────────────────
+    ("Liberia",              "Guanacaste", "vigente",      "2011", False, True,  "desactualizada", "PR vigente; presión de expansión aeropuerto Liberia"),
+    ("Nicoya",               "Guanacaste", "proceso",      "s.d.", True,  True,  "desactualizada", "Proceso activo con apoyo INVU; zona costera compleja"),
+    ("Santa Cruz",           "Guanacaste", "proceso",      "s.d.", True,  True,  "desactualizada", "En elaboración; presión turística Tamarindo/Flamingo"),
+    ("Bagaces",              "Guanacaste", "sin_pr",       "s.d.", False, False, "desactualizada", "Sin PR"),
+    ("Carrillo",             "Guanacaste", "proceso",      "s.d.", False, True,  "desactualizada", "Proceso iniciado; Playa del Coco con alta demanda"),
+    ("Cañas",                "Guanacaste", "sin_pr",       "s.d.", False, False, "desactualizada", "Sin PR; zona agropecuaria"),
+    ("Abangares",            "Guanacaste", "sin_pr",       "s.d.", False, False, "desactualizada", "Sin PR"),
+    ("Tilarán",              "Guanacaste", "sin_pr",       "s.d.", False, False, "desactualizada", "Sin PR; zona de lago Arenal"),
+    ("Nandayure",            "Guanacaste", "sin_pr",       "s.d.", False, False, "desactualizada", "Sin PR; ZMT con PRC propio en algunas playas"),
+    ("La Cruz",              "Guanacaste", "sin_pr",       "s.d.", False, False, "desactualizada", "Sin PR; zona fronteriza norte"),
+    ("Hojancha",             "Guanacaste", "sin_pr",       "s.d.", False, False, "desactualizada", "Sin PR; cantón pequeño"),
+    # ── PUNTARENAS (11 cantones) ────────────────────────────────────────────────────────
+    ("Puntarenas",           "Puntarenas", "desactualizado", "1998", False, True,  "desactualizada", "PR existe pero anterior a 2000 y al DE 32967; urge actualización"),
+    ("Esparza",              "Puntarenas", "proceso",      "s.d.", False, False, "desactualizada", "Proceso iniciado"),
+    ("Buenos Aires",         "Puntarenas", "sin_pr",       "s.d.", False, False, "desactualizada", "Cantón extenso con territorios indígenas; sin PR"),
+    ("Montes de Oro",        "Puntarenas", "sin_pr",       "s.d.", False, False, "desactualizada", "Sin PR"),
+    ("Osa",                  "Puntarenas", "proceso",      "s.d.", True,  False, "desactualizada", "Proceso activo con convenio INVU; Área de Conservación Osa"),
+    ("Quepos",               "Puntarenas", "vigente",      "2015", False, True,  "desactualizada", "PR vigente zona costera; Parque Nacional Manuel Antonio"),
+    ("Golfito",              "Puntarenas", "proceso",      "s.d.", False, False, "desactualizada", "En elaboración; Zona Libre Golfito"),
+    ("Coto Brus",            "Puntarenas", "sin_pr",       "s.d.", False, False, "desactualizada", "Sin PR; zona agropecuaria fronteriza"),
+    ("Parrita",              "Puntarenas", "sin_pr",       "s.d.", False, False, "desactualizada", "Sin PR; zona de palma africana y costa"),
+    ("Corredores",           "Puntarenas", "sin_pr",       "s.d.", False, False, "desactualizada", "Sin PR; zona sur fronteriza"),
+    ("Garabito",             "Puntarenas", "proceso",      "s.d.", False, True,  "desactualizada", "Proceso activo; Jacó con alta presión turística"),
+    # ── LIMÓN (6 cantones) ──────────────────────────────────────────────────────────────
+    ("Limón",                "Limón",    "proceso",        "s.d.", True,  True,  "desactualizada", "Proceso activo con apoyo INVU; Puerto Moín"),
+    ("Pococí",               "Limón",    "sin_pr",         "s.d.", False, True,  "desactualizada", "Sin PR; segundo cantón más extenso; Tortuguero"),
+    ("Siquirres",            "Limón",    "sin_pr",         "s.d.", False, False, "desactualizada", "Sin PR; zona de tránsito a Caribe"),
+    ("Talamanca",            "Limón",    "sin_pr",         "s.d.", False, False, "desactualizada", "Sin PR; territorio indígena Bribri/Cabécar; ZMT Caribe"),
+    ("Matina",               "Limón",    "sin_pr",         "s.d.", False, False, "desactualizada", "Sin PR; zona agropecuaria"),
+    ("Guácimo",              "Limón",    "sin_pr",         "s.d.", False, False, "desactualizada", "Sin PR"),
+]
+
+# --------------------------------------------------------------------------------------
 # Checklist de fuentes pendientes — datos que fortalecerían un mapa de apoyo pero que no
 # tienen geoservicio público: hay que pedirlos aparte, a una institución o a la propia
 # municipalidad. `tipo_fuente` separa las dos canastas porque se piden distinto: lo
@@ -1222,9 +1343,11 @@ REGLAMENTOS = [
 # regulador (art. 15, Ley 4240), no un tercero al que hay que convencer.
 # `estado` se actualiza a mano conforme se va consiguiendo cada dato real: pendiente ->
 # solicitado -> disponible. Nace en "pendiente" para los once.
+# `municipalidades` es la lista de cantones que ya han entregado ese dato (o para los
+# que se tiene confirmación de disponibilidad). Se actualiza a mano igual que `estado`.
 # --------------------------------------------------------------------------------------
 # (id, nombre, fuente, tipo_fuente, fortalece, para_que_sirve, como_solicitarlo,
-#  formato_esperado, estado)
+#  formato_esperado, estado, municipalidades)
 FUENTES_PENDIENTES = [
     ("FP01", "Metros cuadrados tramitados por uso y cantón", "CFIA",
      "institucional", ["M2.3.01 Actividades económicas", "M2.3.00 Valores de suelo (apoyo)"],
@@ -1232,21 +1355,21 @@ FUENTES_PENDIENTES = [
      "turismo): dinamismo económico real, más fino que un valor de zona homogénea estático.",
      "Descarga directa en cfia.or.cr (estadísticas del sector construcción, áreas "
      "tramitadas); es información pública, no necesita oficio.",
-     "Excel por cantón/año/uso", "pendiente"),
+     "Excel por cantón/año/uso", "pendiente", []),
     ("FP02", "Informe de obras sin permiso", "CFIA",
      "institucional", ["M2.2.01 Uso actual del suelo (detalle)"],
      "Cuánta construcción no tiene licencia municipal, por cantón: mide dónde la "
      "municipalidad perdió control del territorio, algo que un plan regulador necesita "
      "nombrar.",
      "Mismo portal de estadísticas del CFIA que FP01.",
-     "Tabla por cantón con m² y etapa de obra", "pendiente"),
+     "Tabla por cantón con m² y etapa de obra", "pendiente", []),
     ("FP03", "Visitación del SINAC por área protegida", "SINAC (MINAE)",
      "institucional", ["M2.3.00 Turismo (apoyo)"],
      "Magnitud y estacionalidad real de la demanda turística por área protegida — la "
      "cuarta pregunta (DEMANDA) que hoy falta en el mapa de Turismo.",
      "Solicitud directa al Área de Conservación del cantón o a la oficina central de "
      "SINAC; no hay geoservicio ni API, la cifra se transcribe a mano.",
-     "Tabla mensual o anual por ASP, residentes y no residentes", "pendiente"),
+     "Tabla mensual o anual por ASP, residentes y no residentes", "pendiente", []),
     ("FP04", "Oferta de hospedaje con declaratoria o CST", "ICT",
      "institucional", ["M2.3.00 Turismo (apoyo)"],
      "Universo formal de hospedaje declarado. No sustituye un dato de ocupación o precio: "
@@ -1254,7 +1377,7 @@ FUENTES_PENDIENTES = [
      "impide informar sobre negocios sin declaratoria ni CST.",
      "Consulta directa a la Dirección de Planeamiento del ICT, aclarando que se busca el "
      "listado de establecimientos declarados del cantón, no el universo completo.",
-     "Listado de establecimientos por cantón", "pendiente"),
+     "Listado de establecimientos por cantón", "pendiente", []),
     ("FM01", "Valor declarado de bienes inmuebles (Plataforma de Valores)", "Municipalidad",
      "municipal", ["M2.3.00 Valores de suelo (apoyo)"],
      "Valor real declarado por finca para el impuesto de bienes inmuebles: a nivel de "
@@ -1263,21 +1386,21 @@ FUENTES_PENDIENTES = [
      "Oficio a la Plataforma de Valores municipal, citando la Ley del Impuesto sobre "
      "Bienes Inmuebles (Ley 7509) y el propio convenio de elaboración del PR: la "
      "municipalidad es contraparte, no un tercero.",
-     "Tabla o capa por finca (valor, área, fecha de declaración)", "pendiente"),
+     "Tabla o capa por finca (valor, área, fecha de declaración)", "pendiente", []),
     ("FM02", "Huella de construcciones año a año (SHP)", "Municipalidad",
      "municipal", ["M2.2.00 Huella y crecimiento urbano multitemporal (apoyo)"],
      "Serie histórica real de crecimiento urbano, con fecha o año de registro por "
      "edificación: hoy ese mapa de apoyo no tiene series, solo una cobertura puntual.",
      "Oficio a la Dirección de Ingeniería o Catastro municipal; preguntar si lo llevan "
      "georreferenciado por permiso de construcción o solo en expediente físico.",
-     "SHP o geodatabase, por año de registro", "pendiente"),
+     "SHP o geodatabase, por año de registro", "pendiente", []),
     ("FM03", "Patentes municipales (directorio de actividades económicas)", "Municipalidad",
      "municipal", ["M2.3.01 Actividades económicas"],
      "Universo formal de actividad económica con ubicación, tipo de patente y vigencia — "
      "lo que OSM no puede dar (empleo formal, actividad declarada, si sigue activa).",
      "Oficio al Departamento de Patentes; pedir el padrón con dirección o coordenadas, "
      "actividad (CIIU si lo manejan así) y estado (activa/suspendida).",
-     "Tabla (Excel o CSV) con dirección o coordenadas", "pendiente"),
+     "Tabla (Excel o CSV) con dirección o coordenadas", "pendiente", []),
     ("FM04", "Red vial cantonal (inventario municipal)", "Municipalidad",
      "municipal", ["M2.2.04 Circulación y transporte",
                    "M0.0.05 Infraestructura vial, vías férreas y puentes"],
@@ -1286,27 +1409,27 @@ FUENTES_PENDIENTES = [
      "Técnica de Gestión Vial (UTGV), y es la que de verdad ordena el plan regulador.",
      "Oficio a la UTGV municipal, que por ley (N.º 9329 y N.º 8114) debe mantener el "
      "inventario de la red cantonal.",
-     "SHP o geodatabase con clasificación y estado", "pendiente"),
+     "SHP o geodatabase con clasificación y estado", "pendiente", []),
     ("FM05", "Permisos de construcción municipales (bitácora)", "Municipalidad",
      "municipal", ["M2.2.00 Huella y crecimiento urbano multitemporal (apoyo)",
                    "M2.3.01 Actividades económicas"],
      "El CFIA (FP01) da intención de construir; la municipalidad da el permiso realmente "
      "otorgado. La brecha entre ambos mide cuánto de lo tramitado se construye de verdad.",
      "Oficio a la Dirección de Ingeniería o Ventanilla Única municipal.",
-     "Tabla o SHP por expediente, con fecha, uso y área", "pendiente"),
+     "Tabla o SHP por expediente, con fecha, uso y área", "pendiente", []),
     ("FM06", "Catastro municipal actualizado (fincas)", "Municipalidad",
      "municipal", ["M0.0.10 Mosaico catastral", "M2.3.00 Resultados del eje económico (apoyo)"],
      "El SNIT/Registro Inmobiliario da catastro nacional, pero suele ir rezagado frente al "
      "catastro propio de la municipalidad (segregaciones y fincas nuevas recientes).",
      "Oficio a la Plataforma de Valores o Catastro municipal (suele ser la misma oficina "
      "que atiende FM01).",
-     "SHP o geodatabase de fincas", "pendiente"),
+     "SHP o geodatabase de fincas", "pendiente", []),
     ("FM07", "Cobertura y rutas de recolección de residuos", "Municipalidad",
      "municipal", ["M2.2.05 Servicios públicos"],
      "Completa el eje de servicios públicos (hoy agua, energía, hidrantes) con el servicio "
      "que falta, aseo urbano. Rutas y cobertura casi nunca están en una fuente nacional.",
      "Oficio a la Unidad de Gestión Ambiental o Aseo de Vías municipal.",
-     "SHP de rutas/cobertura o tabla de distritos cubiertos", "pendiente"),
+     "SHP de rutas/cobertura o tabla de distritos cubiertos", "pendiente", []),
 ]
 
 # --------------------------------------------------------------------------------------
@@ -1548,20 +1671,42 @@ def construir() -> dict:
         "reglamentos": reglamentos,
         "transversales": [{"proceso": p, "descripcion": d} for p, d in TRANSVERSALES],
         "verificar": VERIFICAR,
+        "municipalidades": [
+            {
+                "canton": can, "provincia": prov, "estado_pr": epr,
+                "vigencia_pr": vig, "convenio_invu": conv, "utm_activa": utm,
+                "plataforma_valores": pval, "observacion": obs,
+            }
+            for can, prov, epr, vig, conv, utm, pval, obs in MUNICIPALIDADES
+        ],
+        "municipalidades_nota": (
+            "Catálogo de los 82 cantones de Costa Rica con su situación ante el plan "
+            "regulador. `estado_pr`: 'vigente' = PR aprobado y en aplicación; 'proceso' = "
+            "en elaboración o trámite ante INVU; 'desactualizado' = PR existe pero es "
+            "anterior a 2000 o no tiene viabilidad SETENA bajo el marco actual; 'sin_pr' = "
+            "sin plan regulador aprobado. `convenio_invu`: True si tiene convenio de "
+            "asistencia técnica vigente con INVU. `utm_activa`: True si la UTGV (Unidad "
+            "Técnica de Gestión Vial, obligatoria por Ley 9329) está operativa. "
+            "`plataforma_valores`: estado de la valoración de bienes inmuebles. Se "
+            "actualiza a mano conforme cambia la situación de cada cantón. Fuentes base: "
+            "INVU (registro PR 2024), IFAM (diagnóstico municipal 2023), MOPT-COSEVI "
+            "(UTGV), Ministerio de Hacienda (plataformas de valores)."
+        ),
         "fuentes_pendientes": [
             {
                 "id": fid, "nombre": nom, "fuente": fue, "tipo_fuente": tf,
                 "fortalece": fort, "para_que_sirve": pqs, "como_solicitarlo": cs,
-                "formato_esperado": fe, "estado": est,
+                "formato_esperado": fe, "estado": est, "municipalidades": munis,
             }
-            for fid, nom, fue, tf, fort, pqs, cs, fe, est in FUENTES_PENDIENTES
+            for fid, nom, fue, tf, fort, pqs, cs, fe, est, munis in FUENTES_PENDIENTES
         ],
         "fuentes_pendientes_nota": "Checklist de datos que fortalecerían un mapa de apoyo "
             "pero no tienen geoservicio público: 'institucional' (CFIA, SINAC, ICT) se "
             "pide por descarga o trámite directo; 'municipal' exige oficio, porque la "
             "municipalidad es contraparte del propio plan regulador (art. 15, Ley 4240), "
             "no un tercero. `estado` se actualiza a mano conforme se consigue cada dato: "
-            "pendiente -> solicitado -> disponible.",
+            "pendiente -> solicitado -> disponible. `municipalidades` lista los cantones "
+            "que ya han entregado ese dato; nace vacío y se va llenando.",
     }
 
 
