@@ -292,28 +292,32 @@
       "trazo": "solido",
       "peso": 0.3,
       "relleno": 0.7,
-      "geom": "punto"
+      "geom": "punto",
+      "escala_punto": 1.7
     },
     "Radiobases (torres de telecomunicaciones)": {
       "color": "#d6604d",
       "trazo": "solido",
       "peso": 0.6,
       "relleno": 0.85,
-      "geom": "punto"
+      "geom": "punto",
+      "escala_punto": 1.7
     },
     "ASADAS y abastecimiento de agua": {
       "color": "#6a3d9a",
       "trazo": "solido",
       "peso": 0.6,
       "relleno": 0.8,
-      "geom": "punto"
+      "geom": "punto",
+      "escala_punto": 1.7
     },
     "Sedes de salud": {
       "color": "#e7298a",
       "trazo": "solido",
       "peso": 0.6,
       "relleno": 0.9,
-      "geom": "punto"
+      "geom": "punto",
+      "escala_punto": 1.7
     },
     "Infraestructura general": {
       "color": "#edc400",
@@ -412,7 +416,8 @@
       "trazo": "solido",
       "peso": 0.5,
       "relleno": 0.85,
-      "geom": "punto"
+      "geom": "punto",
+      "escala_punto": 1.7
     },
     "Suelos de Costa Rica (tipo y orden)": {
       "trazo": "solido",
@@ -986,14 +991,16 @@
       "trazo": "solido",
       "peso": 0.6,
       "relleno": 0.9,
-      "geom": "punto"
+      "geom": "punto",
+      "escala_punto": 1.7
     },
     "Centros educativos públicos": {
       "color": "#558b2f",
       "trazo": "solido",
       "peso": 0.6,
       "relleno": 0.9,
-      "geom": "punto"
+      "geom": "punto",
+      "escala_punto": 1.7
     },
     "Actividades económicas (OSM)": {
       "color": "#8e44ad",
@@ -1007,7 +1014,8 @@
       "trazo": "solido",
       "peso": 0.6,
       "relleno": 0.9,
-      "geom": "punto"
+      "geom": "punto",
+      "escala_punto": 1.7
     },
     "Turismo (OSM)": {
       "color": "#16a085",
@@ -1015,6 +1023,14 @@
       "peso": 0.6,
       "relleno": 0.9,
       "geom": "punto"
+    },
+    "Hidrantes": {
+      "color": "#c62828",
+      "trazo": "solido",
+      "peso": 0.6,
+      "relleno": 0.9,
+      "geom": "punto",
+      "escala_punto": 1.7
     }
   }
 }

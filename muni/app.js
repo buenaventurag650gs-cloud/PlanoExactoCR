@@ -1604,6 +1604,11 @@
     const vb = anchoVB || UV;
     const e = estiloDe(nombre);
     const peso = Math.max(e.peso * k, 0.05);
+    // Tamaño de punto: por defecto 1 (el radio de siempre); una capa puede pedir un radio
+    // más grande en simbologia.json ("escala_punto": 1.6, por ejemplo) cuando sus puntos
+    // quedan ilegibles — señas de servicio (postes, radiobases, ASADAS, salud, educación)
+    // suelen necesitar esto más que otras capas más densas.
+    const escP = e.escala_punto || 1;
     const dash = dashDe(e.trazo, k);
     const atrDash = dash ? ` stroke-dasharray="${dash}"` : '';
     // Simbología categórica: polígonos coloreados por el valor de un campo (órdenes de suelo,
@@ -1682,8 +1687,8 @@
       for (const [col, puntos] of gruposPuntos) {
         puntos.forEach(({ punto: p }) => {
           const q = px(p);
-          sc += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(vb / 900) * k}" fill="${col}"` +
-                ` stroke="#fff" stroke-width="${0.3 * k}" vector-effect="non-scaling-stroke"/>`;
+          sc += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(vb / 900) * k * escP}" fill="${col}"` +
+                ` stroke="#fff" stroke-width="${0.3 * k * Math.sqrt(escP)}" vector-effect="non-scaling-stroke"/>`;
         });
       }
       return sc;
@@ -1723,8 +1728,8 @@
       for (const [col, puntos] of gruposPuntos) {
         puntos.forEach((p) => {
           const q = px(p);
-          sc += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(vb / 650) * k}" fill="${col}"` +
-                ` stroke="#fff" stroke-width="${0.4 * k}" vector-effect="non-scaling-stroke"/>`;
+          sc += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(vb / 650) * k * escP}" fill="${col}"` +
+                ` stroke="#fff" stroke-width="${0.4 * k * Math.sqrt(escP)}" vector-effect="non-scaling-stroke"/>`;
         });
       }
       return sc;
@@ -1751,8 +1756,8 @@
     }
     puntos.forEach((p) => {
       const q = px(p);
-      s += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(vb / 900) * k}" fill="${e.color}"` +
-           ` stroke="#fff" stroke-width="${0.3 * k}" vector-effect="non-scaling-stroke"/>`;
+      s += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(vb / 900) * k * escP}" fill="${e.color}"` +
+           ` stroke="#fff" stroke-width="${0.3 * k * Math.sqrt(escP)}" vector-effect="non-scaling-stroke"/>`;
     });
     return s;
   }

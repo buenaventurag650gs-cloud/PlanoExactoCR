@@ -383,7 +383,7 @@
           "nombre": "Infraestructura y servicios",
           "estado": "parcial",
           "faltante": "Saneamiento, alcantarillado pluvial, rellenos sanitarios y plantas de tratamiento: sin fuente nacional georreferenciada.",
-          "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.05, con el detalle de apoyo en M2.2.00 \"energía y telecomunicaciones\": agua, energía, telecomunicaciones) como componente de infraestructura de la antropoaptitud.",
+          "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.05: agua, energía, telecomunicaciones e hidrantes) como componente de infraestructura de la antropoaptitud.",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",
@@ -392,7 +392,8 @@
             "ASADAS y abastecimiento de agua",
             "Tomas de agua registradas",
             "Cobertura implícita de agua (concesiones)",
-            "Sedes de salud"
+            "Sedes de salud",
+            "Hidrantes"
           ]
         },
         {
@@ -662,7 +663,7 @@
           "nombre": "Servicios públicos",
           "estado": "parcial",
           "faltante": "Saneamiento y alcantarillado pluvial: sin fuente nacional georreferenciada.",
-          "descripcion": "Agua, energía y telecomunicaciones en un solo mapa: red y postes eléctricos, radiobases, ASADAS, tomas y concesiones de agua. Mapa único para M2.2.05, con el detalle de apoyo (M2.2.00) de saneamiento y de energía/telecomunicaciones.",
+          "descripcion": "Agua, energía, telecomunicaciones e hidrantes en un solo mapa: red y postes eléctricos, radiobases, ASADAS, tomas y concesiones de agua, e hidrantes (ARESEP/AyA/ESPH/Bomberos). Mapa único para M2.2.05; sin fuente nacional georreferenciada de saneamiento ni alcantarillado pluvial todavía.",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",
@@ -671,7 +672,8 @@
             "ASADAS y abastecimiento de agua",
             "Tomas de agua registradas",
             "Cobertura implícita de agua (concesiones)",
-            "Sedes de salud"
+            "Sedes de salud",
+            "Hidrantes"
           ]
         }
       ]

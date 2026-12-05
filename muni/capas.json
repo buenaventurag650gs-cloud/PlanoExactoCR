@@ -542,6 +542,14 @@
           "estado": "disponible",
           "nota": "Centros de salud georreferenciados con nombre, dirección y código de distrito. Complementa la capa de sedes de la CCSS para el mapa de servicios comunales (M2.2.06, antes M2.2.14).",
           "filtrar_canton": true
+        },
+        {
+          "nombre": "Hidrantes",
+          "archivo": "https://mapas.aresep.go.cr/server/rest/services/I_Agua_Externo/Estudio_Hidrantes_180_m/MapServer/5",
+          "fuente": "ARESEP / AyA / ESPH / Bomberos — geoservicio ArcGIS (Estudio de cobertura de hidrantes a 180 m)",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "2025-12-05: capa nueva para M2.2.05 Servicios públicos. Es la capa consolidada \"Hidrantes AYA ESPH Bomberos 2025\" del geoservicio de la Comisión de Hidrantes (ARESEP, AyA, ESPH y Bomberos), con DIRECCION, CANTON/DISTRITO, FUENTE (cuál institución lo administra), ESTADO_FISICO/ESTADO_OPERATIVO y, cuando AyA lo reporta, presión y caudal. No se pudo probar en vivo desde este entorno (el geoservicio de ARESEP no es alcanzable desde el sandbox); se consulta igual que cualquier otra capa ArcGIS (Valores de suelo ONT, Geología) — verificar que cargue en el sitio ya desplegado."
         }
       ]
     },
