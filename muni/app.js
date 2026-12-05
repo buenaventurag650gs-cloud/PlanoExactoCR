@@ -3470,9 +3470,27 @@
       const abierto = numEje === 0;
       numEje++;
 
+      // Láminas de este bloque que el atlas ya puede componer (mismo criterio que
+      // accionesHTML por mapa): con atlas_id y que sePuedeImprimir acepte. Un mismo
+      // atlas_id puede repetirse en varios mapas del índice (p. ej. "servicios" en
+      // M2.2.08-10), por eso se deduplica con un Set antes de armar el botón.
+      const idsBloque = [...new Set(
+        estructura.mapas.filter((mp) => mp.bloque === blo.codigo && mp.atlas).map((mp) => mp.atlas)
+      )].filter((id) => { const m = defMapa(id); return m && sePuedeImprimir(m); });
+      const nombreBloque = esc(`Bloque ${blo.codigo} · ${blo.nombre}`);
+      const accionesBloque = idsBloque.length
+        ? `<div class="est-bloque-acc">` +
+          `<button data-bloque-pdf="1" data-ids="${idsBloque.join(',')}" data-nombre="${nombreBloque}" ` +
+          `title="Compone las ${idsBloque.length} láminas de este bloque y abre el diálogo de impresión (PDF)">` +
+          `📄 PDF del bloque (${idsBloque.length})</button>` +
+          `<button class="sec" data-bloque-png="1" data-ids="${idsBloque.join(',')}" data-nombre="${nombreBloque}" ` +
+          `title="Compone las ${idsBloque.length} láminas de este bloque y las descarga en un .zip (PNG)">` +
+          `🖼️ PNG del bloque</button></div>`
+        : '';
+
       h += `<div class="est-eje${abierto ? ' abierto' : ''}"><h3><span class="chev">▶</span><span>${blo.icono}</span> Bloque ${blo.codigo} · ${blo.nombre}` +
            `<span class="badge etapa">Etapa ${blo.etapa}: ${etapa}</span></h3>` +
-           `<div class="est-eje-cuerpo"><p class="desc">${blo.descripcion}</p>`;
+           `<div class="est-eje-cuerpo"><p class="desc">${blo.descripcion}</p>${accionesBloque}`;
 
       comps.forEach((c) => {
         const lista = porComponente[c.codigo];
@@ -3621,6 +3639,12 @@
     cuerpo.querySelectorAll('[data-descargar-png]').forEach((b) => {
       b.addEventListener('click', () => descargarMapaPNG(b.dataset.descargarPng));
     });
+    cuerpo.querySelectorAll('[data-bloque-pdf]').forEach((b) => {
+      b.addEventListener('click', () => exportarBloque(b.dataset.ids.split(','), b.dataset.nombre, 'pdf', b));
+    });
+    cuerpo.querySelectorAll('[data-bloque-png]').forEach((b) => {
+      b.addEventListener('click', () => exportarBloque(b.dataset.ids.split(','), b.dataset.nombre, 'png', b));
+    });
 
     // Cada bloque/categoría se pliega o despliega al tocar su título (igual que los grupos
     // del panel izquierdo). Así el índice maestro no sale entero de una pasada.
@@ -3732,6 +3756,47 @@
     await new Promise(r => setTimeout(r, 400));
     prog.cerrar();
     window.print();
+  }
+
+  /* Compone e imprime/exporta de una sola vez TODAS las láminas de un bloque del índice
+     maestro (p. ej. "Bloque 1 · Variable ambiental"), en vez de mapa por mapa. Mismo
+     mecanismo que los botones "Atlas completo" (construirLaminas acepta una lista acotada
+     de ids con el parámetro `soloEstos`), solo que acá la lista viene de un bloque en vez
+     de "todo lo imprimible". */
+  async function exportarBloque(ids, nombreBloque, formato, boton) {
+    if (!cantonSel) { avisar('Elegí un cantón primero.'); return; }
+    if (!ids.length) { avisar('Este bloque no tiene láminas disponibles todavía.'); return; }
+    const canton = $('selCanton').value;
+    const papel = papelActual().nombre;
+    const n = ids.length;
+    if (boton) boton.disabled = true;
+    try {
+      if (formato === 'pdf') {
+        document.title = `${nombreBloque} ${canton} ${papel}`;
+        const prog = mostrarProgreso(`Componiendo ${nombreBloque}`);
+        prog.paso(`Armando ${n} lámina${n > 1 ? 's' : ''} para ${canton}…`, '📚');
+        prog.porcentaje(5);
+        await respirar();
+        await construirLaminas(ids, prog);
+        prog.porcentaje(100);
+        prog.paso('¡Listo! Abriendo impresión…', '✅');
+        await new Promise((r) => setTimeout(r, 400));
+        prog.cerrar();
+        window.print();
+      } else {
+        const nombreArchivo = `${nombreBloque} ${canton} (${identificadorCanton()}) ${papel}`
+          .replace(/[\/\\:*?"<>|]/g, '_');
+        const prog = mostrarProgreso(`${nombreBloque} en PNG · ${n} lámina${n > 1 ? 's' : ''} · ${papel}`);
+        prog.paso(`Armando ${n} lámina${n > 1 ? 's' : ''} para ${canton}…`, '📚');
+        await respirar();
+        await construirLaminas(ids, prog);
+        // true = empaqueta en .zip apenas haya más de una lámina (el mismo criterio que usa
+        // el atlas completo); con una sola lámina sale como PNG suelto.
+        await capturarLaminasPNG(nombreArchivo, prog, n > 1);
+      }
+    } finally {
+      if (boton) boton.disabled = false;
+    }
   }
 
   // ---------- exportación PNG (dibujada por el propio navegador) ----------

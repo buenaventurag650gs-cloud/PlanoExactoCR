@@ -231,6 +231,11 @@
   .est-eje-cuerpo { display:none; padding:11px 11px 2px; border-top:1px solid var(--line); }
   .est-eje.abierto .est-eje-cuerpo { display:block; }
   .est-eje .desc { font-size:11.5px; color:var(--muted); margin:0 0 9px; max-width:80ch; }
+  /* Botones para componer e imprimir/exportar TODO un bloque (eje) de una sola vez, en vez
+     de mapa por mapa. Mismo patrón que los botones "Atlas completo" del panel izquierdo,
+     pero acotados a las láminas de este bloque. */
+  .est-bloque-acc { display:flex; gap:7px; margin:0 0 12px; }
+  .est-bloque-acc button { padding:6px 12px; font-size:11.5px; }
   /* 2026-12-02: table-layout:fixed para que los anchos de columna (los "width" que trae
      cada <th>) manden siempre, sin importar cuánto contenido traiga una fila — antes, una
      fila con varios insumos o un origen/nombre largo hacía crecer SU columna y se
