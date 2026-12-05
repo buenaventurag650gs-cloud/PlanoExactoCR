@@ -823,11 +823,20 @@ MAPAS = [
      False, None, "AAA; el calibrador ya calcula agua, saneamiento y densidad por zona"),
 
     # ---- Bloque 2 · Eje social
-    # 2026-12-05: resto de la Tabla 11 del MAPRIOT — DAE-001 y DAE-002 (Eje Social). Igual
-    # que con el Eje Físico-Espacial, se omite "DAE" como código propio y se deja la
-    # referencia en la observación.
-    #  DAE-001 Diagnóstico de Población          -> M2.1.01 + M2.1.02 (ya existían)
-    #  DAE-002 Análisis Cultural y Social         -> M2.1.05 (nuevo: nada lo cubría todavía)
+    # 2026-12-05 (segunda pasada): el usuario pidió revisar TODO el Bloque 2 y dejar con
+    # código "M" (mapa oficial) solo lo que literalmente es uno de los 12 entregables DAE
+    # de la Tabla 11 del MAPRIOT; todo lo demás (desglose propio, detalle o síntesis
+    # interna que no es en sí mismo un entregable con nombre en esa tabla) pasa a "mapa de
+    # apoyo": sin "M", numerado en su propio rango "X.X.2X" al final del componente, y con
+    # "(apoyo)" en el nombre para que se note de un vistazo en el índice.
+    #  DAE-001 Diagnóstico de Población  -> M2.1.01 + M2.1.02 (población total/distribución
+    #                                       y tasas de crecimiento, ambas nombradas en el
+    #                                       propio texto del entregable)
+    #  DAE-002 Análisis Cultural y Social -> M2.1.03 (antes M2.1.05; se corre para que los
+    #                                       tres oficiales del eje queden contiguos)
+    # Pobreza/NBI y Déficit de vivienda no los pide ningún DAE del eje social como
+    # entregable con nombre propio: pasan a apoyo (2.1.20/2.1.21). La síntesis interna del
+    # eje (2.1.22) tampoco es un DAE: es un paso previo a M2.9.01, que sí es oficial.
     ("M2.1.01", "Densidad de población", 4, "atlas", "soc_densidad", False, None,
      "Junto con M2.1.02, corresponde a DAE-001 'Diagnóstico de Población' (Tabla 11, "
      "MAPRIOT): población total y distribución por edad/sexo salen de la estimación "
@@ -836,200 +845,232 @@ MAPAS = [
      False, None,
      "Es la tasa de crecimiento intercensal del INEC por distrito (no una "
      "proyección futura independiente: el INEC no publica series de tiempo "
-     "distritales adicionales)."),
-    ("M2.1.03", "Pobreza y vulnerabilidad social", 4, "atlas", "soc_pobreza_nbi",
-     False, None,
-     "Usa Necesidades Básicas Insatisfechas (NBI) del INEC como proxy oficial; no "
-     "es la línea de pobreza por ingreso (esa no tiene geometría distrital "
-     "pública)."),
-    ("M2.1.04", "Déficit de vivienda", 4, "atlas", "soc_deficit_vivienda",
-     False, None,
-     "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el "
-     "déficit cuantitativo (unidades nuevas que faltan), que el INEC no publica con "
-     "geometría distrital."),
-    ("M2.1.05", "Análisis cultural y social del territorio", 4, "equipo", None,
+     "distritales adicionales). Junto con M2.1.01, corresponde a DAE-001."),
+    ("M2.1.03", "Análisis cultural y social del territorio", 4, "equipo", None,
      False, None,
      "Corresponde a DAE-002 'Análisis Cultural y Social del Territorio' (Tabla 11, "
      "MAPRIOT): prácticas culturales dominantes, sitios históricos, estructura "
      "social, actores clave (comunales y económicos) y, donde existan, territorios "
      "indígenas. Es sobre todo un informe narrativo (talleres, entrevistas, fuentes "
      "documentales); la única pieza con geometría propia ya cargada en el atlas son "
-     "los Territorios indígenas (ICE/CONAI), reutilizados de M0.0.09 ABRE."),
-    ("M2.1.90", "Resultados del eje social", 4, "equipo", None,
-     False, None, "Síntesis del componente"),
+     "los Territorios indígenas (ICE/CONAI), reutilizados de M0.0.09 ABRE. "
+     "Renumerado desde M2.1.05 el 2026-12-05 para dejar contiguos los tres oficiales "
+     "del eje."),
+    ("2.1.20", "Pobreza y vulnerabilidad social (apoyo)", 4, "atlas", "soc_pobreza_nbi",
+     False, None,
+     "Usa Necesidades Básicas Insatisfechas (NBI) del INEC como proxy oficial; no "
+     "es la línea de pobreza por ingreso (esa no tiene geometría distrital pública). "
+     "Ningún DAE del eje social lo pide con nombre propio: queda como mapa de apoyo "
+     "(antes M2.1.03) que complementa el Diagnóstico de Población."),
+    ("2.1.21", "Déficit de vivienda (apoyo)", 4, "atlas", "soc_deficit_vivienda",
+     False, None,
+     "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el "
+     "déficit cuantitativo (unidades nuevas que faltan), que el INEC no publica con "
+     "geometría distrital. Ningún DAE del eje social lo pide con nombre propio: "
+     "queda como mapa de apoyo (antes M2.1.04)."),
+    ("2.1.22", "Resultados del eje social (apoyo)", 4, "equipo", None,
+     False, None,
+     "Síntesis interna del componente, paso previo a M2.9.01 (Mapa Unificado del "
+     "Diagnóstico, que sí es oficial). No es en sí misma un entregable del MAPRIOT: "
+     "queda como mapa de apoyo (antes M2.1.90)."),
 
     # ---- Bloque 2 · Eje físico-espacial
-    # 2026-12-05: el usuario trajo la lista oficial de entregables del Diagnóstico
-    # Territorial para el Eje Físico-Espacial (Tabla 11 del MAPRIOT, DAE-003 a DAE-009:
-    # "DAE" es el ID que usa esa tabla, no un código nuestro). Se integran así, omitiendo
-    # "DAE" como código propio pero dejando la referencia en la observación de cada mapa
-    # para trazabilidad:
-    #  DAE-003 Uso Actual del Suelo            -> M2.2.01 (ya existía)
-    #  DAE-004 Asentamientos Informales        -> M2.2.13 (se MUEVE de M2.1.04: el MAPRIOT
-    #                                             lo pone en Físico-Espacial, no en Social)
-    #  DAE-005 Intervención Potencial por
-    #          Renovación Urbana               -> M2.2.12 (ya existía)
-    #  DAE-006 Circulación y Transporte         -> M2.2.06/M2.2.07 (ya existían)
-    #  DAE-007 Servicios Públicos               -> M2.2.08/M2.2.09/M2.2.10 (ya existían)
-    #  DAE-008 Servicios Comunales              -> M2.2.14 (se MUEVE de M2.1.05
-    #                                             "Facilidades comunales", el mismo mapa)
-    #  DAE-009 Espacios Públicos para Comercio
-    #          al Aire Libre                    -> M2.2.05 (ya existía)
+    # 2026-12-05 (segunda pasada): de los 14 mapas que tenía este componente, solo 7 son
+    # literalmente los 7 entregables DAE-003 a DAE-009 de la Tabla 11 del MAPRIOT —
+    # exactamente uno por DAE, confirmando que el recorte calza. Se renumeran contiguos
+    # (M2.2.01-07) en el orden de la tabla; el resto pasa a apoyo (2.2.2X), con "(apoyo)"
+    # en el nombre. Donde un mismo DAE tenía más de un código (circulación/jerarquía vial;
+    # servicios 08-09-10), se deja oficial el que lleva el nombre más literal del
+    # entregable y el resto queda como detalle de apoyo del mismo.
+    #  DAE-003 Uso Actual del Suelo                      -> M2.2.01 (sin cambio)
+    #  DAE-004 Asentamientos Informales                  -> M2.2.02 (antes M2.2.13)
+    #  DAE-005 Intervención Potencial por Renovación Urb. -> M2.2.03 (antes M2.2.12)
+    #  DAE-006 Circulación y Transporte                   -> M2.2.04 (antes M2.2.06)
+    #  DAE-007 Servicios Públicos                         -> M2.2.05 (antes M2.2.08)
+    #  DAE-008 Servicios Comunales                        -> M2.2.06 (antes M2.2.14)
+    #  DAE-009 Espacios Públicos Comercio al Aire Libre    -> M2.2.07 (antes M2.2.05)
     ("M2.2.01", "Uso actual del suelo (detalle)", 4, "atlas", "uso_actual_suelo",
      True, None,
      "Corresponde a DAE-003 'Informe del Uso Actual del Suelo' (Tabla 11, MAPRIOT): "
      "usos urbanos y no urbanos, agropecuarios, Áreas Silvestres Protegidas y régimen "
      "especial. El resto de lo que pide ese informe (estructura urbana, expansión, "
-     "amenazas, pendientes, costo del suelo) ya sale en otros mapas del atlas "
-     "(M2.2.02, M1.x, M1.1.16, M2.3.03) y se junta en M2.2.90 Resultados del eje."),
-    ("M2.2.02", "Huella y crecimiento urbano multitemporal", 4, "equipo", None,
-     False, None, "Requiere series históricas de cobertura"),
-    ("M2.2.03", "Estructura y morfología urbana", 4, "calibrador", None,
-     False, None, "El transecto T0-T6 del calibrador es justamente esta lectura"),
-    ("M2.2.04", "Espacio público y áreas verdes", 4, "equipo", None, False, None, ""),
-    ("M2.2.05", "Espacios públicos para comercio al aire libre", 4, "equipo", None,
-     True, None, "Ya estaba pendiente para el equipo; confirmado por la Matriz de "
-     "entregables del 2026-12-02 (la pedía como 'Nuevo: Incorporar') y corresponde a "
-     "DAE-009 'Informe de Espacios Públicos para Comercio al Aire Libre' (Tabla 11, "
-     "MAPRIOT)."),
-    ("M2.2.06", "Circulación y transporte", 4, "atlas", "circulacion_transporte",
-     True, None,
-     "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS "
-     "público todavía). Junto con M2.2.07, corresponde a DAE-006 'Estudio Básico de "
-     "Circulación y Transporte' (Tabla 11, MAPRIOT)."),
-    ("M2.2.07", "Jerarquía vial", 4, "atlas", "base_vial", False, None, ""),
-    ("M2.2.08", "Servicios públicos", 4, "atlas", "servicios",
-     True, None,
-     "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con "
-     "M2.2.09 y M2.2.10; lleva el título genérico porque es el primer código de los "
-     "tres. Juntos corresponden a DAE-007 'Informe de Servicios Públicos' (Tabla 11, "
-     "MAPRIOT)."),
-    ("M2.2.09", "Servicios públicos: saneamiento y pluvial", 4, "atlas", "servicios",
-     True, None,
-     "Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial; "
-     "el mapa unificado (M2.2.08/M2.2.10) sale sin esta capa."),
-    ("M2.2.10", "Servicios públicos: energía y telecomunicaciones", 4, "atlas", "servicios",
-     True, None,
-     "Red y postes eléctricos (ARESEP) y su cobertura, más las radiobases de "
-     "telecomunicaciones (torres/antenas) de los 4 operadores (Claro, ICE, Liberty, "
-     "RACSA), tomadas del visor propio de SUTEL (sig.sutel.go.cr) — SUTEL no las "
-     "publica como WFS ni archivo descargable, solo dentro de su visor. Mapa "
-     "unificado con M2.2.08 y M2.2.09."),
-    ("M2.2.11", "Patrimonio urbano", 4, "equipo", None, False, None, ""),
-    ("M2.2.12", "Áreas con potencial de renovación urbana", 4, "calibrador", None,
-     True, None, "Alimenta el Reglamento de Renovación Urbana. Ya cubría lo que la Matriz "
-     "de entregables del 2026-12-02 pedía como 'Nuevo: Áreas de renovación urbana — "
-     "Incorporar' y corresponde a DAE-005 'Informe de Intervención Potencial por "
-     "Renovación Urbana' (Tabla 11, MAPRIOT)."),
-    # 2026-12-05: se MUEVE de M2.1.04 (Eje social) — el MAPRIOT (Tabla 11, DAE-004) ubica
-    # el Informe de Asentamientos Informales e Irregulares en el Eje Físico-Espacial, no en
-    # el Social. El usuario pidió reorganizar los entregables DAE-003 a DAE-009 dentro de
-    # 2.2; se agrega al final del componente para no renumerar M2.2.01-M2.2.12 ya existentes.
-    ("M2.2.13", "Asentamientos informales e irregulares", 4, "atlas", "soc_asentamientos_informales",
+     "amenazas, pendientes, costo del suelo) sale en los mapas de apoyo de este "
+     "componente y en otros bloques (M1.x, M1.1.16, 2.3.20) y se junta en 2.2.28 "
+     "Resultados del eje (apoyo)."),
+    ("M2.2.02", "Asentamientos informales e irregulares", 4, "atlas", "soc_asentamientos_informales",
      True, None,
      "Fuente: MIVAH (574 asentamientos identificados a nivel nacional, capa pública "
      "GeoExplora+i). Corresponde a DAE-004 'Informe de Asentamientos Informales e "
-     "Irregulares' (Tabla 11, MAPRIOT); movido del Eje social (antes M2.1.04) el "
-     "2026-12-05 porque el MAPRIOT lo ubica en el Eje Físico-Espacial."),
-    # 2026-12-05: igual que arriba, se MUEVE de M2.1.05 — el MAPRIOT (Tabla 11, DAE-008)
-    # ubica el Informe de Servicios Comunales en el Eje Físico-Espacial.
-    ("M2.2.14", "Facilidades comunales", 4, "atlas", "soc_poblacion",
+     "Irregulares' (Tabla 11, MAPRIOT); movido del Eje social el 2026-12-05 (pasó por "
+     "M2.1.04 y M2.2.13) porque el MAPRIOT lo ubica en el Eje Físico-Espacial, y "
+     "renumerado a M2.2.02 en la revisión de ese mismo día para dejar contiguos los "
+     "7 oficiales del eje."),
+    ("M2.2.03", "Áreas con potencial de renovación urbana", 4, "calibrador", None,
+     True, None,
+     "Alimenta el Reglamento de Renovación Urbana. Corresponde a DAE-005 'Informe de "
+     "Intervención Potencial por Renovación Urbana' (Tabla 11, MAPRIOT). Renumerado "
+     "desde M2.2.12 el 2026-12-05 para dejar contiguos los 7 oficiales del eje."),
+    ("M2.2.04", "Circulación y transporte", 4, "atlas", "circulacion_transporte",
+     True, None,
+     "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público "
+     "todavía). Corresponde a DAE-006 'Estudio Básico de Circulación y Transporte' "
+     "(Tabla 11, MAPRIOT); la Jerarquía vial (2.2.24) queda como detalle de apoyo del "
+     "mismo entregable. Renumerado desde M2.2.06 el 2026-12-05."),
+    ("M2.2.05", "Servicios públicos", 4, "atlas", "servicios",
+     True, None,
+     "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con el "
+     "detalle de saneamiento (2.2.25) y energía/telecomunicaciones (2.2.26), que "
+     "quedan como apoyo del mismo entregable. Corresponde a DAE-007 'Informe de "
+     "Servicios Públicos' (Tabla 11, MAPRIOT). Renumerado desde M2.2.08 el "
+     "2026-12-05."),
+    ("M2.2.06", "Facilidades comunales", 4, "atlas", "soc_poblacion",
      True, None,
      "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). "
      "Faltan instalaciones deportivas, comunales/culturales y mercados: no se "
      "identificó todavía una fuente nacional pública para esos usos. Corresponde a "
      "DAE-008 'Informe de Servicios Comunales' (Tabla 11, MAPRIOT); movido del Eje "
-     "social (antes M2.1.05) el 2026-12-05 porque el MAPRIOT lo ubica en el Eje "
-     "Físico-Espacial."),
-    # Capa de apoyo de infraestructura: sedes de salud (puntos). 2026-12-02: se fusiona como
-    # insumo dentro de "servicios" (M2.2.08 Servicios públicos), igual que los biotopos
-    # sensibles se fusionaron en M1.2.02 — se apunta este código al mismo atlas_id para que
-    # el índice maestro lleve a la lámina ya unificada, en vez de a una lámina aparte solo con
-    # los puntos de salud. La Matriz de entregables (2026-12-02) pide además fusionarla con
-    # Facilidades comunales "si procede": ya estaba — soc_poblacion (M2.2.14, antes M2.1.05)
-    # ya trae "Sedes de salud" entre sus insumos desde antes, así que queda fusionada en
-    # ambos destinos.
-    ("2.2.20", "Sedes de salud", 4, "atlas", "servicios", False, None,
+     "social el 2026-12-05 (pasó por M2.1.05 y M2.2.14) y renumerado a M2.2.06 en la "
+     "revisión de ese mismo día."),
+    ("M2.2.07", "Espacios públicos para comercio al aire libre", 4, "equipo", None,
+     True, None,
+     "Confirmado por la Matriz de entregables del 2026-12-02 (la pedía como 'Nuevo: "
+     "Incorporar') y corresponde a DAE-009 'Informe de Espacios Públicos para "
+     "Comercio al Aire Libre' (Tabla 11, MAPRIOT). Renumerado desde M2.2.05 el "
+     "2026-12-05 para dejar contiguos los 7 oficiales del eje."),
+    ("2.2.20", "Sedes de salud (apoyo)", 4, "atlas", "servicios", False, None,
      "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales), fusionada "
-     "dentro de Servicios públicos (M2.2.08-M2.2.10) y de Facilidades comunales (M2.2.14). "
-     "Capa de apoyo"),
-    ("M2.2.90", "Resultados del eje físico-espacial", 4, "equipo", None,
-     False, None, "Síntesis del componente"),
+     "dentro de Servicios públicos (M2.2.05) y de Facilidades comunales (M2.2.06). "
+     "Mapa de apoyo, sin cambio de código."),
+    ("2.2.21", "Huella y crecimiento urbano multitemporal (apoyo)", 4, "equipo", None,
+     False, None,
+     "Requiere series históricas de cobertura. Contenido de DAE-003 ('patrones de "
+     "crecimiento urbano'), pero no es en sí mismo uno de los 7 entregables con "
+     "nombre propio: queda como apoyo de M2.2.01 (antes M2.2.02)."),
+    ("2.2.22", "Estructura y morfología urbana (apoyo)", 4, "calibrador", None,
+     False, None,
+     "El transecto T0-T6 del calibrador es justamente esta lectura. Contenido de "
+     "DAE-003 ('estructura urbana'), pero no es en sí mismo uno de los 7 entregables "
+     "con nombre propio: queda como apoyo de M2.2.01 (antes M2.2.03)."),
+    ("2.2.23", "Espacio público y áreas verdes (apoyo)", 4, "equipo", None, False, None,
+     "Contenido de DAE-008 ('áreas de parque, juegos infantiles, áreas verdes, "
+     "plazas'), pero no es en sí mismo el entregable con nombre propio: queda como "
+     "apoyo de M2.2.06 Facilidades comunales (antes M2.2.04)."),
+    ("2.2.24", "Jerarquía vial (apoyo)", 4, "atlas", "base_vial", False, None,
+     "Clasificación funcional de la red vial. Detalle de apoyo de M2.2.04 Circulación "
+     "y transporte (antes M2.2.07), mismo entregable DAE-006."),
+    ("2.2.25", "Servicios públicos: saneamiento y pluvial (apoyo)", 4, "atlas", "servicios",
+     False, None,
+     "Sin fuente nacional georreferenciada de alcantarillado sanitario ni pluvial; "
+     "el mapa unificado (M2.2.05) sale sin esta capa. Detalle de apoyo del mismo "
+     "entregable DAE-007 (antes M2.2.09)."),
+    ("2.2.26", "Servicios públicos: energía y telecomunicaciones (apoyo)", 4, "atlas", "servicios",
+     False, None,
+     "Red y postes eléctricos (ARESEP) y su cobertura, más las radiobases de "
+     "telecomunicaciones (torres/antenas) de los 4 operadores (Claro, ICE, Liberty, "
+     "RACSA), tomadas del visor propio de SUTEL (sig.sutel.go.cr) — SUTEL no las "
+     "publica como WFS ni archivo descargable, solo dentro de su visor. Detalle de "
+     "apoyo del mismo entregable DAE-007 (antes M2.2.10)."),
+    ("2.2.27", "Patrimonio urbano (apoyo)", 4, "equipo", None, False, None,
+     "Ningún DAE del eje físico-espacial lo pide con nombre propio: queda como mapa "
+     "de apoyo (antes M2.2.11)."),
+    ("2.2.28", "Resultados del eje físico-espacial (apoyo)", 4, "equipo", None,
+     False, None,
+     "Síntesis interna del componente, paso previo a M2.9.01. No es en sí misma un "
+     "entregable del MAPRIOT: queda como mapa de apoyo (antes M2.2.90)."),
 
     # ---- Bloque 2 · Eje económico
-    # 2026-12-05: Tabla 11 del MAPRIOT — a diferencia del Eje Físico-Espacial y el Social
-    # (varios DAE repartidos entre varios mapas), acá un solo entregable (DAE-010) cubre
-    # todo el eje completo. Se referencia en M2.3.01 (el mapa más cercano al contenido
-    # pedido) y se deja el detalle de lo que falta en la síntesis (M2.3.90).
+    # 2026-12-05 (segunda pasada): DAE-010 es un solo entregable para todo el eje. Se deja
+    # oficial M2.3.01 (el que más calza con "principales actividades económicas"); Turismo
+    # y Valores de suelo pasan a apoyo del mismo entregable, igual que la síntesis interna.
     ("M2.3.01", "Actividades económicas", 4, "atlas", "eco_actividades",
-     False, None,
+     True, None,
      "Requiere el directorio de empresas. Corresponde a DAE-010 'Informe de "
-     "Diagnóstico Económico' (Tabla 11, MAPRIOT) junto con M2.3.02 (agropecuario y "
-     "turístico) y M2.3.03 (valor del suelo); ver M2.3.90 para lo que falta de ese "
-     "entregable."),
-    ("M2.3.02", "Turismo", 4, "equipo", None, False, "si aplica", ""),
-    ("M2.3.03", "Valores de suelo", 4, "atlas", "eco_valores_zh",
+     "Diagnóstico Económico' (Tabla 11, MAPRIOT); Turismo (2.3.20) y Valores de "
+     "suelo (2.3.21) quedan como apoyo del mismo entregable — ver 2.3.22 para lo que "
+     "falta de él."),
+    ("2.3.20", "Turismo (apoyo)", 4, "equipo", None, False, "si aplica",
+     "Parte de DAE-010 (actividades agropecuarias y turísticas); apoyo de M2.3.01 "
+     "(sin cambio de código)."),
+    ("2.3.21", "Valores de suelo (apoyo)", 4, "atlas", "eco_valores_zh",
      False, None,
      "Plataforma de Valores de Terrenos por Zonas Homogéneas del ONT (Ministerio de "
-     "Hacienda), geoservicio ArcGIS, recortada al cantón. No se usan los valores de los "
-     "remates judiciales: son una muestra sesgada (solo donde hubo un remate), no "
-     "representativa del mercado."),
-    ("M2.3.90", "Resultados del eje económico", 4, "equipo", None,
+     "Hacienda), geoservicio ArcGIS, recortada al cantón. No se usan los valores de "
+     "los remates judiciales: son una muestra sesgada (solo donde hubo un remate), "
+     "no representativa del mercado. Parte de DAE-010 (valor del suelo urbano y "
+     "rural); apoyo de M2.3.01 (antes M2.3.03)."),
+    ("2.3.22", "Resultados del eje económico (apoyo)", 4, "equipo", None,
      False, None,
-     "Síntesis del componente; cierra DAE-010 'Informe de Diagnóstico Económico' "
-     "(Tabla 11, MAPRIOT). De lo que pide ese entregable, falta por armar: tendencia "
-     "del mercado del suelo (serie histórica, no solo el valor puntual de M2.3.03), "
-     "tenencia de la tierra (catastro ya cargado en M0.0.10, falta cruzarlo por "
-     "régimen de propiedad) y la relación economía-uso del suelo, que se redacta a "
-     "mano cruzando este eje con M2.2.01."),
+     "Síntesis interna del componente; cierra DAE-010. De lo que pide ese "
+     "entregable, falta por armar: tendencia del mercado del suelo (serie histórica, "
+     "no solo el valor puntual de 2.3.21), tenencia de la tierra (catastro ya "
+     "cargado en M0.0.10, falta cruzarlo por régimen de propiedad) y la relación "
+     "economía-uso del suelo, que se redacta a mano cruzando este eje con M2.2.01. "
+     "No es en sí misma un entregable del MAPRIOT: queda como mapa de apoyo (antes "
+     "M2.3.90)."),
 
     # ---- Bloque 2 · Eje político-institucional
-    # 2026-12-05: DAE-011 cubre el eje completo; es casi enteramente un informe narrativo
-    # (no hay geometría propia), así que se referencia en M2.4.01 (lo más cercano:
-    # identificación de entidades) y en la síntesis M2.4.90.
-    ("M2.4.01", "Actores e instituciones", 4, "equipo", None, False, "opcional",
+    # 2026-12-05 (segunda pasada): DAE-011 es un solo entregable para todo el eje. Se deja
+    # oficial M2.4.01 (identificación de entidades, lo más cercano al nombre del
+    # entregable); el resto —capacidad de gestión, instrumentos vigentes, articulación— son
+    # partes del mismo informe narrativo, no mapas aparte: pasan a apoyo.
+    ("M2.4.01", "Actores e instituciones", 4, "equipo", None, True, "opcional",
      "Corresponde a DAE-011 'Informe Político Institucional' (Tabla 11, MAPRIOT): "
      "entidades políticas y administrativas (local, regional, nacional) con "
-     "competencia directa sobre el territorio."),
-    ("M2.4.02", "Capacidad de gestión municipal", 4, "equipo", None,
+     "competencia directa sobre el territorio. Capacidad de gestión municipal "
+     "(2.4.20), instrumentos de planificación (2.4.21) y articulación "
+     "interinstitucional (2.4.22) son partes del mismo informe, no mapas aparte: "
+     "quedan como apoyo."),
+    ("2.4.20", "Capacidad de gestión municipal (apoyo)", 4, "equipo", None,
      False, None,
      "Personal técnico y presupuesto de la unidad de planificación, nivel de "
-     "digitalización del catastro y los trámites. Parte de DAE-011: capacidad "
-     "institucional para implementar políticas y gestionar proyectos."),
-    ("M2.4.03", "Instrumentos de planificación vigentes", 4, "equipo", None,
+     "digitalización del catastro y los trámites. Parte de DAE-011; apoyo de "
+     "M2.4.01 (sin cambio de código)."),
+    ("2.4.21", "Instrumentos de planificación vigentes (apoyo)", 4, "equipo", None,
      False, None,
      "Plan regulador anterior y reglamentos conexos que siguen rigiendo mientras se "
      "publica el nuevo, plan de desarrollo cantonal, convenios de delegación de "
-     "competencias"),
-    ("M2.4.04", "Articulación interinstitucional", 4, "equipo", None,
+     "competencias. Parte de DAE-011; apoyo de M2.4.01 (antes M2.4.03)."),
+    ("2.4.22", "Articulación interinstitucional (apoyo)", 4, "equipo", None,
      False, None,
      "Competencias concurrentes con SETENA, INVU, AyA, ICE, MOPT, CNE y demás "
      "instituciones con presencia en el territorio, y los mecanismos de "
-     "coordinación que ya existen. Parte de DAE-011: colaboración entre niveles de "
-     "gobierno."),
-    ("M2.4.90", "Resultados del eje político-institucional", 4, "equipo", None,
+     "coordinación que ya existen. Parte de DAE-011; apoyo de M2.4.01 (antes "
+     "M2.4.04)."),
+    ("2.4.23", "Resultados del eje político-institucional (apoyo)", 4, "equipo", None,
      False, None,
-     "Síntesis del componente; cierra DAE-011 con las políticas públicas vigentes "
-     "que inciden en el territorio, su eficacia y áreas de mejora (Ley N.°4240, art. "
-     "16 inc. a; Ley N.°7554, art. 28)."),
+     "Síntesis interna del componente; cierra DAE-011 con las políticas públicas "
+     "vigentes que inciden en el territorio, su eficacia y áreas de mejora (Ley "
+     "N.°4240, art. 16 inc. a; Ley N.°7554, art. 28). No es en sí misma un "
+     "entregable del MAPRIOT: queda como mapa de apoyo (antes M2.4.90)."),
 
     # ---- Bloque 2 · Eje jurídico
-    # 2026-12-05: DAE-012 cubre el eje completo. M2.5.01 es la parte con geometría propia
-    # (restricciones espaciales); M2.5.02 es la revisión documental de normativa.
-    ("M2.5.01", "Restricciones legales y ABRE (detalle)", 4, "atlas", "base_areas_protegidas",
-     False, None,
-     "Parte espacial de DAE-012 'Análisis Legal del Área a Planificar' (Tabla 11, "
-     "MAPRIOT): dónde rigen las restricciones (ABRE, zonas de protección, retiros)."),
-    ("M2.5.02", "Normativa y zonificación vigentes", 4, "atlas", None,
-     False, None,
+    # 2026-12-05 (segunda pasada): DAE-012 es un solo entregable para todo el eje, y es
+    # fundamentalmente una revisión NORMATIVA (leyes, decretos, reglamentos,
+    # jurisprudencia), así que el oficial pasa a ser M2.5.02 "Normativa y zonificación
+    # vigentes" (antes M2.5.01 era el oficial, por tener geometría propia — pero las
+    # Restricciones legales y ABRE son la parte espacial de apoyo, no el entregable en sí).
+    ("M2.5.01", "Normativa y zonificación vigentes", 4, "atlas", None,
+     True, None,
      "El atlas ya tiene la capa de planes reguladores vigentes. Corresponde a "
-     "DAE-012: revisión de leyes, decretos, reglamentos municipales, jurisprudencia "
-     "y demás regulaciones que afectan el desarrollo y uso del suelo; falta la "
-     "revisión documental propiamente (jurisprudencia, reglamentos conexos), que no "
-     "tiene geometría y se redacta a mano."),
-    ("M2.5.90", "Resultados del eje jurídico", 4, "equipo", None,
-     False, None, "Síntesis del componente"),
+     "DAE-012 'Análisis Legal del Área a Planificar' (Tabla 11, MAPRIOT): revisión "
+     "de leyes, decretos, reglamentos municipales, jurisprudencia y demás "
+     "regulaciones que afectan el desarrollo y uso del suelo; falta la revisión "
+     "documental propiamente (jurisprudencia, reglamentos conexos), que no tiene "
+     "geometría y se redacta a mano. Renumerado desde M2.5.02 el 2026-12-05: es el "
+     "entregable en sí (revisión normativa), y Restricciones legales y ABRE "
+     "(2.5.20) es su parte espacial de apoyo."),
+    ("2.5.20", "Restricciones legales y ABRE, detalle (apoyo)", 4, "atlas", "base_areas_protegidas",
+     False, None,
+     "Dónde rigen las restricciones (ABRE, zonas de protección, retiros). Parte "
+     "espacial de apoyo de DAE-012 / M2.5.01 (antes M2.5.01 era el código oficial; "
+     "renombrado y pasado a apoyo el 2026-12-05 porque el entregable en sí es la "
+     "revisión normativa, no el mapa de restricciones)."),
+    ("2.5.21", "Resultados del eje jurídico (apoyo)", 4, "equipo", None,
+     False, None,
+     "Síntesis interna del componente; cierra DAE-012. No es en sí misma un "
+     "entregable del MAPRIOT: queda como mapa de apoyo (antes M2.5.90)."),
 
+    # ---- Bloque 2 · Síntesis
     # ---- Bloque 2 · Síntesis
     ("M2.9.01", "Mapa Unificado del Diagnóstico", 4, "equipo", None,
      False, None, "Síntesis del bloque"),

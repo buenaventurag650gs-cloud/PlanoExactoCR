@@ -355,7 +355,7 @@
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:SENARA_ZONA_DE_RESTRICCION_ABSOLUTA",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
-          "nota": "Restricción legal para construir sobre acuífero. Alimenta M1.1.05 y M2.5.01: no es solo insumo ambiental, es limitante jurídica.",
+          "nota": "Restricción legal para construir sobre acuífero. Alimenta M1.1.05 y 2.5.20 (apoyo, restricciones legales y ABRE): no es solo insumo ambiental, es limitante jurídica.",
           "filtrar_canton": true
         },
         {
@@ -540,7 +540,7 @@
           "archivo": "https://gestorgeo.inec.go.cr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=geonode:centros_de_salud_956d3d2ca53b726cb33cc231720afa39",
           "fuente": "INEC — geoportal estadístico (GeoServer)",
           "estado": "disponible",
-          "nota": "Centros de salud georreferenciados con nombre, dirección y código de distrito. Complementa la capa de sedes de la CCSS para el mapa de servicios comunales (M2.2.14).",
+          "nota": "Centros de salud georreferenciados con nombre, dirección y código de distrito. Complementa la capa de sedes de la CCSS para el mapa de servicios comunales (M2.2.06, antes M2.2.14).",
           "filtrar_canton": true
         }
       ]
@@ -611,7 +611,7 @@
           "fuente": "IGN 1:200mil (SNIT)",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "Aeropuertos internacionales (Juan Santamaría, Daniel Oduber, Limón…). Alimenta M2.2.06 Circulación y transporte."
+          "nota": "Aeropuertos internacionales (Juan Santamaría, Daniel Oduber, Limón…). Alimenta M2.2.04 Circulación y transporte."
         },
         {
           "nombre": "Aeródromos",
@@ -619,14 +619,14 @@
           "fuente": "IGN 1:200mil (SNIT)",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "Aeródromos y pistas locales. Alimenta M2.2.06 Circulación y transporte."
+          "nota": "Aeródromos y pistas locales. Alimenta M2.2.04 Circulación y transporte."
         },
         {
           "nombre": "Paradas de autobús",
           "archivo": "https://visortp.ctp.go.cr/Visor/service/ctp?action=getparadas",
           "fuente": "Consejo de Transporte Público (CTP), visor público visortp.ctp.go.cr",
           "estado": "disponible",
-          "nota": "Catálogo nacional de puntos de referencia de parada (no hay geometría de trazado de ruta pública todavía: el proyecto GTFS de la UCR/CTP sigue en piloto a 2026). Viene en formato propio del visor, con coordenadas en CRTM05 (EPSG:5367); el atlas lo reproyecta a WGS84 con proj4. Alimenta M2.2.06 Circulación y transporte."
+          "nota": "Catálogo nacional de puntos de referencia de parada (no hay geometría de trazado de ruta pública todavía: el proyecto GTFS de la UCR/CTP sigue en piloto a 2026). Viene en formato propio del visor, con coordenadas en CRTM05 (EPSG:5367); el atlas lo reproyecta a WGS84 con proj4. Alimenta M2.2.04 Circulación y transporte."
         },
         {
           "nombre": "Inventario de puentes (Red Vial Nacional)",
@@ -658,7 +658,7 @@
           "fuente": "ARESEP — ArcGIS FeatureServer",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "Línea férrea del tren urbano e interurbano. Alimenta M0.0.05 (vías férreas) y M2.2.06 (circulación y transporte)."
+          "nota": "Línea férrea del tren urbano e interurbano. Alimenta M0.0.05 (vías férreas) y M2.2.04 (circulación y transporte)."
         }
       ]
     },
@@ -776,7 +776,7 @@
           "estado": "disponible",
           "calculada": "distrital_inec",
           "campo": "nbi.pct_1mas_carencia",
-          "nota": "Porcentaje de hogares con al menos una Necesidad Básica Insatisfecha (NBI) por distrito. Proxy oficial del INEC para vulnerabilidad social; no es lo mismo que la línea de pobreza por ingreso. Alimenta M2.1.03 Pobreza y vulnerabilidad social.",
+          "nota": "Porcentaje de hogares con al menos una Necesidad Básica Insatisfecha (NBI) por distrito. Proxy oficial del INEC para vulnerabilidad social; no es lo mismo que la línea de pobreza por ingreso. Alimenta 2.1.20 Pobreza y vulnerabilidad social (apoyo).",
           "unidad": "% hogares NBI"
         },
         {
@@ -785,7 +785,7 @@
           "estado": "disponible",
           "calculada": "distrital_inec",
           "campo": "_calc:deficit_pct",
-          "nota": "Déficit cualitativo de vivienda (viviendas con carencias de materiales/espacio/servicios) como % del total de viviendas del distrito. Es solo el déficit CUALITATIVO (no incluye el cuantitativo: unidades nuevas que faltan). Alimenta M2.1.06 Déficit de vivienda.",
+          "nota": "Déficit cualitativo de vivienda (viviendas con carencias de materiales/espacio/servicios) como % del total de viviendas del distrito. Es solo el déficit CUALITATIVO (no incluye el cuantitativo: unidades nuevas que faltan). Alimenta 2.1.21 Déficit de vivienda (apoyo).",
           "unidad": "% viviendas"
         },
         {
@@ -793,7 +793,7 @@
           "archivo": "https://sig.mivah.go.cr/server/rest/services/geoservice_diot/Geoservicio_Asentamientos_Informales_MIVAH/FeatureServer/0/query?where=1%3D1&outFields=nom_ai,nom_cant,nom_dist,pop_est,num_viviendas,num_hogares&outSR=4326&f=geojson",
           "fuente": "Ministerio de Vivienda y Asentamientos Humanos (MIVAH) — capa pública GeoExplora+i",
           "estado": "disponible",
-          "nota": "574 asentamientos informales identificados a nivel nacional (polígonos), unificando las bases MIVAH-DVAH-DDIS 2012, SIG-MIVAH, TECHO y FUPROVI sobre las UGM-INEC 2011. Trae nombre, cantón, distrito, población y viviendas estimadas. Alimenta M2.2.13 Asentamientos informales e irregulares."
+          "nota": "574 asentamientos informales identificados a nivel nacional (polígonos), unificando las bases MIVAH-DVAH-DDIS 2012, SIG-MIVAH, TECHO y FUPROVI sobre las UGM-INEC 2011. Trae nombre, cantón, distrito, población y viviendas estimadas. Alimenta M2.2.02 Asentamientos informales e irregulares."
         },
         {
           "nombre": "Centros educativos públicos",
@@ -801,7 +801,7 @@
           "fuente": "Ministerio de Educación Pública (MEP) — GeoPortal SIGMEP",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "Centros educativos públicos activos (escuelas, colegios, CINDEA, CTP, etc.), con nombre, circuito, dirección regional y distrito. Alimenta M2.2.14 Facilidades comunales."
+          "nota": "Centros educativos públicos activos (escuelas, colegios, CINDEA, CTP, etc.), con nombre, circuito, dirección regional y distrito. Alimenta M2.2.06 Facilidades comunales."
         }
       ]
     },
@@ -814,7 +814,7 @@
           "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — geoservicio ArcGIS",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "Alimenta M2.3.03 Valores de suelo. Es la Plataforma de Valores de Terrenos por Zonas Homogéneas real del ONT (polígonos, no una muestra): campo VALOR en colones/m², COD_ZONAH y NOMBRE_ZONAH identifican la zona, TIPO_DE_USO el tipo de vía. Este geoservicio ya se usaba puntualmente en PlanoExactoCR para enriquecer cada remate judicial (scripts/actualizar.py, zona_homogenea()); acá se consulta completo, recortado al cantón, como cualquier otra capa nacional del ArcGIS de una institución. No se usan los valores de los remates como indicador (son una muestra sesgada: solo donde hubo un remate, no representativa del mercado)."
+          "nota": "Alimenta 2.3.21 Valores de suelo (apoyo). Es la Plataforma de Valores de Terrenos por Zonas Homogéneas real del ONT (polígonos, no una muestra): campo VALOR en colones/m², COD_ZONAH y NOMBRE_ZONAH identifican la zona, TIPO_DE_USO el tipo de vía. Este geoservicio ya se usaba puntualmente en PlanoExactoCR para enriquecer cada remate judicial (scripts/actualizar.py, zona_homogenea()); acá se consulta completo, recortado al cantón, como cualquier otra capa nacional del ArcGIS de una institución. No se usan los valores de los remates como indicador (son una muestra sesgada: solo donde hubo un remate, no representativa del mercado)."
         }
       ]
     }

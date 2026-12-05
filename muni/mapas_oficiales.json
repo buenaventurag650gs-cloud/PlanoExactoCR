@@ -383,7 +383,7 @@
           "nombre": "Infraestructura y servicios",
           "estado": "parcial",
           "faltante": "Saneamiento, alcantarillado pluvial, rellenos sanitarios y plantas de tratamiento: sin fuente nacional georreferenciada.",
-          "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.08-M2.2.10: agua, energía, telecomunicaciones) como componente de infraestructura de la antropoaptitud.",
+          "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.05, con el detalle de apoyo en 2.2.25/2.2.26: agua, energía, telecomunicaciones) como componente de infraestructura de la antropoaptitud.",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",
@@ -513,7 +513,7 @@
           "id": "circulacion_transporte",
           "nombre": "Circulación y transporte",
           "estado": "disponible",
-          "descripcion": "Red vial nacional y cantonal, vía férrea, aeropuertos/aeródromos y paradas de autobús (CTP) sobre relieve sombreado. Mapa del índice maestro para transporte (M2.2.06).",
+          "descripcion": "Red vial nacional y cantonal, vía férrea, aeropuertos/aeródromos y paradas de autobús (CTP) sobre relieve sombreado. Mapa del índice maestro para transporte (M2.2.04, antes M2.2.06).",
           "faltante": "Rutas de bus (solo hay paradas): el proyecto GTFS de UCR/CTP sigue en piloto a 2026.",
           "insumos": [
             "Red vial nacional (MOPT)",
@@ -649,9 +649,9 @@
         {
           "numero": "6.19",
           "id": "serv_salud",
-          "nombre": "Sedes de salud (fusionado en M2.2.08 Servicios públicos)",
+          "nombre": "Sedes de salud (fusionado en M2.2.05 Servicios públicos)",
           "estado": "disponible",
-          "descripcion": "Ubicación de sedes y establecimientos de salud (CCSS). Se unificó dentro de \"Servicios públicos\" (M2.2.08-M2.2.10 / servicios), que ya trae este mismo insumo; se deja acá solo por compatibilidad con selecciones anteriores.",
+          "descripcion": "Ubicación de sedes y establecimientos de salud (CCSS). Se unificó dentro de \"Servicios públicos\" (M2.2.05, con detalle de apoyo en 2.2.25/2.2.26 / servicios), que ya trae este mismo insumo; se deja acá solo por compatibilidad con selecciones anteriores.",
           "insumos": [
             "Sedes de salud"
           ]
@@ -662,7 +662,7 @@
           "nombre": "Servicios públicos",
           "estado": "parcial",
           "faltante": "Saneamiento y alcantarillado pluvial: sin fuente nacional georreferenciada.",
-          "descripcion": "Agua, energía y telecomunicaciones en un solo mapa: red y postes eléctricos, radiobases, ASADAS, tomas y concesiones de agua. Mapa único para M2.2.08 a M2.2.10.",
+          "descripcion": "Agua, energía y telecomunicaciones en un solo mapa: red y postes eléctricos, radiobases, ASADAS, tomas y concesiones de agua. Mapa único para M2.2.05, con el detalle de apoyo en 2.2.25 y 2.2.26.",
           "insumos": [
             "Red eléctrica",
             "Postes del tendido eléctrico",
@@ -719,7 +719,7 @@
           "nombre": "Facilidades comunales",
           "estado": "parcial",
           "faltante": "Áreas deportivas/comunales/culturales y mercados: sin fuente nacional identificada aún.",
-          "descripcion": "Equipamiento social y comunal: EBAIS/salud (CCSS+INEC) y centros educativos (MEP). Manda M2.2.14 \"Facilidades comunales\" (MAPRIOT 1.3.64, Tabla 11 DAE-008); movido del Eje social (antes M2.1.05) al Eje físico-espacial el 2026-12-05.",
+          "descripcion": "Equipamiento social y comunal: EBAIS/salud (CCSS+INEC) y centros educativos (MEP). Manda M2.2.06 \"Facilidades comunales\" (MAPRIOT 1.3.64, Tabla 11 DAE-008); movido del Eje social (antes M2.1.05) al Eje físico-espacial y renumerado (pasó por M2.2.14) el 2026-12-05.",
           "insumos": [
             "Sedes de salud",
             "Centros de salud (INEC)",
@@ -731,7 +731,7 @@
           "id": "soc_densidad",
           "nombre": "Densidad de población",
           "estado": "disponible",
-          "descripcion": "Densidad de población por distrito (hab/km²), coloreada por rangos. Manda M2.1.01 Densidad de población.",
+          "descripcion": "Densidad de población por distrito (hab/km²), coloreada por rangos. Manda M2.1.01 Densidad de población (DAE-001).",
           "insumos": [
             "Densidad de población por distrito"
           ]
@@ -742,7 +742,7 @@
           "nombre": "Crecimiento y proyección de población por distrito",
           "estado": "disponible",
           "faltante": "No es una proyección a futuro: el INEC no publica series de tiempo distritales adicionales.",
-          "descripcion": "Tasa de crecimiento poblacional por distrito (% anual, intercensal INEC), coloreada por rangos. Manda M2.1.02.",
+          "descripcion": "Tasa de crecimiento poblacional por distrito (% anual, intercensal INEC), coloreada por rangos. Manda M2.1.02 (DAE-001).",
           "insumos": [
             "Crecimiento de población por distrito"
           ]
@@ -753,7 +753,7 @@
           "nombre": "Pobreza y vulnerabilidad social",
           "estado": "disponible",
           "faltante": "Es un proxy (NBI); la línea de pobreza por ingreso del INEC no tiene geometría distrital.",
-          "descripcion": "Porcentaje de hogares con al menos una NBI (Necesidades Básicas Insatisfechas, INEC) por distrito, coloreado por rangos. Manda M2.1.03.",
+          "descripcion": "Porcentaje de hogares con al menos una NBI (Necesidades Básicas Insatisfechas, INEC) por distrito, coloreado por rangos. Manda 2.1.20 (mapa de apoyo; antes M2.1.03 — DAE-001 ya lo cubren M2.1.01/M2.1.02).",
           "insumos": [
             "Pobreza y vulnerabilidad social (NBI) por distrito"
           ]
@@ -763,7 +763,7 @@
           "id": "soc_asentamientos_informales",
           "nombre": "Asentamientos informales e irregulares",
           "estado": "disponible",
-          "descripcion": "Polígonos de asentamientos informales (MIVAH), con nombre, cantón, distrito y población/viviendas estimadas. Manda M2.2.13 Asentamientos informales e irregulares (Tabla 11 DAE-004); movido del Eje social (antes M2.1.04) al Eje físico-espacial el 2026-12-05.",
+          "descripcion": "Polígonos de asentamientos informales (MIVAH), con nombre, cantón, distrito y población/viviendas estimadas. Manda M2.2.02 Asentamientos informales e irregulares (Tabla 11 DAE-004); movido del Eje social (antes M2.1.04) al Eje físico-espacial y renumerado (pasó por M2.2.13) el 2026-12-05.",
           "insumos": [
             "Asentamientos informales"
           ]
@@ -774,7 +774,7 @@
           "nombre": "Déficit de vivienda",
           "estado": "disponible",
           "faltante": "Déficit cuantitativo (unidades nuevas): el INEC no lo publica con geometría distrital.",
-          "descripcion": "Déficit habitacional cualitativo por distrito (% de viviendas con carencias de materiales/espacio/servicios), coloreado por rangos. Manda M2.1.06.",
+          "descripcion": "Déficit habitacional cualitativo por distrito (% de viviendas con carencias de materiales/espacio/servicios), coloreado por rangos. Manda 2.1.21 (mapa de apoyo; antes M2.1.06 — ningún DAE del eje social lo pide con nombre propio).",
           "insumos": [
             "Déficit habitacional cualitativo por distrito"
           ]
