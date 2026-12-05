@@ -2212,38 +2212,10 @@
   },
   {
    "codigo": "M2.1.04",
-   "nombre": "Asentamientos informales e irregulares",
-   "bloque": "2",
-   "componente": "2.1",
-   "correlativo": "04",
-   "etapa": 4,
-   "resuelve": "atlas",
-   "atlas": "soc_asentamientos_informales",
-   "guia_invu": true,
-   "condicion": null,
-   "observacion": "Fuente: MIVAH (574 asentamientos identificados a nivel nacional, capa pública GeoExplora+i).",
-   "sintesis": false
-  },
-  {
-   "codigo": "M2.1.05",
-   "nombre": "Facilidades comunales",
-   "bloque": "2",
-   "componente": "2.1",
-   "correlativo": "05",
-   "etapa": 4,
-   "resuelve": "atlas",
-   "atlas": "soc_poblacion",
-   "guia_invu": true,
-   "condicion": null,
-   "observacion": "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). Faltan instalaciones deportivas, comunales/culturales y mercados: no se identificó todavía una fuente nacional pública para esos usos.",
-   "sintesis": false
-  },
-  {
-   "codigo": "M2.1.06",
    "nombre": "Déficit de vivienda",
    "bloque": "2",
    "componente": "2.1",
-   "correlativo": "06",
+   "correlativo": "04",
    "etapa": 4,
    "resuelve": "atlas",
    "atlas": "soc_deficit_vivienda",
@@ -2277,7 +2249,7 @@
    "atlas": "uso_actual_suelo",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "",
+   "observacion": "Corresponde a DAE-003 'Informe del Uso Actual del Suelo' (Tabla 11, MAPRIOT): usos urbanos y no urbanos, agropecuarios, Áreas Silvestres Protegidas y régimen especial. El resto de lo que pide ese informe (estructura urbana, expansión, amenazas, pendientes, costo del suelo) ya sale en otros mapas del atlas (M2.2.02, M1.x, M1.1.16, M2.3.03) y se junta en M2.2.90 Resultados del eje.",
    "sintesis": false
   },
   {
@@ -2333,7 +2305,7 @@
    "atlas": null,
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Ya estaba pendiente para el equipo; confirmado por la Matriz de entregables del 2026-12-02 (la pedía como 'Nuevo: Incorporar').",
+   "observacion": "Ya estaba pendiente para el equipo; confirmado por la Matriz de entregables del 2026-12-02 (la pedía como 'Nuevo: Incorporar') y corresponde a DAE-009 'Informe de Espacios Públicos para Comercio al Aire Libre' (Tabla 11, MAPRIOT).",
    "sintesis": false
   },
   {
@@ -2347,7 +2319,7 @@
    "atlas": "circulacion_transporte",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público todavía)",
+   "observacion": "Trae paradas de autobús (CTP); falta el trazado de las rutas (sin GTFS público todavía). Junto con M2.2.07, corresponde a DAE-006 'Estudio Básico de Circulación y Transporte' (Tabla 11, MAPRIOT).",
    "sintesis": false
   },
   {
@@ -2375,7 +2347,7 @@
    "atlas": "servicios",
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con M2.2.09 y M2.2.10; lleva el título genérico porque es el primer código de los tres.",
+   "observacion": "Agua potable (ASADAS, concesiones y tomas registradas). Mapa unificado con M2.2.09 y M2.2.10; lleva el título genérico porque es el primer código de los tres. Juntos corresponden a DAE-007 'Informe de Servicios Públicos' (Tabla 11, MAPRIOT).",
    "sintesis": false
   },
   {
@@ -2431,7 +2403,35 @@
    "atlas": null,
    "guia_invu": true,
    "condicion": null,
-   "observacion": "Alimenta el Reglamento de Renovación Urbana. Ya cubría lo que la Matriz de entregables del 2026-12-02 pedía como 'Nuevo: Áreas de renovación urbana — Incorporar'.",
+   "observacion": "Alimenta el Reglamento de Renovación Urbana. Ya cubría lo que la Matriz de entregables del 2026-12-02 pedía como 'Nuevo: Áreas de renovación urbana — Incorporar' y corresponde a DAE-005 'Informe de Intervención Potencial por Renovación Urbana' (Tabla 11, MAPRIOT).",
+   "sintesis": false
+  },
+  {
+   "codigo": "M2.2.13",
+   "nombre": "Asentamientos informales e irregulares",
+   "bloque": "2",
+   "componente": "2.2",
+   "correlativo": "13",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "soc_asentamientos_informales",
+   "guia_invu": true,
+   "condicion": null,
+   "observacion": "Fuente: MIVAH (574 asentamientos identificados a nivel nacional, capa pública GeoExplora+i). Corresponde a DAE-004 'Informe de Asentamientos Informales e Irregulares' (Tabla 11, MAPRIOT); movido del Eje social (antes M2.1.04) el 2026-12-05 porque el MAPRIOT lo ubica en el Eje Físico-Espacial.",
+   "sintesis": false
+  },
+  {
+   "codigo": "M2.2.14",
+   "nombre": "Facilidades comunales",
+   "bloque": "2",
+   "componente": "2.2",
+   "correlativo": "14",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "soc_poblacion",
+   "guia_invu": true,
+   "condicion": null,
+   "observacion": "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). Faltan instalaciones deportivas, comunales/culturales y mercados: no se identificó todavía una fuente nacional pública para esos usos. Corresponde a DAE-008 'Informe de Servicios Comunales' (Tabla 11, MAPRIOT); movido del Eje social (antes M2.1.05) el 2026-12-05 porque el MAPRIOT lo ubica en el Eje Físico-Espacial.",
    "sintesis": false
   },
   {
@@ -2445,7 +2445,7 @@
    "atlas": "servicios",
    "guia_invu": false,
    "condicion": null,
-   "observacion": "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales), fusionada dentro de Servicios públicos (M2.2.08-M2.2.10) y de Facilidades comunales (M2.1.05). Capa de apoyo",
+   "observacion": "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales), fusionada dentro de Servicios públicos (M2.2.08-M2.2.10) y de Facilidades comunales (M2.2.14). Capa de apoyo",
    "sintesis": false
   },
   {

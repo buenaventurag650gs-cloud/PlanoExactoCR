@@ -719,7 +719,7 @@
           "nombre": "Facilidades comunales",
           "estado": "parcial",
           "faltante": "Áreas deportivas/comunales/culturales y mercados: sin fuente nacional identificada aún.",
-          "descripcion": "Equipamiento social y comunal: EBAIS/salud (CCSS+INEC) y centros educativos (MEP). Manda M2.1.05 \"Facilidades comunales\" (MAPRIOT 1.3.64).",
+          "descripcion": "Equipamiento social y comunal: EBAIS/salud (CCSS+INEC) y centros educativos (MEP). Manda M2.2.14 \"Facilidades comunales\" (MAPRIOT 1.3.64, Tabla 11 DAE-008); movido del Eje social (antes M2.1.05) al Eje físico-espacial el 2026-12-05.",
           "insumos": [
             "Sedes de salud",
             "Centros de salud (INEC)",
@@ -763,7 +763,7 @@
           "id": "soc_asentamientos_informales",
           "nombre": "Asentamientos informales e irregulares",
           "estado": "disponible",
-          "descripcion": "Polígonos de asentamientos informales (MIVAH), con nombre, cantón, distrito y población/viviendas estimadas. Manda M2.1.04 Asentamientos informales e irregulares.",
+          "descripcion": "Polígonos de asentamientos informales (MIVAH), con nombre, cantón, distrito y población/viviendas estimadas. Manda M2.2.13 Asentamientos informales e irregulares (Tabla 11 DAE-004); movido del Eje social (antes M2.1.04) al Eje físico-espacial el 2026-12-05.",
           "insumos": [
             "Asentamientos informales"
           ]

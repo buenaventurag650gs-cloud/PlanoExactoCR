@@ -540,7 +540,7 @@
           "archivo": "https://gestorgeo.inec.go.cr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=geonode:centros_de_salud_956d3d2ca53b726cb33cc231720afa39",
           "fuente": "INEC — geoportal estadístico (GeoServer)",
           "estado": "disponible",
-          "nota": "Centros de salud georreferenciados con nombre, dirección y código de distrito. Complementa la capa de sedes de la CCSS para el mapa de servicios comunales (M2.1.05).",
+          "nota": "Centros de salud georreferenciados con nombre, dirección y código de distrito. Complementa la capa de sedes de la CCSS para el mapa de servicios comunales (M2.2.14).",
           "filtrar_canton": true
         }
       ]
@@ -793,7 +793,7 @@
           "archivo": "https://sig.mivah.go.cr/server/rest/services/geoservice_diot/Geoservicio_Asentamientos_Informales_MIVAH/FeatureServer/0/query?where=1%3D1&outFields=nom_ai,nom_cant,nom_dist,pop_est,num_viviendas,num_hogares&outSR=4326&f=geojson",
           "fuente": "Ministerio de Vivienda y Asentamientos Humanos (MIVAH) — capa pública GeoExplora+i",
           "estado": "disponible",
-          "nota": "574 asentamientos informales identificados a nivel nacional (polígonos), unificando las bases MIVAH-DVAH-DDIS 2012, SIG-MIVAH, TECHO y FUPROVI sobre las UGM-INEC 2011. Trae nombre, cantón, distrito, población y viviendas estimadas. Alimenta M2.1.04 Asentamientos informales e irregulares."
+          "nota": "574 asentamientos informales identificados a nivel nacional (polígonos), unificando las bases MIVAH-DVAH-DDIS 2012, SIG-MIVAH, TECHO y FUPROVI sobre las UGM-INEC 2011. Trae nombre, cantón, distrito, población y viviendas estimadas. Alimenta M2.2.13 Asentamientos informales e irregulares."
         },
         {
           "nombre": "Centros educativos públicos",
@@ -801,7 +801,7 @@
           "fuente": "Ministerio de Educación Pública (MEP) — GeoPortal SIGMEP",
           "estado": "disponible",
           "filtrar_canton": true,
-          "nota": "Centros educativos públicos activos (escuelas, colegios, CINDEA, CTP, etc.), con nombre, circuito, dirección regional y distrito. Alimenta M2.1.05 Facilidades comunales."
+          "nota": "Centros educativos públicos activos (escuelas, colegios, CINDEA, CTP, etc.), con nombre, circuito, dirección regional y distrito. Alimenta M2.2.14 Facilidades comunales."
         }
       ]
     },
