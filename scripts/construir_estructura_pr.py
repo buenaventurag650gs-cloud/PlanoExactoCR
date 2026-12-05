@@ -924,6 +924,9 @@ MAPAS = [
     ("M2.2.06", "Facilidades comunales", 4, "atlas", "soc_poblacion",
      True, None,
      "Trae salud (sedes CCSS + centros INEC) y centros educativos públicos (MEP). "
+     "2026-12-05: se retira 'Sedes de salud (apoyo)' como mapa aparte del índice — "
+     "su contenido ya estaba fusionado aquí (y en Servicios públicos, M2.2.05), así "
+     "que mantenerlo como entrada propia solo duplicaba el mismo insumo dos veces. "
      "Desde el 2026-12-05 suma 'Facilidades comunales: deporte, cultura y mercados "
      "(OSM)' (Overpass API): canchas, gimnasios, salones comunales, museos, mercados "
      "y similares, tomados de OpenStreetMap — cierra, con la salvedad de que la "
@@ -938,10 +941,6 @@ MAPAS = [
      "Incorporar') y corresponde a DAE-009 'Informe de Espacios Públicos para "
      "Comercio al Aire Libre' (Tabla 11, MAPRIOT). Renumerado desde M2.2.05 el "
      "2026-12-05 para dejar contiguos los 7 oficiales del eje."),
-    ("M2.2.00", "Sedes de salud (apoyo)", 4, "atlas", "servicios", False, None,
-     "Ubicación de sedes y establecimientos de salud (EBAIS, clínicas, hospitales), fusionada "
-     "dentro de Servicios públicos (M2.2.05) y de Facilidades comunales (M2.2.06). "
-     "Mapa de apoyo."),
     ("M2.2.00", "Huella y crecimiento urbano multitemporal (apoyo)", 4, "equipo", None,
      False, None,
      "Requiere series históricas de cobertura. Contenido de DAE-003 ('patrones de "
