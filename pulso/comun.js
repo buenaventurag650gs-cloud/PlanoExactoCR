@@ -339,6 +339,48 @@ function pulsoExportarExcel(puntoJson) {
    marcador rojo = conflicto peatón-vehículo en su posición real a lo largo
    de la vía. Si Overpass no responde, quien llama cae al diagrama esquemático. */
 
+// El servidor público principal de Overpass (overpass-api.de) se satura y
+// responde 502/504 con bastante frecuencia porque lo comparte todo el mundo.
+// En vez de depender de uno solo, se prueban varios espejos públicos en orden;
+// el primero que conteste bien se usa y se recuerda (en memoria, por recarga
+// de página) para no volver a probar los que ya fallaron en esta visita.
+const PULSO_OVERPASS_ESPEJOS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.openstreetmap.ru/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+];
+let pulsoOverpassEspejoBueno = null;
+
+async function pulsoConsultarOverpass(query) {
+  const candidatos = pulsoOverpassEspejoBueno
+    ? [pulsoOverpassEspejoBueno, ...PULSO_OVERPASS_ESPEJOS.filter((u) => u !== pulsoOverpassEspejoBueno)]
+    : PULSO_OVERPASS_ESPEJOS;
+  let ultimoError = null;
+  for (const url of candidatos) {
+    const ctrl = new AbortController();
+    const timeoutId = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const resp = await fetch(url, {
+        method: "POST",
+        body: "data=" + encodeURIComponent(query),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        signal: ctrl.signal,
+      });
+      if (!resp.ok) throw new Error("Overpass (" + url + ") respondió " + resp.status);
+      const data = await resp.json();
+      pulsoOverpassEspejoBueno = url;
+      return data;
+    } catch (e) {
+      ultimoError = e;
+      // Probamos el siguiente espejo en vez de rendirnos de una vez.
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  }
+  throw ultimoError || new Error("Ningún servidor de Overpass respondió");
+}
+
 // Trae, en una sola consulta a Overpass, los edificios y las calles alrededor
 // del punto (radio en metros). Se guarda en localStorage (30 días) para no
 // repetir la consulta en cada visita del mismo navegador.
@@ -353,21 +395,7 @@ async function pulsoObtenerContextoVial(lat, lng, idPunto, radio) {
   } catch (e) { /* sin cache utilizable, seguimos */ }
 
   const query = `[out:json][timeout:20];(way(around:${radio},${lat},${lng})[building];way(around:${radio},${lat},${lng})[highway][highway!~"^(footway|path|steps|pedestrian|cycleway|service|track)$"];);out geom;`;
-  const ctrl = new AbortController();
-  const timeoutId = setTimeout(() => ctrl.abort(), 15000);
-  let data;
-  try {
-    const resp = await fetch("https://overpass-api.de/api/interpreter", {
-      method: "POST",
-      body: "data=" + encodeURIComponent(query),
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      signal: ctrl.signal,
-    });
-    if (!resp.ok) throw new Error("Overpass respondió " + resp.status);
-    data = await resp.json();
-  } finally {
-    clearTimeout(timeoutId);
-  }
+  const data = await pulsoConsultarOverpass(query);
 
   function alturaDe(tags) {
     if (tags && tags.height) { const h = parseFloat(tags.height); if (!isNaN(h)) return h; }
