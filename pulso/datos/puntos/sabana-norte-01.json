@@ -1,0 +1,53 @@
+{
+  "id": "sabana-norte-01",
+  "nombre": "Sabana Norte",
+  "ubicacion": {
+    "lat": 9.942729,
+    "lng": -84.114356,
+    "canton": "San José",
+    "distrito": "Mata Redonda",
+    "distrito_estimado": true,
+    "tipo_via": "Secundaria / colectora"
+  },
+  "mediciones": [
+    {
+      "fecha_label": "Sábado 5 dic. 2026, 2:00 p.m.",
+      "hora_muestra": 14,
+      "dia_tipo": "Fin de semana",
+      "duracion_s": 601.8,
+      "altura_vuelo_m": 49.8,
+      "categorias": [
+        { "nombre": "Liviano", "muestra": 219, "est_hora": 1314, "tpd": 15418, "velocidad_kmh": 47, "color": "var(--series-blue)" },
+        { "nombre": "Moto",    "muestra": 22,  "est_hora": 132,  "tpd": 1549,  "velocidad_kmh": 45, "color": "var(--series-orange)" },
+        { "nombre": "Peatón",  "muestra": 3,   "est_hora": 18,   "tpd": 211,   "velocidad_kmh": 7,  "color": "var(--series-aqua)" },
+        { "nombre": "Pesado",  "muestra": 1,   "est_hora": 6,    "tpd": 70,    "velocidad_kmh": 7,  "color": "var(--series-yellow)" },
+        { "nombre": "Bus",     "muestra": 1,   "est_hora": 6,    "tpd": 70,    "velocidad_kmh": 34, "color": "var(--series-magenta)" }
+      ],
+      "flujo": {
+        "A_B": { "vehiculos": 128, "pct": 52.7, "velocidad_kmh": 46.3 },
+        "B_A": { "vehiculos": 115, "pct": 47.3, "velocidad_kmh": 47.2 },
+        "nota": "El sentido A→B concentra algo más de flujo (128 vs. 115 vehículos, ~11% más), mientras que B→A tiene una velocidad promedio levemente mayor — la diferencia la marcan sobre todo las motos (43 km/h en A→B vs. 49 km/h en B→A). Son valores cercanos; con una sola muestra de 10 min no alcanza para afirmar un patrón fuerte por dirección."
+      },
+      "conflicto": {
+        "descripcion": "de los 3 cruces peatonales detectados, 2 ocurrieron a menos de 3 segundos de distancia de cruces vehiculares en ambos sentidos (entre el segundo 88.8 y 91.6 del video) — un punto donde el peatón cruza sin paso asignado y se mezcla con el tránsito. El tercer cruce peatonal (seg. 494) no coincidió con ningún vehículo cercano. Esto sale directo de los tiempos de cruce ya medidos, no es una estimación aparte.",
+        "t_prop_s": 90
+      },
+      "curva_horaria": {
+        "0": 0.004, "1": 0.002, "2": 0.001, "3": 0.001, "4": 0.002, "5": 0.006, "6": 0.015, "7": 0.030,
+        "8": 0.045, "9": 0.055, "10": 0.060, "11": 0.065, "12": 0.070, "13": 0.072, "14": 0.070, "15": 0.065,
+        "16": 0.060, "17": 0.058, "18": 0.060, "19": 0.055, "20": 0.045, "21": 0.030, "22": 0.018, "23": 0.008
+      },
+      "supuestos": [
+        "Conteo automático por video de dron con detección de objetos (modelo propio, 3 rondas de etiquetado, 67 imágenes).",
+        "Validación manual: sobre los 10 minutos completos, el conteo manual del usuario dio ~280–290 vehículos; el sistema contó 243. Desviación de subconteo de ~10–15%, razonable para un primer modelo.",
+        "Velocidad calculada con calibración de escala de 3 puntos (transformación afín, pixeles→metros), validada con rangos realistas.",
+        "Moto y bus tienen pocos ejemplos de entrenamiento — su detección es menos confiable que la de liviano y pesado."
+      ],
+      "limitaciones": [
+        "La curva horaria de expansión (muestra→día) es genérica, no la real de esta vía — número no defendible todavía.",
+        "Los factores de día de semana y estacionalidad están en 1.0 (sin ajustar) por falta de factores oficiales para esta zona.",
+        "La expansión parte de una sola muestra de 10 min. El método recomendado usa varias muestras de 5 min por hora, de 6am a 8pm, para reducir el error de asumir que una hora representa todo el día."
+      ]
+    }
+  ]
+}

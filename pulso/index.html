@@ -2,525 +2,105 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>PULSO — Reporte TPD</title>
+<title>PULSO — Puntos de medición</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="estilos.css">
 <style>
-  :root {
-    --surface-1: #ffffff;
-    --surface-2: #f6f7f8;
-    --border: #e2e4e8;
-    --text-primary: #191919;
-    --text-secondary: #666666;
-    --series-blue: #257de0;
-    --series-orange: #f47230;
-    --series-aqua: #00b894;
-    --series-yellow: #f2a600;
-    --series-magenta: #ee7fac;
-    --series-green: #008a17;
-    --series-violet: #6a4ce2;
-    --series-red: #ec4647;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--text-primary);
-    background: var(--surface-2);
-  }
-  .page {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 32px 28px 60px;
-  }
-  .toolbar {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 14px 28px;
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-  }
-  .btn {
-    border: 1px solid var(--border);
-    background: var(--surface-1);
-    color: var(--text-primary);
-    padding: 9px 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .btn.primary {
-    background: var(--series-blue);
-    border-color: var(--series-blue);
-    color: white;
-  }
-  .card {
-    background: var(--surface-1);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px 26px;
-    margin-bottom: 18px;
-  }
-  .header-card {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 20px;
-  }
-  @media (max-width: 680px) {
-    .header-card { grid-template-columns: 1fr; }
-  }
-  .brand {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--series-blue);
-    text-transform: uppercase;
-  }
-  h1 {
-    font-size: 22px;
-    margin: 4px 0 14px;
-  }
-  .meta-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13.5px;
-    padding: 6px 0;
-    border-bottom: 1px dashed var(--border);
-  }
-  .meta-row span:first-child { color: var(--text-secondary); }
-  .meta-row span:last-child { font-weight: 600; text-align: right; }
-  #map {
-    height: 190px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: linear-gradient(135deg, #eef3fa 0%, var(--surface-2) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .map-caption {
-    font-size: 12px;
-    color: var(--text-secondary);
-    margin-top: 6px;
-    text-align: center;
-  }
-  .headline {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .headline .num {
-    font-size: 52px;
-    font-weight: 800;
-    color: var(--series-blue);
-    line-height: 1;
-  }
-  .headline .unit {
-    font-size: 15px;
-    color: var(--text-secondary);
-    font-weight: 600;
-  }
-  .headline-sub {
-    font-size: 13.5px;
-    color: var(--text-secondary);
-    margin-top: 8px;
-  }
-  h2 {
-    font-size: 15px;
-    margin: 0 0 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  h2 .tag {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--text-secondary);
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 2px 9px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-  }
-  table.data {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-  }
-  table.data th {
-    text-align: left;
-    color: var(--text-secondary);
-    font-weight: 600;
-    font-size: 11.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    padding: 6px 8px;
-    border-bottom: 1px solid var(--border);
-  }
-  table.data td {
-    padding: 8px 8px;
-    border-bottom: 1px solid var(--border);
-  }
-  table.data tr:last-child td { border-bottom: none; }
-  table.data td.num, table.data th.num { text-align: right; }
-
-  .bar-row { display: flex; align-items: center; gap: 10px; margin: 9px 0; }
-  .bar-label { width: 90px; font-size: 13px; flex-shrink: 0; }
-  .bar-track { flex: 1; background: var(--surface-2); border-radius: 5px; height: 16px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 5px; }
-  .bar-val { width: 46px; text-align: right; font-size: 12.5px; font-weight: 700; flex-shrink: 0; }
-
-  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; margin-bottom: 14px; }
-  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
-  .legend-dot { width: 9px; height: 9px; border-radius: 2px; }
-
-  .curve-wrap { overflow-x: auto; }
-  .curve-svg { display: block; margin: 0 auto; }
-
-  .speed-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-  @media (max-width: 680px) { .speed-grid { grid-template-columns: repeat(2, 1fr); } }
-  .speed-tile {
-    background: var(--surface-2);
-    border-radius: 10px;
-    padding: 14px 12px;
-    text-align: center;
-  }
-  .speed-tile .v { font-size: 22px; font-weight: 800; }
-  .speed-tile .l { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
-
-  .assum-list { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
-  .assum-list li { margin-bottom: 8px; }
-  .assum-list li.limit { color: #9a4b00; }
-
-  footer {
-    text-align: center;
-    font-size: 11.5px;
-    color: var(--text-secondary);
-    margin-top: 20px;
-  }
-
-  @media print {
-    body { background: white; }
-    .toolbar { display: none; }
-    .page { max-width: none; padding: 0 18px; }
-    .card { break-inside: avoid; border: 1px solid #ddd; box-shadow: none; }
-    a[href]:after { content: ""; }
-  }
+  .mapa-portada { height: 280px; margin-bottom: 18px; }
+  .resumen-top { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 4px; }
+  .resumen-item .n { font-size: 26px; font-weight: 800; color: var(--series-blue); line-height: 1; }
+  .resumen-item .l { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
 </style>
 </head>
 <body>
 
 <div class="toolbar">
-  <button class="btn" id="btn-print-alt">Imprimir</button>
-  <button class="btn primary" id="btn-pdf">Descargar PDF</button>
+  <span class="brand" style="font-size:13px">PlanoExacto · PULSO</span>
+  <span></span>
 </div>
 
-<div class="page" id="reporte">
+<div class="page">
 
-  <!-- ENCABEZADO -->
-  <div class="card header-card">
-    <div>
-      <div class="brand">PlanoExacto · PULSO</div>
-      <h1>Reporte de conteo vehicular (TPD)</h1>
-      <div class="meta-row"><span>Fecha de grabación</span><span>Sábado 5 dic. 2026, 2:00 p.m.</span></div>
-      <div class="meta-row"><span>Duración de muestra</span><span>10 min (601.8 s)</span></div>
-      <div class="meta-row"><span>Tipo de vía</span><span>Secundaria / colectora</span></div>
-      <div class="meta-row"><span>Día</span><span>Fin de semana</span></div>
-      <div class="meta-row"><span>Coordenadas</span><span>9.942729, -84.114356</span></div>
-      <div class="meta-row"><span>Cantón / distrito</span><span>San José / Mata Redonda <span style="font-weight:400;color:var(--text-secondary)">(estimado)</span></span></div>
-      <div class="meta-row"><span>Altura de vuelo (dron)</span><span>49.8 m sobre el terreno</span></div>
-    </div>
-    <div>
-      <div id="map">
-        <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Pin de ubicación">
-          <circle cx="32" cy="26" r="20" fill="none" stroke="#257de0" stroke-width="2" opacity="0.25"/>
-          <path d="M32 6c-9.4 0-17 7.6-17 17 0 12.7 17 33 17 33s17-20.3 17-33c0-9.4-7.6-17-17-17z" fill="#257de0"/>
-          <circle cx="32" cy="23" r="6.5" fill="white"/>
-        </svg>
-      </div>
-      <div class="map-caption">
-        9.942729, -84.114356 — San José, Mata Redonda (estimado)<br>
-        <a href="https://www.google.com/maps?q=9.942729,-84.114356" target="_blank" rel="noopener">ver en Google Maps</a> ·
-        <a href="https://www.openstreetmap.org/?mlat=9.942729&mlon=-84.114356#map=17/9.942729/-84.114356" target="_blank" rel="noopener">ver en OpenStreetMap</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- TPD HEADLINE -->
   <div class="card">
-    <h2>TPD estimado <span class="tag">cálculo ilustrativo</span></h2>
-    <div class="headline">
-      <span class="num">17,318</span>
-      <span class="unit">vehículos / día (TPDA estimado)</span>
-    </div>
-    <div class="headline-sub">
-      Expandido desde una sola muestra de 10 min usando una curva horaria genérica de fin de semana.
-      No es un número defendible todavía — ver sección de supuestos abajo.
-    </div>
-    <table class="data" style="margin-top:18px">
-      <tr><th>Categoría</th><th class="num">En la muestra</th><th class="num">Est. por hora</th><th class="num">TPD (este día)</th></tr>
-      <tr><td>Liviano</td><td class="num">219</td><td class="num">1,314</td><td class="num">15,418</td></tr>
-      <tr><td>Moto</td><td class="num">22</td><td class="num">132</td><td class="num">1,549</td></tr>
-      <tr><td>Peatón</td><td class="num">3</td><td class="num">18</td><td class="num">211</td></tr>
-      <tr><td>Pesado</td><td class="num">1</td><td class="num">6</td><td class="num">70</td></tr>
-      <tr><td>Bus</td><td class="num">1</td><td class="num">6</td><td class="num">70</td></tr>
-    </table>
+    <h1 style="margin-top:0">Puntos de medición</h1>
+    <div class="resumen-top" id="resumen-top"></div>
   </div>
 
-  <!-- COMPOSICION VEHICULAR -->
   <div class="card">
-    <h2>Composición vehicular (muestra de 10 min)</h2>
-    <div class="bar-row"><span class="bar-label">Liviano</span><div class="bar-track"><div class="bar-fill" style="width:89.0%;background:var(--series-blue)"></div></div><span class="bar-val">219</span></div>
-    <div class="bar-row"><span class="bar-label">Moto</span><div class="bar-track"><div class="bar-fill" style="width:8.9%;background:var(--series-orange)"></div></div><span class="bar-val">22</span></div>
-    <div class="bar-row"><span class="bar-label">Peatón</span><div class="bar-track"><div class="bar-fill" style="width:1.2%;background:var(--series-aqua)"></div></div><span class="bar-val">3</span></div>
-    <div class="bar-row"><span class="bar-label">Pesado</span><div class="bar-track"><div class="bar-fill" style="width:0.4%;background:var(--series-yellow)"></div></div><span class="bar-val">1</span></div>
-    <div class="bar-row"><span class="bar-label">Bus</span><div class="bar-track"><div class="bar-fill" style="width:0.4%;background:var(--series-magenta)"></div></div><span class="bar-val">1</span></div>
-    <div class="headline-sub" style="margin-top:10px">Total: 246 cruces detectados (243 vehículos + 3 peatones).</div>
+    <div id="mapa" class="mapa-portada"></div>
+    <div id="lista-puntos"></div>
   </div>
 
-  <!-- VELOCIDAD -->
-  <div class="card">
-    <h2>Velocidad promedio por categoría <span class="tag">km/h</span></h2>
-    <div class="speed-grid">
-      <div class="speed-tile"><div class="v" style="color:var(--series-blue)">47</div><div class="l">Liviano</div></div>
-      <div class="speed-tile"><div class="v" style="color:var(--series-orange)">45</div><div class="l">Moto</div></div>
-      <div class="speed-tile"><div class="v" style="color:var(--series-magenta)">34</div><div class="l">Bus</div></div>
-      <div class="speed-tile"><div class="v" style="color:var(--series-yellow)">7</div><div class="l">Pesado</div></div>
-      <div class="speed-tile"><div class="v" style="color:var(--series-aqua)">7</div><div class="l">Peatón</div></div>
-    </div>
-    <div class="headline-sub" style="margin-top:14px">
-      Velocidad calculada a partir de la trayectoria real de cada vehículo (metros/segundo convertidos a km/h), usando la calibración de escala de este punto de medición.
-    </div>
-  </div>
-
-  <!-- DINAMICA DE FLUJOS Y CONFLICTOS -->
-  <div class="card">
-    <h2>Dinámica de flujos y conflictos <span class="tag">diagrama esquemático</span></h2>
-    <div class="curve-wrap">
-      <svg class="curve-svg" width="800" height="460" viewBox="0 0 800 460" id="flujo-svg"></svg>
-    </div>
-    <div class="legend">
-      <div class="legend-item"><span class="legend-dot" style="background:var(--series-blue)"></span>Sentido A→B (128 veh., 46.3 km/h prom.)</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--series-orange)"></span>Sentido B→A (115 veh., 47.2 km/h prom.)</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--series-red)"></span>Posible conflicto peatón–vehículo</div>
-    </div>
-    <table class="data" style="margin-top:6px">
-      <tr><th>Sentido</th><th class="num">Vehículos</th><th class="num">% del total</th><th class="num">Vel. promedio</th></tr>
-      <tr><td>A→B</td><td class="num">128</td><td class="num">52.7%</td><td class="num">46.3 km/h</td></tr>
-      <tr><td>B→A</td><td class="num">115</td><td class="num">47.3%</td><td class="num">47.2 km/h</td></tr>
-    </table>
-    <div class="headline-sub" style="margin-top:14px">
-      El sentido A→B concentra algo más de flujo (128 vs. 115 vehículos, ~11% más), mientras que B→A tiene una velocidad promedio levemente mayor —
-      la diferencia la marcan sobre todo las motos (43 km/h en A→B vs. 49 km/h en B→A). Son valores cercanos; con una sola muestra de 10 min no alcanza
-      para afirmar un patrón fuerte por dirección.
-    </div>
-    <div class="headline-sub" style="margin-top:10px">
-      <b>Conflicto identificado:</b> de los 3 cruces peatonales detectados, 2 ocurrieron a menos de 3 segundos de distancia de cruces vehiculares en ambos
-      sentidos (entre el segundo 88.8 y 91.6 del video) — un punto donde el peatón cruza sin paso asignado y se mezcla con el tránsito. El tercer cruce peatonal
-      (seg. 494) no coincidió con ningún vehículo cercano. Esto sale directo de los tiempos de cruce ya medidos, no es una estimación aparte.
-    </div>
-    <div class="headline-sub" style="margin-top:10px;color:#9a4b00">
-      Nota: este es un diagrama esquemático (vía genérica de dos sentidos), no el trazado real de la vía. No pude bajar el trazado de OpenStreetMap
-      ni de otros servicios de mapas desde este entorno (están bloqueados, igual que la geocodificación). Si me pasás una captura de pantalla del
-      satélite/Street View del punto, o un archivo exportado de Overpass Turbo para esas coordenadas, lo reconstruyo sobre la geometría real de la vía.
-    </div>
-  </div>
-
-  <!-- CURVA HORARIA -->
-  <div class="card">
-    <h2>Curva horaria usada para la expansión <span class="tag">genérica — no medida</span></h2>
-    <div class="curve-wrap">
-      <svg class="curve-svg" width="800" height="200" viewBox="0 0 800 200" id="curva-svg"></svg>
-    </div>
-    <div class="headline-sub">
-      Esta forma es típica de una vía urbana en fin de semana (dos picos, mediodía y tarde), pero <b>no es la curva real medida en este punto</b>.
-      Para un TPD defendible se debe sustituir por los Factores de Expansión Horarios (FEH) oficiales de LanammeUCR/MOPT para este tipo de vía.
-    </div>
-  </div>
-
-  <!-- SUPUESTOS -->
-  <div class="card">
-    <h2>Supuestos y método</h2>
-    <ul class="assum-list">
-      <li>Conteo automático por video de dron con detección de objetos (modelo propio, 3 rondas de etiquetado, 67 imágenes).</li>
-      <li>Validación manual: sobre los 10 minutos completos, el conteo manual del usuario dio ~280–290 vehículos; el sistema contó 243. Desviación de subconteo de ~10–15%, razonable para un primer modelo.</li>
-      <li>Velocidad calculada con calibración de escala de 3 puntos (transformación afín, pixeles→metros), validada con rangos realistas.</li>
-      <li class="limit">La curva horaria de expansión (muestra→día) es genérica, no la real de esta vía — número no defendible todavía.</li>
-      <li class="limit">Los factores de día de semana y estacionalidad están en 1.0 (sin ajustar) por falta de factores oficiales para esta zona.</li>
-      <li class="limit">La expansión parte de una sola muestra de 10 min. El método recomendado usa varias muestras de 5 min por hora, de 6am a 8pm, para reducir el error de asumir que una hora representa todo el día.</li>
-      <li>Moto y bus tienen pocos ejemplos de entrenamiento — su detección es menos confiable que la de liviano y pesado.</li>
-    </ul>
-  </div>
-
-  <footer>PULSO by PlanoExacto — reporte generado automáticamente a partir de video de dron. Cada número aquí viene acompañado de su supuesto.</footer>
+  <footer>PULSO by PlanoExacto — inteligencia de movilidad a partir de video de dron. Cada número viene acompañado de su supuesto.</footer>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="comun.js"></script>
 <script>
-  // Diagrama isometrico (pseudo-3D) de la via de dos sentidos, solo SVG nativo (sin librerias externas)
-  (function() {
-    const svg = document.getElementById('flujo-svg');
-    const ns = "http://www.w3.org/2000/svg";
+(async function () {
+  const resp = await fetch("datos/indice.json");
+  const puntos = await resp.json();
 
-    // proyeccion isometrica: (x,y,z) mundo -> (sx,sy) pantalla
-    const ORIGIN_X = 400, ORIGIN_Y = 160;
-    const SCALE = 34;
-    function iso(x, y, z) {
-      const sx = ORIGIN_X + (x - y) * Math.cos(Math.PI/6) * SCALE;
-      const sy = ORIGIN_Y + (x + y) * Math.sin(Math.PI/6) * SCALE - z * SCALE;
-      return [sx, sy];
+  const resumenTop = document.getElementById("resumen-top");
+  const tpdaTotal = puntos.reduce((a, p) => a + p.tpda_estimado, 0);
+  resumenTop.innerHTML = `
+    <div class="resumen-item"><div class="n">${puntos.length}</div><div class="l">punto${puntos.length === 1 ? "" : "s"} medido${puntos.length === 1 ? "" : "s"}</div></div>
+    <div class="resumen-item"><div class="n">${puntos.reduce((a, p) => a + p.mediciones, 0)}</div><div class="l">medición${puntos.length === 1 ? "" : "es"} totales</div></div>
+    <div class="resumen-item"><div class="n">${pulsoFmtNum(tpdaTotal)}</div><div class="l">vehículos/día (suma de puntos)</div></div>
+  `;
+
+  const listaEl = document.getElementById("lista-puntos");
+  if (puntos.length === 0) {
+    listaEl.innerHTML = `<div class="empty-state">Todavía no hay puntos medidos.</div>`;
+  } else {
+    listaEl.innerHTML = puntos.map((p) => {
+      const estado = pulsoEstadoPunto(p.horas_cubiertas);
+      return `
+        <a class="punto-card" href="reporte.html?id=${encodeURIComponent(p.id)}">
+          <div>
+            <div class="punto-nombre">${p.nombre}</div>
+            <div class="punto-sub">${p.canton} · ${p.distrito} — ${p.tipo_via}</div>
+            <span class="estado-badge estado-${estado.clase}">${estado.label} · ${p.horas_cubiertas}/${PULSO_HORAS_OBJETIVO} horas · ${p.mediciones} medición${p.mediciones === 1 ? "" : "es"}</span>
+          </div>
+          <div class="punto-right">
+            <div class="punto-tpda">${pulsoFmtNum(p.tpda_estimado)}</div>
+            <div class="punto-tpda-unit">veh/día (TPDA est.)</div>
+          </div>
+        </a>
+      `;
+    }).join("");
+  }
+
+  // Mapa con un pin por punto. Si falla (red, bloqueador de anuncios, etc.), no debe
+  // tumbar el resto de la página — el resumen y la lista de arriba ya se renderizaron.
+  try {
+    const mapa = L.map("mapa", { scrollWheelZoom: false });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(mapa);
+
+    if (puntos.length > 0) {
+      const marcadores = puntos.map((p) => {
+        const m = L.marker([p.lat, p.lng]).addTo(mapa);
+        m.bindPopup(`<b>${p.nombre}</b><br>${pulsoFmtNum(p.tpda_estimado)} veh/día est.`);
+        m.on("click", () => { window.location.href = `reporte.html?id=${encodeURIComponent(p.id)}`; });
+        return m;
+      });
+      if (puntos.length === 1) {
+        mapa.setView([puntos[0].lat, puntos[0].lng], 15);
+      } else {
+        mapa.fitBounds(L.featureGroup(marcadores).getBounds().pad(0.3));
+      }
+    } else {
+      mapa.setView([9.9281, -84.0907], 11); // San José, CR, por defecto
     }
-    function poly(points, fill, opts) {
-      const p = document.createElementNS(ns, "polygon");
-      p.setAttribute("points", points.map(pt => iso(...pt).join(",")).join(" "));
-      p.setAttribute("fill", fill);
-      if (opts && opts.stroke) { p.setAttribute("stroke", opts.stroke); p.setAttribute("stroke-width", opts.sw || 1); }
-      svg.appendChild(p);
-      return p;
-    }
-    function shade(hex, factor) {
-      const n = parseInt(hex.slice(1), 16);
-      let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-      r = Math.max(0, Math.min(255, Math.round(r * factor)));
-      g = Math.max(0, Math.min(255, Math.round(g * factor)));
-      b = Math.max(0, Math.min(255, Math.round(b * factor)));
-      return `rgb(${r},${g},${b})`;
-    }
-    // caja (prisma) entre x0..x1, y0..y1, altura h, con 3 caras visibles (arriba, frente, derecha)
-    function box(x0, x1, y0, y1, h, color) {
-      poly([[x0,y0,h],[x1,y0,h],[x1,y1,h],[x0,y1,h]], shade(color, 1.15)); // arriba
-      poly([[x0,y1,0],[x1,y1,0],[x1,y1,h],[x0,y1,h]], shade(color, 0.8));  // frente (y1, cara sur)
-      poly([[x1,y0,0],[x1,y1,0],[x1,y1,h],[x1,y0,h]], shade(color, 0.6));  // derecha (x1, cara este)
-    }
-
-    const L = 11; // largo de la via (unidades de mundo)
-    const hAB = 0.5 + (128/128) * 0.9;
-    const hBA = 0.5 + (115/128) * 0.9;
-
-    // plano de base (asfalto)
-    poly([[-0.6,-0.6,0],[L+0.6,-0.6,0],[L+0.6,2.6,0],[-0.6,2.6,0]], "#d8dde3");
-    // franja separadora central
-    poly([[-0.2,1.0,0.01],[L+0.2,1.0,0.01],[L+0.2,1.12,0.01],[-0.2,1.12,0.01]], "#aeb6bf");
-
-    // carril B->A dibujado primero (queda detras, y mayor)
-    box(0, L, 1.15, 2.0, hBA, "#f47230");
-    // carril A->B (queda al frente, y menor)
-    box(0, L, 0.0, 0.85, hAB, "#257de0");
-
-    // flechas de sentido sobre cada carril (triangulos en vista de planta, puestos sobre la cara de arriba)
-    function chevron(xc, y, h, dirSign, color) {
-      const w = 0.22, d = 0.5;
-      const tip = [xc + dirSign*d, y, h+0.001];
-      const b1 = [xc - dirSign*d*0.4, y - w, h+0.001];
-      const b2 = [xc - dirSign*d*0.4, y + w, h+0.001];
-      poly([tip, b1, b2], "rgba(255,255,255,0.85)");
-    }
-    [2.2, 5.2, 8.2].forEach(xc => chevron(xc, 0.42, hAB, 1, "#fff"));
-    [2.2, 5.2, 8.2].forEach(xc => chevron(xc, 1.57, hBA, -1, "#fff"));
-
-    // marcador de conflicto peaton-vehiculo (poste rojo) en la posicion proporcional del segundo 90 de 601.8s
-    const propX = (90 / 601.8) * L;
-    const markH = Math.max(hAB, hBA) + 0.65;
-    const baseTop = iso(propX, 1.0, Math.max(hAB,hBA));
-    const poleTop = iso(propX, 1.0, markH);
-    const pole = document.createElementNS(ns, "line");
-    pole.setAttribute("x1", baseTop[0]); pole.setAttribute("y1", baseTop[1]);
-    pole.setAttribute("x2", poleTop[0]); pole.setAttribute("y2", poleTop[1]);
-    pole.setAttribute("stroke", "#ec4647"); pole.setAttribute("stroke-width", "2.5");
-    svg.appendChild(pole);
-    const headR = 11;
-    const head = document.createElementNS(ns, "circle");
-    head.setAttribute("cx", poleTop[0]); head.setAttribute("cy", poleTop[1] - headR*0.7);
-    head.setAttribute("r", headR); head.setAttribute("fill", "#ec4647");
-    head.setAttribute("stroke", "white"); head.setAttribute("stroke-width", "2.5");
-    svg.appendChild(head);
-    const excl = document.createElementNS(ns, "text");
-    excl.setAttribute("x", poleTop[0]); excl.setAttribute("y", poleTop[1] - headR*0.7 + 4.5);
-    excl.setAttribute("text-anchor", "middle"); excl.setAttribute("font-size", "12"); excl.setAttribute("font-weight", "800");
-    excl.setAttribute("fill", "white"); excl.textContent = "!";
-    svg.appendChild(excl);
-
-    // etiqueta del punto de conflicto, con fondo para que se lea sobre el diagrama
-    const cPos = iso(propX, 1.0, markH);
-    const clabelText = "conflicto peatón-vehículo";
-    const bgW = clabelText.length * 6.3 + 16;
-    const bg = document.createElementNS(ns, "rect");
-    bg.setAttribute("x", cPos[0] - bgW/2); bg.setAttribute("y", cPos[1] - headR - 30);
-    bg.setAttribute("width", bgW); bg.setAttribute("height", 20);
-    bg.setAttribute("rx", 5); bg.setAttribute("fill", "white"); bg.setAttribute("stroke", "#e2e4e8");
-    svg.appendChild(bg);
-    const clabel = document.createElementNS(ns, "text");
-    clabel.setAttribute("x", cPos[0]); clabel.setAttribute("y", cPos[1] - headR - 16);
-    clabel.setAttribute("text-anchor", "middle"); clabel.setAttribute("font-size", "11.5"); clabel.setAttribute("fill", "#9a4b00");
-    clabel.setAttribute("font-weight", "700");
-    clabel.textContent = clabelText;
-    svg.appendChild(clabel);
-
-    // etiquetas de sentido, fijas arriba del lienzo (no se superponen con las cajas 3D)
-    const topLabelAB = document.createElementNS(ns, "text");
-    topLabelAB.setAttribute("x", 20); topLabelAB.setAttribute("y", 26);
-    topLabelAB.setAttribute("font-size", "13.5"); topLabelAB.setAttribute("font-weight", "700");
-    topLabelAB.setAttribute("fill", "#1757ac");
-    topLabelAB.textContent = "A → B  ·  128 vehículos  ·  46.3 km/h promedio";
-    svg.appendChild(topLabelAB);
-    const topLabelBA = document.createElementNS(ns, "text");
-    topLabelBA.setAttribute("x", 20); topLabelBA.setAttribute("y", 48);
-    topLabelBA.setAttribute("font-size", "13.5"); topLabelBA.setAttribute("font-weight", "700");
-    topLabelBA.setAttribute("fill", "#b2480f");
-    topLabelBA.textContent = "B → A  ·  115 vehículos  ·  47.2 km/h promedio";
-    svg.appendChild(topLabelBA);
-  })();
-
-  // Curva horaria generica (fin de semana) - normalizada, 24 horas
-  const curva = {0:0.004,1:0.002,2:0.001,3:0.001,4:0.002,5:0.006,6:0.015,7:0.030,8:0.045,9:0.055,10:0.060,11:0.065,
-                 12:0.070,13:0.072,14:0.070,15:0.065,16:0.060,17:0.058,18:0.060,19:0.055,20:0.045,21:0.030,22:0.018,23:0.008};
-  const horas = Object.keys(curva).map(Number);
-  const vals = Object.values(curva);
-  const maxV = Math.max(...vals);
-  const svg = document.getElementById('curva-svg');
-  const W = 800, H = 200, padL = 30, padB = 24, padT = 10, padR = 10;
-  const plotW = W - padL - padR, plotH = H - padT - padB;
-  const barW = plotW / horas.length;
-  const ns = "http://www.w3.org/2000/svg";
-  const horaActual = 14; // 2pm, hora de la muestra
-  horas.forEach((h, i) => {
-    const bh = (vals[i] / maxV) * plotH;
-    const x = padL + i * barW;
-    const y = padT + plotH - bh;
-    const rect = document.createElementNS(ns, "rect");
-    rect.setAttribute("x", x + 1);
-    rect.setAttribute("y", y);
-    rect.setAttribute("width", Math.max(barW - 2, 1));
-    rect.setAttribute("height", bh);
-    rect.setAttribute("rx", 2);
-    rect.setAttribute("fill", h === horaActual ? "#257de0" : "#9dc8f7");
-    svg.appendChild(rect);
-    if (h % 3 === 0) {
-      const t = document.createElementNS(ns, "text");
-      t.setAttribute("x", x + barW/2);
-      t.setAttribute("y", H - 6);
-      t.setAttribute("text-anchor", "middle");
-      t.setAttribute("font-size", "10.5");
-      t.setAttribute("fill", "#666666");
-      t.textContent = h + "h";
-      svg.appendChild(t);
-    }
-  });
-  const axis = document.createElementNS(ns, "line");
-  axis.setAttribute("x1", padL); axis.setAttribute("y1", padT + plotH);
-  axis.setAttribute("x2", W - padR); axis.setAttribute("y2", padT + plotH);
-  axis.setAttribute("stroke", "#e2e4e8");
-  svg.appendChild(axis);
-
-  // Export a PDF via el dialogo de impresion del navegador (guarda como PDF)
-  document.getElementById('btn-pdf').addEventListener('click', () => window.print());
-  document.getElementById('btn-print-alt').addEventListener('click', () => window.print());
+  } catch (e) {
+    console.warn("No se pudo cargar el mapa:", e);
+    document.getElementById("mapa").style.display = "none";
+  }
+})();
 </script>
 
 </body>
