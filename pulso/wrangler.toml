@@ -2,7 +2,7 @@
 # Worker aparte del público (planoexactocr) y del municipal (muni): solo archivos
 # estáticos por ahora, sin API ni base de datos — el video se procesa aparte (GPU)
 # y el reporte ya armado (este index.html) se sube aquí.
-name = "planoexacto-pulso"
+name = "pulso"
 compatibility_date = "2026-10-01"
 
 # Subdominio propio bajo la misma zona planoexactocr.com.
