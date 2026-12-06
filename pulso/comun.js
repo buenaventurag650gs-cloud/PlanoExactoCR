@@ -213,34 +213,34 @@ function pulsoExportarExcel(puntoJson) {
   XLSX.writeFile(wb, nombreArchivo);
 }
 
-/* ---------- Mapa real de dinámica de flujos (Overpass + Leaflet) ----------
+/* ---------- Diagrama isométrico sobre geometría real (Overpass, SVG) ----------
    Esto solo funciona en el sitio publicado: es el navegador de quien visita
    la página el que le pide los datos a Overpass, no este servidor — por eso
    en el chequeo con el emulador de artefactos esta parte no carga (su propio
-   sandbox de red no deja salir a overpass-api.de), pero en producción sí. */
+   sandbox de red/CSP no deja salir a overpass-api.de), pero en producción sí.
 
-function pulsoDistanciaMetros(lat1, lon1, lat2, lon2) {
-  const R = 6371000, toRad = Math.PI / 180;
-  const dLat = (lat2 - lat1) * toRad, dLon = (lon2 - lon1) * toRad;
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
+   Trae edificios y calles reales alrededor del punto y los dibuja en el mismo
+   estilo isométrico del diagrama esquemático (pulsoDibujarFlujo), con la
+   dinámica de flujos encima: grosor de línea = volumen, flechas = sentido,
+   marcador rojo = conflicto peatón-vehículo en su posición real a lo largo
+   de la vía. Si Overpass no responde, quien llama cae al diagrama esquemático. */
 
-// Busca, vía Overpass, la vía (calle) más cercana al punto, y guarda el resultado
-// en localStorage (30 días) para no golpear Overpass en cada visita.
-async function pulsoObtenerGeometriaVia(lat, lng, idPunto) {
-  const cacheKey = `pulso_via_${idPunto}`;
+// Trae, en una sola consulta a Overpass, los edificios y las calles alrededor
+// del punto (radio en metros). Se guarda en localStorage (30 días) para no
+// repetir la consulta en cada visita del mismo navegador.
+async function pulsoObtenerContextoVial(lat, lng, idPunto, radio) {
+  const cacheKey = `pulso_ctx_${idPunto}`;
   const cacheMaxMs = 30 * 86400000;
   try {
     const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
-    if (cached && Date.now() - cached.ts < cacheMaxMs && Array.isArray(cached.geom) && cached.geom.length > 1) {
-      return cached.geom;
+    if (cached && Date.now() - cached.ts < cacheMaxMs && cached.radio === radio && cached.datos) {
+      return cached.datos;
     }
   } catch (e) { /* sin cache utilizable, seguimos */ }
 
-  const query = `[out:json][timeout:15];way(around:60,${lat},${lng})[highway][highway!~"^(footway|path|steps|pedestrian|cycleway|service|track)$"];out geom;`;
+  const query = `[out:json][timeout:20];(way(around:${radio},${lat},${lng})[building];way(around:${radio},${lat},${lng})[highway][highway!~"^(footway|path|steps|pedestrian|cycleway|service|track)$"];);out geom;`;
   const ctrl = new AbortController();
-  const timeoutId = setTimeout(() => ctrl.abort(), 12000);
+  const timeoutId = setTimeout(() => ctrl.abort(), 15000);
   let data;
   try {
     const resp = await fetch("https://overpass-api.de/api/interpreter", {
@@ -255,9 +255,27 @@ async function pulsoObtenerGeometriaVia(lat, lng, idPunto) {
     clearTimeout(timeoutId);
   }
 
-  const ways = (data.elements || []).filter((el) => el.type === "way" && el.geometry && el.geometry.length > 1);
-  if (ways.length === 0) throw new Error("Overpass no devolvió vías cercanas");
+  function alturaDe(tags) {
+    if (tags && tags.height) { const h = parseFloat(tags.height); if (!isNaN(h)) return h; }
+    if (tags && tags["building:levels"]) { const n = parseFloat(tags["building:levels"]); if (!isNaN(n)) return n * 3; }
+    return 6; // supuesto: ~2 niveles cuando OSM no trae altura ni niveles
+  }
+  const elementos = data.elements || [];
+  const edificios = elementos
+    .filter((el) => el.type === "way" && el.tags && el.tags.building && el.geometry && el.geometry.length > 2)
+    .map((el) => ({ anillo: el.geometry.map((p) => [p.lat, p.lon]), altura: alturaDe(el.tags) }));
+  const vias = elementos
+    .filter((el) => el.type === "way" && el.tags && el.tags.highway && el.geometry && el.geometry.length > 1)
+    .map((el) => ({ tipo: el.tags.highway, puntos: el.geometry.map((p) => [p.lat, p.lon]) }));
 
+  if (vias.length === 0) throw new Error("Overpass no devolvió vías cercanas");
+
+  const datos = { edificios, vias };
+  try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), radio, datos })); } catch (e) { /* localStorage lleno o deshabilitado: seguimos sin cache */ }
+  return datos;
+}
+
+function pulsoViaMasCercana(vias, lat, lng) {
   function distPuntoASegmento(px, py, ax, ay, bx, by) {
     const dx = bx - ax, dy = by - ay;
     const len2 = dx * dx + dy * dy;
@@ -266,104 +284,225 @@ async function pulsoObtenerGeometriaVia(lat, lng, idPunto) {
     return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
   }
   let mejor = null, mejorDist = Infinity;
-  for (const w of ways) {
-    for (let i = 0; i < w.geometry.length - 1; i++) {
-      const a = w.geometry[i], b = w.geometry[i + 1];
-      const d = distPuntoASegmento(lat, lng, a.lat, a.lon, b.lat, b.lon);
-      if (d < mejorDist) { mejorDist = d; mejor = w; }
+  for (const via of vias) {
+    for (let i = 0; i < via.puntos.length - 1; i++) {
+      const a = via.puntos[i], b = via.puntos[i + 1];
+      const d = distPuntoASegmento(lat, lng, a[0], a[1], b[0], b[1]);
+      if (d < mejorDist) { mejorDist = d; mejor = via; }
     }
   }
-  const geom = mejor.geometry.map((p) => [p.lat, p.lon]);
-  try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), geom })); } catch (e) { /* localStorage lleno o deshabilitado: seguimos sin cache */ }
-  return geom;
+  return mejor;
 }
 
-function pulsoOffsetPerpendicular(p1, p2, metros) {
-  const dLat = p2[0] - p1[0], dLng = p2[1] - p1[1];
-  const norm = Math.hypot(dLat, dLng) || 1e-9;
-  const nx = -dLng / norm, ny = dLat / norm;
-  const mLat = metros / 111320;
-  const mLng = metros / (111320 * Math.cos((p1[0] * Math.PI) / 180) || 1);
-  return [nx * mLat, ny * mLng];
+function pulsoAnchoVia(tipo) {
+  if (["motorway", "trunk", "primary"].includes(tipo)) return 9;
+  if (["secondary", "tertiary"].includes(tipo)) return 7;
+  if (tipo === "residential" || tipo === "unclassified") return 6;
+  return 5;
 }
 
-// Dibuja, sobre un mapa Leaflet ya creado en contenedorEl, el trazado real de la vía
-// con la dinámica de flujos encima (grosor = volumen, flechas = sentido, marcador rojo
-// = conflicto peatón-vehículo en su posición real a lo largo de la vía).
-async function pulsoDibujarMapaFlujo(contenedorEl, lat, lng, flujo, conflicto, duracionS, idPunto) {
-  const geomBase = await pulsoObtenerGeometriaVia(lat, lng, idPunto); // puede lanzar — lo maneja quien llama
-
-  const mapa = L.map(contenedorEl, { zoomControl: true, scrollWheelZoom: false });
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(mapa);
-
+// Punto en metros locales (este, norte) a una proporción 0..1 a lo largo de una
+// polilínea ya proyectada a metros, más el ángulo de avance en ese punto.
+function pulsoPosEnPolilinea(puntosM, prop) {
   const acumulado = [0];
-  for (let i = 1; i < geomBase.length; i++) {
-    acumulado.push(acumulado[i - 1] + pulsoDistanciaMetros(geomBase[i - 1][0], geomBase[i - 1][1], geomBase[i][0], geomBase[i][1]));
+  for (let i = 1; i < puntosM.length; i++) {
+    acumulado.push(acumulado[i - 1] + Math.hypot(puntosM[i][0] - puntosM[i - 1][0], puntosM[i][1] - puntosM[i - 1][1]));
   }
-  const largoTotal = acumulado[acumulado.length - 1] || 1;
-
-  const maxVeh = Math.max(flujo.A_B.vehiculos, flujo.B_A.vehiculos) || 1;
-  const pesoAB = 3 + (flujo.A_B.vehiculos / maxVeh) * 6;
-  const pesoBA = 3 + (flujo.B_A.vehiculos / maxVeh) * 6;
-
-  function offsetLinea(signo) {
-    return geomBase.map((p, i) => {
-      const prev = geomBase[Math.max(0, i - 1)], next = geomBase[Math.min(geomBase.length - 1, i + 1)];
-      const [oLat, oLng] = pulsoOffsetPerpendicular(prev, next, 2.5 * signo);
-      return [p[0] + oLat, p[1] + oLng];
-    });
-  }
-  const lineaAB = offsetLinea(1);
-  const lineaBA = offsetLinea(-1);
-
-  L.polyline(lineaAB, { color: "#257de0", weight: pesoAB, opacity: 0.9 }).addTo(mapa)
-    .bindTooltip(`A → B · ${pulsoFmtNum(flujo.A_B.vehiculos)} veh. · ${flujo.A_B.velocidad_kmh} km/h`, { sticky: true });
-  L.polyline(lineaBA, { color: "#f47230", weight: pesoBA, opacity: 0.9 }).addTo(mapa)
-    .bindTooltip(`B → A · ${pulsoFmtNum(flujo.B_A.vehiculos)} veh. · ${flujo.B_A.velocidad_kmh} km/h`, { sticky: true });
-
-  function puntoEnProporcion(linea, prop) {
-    const objetivo = Math.max(0, Math.min(1, prop)) * largoTotal;
-    for (let i = 1; i < acumulado.length; i++) {
-      if (acumulado[i] >= objetivo) {
-        const t = (objetivo - acumulado[i - 1]) / ((acumulado[i] - acumulado[i - 1]) || 1);
-        return {
-          lat: linea[i - 1][0] + t * (linea[i][0] - linea[i - 1][0]),
-          lng: linea[i - 1][1] + t * (linea[i][1] - linea[i - 1][1]),
-          brg: (Math.atan2(linea[i][1] - linea[i - 1][1], linea[i][0] - linea[i - 1][0]) * 180) / Math.PI,
-        };
-      }
+  const total = acumulado[acumulado.length - 1] || 1;
+  const objetivo = Math.max(0, Math.min(1, prop)) * total;
+  for (let i = 1; i < acumulado.length; i++) {
+    if (acumulado[i] >= objetivo) {
+      const t = (objetivo - acumulado[i - 1]) / ((acumulado[i] - acumulado[i - 1]) || 1);
+      return {
+        x: puntosM[i - 1][0] + t * (puntosM[i][0] - puntosM[i - 1][0]),
+        y: puntosM[i - 1][1] + t * (puntosM[i][1] - puntosM[i - 1][1]),
+        ang: Math.atan2(puntosM[i][1] - puntosM[i - 1][1], puntosM[i][0] - puntosM[i - 1][0]),
+      };
     }
-    const ult = linea[linea.length - 1];
-    return { lat: ult[0], lng: ult[1], brg: 0 };
   }
-  function flechaIcon(color, rotDeg) {
-    return L.divIcon({
-      className: "",
-      html: `<div style="transform:rotate(${rotDeg}deg);width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:11px solid ${color};filter:drop-shadow(0 0 1px white)"></div>`,
-      iconSize: [11, 12],
-      iconAnchor: [5, 6],
+  const ult = puntosM[puntosM.length - 1];
+  return { x: ult[0], y: ult[1], ang: 0 };
+}
+
+function pulsoOffsetMetros(puntosM, metros) {
+  return puntosM.map((p, i) => {
+    const a = puntosM[Math.max(0, i - 1)], b = puntosM[Math.min(puntosM.length - 1, i + 1)];
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const len = Math.hypot(dx, dy) || 1e-9;
+    return [p[0] + (-dy / len) * metros, p[1] + (dx / len) * metros];
+  });
+}
+
+// Dibuja edificios y calles reales (en metros locales respecto al punto medido)
+// en proyección isométrica, con la dinámica de flujos encima, recortado a un
+// círculo (como una "viñeta" de contexto). svg ya debe tener su viewBox puesto.
+function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, duracionS, origen) {
+  const ns = "http://www.w3.org/2000/svg";
+  svg.innerHTML = "";
+  const W = svg.viewBox.baseVal.width || 800, H = svg.viewBox.baseVal.height || 480;
+
+  function aMetros([lat, lon]) {
+    const toRad = Math.PI / 180, R = 6371000;
+    return [(lon - origen.lng) * toRad * R * Math.cos(origen.lat * toRad), (lat - origen.lat) * toRad * R];
+  }
+  const edificiosM = ctx.edificios.map((e) => ({ anillo: e.anillo.map(aMetros), altura: e.altura }));
+  const viasM = ctx.vias.map((v) => ({ ...v, puntos: v.puntos.map(aMetros) }));
+  const viaPrincipalM = viaPrincipal.puntos.map(aMetros);
+
+  const todos = [...edificiosM.flatMap((e) => e.anillo), ...viasM.flatMap((v) => v.puntos)];
+  const radioM = Math.max(Math.max(...todos.map((p) => Math.abs(p[0]))), Math.max(...todos.map((p) => Math.abs(p[1]))), 15);
+  const SCALE = (Math.min(W, H) * 0.42) / radioM;
+  const ORIGIN_X = W / 2, ORIGIN_Y = H * 0.58;
+
+  function iso(x, y, z) {
+    return [ORIGIN_X + (x - y) * Math.cos(Math.PI / 6) * SCALE, ORIGIN_Y + (x + y) * Math.sin(Math.PI / 6) * SCALE - (z || 0) * SCALE];
+  }
+  function shade(hex, factor) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = Math.max(0, Math.min(255, Math.round(((n >> 16) & 255) * factor)));
+    const g = Math.max(0, Math.min(255, Math.round(((n >> 8) & 255) * factor)));
+    const b = Math.max(0, Math.min(255, Math.round((n & 255) * factor)));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  // Recorte circular (como una viñeta de contexto, no todo el mapa de la ciudad).
+  const clipId = "pulso-clip-" + Math.random().toString(36).slice(2, 8);
+  const defs = document.createElementNS(ns, "defs");
+  const clip = document.createElementNS(ns, "clipPath");
+  clip.setAttribute("id", clipId);
+  const circ = document.createElementNS(ns, "circle");
+  const centroClipY = H * 0.46, radioPx = Math.min(W, H) * 0.46;
+  circ.setAttribute("cx", ORIGIN_X); circ.setAttribute("cy", centroClipY); circ.setAttribute("r", radioPx);
+  clip.appendChild(circ);
+  defs.appendChild(clip);
+  svg.appendChild(defs);
+
+  const grupo = document.createElementNS(ns, "g");
+  grupo.setAttribute("clip-path", `url(#${clipId})`);
+  svg.appendChild(grupo);
+
+  function poly(points, fill, extra) {
+    const p = document.createElementNS(ns, "polygon");
+    p.setAttribute("points", points.map((pt) => iso(pt[0], pt[1], pt[2]).join(",")).join(" "));
+    p.setAttribute("fill", fill);
+    if (extra) Object.entries(extra).forEach(([k, v]) => p.setAttribute(k, v));
+    grupo.appendChild(p);
+  }
+  function linea(puntos, color, grosorPx, z) {
+    const l = document.createElementNS(ns, "polyline");
+    l.setAttribute("points", puntos.map((p) => iso(p[0], p[1], z).join(",")).join(" "));
+    l.setAttribute("fill", "none"); l.setAttribute("stroke", color); l.setAttribute("stroke-width", grosorPx);
+    l.setAttribute("stroke-linecap", "round"); l.setAttribute("stroke-linejoin", "round"); l.setAttribute("opacity", "0.92");
+    grupo.appendChild(l);
+  }
+  function flecha(x, y, z, ang, color) {
+    const p1 = iso(x, y, z);
+    const p2 = iso(x + Math.cos(ang) * 0.6, y + Math.sin(ang) * 0.6, z);
+    const sAng = Math.atan2(p2[1] - p1[1], p2[0] - p1[0]);
+    const largo = 9, spread = 2.6;
+    const tip = [p1[0] + Math.cos(sAng) * largo, p1[1] + Math.sin(sAng) * largo];
+    const b1 = [p1[0] + Math.cos(sAng + spread) * 5.5, p1[1] + Math.sin(sAng + spread) * 5.5];
+    const b2 = [p1[0] + Math.cos(sAng - spread) * 5.5, p1[1] + Math.sin(sAng - spread) * 5.5];
+    const tri = document.createElementNS(ns, "polygon");
+    tri.setAttribute("points", `${tip.join(",")} ${b1.join(",")} ${b2.join(",")}`);
+    tri.setAttribute("fill", color); tri.setAttribute("stroke", "white"); tri.setAttribute("stroke-width", "1");
+    grupo.appendChild(tri);
+  }
+  function cinta(puntosM, anchoM, color) {
+    const izq = pulsoOffsetMetros(puntosM, anchoM / 2), der = pulsoOffsetMetros(puntosM, -anchoM / 2);
+    poly([...izq, ...der.slice().reverse()].map((p) => [p[0], p[1], 0.03]), color);
+  }
+
+  // fondo
+  poly([[-radioM * 1.5, -radioM * 1.5, 0], [radioM * 1.5, -radioM * 1.5, 0], [radioM * 1.5, radioM * 1.5, 0], [-radioM * 1.5, radioM * 1.5, 0]], "#fbfbfc");
+
+  // calles (la principal también, como pavimento base; la dinámica de flujos va encima)
+  viasM.forEach((v) => cinta(v.puntos, pulsoAnchoVia(v.tipo), "#d8dde3"));
+
+  // edificios extruidos, ordenados de más lejos a más cerca de la cámara
+  edificiosM
+    .map((e) => ({ ...e, prof: e.anillo.reduce((a, p) => a + p[0] + p[1], 0) / e.anillo.length }))
+    .sort((a, b) => a.prof - b.prof)
+    .forEach(({ anillo, altura }) => {
+      for (let i = 0; i < anillo.length - 1; i++) {
+        const a = anillo[i], b = anillo[i + 1];
+        const normalDot = -(b[1] - a[1]) + (b[0] - a[0]);
+        poly([[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], altura], [a[0], a[1], altura]], shade("#e8eaed", normalDot >= 0 ? 0.68 : 0.84));
+      }
+      poly(anillo.map((p) => [p[0], p[1], altura]), "#eef0f3", { stroke: "#c3c9d1", "stroke-width": "0.6" });
     });
-  }
+
+  // dinámica de flujos sobre la vía principal real
+  const maxVeh = Math.max(flujo.A_B.vehiculos, flujo.B_A.vehiculos) || 1;
+  const anchoBase = pulsoAnchoVia(viaPrincipal.tipo);
+  const grosorAB = (1.1 + (flujo.A_B.vehiculos / maxVeh) * 1.6) * SCALE;
+  const grosorBA = (1.1 + (flujo.B_A.vehiculos / maxVeh) * 1.6) * SCALE;
+  const lineaAB = pulsoOffsetMetros(viaPrincipalM, anchoBase * 0.2);
+  const lineaBA = pulsoOffsetMetros(viaPrincipalM, -anchoBase * 0.2);
+  linea(lineaAB, "#257de0", grosorAB, 0.08);
+  linea(lineaBA, "#f47230", grosorBA, 0.08);
   [0.2, 0.5, 0.8].forEach((prop) => {
-    const pAB = puntoEnProporcion(lineaAB, prop);
-    L.marker([pAB.lat, pAB.lng], { icon: flechaIcon("#257de0", pAB.brg), interactive: false }).addTo(mapa);
-    const pBA = puntoEnProporcion(lineaBA, 1 - prop);
-    L.marker([pBA.lat, pBA.lng], { icon: flechaIcon("#f47230", pBA.brg + 180), interactive: false }).addTo(mapa);
+    const pAB = pulsoPosEnPolilinea(lineaAB, prop);
+    flecha(pAB.x, pAB.y, 0.1, pAB.ang, "#257de0");
+    const pBA = pulsoPosEnPolilinea(lineaBA, 1 - prop);
+    flecha(pBA.x, pBA.y, 0.1, pBA.ang + Math.PI, "#f47230");
   });
 
   if (conflicto) {
-    const propConf = conflicto.t_prop_s / duracionS;
-    const pConf = puntoEnProporcion(geomBase, propConf);
-    L.marker([pConf.lat, pConf.lng], {
-      icon: L.divIcon({
-        className: "",
-        html: `<div style="background:#ec4647;color:white;border:2px solid white;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,.3)">!</div>`,
-        iconSize: [22, 22],
-        iconAnchor: [11, 11],
-      }),
-    }).addTo(mapa).bindTooltip("Conflicto peatón–vehículo");
+    const c = pulsoPosEnPolilinea(viaPrincipalM, conflicto.t_prop_s / duracionS);
+    const [gx, gy] = iso(c.x, c.y, 0.15);
+    const topeY = gy - 46, r = 11;
+    const pole = document.createElementNS(ns, "line");
+    pole.setAttribute("x1", gx); pole.setAttribute("y1", gy); pole.setAttribute("x2", gx); pole.setAttribute("y2", topeY);
+    pole.setAttribute("stroke", "#ec4647"); pole.setAttribute("stroke-width", "2.5");
+    grupo.appendChild(pole);
+    const head = document.createElementNS(ns, "circle");
+    head.setAttribute("cx", gx); head.setAttribute("cy", topeY - r * 0.7); head.setAttribute("r", r);
+    head.setAttribute("fill", "#ec4647"); head.setAttribute("stroke", "white"); head.setAttribute("stroke-width", "2.5");
+    grupo.appendChild(head);
+    const excl = document.createElementNS(ns, "text");
+    excl.setAttribute("x", gx); excl.setAttribute("y", topeY - r * 0.7 + 4.5);
+    excl.setAttribute("text-anchor", "middle"); excl.setAttribute("font-size", "12"); excl.setAttribute("font-weight", "800"); excl.setAttribute("fill", "white");
+    excl.textContent = "!";
+    grupo.appendChild(excl);
   }
 
-  mapa.fitBounds(L.latLngBounds(geomBase), { padding: [18, 18] });
-  return mapa;
+  // Etiquetas fijas (fuera del recorte circular, en coordenadas de pantalla).
+  const tAB = document.createElementNS(ns, "text");
+  tAB.setAttribute("x", 16); tAB.setAttribute("y", 24); tAB.setAttribute("font-size", "13.5"); tAB.setAttribute("font-weight", "700"); tAB.setAttribute("fill", "#1757ac");
+  tAB.textContent = `A → B  ·  ${pulsoFmtNum(flujo.A_B.vehiculos)} vehículos  ·  ${flujo.A_B.velocidad_kmh} km/h promedio`;
+  svg.appendChild(tAB);
+  const tBA = document.createElementNS(ns, "text");
+  tBA.setAttribute("x", 16); tBA.setAttribute("y", 46); tBA.setAttribute("font-size", "13.5"); tBA.setAttribute("font-weight", "700"); tBA.setAttribute("fill", "#b2480f");
+  tBA.textContent = `B → A  ·  ${pulsoFmtNum(flujo.B_A.vehiculos)} vehículos  ·  ${flujo.B_A.velocidad_kmh} km/h promedio`;
+  svg.appendChild(tBA);
+
+  // Brújula: dirección del norte geográfico tal como cae en esta proyección —
+  // la orientación real A/B vs. norte es provisional (ver nota en el reporte).
+  const base = iso(0, 0, 0), puntaN = iso(0, 6, 0);
+  const dx = puntaN[0] - base[0], dy = puntaN[1] - base[1], len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len, uy = dy / len, cx = W - 34, cy = 34, largoN = 20;
+  const tip = [cx + ux * largoN, cy + uy * largoN];
+  const nLinea = document.createElementNS(ns, "line");
+  nLinea.setAttribute("x1", cx); nLinea.setAttribute("y1", cy); nLinea.setAttribute("x2", tip[0]); nLinea.setAttribute("y2", tip[1]);
+  nLinea.setAttribute("stroke", "#7a8591"); nLinea.setAttribute("stroke-width", "2");
+  svg.appendChild(nLinea);
+  const nPunto = document.createElementNS(ns, "circle");
+  nPunto.setAttribute("cx", cx); nPunto.setAttribute("cy", cy); nPunto.setAttribute("r", "3"); nPunto.setAttribute("fill", "#7a8591");
+  svg.appendChild(nPunto);
+  const nTexto = document.createElementNS(ns, "text");
+  nTexto.setAttribute("x", tip[0] + (ux >= 0 ? 7 : -7)); nTexto.setAttribute("y", tip[1] + (uy >= 0 ? 11 : -4));
+  nTexto.setAttribute("font-size", "11"); nTexto.setAttribute("font-weight", "700"); nTexto.setAttribute("fill", "#7a8591");
+  nTexto.setAttribute("text-anchor", ux >= 0 ? "start" : "end");
+  nTexto.textContent = "N";
+  svg.appendChild(nTexto);
+}
+
+// Punto de entrada: trae el contexto real por Overpass y dibuja el isométrico.
+async function pulsoDibujarFlujoIsometricoReal(svg, lat, lng, flujo, conflicto, duracionS, idPunto) {
+  const radio = 70; // metros de contexto alrededor del punto
+  const ctx = await pulsoObtenerContextoVial(lat, lng, idPunto, radio); // puede lanzar — lo maneja quien llama
+  const viaPrincipal = pulsoViaMasCercana(ctx.vias, lat, lng);
+  if (!viaPrincipal) throw new Error("No se identificó una vía principal cerca del punto");
+  pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, duracionS, { lat, lng });
 }

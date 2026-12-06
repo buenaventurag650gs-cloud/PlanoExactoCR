@@ -31,24 +31,32 @@ array `mediciones` de su archivo; (2) si es un punto nuevo, crear su archivo en
   horas ya están medidas) y supuestos. Exporta a PDF (diálogo de impresión, con el mapa
   y los diagramas incluidos) y a Excel (`vendor/xlsx.full.min.js`, SheetJS vendorizado,
   Apache-2.0 — sin backend ni llamada externa).
-- `comun.js` — funciones compartidas por ambas páginas: diagrama esquemático (SVG),
-  mapa real de dinámica de flujos, estado de cobertura horaria, export a Excel.
+- `comun.js` — funciones compartidas por ambas páginas: diagrama isométrico sobre
+  geometría real, diagrama esquemático (respaldo), estado de cobertura horaria,
+  export a Excel.
 - `estilos.css` — estilos compartidos.
 
-### Mapa real de dinámica de flujos
+### Diagrama isométrico de dinámica de flujos (geometría real)
 
 `reporte.html` le pide a **Overpass API** (directo desde el navegador de quien visita
-la página — no desde este servidor, que no tiene esa salida de red) la vía más cercana
-a las coordenadas del punto, y dibuja encima el sentido A→B/B→A (grosor = volumen,
-flechas = sentido, velocidad promedio) y el conflicto peatón-vehículo en su posición
-real a lo largo de la vía. El resultado se guarda en `localStorage` del visitante por
-30 días para no repetir la consulta en cada visita.
+la página — no desde este servidor, que no tiene esa salida de red) los edificios y
+calles reales alrededor del punto (radio ~70 m), y dibuja — en el mismo estilo
+isométrico que ya usaba el diagrama esquemático, con SVG nativo, sin librerías de
+mapas — los edificios extruidos (altura real si OSM la trae, si no un supuesto de
+~2 niveles), las calles, y encima la dinámica de flujos medida: sentido A→B/B→A
+(grosor = volumen, flechas = sentido), el conflicto peatón-vehículo en su posición
+real a lo largo de la vía, y una brújula que marca el norte geográfico tal como cae
+en esa proyección. Todo recortado a una viñeta circular. El resultado crudo de
+Overpass se guarda en `localStorage` del visitante por 30 días para no repetir la
+consulta en cada visita.
 
-Si Overpass no responde (lento, sin vía mapeada a &lt;60m, etc.), el reporte cae
-automáticamente al diagrama esquemático (vía genérica) como respaldo — nunca se cae
-la página entera por esto. La correspondencia A/B ↔ extremos reales de la vía es
-todavía provisional (se toma la vía más cercana, sin confirmar con nombre de calle o
-foto satelital).
+Si Overpass no responde (lento, sin vía mapeada cerca, zona sin edificios digitalizados
+en OSM, etc.), el reporte cae automáticamente al diagrama esquemático (vía genérica)
+como respaldo — nunca se cae la página entera por esto. Dos cosas siguen siendo
+provisionales: la correspondencia A/B ↔ extremos reales de la vía (se toma la vía más
+cercana a las coordenadas medidas, sin confirmar con nombre de calle o foto satelital),
+y la orientación del video del dron respecto al norte que marca la brújula del diagrama
+(no hay todavía una referencia en terreno que la confirme).
 
 ## Qué falta (siguientes fases)
 

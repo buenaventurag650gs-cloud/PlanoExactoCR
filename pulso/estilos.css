@@ -97,13 +97,6 @@ h1 {
 }
 .meta-row span:first-child { color: var(--text-secondary); }
 .meta-row span:last-child { font-weight: 600; text-align: right; }
-.mapa-flujo {
-  height: 340px;
-  width: 100%;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-}
 #map, .mini-map {
   height: 190px;
   border-radius: 10px;
@@ -264,7 +257,7 @@ footer {
   a[href]:after { content: ""; }
   /* Controles de Leaflet (zoom, atribución) no aportan en papel */
   .leaflet-control-container { display: none; }
-  .mapa-flujo, .mini-map, #map { break-inside: avoid; }
+  .mini-map, #map { break-inside: avoid; }
   /* El diagrama esquemático está colapsado en pantalla; en el PDF sí se incluye */
   details { break-inside: avoid; }
   details summary { display: none; }

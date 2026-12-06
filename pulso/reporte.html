@@ -125,8 +125,8 @@
     <div class="card">
       <h2>Dinámica de flujos y conflictos <span class="tag" id="tag-flujo">cargando mapa…</span></h2>
       <div id="mapa-flujo-wrap">
-        <div id="mapa-flujo" class="mapa-flujo"></div>
-        <div class="map-caption" id="mapa-flujo-caption">Trazando la vía real a partir de OpenStreetMap…</div>
+        <div class="curve-wrap"><svg class="curve-svg" width="800" height="480" viewBox="0 0 800 480" id="flujo-iso-svg"></svg></div>
+        <div class="map-caption" id="mapa-flujo-caption">Trazando edificios y calles reales a partir de OpenStreetMap…</div>
       </div>
       <div class="legend" style="margin-top:14px">
         <div class="legend-item"><span class="legend-dot" style="background:var(--series-blue)"></span>Sentido A→B (${pulsoFmtNum(m.flujo.A_B.vehiculos)} veh., ${m.flujo.A_B.velocidad_kmh} km/h prom.)</div>
@@ -141,7 +141,7 @@
       ${m.flujo.nota ? `<div class="headline-sub" style="margin-top:14px">${m.flujo.nota}</div>` : ""}
       ${m.conflicto ? `<div class="headline-sub" style="margin-top:10px"><b>Conflicto identificado:</b> ${m.conflicto.descripcion}</div>` : ""}
       <div class="headline-sub" style="margin-top:10px;color:#9a4b00">
-        La correspondencia entre A/B y los extremos reales de la vía es provisional (se toma la vía más cercana a las coordenadas medidas) hasta confirmar con el nombre de la calle o una referencia en terreno.
+        La correspondencia entre A/B y los extremos reales de la vía es provisional (se toma la vía más cercana a las coordenadas medidas) hasta confirmar con el nombre de la calle o una referencia en terreno. La flecha "N" marca el norte geográfico real según el mapa; la orientación del video del dron respecto a esa "N" todavía no está confirmada en terreno.
       </div>
 
       <details style="margin-top:16px">
@@ -204,16 +204,16 @@
     document.getElementById("mini-mapa").style.display = "none";
   }
 
-  // Mapa real de dinámica de flujos (Overpass + Leaflet). Puede tardar unos segundos
-  // o fallar (Overpass puede estar lento, o no hay vía mapeada a menos de 60m en OSM) —
-  // en ese caso dejamos el diagrama esquemático como la referencia principal.
+  // Diagrama isométrico sobre geometría real (Overpass): edificios y calles
+  // reales alrededor del punto, con la dinámica de flujos encima. Puede tardar
+  // unos segundos o fallar (Overpass lento, o sin vía mapeada cerca) — en ese
+  // caso dejamos el diagrama esquemático como referencia.
   const captionFlujo = document.getElementById("mapa-flujo-caption");
   const tagFlujo = document.getElementById("tag-flujo");
-  pulsoDibujarMapaFlujo(document.getElementById("mapa-flujo"), u.lat, u.lng, m.flujo, m.conflicto, m.duracion_s, puntoJson.id)
-    .then((mapaFlujo) => {
-      window.__pulsoMapas.push(mapaFlujo);
-      captionFlujo.textContent = "Trazado tomado de OpenStreetMap — el grosor de cada línea es proporcional al volumen de ese sentido.";
-      tagFlujo.textContent = "sobre mapa real";
+  pulsoDibujarFlujoIsometricoReal(document.getElementById("flujo-iso-svg"), u.lat, u.lng, m.flujo, m.conflicto, m.duracion_s, puntoJson.id)
+    .then(() => {
+      captionFlujo.textContent = "Edificios y calles tomados de OpenStreetMap; alturas de edificios estimadas cuando OSM no las especifica.";
+      tagFlujo.textContent = "sobre geometría real";
     })
     .catch((e) => {
       console.warn("No se pudo trazar el mapa real de flujos:", e);
