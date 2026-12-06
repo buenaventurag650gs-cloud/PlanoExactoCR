@@ -16,6 +16,19 @@
       "dia_tipo": "Fin de semana",
       "duracion_s": 601.8,
       "altura_vuelo_m": 49.8,
+      "escena": {
+        "imagen": "medios/sabana-norte-01-cuadro.jpg",
+        "ancho": 1920,
+        "alto": 1080,
+        "pie": "Cuadro del video procesado: cada caja es una detección del modelo, con su categoría, su identificador de seguimiento y su velocidad instantánea. La línea roja es la línea de conteo; el contador de arriba a la izquierda va sumando los cruces.",
+        "rumbo_arriba_deg": 90,
+        "rumbo_nota": "Este vuelo NO se grabó con el norte arriba: el norte real queda hacia el borde izquierdo del cuadro, así que lo que se ve \"hacia arriba\" apunta al este. De los próximos vuelos en adelante el norte va siempre arriba (rumbo_arriba_deg = 0).",
+        "linea_conteo_y": 0.498,
+        "extremo_A": { "x": 0.365, "y": 0.065 },
+        "extremo_B": { "x": 0.455, "y": 0.875 },
+        "flecha_A_B": { "x1": 0.388, "y1": 0.52, "x2": 0.388, "y2": 0.65 },
+        "flecha_B_A": { "x1": 0.462, "y1": 0.65, "x2": 0.462, "y2": 0.52 }
+      },
       "categorias": [
         { "nombre": "Liviano", "muestra": 219, "est_hora": 1314, "tpd": 15418, "velocidad_kmh": 47, "color": "var(--series-blue)" },
         { "nombre": "Moto",    "muestra": 22,  "est_hora": 132,  "tpd": 1549,  "velocidad_kmh": 45, "color": "var(--series-orange)" },
