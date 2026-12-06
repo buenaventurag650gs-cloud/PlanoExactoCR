@@ -407,7 +407,32 @@ function pulsoExpandirContexto(c) {
   return {
     edificios: (c.edificios || []).map((e) => ({ anillo: aLatLon(e.a), altura: e.h })),
     vias: (c.vias || []).map((v) => ({ tipo: v.t, nombre: v.n, puntos: aLatLon(v.p) })),
+    // Vía principal confirmada por quien da de alta el punto (si se usó la
+    // validación de capturar-contexto.html) y letreros direccionales — "hacia
+    // San José", "hacia Pavas" — ubicados por su rumbo real desde el origen,
+    // así que no dependen de cómo quedó orientado un vuelo en particular.
+    viaPrincipalNombre: c.via_principal || null,
+    letreros: c.letreros || [],
   };
+}
+
+// Rumbo real (grados desde el norte) de un punto visto desde el origen.
+function pulsoRumboDesdeOrigen(lat0, lng0, lat, lon) {
+  const toRad = Math.PI / 180;
+  const dEste = (lon - lng0) * Math.cos(lat0 * toRad);
+  const dNorte = lat - lat0;
+  return ((Math.atan2(dEste, dNorte) * 180) / Math.PI + 360) % 360;
+}
+
+// El letrero cuyo rumbo guardado queda más cerca del rumbo real de un extremo.
+function pulsoLetreroParaRumbo(letreros, rumboDeg) {
+  if (!letreros || !letreros.length) return null;
+  let mejor = null, mejorDif = Infinity;
+  letreros.forEach((l) => {
+    const dif = Math.abs(((l.rumbo_deg - rumboDeg + 540) % 360) - 180);
+    if (dif < mejorDif) { mejorDif = dif; mejor = l; }
+  });
+  return mejorDif <= 75 ? mejor : null; // si ningún letrero cae cerca de ese lado, no se inventa uno
 }
 
 // Devuelve los edificios y calles alrededor del punto. Primero busca el archivo
@@ -639,6 +664,7 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
   const phi = ((rumboArribaDeg || 0) * Math.PI) / 180;
   const cosP = Math.cos(phi), sinP = Math.sin(phi);
   function rotar(x, y) { return [x * cosP - y * sinP, x * sinP + y * cosP]; }
+  function invRotar(x, y) { return [x * cosP + y * sinP, -x * sinP + y * cosP]; }
 
   function aMetros([lat, lon]) {
     const toRad = Math.PI / 180, R = 6371000;
@@ -757,12 +783,90 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     const izq = pulsoOffsetMetros(puntosM, anchoM / 2), der = pulsoOffsetMetros(puntosM, -anchoM / 2);
     poly([...izq, ...der.slice().reverse()].map((p) => [p[0], p[1], 0.03]), color);
   }
+  // Línea discontinua al centro de la vía: separa visualmente los dos carriles
+  // (sentido A→B de un lado, B→A del otro) aunque uno de los dos casi no tenga
+  // tránsito — sin esto, los dos haces de flujo se leían como uno solo repartido
+  // al azar en vez de dos carriles distintos.
+  function lineaDivisoria(puntosM) {
+    linea(puntosM, "#9aa3af", Math.max(1.6, SCALE * 0.08), 0.035, 1);
+    grupo.lastChild.setAttribute("stroke-dasharray", `${(SCALE * 0.9).toFixed(1)} ${(SCALE * 0.6).toFixed(1)}`);
+  }
+  // Rótulo discreto para una calle secundaria con nombre (no la principal),
+  // puesto donde cruza la escena — como el letrero real de la esquina, para
+  // ubicarse ("¿esta calle angosta cuál es?").
+  function rotuloSecundario(pM, nombre) {
+    const [x, y] = iso(pM[0], pM[1], 0.02);
+    const fs = 10, padX = 7, padY = 4;
+    const ancho = nombre.length * fs * 0.54 + padX * 2, alto = fs + padY * 2;
+    const rx = x - ancho / 2, ry = y - alto - 12;
+    const bg = document.createElementNS(ns, "rect");
+    bg.setAttribute("x", rx); bg.setAttribute("y", ry); bg.setAttribute("width", ancho); bg.setAttribute("height", alto);
+    bg.setAttribute("rx", alto / 2); bg.setAttribute("fill", "rgba(255,255,255,0.82)");
+    bg.setAttribute("stroke", "#dfe2e7"); bg.setAttribute("stroke-width", "0.8");
+    grupo.appendChild(bg);
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("x", x); t.setAttribute("y", ry + alto - padY + 0.5);
+    t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", fs);
+    t.setAttribute("font-weight", "700"); t.setAttribute("fill", "#8b94a0");
+    t.textContent = nombre;
+    grupo.appendChild(t);
+  }
+  // Letrero direccional ("↗ hacia San José") en el extremo visible de la vía
+  // principal, apuntando hacia afuera de la escena — para ubicarse igual que
+  // con un rótulo de tránsito real, sin depender de ningún servicio en vivo
+  // (el nombre del lugar se bajó una sola vez, al capturar el punto).
+  function letreroDireccion(pM, dirM, texto) {
+    const p0 = iso(pM[0], pM[1], 0.02);
+    const pAdelante = iso(pM[0] + dirM[0] * 2, pM[1] + dirM[1] * 2, 0.02);
+    let ex = pAdelante[0] - p0[0], ey = pAdelante[1] - p0[1];
+    const len = Math.hypot(ex, ey) || 1;
+    ex /= len; ey /= len;
+    const flechas = ["→", "↘", "↓", "↙", "←", "↖", "↑", "↗"];
+    const angDeg = ((Math.atan2(ey, ex) * 180) / Math.PI + 360) % 360;
+    const icono = flechas[Math.round(angDeg / 45) % 8];
+    const texto2 = `${icono} ${texto}`;
+    const fs = 11.5, padX = 11, padY = 6.5;
+    const ancho = texto2.length * fs * 0.55 + padX * 2, alto = fs + padY * 2;
+    let cx = p0[0] + ex * (ancho / 2 + 12), cy = p0[1] + ey * (alto / 2 + 12);
+    // Que la tarjeta no quede cortada por el borde del lienzo SVG (que es un
+    // rectángulo fijo, no el círculo de la viñeta): se acomoda hacia adentro.
+    cx = Math.max(ancho / 2 + 4, Math.min(W - ancho / 2 - 4, cx));
+    cy = Math.max(alto / 2 + 4, Math.min(H - alto / 2 - 4, cy));
+    const bg = document.createElementNS(ns, "rect");
+    bg.setAttribute("x", cx - ancho / 2); bg.setAttribute("y", cy - alto / 2);
+    bg.setAttribute("width", ancho); bg.setAttribute("height", alto); bg.setAttribute("rx", alto / 2);
+    bg.setAttribute("fill", "rgba(255,255,255,0.95)"); bg.setAttribute("stroke", "#e2e4e8"); bg.setAttribute("stroke-width", "1");
+    bg.setAttribute("filter", `url(#${sombraId})`);
+    svg.appendChild(bg);
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("x", cx); t.setAttribute("y", cy + fs * 0.34);
+    t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", fs);
+    t.setAttribute("font-weight", "700"); t.setAttribute("fill", "#55606b");
+    t.textContent = texto2;
+    svg.appendChild(t);
+  }
 
   // fondo
   poly([[-radioM * 1.5, -radioM * 1.5, 0], [radioM * 1.5, -radioM * 1.5, 0], [radioM * 1.5, radioM * 1.5, 0], [-radioM * 1.5, radioM * 1.5, 0]], "#fbfbfc");
 
   // calles (la principal también, como pavimento base; la dinámica de flujos va encima)
   viasM.forEach((v) => cinta(v.puntos, pulsoAnchoVia(v.tipo), "#d8dde3"));
+
+  // Calles secundarias con nombre (no la principal): un rótulo donde cruzan la
+  // escena visible, agrupando primero los tramos que OSM parte por cruce.
+  const gruposSecundarios = {};
+  ctx.vias.forEach((v) => {
+    if (!v.nombre || v.nombre === viaPrincipal.nombre) return;
+    (gruposSecundarios[v.nombre] = gruposSecundarios[v.nombre] || []).push(v);
+  });
+  Object.entries(gruposSecundarios).forEach(([nombre, grupoVias]) => {
+    const unidos = pulsoUnirTramos(grupoVias).map(aMetros);
+    if (unidos.length < 2) return;
+    let mejor = unidos[0], mejorD = Infinity;
+    unidos.forEach((p) => { const d = Math.hypot(p[0], p[1]); if (d < mejorD) { mejorD = d; mejor = p; } });
+    if (mejorD > radioM * 0.82) return; // deja margen para que el rótulo no quede cortado por la viñeta
+    rotuloSecundario(mejor, nombre);
+  });
 
   // edificios extruidos, ordenados de más lejos a más cerca de la cámara
   edificiosM
@@ -785,20 +889,31 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
   // sólida, un haz de hebras finas (como una madeja de hilos) — el grosor y
   // la opacidad de cada hebra vienen del volumen medido, así se lee de un
   // vistazo cuál sentido concentra más viajes sin perder la textura de "flujo".
+  lineaDivisoria(viaPrincipalM);
+
   const maxVeh = Math.max(flujo.A_B.vehiculos, flujo.B_A.vehiculos) || 1;
   const anchoBase = pulsoAnchoVia(viaPrincipal.tipo);
+  // Cada haz se pone en el centro de SU carril (a un cuarto del ancho total
+  // desde el eje), no pegado a la línea divisoria — antes quedaban los dos tan
+  // cerca del centro que se leían como uno solo compartiendo carril, y la
+  // mitad de la calzada que sí les corresponde a cada sentido quedaba vacía.
   function hazDeFlujo(signo, vehiculos, color) {
     const intensidad = vehiculos / maxVeh; // 0..1
     const nHebras = 3;
-    const centro = signo * anchoBase * 0.21;
+    // Piso en píxeles además del cálculo en metros: con una vía angosta o una
+    // escena muy abierta, 0.33 del ancho puede seguir siendo un par de
+    // píxeles — muy poco para que se lean como dos carriles aparte.
+    const centro = signo * Math.max(anchoBase * 0.33, 3.6 / SCALE);
     let lineaCentral = null;
     for (let h = 0; h < nHebras; h++) {
       const t = nHebras === 1 ? 0 : (h / (nHebras - 1)) * 2 - 1; // -1..1
-      const offset = centro + signo * t * anchoBase * 0.1;
+      const offset = centro + signo * t * Math.max(anchoBase * 0.13, 1.1 / SCALE);
       const puntos = pulsoOffsetMetros(viaPrincipalM, offset);
       if (t === 0) lineaCentral = puntos;
-      const grosor = (0.5 + intensidad * 0.75) * SCALE * (1 - Math.abs(t) * 0.3);
-      const opacidad = 0.82 - Math.abs(t) * 0.22;
+      const grosor = (0.55 + intensidad * 0.7) * SCALE * (1 - Math.abs(t) * 0.25);
+      // Aun el sentido con poco tránsito mantiene un piso de opacidad: que un
+      // carril casi vacío se vea tenue está bien, que se vea inexistente no.
+      const opacidad = (0.78 - Math.abs(t) * 0.2) * (0.55 + 0.45 * Math.sqrt(Math.max(intensidad, 0.08)));
       linea(puntos, color, grosor, 0.06 + h * 0.004, opacidad);
     }
     return lineaCentral || pulsoOffsetMetros(viaPrincipalM, centro);
@@ -816,6 +931,26 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     const pBA = pulsoPosEnPolilinea(lineaBA, 1 - (prop + 0.18));
     flecha(pBA.x, pBA.y, 0.12, pBA.ang + Math.PI, "#f47230");
   });
+
+  // Letreros direccionales en los dos extremos visibles de la vía principal
+  // ("hacia San José", "hacia Pavas"): el rumbo real de cada extremo decide
+  // cuál letrero le corresponde, así que funciona sin importar cómo quedó
+  // orientado este vuelo en particular.
+  if (ctx.letreros && ctx.letreros.length && viaPrincipalM.length > 1) {
+    const extremos = [
+      { p: viaPrincipalM[0], vecino: viaPrincipalM[1] },
+      { p: viaPrincipalM[viaPrincipalM.length - 1], vecino: viaPrincipalM[viaPrincipalM.length - 2] },
+    ];
+    extremos.forEach(({ p, vecino }) => {
+      const [xReal, yReal] = invRotar(p[0], p[1]);
+      const rumboReal = ((Math.atan2(xReal, yReal) * 180) / Math.PI + 360) % 360;
+      const letrero = pulsoLetreroParaRumbo(ctx.letreros, rumboReal);
+      if (!letrero) return;
+      const dx = p[0] - vecino[0], dy = p[1] - vecino[1];
+      const len = Math.hypot(dx, dy) || 1;
+      letreroDireccion(p, [dx / len, dy / len], letrero.texto);
+    });
+  }
 
   if (conflicto) {
     const c = pulsoPosEnPolilinea(viaPrincipalM, conflicto.t_prop_s / duracionS);
@@ -953,7 +1088,15 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
 async function pulsoDibujarFlujoIsometricoReal(svg, lat, lng, flujo, conflicto, duracionS, idPunto, rumboArribaDeg, rumboAB) {
   const radio = 70; // metros de contexto alrededor del punto
   const ctx = await pulsoObtenerContextoVial(lat, lng, idPunto, radio); // puede lanzar — lo maneja quien llama
-  const elegida = pulsoViaDeLaMedicion(ctx.vias, lat, lng, rumboAB);
+
+  // Si al dar de alta el punto se confirmó cuál es la vía principal (con
+  // capturar-contexto.html), se usa esa directamente en vez de adivinarla de
+  // nuevo cada vez: es más confiable que cualquier heurística automática.
+  let elegida = null;
+  if (ctx.viaPrincipalNombre) {
+    elegida = ctx.vias.find((v) => v.nombre === ctx.viaPrincipalNombre) || null;
+  }
+  if (!elegida) elegida = pulsoViaDeLaMedicion(ctx.vias, lat, lng, rumboAB);
   if (!elegida) throw new Error("No se identificó una vía principal cerca del punto");
 
   // Se reconstruye la calle completa a partir de todos sus tramos, para que la
