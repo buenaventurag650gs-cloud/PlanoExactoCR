@@ -49,6 +49,30 @@ function pulsoCombinarMediciones(puntoJson) {
   return { categorias, tpdaTotal: categorias.reduce((a, c) => a + c.tpd, 0) };
 }
 
+// Combina el flujo A→B / B→A de todos los vuelos de un punto, para el
+// isométrico y la ficha general. Los conteos de vehículos de cada vuelo sí se
+// suman (son cruces reales, distintos entre vuelos); eso ya pondera cada
+// vuelo según cuántos vehículos aportó. La velocidad se promedia ponderando
+// por esos mismos conteos (un vuelo sin vehículos en un sentido no puede
+// opinar sobre la velocidad de ese sentido).
+function pulsoFlujoCombinado(puntoJson) {
+  const out = { A_B: { vehiculos: 0, velPeso: 0, pesoVel: 0 }, B_A: { vehiculos: 0, velPeso: 0, pesoVel: 0 } };
+  puntoJson.mediciones.forEach((m) => {
+    ["A_B", "B_A"].forEach((dir) => {
+      const f = m.flujo[dir];
+      out[dir].vehiculos += f.vehiculos;
+      if (f.vehiculos > 0) { out[dir].velPeso += f.velocidad_kmh * f.vehiculos; out[dir].pesoVel += f.vehiculos; }
+    });
+  });
+  const total = out.A_B.vehiculos + out.B_A.vehiculos || 1;
+  ["A_B", "B_A"].forEach((dir) => {
+    out[dir].pct = Math.round((out[dir].vehiculos / total) * 1000) / 10;
+    out[dir].velocidad_kmh = out[dir].pesoVel ? Math.round((out[dir].velPeso / out[dir].pesoVel) * 10) / 10 : 0;
+    delete out[dir].velPeso; delete out[dir].pesoVel;
+  });
+  return out;
+}
+
 function pulsoHorasCubiertas(puntoJson) {
   const horas = new Set(puntoJson.mediciones.map((m) => m.hora_muestra));
   return horas.size;
