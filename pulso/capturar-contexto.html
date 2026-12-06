@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PULSO — Capturar contexto de un punto</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+  .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 18px 0 20px; }
+  .campo label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6b7280; margin-bottom: 6px; }
+  .campo input { width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; font-size: 15px;
+                 border: 1px solid #d9dde3; border-radius: 10px; background: #fff; color: #1d1d1f; }
+  .campo input:focus { outline: none; border-color: #257de0; box-shadow: 0 0 0 3px rgba(37,125,224,.14); }
+  .campo .pista { font-size: 11.5px; color: #8b94a0; margin-top: 5px; }
+  .acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .estado { margin-top: 18px; font-size: 14px; }
+  .estado.error { color: #b3261e; }
+  .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+  .dato { background: #f6f7f9; border: 1px solid #eceef1; border-radius: 12px; padding: 12px 14px; }
+  .dato .n { font-size: 24px; font-weight: 800; color: #257de0; line-height: 1.1; }
+  .dato .et { font-size: 11.5px; color: #6b7280; margin-top: 3px; }
+  .vista { margin-top: 20px; }
+  .vista svg { width: 100%; height: auto; background: #fbfbfc; border: 1px solid #eceef1; border-radius: 14px; }
+  pre.salida { background: #1d1f23; color: #e6e8eb; padding: 14px; border-radius: 12px; font-size: 11.5px;
+               max-height: 220px; overflow: auto; margin-top: 16px; white-space: pre-wrap; word-break: break-all; }
+  ol.pasos { line-height: 1.75; padding-left: 20px; }
+  ol.pasos code { background: #f1f3f5; padding: 1.5px 6px; border-radius: 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <div class="brand">PLANOEXACTO · PULSO</div>
+    <h1 style="margin-top:4px">Capturar contexto de un punto</h1>
+    <p class="headline-sub">
+      Baja de OpenStreetMap los edificios y calles alrededor de un punto de medición y arma el archivo
+      que el reporte usa para dibujar el isométrico. Se hace <strong>una sola vez por punto</strong>, al darlo de alta:
+      a partir de ahí el reporte ya no le pide nada a ningún servidor externo, así que el diagrama carga
+      siempre, igual en pantalla que en el PDF.
+    </p>
+
+    <div class="campos">
+      <div class="campo">
+        <label for="id">ID del punto</label>
+        <input id="id" placeholder="sabana-norte-01">
+        <div class="pista">El mismo de <code>datos/puntos/&lt;id&gt;.json</code></div>
+      </div>
+      <div class="campo">
+        <label for="lat">Latitud</label>
+        <input id="lat" placeholder="9.942729">
+      </div>
+      <div class="campo">
+        <label for="lng">Longitud</label>
+        <input id="lng" placeholder="-84.114356">
+      </div>
+      <div class="campo">
+        <label for="radio">Radio (m)</label>
+        <input id="radio" value="110">
+        <div class="pista">El diagrama muestra ~70 m; 110 da margen</div>
+      </div>
+    </div>
+
+    <div class="acciones">
+      <button class="btn primary" id="btn-bajar">Bajar de OpenStreetMap</button>
+      <button class="btn" id="btn-descargar" disabled>Descargar JSON</button>
+      <button class="btn" id="btn-copiar" disabled>Copiar al portapapeles</button>
+    </div>
+
+    <div class="estado" id="estado"></div>
+    <div class="resumen" id="resumen" style="display:none"></div>
+    <div class="vista" id="vista"></div>
+    <pre class="salida" id="salida" style="display:none"></pre>
+  </div>
+
+  <div class="card">
+    <h2>Qué hacer con el archivo</h2>
+    <ol class="pasos">
+      <li>Poner el archivo descargado en <code>pulso/datos/contexto/&lt;id&gt;.json</code> del repo.</li>
+      <li>Hacer commit y desplegar, como con cualquier otro dato del punto.</li>
+      <li>Listo: el reporte de ese punto ya dibuja el isométrico sobre geometría real, sin consultar nada en vivo.</li>
+    </ol>
+    <p class="headline-sub">
+      Los datos salen de la API principal de OpenStreetMap, que es mucho más estable que los servidores
+      públicos de Overpass (esos se saturan seguido y devuelven error). Como se consulta una sola vez por
+      punto y no en cada visita, también es el uso correcto de esa API.
+      Los datos son © colaboradores de OpenStreetMap, bajo licencia ODbL, y el reporte los acredita.
+    </p>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const estado = $("estado"), resumen = $("resumen"), salida = $("salida"), vista = $("vista");
+  let contexto = null, idActual = "";
+
+  // Prellenado desde la URL: capturar-contexto.html?id=...&lat=...&lng=...
+  const q = new URLSearchParams(location.search);
+  ["id", "lat", "lng", "radio"].forEach((k) => { if (q.get(k)) $(k).value = q.get(k); });
+
+  function msg(texto, esError) {
+    estado.textContent = texto;
+    estado.className = "estado" + (esError ? " error" : "");
+  }
+
+  // Ramer-Douglas-Peucker: quita vértices que no cambian la forma, para que el
+  // archivo pese poco sin que el dibujo pierda nada visible.
+  function rdp(pts, tol) {
+    if (pts.length < 3) return pts;
+    let maxD = 0, idx = 0;
+    const [ax, ay] = pts[0], [bx, by] = pts[pts.length - 1];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [px, py] = pts[i], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+      let t = l2 === 0 ? 0 : ((px - ax) * dx + (py - ay) * dy) / l2;
+      t = Math.max(0, Math.min(1, t));
+      const d = Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+      if (d > maxD) { maxD = d; idx = i; }
+    }
+    if (maxD <= tol) return [pts[0], pts[pts.length - 1]];
+    return [...rdp(pts.slice(0, idx + 1), tol).slice(0, -1), ...rdp(pts.slice(idx), tol)];
+  }
+
+  async function bajar() {
+    const id = $("id").value.trim();
+    const lat = parseFloat($("lat").value), lng = parseFloat($("lng").value);
+    const radio = parseFloat($("radio").value) || 110;
+    if (!id) return msg("Falta el ID del punto.", true);
+    if (isNaN(lat) || isNaN(lng)) return msg("Latitud y longitud tienen que ser números.", true);
+
+    $("btn-bajar").disabled = true;
+    msg("Consultando OpenStreetMap…");
+    resumen.style.display = "none"; vista.innerHTML = ""; salida.style.display = "none";
+
+    try {
+      const dLat = radio / 111320, dLon = radio / (111320 * Math.cos(lat * Math.PI / 180));
+      const bbox = [(lng - dLon).toFixed(6), (lat - dLat).toFixed(6), (lng + dLon).toFixed(6), (lat + dLat).toFixed(6)].join(",");
+      const resp = await fetch("https://api.openstreetmap.org/api/0.6/map?bbox=" + bbox);
+      if (!resp.ok) throw new Error("OpenStreetMap respondió " + resp.status);
+      const xml = new DOMParser().parseFromString(await resp.text(), "application/xml");
+
+      const toRad = Math.PI / 180, R = 6371000;
+      const aDm = (la, lo) => [
+        Math.round((lo - lng) * toRad * R * Math.cos(lat * toRad) * 10),
+        Math.round((la - lat) * toRad * R * 10),
+      ];
+      const nodos = {};
+      xml.querySelectorAll("node").forEach((n) => {
+        nodos[n.getAttribute("id")] = aDm(+n.getAttribute("lat"), +n.getAttribute("lon"));
+      });
+
+      const excluidas = /^(footway|path|steps|pedestrian|cycleway|service|track|construction|proposed)$/;
+      const edificios = [], vias = [];
+      xml.querySelectorAll("way").forEach((w) => {
+        const tags = {};
+        w.querySelectorAll("tag").forEach((t) => (tags[t.getAttribute("k")] = t.getAttribute("v")));
+        let pts = [...w.querySelectorAll("nd")].map((nd) => nodos[nd.getAttribute("ref")]).filter(Boolean);
+        if (!pts.length) return;
+        if (Math.min(...pts.map((p) => Math.hypot(p[0], p[1]))) > radio * 10) return; // recorte circular
+        if (tags.building && pts.length > 2) {
+          pts = rdp(pts, 8); // 0.8 m
+          if (pts.length < 4) return;
+          let alt = 6; // ~2 niveles cuando OSM no dice nada
+          if (tags.height && !isNaN(parseFloat(tags.height))) alt = parseFloat(tags.height);
+          else if (tags["building:levels"] && !isNaN(parseFloat(tags["building:levels"]))) alt = parseFloat(tags["building:levels"]) * 3;
+          edificios.push({ a: pts.flat(), h: alt });
+        } else if (tags.highway && !excluidas.test(tags.highway) && pts.length > 1) {
+          pts = rdp(pts, 8);
+          const v = { t: tags.highway, p: pts.flat() };
+          if (tags.name) v.n = tags.name;
+          vias.push(v);
+        }
+      });
+
+      if (!vias.length) throw new Error("OpenStreetMap no devolvió ninguna vía en ese radio. Revisá las coordenadas.");
+
+      contexto = {
+        fuente: "OpenStreetMap — api.openstreetmap.org/api/0.6/map",
+        licencia: "© colaboradores de OpenStreetMap, ODbL",
+        capturado: new Date().toISOString().slice(0, 10),
+        nota: "Contexto vial congelado: se baja una sola vez al dar de alta el punto (ver capturar-contexto.html) y queda fijo en el repo, para que el isométrico no dependa de que un servidor público responda cuando alguien abre el reporte.",
+        origen: [lat, lng],
+        unidad: "dm",
+        radio_m: radio,
+        edificios,
+        vias,
+      };
+      idActual = id;
+
+      const nombres = [...new Set(vias.map((v) => v.n).filter(Boolean))];
+      const pesoKb = (JSON.stringify(contexto).length / 1024).toFixed(1);
+      resumen.innerHTML = [
+        ["" + edificios.length, "edificios"],
+        ["" + vias.length, "tramos de vía"],
+        [pesoKb + " KB", "peso del archivo"],
+        [nombres.length ? nombres[0] : "sin nombre", "vía más cercana"],
+      ].map(([n, et]) => `<div class="dato"><div class="n">${n}</div><div class="et">${et}</div></div>`).join("");
+      resumen.style.display = "";
+
+      dibujarVista(contexto);
+      salida.textContent = JSON.stringify(contexto).slice(0, 1200) + " …";
+      salida.style.display = "";
+      msg(`Listo. ${nombres.length ? "Calles encontradas: " + nombres.join(", ") + ". " : ""}Descargá el JSON y ponelo en datos/contexto/${id}.json`);
+      $("btn-descargar").disabled = false;
+      $("btn-copiar").disabled = false;
+    } catch (e) {
+      msg("No se pudo bajar: " + e.message, true);
+      contexto = null;
+      $("btn-descargar").disabled = true;
+      $("btn-copiar").disabled = true;
+    } finally {
+      $("btn-bajar").disabled = false;
+    }
+  }
+
+  // Vista previa en planta (no isométrica): sirve para confirmar de un vistazo
+  // que las coordenadas son las correctas antes de guardar el archivo.
+  function dibujarVista(c) {
+    const ns = "http://www.w3.org/2000/svg";
+    const W = 800, H = 500, R = c.radio_m * 10;
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const esc = Math.min(W, H) * 0.45 / R;
+    const px = (x, y) => [W / 2 + x * esc, H / 2 - y * esc];
+    function agregar(tipo, attrs) {
+      const el = document.createElementNS(ns, tipo);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      svg.appendChild(el);
+      return el;
+    }
+    agregar("circle", { cx: W / 2, cy: H / 2, r: R * esc, fill: "#fff", stroke: "#e6e8ec" });
+    c.vias.forEach((v) => {
+      const pts = [];
+      for (let i = 0; i < v.p.length; i += 2) pts.push(px(v.p[i], v.p[i + 1]).join(","));
+      agregar("polyline", { points: pts.join(" "), fill: "none",
+        stroke: v.t === "secondary" || v.t === "primary" ? "#b9c0c9" : "#d8dde3",
+        "stroke-width": v.t === "secondary" || v.t === "primary" ? 7 : 4, "stroke-linecap": "round" });
+    });
+    c.edificios.forEach((e) => {
+      const pts = [];
+      for (let i = 0; i < e.a.length; i += 2) pts.push(px(e.a[i], e.a[i + 1]).join(","));
+      agregar("polygon", { points: pts.join(" "), fill: "#edeff2", stroke: "#d2d7de", "stroke-width": 0.8 });
+    });
+    agregar("circle", { cx: W / 2, cy: H / 2, r: 6, fill: "#ec4647", stroke: "#fff", "stroke-width": 2 });
+    vista.innerHTML = "";
+    vista.appendChild(svg);
+  }
+
+  $("btn-bajar").addEventListener("click", bajar);
+  $("btn-descargar").addEventListener("click", () => {
+    if (!contexto) return;
+    const blob = new Blob([JSON.stringify(contexto)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = idActual + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+  });
+  $("btn-copiar").addEventListener("click", async () => {
+    if (!contexto) return;
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(contexto));
+      msg("Copiado al portapapeles. Pegalo en datos/contexto/" + idActual + ".json");
+    } catch (e) {
+      msg("No se pudo copiar automáticamente — usá el botón de descargar.", true);
+    }
+  });
+})();
+</script>
+</body>
+</html>
