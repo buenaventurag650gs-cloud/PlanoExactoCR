@@ -252,27 +252,53 @@
 
   // Diagrama isométrico sobre geometría real (Overpass): edificios y calles
   // reales alrededor del punto, con la dinámica de flujos encima. Puede tardar
-  // unos segundos o fallar (Overpass lento, o sin vía mapeada cerca) — en ese
-  // caso dejamos el diagrama esquemático como referencia.
+  // unos segundos o fallar (la red pública de Overpass se satura seguido) —
+  // en ese caso dejamos el diagrama esquemático como referencia, y lo
+  // reintentamos solo una vez más en silencio más tarde, por si para entonces
+  // algún servidor ya se recuperó.
   const captionFlujo = document.getElementById("mapa-flujo-caption");
   const tagFlujo = document.getElementById("tag-flujo");
-  pulsoDibujarFlujoIsometricoReal(document.getElementById("flujo-iso-svg"), u.lat, u.lng, m.flujo, m.conflicto, m.duracion_s,
-                                  puntoJson.id, m.escena ? m.escena.rumbo_arriba_deg : 0, rumbos ? rumbos.A_B : null)
-    .then(() => {
-      captionFlujo.textContent = "Edificios y calles tomados de OpenStreetMap; alturas de edificios estimadas cuando OSM no las especifica.";
-      tagFlujo.textContent = "sobre geometría real";
-    })
+  const wrapFlujo = document.getElementById("mapa-flujo-wrap");
+  let avisoFlujo = null;
+
+  function mostrarFlujoReal() {
+    if (avisoFlujo) { avisoFlujo.remove(); avisoFlujo = null; }
+    wrapFlujo.style.display = "";
+    captionFlujo.textContent = "Edificios y calles tomados de OpenStreetMap; alturas de edificios estimadas cuando OSM no las especifica.";
+    tagFlujo.textContent = "sobre geometría real";
+    const details = wrapFlujo.closest(".card").querySelector("details");
+    if (details) details.open = false;
+  }
+  function mostrarEsquematico(mensaje) {
+    wrapFlujo.style.display = "none";
+    tagFlujo.textContent = "diagrama esquemático";
+    const card = wrapFlujo.closest(".card");
+    if (!avisoFlujo) {
+      avisoFlujo = document.createElement("div");
+      avisoFlujo.className = "headline-sub";
+      avisoFlujo.style.color = "#9a4b00";
+      card.insertBefore(avisoFlujo, card.querySelector(".legend"));
+    }
+    avisoFlujo.textContent = mensaje;
+    card.querySelector("details").open = true;
+  }
+  function intentarFlujoReal() {
+    return pulsoDibujarFlujoIsometricoReal(document.getElementById("flujo-iso-svg"), u.lat, u.lng, m.flujo, m.conflicto, m.duracion_s,
+                                            puntoJson.id, m.escena ? m.escena.rumbo_arriba_deg : 0, rumbos ? rumbos.A_B : null);
+  }
+  intentarFlujoReal()
+    .then(mostrarFlujoReal)
     .catch((e) => {
-      console.warn("No se pudo trazar el mapa real de flujos:", e);
-      document.getElementById("mapa-flujo-wrap").style.display = "none";
-      tagFlujo.textContent = "diagrama esquemático";
-      const card = document.getElementById("mapa-flujo-wrap").closest(".card");
-      const aviso = document.createElement("div");
-      aviso.className = "headline-sub";
-      aviso.style.color = "#9a4b00";
-      aviso.textContent = "No se pudo obtener el trazado real de la vía en este momento (OpenStreetMap/Overpass no respondió). Usá el diagrama esquemático de abajo mientras tanto.";
-      card.insertBefore(aviso, card.querySelector(".legend"));
-      card.querySelector("details").open = true;
+      console.warn("No se pudo trazar el mapa real de flujos (primer intento):", e);
+      mostrarEsquematico("No se pudo obtener el trazado real de la vía en este momento (la red pública de OpenStreetMap/Overpass está saturada). Usá el diagrama esquemático de abajo mientras tanto — se va a reintentar solo una vez más en segundo plano.");
+      setTimeout(() => {
+        intentarFlujoReal()
+          .then(mostrarFlujoReal)
+          .catch((e2) => {
+            console.warn("No se pudo trazar el mapa real de flujos (segundo intento):", e2);
+            mostrarEsquematico("No se pudo obtener el trazado real de la vía (la red pública de OpenStreetMap/Overpass sigue saturada). Recargá la página más tarde para volver a intentarlo, o quedate con el diagrama esquemático de abajo.");
+          });
+      }, 25000);
     });
 })();
 </script>
