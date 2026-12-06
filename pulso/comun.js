@@ -346,9 +346,11 @@ function pulsoExportarExcel(puntoJson) {
 // de página) para no volver a probar los que ya fallaron en esta visita.
 const PULSO_OVERPASS_ESPEJOS = [
   "https://overpass-api.de/api/interpreter",
+  "https://lz4.overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
-  "https://overpass.openstreetmap.ru/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
+  "https://overpass.osm.ch/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ];
 let pulsoOverpassEspejoBueno = null;
 
@@ -359,7 +361,7 @@ async function pulsoConsultarOverpass(query) {
   let ultimoError = null;
   for (const url of candidatos) {
     const ctrl = new AbortController();
-    const timeoutId = setTimeout(() => ctrl.abort(), 15000);
+    const timeoutId = setTimeout(() => ctrl.abort(), 9000);
     try {
       const resp = await fetch(url, {
         method: "POST",
