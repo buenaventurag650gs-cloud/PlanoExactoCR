@@ -34,6 +34,10 @@ array `mediciones` de su archivo; (2) si es un punto nuevo, crear su archivo en
 - `comun.js` — funciones compartidas por ambas páginas: diagrama isométrico sobre
   geometría real, diagrama esquemático (respaldo), estado de cobertura horaria,
   export a Excel.
+- `capturar-contexto.html` — herramienta interna (no enlazada desde el sitio): baja de
+  OpenStreetMap la geometría alrededor de un punto nuevo y genera su
+  `datos/contexto/<id>.json`. Se usa una vez por punto, al darlo de alta.
+- `datos/contexto/<id>.json` — geometría congelada de cada punto (edificios y calles).
 - `estilos.css` — estilos compartidos.
 
 ### Orientación del video (importante para cada vuelo nuevo)
@@ -62,33 +66,47 @@ A/B se repiten en el diagrama isométrico y en la tabla de sentidos.
 
 ### Diagrama isométrico de dinámica de flujos (geometría real)
 
-`reporte.html` le pide a **Overpass API** (directo desde el navegador de quien visita
-la página — no desde este servidor, que no tiene esa salida de red) los edificios y
-calles reales alrededor del punto (radio ~70 m), y dibuja — en el mismo estilo
-isométrico que ya usaba el diagrama esquemático, con SVG nativo, sin librerías de
-mapas — los edificios extruidos (altura real si OSM la trae, si no un supuesto de
-~2 niveles), las calles, y encima la dinámica de flujos medida: sentido A→B/B→A
-(grosor = volumen, flechas = sentido), el conflicto peatón-vehículo en su posición
-real a lo largo de la vía, y una brújula que marca el norte geográfico tal como cae
-en esa proyección. Todo recortado a una viñeta circular. El resultado crudo de
-Overpass se guarda en `localStorage` del visitante por 30 días para no repetir la
-consulta en cada visita.
+`reporte.html` dibuja — con SVG nativo, sin librerías de mapas — los edificios reales
+extruidos (altura de OSM si la trae, si no un supuesto de ~2 niveles), las calles, y
+encima la dinámica de flujos medida: sentido A→B/B→A (grosor = volumen, flechas =
+sentido), el conflicto peatón-vehículo en su posición real sobre la vía, el nombre real
+de la calle, una barra de escala y una brújula que marca el norte geográfico tal como
+cae en esa proyección. Todo recortado a una viñeta circular.
 
-Si Overpass no responde (lento, sin vía mapeada cerca, zona sin edificios digitalizados
-en OSM, etc.), el reporte cae automáticamente al diagrama esquemático (vía genérica)
-como respaldo — nunca se cae la página entera por esto. Lo que sigue siendo provisional
-es cuál vía de OSM es la medida: se toma la más cercana a las coordenadas, sin confirmar
-contra el nombre de la calle.
+**De dónde salen los datos (importante).** El contexto de cada punto se baja **una sola
+vez**, al dar de alta el punto, y queda congelado en `datos/contexto/<id>.json`. El
+reporte lo lee como cualquier otro archivo del sitio: no le pide nada a ningún servidor
+externo cuando alguien lo abre. Esto se hizo así porque depender de Overpass en vivo no
+funcionaba: los servidores públicos de Overpass se saturan seguido (se los vio devolver
+502 "at capacity", bases de datos caídas y XML de error en varios espejos a la vez), y
+cada caída dejaba el reporte sin diagrama. Con el archivo fijo el isométrico carga
+siempre, al instante, igual en pantalla que en el PDF.
+
+Para capturar un punto nuevo está `capturar-contexto.html`: se le dan ID, latitud,
+longitud y radio, baja los datos de la **API principal de OpenStreetMap** (mucho más
+estable que Overpass, y consultarla una vez por punto en vez de en cada visita es
+además el uso correcto de esa API), muestra una vista previa en planta para confirmar
+que las coordenadas son las correctas, y genera el JSON para poner en
+`datos/contexto/`. El archivo guarda las coordenadas en decímetros enteros relativos al
+punto, con los contornos aplanados (`[x1,y1,x2,y2,…]`) y simplificados: ~5 KB por punto.
+Los datos son © colaboradores de OpenStreetMap (ODbL) y el reporte los acredita.
+
+Si un punto todavía no tiene su contexto capturado, el reporte intenta Overpass en vivo
+como respaldo (varios espejos, con un reintento silencioso a los 25 s) y, si tampoco hay,
+cae al diagrama esquemático — nunca se cae la página entera por esto.
+
+Dos detalles que importan para que el dibujo sea correcto, y que costaron encontrar:
+OSM parte cada calle en muchos tramos (uno por cruce), así que hay que volver a pegarlos
+por nombre para que la línea de flujo cruce toda la escena; y "la vía más cercana" no
+alcanza para identificar la vía medida, porque en un cruce hay tramitos de la calle
+transversal que pasan por encima del punto — se pondera también que la vía corra en el
+mismo eje que el sentido A→B medido en el video, y su jerarquía.
 
 ## Qué falta (siguientes fases)
 
-- Confirmar el nombre real de la calle para que la vía trazada quede amarrada por nombre y
-  no solo por cercanía a las coordenadas.
-- Una vez que el trazado de Overpass esté confirmado para un punto, guardarlo dentro de
-  su propio JSON (en vez de depender de que cada visitante lo vuelva a pedir) — eso
-  también habilita la idea de más adelante: un mapa de la portada con los trazados de
-  **todos** los puntos juntos, para ver patrones de uso del espacio vial entre
-  intersecciones distintas.
+- Un mapa de la portada con los trazados de **todos** los puntos juntos, para ver
+  patrones de uso del espacio vial entre intersecciones distintas (ahora que cada punto
+  guarda su propia geometría, esto ya es directo).
 - Un punto de entrada para subir video/resultados sin pasar por un commit manual —
   tiene sentido el día que alguien más que el propio usuario necesite subir datos.
 - Si hay reportes de varios clientes con acceso restringido, vendrá cuenta/login y

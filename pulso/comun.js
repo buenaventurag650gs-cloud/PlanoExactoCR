@@ -383,10 +383,45 @@ async function pulsoConsultarOverpass(query) {
   throw ultimoError || new Error("Ningún servidor de Overpass respondió");
 }
 
-// Trae, en una sola consulta a Overpass, los edificios y las calles alrededor
-// del punto (radio en metros). Se guarda en localStorage (30 días) para no
-// repetir la consulta en cada visita del mismo navegador.
+/* El contexto vial de cada punto se baja UNA sola vez, al dar de alta el punto
+   (con capturar-contexto.html), y queda guardado como archivo fijo del repo en
+   datos/contexto/<id>.json. Así el reporte no le pide nada a ningún servidor
+   público cuando alguien lo abre: la geometría ya viene con la página, siempre
+   carga, y sirve igual en pantalla que en el PDF.
+
+   El archivo guarda coordenadas en decímetros enteros relativos al punto (más
+   liviano y más preciso de leer que lat/lon repetidos), con los anillos y las
+   polilíneas "aplanados": [x1,y1,x2,y2,...]. Esta función lo devuelve a la
+   forma que usa el resto del código (lat/lon por vértice). */
+function pulsoExpandirContexto(c) {
+  const toRad = Math.PI / 180, R = 6371000;
+  const [lat0, lng0] = c.origen;
+  const mPorLat = toRad * R, mPorLon = toRad * R * Math.cos(lat0 * toRad);
+  function aLatLon(plano) {
+    const pts = [];
+    for (let i = 0; i < plano.length; i += 2) {
+      pts.push([lat0 + (plano[i + 1] / 10) / mPorLat, lng0 + (plano[i] / 10) / mPorLon]);
+    }
+    return pts;
+  }
+  return {
+    edificios: (c.edificios || []).map((e) => ({ anillo: aLatLon(e.a), altura: e.h })),
+    vias: (c.vias || []).map((v) => ({ tipo: v.t, nombre: v.n, puntos: aLatLon(v.p) })),
+  };
+}
+
+// Devuelve los edificios y calles alrededor del punto. Primero busca el archivo
+// fijo del punto (el caso normal); solo si el punto todavía no tiene contexto
+// capturado sale a consultar Overpass en vivo, que es la parte frágil.
 async function pulsoObtenerContextoVial(lat, lng, idPunto, radio) {
+  try {
+    const resp = await fetch(`datos/contexto/${encodeURIComponent(idPunto)}.json`);
+    if (resp.ok) {
+      const datos = pulsoExpandirContexto(await resp.json());
+      if (datos.vias.length) return datos;
+    }
+  } catch (e) { /* punto sin contexto capturado todavía: seguimos a Overpass */ }
+
   const cacheKey = `pulso_ctx_${idPunto}`;
   const cacheMaxMs = 30 * 86400000;
   try {
@@ -419,23 +454,127 @@ async function pulsoObtenerContextoVial(lat, lng, idPunto, radio) {
   return datos;
 }
 
-function pulsoViaMasCercana(vias, lat, lng) {
-  function distPuntoASegmento(px, py, ax, ay, bx, by) {
-    const dx = bx - ax, dy = by - ay;
-    const len2 = dx * dx + dy * dy;
+// Distancia, en metros, de un punto a una polilínea de pares [lat, lon].
+function pulsoDistanciaAVia(puntos, lat, lng) {
+  const mLat = 111320, mLon = 111320 * Math.cos(lat * Math.PI / 180);
+  const px = 0, py = 0;
+  let mejor = Infinity;
+  for (let i = 0; i < puntos.length - 1; i++) {
+    const ax = (puntos[i][1] - lng) * mLon, ay = (puntos[i][0] - lat) * mLat;
+    const bx = (puntos[i + 1][1] - lng) * mLon, by = (puntos[i + 1][0] - lat) * mLat;
+    const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
     let t = len2 === 0 ? 0 : ((px - ax) * dx + (py - ay) * dy) / len2;
     t = Math.max(0, Math.min(1, t));
-    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
-  }
-  let mejor = null, mejorDist = Infinity;
-  for (const via of vias) {
-    for (let i = 0; i < via.puntos.length - 1; i++) {
-      const a = via.puntos[i], b = via.puntos[i + 1];
-      const d = distPuntoASegmento(lat, lng, a[0], a[1], b[0], b[1]);
-      if (d < mejorDist) { mejorDist = d; mejor = via; }
-    }
+    mejor = Math.min(mejor, Math.hypot(px - (ax + t * dx), py - (ay + t * dy)));
   }
   return mejor;
+}
+
+/* Cuál de todas las vías del contexto es la que se midió.
+   No alcanza con "la más cercana": en un cruce, OSM suele tener tramitos muy
+   cortos de la calle transversal que pasan literalmente por encima del punto,
+   y ganarían por centímetros. Así que se pondera también que la vía corra en
+   el mismo eje que el sentido A→B medido en el video (lo que de verdad la
+   identifica) y su jerarquía, porque un bulevar pesa más que una calle de
+   barrio cuando ambos pasan igual de cerca. */
+function pulsoViaDeLaMedicion(vias, lat, lng, rumboAB) {
+  const jerarquia = { motorway: 5, trunk: 5, primary: 4, secondary: 3, tertiary: 2, unclassified: 1, residential: 1 };
+  const candidatos = vias
+    .map((via) => {
+      const dist = pulsoDistanciaAVia(via.puntos, lat, lng);
+      let alineacion = 1;
+      if (rumboAB !== undefined && rumboAB !== null) {
+        const dif = Math.abs(((pulsoRumboDeVia(via.puntos, lat) - rumboAB + 540) % 360) - 180);
+        alineacion = Math.abs(Math.cos((dif * Math.PI) / 180)); // 1 = mismo eje, 0 = perpendicular
+      }
+      const largo = pulsoLargoDeVia(via.puntos, lat);
+      return { via, dist, alineacion, jer: jerarquia[via.tipo] || 1, largo };
+    })
+    .filter((c) => c.dist < 40);
+  if (!candidatos.length) return null;
+  candidatos.forEach((c) => {
+    c.puntaje = c.alineacion * 2.2 + c.jer * 0.3 + Math.min(c.largo, 150) / 500 - c.dist / 40;
+  });
+  candidatos.sort((a, b) => b.puntaje - a.puntaje);
+  return candidatos[0].via;
+}
+
+/* Recorta una polilínea (ya en metros locales) al trozo que queda dentro de un
+   radio alrededor del origen, interpolando el punto exacto donde cruza el
+   borde. Se queda con el tramo continuo que pasa más cerca del centro, que es
+   el que se midió, y no con un pedazo suelto que entre por otro lado. */
+function pulsoRecortarEnRadio(puntosM, radio) {
+  const dentro = (p) => Math.hypot(p[0], p[1]) <= radio;
+  // punto sobre el segmento a→b que corta la circunferencia de radio dado
+  function corte(a, b) {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const A = dx * dx + dy * dy, B = 2 * (a[0] * dx + a[1] * dy), C = a[0] * a[0] + a[1] * a[1] - radio * radio;
+    const disc = B * B - 4 * A * C;
+    if (A === 0 || disc < 0) return b;
+    const raiz = Math.sqrt(disc);
+    for (const t of [(-B - raiz) / (2 * A), (-B + raiz) / (2 * A)]) {
+      if (t >= 0 && t <= 1) return [a[0] + t * dx, a[1] + t * dy];
+    }
+    return b;
+  }
+  const tramos = [];
+  let actual = [];
+  for (let i = 0; i < puntosM.length; i++) {
+    const p = puntosM[i];
+    if (dentro(p)) {
+      if (!actual.length && i > 0) actual.push(corte(p, puntosM[i - 1])); // entra
+      actual.push(p);
+    } else if (actual.length) {
+      actual.push(corte(actual[actual.length - 1], p)); // sale
+      tramos.push(actual);
+      actual = [];
+    }
+  }
+  if (actual.length) tramos.push(actual);
+  const utiles = tramos.filter((t) => t.length > 1);
+  if (!utiles.length) return puntosM;
+  // el tramo que pasa más cerca del punto de medición
+  return utiles.reduce((mejor, t) => {
+    const d = Math.min(...t.map((p) => Math.hypot(p[0], p[1])));
+    return d < mejor.d ? { d, t } : mejor;
+  }, { d: Infinity, t: utiles[0] }).t;
+}
+
+function pulsoLargoDeVia(puntos, latRef) {
+  const mLat = 111320, mLon = 111320 * Math.cos(latRef * Math.PI / 180);
+  let total = 0;
+  for (let i = 0; i < puntos.length - 1; i++) {
+    total += Math.hypot((puntos[i + 1][1] - puntos[i][1]) * mLon, (puntos[i + 1][0] - puntos[i][0]) * mLat);
+  }
+  return total;
+}
+
+/* OSM corta una misma calle en varios tramos (uno por cruce, por cambio de
+   atributo, etc.). Para dibujar el flujo hay que volver a pegarlos: se toman
+   todos los tramos que comparten nombre y se encadenan por sus extremos, de
+   modo que la línea de flujo recorra toda la escena en vez de quedarse en un
+   pedacito de diez metros entre dos esquinas. */
+function pulsoUnirTramos(vias) {
+  const igual = (a, b) => Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6;
+  const restantes = vias.map((v) => v.puntos.slice());
+  if (!restantes.length) return [];
+  let cadena = restantes.shift();
+  let siguio = true;
+  while (siguio) {
+    siguio = false;
+    for (let i = 0; i < restantes.length; i++) {
+      const t = restantes[i], ini = cadena[0], fin = cadena[cadena.length - 1];
+      if (igual(fin, t[0])) cadena = cadena.concat(t.slice(1));
+      else if (igual(fin, t[t.length - 1])) cadena = cadena.concat(t.slice().reverse().slice(1));
+      else if (igual(ini, t[t.length - 1])) cadena = t.slice(0, -1).concat(cadena);
+      else if (igual(ini, t[0])) cadena = t.slice().reverse().slice(0, -1).concat(cadena);
+      else continue;
+      restantes.splice(i, 1);
+      siguio = true;
+      break;
+    }
+  }
+  return cadena;
 }
 
 function pulsoAnchoVia(tipo) {
@@ -505,7 +644,22 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     const toRad = Math.PI / 180, R = 6371000;
     return rotar((lon - origen.lng) * toRad * R * Math.cos(origen.lat * toRad), (lat - origen.lat) * toRad * R);
   }
-  const edificiosM = ctx.edificios.map((e) => ({ anillo: e.anillo.map(aMetros), altura: e.altura }));
+  /* El sombreado de cada pared depende de hacia dónde mira, y eso se deduce del
+     orden en que vienen los vértices del contorno. En OSM ese orden no es
+     uniforme: unos edificios vienen en sentido horario y otros al revés, y los
+     que venían al revés salían con todas las paredes oscuras, como un bloque
+     negro en medio de la cuadra. Se normaliza el sentido con el área con signo. */
+  function sentidoAntihorario(anillo) {
+    let area = 0;
+    for (let i = 0; i < anillo.length - 1; i++) {
+      area += anillo[i][0] * anillo[i + 1][1] - anillo[i + 1][0] * anillo[i][1];
+    }
+    return area > 0;
+  }
+  const edificiosM = ctx.edificios.map((e) => {
+    const anillo = e.anillo.map(aMetros);
+    return { anillo: sentidoAntihorario(anillo) ? anillo : anillo.slice().reverse(), altura: e.altura };
+  });
   const viasM = ctx.vias.map((v) => ({ ...v, puntos: v.puntos.map(aMetros) }));
 
   // Los nodos de una vía en OSM vienen en el orden en que alguien la digitalizó,
@@ -518,12 +672,17 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     const dif = Math.abs(((rumboVia - rumboAB + 540) % 360) - 180); // 0 = mismo sentido, 180 = opuesto
     if (dif > 90) puntosVia = puntosVia.slice().reverse();
   }
-  const viaPrincipalM = puntosVia.map(aMetros);
-
-  const todos = [...edificiosM.flatMap((e) => e.anillo), ...viasM.flatMap((v) => v.puntos)];
-  const radioM = Math.max(Math.max(...todos.map((p) => Math.abs(p[0]))), Math.max(...todos.map((p) => Math.abs(p[1]))), 15);
-  const SCALE = (Math.min(W, H) * 0.42) / radioM;
+  // El encuadre es fijo: un radio de escena en metros alrededor del punto. Antes
+  // se calculaba a partir de la extensión de los datos, y bastaba una calle que
+  // se fuera 400 m fuera del círculo para que todo quedara diminuto.
+  const radioM = ctx.radio_vista || 75;
+  const SCALE = (Math.min(W, H) * 0.44) / radioM;
   const ORIGIN_X = W / 2, ORIGIN_Y = H * 0.58;
+
+  // La calle medida puede ser mucho más larga que la escena: se recorta a lo que
+  // de verdad entra en el círculo, interpolando donde cruza el borde, para que
+  // las flechas de sentido caigan dentro del dibujo y no fuera de cuadro.
+  const viaPrincipalM = pulsoRecortarEnRadio(puntosVia.map(aMetros), radioM * 1.25);
 
   function iso(x, y, z) {
     return [ORIGIN_X + (x - y) * Math.cos(Math.PI / 6) * SCALE, ORIGIN_Y + (x + y) * Math.sin(Math.PI / 6) * SCALE - (z || 0) * SCALE];
@@ -582,13 +741,16 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     const p1 = iso(x, y, z);
     const p2 = iso(x + Math.cos(ang) * 0.6, y + Math.sin(ang) * 0.6, z);
     const sAng = Math.atan2(p2[1] - p1[1], p2[0] - p1[0]);
-    const largo = 9, spread = 2.6;
+    // Punta de flecha blanca sobre la línea de color: se lee el sentido sin
+    // ensuciar el color del flujo, como una marca vial pintada sobre el asfalto.
+    const largo = 11, spread = 2.5, base = 6.5;
     const tip = [p1[0] + Math.cos(sAng) * largo, p1[1] + Math.sin(sAng) * largo];
-    const b1 = [p1[0] + Math.cos(sAng + spread) * 5.5, p1[1] + Math.sin(sAng + spread) * 5.5];
-    const b2 = [p1[0] + Math.cos(sAng - spread) * 5.5, p1[1] + Math.sin(sAng - spread) * 5.5];
+    const b1 = [p1[0] + Math.cos(sAng + spread) * base, p1[1] + Math.sin(sAng + spread) * base];
+    const b2 = [p1[0] + Math.cos(sAng - spread) * base, p1[1] + Math.sin(sAng - spread) * base];
     const tri = document.createElementNS(ns, "polygon");
     tri.setAttribute("points", `${tip.join(",")} ${b1.join(",")} ${b2.join(",")}`);
-    tri.setAttribute("fill", color); tri.setAttribute("stroke", "white"); tri.setAttribute("stroke-width", "1");
+    tri.setAttribute("fill", "#ffffff"); tri.setAttribute("stroke", color); tri.setAttribute("stroke-width", "1.1");
+    tri.setAttribute("stroke-linejoin", "round"); tri.setAttribute("opacity", "0.95");
     grupo.appendChild(tri);
   }
   function cinta(puntosM, anchoM, color) {
@@ -614,9 +776,9 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
       for (let i = 0; i < anillo.length - 1; i++) {
         const a = anillo[i], b = anillo[i + 1];
         const normalDot = -(b[1] - a[1]) + (b[0] - a[0]);
-        poly([[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], altura], [a[0], a[1], altura]], shade("#e6e9ee", normalDot >= 0 ? 0.66 : 0.85));
+        poly([[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], altura], [a[0], a[1], altura]], shade("#e6e9ee", normalDot >= 0 ? 0.84 : 0.95));
       }
-      poly(anillo.map((p) => [p[0], p[1], altura]), "#f1f3f6", { stroke: "#ccd2da", "stroke-width": "0.6" });
+      poly(anillo.map((p) => [p[0], p[1], altura]), "#fdfdfe", { stroke: "#c8cfd8", "stroke-width": "0.7" });
     });
 
   // Dinámica de flujos sobre la vía principal real: en vez de una sola cinta
@@ -643,10 +805,15 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
   }
   const lineaAB = hazDeFlujo(1, flujo.A_B.vehiculos, "#257de0");
   const lineaBA = hazDeFlujo(-1, flujo.B_A.vehiculos, "#f47230");
-  [0.25, 0.75].forEach((prop) => {
+  // Las puntas de los dos sentidos van intercaladas a lo largo de la vía: si
+  // caen a la misma altura se leen como un par de flechas enfrentadas, y lo que
+  // se quiere mostrar es que son dos corrientes recorriendo la calle.
+  [0.22, 0.62].forEach((prop) => {
     const pAB = pulsoPosEnPolilinea(lineaAB, prop);
     flecha(pAB.x, pAB.y, 0.12, pAB.ang, "#257de0");
-    const pBA = pulsoPosEnPolilinea(lineaBA, 1 - prop);
+  });
+  [0.22, 0.62].forEach((prop) => {
+    const pBA = pulsoPosEnPolilinea(lineaBA, 1 - (prop + 0.18));
     flecha(pBA.x, pBA.y, 0.12, pBA.ang + Math.PI, "#f47230");
   });
 
@@ -696,14 +863,29 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     { color: "#f47230", relleno: true, principal: `B → A  ·  ${pulsoFmtNum(flujo.B_A.vehiculos)} vehículos`, secundario: `${flujo.B_A.velocidad_kmh} km/h promedio` },
   ];
   if (conflicto) filas.push({ color: "#ec4647", relleno: true, principal: "Conflicto peatón–vehículo", secundario: null });
-  const altoFila = 34, altoTarjeta = 18 + filas.length * altoFila + (filas.length ? 6 : 0);
-  const anchoTarjeta = 232;
+  // Encabezado con el nombre real de la calle, cuando OSM lo trae.
+  const titulo = viaPrincipal.nombre || null;
+  const altoTitulo = titulo ? 26 : 0;
+  const altoFila = 34, altoTarjeta = 18 + altoTitulo + filas.length * altoFila + 6;
+  const anchoTarjeta = Math.max(232, titulo ? titulo.length * 7.1 + 36 : 0);
   const tarjeta = document.createElementNS(ns, "rect");
   tarjeta.setAttribute("x", 10); tarjeta.setAttribute("y", 10); tarjeta.setAttribute("width", anchoTarjeta); tarjeta.setAttribute("height", altoTarjeta);
   tarjeta.setAttribute("rx", 12); tarjeta.setAttribute("fill", "rgba(255,255,255,0.96)"); tarjeta.setAttribute("stroke", "#e2e4e8"); tarjeta.setAttribute("stroke-width", "1");
   tarjeta.setAttribute("filter", `url(#${sombraId})`);
   svg.appendChild(tarjeta);
-  filas.forEach((f, i) => fila(10 + 22 + i * altoFila, f.color, f.relleno, f.principal, f.secundario));
+  if (titulo) {
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("x", 18); t.setAttribute("y", 10 + 24);
+    t.setAttribute("font-size", "13.5"); t.setAttribute("font-weight", "800"); t.setAttribute("fill", "#1d1d1f");
+    t.textContent = titulo;
+    svg.appendChild(t);
+    const linea = document.createElementNS(ns, "line");
+    linea.setAttribute("x1", 18); linea.setAttribute("x2", 10 + anchoTarjeta - 8);
+    linea.setAttribute("y1", 10 + 34); linea.setAttribute("y2", 10 + 34);
+    linea.setAttribute("stroke", "#eceef1"); linea.setAttribute("stroke-width", "1");
+    svg.appendChild(linea);
+  }
+  filas.forEach((f, i) => fila(10 + 22 + altoTitulo + i * altoFila, f.color, f.relleno, f.principal, f.secundario));
 
   // Barra de escala real: a un arquitecto le interesa el tamaño real de lo
   // que está viendo, no solo la forma. 20 metros, medidos en la misma escala
@@ -765,11 +947,20 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
   svg.appendChild(nTexto);
 }
 
-// Punto de entrada: trae el contexto real por Overpass y dibuja el isométrico.
+// Punto de entrada: trae el contexto real (archivo fijo del punto, o Overpass
+// si todavía no se capturó) y dibuja el isométrico. Devuelve qué vía se dibujó,
+// para que el reporte pueda nombrarla.
 async function pulsoDibujarFlujoIsometricoReal(svg, lat, lng, flujo, conflicto, duracionS, idPunto, rumboArribaDeg, rumboAB) {
   const radio = 70; // metros de contexto alrededor del punto
   const ctx = await pulsoObtenerContextoVial(lat, lng, idPunto, radio); // puede lanzar — lo maneja quien llama
-  const viaPrincipal = pulsoViaMasCercana(ctx.vias, lat, lng);
-  if (!viaPrincipal) throw new Error("No se identificó una vía principal cerca del punto");
+  const elegida = pulsoViaDeLaMedicion(ctx.vias, lat, lng, rumboAB);
+  if (!elegida) throw new Error("No se identificó una vía principal cerca del punto");
+
+  // Se reconstruye la calle completa a partir de todos sus tramos, para que la
+  // línea de flujo cruce toda la escena y no un solo tramo entre esquinas.
+  const tramos = elegida.nombre ? ctx.vias.filter((v) => v.nombre === elegida.nombre) : [elegida];
+  const viaPrincipal = { ...elegida, puntos: pulsoUnirTramos(tramos) };
+
   pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, duracionS, { lat, lng }, rumboArribaDeg, rumboAB);
+  return { nombreVia: elegida.nombre || null, tipoVia: elegida.tipo || null, edificios: ctx.edificios.length };
 }

@@ -215,11 +215,16 @@
   }
 
   const notaDiagrama = document.getElementById("nota-diagrama");
-  if (notaDiagrama) {
+  function escribirNotaDiagrama(nombreVia) {
+    if (!notaDiagrama) return;
+    const via = nombreVia
+      ? `La vía dibujada es <strong>${nombreVia}</strong>, la más cercana a las coordenadas medidas según OpenStreetMap.`
+      : `La vía dibujada es la más cercana a las coordenadas medidas, todavía sin confirmar contra el nombre de calle.`;
     notaDiagrama.innerHTML = rumbos
-      ? `El diagrama está girado para quedar en el mismo encuadre que el video (A al ${rumbos.extremo_A}, B al ${rumbos.extremo_B}); la flecha "N" marca dónde queda el norte real. La vía dibujada es la más cercana a las coordenadas medidas, todavía sin confirmar contra el nombre de calle.`
-      : `La correspondencia entre A/B y los extremos reales de la vía es provisional (se toma la vía más cercana a las coordenadas medidas). La flecha "N" marca el norte geográfico real según el mapa.`;
+      ? `El diagrama está girado para quedar en el mismo encuadre que el video (A al ${rumbos.extremo_A}, B al ${rumbos.extremo_B}); la flecha "N" marca dónde queda el norte real. ${via}`
+      : `La correspondencia entre A/B y los extremos reales de la vía se toma de la vía más cercana a las coordenadas medidas. La flecha "N" marca el norte geográfico real según el mapa. ${via}`;
   }
+  escribirNotaDiagrama(null);
 
   pulsoDibujarFlujo(document.getElementById("flujo-svg"), m.flujo, m.conflicto, m.duracion_s);
   pulsoDibujarCurva(document.getElementById("curva-svg"), m.curva_horaria, new Set(puntoJson.mediciones.map((x) => x.hora_muestra)));
@@ -261,11 +266,12 @@
   const wrapFlujo = document.getElementById("mapa-flujo-wrap");
   let avisoFlujo = null;
 
-  function mostrarFlujoReal() {
+  function mostrarFlujoReal(info) {
     if (avisoFlujo) { avisoFlujo.remove(); avisoFlujo = null; }
     wrapFlujo.style.display = "";
-    captionFlujo.textContent = "Edificios y calles tomados de OpenStreetMap; alturas de edificios estimadas cuando OSM no las especifica.";
+    captionFlujo.textContent = "Edificios y calles tomados de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL); alturas estimadas cuando OSM no las especifica.";
     tagFlujo.textContent = "sobre geometría real";
+    if (info && info.nombreVia) escribirNotaDiagrama(info.nombreVia);
     const details = wrapFlujo.closest(".card").querySelector("details");
     if (details) details.open = false;
   }
@@ -290,13 +296,13 @@
     .then(mostrarFlujoReal)
     .catch((e) => {
       console.warn("No se pudo trazar el mapa real de flujos (primer intento):", e);
-      mostrarEsquematico("No se pudo obtener el trazado real de la vía en este momento (la red pública de OpenStreetMap/Overpass está saturada). Usá el diagrama esquemático de abajo mientras tanto — se va a reintentar solo una vez más en segundo plano.");
+      mostrarEsquematico("Este punto todavía no tiene su contexto de OpenStreetMap capturado, y la consulta en vivo no respondió. Usá el diagrama esquemático de abajo mientras tanto — se va a reintentar solo una vez más en segundo plano.");
       setTimeout(() => {
         intentarFlujoReal()
           .then(mostrarFlujoReal)
           .catch((e2) => {
             console.warn("No se pudo trazar el mapa real de flujos (segundo intento):", e2);
-            mostrarEsquematico("No se pudo obtener el trazado real de la vía (la red pública de OpenStreetMap/Overpass sigue saturada). Recargá la página más tarde para volver a intentarlo, o quedate con el diagrama esquemático de abajo.");
+            mostrarEsquematico("Este punto todavía no tiene su contexto de OpenStreetMap capturado y la consulta en vivo sigue sin responder. Capturalo una vez con capturar-contexto.html y el diagrama real va a cargar siempre, sin depender de la red.");
           });
       }, 25000);
     });
