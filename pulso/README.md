@@ -37,6 +37,14 @@ array `mediciones` de su archivo; (2) si es un punto nuevo, crear su archivo en
 - `capturar-contexto.html` — herramienta interna (no enlazada desde el sitio): baja de
   OpenStreetMap la geometría alrededor de un punto nuevo y genera su
   `datos/contexto/<id>.json`. Se usa una vez por punto, al darlo de alta.
+- `registrar-medicion.html` — herramienta interna (no enlazada desde el sitio): arma el
+  bloque JSON de un vuelo (escena anotada, categorías, flujo, conflicto) para pegar en
+  `datos/puntos/<id>.json`. Se usa una vez por cada vuelo nuevo sobre un punto que ya
+  existe. Ver detalle más abajo.
+- `metodologia.html` — página pública, enlazada desde el pie de `index.html` y
+  `reporte.html`: explica en lenguaje simple, paso a paso, todo el proceso (vuelo →
+  procesamiento → captura de contexto → registro de medición → publicación), y cómo se
+  combinan los datos cuando un punto tiene más de un vuelo.
 - `datos/contexto/<id>.json` — geometría congelada de cada punto (edificios y calles).
 - `estilos.css` — estilos compartidos.
 
@@ -122,6 +130,30 @@ por medio, para que los dos sentidos se lean como dos carriles aparte incluso cu
 de los dos casi no tiene tránsito — antes, al quedar los dos haces muy cerca del centro,
 se leían como uno solo compartiendo carril y el otro lado de la calzada se veía vacío.
 
+## Más de un vuelo sobre el mismo punto
+
+Un punto puede tener varias mediciones (`mediciones: [...]` en `datos/puntos/<id>.json`),
+típicamente a horas distintas o repitiendo la misma hora en otra fecha. `comun.js` expone
+`pulsoCombinarMediciones(puntoJson)`, que usa tanto `reporte.html` como
+`registrar-medicion.html`:
+
+- **TPD y composición por categoría**: promedio ponderado por `duracion_s` de cada
+  medición, no una suma — cada vuelo ya es una extrapolación independiente a día
+  completo de esa hora, así que lo que corresponde es promediar esas extrapolaciones.
+  `muestra` (conteos reales detectados) sí se suma, porque es evidencia acumulada, no una
+  extrapolación.
+- **Horas cubiertas**: se acumulan las `hora_muestra` de todas las mediciones (esto ya
+  era así desde antes, sin cambios).
+- **Escena anotada, isométrico y conflicto**: son de un vuelo puntual — el reporte
+  muestra siempre el más reciente, con una tarjeta de "Historial de vuelos" debajo
+  listando todos.
+- **Requisito entre vuelos**: `extremo_A`/`extremo_B` tienen que mapear a los mismos
+  extremos físicos reales en todos los vuelos de un punto (usando como referencia los
+  letreros fijos del punto, no la orientación de cada video), o el flujo A→B de un vuelo
+  queda incomparable con el B→A de otro al combinarlos.
+
+Pendiente: `pulsoExportarExcel` todavía exporta solo la última medición, no la combinada.
+
 ## Qué falta (siguientes fases)
 
 - Un mapa de la portada con los trazados de **todos** los puntos juntos, para ver
@@ -129,9 +161,11 @@ se leían como uno solo compartiendo carril y el otro lado de la calzada se veí
   guarda su propia geometría, esto ya es directo).
 - Un punto de entrada para subir video/resultados sin pasar por un commit manual —
   tiene sentido el día que alguien más que el propio usuario necesite subir datos. Hoy
-  `capturar-contexto.html` ya es el primer paso estandarizado al dar de alta un punto
-  (lugar, vía principal y letreros); falta sumarle ahí mismo la carga del video y de los
-  resultados del conteo, para que sea un único flujo de principio a fin.
+  `capturar-contexto.html` y `registrar-medicion.html` ya cubren, sin backend, la
+  estandarización de lugar/vía/letreros y el registro de cada vuelo; falta sumarles la
+  carga directa del video y de los resultados del conteo (hoy ese procesamiento se hace
+  aparte, y el conteo ya resuelto es lo que se tipea/marca en `registrar-medicion.html`).
+- Que `pulsoExportarExcel` exporte los datos combinados, no solo el último vuelo.
 - Si hay reportes de varios clientes con acceso restringido, vendrá cuenta/login y
   guardado en D1/R2 — mismo patrón que `planoexactocr` (ver su `wrangler.toml`).
 
