@@ -13,9 +13,8 @@ routes = [
 
 [assets]
 directory = "."
-binding = "ASSETS"
 not_found_handling = "none"
 
-# Identificador de cada publicación (útil más adelante para invalidar caché de reportes)
-[version_metadata]
-binding = "VER"
+# Nota: sin worker.js (sin "main") este es un Worker solo de archivos estáticos.
+# Los "binding" (ASSETS, VER) solo tienen sentido si hay un script que los lea
+# por código — se agregan de vuelta cuando sumemos un worker.js con lógica propia.
