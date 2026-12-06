@@ -24,21 +24,80 @@
         "rumbo_arriba_deg": 90,
         "rumbo_nota": "Este vuelo NO se grabó con el norte arriba: el norte real queda hacia el borde izquierdo del cuadro, así que lo que se ve \"hacia arriba\" apunta al este. De los próximos vuelos en adelante el norte va siempre arriba (rumbo_arriba_deg = 0).",
         "linea_conteo_y": 0.498,
-        "extremo_A": { "x": 0.365, "y": 0.065 },
-        "extremo_B": { "x": 0.455, "y": 0.875 },
-        "flecha_A_B": { "x1": 0.388, "y1": 0.52, "x2": 0.388, "y2": 0.65 },
-        "flecha_B_A": { "x1": 0.462, "y1": 0.65, "x2": 0.462, "y2": 0.52 }
+        "extremo_A": {
+          "x": 0.365,
+          "y": 0.065
+        },
+        "extremo_B": {
+          "x": 0.455,
+          "y": 0.875
+        },
+        "flecha_A_B": {
+          "x1": 0.388,
+          "y1": 0.52,
+          "x2": 0.388,
+          "y2": 0.65
+        },
+        "flecha_B_A": {
+          "x1": 0.462,
+          "y1": 0.65,
+          "x2": 0.462,
+          "y2": 0.52
+        }
       },
       "categorias": [
-        { "nombre": "Liviano", "muestra": 219, "est_hora": 1314, "tpd": 15418, "velocidad_kmh": 47, "color": "var(--series-blue)" },
-        { "nombre": "Moto",    "muestra": 22,  "est_hora": 132,  "tpd": 1549,  "velocidad_kmh": 45, "color": "var(--series-orange)" },
-        { "nombre": "Peatón",  "muestra": 3,   "est_hora": 18,   "tpd": 211,   "velocidad_kmh": 7,  "color": "var(--series-aqua)" },
-        { "nombre": "Pesado",  "muestra": 1,   "est_hora": 6,    "tpd": 70,    "velocidad_kmh": 7,  "color": "var(--series-yellow)" },
-        { "nombre": "Bus",     "muestra": 1,   "est_hora": 6,    "tpd": 70,    "velocidad_kmh": 34, "color": "var(--series-magenta)" }
+        {
+          "nombre": "Liviano",
+          "muestra": 219,
+          "est_hora": 1314,
+          "tpd": 15418,
+          "velocidad_kmh": 47,
+          "color": "var(--series-blue)"
+        },
+        {
+          "nombre": "Moto",
+          "muestra": 22,
+          "est_hora": 132,
+          "tpd": 1549,
+          "velocidad_kmh": 45,
+          "color": "var(--series-orange)"
+        },
+        {
+          "nombre": "Peatón",
+          "muestra": 3,
+          "est_hora": 18,
+          "tpd": 211,
+          "velocidad_kmh": 7,
+          "color": "var(--series-aqua)"
+        },
+        {
+          "nombre": "Pesado",
+          "muestra": 1,
+          "est_hora": 6,
+          "tpd": 70,
+          "velocidad_kmh": 7,
+          "color": "var(--series-yellow)"
+        },
+        {
+          "nombre": "Bus",
+          "muestra": 1,
+          "est_hora": 6,
+          "tpd": 70,
+          "velocidad_kmh": 34,
+          "color": "var(--series-magenta)"
+        }
       ],
       "flujo": {
-        "A_B": { "vehiculos": 128, "pct": 52.7, "velocidad_kmh": 46.3 },
-        "B_A": { "vehiculos": 115, "pct": 47.3, "velocidad_kmh": 47.2 },
+        "A_B": {
+          "vehiculos": 128,
+          "pct": 52.7,
+          "velocidad_kmh": 46.3
+        },
+        "B_A": {
+          "vehiculos": 115,
+          "pct": 47.3,
+          "velocidad_kmh": 47.2
+        },
         "nota": "El sentido A→B concentra algo más de flujo (128 vs. 115 vehículos, ~11% más), mientras que B→A tiene una velocidad promedio levemente mayor — la diferencia la marcan sobre todo las motos (43 km/h en A→B vs. 49 km/h en B→A). Son valores cercanos; con una sola muestra de 10 min no alcanza para afirmar un patrón fuerte por dirección."
       },
       "conflicto": {
@@ -46,9 +105,30 @@
         "t_prop_s": 90
       },
       "curva_horaria": {
-        "0": 0.004, "1": 0.002, "2": 0.001, "3": 0.001, "4": 0.002, "5": 0.006, "6": 0.015, "7": 0.030,
-        "8": 0.045, "9": 0.055, "10": 0.060, "11": 0.065, "12": 0.070, "13": 0.072, "14": 0.070, "15": 0.065,
-        "16": 0.060, "17": 0.058, "18": 0.060, "19": 0.055, "20": 0.045, "21": 0.030, "22": 0.018, "23": 0.008
+        "0": 0.004,
+        "1": 0.002,
+        "2": 0.001,
+        "3": 0.001,
+        "4": 0.002,
+        "5": 0.006,
+        "6": 0.015,
+        "7": 0.03,
+        "8": 0.045,
+        "9": 0.055,
+        "10": 0.06,
+        "11": 0.065,
+        "12": 0.07,
+        "13": 0.072,
+        "14": 0.07,
+        "15": 0.065,
+        "16": 0.06,
+        "17": 0.058,
+        "18": 0.06,
+        "19": 0.055,
+        "20": 0.045,
+        "21": 0.03,
+        "22": 0.018,
+        "23": 0.008
       },
       "supuestos": [
         "Conteo automático por video de dron con detección de objetos (modelo propio, 3 rondas de etiquetado, 67 imágenes).",
@@ -60,6 +140,132 @@
         "La curva horaria de expansión (muestra→día) es genérica, no la real de esta vía — número no defendible todavía.",
         "Los factores de día de semana y estacionalidad están en 1.0 (sin ajustar) por falta de factores oficiales para esta zona.",
         "La expansión parte de una sola muestra de 10 min. El método recomendado usa varias muestras de 5 min por hora, de 6am a 8pm, para reducir el error de asumir que una hora representa todo el día."
+      ]
+    },
+    {
+      "fecha_label": "Domingo 6 dic. 2026, 8:30 a.m.",
+      "hora_muestra": 8,
+      "dia_tipo": "Fin de semana",
+      "duracion_s": 300.0,
+      "altura_vuelo_m": 49.8,
+      "escena": {
+        "imagen": "medios/sabana-norte-01-cuadro2.jpg",
+        "ancho": 1920,
+        "alto": 1080,
+        "pie": "Cuadro del video procesado: cada caja es una detección del modelo, con su categoría, su identificador de seguimiento y su velocidad instantánea. La línea roja es la línea de conteo; el contador de arriba a la izquierda va sumando los cruces.",
+        "rumbo_arriba_deg": 90,
+        "rumbo_nota": "Mismo encuadre que el primer vuelo (se verificó visualmente contra el cuadro de calibración): el norte real sigue quedando hacia el borde izquierdo.",
+        "linea_conteo_y": 0.5,
+        "extremo_A": {
+          "x": 0.365,
+          "y": 0.065
+        },
+        "extremo_B": {
+          "x": 0.455,
+          "y": 0.875
+        },
+        "flecha_A_B": {
+          "x1": 0.388,
+          "y1": 0.52,
+          "x2": 0.388,
+          "y2": 0.65
+        },
+        "flecha_B_A": {
+          "x1": 0.462,
+          "y1": 0.65,
+          "x2": 0.462,
+          "y2": 0.52
+        }
+      },
+      "categorias": [
+        {
+          "nombre": "Liviano",
+          "muestra": 6,
+          "est_hora": 72,
+          "tpd": 1584,
+          "velocidad_kmh": 16.3,
+          "color": "var(--series-blue)"
+        },
+        {
+          "nombre": "Moto",
+          "muestra": 0,
+          "est_hora": 0,
+          "tpd": 0,
+          "velocidad_kmh": 0,
+          "color": "var(--series-orange)"
+        },
+        {
+          "nombre": "Peatón",
+          "muestra": 0,
+          "est_hora": 0,
+          "tpd": 0,
+          "velocidad_kmh": 0,
+          "color": "var(--series-aqua)"
+        },
+        {
+          "nombre": "Pesado",
+          "muestra": 0,
+          "est_hora": 0,
+          "tpd": 0,
+          "velocidad_kmh": 0,
+          "color": "var(--series-yellow)"
+        },
+        {
+          "nombre": "Bus",
+          "muestra": 0,
+          "est_hora": 0,
+          "tpd": 0,
+          "velocidad_kmh": 0,
+          "color": "var(--series-magenta)"
+        }
+      ],
+      "flujo": {
+        "A_B": {
+          "vehiculos": 4,
+          "pct": 66.7,
+          "velocidad_kmh": 16.9
+        },
+        "B_A": {
+          "vehiculos": 2,
+          "pct": 33.3,
+          "velocidad_kmh": 15.0
+        },
+        "nota": "Tránsito muy liviano a esta hora (domingo 8:30 a.m.): solo 6 cruces en 5 minutos, contra 246 en 10 minutos del primer vuelo (sábado 2 p.m.)."
+      },
+      "curva_horaria": {
+        "0": 0.004,
+        "1": 0.002,
+        "2": 0.001,
+        "3": 0.001,
+        "4": 0.002,
+        "5": 0.006,
+        "6": 0.015,
+        "7": 0.03,
+        "8": 0.045,
+        "9": 0.055,
+        "10": 0.06,
+        "11": 0.065,
+        "12": 0.07,
+        "13": 0.072,
+        "14": 0.07,
+        "15": 0.065,
+        "16": 0.06,
+        "17": 0.058,
+        "18": 0.06,
+        "19": 0.055,
+        "20": 0.045,
+        "21": 0.03,
+        "22": 0.018,
+        "23": 0.008
+      },
+      "supuestos": [
+        "Muestra de 5 minutos, recortada de un vuelo de domingo de 6.3 minutos sobre el mismo punto (se descartó el primer y el último minuto para evitar bordes del archivo).",
+        "Mismo encuadre y altura de vuelo que el primer vuelo (mismo punto de sobrevuelo del dron), por lo que se reutilizó la calibración de escala y los mismos extremos A/B.",
+        "Curva horaria genérica de fin de semana, igual que en el primer vuelo — no es la curva real medida en esta vía."
+      ],
+      "limitaciones": [
+        "Solo 6 vehículos cruzaron en los 5 minutos de muestra — ningún peatón, moto, bus o vehículo pesado apareció en esta ventana puntual; no significa que no circulen a esta hora, solo que no salieron en esta muestra.",
+        "Con una muestra tan pequeña, esta hora pesa menos en la combinación que el primer vuelo — por eso el reloj de precisión combinado sube de 90.2% a solo 93.1%, no de un salto grande."
       ]
     }
   ]

@@ -208,6 +208,14 @@
         Esta forma es típica de una vía urbana (dos picos, mediodía y tarde), pero <b>no es la curva real medida en este punto</b>
         salvo en las horas ya marcadas. Para un TPD defendible en todas las horas, hacen falta más muestras repartidas en el día.
       </div>
+
+      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid #eceef1">
+        <svg id="reloj-precision-svg" width="220" height="220" style="flex:0 0 auto"></svg>
+        <div style="flex:1;min-width:240px">
+          <h3 style="margin:0 0 6px;font-size:14.5px">Reloj de precisión</h3>
+          <div class="headline-sub" id="texto-reloj-precision" style="margin:0"></div>
+        </div>
+      </div>
     </div>
 
     <!-- SUPUESTOS -->
@@ -254,6 +262,17 @@
 
   pulsoDibujarFlujo(document.getElementById("flujo-svg"), m.flujo, m.conflicto, m.duracion_s);
   pulsoDibujarCurva(document.getElementById("curva-svg"), m.curva_horaria, new Set(puntoJson.mediciones.map((x) => x.hora_muestra)));
+
+  const precision = pulsoDibujarRelojPrecision(document.getElementById("reloj-precision-svg"), puntoJson);
+  document.getElementById("texto-reloj-precision").innerHTML =
+    `Con <b>${precision.n} vuelo${precision.n === 1 ? "" : "s"}</b> combinado${precision.n === 1 ? "" : "s"} para este punto, el TPD combinado
+    tiene una precisión estimada de <b>${precision.pct}%</b> (intervalo de confianza del 95%).
+    Esto sale de la misma idea detrás de los Factores de Expansión Horarios (FEH) que estudia LanammeUCR/MOPT para la red vial de Costa Rica:
+    cada vuelo es una extrapolación independiente a día completo, y promediar varias reduce el error en proporción a la raíz cuadrada de cuántas se tienen —
+    con rendimientos decrecientes (pasar de 1 a 3 vuelos ayuda mucho más que pasar de 10 a 12).
+    <br><br>
+    <b>Ojo:</b> la curva de este reloj usa un valor de referencia típico de la literatura de conteos cortos, no una varianza medida todavía para esta vía
+    en particular — en cuanto haya suficientes vuelos propios para calcular esa varianza real, este número se vuelve más preciso que una referencia genérica.`;
 
   document.getElementById("btn-pdf").addEventListener("click", () => window.print());
   document.getElementById("btn-print-alt").addEventListener("click", () => window.print());

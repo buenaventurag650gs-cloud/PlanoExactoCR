@@ -54,6 +54,101 @@ function pulsoHorasCubiertas(puntoJson) {
   return horas.size;
 }
 
+/* ---------- Reloj de precisión ----------
+   Cada medición de un punto es una extrapolación INDEPENDIENTE a día completo
+   (ese es justo el supuesto detrás de pulsoCombinarMediciones: promediar, no
+   sumar). La estadística de muestreo dice que el error de ese promedio se
+   reduce con la raíz cuadrada de cuántas extrapolaciones independientes se
+   promedian — es la misma lógica detrás de los Factores de Expansión Horarios
+   (FEH) que LANAMME/MOPT estudian para la red vial de Costa Rica (ver
+   LanammeUCR, "Propuesta para línea de investigación sobre factores de
+   expansión horarios en la red vial cantonal", 2014): más horas y más días
+   distintos medidos, menos depende el TPD final de que ESA hora en particular
+   haya sido representativa.
+
+   PULSO_CV_UNA_MEDICION es qué tan dispersa suele salir una sola extrapolación
+   de un vuelo corto (10 min) a día completo, en términos relativos — es un
+   valor de referencia típico de la literatura de conteos de tránsito (no es
+   un valor medido para esta vía en particular ni un factor oficial de
+   LANAMME/MOPT: en cuanto haya FEH reales para esta vía, este placeholder se
+   reemplaza por la varianza real observada entre los propios vuelos del
+   punto). Con ese valor, 6 mediciones bien repartidas en el día acercan la
+   estimación a ~96% de precisión (intervalo de confianza del 95%) — el resto
+   del camino hacia el 100% se vuelve cada vez más lento: hay rendimientos
+   decrecientes, nunca se llega a "exacto" con una muestra finita.
+*/
+const PULSO_CV_UNA_MEDICION = 0.05; // dispersión relativa típica de un solo vuelo corto, sin medir aún para esta vía
+const PULSO_Z_95 = 1.96;
+
+function pulsoPrecisionEstimada(numMediciones) {
+  const n = Math.max(numMediciones, 1);
+  const errorRelativo = (PULSO_Z_95 * PULSO_CV_UNA_MEDICION) / Math.sqrt(n);
+  const pct = Math.max(0, Math.min(99.9, 100 * (1 - errorRelativo)));
+  let nivel;
+  if (n >= 6) nivel = "buena";
+  else if (n >= 3) nivel = "creciendo";
+  else nivel = "inicial";
+  return { pct: Math.round(pct * 10) / 10, nivel, n };
+}
+
+// Reloj circular (0-24h): un punto por hora, resaltado en azul si esa hora ya
+// tiene una medición real. El centro muestra cuántos vuelos lleva el punto y
+// la precisión estimada de ese promedio.
+function pulsoDibujarRelojPrecision(svg, puntoJson) {
+  const ns = "http://www.w3.org/2000/svg";
+  svg.innerHTML = "";
+  const horasCubiertas = new Set(puntoJson.mediciones.map((m) => m.hora_muestra));
+  const n = puntoJson.mediciones.length;
+  const precision = pulsoPrecisionEstimada(n);
+
+  const W = 220, H = 220, cx = W / 2, cy = H / 2, rExterior = 92, rPunto = 7;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  const aro = document.createElementNS(ns, "circle");
+  aro.setAttribute("cx", cx); aro.setAttribute("cy", cy); aro.setAttribute("r", rExterior);
+  aro.setAttribute("fill", "none"); aro.setAttribute("stroke", "#eceef1"); aro.setAttribute("stroke-width", 2);
+  svg.appendChild(aro);
+
+  for (let h = 0; h < 24; h++) {
+    const ang = (h / 24) * 2 * Math.PI - Math.PI / 2;
+    const x = cx + rExterior * Math.cos(ang);
+    const y = cy + rExterior * Math.sin(ang);
+    const cubierta = horasCubiertas.has(h);
+    const p = document.createElementNS(ns, "circle");
+    p.setAttribute("cx", x); p.setAttribute("cy", y);
+    p.setAttribute("r", cubierta ? rPunto : rPunto * 0.55);
+    p.setAttribute("fill", cubierta ? "#257de0" : "#d9dde3");
+    svg.appendChild(p);
+    if (h % 3 === 0) {
+      const lx = cx + (rExterior + 16) * Math.cos(ang);
+      const ly = cy + (rExterior + 16) * Math.sin(ang);
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", lx); t.setAttribute("y", ly + 3.5);
+      t.setAttribute("text-anchor", "middle");
+      t.setAttribute("font-size", "9.5"); t.setAttribute("fill", "#9aa3af");
+      t.textContent = h + "h";
+      svg.appendChild(t);
+    }
+  }
+
+  const pctTxt = document.createElementNS(ns, "text");
+  pctTxt.setAttribute("x", cx); pctTxt.setAttribute("y", cy - 2);
+  pctTxt.setAttribute("text-anchor", "middle");
+  pctTxt.setAttribute("font-size", "25"); pctTxt.setAttribute("font-weight", "800");
+  pctTxt.setAttribute("fill", "#257de0");
+  pctTxt.textContent = precision.pct + "%";
+  svg.appendChild(pctTxt);
+
+  const subTxt = document.createElementNS(ns, "text");
+  subTxt.setAttribute("x", cx); subTxt.setAttribute("y", cy + 17);
+  subTxt.setAttribute("text-anchor", "middle");
+  subTxt.setAttribute("font-size", "10.5"); subTxt.setAttribute("fill", "#9aa3af");
+  subTxt.textContent = `${n} vuelo${n === 1 ? "" : "s"} · precisión est.`;
+  svg.appendChild(subTxt);
+
+  return precision;
+}
+
 /* ---------- Orientación: del encuadre del video al rumbo real ----------
    Cada medición declara "rumbo_arriba_deg": hacia qué rumbo real (grados desde
    el norte, en sentido horario) apunta el borde superior del cuadro del video.

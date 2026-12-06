@@ -144,6 +144,14 @@ típicamente a horas distintas o repitiendo la misma hora en otra fecha. `comun.
   extrapolación.
 - **Horas cubiertas**: se acumulan las `hora_muestra` de todas las mediciones (esto ya
   era así desde antes, sin cambios).
+- **Reloj de precisión**: `pulsoPrecisionEstimada(n)` y `pulsoDibujarRelojPrecision()` en
+  `comun.js` muestran, además de qué horas están cubiertas, qué tan precisa es la
+  combinación en términos estadísticos — con la misma lógica de los Factores de Expansión
+  Horarios (FEH) que estudia LanammeUCR/MOPT: cada vuelo es una extrapolación
+  independiente, y promediar `n` de ellas reduce el error relativo en 1/√n. Hoy usa un
+  `PULSO_CV_UNA_MEDICION` de referencia (no medido para ninguna vía en particular); el
+  día que un punto acumule suficientes vuelos propios, ese valor se puede reemplazar por
+  la varianza real observada entre sus mediciones.
 - **Escena anotada, isométrico y conflicto**: son de un vuelo puntual — el reporte
   muestra siempre el más reciente, con una tarjeta de "Historial de vuelos" debajo
   listando todos.
