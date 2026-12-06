@@ -41,8 +41,8 @@ array `mediciones` de su archivo; (2) si es un punto nuevo, crear su archivo en
 Cada medición declara `escena.rumbo_arriba_deg`: hacia qué rumbo real apunta el borde
 **superior** del cuadro del video. **Convención a partir del segundo vuelo: el dron
 graba siempre con el norte hacia arriba, así que este valor es `0`.** El primer vuelo
-(Sabana Norte, 5 dic. 2026) se grabó con el norte hacia el borde derecho, por eso lleva
-`270`.
+(Sabana Norte, 5 dic. 2026) se grabó con el norte hacia el borde izquierdo, por eso
+lleva `90`.
 
 De ese número sale todo lo demás de forma automática: el rumbo real de cada sentido
 (A→B / B→A), de qué lado queda cada extremo, el giro del diagrama isométrico para que
