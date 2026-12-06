@@ -1,0 +1,14 @@
+[
+  {
+    "id": "sabana-norte-01",
+    "nombre": "Sabana Norte",
+    "lat": 9.942729,
+    "lng": -84.114356,
+    "canton": "San José",
+    "distrito": "Mata Redonda",
+    "tipo_via": "Secundaria / colectora",
+    "tpda_estimado": 17318,
+    "mediciones": 1,
+    "horas_cubiertas": 1
+  }
+]

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PULSO — Reporte TPD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div class="toolbar">
+  <a class="back" href="index.html">← Todos los puntos</a>
+  <div class="actions">
+    <button class="btn" id="btn-print-alt">Imprimir</button>
+    <button class="btn excel" id="btn-excel">Descargar Excel</button>
+    <button class="btn primary" id="btn-pdf">Descargar PDF</button>
+  </div>
+</div>
+
+<div class="page" id="reporte">
+  <div class="empty-state" id="cargando">Cargando reporte…</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="comun.js"></script>
+<script>
+(async function () {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  const reporteEl = document.getElementById("reporte");
+
+  if (!id) {
+    reporteEl.innerHTML = `<div class="card empty-state">No se indicó qué punto mostrar. <a href="index.html">Volver a la lista de puntos</a>.</div>`;
+    return;
+  }
+
+  let puntoJson;
+  try {
+    const resp = await fetch(`datos/puntos/${encodeURIComponent(id)}.json`);
+    if (!resp.ok) throw new Error("no encontrado");
+    puntoJson = await resp.json();
+  } catch (e) {
+    reporteEl.innerHTML = `<div class="card empty-state">No encontré datos para "${id}". <a href="index.html">Volver a la lista de puntos</a>.</div>`;
+    return;
+  }
+
+  const m = puntoJson.mediciones[puntoJson.mediciones.length - 1]; // última medición (hoy: la única)
+  const u = puntoJson.ubicacion;
+  const tpdaTotal = m.categorias.reduce((a, c) => a + c.tpd, 0);
+  const horasCubiertas = pulsoHorasCubiertas(puntoJson);
+  const estado = pulsoEstadoPunto(horasCubiertas);
+  document.title = `PULSO — ${puntoJson.nombre}`;
+
+  reporteEl.innerHTML = `
+    <!-- ENCABEZADO -->
+    <div class="card header-card">
+      <div>
+        <div class="brand">PlanoExacto · PULSO</div>
+        <h1>${puntoJson.nombre}</h1>
+        <div class="meta-row"><span>Fecha de grabación</span><span>${m.fecha_label}</span></div>
+        <div class="meta-row"><span>Duración de muestra</span><span>${(m.duracion_s / 60).toFixed(0)} min (${m.duracion_s} s)</span></div>
+        <div class="meta-row"><span>Tipo de vía</span><span>${u.tipo_via}</span></div>
+        <div class="meta-row"><span>Día</span><span>${m.dia_tipo}</span></div>
+        <div class="meta-row"><span>Coordenadas</span><span>${u.lat}, ${u.lng}</span></div>
+        <div class="meta-row"><span>Cantón / distrito</span><span>${u.canton} / ${u.distrito} ${u.distrito_estimado ? '<span style="font-weight:400;color:var(--text-secondary)">(estimado)</span>' : ""}</span></div>
+        <div class="meta-row"><span>Altura de vuelo (dron)</span><span>${m.altura_vuelo_m} m sobre el terreno</span></div>
+        <div class="meta-row" style="border-bottom:none"><span>Cobertura horaria</span><span><span class="estado-badge estado-${estado.clase}">${estado.label} · ${horasCubiertas}/${PULSO_HORAS_OBJETIVO} horas</span></span></div>
+      </div>
+      <div>
+        <div id="mini-mapa" class="mini-map"></div>
+        <div class="map-caption">
+          ${u.lat}, ${u.lng} — ${u.canton}, ${u.distrito}${u.distrito_estimado ? " (estimado)" : ""}<br>
+          <a href="https://www.google.com/maps?q=${u.lat},${u.lng}" target="_blank" rel="noopener">ver en Google Maps</a> ·
+          <a href="https://www.openstreetmap.org/?mlat=${u.lat}&mlon=${u.lng}#map=17/${u.lat}/${u.lng}" target="_blank" rel="noopener">ver en OpenStreetMap</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TPD HEADLINE -->
+    <div class="card">
+      <h2>TPD estimado <span class="tag">cálculo ilustrativo</span></h2>
+      <div class="headline">
+        <span class="num">${pulsoFmtNum(tpdaTotal)}</span>
+        <span class="unit">vehículos / día (TPDA estimado)</span>
+      </div>
+      <div class="headline-sub">
+        Expandido desde ${puntoJson.mediciones.length === 1 ? "una sola muestra" : puntoJson.mediciones.length + " muestras"} usando una curva horaria genérica.
+        ${estado.clase === "solido" ? "Con la cobertura horaria actual, este número ya es razonablemente defendible." : "No es un número defendible todavía — ver sección de supuestos abajo."}
+      </div>
+      <table class="data" style="margin-top:18px">
+        <tr><th>Categoría</th><th class="num">En la muestra</th><th class="num">Est. por hora</th><th class="num">TPD (este día)</th></tr>
+        ${m.categorias.map((c) => `<tr><td>${c.nombre}</td><td class="num">${c.muestra}</td><td class="num">${pulsoFmtNum(c.est_hora)}</td><td class="num">${pulsoFmtNum(c.tpd)}</td></tr>`).join("")}
+      </table>
+    </div>
+
+    <!-- COMPOSICION VEHICULAR -->
+    <div class="card">
+      <h2>Composición vehicular (muestra de ${(m.duracion_s / 60).toFixed(0)} min)</h2>
+      ${(() => {
+        const totalMuestra = m.categorias.reduce((a, c) => a + c.muestra, 0);
+        return m.categorias.map((c) => `
+          <div class="bar-row">
+            <span class="bar-label">${c.nombre}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${((c.muestra / totalMuestra) * 100).toFixed(1)}%;background:${c.color}"></div></div>
+            <span class="bar-val">${c.muestra}</span>
+          </div>`).join("") +
+          `<div class="headline-sub" style="margin-top:10px">Total: ${pulsoFmtNum(totalMuestra)} cruces detectados.</div>`;
+      })()}
+    </div>
+
+    <!-- VELOCIDAD -->
+    <div class="card">
+      <h2>Velocidad promedio por categoría <span class="tag">km/h</span></h2>
+      <div class="speed-grid">
+        ${m.categorias.map((c) => `<div class="speed-tile"><div class="v" style="color:${c.color}">${c.velocidad_kmh}</div><div class="l">${c.nombre}</div></div>`).join("")}
+      </div>
+      <div class="headline-sub" style="margin-top:14px">
+        Velocidad calculada a partir de la trayectoria real de cada vehículo (metros/segundo convertidos a km/h), usando la calibración de escala de este punto de medición.
+      </div>
+    </div>
+
+    <!-- DINAMICA DE FLUJOS Y CONFLICTOS -->
+    <div class="card">
+      <h2>Dinámica de flujos y conflictos <span class="tag" id="tag-flujo">cargando mapa…</span></h2>
+      <div id="mapa-flujo-wrap">
+        <div id="mapa-flujo" class="mapa-flujo"></div>
+        <div class="map-caption" id="mapa-flujo-caption">Trazando la vía real a partir de OpenStreetMap…</div>
+      </div>
+      <div class="legend" style="margin-top:14px">
+        <div class="legend-item"><span class="legend-dot" style="background:var(--series-blue)"></span>Sentido A→B (${pulsoFmtNum(m.flujo.A_B.vehiculos)} veh., ${m.flujo.A_B.velocidad_kmh} km/h prom.)</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--series-orange)"></span>Sentido B→A (${pulsoFmtNum(m.flujo.B_A.vehiculos)} veh., ${m.flujo.B_A.velocidad_kmh} km/h prom.)</div>
+        ${m.conflicto ? '<div class="legend-item"><span class="legend-dot" style="background:var(--series-red)"></span>Posible conflicto peatón–vehículo</div>' : ""}
+      </div>
+      <table class="data" style="margin-top:6px">
+        <tr><th>Sentido</th><th class="num">Vehículos</th><th class="num">% del total</th><th class="num">Vel. promedio</th></tr>
+        <tr><td>A→B</td><td class="num">${pulsoFmtNum(m.flujo.A_B.vehiculos)}</td><td class="num">${m.flujo.A_B.pct}%</td><td class="num">${m.flujo.A_B.velocidad_kmh} km/h</td></tr>
+        <tr><td>B→A</td><td class="num">${pulsoFmtNum(m.flujo.B_A.vehiculos)}</td><td class="num">${m.flujo.B_A.pct}%</td><td class="num">${m.flujo.B_A.velocidad_kmh} km/h</td></tr>
+      </table>
+      ${m.flujo.nota ? `<div class="headline-sub" style="margin-top:14px">${m.flujo.nota}</div>` : ""}
+      ${m.conflicto ? `<div class="headline-sub" style="margin-top:10px"><b>Conflicto identificado:</b> ${m.conflicto.descripcion}</div>` : ""}
+      <div class="headline-sub" style="margin-top:10px;color:#9a4b00">
+        La correspondencia entre A/B y los extremos reales de la vía es provisional (se toma la vía más cercana a las coordenadas medidas) hasta confirmar con el nombre de la calle o una referencia en terreno.
+      </div>
+
+      <details style="margin-top:16px">
+        <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--text-secondary)">Ver también el diagrama esquemático</summary>
+        <div class="curve-wrap" style="margin-top:12px"><svg class="curve-svg" width="800" height="460" viewBox="0 0 800 460" id="flujo-svg"></svg></div>
+      </details>
+    </div>
+
+    <!-- CURVA HORARIA -->
+    <div class="card">
+      <h2>Curva horaria usada para la expansión <span class="tag">genérica — no medida</span></h2>
+      <div class="curve-wrap"><svg class="curve-svg" width="800" height="200" viewBox="0 0 800 200" id="curva-svg"></svg></div>
+      <div class="headline-sub">
+        En azul, la${puntoJson.mediciones.length === 1 ? "" : "s"} hora${puntoJson.mediciones.length === 1 ? "" : "s"} del día que ya tiene${puntoJson.mediciones.length === 1 ? "" : "n"} una medición real; en gris, el resto —
+        se completa con <b>${horasCubiertas}/${PULSO_HORAS_OBJETIVO}</b> franjas horarias cubiertas (6am–8pm).
+        Esta forma es típica de una vía urbana (dos picos, mediodía y tarde), pero <b>no es la curva real medida en este punto</b>
+        salvo en las horas ya marcadas. Para un TPD defendible en todas las horas, hacen falta más muestras repartidas en el día.
+      </div>
+    </div>
+
+    <!-- SUPUESTOS -->
+    <div class="card">
+      <h2>Supuestos y método</h2>
+      <ul class="assum-list">
+        ${m.supuestos.map((s) => `<li>${s}</li>`).join("")}
+        ${m.limitaciones.map((s) => `<li class="limit">${s}</li>`).join("")}
+      </ul>
+    </div>
+
+    <footer>PULSO by PlanoExacto — reporte generado automáticamente a partir de video de dron. Cada número aquí viene acompañado de su supuesto.</footer>
+  `;
+
+  // Diagramas SVG y botones primero: no deben depender de que el mapa (más abajo) cargue bien.
+  pulsoDibujarFlujo(document.getElementById("flujo-svg"), m.flujo, m.conflicto, m.duracion_s);
+  pulsoDibujarCurva(document.getElementById("curva-svg"), m.curva_horaria, new Set(puntoJson.mediciones.map((x) => x.hora_muestra)));
+
+  document.getElementById("btn-pdf").addEventListener("click", () => window.print());
+  document.getElementById("btn-print-alt").addEventListener("click", () => window.print());
+  document.getElementById("btn-excel").addEventListener("click", () => pulsoExportarExcel(puntoJson));
+
+  // Los mapas Leaflet se guardan acá para poder recalcular su tamaño justo antes
+  // de imprimir (el ancho de página cambia en @media print, y Leaflet dibuja las
+  // teselas según el tamaño que tenía el contenedor al momento de crearse).
+  window.__pulsoMapas = [];
+  window.addEventListener("beforeprint", () => {
+    window.__pulsoMapas.forEach((mp) => { try { mp.invalidateSize(); } catch (e) {} });
+  });
+
+  // Mini-mapa de ubicación (Leaflet + OSM) — ya no hace falta el pin estático, estamos
+  // fuera del sandbox de artefactos. Try/catch aparte: si falla (red, bloqueador de
+  // anuncios, etc.) no debe tumbar nada de lo de arriba.
+  try {
+    const miniMapa = L.map("mini-mapa", { zoomControl: false, dragging: false, scrollWheelZoom: false, attributionControl: false });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(miniMapa);
+    miniMapa.setView([u.lat, u.lng], 16);
+    L.marker([u.lat, u.lng]).addTo(miniMapa);
+    window.__pulsoMapas.push(miniMapa);
+  } catch (e) {
+    console.warn("No se pudo cargar el mini-mapa:", e);
+    document.getElementById("mini-mapa").style.display = "none";
+  }
+
+  // Mapa real de dinámica de flujos (Overpass + Leaflet). Puede tardar unos segundos
+  // o fallar (Overpass puede estar lento, o no hay vía mapeada a menos de 60m en OSM) —
+  // en ese caso dejamos el diagrama esquemático como la referencia principal.
+  const captionFlujo = document.getElementById("mapa-flujo-caption");
+  const tagFlujo = document.getElementById("tag-flujo");
+  pulsoDibujarMapaFlujo(document.getElementById("mapa-flujo"), u.lat, u.lng, m.flujo, m.conflicto, m.duracion_s, puntoJson.id)
+    .then((mapaFlujo) => {
+      window.__pulsoMapas.push(mapaFlujo);
+      captionFlujo.textContent = "Trazado tomado de OpenStreetMap — el grosor de cada línea es proporcional al volumen de ese sentido.";
+      tagFlujo.textContent = "sobre mapa real";
+    })
+    .catch((e) => {
+      console.warn("No se pudo trazar el mapa real de flujos:", e);
+      document.getElementById("mapa-flujo-wrap").style.display = "none";
+      tagFlujo.textContent = "diagrama esquemático";
+      const card = document.getElementById("mapa-flujo-wrap").closest(".card");
+      const aviso = document.createElement("div");
+      aviso.className = "headline-sub";
+      aviso.style.color = "#9a4b00";
+      aviso.textContent = "No se pudo obtener el trazado real de la vía en este momento (OpenStreetMap/Overpass no respondió). Usá el diagrama esquemático de abajo mientras tanto.";
+      card.insertBefore(aviso, card.querySelector(".legend"));
+      card.querySelector("details").open = true;
+    });
+})();
+</script>
+
+</body>
+</html>
