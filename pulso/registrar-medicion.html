@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PULSO — Registrar una medición</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+  .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 14px 0 18px; }
+  .campo label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6b7280; margin-bottom: 6px; }
+  .campo input, .campo select, .campo textarea {
+    width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; font-size: 15px;
+    border: 1px solid #d9dde3; border-radius: 10px; background: #fff; color: #1d1d1f;
+  }
+  .campo textarea { resize: vertical; min-height: 64px; }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: #257de0; box-shadow: 0 0 0 3px rgba(37,125,224,.14); }
+  .campo .pista { font-size: 11.5px; color: #8b94a0; margin-top: 5px; }
+  .acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .estado { margin-top: 14px; font-size: 14px; }
+  .estado.error { color: #b3261e; }
+  .estado.ok { color: #0a7a3d; }
+  h2 { margin-bottom: 4px; }
+  .paso-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+              background: #257de0; color: #fff; font-size: 13px; font-weight: 800; margin-right: 8px; }
+  .fila-cat { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr auto; gap: 10px; align-items: end; margin-bottom: 10px; }
+  .fila-cat label { font-size: 10.5px; }
+  .fila-cat .quitar { background: none; border: none; color: #b3261e; font-size: 20px; cursor: pointer; line-height: 1; padding: 8px; }
+  .modo-grupo { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+  .modo-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid #d9dde3; background: #fff; font-size: 12.5px; font-weight: 600;
+              color: #4b5563; cursor: pointer; }
+  .modo-btn.activo { background: #257de0; border-color: #257de0; color: #fff; }
+  .modo-btn .punto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .lienzo-wrap { position: relative; display: inline-block; max-width: 100%; border: 1px solid #eceef1; border-radius: 12px; overflow: hidden; background: #f6f7f9; }
+  .lienzo-wrap canvas { display: block; max-width: 100%; height: auto; cursor: crosshair; }
+  .lienzo-vacio { padding: 60px 20px; text-align: center; color: #8b94a0; font-size: 13.5px; }
+  pre.salida { background: #1d1f23; color: #e6e8eb; padding: 14px; border-radius: 12px; font-size: 11.5px;
+               max-height: 320px; overflow: auto; margin-top: 16px; white-space: pre-wrap; word-break: break-all; }
+  details.avanzado { margin-top: 10px; }
+  details.avanzado summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  ol.pasos { line-height: 1.75; padding-left: 20px; }
+  ol.pasos code { background: #f1f3f5; padding: 1.5px 6px; border-radius: 5px; font-size: 13px; }
+  .coberturas { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .hora-chip { width: 26px; height: 22px; border-radius: 5px; font-size: 10.5px; display: flex; align-items: center; justify-content: center;
+               background: #eceef1; color: #9aa3af; }
+  .hora-chip.cubierta { background: #257de0; color: #fff; font-weight: 700; }
+  .hora-chip.nueva { background: #0a7a3d; color: #fff; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <div class="brand">PLANOEXACTO · PULSO</div>
+    <h1 style="margin-top:4px">Registrar una medición (un vuelo)</h1>
+    <p class="headline-sub">
+      Arma el bloque JSON de un vuelo nuevo sobre un punto que ya existe — tipeando los números
+      y marcando con clics la escena anotada en vez de calcular coordenadas a mano. No sube nada
+      a ningún servidor (PULSO no tiene backend): al final descargás o copiás el JSON y lo pegás
+      vos en el repo, igual que con <code>capturar-contexto.html</code>.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2><span class="paso-num">1</span>Punto y datos del vuelo</h2>
+    <div class="campos">
+      <div class="campo">
+        <label for="id-punto">ID del punto</label>
+        <input id="id-punto" placeholder="sabana-norte-01">
+        <div class="pista">El mismo de <code>datos/puntos/&lt;id&gt;.json</code></div>
+      </div>
+      <div class="campo" style="align-self:end">
+        <button class="btn" id="btn-cargar" type="button">Cargar punto existente</button>
+      </div>
+    </div>
+    <div class="estado" id="estado-carga"></div>
+    <div id="resumen-punto" style="display:none">
+      <div class="pista">Horas ya cubiertas (azul) — elegí abajo una hora que todavía esté en gris:</div>
+      <div class="coberturas" id="coberturas"></div>
+    </div>
+
+    <div class="campos" style="margin-top:18px">
+      <div class="campo">
+        <label for="fecha-label">Fecha y hora (texto)</label>
+        <input id="fecha-label" placeholder="Lunes 7 dic. 2026, 7:00 a.m.">
+      </div>
+      <div class="campo">
+        <label for="hora-muestra">Hora de la muestra (0–23)</label>
+        <input id="hora-muestra" type="number" min="0" max="23" placeholder="7">
+      </div>
+      <div class="campo">
+        <label for="dia-tipo">Día</label>
+        <select id="dia-tipo">
+          <option>Entre semana</option>
+          <option>Fin de semana</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="duracion-s">Duración de la muestra (s)</label>
+        <input id="duracion-s" type="number" value="600">
+      </div>
+      <div class="campo">
+        <label for="altura-vuelo">Altura de vuelo (m)</label>
+        <input id="altura-vuelo" type="number" step="0.1" placeholder="49.8">
+        <div class="pista">Si cambió respecto al vuelo anterior, la calibración de velocidad hay que rehacerla para este video.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="paso-num">2</span>Escena anotada</h2>
+    <p class="headline-sub">
+      Subí un cuadro del video ya procesado (el mismo que vas a poner en <code>medios/</code>).
+      Elegí un modo abajo y hacé clic sobre la imagen para marcar cada posición — se calculan solas
+      las coordenadas 0–1 que pide el reporte.
+    </p>
+    <div class="campo" style="max-width:360px">
+      <label for="archivo-imagen">Imagen del cuadro</label>
+      <input id="archivo-imagen" type="file" accept="image/*">
+    </div>
+    <div class="modo-grupo" id="modo-grupo">
+      <button class="modo-btn" data-modo="extremo_A" type="button"><span class="punto" style="background:#257de0"></span>Extremo A</button>
+      <button class="modo-btn" data-modo="extremo_B" type="button"><span class="punto" style="background:#f47230"></span>Extremo B</button>
+      <button class="modo-btn" data-modo="flecha_A_B" type="button"><span class="punto" style="background:#257de0"></span>Flecha A→B (clic inicio, clic fin)</button>
+      <button class="modo-btn" data-modo="flecha_B_A" type="button"><span class="punto" style="background:#f47230"></span>Flecha B→A (clic inicio, clic fin)</button>
+      <button class="modo-btn" data-modo="linea_conteo" type="button"><span class="punto" style="background:#c0392b"></span>Línea de conteo (un clic)</button>
+    </div>
+    <div class="lienzo-wrap" id="lienzo-wrap">
+      <div class="lienzo-vacio" id="lienzo-vacio">Subí una imagen arriba para empezar a marcar.</div>
+      <canvas id="lienzo" style="display:none"></canvas>
+    </div>
+    <div class="estado" id="estado-marcas"></div>
+
+    <div class="campos" style="margin-top:16px">
+      <div class="campo">
+        <label for="nombre-archivo-imagen">Ruta de la imagen en el repo</label>
+        <input id="nombre-archivo-imagen" placeholder="medios/sabana-norte-01-cuadro-2.jpg">
+        <div class="pista">Ahí es donde vas a copiar el archivo — el JSON solo guarda esta ruta.</div>
+      </div>
+      <div class="campo">
+        <label for="rumbo-arriba">Rumbo arriba del cuadro (grados)</label>
+        <input id="rumbo-arriba" type="number" value="0">
+        <div class="pista">Norte arriba = 0 (convención desde el 2.º vuelo). Confirmalo mirando el video, no lo asumas.</div>
+      </div>
+      <div class="campo" style="grid-column: 1 / -1">
+        <label for="pie-imagen">Pie de foto</label>
+        <textarea id="pie-imagen">Cuadro del video procesado: cada caja es una detección del modelo, con su categoría, su identificador de seguimiento y su velocidad instantánea. La línea roja es la línea de conteo; el contador de arriba a la izquierda va sumando los cruces.</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="paso-num">3</span>Categorías detectadas</h2>
+    <div id="filas-categorias"></div>
+    <button class="btn" id="btn-agregar-cat" type="button">+ Agregar categoría</button>
+    <p class="pista" style="margin-top:10px">
+      "Est. por hora" sale solo (muestra × 3600 / duración) — es solo informativo. "TPD" lo escribís vos con tu
+      propia expansión a día completo (la misma metodología del vuelo anterior): no se deriva automáticamente,
+      para no inventar un número que no sea el tuyo.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2><span class="paso-num">4</span>Dinámica de flujos y conflicto</h2>
+    <div class="campos">
+      <div class="campo">
+        <label for="ab-veh">A → B · vehículos</label>
+        <input id="ab-veh" type="number" value="0">
+      </div>
+      <div class="campo">
+        <label for="ab-vel">A → B · velocidad (km/h)</label>
+        <input id="ab-vel" type="number" value="0">
+      </div>
+      <div class="campo">
+        <label for="ba-veh">B → A · vehículos</label>
+        <input id="ba-veh" type="number" value="0">
+      </div>
+      <div class="campo">
+        <label for="ba-vel">B → A · velocidad (km/h)</label>
+        <input id="ba-vel" type="number" value="0">
+      </div>
+      <div class="campo" style="grid-column: 1 / -1">
+        <label for="flujo-nota">Nota sobre el flujo (opcional)</label>
+        <textarea id="flujo-nota" placeholder="Comparación entre sentidos, lo que llame la atención de este vuelo…"></textarea>
+      </div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-top:4px">
+      <input type="checkbox" id="hay-conflicto" style="width:auto"> Se detectó un conflicto peatón–vehículo
+    </label>
+    <div class="campos" id="campos-conflicto" style="display:none;margin-top:10px">
+      <div class="campo" style="grid-column: 1 / -1">
+        <label for="conflicto-desc">Descripción</label>
+        <textarea id="conflicto-desc" placeholder="De dónde sale, a qué distancia de cruces vehiculares, etc."></textarea>
+      </div>
+      <div class="campo">
+        <label for="conflicto-t">Segundo del video (t_prop_s)</label>
+        <input id="conflicto-t" type="number" value="0">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="paso-num">5</span>Curva horaria, supuestos y límites</h2>
+    <details class="avanzado" open>
+      <summary>Curva horaria de expansión (se precarga la del punto, si lo cargaste arriba)</summary>
+      <div class="campo" style="margin-top:10px">
+        <textarea id="curva-horaria" style="min-height:90px;font-family:monospace;font-size:12.5px" placeholder='{"0":0.004,"1":0.002,…}'></textarea>
+        <div class="pista">JSON de 24 claves (hora → fracción del día). Si no lo tocás, se reusa tal cual del punto cargado.</div>
+      </div>
+    </details>
+    <div class="campo" style="margin-top:14px">
+      <label for="supuestos">Supuestos (uno por línea)</label>
+      <textarea id="supuestos" style="min-height:90px"></textarea>
+    </div>
+    <div class="campo">
+      <label for="limitaciones">Limitaciones (uno por línea)</label>
+      <textarea id="limitaciones" style="min-height:90px"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="paso-num">6</span>Generar</h2>
+    <div class="acciones">
+      <button class="btn primary" id="btn-generar" type="button">Generar bloque JSON</button>
+      <button class="btn" id="btn-descargar" disabled>Descargar JSON</button>
+      <button class="btn" id="btn-copiar" disabled>Copiar al portapapeles</button>
+    </div>
+    <div class="estado" id="estado-generar"></div>
+    <pre class="salida" id="salida" style="display:none"></pre>
+    <div id="bloque-indice" style="display:none;margin-top:16px">
+      <h2 style="font-size:16px">Para <code>datos/indice.json</code> (con este vuelo ya sumado)</h2>
+      <pre class="salida" id="salida-indice"></pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Qué hacer con esto</h2>
+    <ol class="pasos">
+      <li>Copiá la imagen del cuadro a la ruta que pusiste en <code>medios/</code>.</li>
+      <li>Agregá el bloque JSON generado al final del array <code>mediciones</code> en <code>datos/puntos/&lt;id&gt;.json</code>.</li>
+      <li>Actualizá <code>datos/indice.json</code> para ese punto con el segundo bloque generado arriba
+        (<code>tpda_estimado</code>, <code>mediciones</code> y <code>horas_cubiertas</code> ya vienen combinados).</li>
+      <li>Commit y desplegar, como con cualquier otro dato del punto. El contexto vial
+        (<code>datos/contexto/&lt;id&gt;.json</code>) no se toca — es del punto, no del vuelo.</li>
+    </ol>
+  </div>
+
+</div>
+
+<script src="comun.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let puntoExistente = null;
+  const CATS_DEFAULT = [
+    { nombre: "Liviano", color: "var(--series-blue)" },
+    { nombre: "Moto", color: "var(--series-orange)" },
+    { nombre: "Peatón", color: "var(--series-aqua)" },
+    { nombre: "Pesado", color: "var(--series-yellow)" },
+    { nombre: "Bus", color: "var(--series-magenta)" },
+  ];
+
+  function msg(el, texto, clase) {
+    el.textContent = texto;
+    el.className = "estado" + (clase ? " " + clase : "");
+  }
+
+  /* ---------- Paso 1: cargar el punto existente ---------- */
+  async function cargarPunto() {
+    const id = $("id-punto").value.trim();
+    if (!id) return msg($("estado-carga"), "Falta el ID del punto.", "error");
+    msg($("estado-carga"), "Cargando…");
+    try {
+      const resp = await fetch(`datos/puntos/${encodeURIComponent(id)}.json`);
+      if (!resp.ok) throw new Error("no encontrado");
+      puntoExistente = await resp.json();
+      const horas = new Set(puntoExistente.mediciones.map((m) => m.hora_muestra));
+      const cont = $("coberturas");
+      cont.innerHTML = "";
+      for (let h = 0; h < 24; h++) {
+        const chip = document.createElement("div");
+        chip.className = "hora-chip" + (horas.has(h) ? " cubierta" : "");
+        chip.textContent = h;
+        chip.dataset.hora = h;
+        cont.appendChild(chip);
+      }
+      $("resumen-punto").style.display = "";
+      // Precarga la curva horaria del último vuelo, para no retipear 24 números.
+      const ultima = puntoExistente.mediciones[puntoExistente.mediciones.length - 1];
+      if (ultima && ultima.curva_horaria) $("curva-horaria").value = JSON.stringify(ultima.curva_horaria);
+      if (ultima && ultima.altura_vuelo_m && !$("altura-vuelo").value) $("altura-vuelo").value = ultima.altura_vuelo_m;
+      // Marca la hora elegida (si ya hay una tipeada) y la resalta al cambiar.
+      actualizarChipHoraNueva();
+      msg($("estado-carga"), `Listo: ${puntoExistente.nombre} — ${puntoExistente.mediciones.length} vuelo(s) ya registrados, ${horas.size}/${PULSO_HORAS_OBJETIVO} horas cubiertas.`, "ok");
+    } catch (e) {
+      puntoExistente = null;
+      $("resumen-punto").style.display = "none";
+      msg($("estado-carga"), "No encontré ese punto en datos/puntos/ — revisá el ID.", "error");
+    }
+  }
+  function actualizarChipHoraNueva() {
+    const cont = $("coberturas");
+    if (!cont) return;
+    const h = parseInt($("hora-muestra").value, 10);
+    [...cont.children].forEach((chip) => {
+      const esta = parseInt(chip.dataset.hora, 10) === h;
+      chip.classList.toggle("nueva", esta && !chip.classList.contains("cubierta"));
+    });
+  }
+  $("btn-cargar").addEventListener("click", cargarPunto);
+  $("hora-muestra").addEventListener("input", actualizarChipHoraNueva);
+
+  /* ---------- Paso 2: escena — subir imagen y marcar con clics ---------- */
+  const canvas = $("lienzo"), ctx2d = canvas.getContext("2d");
+  let img = null, escala = 1;
+  const marcas = { extremo_A: null, extremo_B: null, flecha_A_B: null, flecha_B_A: null, linea_conteo_y: null };
+  let modoActual = null, flechaTemp = null;
+
+  $("archivo-imagen").addEventListener("change", (ev) => {
+    const file = ev.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    img = new Image();
+    img.onload = () => {
+      $("lienzo-vacio").style.display = "none";
+      canvas.style.display = "";
+      const maxAncho = 900;
+      escala = img.naturalWidth > maxAncho ? maxAncho / img.naturalWidth : 1;
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      canvas.style.width = (img.naturalWidth * escala) + "px";
+      Object.keys(marcas).forEach((k) => (marcas[k] = null));
+      flechaTemp = null;
+      redibujar();
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  });
+
+  document.querySelectorAll(".modo-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      modoActual = b.dataset.modo;
+      flechaTemp = null;
+      document.querySelectorAll(".modo-btn").forEach((x) => x.classList.toggle("activo", x === b));
+      msg($("estado-marcas"), modoActual.startsWith("flecha") ? "Hacé clic en el inicio de la flecha, y después en la punta." : "Hacé clic sobre la imagen para marcar.");
+    });
+  });
+
+  canvas.addEventListener("click", (ev) => {
+    if (!modoActual || !img) return;
+    const rect = canvas.getBoundingClientRect();
+    const fx = (ev.clientX - rect.left) / rect.width;
+    const fy = (ev.clientY - rect.top) / rect.height;
+    if (modoActual === "extremo_A" || modoActual === "extremo_B") {
+      marcas[modoActual] = { x: +fx.toFixed(4), y: +fy.toFixed(4) };
+    } else if (modoActual === "linea_conteo") {
+      marcas.linea_conteo_y = +fy.toFixed(4);
+    } else if (modoActual === "flecha_A_B" || modoActual === "flecha_B_A") {
+      if (!flechaTemp) {
+        flechaTemp = { x1: +fx.toFixed(4), y1: +fy.toFixed(4) };
+      } else {
+        marcas[modoActual] = { x1: flechaTemp.x1, y1: flechaTemp.y1, x2: +fx.toFixed(4), y2: +fy.toFixed(4) };
+        flechaTemp = null;
+      }
+    }
+    redibujar();
+  });
+
+  function redibujar() {
+    if (!img) return;
+    ctx2d.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const W = canvas.width, H = canvas.height;
+    function punto(p, color, letra) {
+      if (!p) return;
+      ctx2d.beginPath();
+      ctx2d.arc(p.x * W, p.y * H, 9, 0, Math.PI * 2);
+      ctx2d.fillStyle = color; ctx2d.fill();
+      ctx2d.lineWidth = 2.5; ctx2d.strokeStyle = "#fff"; ctx2d.stroke();
+      if (letra) { ctx2d.fillStyle = "#fff"; ctx2d.font = "bold 12px sans-serif"; ctx2d.textAlign = "center"; ctx2d.fillText(letra, p.x * W, p.y * H + 4); }
+    }
+    function flecha(f, color) {
+      if (!f) return;
+      ctx2d.beginPath();
+      ctx2d.moveTo(f.x1 * W, f.y1 * H);
+      ctx2d.lineTo(f.x2 * W, f.y2 * H);
+      ctx2d.lineWidth = 4; ctx2d.strokeStyle = color; ctx2d.stroke();
+      punto({ x: f.x2, y: f.y2 }, color, null);
+    }
+    if (marcas.linea_conteo_y !== null) {
+      ctx2d.beginPath(); ctx2d.moveTo(0, marcas.linea_conteo_y * H); ctx2d.lineTo(W, marcas.linea_conteo_y * H);
+      ctx2d.lineWidth = 3; ctx2d.strokeStyle = "#c0392b"; ctx2d.stroke();
+    }
+    flecha(marcas.flecha_A_B, "#257de0");
+    flecha(marcas.flecha_B_A, "#f47230");
+    if (flechaTemp) punto(flechaTemp, "#9aa3af", null);
+    punto(marcas.extremo_A, "#257de0", "A");
+    punto(marcas.extremo_B, "#f47230", "B");
+    const listas = Object.entries(marcas).filter(([, v]) => v !== null).map(([k]) => k);
+    msg($("estado-marcas"), `Marcado: ${listas.length ? listas.join(", ") : "nada todavía"}.`);
+  }
+
+  /* ---------- Paso 3: categorías ---------- */
+  const filasCat = $("filas-categorias");
+  function agregarFilaCategoria(datos) {
+    const fila = document.createElement("div");
+    fila.className = "fila-cat";
+    fila.innerHTML = `
+      <div class="campo"><label>Nombre</label><input class="cat-nombre" value="${datos && datos.nombre || ""}"></div>
+      <div class="campo"><label>En la muestra</label><input class="cat-muestra" type="number" value="${datos && datos.muestra || 0}"></div>
+      <div class="campo"><label>Est./hora</label><input class="cat-est-hora" type="number" readonly style="background:#f6f7f9;color:#8b94a0"></div>
+      <div class="campo"><label>TPD (tu cálculo)</label><input class="cat-tpd" type="number" value="${datos && datos.tpd || 0}"></div>
+      <div class="campo"><label>Velocidad km/h</label><input class="cat-vel" type="number" value="${datos && datos.velocidad_kmh || 0}"></div>
+      <button type="button" class="quitar" title="Quitar">×</button>
+    `;
+    fila.dataset.color = (datos && datos.color) || "var(--series-blue)";
+    fila.querySelector(".quitar").addEventListener("click", () => fila.remove());
+    fila.querySelector(".cat-muestra").addEventListener("input", recalcularEstHora);
+    filasCat.appendChild(fila);
+  }
+  function recalcularEstHora() {
+    const dur = parseFloat($("duracion-s").value) || 1;
+    filasCat.querySelectorAll(".fila-cat").forEach((fila) => {
+      const muestra = parseFloat(fila.querySelector(".cat-muestra").value) || 0;
+      fila.querySelector(".cat-est-hora").value = Math.round(muestra * (3600 / dur));
+    });
+  }
+  $("duracion-s").addEventListener("input", recalcularEstHora);
+  $("btn-agregar-cat").addEventListener("click", () => { agregarFilaCategoria(null); recalcularEstHora(); });
+  CATS_DEFAULT.forEach((c) => agregarFilaCategoria(c));
+  recalcularEstHora();
+
+  /* ---------- Paso 4: conflicto ---------- */
+  $("hay-conflicto").addEventListener("change", (ev) => {
+    $("campos-conflicto").style.display = ev.target.checked ? "" : "none";
+  });
+
+  /* ---------- Paso 6: generar ---------- */
+  function construirMedicion() {
+    const categorias = [...filasCat.querySelectorAll(".fila-cat")].map((fila) => ({
+      nombre: fila.querySelector(".cat-nombre").value.trim(),
+      muestra: parseFloat(fila.querySelector(".cat-muestra").value) || 0,
+      est_hora: parseFloat(fila.querySelector(".cat-est-hora").value) || 0,
+      tpd: parseFloat(fila.querySelector(".cat-tpd").value) || 0,
+      velocidad_kmh: parseFloat(fila.querySelector(".cat-vel").value) || 0,
+      color: fila.dataset.color,
+    })).filter((c) => c.nombre);
+
+    const abVeh = parseFloat($("ab-veh").value) || 0, baVeh = parseFloat($("ba-veh").value) || 0;
+    const totalVeh = abVeh + baVeh || 1;
+
+    const medicion = {
+      fecha_label: $("fecha-label").value.trim(),
+      hora_muestra: parseInt($("hora-muestra").value, 10) || 0,
+      dia_tipo: $("dia-tipo").value,
+      duracion_s: parseFloat($("duracion-s").value) || 0,
+      altura_vuelo_m: parseFloat($("altura-vuelo").value) || 0,
+      escena: {
+        imagen: $("nombre-archivo-imagen").value.trim(),
+        ancho: (img && img.naturalWidth) || 1920,
+        alto: (img && img.naturalHeight) || 1080,
+        pie: $("pie-imagen").value.trim(),
+        rumbo_arriba_deg: parseFloat($("rumbo-arriba").value) || 0,
+        linea_conteo_y: marcas.linea_conteo_y,
+        extremo_A: marcas.extremo_A,
+        extremo_B: marcas.extremo_B,
+        flecha_A_B: marcas.flecha_A_B,
+        flecha_B_A: marcas.flecha_B_A,
+      },
+      categorias,
+      flujo: {
+        A_B: { vehiculos: abVeh, pct: +((abVeh / totalVeh) * 100).toFixed(1), velocidad_kmh: parseFloat($("ab-vel").value) || 0 },
+        B_A: { vehiculos: baVeh, pct: +((baVeh / totalVeh) * 100).toFixed(1), velocidad_kmh: parseFloat($("ba-vel").value) || 0 },
+      },
+      curva_horaria: (() => { try { return JSON.parse($("curva-horaria").value); } catch (e) { return {}; } })(),
+      supuestos: $("supuestos").value.split("\n").map((s) => s.trim()).filter(Boolean),
+      limitaciones: $("limitaciones").value.split("\n").map((s) => s.trim()).filter(Boolean),
+    };
+    if ($("flujo-nota").value.trim()) medicion.flujo.nota = $("flujo-nota").value.trim();
+    if ($("hay-conflicto").checked) {
+      medicion.conflicto = { descripcion: $("conflicto-desc").value.trim(), t_prop_s: parseFloat($("conflicto-t").value) || 0 };
+    }
+    if (parseFloat($("rumbo-arriba").value) !== 0) {
+      medicion.escena.rumbo_nota = "Confirmá y ajustá esta nota: este vuelo no se grabó con el norte arriba.";
+    }
+    return medicion;
+  }
+
+  $("btn-generar").addEventListener("click", () => {
+    if (!$("id-punto").value.trim()) return msg($("estado-generar"), "Falta el ID del punto (paso 1).", "error");
+    if (!$("hora-muestra").value) return msg($("estado-generar"), "Falta la hora de la muestra (paso 1).", "error");
+    const medicion = construirMedicion();
+    $("salida").textContent = JSON.stringify(medicion, null, 2);
+    $("salida").style.display = "";
+    $("btn-descargar").disabled = false;
+    $("btn-copiar").disabled = false;
+
+    // Si se cargó el punto arriba, se puede mostrar también cómo queda su
+    // entrada en datos/indice.json con este vuelo ya sumado — reusando la misma
+    // combinación (pulsoCombinarMediciones) que usa el reporte.
+    if (puntoExistente) {
+      const puntoConNuevoVuelo = { ...puntoExistente, mediciones: [...puntoExistente.mediciones, medicion] };
+      const combinado = pulsoCombinarMediciones(puntoConNuevoVuelo);
+      const entradaIndice = {
+        id: puntoExistente.id,
+        nombre: puntoExistente.nombre,
+        lat: puntoExistente.ubicacion.lat,
+        lng: puntoExistente.ubicacion.lng,
+        canton: puntoExistente.ubicacion.canton,
+        distrito: puntoExistente.ubicacion.distrito,
+        tipo_via: puntoExistente.ubicacion.tipo_via,
+        tpda_estimado: Math.round(combinado.tpdaTotal),
+        mediciones: puntoConNuevoVuelo.mediciones.length,
+        horas_cubiertas: pulsoHorasCubiertas(puntoConNuevoVuelo),
+      };
+      $("salida-indice").textContent = JSON.stringify(entradaIndice, null, 2);
+      $("bloque-indice").style.display = "";
+    }
+    msg($("estado-generar"), "Listo. Revisá el JSON antes de pegarlo — en especial las coordenadas de la escena si no marcaste todas.", "ok");
+  });
+
+  $("btn-descargar").addEventListener("click", () => {
+    const blob = new Blob([$("salida").textContent], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (($("id-punto").value.trim() || "medicion") + "-vuelo.json");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+  });
+  $("btn-copiar").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("salida").textContent);
+      msg($("estado-generar"), "Copiado al portapapeles.", "ok");
+    } catch (e) {
+      msg($("estado-generar"), "No se pudo copiar automáticamente — usá el botón de descargar.", "error");
+    }
+  });
+})();
+</script>
+</body>
+</html>

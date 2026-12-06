@@ -15,12 +15,38 @@ function pulsoFmtNum(n) {
   return Math.round(n).toLocaleString("es-CR");
 }
 
-// Suma de TPD de todas las categorías de la medición más reciente de un punto
-// (cuando haya varias mediciones con horas distintas, esto se vuelve el promedio
-// ponderado entre ellas — por ahora, con una sola medición, es directo).
-function pulsoTpdaDelPunto(puntoJson) {
-  const m = puntoJson.mediciones[puntoJson.mediciones.length - 1];
-  return m.categorias.reduce((acc, c) => acc + c.tpd, 0);
+// Combina todas las mediciones de un punto (que pueden ser de horas distintas
+// del día) en una sola composición por categoría. Cada medición ya expande su
+// propia muestra a un día completo (ese "tpd" por categoría viene calculado
+// aparte, con la curva horaria); con una sola hora medida ese número es una
+// sola estimación del total diario. Con varias horas medidas, cada una es una
+// estimación independiente del MISMO total diario, así que promediarlas (en
+// vez de sumarlas) reduce el error de que una sola hora represente todo el
+// día — se pondera por duración de muestra, para que una muestra de 10 min
+// pese más que una de 3 min. Las "muestra" (vehículos realmente contados) sí
+// se suman: son conteos de cruces distintos, no estimaciones del mismo total.
+function pulsoCombinarMediciones(puntoJson) {
+  const porCategoria = {};
+  puntoJson.mediciones.forEach((m) => {
+    const peso = m.duracion_s || 1;
+    m.categorias.forEach((c) => {
+      const acc = porCategoria[c.nombre] || (porCategoria[c.nombre] = {
+        nombre: c.nombre, color: c.color, muestra: 0, tpdPeso: 0, velPeso: 0, peso: 0,
+      });
+      acc.muestra += c.muestra;
+      acc.tpdPeso += c.tpd * peso;
+      acc.velPeso += c.velocidad_kmh * peso;
+      acc.peso += peso;
+    });
+  });
+  const categorias = Object.values(porCategoria).map((c) => ({
+    nombre: c.nombre,
+    color: c.color,
+    muestra: c.muestra,
+    tpd: c.tpdPeso / c.peso,
+    velocidad_kmh: Math.round((c.velPeso / c.peso) * 10) / 10,
+  }));
+  return { categorias, tpdaTotal: categorias.reduce((a, c) => a + c.tpd, 0) };
 }
 
 function pulsoHorasCubiertas(puntoJson) {

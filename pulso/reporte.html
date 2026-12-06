@@ -46,9 +46,15 @@
     return;
   }
 
-  const m = puntoJson.mediciones[puntoJson.mediciones.length - 1]; // última medición (hoy: la única)
+  // La escena anotada, el isométrico y el conflicto son de UN vuelo puntual (no se
+  // pueden promediar dos fotos): esas secciones siguen mostrando el vuelo más
+  // reciente. El TPD, la composición y la velocidad sí se combinan entre todos los
+  // vuelos del punto — ver pulsoCombinarMediciones.
+  const m = puntoJson.mediciones[puntoJson.mediciones.length - 1]; // vuelo más reciente
+  const multiplesVuelos = puntoJson.mediciones.length > 1;
+  const combinado = pulsoCombinarMediciones(puntoJson);
   const u = puntoJson.ubicacion;
-  const tpdaTotal = m.categorias.reduce((a, c) => a + c.tpd, 0);
+  const tpdaTotal = combinado.tpdaTotal;
   const horasCubiertas = pulsoHorasCubiertas(puntoJson);
   const estado = pulsoEstadoPunto(horasCubiertas);
   document.title = `PULSO — ${puntoJson.nombre}`;
@@ -86,14 +92,34 @@
         <span class="unit">vehículos / día (TPDA estimado)</span>
       </div>
       <div class="headline-sub">
-        Expandido desde ${puntoJson.mediciones.length === 1 ? "una sola muestra" : puntoJson.mediciones.length + " muestras"} usando una curva horaria genérica.
+        ${multiplesVuelos
+          ? `Promedio ponderado (por duración de muestra) entre los ${puntoJson.mediciones.length} vuelos de este punto, cada uno expandido a un día completo con una curva horaria genérica — no la suma de los vuelos.`
+          : "Expandido desde una sola muestra usando una curva horaria genérica."}
         ${estado.clase === "solido" ? "Con la cobertura horaria actual, este número ya es razonablemente defendible." : "No es un número defendible todavía — ver sección de supuestos abajo."}
       </div>
       <table class="data" style="margin-top:18px">
-        <tr><th>Categoría</th><th class="num">En la muestra</th><th class="num">Est. por hora</th><th class="num">TPD (este día)</th></tr>
-        ${m.categorias.map((c) => `<tr><td>${c.nombre}</td><td class="num">${c.muestra}</td><td class="num">${pulsoFmtNum(c.est_hora)}</td><td class="num">${pulsoFmtNum(c.tpd)}</td></tr>`).join("")}
+        <tr><th>Categoría</th><th class="num">Vehículos contados${multiplesVuelos ? " (todos los vuelos)" : ""}</th><th class="num">TPD${multiplesVuelos ? " combinado" : " (este día)"}</th></tr>
+        ${combinado.categorias.map((c) => `<tr><td>${c.nombre}</td><td class="num">${c.muestra}</td><td class="num">${pulsoFmtNum(c.tpd)}</td></tr>`).join("")}
       </table>
     </div>
+
+    <!-- HISTORIAL DE VUELOS -->
+    ${multiplesVuelos ? `
+    <div class="card">
+      <h2>Historial de vuelos de este punto</h2>
+      <table class="data">
+        <tr><th>Fecha</th><th>Hora</th><th>Día</th><th class="num">Duración</th><th class="num">TPD de ese vuelo</th></tr>
+        ${puntoJson.mediciones.map((mm, i) => `<tr${i === puntoJson.mediciones.length - 1 ? ' style="font-weight:700"' : ""}>
+          <td>${mm.fecha_label}${i === puntoJson.mediciones.length - 1 ? ' <span class="tag" style="margin-left:6px">más reciente</span>' : ""}</td>
+          <td>${mm.hora_muestra}h</td><td>${mm.dia_tipo}</td>
+          <td class="num">${(mm.duracion_s / 60).toFixed(0)} min</td>
+          <td class="num">${pulsoFmtNum(mm.categorias.reduce((a, c) => a + c.tpd, 0))}</td>
+        </tr>`).join("")}
+      </table>
+      <div class="headline-sub" style="margin-top:10px">
+        La escena anotada, el diagrama de flujos y el conflicto de abajo son del vuelo más reciente — son evidencia de un video puntual, no se promedian entre vuelos.
+      </div>
+    </div>` : ""}
 
     <!-- LA ESCENA MEDIDA -->
     ${m.escena ? `
@@ -115,16 +141,16 @@
 
     <!-- COMPOSICION VEHICULAR -->
     <div class="card">
-      <h2>Composición vehicular (muestra de ${(m.duracion_s / 60).toFixed(0)} min)</h2>
+      <h2>Composición vehicular ${multiplesVuelos ? `(${puntoJson.mediciones.length} vuelos combinados)` : `(muestra de ${(m.duracion_s / 60).toFixed(0)} min)`}</h2>
       ${(() => {
-        const totalMuestra = m.categorias.reduce((a, c) => a + c.muestra, 0);
-        return m.categorias.map((c) => `
+        const totalMuestra = combinado.categorias.reduce((a, c) => a + c.muestra, 0);
+        return combinado.categorias.map((c) => `
           <div class="bar-row">
             <span class="bar-label">${c.nombre}</span>
             <div class="bar-track"><div class="bar-fill" style="width:${((c.muestra / totalMuestra) * 100).toFixed(1)}%;background:${c.color}"></div></div>
             <span class="bar-val">${c.muestra}</span>
           </div>`).join("") +
-          `<div class="headline-sub" style="margin-top:10px">Total: ${pulsoFmtNum(totalMuestra)} cruces detectados.</div>`;
+          `<div class="headline-sub" style="margin-top:10px">Total: ${pulsoFmtNum(totalMuestra)} cruces detectados${multiplesVuelos ? " en todos los vuelos" : ""}.</div>`;
       })()}
     </div>
 
@@ -132,10 +158,10 @@
     <div class="card">
       <h2>Velocidad promedio por categoría <span class="tag">km/h</span></h2>
       <div class="speed-grid">
-        ${m.categorias.map((c) => `<div class="speed-tile"><div class="v" style="color:${c.color}">${c.velocidad_kmh}</div><div class="l">${c.nombre}</div></div>`).join("")}
+        ${combinado.categorias.map((c) => `<div class="speed-tile"><div class="v" style="color:${c.color}">${c.velocidad_kmh}</div><div class="l">${c.nombre}</div></div>`).join("")}
       </div>
       <div class="headline-sub" style="margin-top:14px">
-        Velocidad calculada a partir de la trayectoria real de cada vehículo (metros/segundo convertidos a km/h), usando la calibración de escala de este punto de medición.
+        Velocidad calculada a partir de la trayectoria real de cada vehículo (metros/segundo convertidos a km/h), usando la calibración de escala de cada vuelo${multiplesVuelos ? " — promedio ponderado por duración de muestra entre vuelos" : " de este punto"}.
       </div>
     </div>
 
@@ -193,7 +219,7 @@
       </ul>
     </div>
 
-    <footer>PULSO by PlanoExacto — reporte generado automáticamente a partir de video de dron. Cada número aquí viene acompañado de su supuesto.</footer>
+    <footer>PULSO by PlanoExacto — reporte generado automáticamente a partir de video de dron. Cada número aquí viene acompañado de su supuesto. <a href="metodologia.html">Cómo se mide (metodología)</a></footer>
   `;
 
   // Diagramas SVG y botones primero: no deben depender de que el mapa (más abajo) cargue bien.

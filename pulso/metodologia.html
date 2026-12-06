@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PULSO — Metodología</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  .paso { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #eceef1; }
+  .paso:last-child { border-bottom: none; }
+  .paso .num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--series-blue); color: #fff;
+               font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .paso .cont h3 { margin: 2px 0 6px; font-size: 16.5px; }
+  .paso .cont p { margin: 0 0 8px; color: var(--text-secondary); font-size: 14.5px; line-height: 1.6; }
+  .paso .cont .herramienta { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+                             background: #eef4fd; color: var(--series-blue); margin-bottom: 8px; }
+  .paso .cont ul { margin: 6px 0 0; padding-left: 18px; color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+  .nota-destacada { background: #f6f9ff; border: 1px solid #dbe6fb; border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; }
+  .dos-flujos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 14px; margin: 12px 0; }
+  .flujo-card { border: 1px solid #eceef1; border-radius: 12px; padding: 14px; }
+  .flujo-card h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--series-blue); }
+  .flujo-card p { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a class="back" href="index.html">← Todos los puntos</a>
+  <span></span>
+</div>
+
+<div class="page">
+
+  <div class="card">
+    <div class="brand">PLANOEXACTO · PULSO</div>
+    <h1 style="margin-top:4px">Cómo se mide cada punto</h1>
+    <p class="headline-sub">
+      PULSO no tiene un sensor permanente en cada esquina: cada número sale de uno o más vuelos de dron,
+      procesados con un modelo de detección, y después combinados y expandidos a un estimado de día completo.
+      Esta página explica el proceso paso a paso — qué se hace una sola vez por punto, y qué se repite en cada vuelo.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">De un solo vuelo</h2>
+
+    <div class="paso">
+      <div class="num">1</div>
+      <div class="cont">
+        <h3>Vuelo de dron</h3>
+        <p>
+          Un dron graba el tramo de vía desde una altura fija, en una franja horaria conocida
+          (por ejemplo, 7:00–7:10 a.m. de un día entre semana). La altura de vuelo y el encuadre
+          se mantienen estables durante toda la toma, porque de ahí sale la calibración de velocidad
+          de los vehículos detectados.
+        </p>
+        <ul>
+          <li>Anotá la altura real de vuelo — si cambia entre vuelos del mismo punto, la calibración de velocidad hay que rehacerla para ese video.</li>
+          <li>El encuadre debe cubrir los dos sentidos de circulación y, si existe, el cruce peatonal de interés.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="num">2</div>
+      <div class="cont">
+        <h3>Procesamiento del video (detección y conteo)</h3>
+        <p>
+          El video se procesa con un modelo de detección y seguimiento (YOLO) que identifica cada vehículo
+          y peatón, lo sigue cuadro a cuadro, lo clasifica por categoría (liviano, moto, pesado, bus, peatón)
+          y estima su velocidad a partir de su desplazamiento sobre el video. Cada cruce por la línea de
+          conteo queda registrado una sola vez por objeto.
+        </p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="num">3</div>
+      <div class="cont">
+        <span class="herramienta">capturar-contexto.html</span>
+        <h3>Captura y validación del contexto vial — una sola vez por punto</h3>
+        <p>
+          Antes del primer vuelo de un punto nuevo (y no otra vez en los vuelos siguientes), se trae el
+          contexto geográfico desde OpenStreetMap: edificios, vías y su jerarquía alrededor del punto. Esta
+          herramienta además valida, mirando el mapa real, el nombre de la vía principal que se está midiendo
+          y genera los letreros de ubicación direccional (p. ej. "hacia San José", "hacia Pavas") a partir de
+          hacia dónde salen las vías principales desde ese punto.
+        </p>
+        <ul>
+          <li>El resultado se guarda una vez en <code>datos/contexto/&lt;id&gt;.json</code> y lo usan por igual todos los vuelos de ese punto.</li>
+          <li>Los letreros se guardan por su rumbo geográfico real, no por cómo venía orientado el dron ese día — así no hay que rehacerlos en cada vuelo nuevo, aunque el dron se oriente distinto.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="num">4</div>
+      <div class="cont">
+        <span class="herramienta">registrar-medicion.html</span>
+        <h3>Registro de la medición — una vez por cada vuelo</h3>
+        <p>
+          Con los conteos ya procesados, esta herramienta arma el bloque de datos de ese vuelo: la escena
+          anotada (el cuadro del video con sus extremos A/B y flechas de flujo marcados con clics, no a
+          mano), las categorías detectadas con su conteo y velocidad, el reparto del flujo entre los dos
+          sentidos, y si hubo algún conflicto peatón–vehículo. Genera el JSON para pegar en
+          <code>datos/puntos/&lt;id&gt;.json</code>.
+        </p>
+        <div class="nota-destacada">
+          <strong>Lo que hay que tener fijo entre vuelos del mismo punto:</strong> a qué extremo físico real
+          llamás "A" y a cuál "B". Si en el segundo vuelo se invierten, el flujo A→B de un vuelo se mezclaría
+          con el B→A del otro al combinarlos — usá siempre los mismos letreros/puntos cardinales del punto
+          como referencia para decidirlo, no la orientación de ese video en particular.
+        </div>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="num">5</div>
+      <div class="cont">
+        <h3>Publicación</h3>
+        <p>
+          El JSON generado se pega en el repositorio (<code>datos/puntos/&lt;id&gt;.json</code> y, si
+          corresponde, <code>datos/indice.json</code>), junto con el cuadro de imagen en <code>medios/</code>.
+          El sitio no tiene servidor ni base de datos: es un conjunto de páginas estáticas que leen esos
+          JSON directamente, así que al hacer <em>commit</em> y desplegar, el reporte queda actualizado.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Cuando hay más de un vuelo sobre el mismo punto</h2>
+    <p class="headline-sub">
+      Un punto puede medirse varias veces — en distintas horas del día, o repitiendo la misma hora en otra
+      fecha para ver si se sostiene. Cada vuelo queda guardado por separado dentro del punto; el reporte
+      combina los que correspondan según lo que se esté mostrando:
+    </p>
+    <div class="dos-flujos">
+      <div class="flujo-card">
+        <h4>Lo que se combina entre vuelos</h4>
+        <p>
+          El TPD y la composición vehicular por categoría se combinan como un promedio ponderado por la
+          duración de cada muestra: cada vuelo ya es una extrapolación independiente a día completo de esa
+          hora, así que se promedian esas extrapolaciones — no se suman, porque sumarlas duplicaría el
+          mismo día. Las horas de muestreo cubiertas se acumulan (si el punto tiene vuelos a las 7 a.m. y a
+          las 2 p.m., queda registrado que cubre ambas).
+        </p>
+      </div>
+      <div class="flujo-card">
+        <h4>Lo que NO se combina</h4>
+        <p>
+          La escena anotada, el isométrico y el conflicto peatón–vehículo son de un vuelo puntual — no se
+          pueden promediar dos fotos de dos momentos distintos. El reporte muestra ahí el vuelo más reciente,
+          y debajo lista el historial completo de vuelos del punto para que quede claro de cuál hora es cada
+          imagen.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Supuestos y límites, siempre visibles</h2>
+    <p class="headline-sub">
+      Cada medición trae su propia lista de supuestos y limitaciones (por ejemplo, el tamaño de la muestra,
+      la curva horaria usada para expandir a día completo, o condiciones del día que pudieron afectar el
+      conteo). El reporte las muestra junto a los números, en vez de dejarlas aparte: la idea de PULSO es que
+      cada cifra venga acompañada de cómo se obtuvo.
+    </p>
+  </div>
+
+  <footer>PULSO by PlanoExacto — inteligencia de movilidad a partir de video de dron. <a href="index.html">Ver puntos de medición</a></footer>
+</div>
+</body>
+</html>
