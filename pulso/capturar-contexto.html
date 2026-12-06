@@ -33,13 +33,21 @@
 
   <div class="card">
     <div class="brand">PLANOEXACTO · PULSO</div>
-    <h1 style="margin-top:4px">Capturar contexto de un punto</h1>
+    <h1 style="margin-top:4px">Dar de alta un punto — captura y validación</h1>
     <p class="headline-sub">
-      Baja de OpenStreetMap los edificios y calles alrededor de un punto de medición y arma el archivo
-      que el reporte usa para dibujar el isométrico. Se hace <strong>una sola vez por punto</strong>, al darlo de alta:
-      a partir de ahí el reporte ya no le pide nada a ningún servidor externo, así que el diagrama carga
-      siempre, igual en pantalla que en el PDF.
+      Baja de OpenStreetMap los edificios y calles alrededor de un punto de medición, y valida en el
+      mismo paso lo que necesita el isométrico: cuál es la vía principal y hacia dónde queda cada
+      extremo. Se hace <strong>una sola vez por punto</strong>, al darlo de alta: a partir de ahí el
+      reporte ya no le pide nada a ningún servidor externo, así que el diagrama carga siempre, igual
+      en pantalla que en el PDF.
     </p>
+
+    <ol class="pasos">
+      <li>Datos del punto y descarga de OpenStreetMap.</li>
+      <li>Confirmar la vía principal (la que de verdad se midió).</li>
+      <li>Confirmar hacia dónde queda cada extremo (letreros de ubicación).</li>
+      <li><strong>Pendiente aparte, en el archivo del punto:</strong> el rumbo del video (<code>rumbo_arriba_deg</code> — norte arriba = 0, ver README).</li>
+    </ol>
 
     <div class="campos">
       <div class="campo">
@@ -64,13 +72,42 @@
 
     <div class="acciones">
       <button class="btn primary" id="btn-bajar">Bajar de OpenStreetMap</button>
-      <button class="btn" id="btn-descargar" disabled>Descargar JSON</button>
-      <button class="btn" id="btn-copiar" disabled>Copiar al portapapeles</button>
     </div>
 
     <div class="estado" id="estado"></div>
     <div class="resumen" id="resumen" style="display:none"></div>
     <div class="vista" id="vista"></div>
+
+    <div id="validacion" style="display:none">
+      <h2>Validar vía principal</h2>
+      <div class="campo">
+        <label for="via-principal">¿Cuál vía es la que se midió?</label>
+        <select id="via-principal"></select>
+        <div class="pista" id="via-principal-pista"></div>
+      </div>
+
+      <h2>Letreros de ubicación</h2>
+      <p class="headline-sub">Para cada extremo de la vía, un texto corto tipo "hacia San José". Se
+        propone automáticamente a partir del lugar que cae ~2.5 km en esa dirección (vía OpenStreetMap
+        Nominatim) — editalo si no es el nombre que la gente reconoce.</p>
+      <div class="campos">
+        <div class="campo">
+          <label id="letrero-1-label" for="letrero-1">Extremo 1</label>
+          <input id="letrero-1" placeholder="hacia…">
+        </div>
+        <div class="campo">
+          <label id="letrero-2-label" for="letrero-2">Extremo 2</label>
+          <input id="letrero-2" placeholder="hacia…">
+        </div>
+      </div>
+      <div class="estado" id="estado-letreros"></div>
+
+      <div class="acciones">
+        <button class="btn primary" id="btn-descargar" disabled>Descargar JSON</button>
+        <button class="btn" id="btn-copiar" disabled>Copiar al portapapeles</button>
+      </div>
+    </div>
+
     <pre class="salida" id="salida" style="display:none"></pre>
   </div>
 
@@ -82,20 +119,22 @@
       <li>Listo: el reporte de ese punto ya dibuja el isométrico sobre geometría real, sin consultar nada en vivo.</li>
     </ol>
     <p class="headline-sub">
-      Los datos salen de la API principal de OpenStreetMap, que es mucho más estable que los servidores
-      públicos de Overpass (esos se saturan seguido y devuelven error). Como se consulta una sola vez por
-      punto y no en cada visita, también es el uso correcto de esa API.
+      El archivo ya incluye la vía principal confirmada y los letreros de ubicación de este formulario,
+      así que el reporte no tiene que volver a adivinarlos. Los datos salen de la API principal de
+      OpenStreetMap, que es mucho más estable que los servidores públicos de Overpass (esos se saturan
+      seguido y devuelven error); Nominatim (para los letreros) se consulta igual, una sola vez por punto.
       Los datos son © colaboradores de OpenStreetMap, bajo licencia ODbL, y el reporte los acredita.
     </p>
   </div>
 
 </div>
 
+<script src="comun.js"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const estado = $("estado"), resumen = $("resumen"), salida = $("salida"), vista = $("vista");
-  let contexto = null, idActual = "";
+  const estado = $("estado"), resumen = $("resumen"), salida = $("salida"), vista = $("vista"), validacion = $("validacion");
+  let contexto = null, idActual = "", viasPorNombre = {}, letrerosSugeridos = [null, null];
 
   // Prellenado desde la URL: capturar-contexto.html?id=...&lat=...&lng=...
   const q = new URLSearchParams(location.search);
@@ -202,17 +241,102 @@
       dibujarVista(contexto);
       salida.textContent = JSON.stringify(contexto).slice(0, 1200) + " …";
       salida.style.display = "";
-      msg(`Listo. ${nombres.length ? "Calles encontradas: " + nombres.join(", ") + ". " : ""}Descargá el JSON y ponelo en datos/contexto/${id}.json`);
+
+      await prepararValidacion(lat, lng);
+
+      msg(`Listo. ${nombres.length ? "Calles encontradas: " + nombres.join(", ") + ". " : ""}Confirmá abajo la vía principal y los letreros, y descargá el JSON.`);
       $("btn-descargar").disabled = false;
       $("btn-copiar").disabled = false;
     } catch (e) {
       msg("No se pudo bajar: " + e.message, true);
       contexto = null;
+      validacion.style.display = "none";
       $("btn-descargar").disabled = true;
       $("btn-copiar").disabled = true;
     } finally {
       $("btn-bajar").disabled = false;
     }
+  }
+
+  // Agrupa las vías con nombre (ya reconstruidas en lat/lon con las funciones
+  // de comun.js) y arma el selector de "cuál es la vía principal", ordenado
+  // por cercanía — la misma lógica que usa el reporte para elegirla sola,
+  // pero aquí la confirma una persona en vez de adivinarla con una heurística.
+  function viasConNombreOrdenadas(lat, lng) {
+    const vias = pulsoExpandirContexto(contexto).vias;
+    viasPorNombre = {};
+    vias.forEach((v) => { if (v.nombre) (viasPorNombre[v.nombre] = viasPorNombre[v.nombre] || []).push(v); });
+    return Object.keys(viasPorNombre)
+      .map((nombre) => {
+        const tramos = pulsoUnirTramos(viasPorNombre[nombre]);
+        return { nombre, tipo: viasPorNombre[nombre][0].tipo, dist: pulsoDistanciaAVia(tramos, lat, lng) };
+      })
+      .sort((a, b) => a.dist - b.dist);
+  }
+
+  async function prepararValidacion(lat, lng) {
+    const candidatas = viasConNombreOrdenadas(lat, lng);
+    if (!candidatas.length) {
+      // Sin ninguna vía con nombre en el radio: no hay de dónde validar nada,
+      // el reporte cae a su heurística automática en vivo, como antes.
+      validacion.style.display = "none";
+      return;
+    }
+    const sel = $("via-principal");
+    sel.innerHTML = candidatas.map((c) => `<option value="${c.nombre}">${c.nombre} (${c.tipo}, a ${Math.round(c.dist)} m)</option>`).join("");
+    $("via-principal-pista").textContent = candidatas.length > 1
+      ? `${candidatas.length} vías con nombre en el radio; se propone la más cercana al punto.`
+      : "Una sola vía con nombre en el radio.";
+    validacion.style.display = "";
+    sel.onchange = () => actualizarLetreros(lat, lng, sel.value);
+    await actualizarLetreros(lat, lng, candidatas[0].nombre);
+  }
+
+  // Para el extremo elegido de la vía, propone un letrero ("hacia X") a partir
+  // del lugar que cae un poco más allá del radio capturado, en esa dirección
+  // real — una sola consulta a Nominatim por extremo, igual que con la API de
+  // OSM: se hace una vez al dar de alta el punto, no en cada visita al reporte.
+  async function actualizarLetreros(lat, lng, nombreVia) {
+    const tramos = pulsoUnirTramos(viasPorNombre[nombreVia]);
+    const extremos = [tramos[0], tramos[tramos.length - 1]];
+    const rumbos = extremos.map(([la, lo]) => pulsoRumboDesdeOrigen(lat, lng, la, lo));
+    $("letrero-1-label").textContent = `Extremo 1 (rumbo ${Math.round(rumbos[0])}°)`;
+    $("letrero-2-label").textContent = `Extremo 2 (rumbo ${Math.round(rumbos[1])}°)`;
+    $("estado-letreros").textContent = "Buscando nombres de lugar cercanos (OpenStreetMap Nominatim)…";
+    letrerosSugeridos = [null, null];
+    for (let i = 0; i < rumbos.length; i++) {
+      const rad = (rumbos[i] * Math.PI) / 180;
+      const destLat = lat + (Math.cos(rad) * 2500) / 111320;
+      const destLng = lng + (Math.sin(rad) * 2500) / (111320 * Math.cos((lat * Math.PI) / 180));
+      let texto = "";
+      try {
+        const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${destLat}&lon=${destLng}&zoom=14&accept-language=es`);
+        const d = await resp.json();
+        const a = d.address || {};
+        const lugar = a.suburb || a.city_district || a.town || a.city || a.village || a.county || null;
+        if (lugar) texto = `hacia ${lugar}`;
+      } catch (e) { /* sin sugerencia automática: queda para completar a mano */ }
+      letrerosSugeridos[i] = { rumbo_deg: rumbos[i], texto };
+      $(`letrero-${i + 1}`).value = texto;
+      if (i === 0) await new Promise((r) => setTimeout(r, 1100)); // 1 consulta/seg — política de uso de Nominatim
+    }
+    $("estado-letreros").textContent = "";
+  }
+
+  // Agrega al contexto lo que se confirmó en el formulario, justo antes de
+  // generar el archivo (no antes: así siempre sale con lo último que se editó).
+  function conValidacion() {
+    if (!contexto) return null;
+    const final = { ...contexto };
+    const sel = $("via-principal");
+    if (validacion.style.display !== "none" && sel.value) {
+      final.via_principal = sel.value;
+      const letreros = [0, 1]
+        .map((i) => ({ rumbo_deg: letrerosSugeridos[i] ? letrerosSugeridos[i].rumbo_deg : null, texto: $(`letrero-${i + 1}`).value.trim() }))
+        .filter((l) => l.texto && l.rumbo_deg !== null);
+      if (letreros.length) final.letreros = letreros;
+    }
+    return final;
   }
 
   // Vista previa en planta (no isométrica): sirve para confirmar de un vistazo
@@ -250,8 +374,9 @@
 
   $("btn-bajar").addEventListener("click", bajar);
   $("btn-descargar").addEventListener("click", () => {
-    if (!contexto) return;
-    const blob = new Blob([JSON.stringify(contexto)], { type: "application/json" });
+    const final = conValidacion();
+    if (!final) return;
+    const blob = new Blob([JSON.stringify(final)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = idActual + ".json";
@@ -261,9 +386,10 @@
     URL.revokeObjectURL(a.href);
   });
   $("btn-copiar").addEventListener("click", async () => {
-    if (!contexto) return;
+    const final = conValidacion();
+    if (!final) return;
     try {
-      await navigator.clipboard.writeText(JSON.stringify(contexto));
+      await navigator.clipboard.writeText(JSON.stringify(final));
       msg("Copiado al portapapeles. Pegalo en datos/contexto/" + idActual + ".json");
     } catch (e) {
       msg("No se pudo copiar automáticamente — usá el botón de descargar.", true);

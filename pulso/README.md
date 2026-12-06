@@ -102,13 +102,36 @@ alcanza para identificar la vía medida, porque en un cruce hay tramitos de la c
 transversal que pasan por encima del punto — se pondera también que la vía corra en el
 mismo eje que el sentido A→B medido en el video, y su jerarquía.
 
+**Validación en el mismo paso de captura.** `capturar-contexto.html` no solo baja la
+geometría: también deja confirmar cuál de las vías con nombre del radio es la que de
+verdad se midió (`via_principal` en el JSON, en vez de que el reporte la adivine con la
+heurística de arriba) y arma dos letreros de ubicación tipo "hacia San José" / "hacia
+Pavas" — uno por cada extremo real de la vía, buscados por su rumbo geográfico (vía
+OpenStreetMap Nominatim, una sola consulta por extremo) y editables antes de guardar.
+Como se guardan por rumbo real y no por el encuadre de un vuelo en particular, sirven
+igual sin importar cómo quedó orientado el video. El isométrico los dibuja en los dos
+extremos visibles de la vía, y las calles secundarias con nombre que cruzan la escena
+(las transversales norte-sur, por ejemplo) se rotulan también, con su propio nombre,
+donde entran al encuadre. Lo único que la herramienta no valida — porque es del vuelo,
+no del lugar — es el rumbo del video (`rumbo_arriba_deg`, en el JSON del punto, ver
+arriba); queda como recordatorio explícito en la pantalla de captura.
+
+**Separación de carriles.** El haz de flujo de cada sentido se dibuja centrado en el
+carril que le corresponde (no pegado al eje de la vía) y con una línea discontinua de
+por medio, para que los dos sentidos se lean como dos carriles aparte incluso cuando uno
+de los dos casi no tiene tránsito — antes, al quedar los dos haces muy cerca del centro,
+se leían como uno solo compartiendo carril y el otro lado de la calzada se veía vacío.
+
 ## Qué falta (siguientes fases)
 
 - Un mapa de la portada con los trazados de **todos** los puntos juntos, para ver
   patrones de uso del espacio vial entre intersecciones distintas (ahora que cada punto
   guarda su propia geometría, esto ya es directo).
 - Un punto de entrada para subir video/resultados sin pasar por un commit manual —
-  tiene sentido el día que alguien más que el propio usuario necesite subir datos.
+  tiene sentido el día que alguien más que el propio usuario necesite subir datos. Hoy
+  `capturar-contexto.html` ya es el primer paso estandarizado al dar de alta un punto
+  (lugar, vía principal y letreros); falta sumarle ahí mismo la carga del video y de los
+  resultados del conteo, para que sea un único flujo de principio a fin.
 - Si hay reportes de varios clientes con acceso restringido, vendrá cuenta/login y
   guardado en D1/R2 — mismo patrón que `planoexactocr` (ver su `wrangler.toml`).
 
