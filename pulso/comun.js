@@ -212,3 +212,158 @@ function pulsoExportarExcel(puntoJson) {
   const nombreArchivo = `PULSO - ${puntoJson.nombre} - ${m.fecha_label}.xlsx`.replace(/[\\/:*?"<>|]/g, "");
   XLSX.writeFile(wb, nombreArchivo);
 }
+
+/* ---------- Mapa real de dinámica de flujos (Overpass + Leaflet) ----------
+   Esto solo funciona en el sitio publicado: es el navegador de quien visita
+   la página el que le pide los datos a Overpass, no este servidor — por eso
+   en el chequeo con el emulador de artefactos esta parte no carga (su propio
+   sandbox de red no deja salir a overpass-api.de), pero en producción sí. */
+
+function pulsoDistanciaMetros(lat1, lon1, lat2, lon2) {
+  const R = 6371000, toRad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * toRad, dLon = (lon2 - lon1) * toRad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// Busca, vía Overpass, la vía (calle) más cercana al punto, y guarda el resultado
+// en localStorage (30 días) para no golpear Overpass en cada visita.
+async function pulsoObtenerGeometriaVia(lat, lng, idPunto) {
+  const cacheKey = `pulso_via_${idPunto}`;
+  const cacheMaxMs = 30 * 86400000;
+  try {
+    const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    if (cached && Date.now() - cached.ts < cacheMaxMs && Array.isArray(cached.geom) && cached.geom.length > 1) {
+      return cached.geom;
+    }
+  } catch (e) { /* sin cache utilizable, seguimos */ }
+
+  const query = `[out:json][timeout:15];way(around:60,${lat},${lng})[highway][highway!~"^(footway|path|steps|pedestrian|cycleway|service|track)$"];out geom;`;
+  const ctrl = new AbortController();
+  const timeoutId = setTimeout(() => ctrl.abort(), 12000);
+  let data;
+  try {
+    const resp = await fetch("https://overpass-api.de/api/interpreter", {
+      method: "POST",
+      body: "data=" + encodeURIComponent(query),
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      signal: ctrl.signal,
+    });
+    if (!resp.ok) throw new Error("Overpass respondió " + resp.status);
+    data = await resp.json();
+  } finally {
+    clearTimeout(timeoutId);
+  }
+
+  const ways = (data.elements || []).filter((el) => el.type === "way" && el.geometry && el.geometry.length > 1);
+  if (ways.length === 0) throw new Error("Overpass no devolvió vías cercanas");
+
+  function distPuntoASegmento(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const len2 = dx * dx + dy * dy;
+    let t = len2 === 0 ? 0 : ((px - ax) * dx + (py - ay) * dy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+  let mejor = null, mejorDist = Infinity;
+  for (const w of ways) {
+    for (let i = 0; i < w.geometry.length - 1; i++) {
+      const a = w.geometry[i], b = w.geometry[i + 1];
+      const d = distPuntoASegmento(lat, lng, a.lat, a.lon, b.lat, b.lon);
+      if (d < mejorDist) { mejorDist = d; mejor = w; }
+    }
+  }
+  const geom = mejor.geometry.map((p) => [p.lat, p.lon]);
+  try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), geom })); } catch (e) { /* localStorage lleno o deshabilitado: seguimos sin cache */ }
+  return geom;
+}
+
+function pulsoOffsetPerpendicular(p1, p2, metros) {
+  const dLat = p2[0] - p1[0], dLng = p2[1] - p1[1];
+  const norm = Math.hypot(dLat, dLng) || 1e-9;
+  const nx = -dLng / norm, ny = dLat / norm;
+  const mLat = metros / 111320;
+  const mLng = metros / (111320 * Math.cos((p1[0] * Math.PI) / 180) || 1);
+  return [nx * mLat, ny * mLng];
+}
+
+// Dibuja, sobre un mapa Leaflet ya creado en contenedorEl, el trazado real de la vía
+// con la dinámica de flujos encima (grosor = volumen, flechas = sentido, marcador rojo
+// = conflicto peatón-vehículo en su posición real a lo largo de la vía).
+async function pulsoDibujarMapaFlujo(contenedorEl, lat, lng, flujo, conflicto, duracionS, idPunto) {
+  const geomBase = await pulsoObtenerGeometriaVia(lat, lng, idPunto); // puede lanzar — lo maneja quien llama
+
+  const mapa = L.map(contenedorEl, { zoomControl: true, scrollWheelZoom: false });
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(mapa);
+
+  const acumulado = [0];
+  for (let i = 1; i < geomBase.length; i++) {
+    acumulado.push(acumulado[i - 1] + pulsoDistanciaMetros(geomBase[i - 1][0], geomBase[i - 1][1], geomBase[i][0], geomBase[i][1]));
+  }
+  const largoTotal = acumulado[acumulado.length - 1] || 1;
+
+  const maxVeh = Math.max(flujo.A_B.vehiculos, flujo.B_A.vehiculos) || 1;
+  const pesoAB = 3 + (flujo.A_B.vehiculos / maxVeh) * 6;
+  const pesoBA = 3 + (flujo.B_A.vehiculos / maxVeh) * 6;
+
+  function offsetLinea(signo) {
+    return geomBase.map((p, i) => {
+      const prev = geomBase[Math.max(0, i - 1)], next = geomBase[Math.min(geomBase.length - 1, i + 1)];
+      const [oLat, oLng] = pulsoOffsetPerpendicular(prev, next, 2.5 * signo);
+      return [p[0] + oLat, p[1] + oLng];
+    });
+  }
+  const lineaAB = offsetLinea(1);
+  const lineaBA = offsetLinea(-1);
+
+  L.polyline(lineaAB, { color: "#257de0", weight: pesoAB, opacity: 0.9 }).addTo(mapa)
+    .bindTooltip(`A → B · ${pulsoFmtNum(flujo.A_B.vehiculos)} veh. · ${flujo.A_B.velocidad_kmh} km/h`, { sticky: true });
+  L.polyline(lineaBA, { color: "#f47230", weight: pesoBA, opacity: 0.9 }).addTo(mapa)
+    .bindTooltip(`B → A · ${pulsoFmtNum(flujo.B_A.vehiculos)} veh. · ${flujo.B_A.velocidad_kmh} km/h`, { sticky: true });
+
+  function puntoEnProporcion(linea, prop) {
+    const objetivo = Math.max(0, Math.min(1, prop)) * largoTotal;
+    for (let i = 1; i < acumulado.length; i++) {
+      if (acumulado[i] >= objetivo) {
+        const t = (objetivo - acumulado[i - 1]) / ((acumulado[i] - acumulado[i - 1]) || 1);
+        return {
+          lat: linea[i - 1][0] + t * (linea[i][0] - linea[i - 1][0]),
+          lng: linea[i - 1][1] + t * (linea[i][1] - linea[i - 1][1]),
+          brg: (Math.atan2(linea[i][1] - linea[i - 1][1], linea[i][0] - linea[i - 1][0]) * 180) / Math.PI,
+        };
+      }
+    }
+    const ult = linea[linea.length - 1];
+    return { lat: ult[0], lng: ult[1], brg: 0 };
+  }
+  function flechaIcon(color, rotDeg) {
+    return L.divIcon({
+      className: "",
+      html: `<div style="transform:rotate(${rotDeg}deg);width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:11px solid ${color};filter:drop-shadow(0 0 1px white)"></div>`,
+      iconSize: [11, 12],
+      iconAnchor: [5, 6],
+    });
+  }
+  [0.2, 0.5, 0.8].forEach((prop) => {
+    const pAB = puntoEnProporcion(lineaAB, prop);
+    L.marker([pAB.lat, pAB.lng], { icon: flechaIcon("#257de0", pAB.brg), interactive: false }).addTo(mapa);
+    const pBA = puntoEnProporcion(lineaBA, 1 - prop);
+    L.marker([pBA.lat, pBA.lng], { icon: flechaIcon("#f47230", pBA.brg + 180), interactive: false }).addTo(mapa);
+  });
+
+  if (conflicto) {
+    const propConf = conflicto.t_prop_s / duracionS;
+    const pConf = puntoEnProporcion(geomBase, propConf);
+    L.marker([pConf.lat, pConf.lng], {
+      icon: L.divIcon({
+        className: "",
+        html: `<div style="background:#ec4647;color:white;border:2px solid white;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,.3)">!</div>`,
+        iconSize: [22, 22],
+        iconAnchor: [11, 11],
+      }),
+    }).addTo(mapa).bindTooltip("Conflicto peatón–vehículo");
+  }
+
+  mapa.fitBounds(L.latLngBounds(geomBase), { padding: [18, 18] });
+  return mapa;
+}

@@ -123,9 +123,12 @@
 
     <!-- DINAMICA DE FLUJOS Y CONFLICTOS -->
     <div class="card">
-      <h2>Dinámica de flujos y conflictos <span class="tag">diagrama esquemático</span></h2>
-      <div class="curve-wrap"><svg class="curve-svg" width="800" height="460" viewBox="0 0 800 460" id="flujo-svg"></svg></div>
-      <div class="legend">
+      <h2>Dinámica de flujos y conflictos <span class="tag" id="tag-flujo">cargando mapa…</span></h2>
+      <div id="mapa-flujo-wrap">
+        <div id="mapa-flujo" class="mapa-flujo"></div>
+        <div class="map-caption" id="mapa-flujo-caption">Trazando la vía real a partir de OpenStreetMap…</div>
+      </div>
+      <div class="legend" style="margin-top:14px">
         <div class="legend-item"><span class="legend-dot" style="background:var(--series-blue)"></span>Sentido A→B (${pulsoFmtNum(m.flujo.A_B.vehiculos)} veh., ${m.flujo.A_B.velocidad_kmh} km/h prom.)</div>
         <div class="legend-item"><span class="legend-dot" style="background:var(--series-orange)"></span>Sentido B→A (${pulsoFmtNum(m.flujo.B_A.vehiculos)} veh., ${m.flujo.B_A.velocidad_kmh} km/h prom.)</div>
         ${m.conflicto ? '<div class="legend-item"><span class="legend-dot" style="background:var(--series-red)"></span>Posible conflicto peatón–vehículo</div>' : ""}
@@ -138,8 +141,13 @@
       ${m.flujo.nota ? `<div class="headline-sub" style="margin-top:14px">${m.flujo.nota}</div>` : ""}
       ${m.conflicto ? `<div class="headline-sub" style="margin-top:10px"><b>Conflicto identificado:</b> ${m.conflicto.descripcion}</div>` : ""}
       <div class="headline-sub" style="margin-top:10px;color:#9a4b00">
-        Nota: este es un diagrama esquemático (vía genérica de dos sentidos), no el trazado real de la vía.
+        La correspondencia entre A/B y los extremos reales de la vía es provisional (se toma la vía más cercana a las coordenadas medidas) hasta confirmar con el nombre de la calle o una referencia en terreno.
       </div>
+
+      <details style="margin-top:16px">
+        <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--text-secondary)">Ver también el diagrama esquemático</summary>
+        <div class="curve-wrap" style="margin-top:12px"><svg class="curve-svg" width="800" height="460" viewBox="0 0 800 460" id="flujo-svg"></svg></div>
+      </details>
     </div>
 
     <!-- CURVA HORARIA -->
@@ -174,17 +182,51 @@
   document.getElementById("btn-print-alt").addEventListener("click", () => window.print());
   document.getElementById("btn-excel").addEventListener("click", () => pulsoExportarExcel(puntoJson));
 
-  // Mini-mapa real (Leaflet + OSM) — ya no hace falta el pin estático, estamos fuera del sandbox de artefactos.
-  // En un try/catch aparte: si esto falla (red, bloqueador de anuncios, etc.) no debe tumbar nada de lo de arriba.
+  // Los mapas Leaflet se guardan acá para poder recalcular su tamaño justo antes
+  // de imprimir (el ancho de página cambia en @media print, y Leaflet dibuja las
+  // teselas según el tamaño que tenía el contenedor al momento de crearse).
+  window.__pulsoMapas = [];
+  window.addEventListener("beforeprint", () => {
+    window.__pulsoMapas.forEach((mp) => { try { mp.invalidateSize(); } catch (e) {} });
+  });
+
+  // Mini-mapa de ubicación (Leaflet + OSM) — ya no hace falta el pin estático, estamos
+  // fuera del sandbox de artefactos. Try/catch aparte: si falla (red, bloqueador de
+  // anuncios, etc.) no debe tumbar nada de lo de arriba.
   try {
     const miniMapa = L.map("mini-mapa", { zoomControl: false, dragging: false, scrollWheelZoom: false, attributionControl: false });
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(miniMapa);
     miniMapa.setView([u.lat, u.lng], 16);
     L.marker([u.lat, u.lng]).addTo(miniMapa);
+    window.__pulsoMapas.push(miniMapa);
   } catch (e) {
     console.warn("No se pudo cargar el mini-mapa:", e);
     document.getElementById("mini-mapa").style.display = "none";
   }
+
+  // Mapa real de dinámica de flujos (Overpass + Leaflet). Puede tardar unos segundos
+  // o fallar (Overpass puede estar lento, o no hay vía mapeada a menos de 60m en OSM) —
+  // en ese caso dejamos el diagrama esquemático como la referencia principal.
+  const captionFlujo = document.getElementById("mapa-flujo-caption");
+  const tagFlujo = document.getElementById("tag-flujo");
+  pulsoDibujarMapaFlujo(document.getElementById("mapa-flujo"), u.lat, u.lng, m.flujo, m.conflicto, m.duracion_s, puntoJson.id)
+    .then((mapaFlujo) => {
+      window.__pulsoMapas.push(mapaFlujo);
+      captionFlujo.textContent = "Trazado tomado de OpenStreetMap — el grosor de cada línea es proporcional al volumen de ese sentido.";
+      tagFlujo.textContent = "sobre mapa real";
+    })
+    .catch((e) => {
+      console.warn("No se pudo trazar el mapa real de flujos:", e);
+      document.getElementById("mapa-flujo-wrap").style.display = "none";
+      tagFlujo.textContent = "diagrama esquemático";
+      const card = document.getElementById("mapa-flujo-wrap").closest(".card");
+      const aviso = document.createElement("div");
+      aviso.className = "headline-sub";
+      aviso.style.color = "#9a4b00";
+      aviso.textContent = "No se pudo obtener el trazado real de la vía en este momento (OpenStreetMap/Overpass no respondió). Usá el diagrama esquemático de abajo mientras tanto.";
+      card.insertBefore(aviso, card.querySelector(".legend"));
+      card.querySelector("details").open = true;
+    });
 })();
 </script>
 
