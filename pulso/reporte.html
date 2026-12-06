@@ -53,11 +53,31 @@
   const m = puntoJson.mediciones[puntoJson.mediciones.length - 1]; // vuelo más reciente
   const multiplesVuelos = puntoJson.mediciones.length > 1;
   const combinado = pulsoCombinarMediciones(puntoJson);
+  const flujoComb = pulsoFlujoCombinado(puntoJson);
   const u = puntoJson.ubicacion;
   const tpdaTotal = combinado.tpdaTotal;
   const horasCubiertas = pulsoHorasCubiertas(puntoJson);
   const estado = pulsoEstadoPunto(horasCubiertas);
   document.title = `PULSO — ${puntoJson.nombre}`;
+
+  // La lámina inicial (encabezado) resume TODOS los vuelos, no solo el más
+  // reciente — el detalle de cada uno vive en el historial y en la escena
+  // medida (más abajo, con selector por vuelo).
+  let fechaTexto, duracionTexto, diaTexto, alturaTexto;
+  if (multiplesVuelos) {
+    const duracionTotal = puntoJson.mediciones.reduce((a, mm) => a + mm.duracion_s, 0);
+    const dias = [...new Set(puntoJson.mediciones.map((mm) => mm.dia_tipo))];
+    const alturas = [...new Set(puntoJson.mediciones.map((mm) => mm.altura_vuelo_m))];
+    fechaTexto = `${puntoJson.mediciones.length} vuelos — ${puntoJson.mediciones[0].fecha_label.split(",")[0]} a ${m.fecha_label.split(",")[0]}`;
+    duracionTexto = `${(duracionTotal / 60).toFixed(0)} min en total, en ${puntoJson.mediciones.length} vuelos`;
+    diaTexto = dias.join(" y ");
+    alturaTexto = alturas.length === 1 ? `${alturas[0]} m sobre el terreno (todos los vuelos)` : `entre ${Math.min(...alturas)} y ${Math.max(...alturas)} m según el vuelo`;
+  } else {
+    fechaTexto = m.fecha_label;
+    duracionTexto = `${(m.duracion_s / 60).toFixed(0)} min (${m.duracion_s} s)`;
+    diaTexto = m.dia_tipo;
+    alturaTexto = `${m.altura_vuelo_m} m sobre el terreno`;
+  }
 
   reporteEl.innerHTML = `
     <!-- ENCABEZADO -->
@@ -65,13 +85,13 @@
       <div>
         <div class="brand">PlanoExacto · PULSO</div>
         <h1>${puntoJson.nombre}</h1>
-        <div class="meta-row"><span>Fecha de grabación</span><span>${m.fecha_label}</span></div>
-        <div class="meta-row"><span>Duración de muestra</span><span>${(m.duracion_s / 60).toFixed(0)} min (${m.duracion_s} s)</span></div>
+        <div class="meta-row"><span>Fecha de grabación</span><span>${fechaTexto}</span></div>
+        <div class="meta-row"><span>Duración de muestra</span><span>${duracionTexto}</span></div>
         <div class="meta-row"><span>Tipo de vía</span><span>${u.tipo_via}</span></div>
-        <div class="meta-row"><span>Día</span><span>${m.dia_tipo}</span></div>
+        <div class="meta-row"><span>Día</span><span>${diaTexto}</span></div>
         <div class="meta-row"><span>Coordenadas</span><span>${u.lat}, ${u.lng}</span></div>
         <div class="meta-row"><span>Cantón / distrito</span><span>${u.canton} / ${u.distrito} ${u.distrito_estimado ? '<span style="font-weight:400;color:var(--text-secondary)">(estimado)</span>' : ""}</span></div>
-        <div class="meta-row"><span>Altura de vuelo (dron)</span><span>${m.altura_vuelo_m} m sobre el terreno</span></div>
+        <div class="meta-row"><span>Altura de vuelo (dron)</span><span>${alturaTexto}</span></div>
         <div class="meta-row" style="border-bottom:none"><span>Cobertura horaria</span><span><span class="estado-badge estado-${estado.clase}">${estado.label} · ${horasCubiertas}/${PULSO_HORAS_OBJETIVO} horas</span></span></div>
       </div>
       <div>
@@ -117,26 +137,22 @@
         </tr>`).join("")}
       </table>
       <div class="headline-sub" style="margin-top:10px">
-        La escena anotada, el diagrama de flujos y el conflicto de abajo son del vuelo más reciente — son evidencia de un video puntual, no se promedian entre vuelos.
+        Más abajo, la escena medida tiene un selector para ver el detalle de cada vuelo por separado; el diagrama de flujos y el conflicto combinan los vuelos (el conflicto puntual queda identificado con la fecha de su propio vuelo).
       </div>
     </div>` : ""}
 
-    <!-- LA ESCENA MEDIDA -->
-    ${m.escena ? `
-    <div class="card">
+    <!-- LA ESCENA MEDIDA: evidencia de un vuelo puntual, no se combina entre vuelos —
+         por eso tiene su propio selector para ver el detalle desagregado de cada uno. -->
+    ${puntoJson.mediciones.some((mm) => mm.escena) ? `
+    <div class="card" id="card-escena">
       <h2>La escena medida <span class="tag">cuadro del video procesado</span></h2>
-      <figure class="escena">
-        <div class="escena-marco">
-          <img src="${m.escena.imagen}" alt="Cuadro del video de dron en ${puntoJson.nombre}, con las detecciones del modelo y la línea de conteo." width="${m.escena.ancho}" height="${m.escena.alto}">
-          <svg class="escena-svg" viewBox="0 0 ${m.escena.ancho} ${m.escena.alto}" id="escena-svg" aria-hidden="true"></svg>
-        </div>
-        <figcaption>${m.escena.pie || ""}</figcaption>
-      </figure>
-      <div class="escena-claves">
-        <span class="escena-clave"><span class="ab"><span class="ab-badge ab-a rellena">A</span><span class="ab-flecha" style="color:var(--series-blue)">→</span><span class="ab-badge ab-b">B</span></span> ${pulsoFmtNum(m.flujo.A_B.vehiculos)} vehículos <span class="ab-rumbo" id="rumbo-ab"></span></span>
-        <span class="escena-clave"><span class="ab"><span class="ab-badge ab-b rellena">B</span><span class="ab-flecha" style="color:var(--series-orange)">→</span><span class="ab-badge ab-a">A</span></span> ${pulsoFmtNum(m.flujo.B_A.vehiculos)} vehículos <span class="ab-rumbo" id="rumbo-ba"></span></span>
+      ${multiplesVuelos ? `
+      <div class="escena-tabs" id="escena-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        ${puntoJson.mediciones.map((mm, i) => `<button class="btn escena-tab" data-idx="${i}" style="font-size:12.5px">${mm.fecha_label.split(",")[0]} · ${mm.hora_muestra}h${i === puntoJson.mediciones.length - 1 ? " (más reciente)" : ""}</button>`).join("")}
       </div>
-      <div class="headline-sub" style="margin-top:12px" id="nota-orientacion"></div>
+      <div class="headline-sub" style="margin-bottom:10px">Cada vuelo es evidencia de una ventana puntual; el TPD, la composición y la velocidad de arriba ya combinan todos los vuelos — esto de abajo es el detalle de uno a la vez.</div>
+      ` : ""}
+      <div id="escena-contenido"></div>
     </div>` : ""}
 
     <!-- COMPOSICION VEHICULAR -->
@@ -168,28 +184,29 @@
     <!-- DINAMICA DE FLUJOS Y CONFLICTOS -->
     <div class="card">
       <h2>Dinámica de flujos y conflictos <span class="tag" id="tag-flujo">cargando mapa…</span></h2>
+      ${multiplesVuelos ? `<div class="headline-sub" style="margin-bottom:10px">Vehículos y velocidad combinados entre los ${puntoJson.mediciones.length} vuelos de este punto (promedio ponderado por cuántos vehículos aportó cada vuelo).</div>` : ""}
       <div id="mapa-flujo-wrap">
         <div class="curve-wrap"><svg class="curve-svg" width="800" height="480" viewBox="0 0 800 480" id="flujo-iso-svg"></svg></div>
         <div class="map-caption" id="mapa-flujo-caption">Trazando edificios y calles reales a partir de OpenStreetMap…</div>
       </div>
       <div class="legend" style="margin-top:14px">
-        <div class="legend-item"><span class="legend-dot" style="background:var(--series-blue)"></span>Sentido A→B (${pulsoFmtNum(m.flujo.A_B.vehiculos)} veh., ${m.flujo.A_B.velocidad_kmh} km/h prom.)</div>
-        <div class="legend-item"><span class="legend-dot" style="background:var(--series-orange)"></span>Sentido B→A (${pulsoFmtNum(m.flujo.B_A.vehiculos)} veh., ${m.flujo.B_A.velocidad_kmh} km/h prom.)</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--series-blue)"></span>Sentido A→B (${pulsoFmtNum(flujoComb.A_B.vehiculos)} veh., ${flujoComb.A_B.velocidad_kmh} km/h prom.)</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--series-orange)"></span>Sentido B→A (${pulsoFmtNum(flujoComb.B_A.vehiculos)} veh., ${flujoComb.B_A.velocidad_kmh} km/h prom.)</div>
         ${m.conflicto ? '<div class="legend-item"><span class="legend-dot" style="background:var(--series-red)"></span>Posible conflicto peatón–vehículo</div>' : ""}
       </div>
       <table class="data" style="margin-top:6px">
         <tr><th>Sentido</th><th class="num">Vehículos</th><th class="num">% del total</th><th class="num">Vel. promedio</th></tr>
         <tr>
           <td><span class="ab"><span class="ab-badge ab-a rellena">A</span><span class="ab-flecha" style="color:var(--series-blue)">→</span><span class="ab-badge ab-b">B</span></span><span class="ab-rumbo" id="tabla-rumbo-ab"></span></td>
-          <td class="num">${pulsoFmtNum(m.flujo.A_B.vehiculos)}</td><td class="num">${m.flujo.A_B.pct}%</td><td class="num">${m.flujo.A_B.velocidad_kmh} km/h</td>
+          <td class="num">${pulsoFmtNum(flujoComb.A_B.vehiculos)}</td><td class="num">${flujoComb.A_B.pct}%</td><td class="num">${flujoComb.A_B.velocidad_kmh} km/h</td>
         </tr>
         <tr>
           <td><span class="ab"><span class="ab-badge ab-b rellena">B</span><span class="ab-flecha" style="color:var(--series-orange)">→</span><span class="ab-badge ab-a">A</span></span><span class="ab-rumbo" id="tabla-rumbo-ba"></span></td>
-          <td class="num">${pulsoFmtNum(m.flujo.B_A.vehiculos)}</td><td class="num">${m.flujo.B_A.pct}%</td><td class="num">${m.flujo.B_A.velocidad_kmh} km/h</td>
+          <td class="num">${pulsoFmtNum(flujoComb.B_A.vehiculos)}</td><td class="num">${flujoComb.B_A.pct}%</td><td class="num">${flujoComb.B_A.velocidad_kmh} km/h</td>
         </tr>
       </table>
-      ${m.flujo.nota ? `<div class="headline-sub" style="margin-top:14px">${m.flujo.nota}</div>` : ""}
-      ${m.conflicto ? `<div class="headline-sub" style="margin-top:10px"><b>Conflicto identificado:</b> ${m.conflicto.descripcion}</div>` : ""}
+      ${!multiplesVuelos && m.flujo.nota ? `<div class="headline-sub" style="margin-top:14px">${m.flujo.nota}</div>` : ""}
+      ${m.conflicto ? `<div class="headline-sub" style="margin-top:10px"><b>Conflicto identificado${multiplesVuelos ? ` (vuelo del ${m.fecha_label.split(",")[0]})` : ""}:</b> ${m.conflicto.descripcion}</div>` : ""}
       <div class="headline-sub" style="margin-top:10px;color:#9a4b00" id="nota-diagrama"></div>
 
       <details style="margin-top:16px">
@@ -218,34 +235,73 @@
       </div>
     </div>
 
-    <!-- SUPUESTOS -->
+    <!-- SUPUESTOS: del vuelo seleccionado en "La escena medida" arriba -->
     <div class="card">
-      <h2>Supuestos y método</h2>
-      <ul class="assum-list">
-        ${m.supuestos.map((s) => `<li>${s}</li>`).join("")}
-        ${m.limitaciones.map((s) => `<li class="limit">${s}</li>`).join("")}
-      </ul>
+      <h2>Supuestos y método ${multiplesVuelos ? '<span class="tag" id="tag-supuestos-vuelo"></span>' : ""}</h2>
+      <ul class="assum-list" id="lista-supuestos"></ul>
     </div>
 
     <footer>PULSO by PlanoExacto — reporte generado automáticamente a partir de video de dron. Cada número aquí viene acompañado de su supuesto. <a href="metodologia.html">Cómo se mide (metodología)</a></footer>
   `;
 
   // Diagramas SVG y botones primero: no deben depender de que el mapa (más abajo) cargue bien.
-  // La escena anotada va de primera: es la evidencia de la que sale todo lo demás,
-  // y de ella salen los rumbos reales que se reutilizan en el resto del reporte.
-  let rumbos = null;
-  if (m.escena) {
-    rumbos = pulsoDibujarEscena(document.getElementById("escena-svg"), m.escena, m.flujo);
-    const rotulos = [
-      ["rumbo-ab", `hacia el ${rumbos.nombre_A_B}`], ["rumbo-ba", `hacia el ${rumbos.nombre_B_A}`],
-      ["tabla-rumbo-ab", `hacia el ${rumbos.nombre_A_B}`], ["tabla-rumbo-ba", `hacia el ${rumbos.nombre_B_A}`],
-    ];
-    rotulos.forEach(([id, texto]) => { const el = document.getElementById(id); if (el) el.textContent = texto; });
-    const norteArriba = (m.escena.rumbo_arriba_deg || 0) === 0;
+  // La escena anotada es evidencia de UN vuelo puntual — tiene su propio selector
+  // (arriba, en la tarjeta) para ver el detalle desagregado de cada vuelo, y de ahí
+  // salen también los supuestos/límites mostrados debajo. El isométrico y el
+  // diagrama de flujos, en cambio, son del punto en general: usan siempre la
+  // orientación del vuelo más reciente (la calibración vigente) y los conteos
+  // combinados de todos los vuelos.
+  const rumbosFicha = m.escena ? pulsoRumbosDeEscena(m.escena) : null;
+
+  function renderSupuestos(idx) {
+    const mm = puntoJson.mediciones[idx];
+    document.getElementById("lista-supuestos").innerHTML =
+      mm.supuestos.map((s) => `<li>${s}</li>`).join("") + mm.limitaciones.map((s) => `<li class="limit">${s}</li>`).join("");
+    const tag = document.getElementById("tag-supuestos-vuelo");
+    if (tag) tag.textContent = `vuelo del ${mm.fecha_label.split(",")[0]}`;
+  }
+
+  function renderEscena(idx) {
+    const mm = puntoJson.mediciones[idx];
+    const cont = document.getElementById("escena-contenido");
+    if (!mm.escena) { cont.innerHTML = ""; renderSupuestos(idx); return; }
+    cont.innerHTML = `
+      <figure class="escena">
+        <div class="escena-marco">
+          <img src="${mm.escena.imagen}" alt="Cuadro del video de dron en ${puntoJson.nombre}, con las detecciones del modelo y la línea de conteo." width="${mm.escena.ancho}" height="${mm.escena.alto}">
+          <svg class="escena-svg" viewBox="0 0 ${mm.escena.ancho} ${mm.escena.alto}" id="escena-svg" aria-hidden="true"></svg>
+        </div>
+        <figcaption>${mm.escena.pie || ""}</figcaption>
+      </figure>
+      <div class="escena-claves">
+        <span class="escena-clave"><span class="ab"><span class="ab-badge ab-a rellena">A</span><span class="ab-flecha" style="color:var(--series-blue)">→</span><span class="ab-badge ab-b">B</span></span> ${pulsoFmtNum(mm.flujo.A_B.vehiculos)} vehículos <span class="ab-rumbo" id="rumbo-ab"></span></span>
+        <span class="escena-clave"><span class="ab"><span class="ab-badge ab-b rellena">B</span><span class="ab-flecha" style="color:var(--series-orange)">→</span><span class="ab-badge ab-a">A</span></span> ${pulsoFmtNum(mm.flujo.B_A.vehiculos)} vehículos <span class="ab-rumbo" id="rumbo-ba"></span></span>
+      </div>
+      <div class="headline-sub" style="margin-top:12px" id="nota-orientacion"></div>`;
+    const rumbosEsc = pulsoDibujarEscena(document.getElementById("escena-svg"), mm.escena, mm.flujo);
+    document.getElementById("rumbo-ab").textContent = `hacia el ${rumbosEsc.nombre_A_B}`;
+    document.getElementById("rumbo-ba").textContent = `hacia el ${rumbosEsc.nombre_B_A}`;
+    const norteArriba = (mm.escena.rumbo_arriba_deg || 0) === 0;
     document.getElementById("nota-orientacion").innerHTML =
       `<b>Orientación:</b> ${norteArriba
         ? "este vuelo se grabó con el norte hacia arriba del cuadro, así que lo que se ve en la imagen coincide con un mapa normal."
-        : m.escena.rumbo_nota || ""} Con eso, el extremo <b>A</b> queda al ${rumbos.extremo_A} y el <b>B</b> al ${rumbos.extremo_B}: el sentido A→B viaja hacia el ${rumbos.nombre_A_B} y el B→A hacia el ${rumbos.nombre_B_A}.`;
+        : mm.escena.rumbo_nota || ""} Con eso, el extremo <b>A</b> queda al ${rumbosEsc.extremo_A} y el <b>B</b> al ${rumbosEsc.extremo_B}: el sentido A→B viaja hacia el ${rumbosEsc.nombre_A_B} y el B→A hacia el ${rumbosEsc.nombre_B_A}.`;
+    renderSupuestos(idx);
+    if (multiplesVuelos) {
+      document.querySelectorAll(".escena-tab").forEach((b) => {
+        const activo = Number(b.dataset.idx) === idx;
+        b.classList.toggle("primary", activo);
+        b.style.opacity = activo ? "1" : "0.6";
+      });
+    }
+  }
+
+  let vistaEscenaIdx = puntoJson.mediciones.length - 1;
+  renderEscena(vistaEscenaIdx);
+  if (multiplesVuelos) {
+    document.querySelectorAll(".escena-tab").forEach((btn) => {
+      btn.addEventListener("click", () => { vistaEscenaIdx = Number(btn.dataset.idx); renderEscena(vistaEscenaIdx); });
+    });
   }
 
   const notaDiagrama = document.getElementById("nota-diagrama");
@@ -254,13 +310,13 @@
     const via = nombreVia
       ? `La vía dibujada es <strong>${nombreVia}</strong>, la más cercana a las coordenadas medidas según OpenStreetMap.`
       : `La vía dibujada es la más cercana a las coordenadas medidas, todavía sin confirmar contra el nombre de calle.`;
-    notaDiagrama.innerHTML = rumbos
-      ? `El diagrama está girado para quedar en el mismo encuadre que el video (A al ${rumbos.extremo_A}, B al ${rumbos.extremo_B}); la flecha "N" marca dónde queda el norte real. ${via}`
+    notaDiagrama.innerHTML = rumbosFicha
+      ? `El diagrama está girado para quedar en el mismo encuadre que el vuelo más reciente (A al ${rumbosFicha.extremo_A}, B al ${rumbosFicha.extremo_B}); la flecha "N" marca dónde queda el norte real. ${via}`
       : `La correspondencia entre A/B y los extremos reales de la vía se toma de la vía más cercana a las coordenadas medidas. La flecha "N" marca el norte geográfico real según el mapa. ${via}`;
   }
   escribirNotaDiagrama(null);
 
-  pulsoDibujarFlujo(document.getElementById("flujo-svg"), m.flujo, m.conflicto, m.duracion_s);
+  pulsoDibujarFlujo(document.getElementById("flujo-svg"), flujoComb, m.conflicto, m.duracion_s);
   pulsoDibujarCurva(document.getElementById("curva-svg"), m.curva_horaria, new Set(puntoJson.mediciones.map((x) => x.hora_muestra)));
 
   const precision = pulsoDibujarRelojPrecision(document.getElementById("reloj-precision-svg"), puntoJson);
@@ -334,8 +390,8 @@
     card.querySelector("details").open = true;
   }
   function intentarFlujoReal() {
-    return pulsoDibujarFlujoIsometricoReal(document.getElementById("flujo-iso-svg"), u.lat, u.lng, m.flujo, m.conflicto, m.duracion_s,
-                                            puntoJson.id, m.escena ? m.escena.rumbo_arriba_deg : 0, rumbos ? rumbos.A_B : null);
+    return pulsoDibujarFlujoIsometricoReal(document.getElementById("flujo-iso-svg"), u.lat, u.lng, flujoComb, m.conflicto, m.duracion_s,
+                                            puntoJson.id, m.escena ? m.escena.rumbo_arriba_deg : 0, rumbosFicha ? rumbosFicha.A_B : null);
   }
   intentarFlujoReal()
     .then(mostrarFlujoReal)

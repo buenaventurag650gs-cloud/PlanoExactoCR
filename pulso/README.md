@@ -152,9 +152,16 @@ típicamente a horas distintas o repitiendo la misma hora en otra fecha. `comun.
   `PULSO_CV_UNA_MEDICION` de referencia (no medido para ninguna vía en particular); el
   día que un punto acumule suficientes vuelos propios, ese valor se puede reemplazar por
   la varianza real observada entre sus mediciones.
-- **Escena anotada, isométrico y conflicto**: son de un vuelo puntual — el reporte
-  muestra siempre el más reciente, con una tarjeta de "Historial de vuelos" debajo
-  listando todos.
+- **Flujo A→B / B→A combinado**: `pulsoFlujoCombinado(puntoJson)` suma los vehículos de
+  cada vuelo por sentido y promedia la velocidad ponderando por cuántos vehículos aportó
+  cada vuelo. El isométrico, su leyenda y su tabla usan siempre este combinado (no el del
+  último vuelo), aunque la orientación del dibujo (qué lado real es A/B) se toma de la
+  calibración del vuelo más reciente, porque es geometría del punto, no algo que se
+  promedie.
+- **Escena anotada, supuestos y conflicto**: son evidencia de un vuelo puntual (una foto no
+  se combina con otra) — la tarjeta "La escena medida" tiene pestañas para elegir qué
+  vuelo ver, y la tarjeta "Supuestos y método" de abajo cambia junto con esa pestaña. El
+  conflicto identificado queda siempre etiquetado con la fecha del vuelo del que salió.
 - **Requisito entre vuelos**: `extremo_A`/`extremo_B` tienen que mapear a los mismos
   extremos físicos reales en todos los vuelos de un punto (usando como referencia los
   letreros fijos del punto, no la orientación de cada video), o el flujo A→B de un vuelo
