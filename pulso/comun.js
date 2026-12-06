@@ -508,6 +508,7 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
 
   // Recorte circular (como una viñeta de contexto, no todo el mapa de la ciudad).
   const clipId = "pulso-clip-" + Math.random().toString(36).slice(2, 8);
+  const sombraId = "pulso-sombra-" + Math.random().toString(36).slice(2, 8);
   const defs = document.createElementNS(ns, "defs");
   const clip = document.createElementNS(ns, "clipPath");
   clip.setAttribute("id", clipId);
@@ -516,6 +517,16 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
   circ.setAttribute("cx", ORIGIN_X); circ.setAttribute("cy", centroClipY); circ.setAttribute("r", radioPx);
   clip.appendChild(circ);
   defs.appendChild(clip);
+  // Sombra suave para las tarjetas flotantes (leyenda, brújula) — el mismo
+  // recurso que usan los paneles de referencia para "levantarse" del fondo.
+  const filtro = document.createElementNS(ns, "filter");
+  filtro.setAttribute("id", sombraId);
+  filtro.setAttribute("x", "-40%"); filtro.setAttribute("y", "-40%"); filtro.setAttribute("width", "180%"); filtro.setAttribute("height", "180%");
+  const feDrop = document.createElementNS(ns, "feDropShadow");
+  feDrop.setAttribute("dx", "0"); feDrop.setAttribute("dy", "2"); feDrop.setAttribute("stdDeviation", "3");
+  feDrop.setAttribute("flood-color", "#1d1d1f"); feDrop.setAttribute("flood-opacity", "0.16");
+  filtro.appendChild(feDrop);
+  defs.appendChild(filtro);
   svg.appendChild(defs);
 
   const grupo = document.createElementNS(ns, "g");
@@ -529,11 +540,12 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     if (extra) Object.entries(extra).forEach(([k, v]) => p.setAttribute(k, v));
     grupo.appendChild(p);
   }
-  function linea(puntos, color, grosorPx, z) {
+  function linea(puntos, color, grosorPx, z, opacidad) {
     const l = document.createElementNS(ns, "polyline");
     l.setAttribute("points", puntos.map((p) => iso(p[0], p[1], z).join(",")).join(" "));
     l.setAttribute("fill", "none"); l.setAttribute("stroke", color); l.setAttribute("stroke-width", grosorPx);
-    l.setAttribute("stroke-linecap", "round"); l.setAttribute("stroke-linejoin", "round"); l.setAttribute("opacity", "0.92");
+    l.setAttribute("stroke-linecap", "round"); l.setAttribute("stroke-linejoin", "round");
+    l.setAttribute("opacity", opacidad === undefined ? 0.92 : opacidad);
     grupo.appendChild(l);
   }
   function flecha(x, y, z, ang, color) {
@@ -565,28 +577,47 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     .map((e) => ({ ...e, prof: e.anillo.reduce((a, p) => a + p[0] + p[1], 0) / e.anillo.length }))
     .sort((a, b) => a.prof - b.prof)
     .forEach(({ anillo, altura }) => {
+      // Sombra proyectada: la misma huella, corrida un poco hacia el visitante,
+      // apenas encima del piso. Es lo que le da "peso" a los bloques.
+      const sombraAnillo = anillo.map(([x, y]) => [x + 1.1, y + 1.1, 0.025]);
+      poly(sombraAnillo, "rgba(29,29,31,0.09)");
       for (let i = 0; i < anillo.length - 1; i++) {
         const a = anillo[i], b = anillo[i + 1];
         const normalDot = -(b[1] - a[1]) + (b[0] - a[0]);
-        poly([[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], altura], [a[0], a[1], altura]], shade("#e8eaed", normalDot >= 0 ? 0.68 : 0.84));
+        poly([[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], altura], [a[0], a[1], altura]], shade("#e6e9ee", normalDot >= 0 ? 0.66 : 0.85));
       }
-      poly(anillo.map((p) => [p[0], p[1], altura]), "#eef0f3", { stroke: "#c3c9d1", "stroke-width": "0.6" });
+      poly(anillo.map((p) => [p[0], p[1], altura]), "#f1f3f6", { stroke: "#ccd2da", "stroke-width": "0.6" });
     });
 
-  // dinámica de flujos sobre la vía principal real
+  // Dinámica de flujos sobre la vía principal real: en vez de una sola cinta
+  // sólida, un haz de hebras finas (como una madeja de hilos) — el grosor y
+  // la opacidad de cada hebra vienen del volumen medido, así se lee de un
+  // vistazo cuál sentido concentra más viajes sin perder la textura de "flujo".
   const maxVeh = Math.max(flujo.A_B.vehiculos, flujo.B_A.vehiculos) || 1;
   const anchoBase = pulsoAnchoVia(viaPrincipal.tipo);
-  const grosorAB = (1.1 + (flujo.A_B.vehiculos / maxVeh) * 1.6) * SCALE;
-  const grosorBA = (1.1 + (flujo.B_A.vehiculos / maxVeh) * 1.6) * SCALE;
-  const lineaAB = pulsoOffsetMetros(viaPrincipalM, anchoBase * 0.2);
-  const lineaBA = pulsoOffsetMetros(viaPrincipalM, -anchoBase * 0.2);
-  linea(lineaAB, "#257de0", grosorAB, 0.08);
-  linea(lineaBA, "#f47230", grosorBA, 0.08);
-  [0.2, 0.5, 0.8].forEach((prop) => {
+  function hazDeFlujo(signo, vehiculos, color) {
+    const intensidad = vehiculos / maxVeh; // 0..1
+    const nHebras = 3;
+    const centro = signo * anchoBase * 0.21;
+    let lineaCentral = null;
+    for (let h = 0; h < nHebras; h++) {
+      const t = nHebras === 1 ? 0 : (h / (nHebras - 1)) * 2 - 1; // -1..1
+      const offset = centro + signo * t * anchoBase * 0.1;
+      const puntos = pulsoOffsetMetros(viaPrincipalM, offset);
+      if (t === 0) lineaCentral = puntos;
+      const grosor = (0.5 + intensidad * 0.75) * SCALE * (1 - Math.abs(t) * 0.3);
+      const opacidad = 0.82 - Math.abs(t) * 0.22;
+      linea(puntos, color, grosor, 0.06 + h * 0.004, opacidad);
+    }
+    return lineaCentral || pulsoOffsetMetros(viaPrincipalM, centro);
+  }
+  const lineaAB = hazDeFlujo(1, flujo.A_B.vehiculos, "#257de0");
+  const lineaBA = hazDeFlujo(-1, flujo.B_A.vehiculos, "#f47230");
+  [0.25, 0.75].forEach((prop) => {
     const pAB = pulsoPosEnPolilinea(lineaAB, prop);
-    flecha(pAB.x, pAB.y, 0.1, pAB.ang, "#257de0");
+    flecha(pAB.x, pAB.y, 0.12, pAB.ang, "#257de0");
     const pBA = pulsoPosEnPolilinea(lineaBA, 1 - prop);
-    flecha(pBA.x, pBA.y, 0.1, pBA.ang + Math.PI, "#f47230");
+    flecha(pBA.x, pBA.y, 0.12, pBA.ang + Math.PI, "#f47230");
   });
 
   if (conflicto) {
@@ -600,6 +631,7 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     const head = document.createElementNS(ns, "circle");
     head.setAttribute("cx", gx); head.setAttribute("cy", topeY - r * 0.7); head.setAttribute("r", r);
     head.setAttribute("fill", "#ec4647"); head.setAttribute("stroke", "white"); head.setAttribute("stroke-width", "2.5");
+    head.setAttribute("filter", `url(#${sombraId})`);
     grupo.appendChild(head);
     const excl = document.createElementNS(ns, "text");
     excl.setAttribute("x", gx); excl.setAttribute("y", topeY - r * 0.7 + 4.5);
@@ -608,36 +640,62 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     grupo.appendChild(excl);
   }
 
-  // Etiquetas fijas (fuera del recorte circular, en coordenadas de pantalla),
-  // con las mismas insignias A/B que la foto de la escena y la tabla.
-  function etiquetaSentido(y, letraOrigen, letraDestino, color, colorTexto, texto) {
-    [letraOrigen, letraDestino].forEach((letra, i) => {
-      const cx = 24 + i * 30;
-      const c = document.createElementNS(ns, "circle");
-      c.setAttribute("cx", cx); c.setAttribute("cy", y - 5); c.setAttribute("r", "9");
-      c.setAttribute("fill", i === 0 ? color : "#ffffff");
-      c.setAttribute("stroke", color); c.setAttribute("stroke-width", "1.8");
-      svg.appendChild(c);
-      const l = document.createElementNS(ns, "text");
-      l.setAttribute("x", cx); l.setAttribute("y", y - 0.5); l.setAttribute("text-anchor", "middle");
-      l.setAttribute("font-size", "11.5"); l.setAttribute("font-weight", "800");
-      l.setAttribute("fill", i === 0 ? "#ffffff" : color);
-      l.textContent = letra;
-      svg.appendChild(l);
-    });
-    const fl = document.createElementNS(ns, "text");
-    fl.setAttribute("x", 39); fl.setAttribute("y", y - 0.5); fl.setAttribute("text-anchor", "middle");
-    fl.setAttribute("font-size", "12"); fl.setAttribute("font-weight", "700"); fl.setAttribute("fill", color);
-    fl.textContent = "→";
-    svg.appendChild(fl);
-    const t = document.createElementNS(ns, "text");
-    t.setAttribute("x", 72); t.setAttribute("y", y); t.setAttribute("font-size", "13.5");
-    t.setAttribute("font-weight", "700"); t.setAttribute("fill", colorTexto);
-    t.textContent = texto;
-    svg.appendChild(t);
+  // Tarjeta de leyenda (esquina superior izquierda, flotando sobre el diagrama,
+  // con sombra suave): mismo lenguaje visual que las referencias — swatch,
+  // etiqueta, valor — y las mismas insignias A/B de la foto y la tabla.
+  function fila(cy, color, relleno, textoPrincipal, textoSecundario) {
+    const sw = document.createElementNS(ns, "rect");
+    sw.setAttribute("x", 18); sw.setAttribute("y", cy - 7); sw.setAttribute("width", 14); sw.setAttribute("height", 14); sw.setAttribute("rx", 4);
+    sw.setAttribute("fill", relleno ? color : "#ffffff"); sw.setAttribute("stroke", color); sw.setAttribute("stroke-width", "1.6");
+    svg.appendChild(sw);
+    const t1 = document.createElementNS(ns, "text");
+    t1.setAttribute("x", 40); t1.setAttribute("y", cy - 0.5); t1.setAttribute("font-size", "12.5");
+    t1.setAttribute("font-weight", "700"); t1.setAttribute("fill", "#1d1d1f");
+    t1.textContent = textoPrincipal;
+    svg.appendChild(t1);
+    if (textoSecundario) {
+      const t2 = document.createElementNS(ns, "text");
+      t2.setAttribute("x", 40); t2.setAttribute("y", cy + 14); t2.setAttribute("font-size", "11");
+      t2.setAttribute("fill", "#6b7280");
+      t2.textContent = textoSecundario;
+      svg.appendChild(t2);
+    }
   }
-  etiquetaSentido(26, "A", "B", "#257de0", "#1757ac", `${pulsoFmtNum(flujo.A_B.vehiculos)} vehículos  ·  ${flujo.A_B.velocidad_kmh} km/h promedio`);
-  etiquetaSentido(52, "B", "A", "#f47230", "#b2480f", `${pulsoFmtNum(flujo.B_A.vehiculos)} vehículos  ·  ${flujo.B_A.velocidad_kmh} km/h promedio`);
+  const filas = [
+    { color: "#257de0", relleno: true, principal: `A → B  ·  ${pulsoFmtNum(flujo.A_B.vehiculos)} vehículos`, secundario: `${flujo.A_B.velocidad_kmh} km/h promedio` },
+    { color: "#f47230", relleno: true, principal: `B → A  ·  ${pulsoFmtNum(flujo.B_A.vehiculos)} vehículos`, secundario: `${flujo.B_A.velocidad_kmh} km/h promedio` },
+  ];
+  if (conflicto) filas.push({ color: "#ec4647", relleno: true, principal: "Conflicto peatón–vehículo", secundario: null });
+  const altoFila = 34, altoTarjeta = 18 + filas.length * altoFila + (filas.length ? 6 : 0);
+  const anchoTarjeta = 232;
+  const tarjeta = document.createElementNS(ns, "rect");
+  tarjeta.setAttribute("x", 10); tarjeta.setAttribute("y", 10); tarjeta.setAttribute("width", anchoTarjeta); tarjeta.setAttribute("height", altoTarjeta);
+  tarjeta.setAttribute("rx", 12); tarjeta.setAttribute("fill", "rgba(255,255,255,0.96)"); tarjeta.setAttribute("stroke", "#e2e4e8"); tarjeta.setAttribute("stroke-width", "1");
+  tarjeta.setAttribute("filter", `url(#${sombraId})`);
+  svg.appendChild(tarjeta);
+  filas.forEach((f, i) => fila(10 + 22 + i * altoFila, f.color, f.relleno, f.principal, f.secundario));
+
+  // Barra de escala real: a un arquitecto le interesa el tamaño real de lo
+  // que está viendo, no solo la forma. 20 metros, medidos en la misma escala
+  // que usa el resto del diagrama.
+  const escalaM = radioM > 140 ? 50 : radioM > 60 ? 20 : 10;
+  const escalaPx = escalaM * SCALE;
+  const esX = 18, esY = 10 + altoTarjeta + 22;
+  [esX, esX + escalaPx].forEach((x) => {
+    const tick = document.createElementNS(ns, "line");
+    tick.setAttribute("x1", x); tick.setAttribute("y1", esY - 4); tick.setAttribute("x2", x); tick.setAttribute("y2", esY + 4);
+    tick.setAttribute("stroke", "#7a8591"); tick.setAttribute("stroke-width", "1.4");
+    svg.appendChild(tick);
+  });
+  const esLinea = document.createElementNS(ns, "line");
+  esLinea.setAttribute("x1", esX); esLinea.setAttribute("y1", esY); esLinea.setAttribute("x2", esX + escalaPx); esLinea.setAttribute("y2", esY);
+  esLinea.setAttribute("stroke", "#7a8591"); esLinea.setAttribute("stroke-width", "1.4");
+  svg.appendChild(esLinea);
+  const esTexto = document.createElementNS(ns, "text");
+  esTexto.setAttribute("x", esX + escalaPx + 8); esTexto.setAttribute("y", esY + 4);
+  esTexto.setAttribute("font-size", "11"); esTexto.setAttribute("fill", "#7a8591"); esTexto.setAttribute("font-weight", "600");
+  esTexto.textContent = `${escalaM} m`;
+  svg.appendChild(esTexto);
 
   // Borde tenue de la viñeta, para que el recorte circular se lea como intencional.
   const aro = document.createElementNS(ns, "circle");
@@ -654,7 +712,8 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
   const cx = W - 62, cy = H - 52, rB = 26;
   const disco = document.createElementNS(ns, "circle");
   disco.setAttribute("cx", cx); disco.setAttribute("cy", cy); disco.setAttribute("r", rB);
-  disco.setAttribute("fill", "#ffffff"); disco.setAttribute("stroke", "#e2e4e8"); disco.setAttribute("stroke-width", "1.5");
+  disco.setAttribute("fill", "rgba(255,255,255,0.96)"); disco.setAttribute("stroke", "#e2e4e8"); disco.setAttribute("stroke-width", "1.5");
+  disco.setAttribute("filter", `url(#${sombraId})`);
   svg.appendChild(disco);
   const nLinea = document.createElementNS(ns, "line");
   nLinea.setAttribute("x1", cx - ux * rB * 0.55); nLinea.setAttribute("y1", cy - uy * rB * 0.55);
