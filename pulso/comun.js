@@ -28,6 +28,120 @@ function pulsoHorasCubiertas(puntoJson) {
   return horas.size;
 }
 
+/* ---------- Orientación: del encuadre del video al rumbo real ----------
+   Cada medición declara "rumbo_arriba_deg": hacia qué rumbo real (grados desde
+   el norte, en sentido horario) apunta el borde superior del cuadro del video.
+   Con el norte arriba —la convención a partir del segundo vuelo— vale 0. */
+
+const PULSO_RUMBOS = ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"];
+
+function pulsoRumboANombre(deg) {
+  const d = ((deg % 360) + 360) % 360;
+  return PULSO_RUMBOS[Math.round(d / 45) % 8];
+}
+
+// Rumbo real de un vector dibujado sobre el cuadro (dy positivo = hacia abajo).
+function pulsoRumboEnCuadro(dxPx, dyPx, rumboArribaDeg) {
+  const rel = (Math.atan2(dxPx, -dyPx) * 180) / Math.PI; // 0 = hacia arriba del cuadro
+  return (((rumboArribaDeg || 0) + rel) % 360 + 360) % 360;
+}
+
+// A qué rumbo real corresponde cada sentido, y de qué lado queda cada extremo.
+function pulsoRumbosDeEscena(escena) {
+  const W = escena.ancho || 1920, H = escena.alto || 1080;
+  const dx = (escena.extremo_B.x - escena.extremo_A.x) * W;
+  const dy = (escena.extremo_B.y - escena.extremo_A.y) * H;
+  const aB = pulsoRumboEnCuadro(dx, dy, escena.rumbo_arriba_deg);
+  const bA = (aB + 180) % 360;
+  return {
+    A_B: aB, B_A: bA,
+    nombre_A_B: pulsoRumboANombre(aB),
+    nombre_B_A: pulsoRumboANombre(bA),
+    extremo_A: pulsoRumboANombre(bA), // A queda hacia donde apunta el sentido B→A
+    extremo_B: pulsoRumboANombre(aB),
+  };
+}
+
+/* ---------- La escena medida: cuadro del video con anotaciones ----------
+   La foto se deja intacta y las anotaciones van en un SVG encima, con el mismo
+   sistema de coordenadas del cuadro (viewBox = ancho x alto del video). Así las
+   etiquetas quedan nítidas a cualquier tamaño, salen bien impresas, y mover la
+   "A" o la "B" es cambiar un número en el JSON del punto, no reeditar la foto. */
+function pulsoDibujarEscena(svg, escena, flujo) {
+  const ns = "http://www.w3.org/2000/svg";
+  svg.innerHTML = "";
+  const W = escena.ancho || 1920, H = escena.alto || 1080;
+  const AZUL = "#257de0", NARANJA = "#f47230", TINTA = "#1d1d1f";
+  const rumbos = pulsoRumbosDeEscena(escena);
+
+  function el(tipo, attrs, texto) {
+    const n = document.createElementNS(ns, tipo);
+    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    if (texto !== undefined) n.textContent = texto;
+    svg.appendChild(n);
+    return n;
+  }
+  // Pastilla blanca: única forma de que un texto sea legible sobre cualquier foto.
+  function pastilla(x, y, texto, color, anclaje) {
+    const fs = 25, padX = 13, padY = 8;
+    const ancho = texto.length * fs * 0.55 + padX * 2, alto = fs + padY * 2;
+    const x0 = anclaje === "fin" ? x - ancho : anclaje === "inicio" ? x : x - ancho / 2;
+    el("rect", { x: x0, y: y - alto / 2, width: ancho, height: alto, rx: alto / 2,
+                 fill: "rgba(255,255,255,0.95)", stroke: "rgba(0,0,0,0.14)", "stroke-width": 1.5 });
+    el("text", { x: x0 + ancho / 2, y: y + fs * 0.34, "text-anchor": "middle",
+                 "font-size": fs, "font-weight": 700, fill: color || TINTA }, texto);
+  }
+  function extremo(p, letra, color, etiqueta) {
+    const x = p.x * W, y = p.y * H;
+    el("circle", { cx: x, cy: y, r: 29, fill: color, stroke: "white", "stroke-width": 5 });
+    el("text", { x, y: y + 12, "text-anchor": "middle", "font-size": 33, "font-weight": 800, fill: "white" }, letra);
+    pastilla(x, y + 56, etiqueta, color);
+  }
+  function flecha(f, color, etiqueta) {
+    const x1 = f.x1 * W, y1 = f.y1 * H, x2 = f.x2 * W, y2 = f.y2 * H;
+    const ang = Math.atan2(y2 - y1, x2 - x1), cab = 30;
+    const bx = x2 - Math.cos(ang) * cab, by = y2 - Math.sin(ang) * cab;
+    el("line", { x1, y1, x2: bx, y2: by, stroke: "white", "stroke-width": 17, "stroke-linecap": "round" });
+    el("line", { x1, y1, x2: bx, y2: by, stroke: color, "stroke-width": 9, "stroke-linecap": "round" });
+    const p2 = [x2 - Math.cos(ang - 0.45) * cab * 1.3, y2 - Math.sin(ang - 0.45) * cab * 1.3];
+    const p3 = [x2 - Math.cos(ang + 0.45) * cab * 1.3, y2 - Math.sin(ang + 0.45) * cab * 1.3];
+    el("polygon", { points: `${x2},${y2} ${p2.join(",")} ${p3.join(",")}`, fill: color, stroke: "white", "stroke-width": 4 });
+    // etiqueta al costado del tramo, perpendicular al sentido
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    pastilla(mx + Math.cos(ang + Math.PI / 2) * 95, my + Math.sin(ang + Math.PI / 2) * 95, etiqueta, color);
+  }
+
+  // Línea de conteo (ya viene quemada en el video): solo se rotula.
+  if (escena.linea_conteo_y !== undefined) {
+    const y = escena.linea_conteo_y * H;
+    pastilla(W - 40, y - 42, "línea de conteo", "#c0392b", "fin");
+  }
+
+  // Flechas de sentido, con el volumen de cada uno.
+  if (escena.flecha_A_B) flecha(escena.flecha_A_B, AZUL, `A → B · ${pulsoFmtNum(flujo.A_B.vehiculos)} veh.`);
+  if (escena.flecha_B_A) flecha(escena.flecha_B_A, NARANJA, `B → A · ${pulsoFmtNum(flujo.B_A.vehiculos)} veh.`);
+
+  // Extremos A y B, rotulados con el rumbo real que les corresponde.
+  extremo(escena.extremo_A, "A", AZUL, `extremo ${rumbos.extremo_A}`);
+  extremo(escena.extremo_B, "B", NARANJA, `extremo ${rumbos.extremo_B}`);
+
+  // Rosa de los vientos: hacia dónde cae el norte real en este encuadre.
+  const cx = 118, cy = H - 118, r = 62;
+  const th = (-(escena.rumbo_arriba_deg || 0) * Math.PI) / 180;
+  const ux = Math.sin(th), uy = -Math.cos(th);
+  el("circle", { cx, cy, r, fill: "rgba(255,255,255,0.93)", stroke: "rgba(0,0,0,0.14)", "stroke-width": 2 });
+  el("line", { x1: cx - ux * r * 0.55, y1: cy - uy * r * 0.55, x2: cx + ux * r * 0.5, y2: cy + uy * r * 0.5,
+               stroke: "#55606b", "stroke-width": 5, "stroke-linecap": "round" });
+  const pa = [cx + ux * r * 0.68, cy + uy * r * 0.68];
+  const pb = [cx + ux * r * 0.26 - uy * 13, cy + uy * r * 0.26 + ux * 13];
+  const pc = [cx + ux * r * 0.26 + uy * 13, cy + uy * r * 0.26 - ux * 13];
+  el("polygon", { points: `${pa.join(",")} ${pb.join(",")} ${pc.join(",")}`, fill: "#55606b" });
+  el("text", { x: cx + ux * r * 0.93, y: cy + uy * r * 0.93 + 9, "text-anchor": "middle",
+               "font-size": 26, "font-weight": 800, fill: "#55606b" }, "N");
+
+  return rumbos;
+}
+
 /* ---------- Diagrama isométrico de dinámica de flujos (SVG nativo) ---------- */
 function pulsoDibujarFlujo(svg, flujo, conflicto, duracionS) {
   const ns = "http://www.w3.org/2000/svg";
@@ -336,18 +450,45 @@ function pulsoOffsetMetros(puntosM, metros) {
 // Dibuja edificios y calles reales (en metros locales respecto al punto medido)
 // en proyección isométrica, con la dinámica de flujos encima, recortado a un
 // círculo (como una "viñeta" de contexto). svg ya debe tener su viewBox puesto.
-function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, duracionS, origen) {
+// Rumbo real (grados desde el norte) del primer al último nodo de una vía.
+function pulsoRumboDeVia(puntos, latRef) {
+  const p0 = puntos[0], pN = puntos[puntos.length - 1];
+  const dEste = (pN[1] - p0[1]) * Math.cos((latRef * Math.PI) / 180);
+  const dNorte = pN[0] - p0[0];
+  return ((Math.atan2(dEste, dNorte) * 180) / Math.PI + 360) % 360;
+}
+
+function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, duracionS, origen, rumboArribaDeg, rumboAB) {
   const ns = "http://www.w3.org/2000/svg";
   svg.innerHTML = "";
   const W = svg.viewBox.baseVal.width || 800, H = svg.viewBox.baseVal.height || 480;
 
+  // El plano se gira para que el diagrama quede en el mismo encuadre que el
+  // video: lo que en el video está "hacia arriba" queda hacia el fondo del
+  // isométrico. Con el norte arriba (rumbo 0) no gira nada. La brújula sigue
+  // marcando el norte real, que es lo que no debe moverse nunca.
+  const phi = ((rumboArribaDeg || 0) * Math.PI) / 180;
+  const cosP = Math.cos(phi), sinP = Math.sin(phi);
+  function rotar(x, y) { return [x * cosP - y * sinP, x * sinP + y * cosP]; }
+
   function aMetros([lat, lon]) {
     const toRad = Math.PI / 180, R = 6371000;
-    return [(lon - origen.lng) * toRad * R * Math.cos(origen.lat * toRad), (lat - origen.lat) * toRad * R];
+    return rotar((lon - origen.lng) * toRad * R * Math.cos(origen.lat * toRad), (lat - origen.lat) * toRad * R);
   }
   const edificiosM = ctx.edificios.map((e) => ({ anillo: e.anillo.map(aMetros), altura: e.altura }));
   const viasM = ctx.vias.map((v) => ({ ...v, puntos: v.puntos.map(aMetros) }));
-  const viaPrincipalM = viaPrincipal.puntos.map(aMetros);
+
+  // Los nodos de una vía en OSM vienen en el orden en que alguien la digitalizó,
+  // que no tiene por qué ser el sentido A→B. Si se sabe el rumbo real de A→B
+  // (sale de la escena anotada), se invierte la vía cuando apunta al revés, para
+  // que las flechas del diagrama señalen de verdad hacia donde va cada sentido.
+  let puntosVia = viaPrincipal.puntos;
+  if (rumboAB !== undefined && rumboAB !== null) {
+    const rumboVia = pulsoRumboDeVia(puntosVia, origen.lat);
+    const dif = Math.abs(((rumboVia - rumboAB + 540) % 360) - 180); // 0 = mismo sentido, 180 = opuesto
+    if (dif > 90) puntosVia = puntosVia.slice().reverse();
+  }
+  const viaPrincipalM = puntosVia.map(aMetros);
 
   const todos = [...edificiosM.flatMap((e) => e.anillo), ...viasM.flatMap((v) => v.puntos)];
   const radioM = Math.max(Math.max(...todos.map((p) => Math.abs(p[0]))), Math.max(...todos.map((p) => Math.abs(p[1]))), 15);
@@ -467,42 +608,79 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     grupo.appendChild(excl);
   }
 
-  // Etiquetas fijas (fuera del recorte circular, en coordenadas de pantalla).
-  const tAB = document.createElementNS(ns, "text");
-  tAB.setAttribute("x", 16); tAB.setAttribute("y", 24); tAB.setAttribute("font-size", "13.5"); tAB.setAttribute("font-weight", "700"); tAB.setAttribute("fill", "#1757ac");
-  tAB.textContent = `A → B  ·  ${pulsoFmtNum(flujo.A_B.vehiculos)} vehículos  ·  ${flujo.A_B.velocidad_kmh} km/h promedio`;
-  svg.appendChild(tAB);
-  const tBA = document.createElementNS(ns, "text");
-  tBA.setAttribute("x", 16); tBA.setAttribute("y", 46); tBA.setAttribute("font-size", "13.5"); tBA.setAttribute("font-weight", "700"); tBA.setAttribute("fill", "#b2480f");
-  tBA.textContent = `B → A  ·  ${pulsoFmtNum(flujo.B_A.vehiculos)} vehículos  ·  ${flujo.B_A.velocidad_kmh} km/h promedio`;
-  svg.appendChild(tBA);
+  // Etiquetas fijas (fuera del recorte circular, en coordenadas de pantalla),
+  // con las mismas insignias A/B que la foto de la escena y la tabla.
+  function etiquetaSentido(y, letraOrigen, letraDestino, color, colorTexto, texto) {
+    [letraOrigen, letraDestino].forEach((letra, i) => {
+      const cx = 24 + i * 30;
+      const c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", cx); c.setAttribute("cy", y - 5); c.setAttribute("r", "9");
+      c.setAttribute("fill", i === 0 ? color : "#ffffff");
+      c.setAttribute("stroke", color); c.setAttribute("stroke-width", "1.8");
+      svg.appendChild(c);
+      const l = document.createElementNS(ns, "text");
+      l.setAttribute("x", cx); l.setAttribute("y", y - 0.5); l.setAttribute("text-anchor", "middle");
+      l.setAttribute("font-size", "11.5"); l.setAttribute("font-weight", "800");
+      l.setAttribute("fill", i === 0 ? "#ffffff" : color);
+      l.textContent = letra;
+      svg.appendChild(l);
+    });
+    const fl = document.createElementNS(ns, "text");
+    fl.setAttribute("x", 39); fl.setAttribute("y", y - 0.5); fl.setAttribute("text-anchor", "middle");
+    fl.setAttribute("font-size", "12"); fl.setAttribute("font-weight", "700"); fl.setAttribute("fill", color);
+    fl.textContent = "→";
+    svg.appendChild(fl);
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("x", 72); t.setAttribute("y", y); t.setAttribute("font-size", "13.5");
+    t.setAttribute("font-weight", "700"); t.setAttribute("fill", colorTexto);
+    t.textContent = texto;
+    svg.appendChild(t);
+  }
+  etiquetaSentido(26, "A", "B", "#257de0", "#1757ac", `${pulsoFmtNum(flujo.A_B.vehiculos)} vehículos  ·  ${flujo.A_B.velocidad_kmh} km/h promedio`);
+  etiquetaSentido(52, "B", "A", "#f47230", "#b2480f", `${pulsoFmtNum(flujo.B_A.vehiculos)} vehículos  ·  ${flujo.B_A.velocidad_kmh} km/h promedio`);
 
-  // Brújula: dirección del norte geográfico tal como cae en esta proyección —
-  // la orientación real A/B vs. norte es provisional (ver nota en el reporte).
-  const base = iso(0, 0, 0), puntaN = iso(0, 6, 0);
+  // Borde tenue de la viñeta, para que el recorte circular se lea como intencional.
+  const aro = document.createElementNS(ns, "circle");
+  aro.setAttribute("cx", ORIGIN_X); aro.setAttribute("cy", centroClipY); aro.setAttribute("r", radioPx);
+  aro.setAttribute("fill", "none"); aro.setAttribute("stroke", "#e2e4e8"); aro.setAttribute("stroke-width", "1.5");
+  svg.appendChild(aro);
+
+  // Brújula: hacia dónde cae el norte geográfico real en esta proyección. El
+  // plano puede girar para calzar con el video, pero esta flecha no miente.
+  const norteRotado = rotar(0, 6);
+  const base = iso(0, 0, 0), puntaN = iso(norteRotado[0], norteRotado[1], 0);
   const dx = puntaN[0] - base[0], dy = puntaN[1] - base[1], len = Math.hypot(dx, dy) || 1;
-  const ux = dx / len, uy = dy / len, cx = W - 34, cy = 34, largoN = 20;
-  const tip = [cx + ux * largoN, cy + uy * largoN];
+  const ux = dx / len, uy = dy / len;
+  const cx = W - 62, cy = H - 52, rB = 26;
+  const disco = document.createElementNS(ns, "circle");
+  disco.setAttribute("cx", cx); disco.setAttribute("cy", cy); disco.setAttribute("r", rB);
+  disco.setAttribute("fill", "#ffffff"); disco.setAttribute("stroke", "#e2e4e8"); disco.setAttribute("stroke-width", "1.5");
+  svg.appendChild(disco);
   const nLinea = document.createElementNS(ns, "line");
-  nLinea.setAttribute("x1", cx); nLinea.setAttribute("y1", cy); nLinea.setAttribute("x2", tip[0]); nLinea.setAttribute("y2", tip[1]);
-  nLinea.setAttribute("stroke", "#7a8591"); nLinea.setAttribute("stroke-width", "2");
+  nLinea.setAttribute("x1", cx - ux * rB * 0.55); nLinea.setAttribute("y1", cy - uy * rB * 0.55);
+  nLinea.setAttribute("x2", cx + ux * rB * 0.45); nLinea.setAttribute("y2", cy + uy * rB * 0.45);
+  nLinea.setAttribute("stroke", "#7a8591"); nLinea.setAttribute("stroke-width", "2.2"); nLinea.setAttribute("stroke-linecap", "round");
   svg.appendChild(nLinea);
-  const nPunto = document.createElementNS(ns, "circle");
-  nPunto.setAttribute("cx", cx); nPunto.setAttribute("cy", cy); nPunto.setAttribute("r", "3"); nPunto.setAttribute("fill", "#7a8591");
-  svg.appendChild(nPunto);
+  const pa = [cx + ux * rB * 0.62, cy + uy * rB * 0.62];
+  const pb = [cx + ux * rB * 0.2 - uy * 5.5, cy + uy * rB * 0.2 + ux * 5.5];
+  const pc = [cx + ux * rB * 0.2 + uy * 5.5, cy + uy * rB * 0.2 - ux * 5.5];
+  const nCabeza = document.createElementNS(ns, "polygon");
+  nCabeza.setAttribute("points", `${pa.join(",")} ${pb.join(",")} ${pc.join(",")}`);
+  nCabeza.setAttribute("fill", "#7a8591");
+  svg.appendChild(nCabeza);
   const nTexto = document.createElementNS(ns, "text");
-  nTexto.setAttribute("x", tip[0] + (ux >= 0 ? 7 : -7)); nTexto.setAttribute("y", tip[1] + (uy >= 0 ? 11 : -4));
-  nTexto.setAttribute("font-size", "11"); nTexto.setAttribute("font-weight", "700"); nTexto.setAttribute("fill", "#7a8591");
-  nTexto.setAttribute("text-anchor", ux >= 0 ? "start" : "end");
+  nTexto.setAttribute("x", cx + ux * rB * 0.88); nTexto.setAttribute("y", cy + uy * rB * 0.88 + 4);
+  nTexto.setAttribute("text-anchor", "middle"); nTexto.setAttribute("font-size", "11.5");
+  nTexto.setAttribute("font-weight", "800"); nTexto.setAttribute("fill", "#7a8591");
   nTexto.textContent = "N";
   svg.appendChild(nTexto);
 }
 
 // Punto de entrada: trae el contexto real por Overpass y dibuja el isométrico.
-async function pulsoDibujarFlujoIsometricoReal(svg, lat, lng, flujo, conflicto, duracionS, idPunto) {
+async function pulsoDibujarFlujoIsometricoReal(svg, lat, lng, flujo, conflicto, duracionS, idPunto, rumboArribaDeg, rumboAB) {
   const radio = 70; // metros de contexto alrededor del punto
   const ctx = await pulsoObtenerContextoVial(lat, lng, idPunto, radio); // puede lanzar — lo maneja quien llama
   const viaPrincipal = pulsoViaMasCercana(ctx.vias, lat, lng);
   if (!viaPrincipal) throw new Error("No se identificó una vía principal cerca del punto");
-  pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, duracionS, { lat, lng });
+  pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, duracionS, { lat, lng }, rumboArribaDeg, rumboAB);
 }

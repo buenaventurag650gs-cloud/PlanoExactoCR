@@ -95,6 +95,24 @@
       </table>
     </div>
 
+    <!-- LA ESCENA MEDIDA -->
+    ${m.escena ? `
+    <div class="card">
+      <h2>La escena medida <span class="tag">cuadro del video procesado</span></h2>
+      <figure class="escena">
+        <div class="escena-marco">
+          <img src="${m.escena.imagen}" alt="Cuadro del video de dron en ${puntoJson.nombre}, con las detecciones del modelo y la línea de conteo." width="${m.escena.ancho}" height="${m.escena.alto}">
+          <svg class="escena-svg" viewBox="0 0 ${m.escena.ancho} ${m.escena.alto}" id="escena-svg" aria-hidden="true"></svg>
+        </div>
+        <figcaption>${m.escena.pie || ""}</figcaption>
+      </figure>
+      <div class="escena-claves">
+        <span class="escena-clave"><span class="ab"><span class="ab-badge ab-a rellena">A</span><span class="ab-flecha" style="color:var(--series-blue)">→</span><span class="ab-badge ab-b">B</span></span> ${pulsoFmtNum(m.flujo.A_B.vehiculos)} vehículos <span class="ab-rumbo" id="rumbo-ab"></span></span>
+        <span class="escena-clave"><span class="ab"><span class="ab-badge ab-b rellena">B</span><span class="ab-flecha" style="color:var(--series-orange)">→</span><span class="ab-badge ab-a">A</span></span> ${pulsoFmtNum(m.flujo.B_A.vehiculos)} vehículos <span class="ab-rumbo" id="rumbo-ba"></span></span>
+      </div>
+      <div class="headline-sub" style="margin-top:12px" id="nota-orientacion"></div>
+    </div>` : ""}
+
     <!-- COMPOSICION VEHICULAR -->
     <div class="card">
       <h2>Composición vehicular (muestra de ${(m.duracion_s / 60).toFixed(0)} min)</h2>
@@ -135,14 +153,18 @@
       </div>
       <table class="data" style="margin-top:6px">
         <tr><th>Sentido</th><th class="num">Vehículos</th><th class="num">% del total</th><th class="num">Vel. promedio</th></tr>
-        <tr><td>A→B</td><td class="num">${pulsoFmtNum(m.flujo.A_B.vehiculos)}</td><td class="num">${m.flujo.A_B.pct}%</td><td class="num">${m.flujo.A_B.velocidad_kmh} km/h</td></tr>
-        <tr><td>B→A</td><td class="num">${pulsoFmtNum(m.flujo.B_A.vehiculos)}</td><td class="num">${m.flujo.B_A.pct}%</td><td class="num">${m.flujo.B_A.velocidad_kmh} km/h</td></tr>
+        <tr>
+          <td><span class="ab"><span class="ab-badge ab-a rellena">A</span><span class="ab-flecha" style="color:var(--series-blue)">→</span><span class="ab-badge ab-b">B</span></span><span class="ab-rumbo" id="tabla-rumbo-ab"></span></td>
+          <td class="num">${pulsoFmtNum(m.flujo.A_B.vehiculos)}</td><td class="num">${m.flujo.A_B.pct}%</td><td class="num">${m.flujo.A_B.velocidad_kmh} km/h</td>
+        </tr>
+        <tr>
+          <td><span class="ab"><span class="ab-badge ab-b rellena">B</span><span class="ab-flecha" style="color:var(--series-orange)">→</span><span class="ab-badge ab-a">A</span></span><span class="ab-rumbo" id="tabla-rumbo-ba"></span></td>
+          <td class="num">${pulsoFmtNum(m.flujo.B_A.vehiculos)}</td><td class="num">${m.flujo.B_A.pct}%</td><td class="num">${m.flujo.B_A.velocidad_kmh} km/h</td>
+        </tr>
       </table>
       ${m.flujo.nota ? `<div class="headline-sub" style="margin-top:14px">${m.flujo.nota}</div>` : ""}
       ${m.conflicto ? `<div class="headline-sub" style="margin-top:10px"><b>Conflicto identificado:</b> ${m.conflicto.descripcion}</div>` : ""}
-      <div class="headline-sub" style="margin-top:10px;color:#9a4b00">
-        La correspondencia entre A/B y los extremos reales de la vía es provisional (se toma la vía más cercana a las coordenadas medidas) hasta confirmar con el nombre de la calle o una referencia en terreno. La flecha "N" marca el norte geográfico real según el mapa; la orientación del video del dron respecto a esa "N" todavía no está confirmada en terreno.
-      </div>
+      <div class="headline-sub" style="margin-top:10px;color:#9a4b00" id="nota-diagrama"></div>
 
       <details style="margin-top:16px">
         <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--text-secondary)">Ver también el diagrama esquemático</summary>
@@ -175,6 +197,30 @@
   `;
 
   // Diagramas SVG y botones primero: no deben depender de que el mapa (más abajo) cargue bien.
+  // La escena anotada va de primera: es la evidencia de la que sale todo lo demás,
+  // y de ella salen los rumbos reales que se reutilizan en el resto del reporte.
+  let rumbos = null;
+  if (m.escena) {
+    rumbos = pulsoDibujarEscena(document.getElementById("escena-svg"), m.escena, m.flujo);
+    const rotulos = [
+      ["rumbo-ab", `hacia el ${rumbos.nombre_A_B}`], ["rumbo-ba", `hacia el ${rumbos.nombre_B_A}`],
+      ["tabla-rumbo-ab", `hacia el ${rumbos.nombre_A_B}`], ["tabla-rumbo-ba", `hacia el ${rumbos.nombre_B_A}`],
+    ];
+    rotulos.forEach(([id, texto]) => { const el = document.getElementById(id); if (el) el.textContent = texto; });
+    const norteArriba = (m.escena.rumbo_arriba_deg || 0) === 0;
+    document.getElementById("nota-orientacion").innerHTML =
+      `<b>Orientación:</b> ${norteArriba
+        ? "este vuelo se grabó con el norte hacia arriba del cuadro, así que lo que se ve en la imagen coincide con un mapa normal."
+        : m.escena.rumbo_nota || ""} Con eso, el extremo <b>A</b> queda al ${rumbos.extremo_A} y el <b>B</b> al ${rumbos.extremo_B}: el sentido A→B viaja hacia el ${rumbos.nombre_A_B} y el B→A hacia el ${rumbos.nombre_B_A}.`;
+  }
+
+  const notaDiagrama = document.getElementById("nota-diagrama");
+  if (notaDiagrama) {
+    notaDiagrama.innerHTML = rumbos
+      ? `El diagrama está girado para quedar en el mismo encuadre que el video (A al ${rumbos.extremo_A}, B al ${rumbos.extremo_B}); la flecha "N" marca dónde queda el norte real. La vía dibujada es la más cercana a las coordenadas medidas, todavía sin confirmar contra el nombre de calle.`
+      : `La correspondencia entre A/B y los extremos reales de la vía es provisional (se toma la vía más cercana a las coordenadas medidas). La flecha "N" marca el norte geográfico real según el mapa.`;
+  }
+
   pulsoDibujarFlujo(document.getElementById("flujo-svg"), m.flujo, m.conflicto, m.duracion_s);
   pulsoDibujarCurva(document.getElementById("curva-svg"), m.curva_horaria, new Set(puntoJson.mediciones.map((x) => x.hora_muestra)));
 
@@ -210,7 +256,8 @@
   // caso dejamos el diagrama esquemático como referencia.
   const captionFlujo = document.getElementById("mapa-flujo-caption");
   const tagFlujo = document.getElementById("tag-flujo");
-  pulsoDibujarFlujoIsometricoReal(document.getElementById("flujo-iso-svg"), u.lat, u.lng, m.flujo, m.conflicto, m.duracion_s, puntoJson.id)
+  pulsoDibujarFlujoIsometricoReal(document.getElementById("flujo-iso-svg"), u.lat, u.lng, m.flujo, m.conflicto, m.duracion_s,
+                                  puntoJson.id, m.escena ? m.escena.rumbo_arriba_deg : 0, rumbos ? rumbos.A_B : null)
     .then(() => {
       captionFlujo.textContent = "Edificios y calles tomados de OpenStreetMap; alturas de edificios estimadas cuando OSM no las especifica.";
       tagFlujo.textContent = "sobre geometría real";

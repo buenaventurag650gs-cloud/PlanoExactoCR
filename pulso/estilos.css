@@ -249,6 +249,72 @@ footer {
   font-size: 13.5px;
 }
 
+/* ---- Insignias A / B: el mismo par en la foto, el diagrama y las tablas ---- */
+.ab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+.ab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  border: 1.6px solid currentColor;
+}
+.ab-badge.rellena { color: #fff; }
+.ab-a { color: var(--series-blue); }
+.ab-b { color: var(--series-orange); }
+.ab-a.rellena { background: var(--series-blue); border-color: var(--series-blue); }
+.ab-b.rellena { background: var(--series-orange); border-color: var(--series-orange); }
+.ab-flecha { font-weight: 700; font-size: 12.5px; }
+.ab-rumbo {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-left: 4px;
+}
+
+/* ---- La escena medida: cuadro del video con anotaciones encima ---- */
+.escena { margin: 0; }
+.escena-marco {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  line-height: 0;
+}
+.escena-marco img { width: 100%; height: auto; display: block; }
+.escena-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.escena figcaption {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-top: 10px;
+}
+.escena-claves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.escena-clave { display: flex; align-items: center; gap: 7px; }
+
 @media print {
   body { background: white; }
   .toolbar { display: none; }
@@ -258,6 +324,14 @@ footer {
   /* Controles de Leaflet (zoom, atribución) no aportan en papel */
   .leaflet-control-container { display: none; }
   .mini-map, #map { break-inside: avoid; }
+  /* La foto de la escena es la evidencia del reporte: va completa y en color.
+     El ancho se deja al 100% para que el SVG de anotaciones, que se estira
+     sobre el marco, siga calzando exactamente con la foto. */
+  .escena, .escena-marco { break-inside: avoid; }
+  .ab-badge, .estado-badge, .bar-fill, .legend-dot {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   /* El diagrama esquemático está colapsado en pantalla; en el PDF sí se incluye */
   details { break-inside: avoid; }
   details summary { display: none; }
