@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodología — OBSERVA</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+  body { overflow-y: auto; padding: 32px 20px 64px; max-width: 720px; margin: 0 auto; }
+  h2 { font-size: 17px; margin-top: 36px; }
+  code { background: var(--sea); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .fuente-tabla { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  .fuente-tabla th, .fuente-tabla td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<p><a href="index.html">← Mapa</a></p>
+<h1>Metodología</h1>
+<p>OBSERVA es un observatorio de <strong>actividad y costo de construcción por cantón</strong>,
+no un tasador de propiedades. No usa precios de remate ni de venta como insumo de
+ningún indicador: esos datos no son confiables o no existen en Costa Rica a ese nivel.
+Cada indicador se calcula solo con fuentes públicas y oficiales, listadas abajo con su
+fecha de captura.</p>
+
+<h2>Fuga constructiva</h2>
+<p>Resta, por cantón y por periodo, los metros cuadrados que los profesionales
+registran ante el CFIA como <em>intención de construcción</em> (antes del permiso
+municipal) menos los metros cuadrados que el INEC reporta como obras ya
+<em>aprobadas</em> (con licencia municipal). Un valor positivo indica metros que
+entraron al sistema profesional pero no aparecen con licencia — el mismo fenómeno que
+el propio CFIA documenta en su informe anual de obras sin permiso.</p>
+
+<h2>Costo de construcción por m²</h2>
+<p>Divide el valor de construcción declarado entre el área edificada, ambos publicados
+por el INEC en sus Estadísticas de la Construcción, por cantón. Se complementa con el
+Índice de Precios de Insumos para la Construcción (IPi-CTR) del Banco Central, que
+explica las variaciones trimestrales por tipo de obra.</p>
+
+<h2>Cobertura</h2>
+<p>Cada valor publicado trae su propio campo de cobertura: con cuántos registros se
+calculó. Un cantón con cobertura baja se muestra igual, nunca se oculta, pero el valor
+debe leerse como una señal, no como un dato sólido. Un cantón sin ningún dato todavía
+muestra "sin dato", nunca un cero.</p>
+
+<h2>Fuentes</h2>
+<table class="fuente-tabla">
+  <tr><th>Fuente</th><th>Qué aporta</th></tr>
+  <tr><td>CFIA — Perspectivas de la construcción</td><td>m² de intención de construcción por cantón y trimestre</td></tr>
+  <tr><td>CFIA — Informe de obras sin permiso municipal</td><td>confirma el fenómeno de fuga que mide el indicador</td></tr>
+  <tr><td>INEC — Estadísticas de la Construcción</td><td>m² de obras aprobadas; valor y área de construcción declarados, por cantón</td></tr>
+  <tr><td>BCCR — Índice de Precios de Insumos para la Construcción (IPi-CTR)</td><td>contexto trimestral del costo, por tipo de obra</td></tr>
+</table>
+
+<p style="margin-top:40px;color:var(--muted);font-size:12px;">OBSERVA es un proyecto de
+<a href="https://planoexactocr.com">PlanoExactoCR</a>.</p>
+</body>
+</html>

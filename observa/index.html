@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBSERVA — actividad y costo de construcción por cantón</title>
+<meta name="description" content="Observatorio de actividad y costo real de construcción por cantón en Costa Rica, con datos públicos del CFIA, el INEC y el BCCR.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <h1>OBSERVA<span>.</span>planoexactocr.com</h1>
+  <div id="selector">
+    <label for="indicador">Indicador:</label>
+    <select id="indicador">
+      <option value="fuga_constructiva">Fuga constructiva</option>
+      <option value="costo_m2_construccion">Costo de construcción</option>
+    </select>
+  </div>
+  <nav>
+    <a href="metodologia.html">Metodología</a>
+    <a href="https://planoexactocr.com">PlanoExactoCR</a>
+  </nav>
+</header>
+<p id="detalle-indicador" style="position:absolute;z-index:999;top:56px;left:16px;max-width:320px;font-size:12px;color:#5b6b78;margin:0;">
+  m² CFIA (intención) menos m² INEC (obras aprobadas). Positivo = construcción sin licencia.
+</p>
+<div id="mapa"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
