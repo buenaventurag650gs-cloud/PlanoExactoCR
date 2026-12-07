@@ -3,6 +3,11 @@
 // y que lee muni/app.js — no se duplica. Indicadores propios: observa/datos/indicador_zona.json.
 
 const ETIQUETAS = {
+  intencion_construccion: {
+    nombre: "Intención de construcción",
+    unidad: "m²/año",
+    detalle: "m² que el CFIA registra en trámite de construcción por cantón (dato preliminar: aún no cruzado con obras aprobadas del INEC).",
+  },
   fuga_constructiva: {
     nombre: "Fuga constructiva",
     unidad: "m²/trimestre",
@@ -54,7 +59,7 @@ async function cargar() {
     maxZoom: 18,
   }).addTo(mapa);
 
-  let indicadorActivo = "fuga_constructiva";
+  let indicadorActivo = "intencion_construccion";
   let capa;
 
   function valorMaximo(indicador) {

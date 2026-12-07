@@ -14,6 +14,7 @@
   <div id="selector">
     <label for="indicador">Indicador:</label>
     <select id="indicador">
+      <option value="intencion_construccion" selected>Intención de construcción</option>
       <option value="fuga_constructiva">Fuga constructiva</option>
       <option value="costo_m2_construccion">Costo de construcción</option>
     </select>
@@ -24,7 +25,7 @@
   </nav>
 </header>
 <p id="detalle-indicador" style="position:absolute;z-index:999;top:56px;left:16px;max-width:320px;font-size:12px;color:#5b6b78;margin:0;">
-  m² CFIA (intención) menos m² INEC (obras aprobadas). Positivo = construcción sin licencia.
+  m² que el CFIA registra en trámite de construcción por cantón (dato preliminar: aún no cruzado con obras aprobadas del INEC).
 </p>
 <div id="mapa"></div>
 

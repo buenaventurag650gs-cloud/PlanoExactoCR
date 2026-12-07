@@ -25,13 +25,25 @@ el atlas (Calibrador-PR + catastro) — OBSERVA no la repite.
 - `datos/fuentes/` — los dos CSV transcritos a mano de los PDF del CFIA y del INEC (ver
   `datos/fuentes/LEEME.md`). No se suben ejemplos con números inventados.
 - `scripts/build_indicador_zona.py` (en la raíz del repo) — lee esos dos CSV, calcula
-  los dos indicadores y regenera `datos/indicador_zona.json`. Se corre a mano cada vez
+  los tres indicadores y regenera `datos/indicador_zona.json`. Se corre a mano cada vez
   que hay una fuente nueva; no hay cron todavía.
+
+## Estado de los tres indicadores (2026-12-07)
+
+- **Intención de construcción** — calculado, 84 cantones, 2025. Solo CFIA
+  (`cfia_m2_cantonal.csv`, transcrito a mano del PDF oficial). Indicador preliminar: real,
+  pero sin cruzar todavía con obras aprobadas del INEC.
+- **Fuga constructiva** y **Costo de construcción** — pendientes en los 84 cantones. Ambos
+  necesitan el corte cantonal de área/valor del INEC, que hoy solo se publica por
+  provincia. Ya se redactó la solicitud directa (`datos/fuentes/solicitud-inec.md`); falta
+  que el usuario la envíe. En cuanto llegue la respuesta, transcribir a
+  `datos/fuentes/inec_obras_cantonal.csv` y volver a correr
+  `scripts/build_indicador_zona.py` — ningún otro archivo necesita cambiar.
 
 ## Qué falta (siguientes fases)
 
-- Transcribir los dos CSV reales (`datos/fuentes/`) del trimestre más reciente del CFIA
-  y del INEC, y correr `scripts/build_indicador_zona.py`.
+- Enviar `datos/fuentes/solicitud-inec.md` al INEC y, cuando responda, transcribir
+  `datos/fuentes/inec_obras_cantonal.csv` y volver a correr `scripts/build_indicador_zona.py`.
 - Ficha por cantón (clic → detalle con ambos indicadores y su serie, no solo el mapa).
 - Vista Finca (EstadoFinca) y Vista Serie — ver el documento de arquitectura.
 - Mover la ingesta de un script manual a Workers con cron, con `fuente` + `fecha_captura`

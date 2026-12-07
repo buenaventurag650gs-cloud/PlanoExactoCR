@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Calcula los dos indicadores propios de OBSERVA y escribe observa/datos/indicador_zona.json.
+"""Calcula los indicadores propios de OBSERVA y escribe observa/datos/indicador_zona.json.
 
+intencion_construccion = m2 CFIA (intencion de construccion), solo por canton. Indicador
+                          preliminar: usa unicamente el CFIA, mientras no haya INEC con
+                          que cruzarlo. Real, no fabricado -- solo mas parcial que los otros dos.
 fuga_constructiva      = m2 CFIA (intencion) - m2 INEC (obras aprobadas), por canton y periodo.
 costo_m2_construccion  = valor de construccion declarado / area edificada, por canton (INEC).
 
@@ -9,9 +12,9 @@ y del INEC, no se inventan):
   observa/datos/fuentes/cfia_m2_cantonal.csv      codigo_canton,canton,periodo,m2_cfia
   observa/datos/fuentes/inec_obras_cantonal.csv   codigo_canton,canton,periodo,valor_colones,area_m2,m2_aprobados
 
-Si uno de los dos CSV todavia no existe, el indicador correspondiente queda con
-valor=None y estado="pendiente" para ese canton/periodo — nunca se calcula con un
-numero inventado ni se deja en cero.
+Si el CSV correspondiente todavia no existe, el indicador queda con valor=None y
+estado="pendiente" para ese canton/periodo — nunca se calcula con un numero
+inventado ni se deja en cero.
 """
 import csv
 import json
@@ -25,6 +28,11 @@ CANTONES_GEOJSON = RAIZ / "data" / "cantones.geojson"
 
 FUENTE_CFIA = "CFIA — Perspectivas de la construcción (intención de construcción, m2 por cantón)"
 FUENTE_INEC = "INEC — Estadísticas de la Construcción (valor y área declarados por cantón)"
+
+# Periodos de las fuentes no coinciden en formato: CFIA usa el año de la publicación
+# (ej. "2025"), INEC publicaria por trimestre (ej. "2026-Q3"). intencion_construccion
+# es el unico indicador que depende solo de CFIA, asi que se calcula sobre los
+# periodos propios de CFIA, no sobre la union con INEC.
 
 
 def leer_csv(ruta):
@@ -57,6 +65,22 @@ def main():
         for periodo in periodos:
             fila_cfia = cfia.get((codigo, periodo))
             fila_inec = inec.get((codigo, periodo))
+
+            # --- intencion_construccion (solo CFIA; preliminar) ---
+            if fila_cfia:
+                filas.append({
+                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
+                    "indicador": "intencion_construccion",
+                    "valor": round(float(fila_cfia["m2_cfia"]), 1),
+                    "cobertura": 1, "fuente": FUENTE_CFIA,
+                    "fecha_captura": hoy, "estado": "calculado",
+                })
+            else:
+                filas.append({
+                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
+                    "indicador": "intencion_construccion", "valor": None, "cobertura": 0,
+                    "fuente": None, "fecha_captura": None, "estado": "pendiente",
+                })
 
             # --- fuga_constructiva ---
             if fila_cfia and fila_inec:
@@ -97,6 +121,7 @@ def main():
         "esquema": "codigo_zona, canton, periodo, indicador, valor, cobertura, fuente, fecha_captura, estado",
         "generado": ahora,
         "indicadores": {
+            "intencion_construccion": "m2 CFIA (intencion de construccion), solo por canton -- preliminar, sin cruzar con INEC",
             "fuga_constructiva": "m2 CFIA (intencion) menos m2 INEC (obras aprobadas), por canton y periodo",
             "costo_m2_construccion": "valor de construccion declarado entre area edificada, INEC, por canton",
         },
