@@ -42,12 +42,16 @@
   const resp = await fetch("datos/indice.json");
   const puntos = await resp.json();
 
+  // Solo los puntos con vuelos oficiales aportan al resumen: un punto en
+  // calibración todavía no tiene TPD defendible y no debe sumar al total.
+  const puntosOficiales = puntos.filter((p) => p.mediciones > 0);
   const resumenTop = document.getElementById("resumen-top");
-  const tpdaTotal = puntos.reduce((a, p) => a + p.tpda_estimado, 0);
+  const tpdaTotal = puntosOficiales.reduce((a, p) => a + (p.tpda_estimado || 0), 0);
+  const enCalibracion = puntos.length - puntosOficiales.length;
   resumenTop.innerHTML = `
-    <div class="resumen-item"><div class="n">${puntos.length}</div><div class="l">punto${puntos.length === 1 ? "" : "s"} medido${puntos.length === 1 ? "" : "s"}</div></div>
-    <div class="resumen-item"><div class="n">${puntos.reduce((a, p) => a + p.mediciones, 0)}</div><div class="l">medición${puntos.length === 1 ? "" : "es"} totales</div></div>
-    <div class="resumen-item"><div class="n">${pulsoFmtNum(tpdaTotal)}</div><div class="l">vehículos/día (suma de puntos)</div></div>
+    <div class="resumen-item"><div class="n">${puntosOficiales.length}</div><div class="l">punto${puntosOficiales.length === 1 ? "" : "s"} oficial${puntosOficiales.length === 1 ? "" : "es"}${enCalibracion ? ` <span style="color:var(--text-secondary)">(+${enCalibracion} en calibración)</span>` : ""}</div></div>
+    <div class="resumen-item"><div class="n">${puntos.reduce((a, p) => a + p.mediciones, 0)}</div><div class="l">vuelo${puntos.reduce((a, p) => a + p.mediciones, 0) === 1 ? "" : "s"} oficial${puntos.reduce((a, p) => a + p.mediciones, 0) === 1 ? "" : "es"}</div></div>
+    <div class="resumen-item"><div class="n">${puntosOficiales.length ? pulsoFmtNum(tpdaTotal) : "—"}</div><div class="l">vehículos/día (suma de puntos)</div></div>
   `;
 
   const listaEl = document.getElementById("lista-puntos");
@@ -55,17 +59,21 @@
     listaEl.innerHTML = `<div class="empty-state">Todavía no hay puntos medidos.</div>`;
   } else {
     listaEl.innerHTML = puntos.map((p) => {
-      const estado = pulsoEstadoPunto(p.horas_cubiertas);
+      const estado = pulsoEstadoPunto(p.horas_cubiertas, p.mediciones);
+      const sinOficiales = p.mediciones === 0;
+      const detalle = sinOficiales
+        ? `${p.mediciones_calibracion || 0} vuelo${(p.mediciones_calibracion || 0) === 1 ? "" : "s"} de prueba · sin TPD publicado`
+        : `${p.horas_cubiertas}/${PULSO_HORAS_OBJETIVO} horas · ${p.mediciones} vuelo${p.mediciones === 1 ? "" : "s"}`;
       return `
         <a class="punto-card" href="reporte.html?id=${encodeURIComponent(p.id)}">
           <div>
             <div class="punto-nombre">${p.nombre}</div>
             <div class="punto-sub">${p.canton} · ${p.distrito} — ${p.tipo_via}</div>
-            <span class="estado-badge estado-${estado.clase}">${estado.label} · ${p.horas_cubiertas}/${PULSO_HORAS_OBJETIVO} horas · ${p.mediciones} medición${p.mediciones === 1 ? "" : "es"}</span>
+            <span class="estado-badge estado-${estado.clase}">${estado.label} · ${detalle}</span>
           </div>
           <div class="punto-right">
-            <div class="punto-tpda">${pulsoFmtNum(p.tpda_estimado)}</div>
-            <div class="punto-tpda-unit">veh/día (TPDA est.)</div>
+            <div class="punto-tpda"${sinOficiales ? ' style="color:var(--text-secondary)"' : ""}>${sinOficiales ? "—" : pulsoFmtNum(p.tpda_estimado)}</div>
+            <div class="punto-tpda-unit">${sinOficiales ? "aún sin medir" : "veh/día (TPDA est.)"}</div>
           </div>
         </a>
       `;
@@ -84,7 +92,7 @@
     if (puntos.length > 0) {
       const marcadores = puntos.map((p) => {
         const m = L.marker([p.lat, p.lng]).addTo(mapa);
-        m.bindPopup(`<b>${p.nombre}</b><br>${pulsoFmtNum(p.tpda_estimado)} veh/día est.`);
+        m.bindPopup(`<b>${p.nombre}</b><br>${p.mediciones > 0 ? `${pulsoFmtNum(p.tpda_estimado)} veh/día est.` : "En calibración — sin TPD publicado"}`);
         m.on("click", () => { window.location.href = `reporte.html?id=${encodeURIComponent(p.id)}`; });
         return m;
       });
