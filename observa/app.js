@@ -54,10 +54,10 @@ async function cargar() {
   }
 
   const mapa = L.map("mapa", { zoomControl: true }).setView([9.7, -84.1], 8);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    attribution: "© OpenStreetMap, © CARTO",
-    maxZoom: 18,
-  }).addTo(mapa);
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    { attribution: "© Esri", maxZoom: 16, maxNativeZoom: 16 }
+  ).addTo(mapa);
 
   let indicadorActivo = "intencion_construccion";
   let capa;
