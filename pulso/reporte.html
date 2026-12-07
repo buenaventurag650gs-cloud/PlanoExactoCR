@@ -50,14 +50,29 @@
   // pueden promediar dos fotos): esas secciones siguen mostrando el vuelo más
   // reciente. El TPD, la composición y la velocidad sí se combinan entre todos los
   // vuelos del punto — ver pulsoCombinarMediciones.
-  const m = puntoJson.mediciones[puntoJson.mediciones.length - 1]; // vuelo más reciente
-  const multiplesVuelos = puntoJson.mediciones.length > 1;
-  const combinado = pulsoCombinarMediciones(puntoJson);
-  const flujoComb = pulsoFlujoCombinado(puntoJson);
+  // Vuelos oficiales vs. vuelos de prueba/calibración: solo los oficiales
+  // alimentan el TPD, la composición, la velocidad y el isométrico. Los de
+  // calibración siguen visibles como evidencia (abajo), pero no ensucian la cifra.
+  const oficiales = pulsoMedicionesOficiales(puntoJson);
+  const calibracion = pulsoMedicionesCalibracion(puntoJson);
+  const soloCalibracion = oficiales.length === 0;
+  const vuelos = soloCalibracion ? puntoJson.mediciones : oficiales; // para encabezado e historial
+
+  const m = vuelos[vuelos.length - 1]; // vuelo más reciente de los que se muestran
+  const multiplesVuelos = vuelos.length > 1;
+  // Sin vuelos oficiales, la composición y la velocidad de abajo muestran el
+  // vuelo de prueba más reciente (el aviso de arriba ya dice que no es tránsito
+  // real); el TPD de titular sí se queda en blanco a propósito.
+  const combinado = soloCalibracion
+    ? { categorias: m.categorias, tpdaTotal: m.categorias.reduce((a, c) => a + c.tpd, 0) }
+    : pulsoCombinarMediciones(puntoJson);
+  // Sin vuelos oficiales no hay combinado que mostrar: se cae al vuelo de
+  // calibración más reciente, rotulado como tal.
+  const flujoComb = soloCalibracion ? m.flujo : pulsoFlujoCombinado(puntoJson);
   const u = puntoJson.ubicacion;
   const tpdaTotal = combinado.tpdaTotal;
   const horasCubiertas = pulsoHorasCubiertas(puntoJson);
-  const estado = pulsoEstadoPunto(horasCubiertas);
+  const estado = pulsoEstadoPunto(horasCubiertas, oficiales.length);
   document.title = `PULSO — ${puntoJson.nombre}`;
 
   // La lámina inicial (encabezado) resume TODOS los vuelos, no solo el más
@@ -65,11 +80,11 @@
   // medida (más abajo, con selector por vuelo).
   let fechaTexto, duracionTexto, diaTexto, alturaTexto;
   if (multiplesVuelos) {
-    const duracionTotal = puntoJson.mediciones.reduce((a, mm) => a + mm.duracion_s, 0);
-    const dias = [...new Set(puntoJson.mediciones.map((mm) => mm.dia_tipo))];
-    const alturas = [...new Set(puntoJson.mediciones.map((mm) => mm.altura_vuelo_m))];
-    fechaTexto = `${puntoJson.mediciones.length} vuelos — ${puntoJson.mediciones[0].fecha_label.split(",")[0]} a ${m.fecha_label.split(",")[0]}`;
-    duracionTexto = `${(duracionTotal / 60).toFixed(0)} min en total, en ${puntoJson.mediciones.length} vuelos`;
+    const duracionTotal = vuelos.reduce((a, mm) => a + mm.duracion_s, 0);
+    const dias = [...new Set(vuelos.map((mm) => mm.dia_tipo))];
+    const alturas = [...new Set(vuelos.map((mm) => mm.altura_vuelo_m))];
+    fechaTexto = `${vuelos.length} vuelos — ${vuelos[0].fecha_label.split(",")[0]} a ${m.fecha_label.split(",")[0]}`;
+    duracionTexto = `${(duracionTotal / 60).toFixed(0)} min en total, en ${vuelos.length} vuelos`;
     diaTexto = dias.join(" y ");
     alturaTexto = alturas.length === 1 ? `${alturas[0]} m sobre el terreno (todos los vuelos)` : `entre ${Math.min(...alturas)} y ${Math.max(...alturas)} m según el vuelo`;
   } else {
@@ -104,37 +119,55 @@
       </div>
     </div>
 
+    ${soloCalibracion ? `
+    <!-- AVISO: punto todavía sin vuelos oficiales -->
+    <div class="card" style="border-left:4px solid var(--series-yellow)">
+      <h2>Este punto está en calibración <span class="tag">sin TPD publicado</span></h2>
+      <div class="headline-sub" style="margin:0">
+        Los ${calibracion.length} vuelo${calibracion.length === 1 ? "" : "s"} que tiene este punto hasta hoy fueron de <b>prueba y calibración</b>: sirvieron para
+        entrenar y verificar el modelo de detección, la calibración de escala y la orientación del cuadro. Son tomas de fin de semana y de
+        muestra corta, así que <b>no representan el tránsito típico de la vía</b> y no se usan para calcular el TPD.
+        Lo que se ve abajo es evidencia del método funcionando, no una medición de tránsito.
+      </div>
+    </div>` : ""}
+
     <!-- TPD HEADLINE -->
     <div class="card">
-      <h2>TPD estimado <span class="tag">cálculo ilustrativo</span></h2>
+      <h2>TPD estimado <span class="tag">${soloCalibracion ? "pendiente de vuelos oficiales" : "cálculo ilustrativo"}</span></h2>
       <div class="headline">
-        <span class="num">${pulsoFmtNum(tpdaTotal)}</span>
-        <span class="unit">vehículos / día (TPDA estimado)</span>
+        <span class="num"${soloCalibracion ? ' style="color:var(--text-secondary)"' : ""}>${soloCalibracion ? "—" : pulsoFmtNum(tpdaTotal)}</span>
+        <span class="unit">${soloCalibracion ? "todavía sin medición oficial" : "vehículos / día (TPDA estimado)"}</span>
       </div>
       <div class="headline-sub">
-        ${multiplesVuelos
-          ? `Promedio ponderado (por duración de muestra) entre los ${puntoJson.mediciones.length} vuelos de este punto, cada uno expandido a un día completo con una curva horaria genérica — no la suma de los vuelos.`
-          : "Expandido desde una sola muestra usando una curva horaria genérica."}
-        ${estado.clase === "solido" ? "Con la cobertura horaria actual, este número ya es razonablemente defendible." : "No es un número defendible todavía — ver sección de supuestos abajo."}
+        ${soloCalibracion
+          ? "Este punto necesita al menos un vuelo oficial (entre semana, en una franja horaria representativa) para publicar un TPD. Ver el plan de vuelos en la metodología."
+          : `${multiplesVuelos
+              ? `Promedio ponderado (por duración de muestra) entre los ${vuelos.length} vuelos oficiales de este punto, cada uno expandido a un día completo con una curva horaria genérica — no la suma de los vuelos.`
+              : "Expandido desde una sola muestra usando una curva horaria genérica."}
+             ${estado.clase === "solido" ? "Con la cobertura horaria actual, este número ya es razonablemente defendible." : "No es un número defendible todavía — ver sección de supuestos abajo."}`}
       </div>
+      ${soloCalibracion ? "" : `
       <table class="data" style="margin-top:18px">
         <tr><th>Categoría</th><th class="num">Vehículos contados${multiplesVuelos ? " (todos los vuelos)" : ""}</th><th class="num">TPD${multiplesVuelos ? " combinado" : " (este día)"}</th></tr>
         ${combinado.categorias.map((c) => `<tr><td>${c.nombre}</td><td class="num">${c.muestra}</td><td class="num">${pulsoFmtNum(c.tpd)}</td></tr>`).join("")}
-      </table>
+      </table>`}
     </div>
 
     <!-- HISTORIAL DE VUELOS -->
-    ${multiplesVuelos ? `
+    ${puntoJson.mediciones.length > 1 ? `
     <div class="card">
       <h2>Historial de vuelos de este punto</h2>
       <table class="data">
-        <tr><th>Fecha</th><th>Hora</th><th>Día</th><th class="num">Duración</th><th class="num">TPD de ese vuelo</th></tr>
-        ${puntoJson.mediciones.map((mm, i) => `<tr${i === puntoJson.mediciones.length - 1 ? ' style="font-weight:700"' : ""}>
-          <td>${mm.fecha_label}${i === puntoJson.mediciones.length - 1 ? ' <span class="tag" style="margin-left:6px">más reciente</span>' : ""}</td>
+        <tr><th>Fecha</th><th>Hora</th><th>Día</th><th>Uso</th><th class="num">Duración</th><th class="num">TPD de ese vuelo</th></tr>
+        ${puntoJson.mediciones.map((mm, i) => {
+          const esOficial = pulsoEsOficial(mm);
+          return `<tr${esOficial ? "" : ' style="color:var(--text-secondary)"'}>
+          <td>${mm.fecha_label}</td>
           <td>${mm.hora_muestra}h</td><td>${mm.dia_tipo}</td>
+          <td>${esOficial ? '<span class="tag">oficial</span>' : '<span class="tag">prueba</span>'}</td>
           <td class="num">${(mm.duracion_s / 60).toFixed(0)} min</td>
-          <td class="num">${pulsoFmtNum(mm.categorias.reduce((a, c) => a + c.tpd, 0))}</td>
-        </tr>`).join("")}
+          <td class="num">${esOficial ? pulsoFmtNum(mm.categorias.reduce((a, c) => a + c.tpd, 0)) : "—"}</td>
+        </tr>`;}).join("")}
       </table>
       <div class="headline-sub" style="margin-top:10px">
         Más abajo, la escena medida tiene un selector para ver el detalle de cada vuelo por separado; el diagrama de flujos y el conflicto combinan los vuelos (el conflicto puntual queda identificado con la fecha de su propio vuelo).
@@ -146,9 +179,9 @@
     ${puntoJson.mediciones.some((mm) => mm.escena) ? `
     <div class="card" id="card-escena">
       <h2>La escena medida <span class="tag">cuadro del video procesado</span></h2>
-      ${multiplesVuelos ? `
+      ${puntoJson.mediciones.length > 1 ? `
       <div class="escena-tabs" id="escena-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-        ${puntoJson.mediciones.map((mm, i) => `<button class="btn escena-tab" data-idx="${i}" style="font-size:12.5px">${mm.fecha_label.split(",")[0]} · ${mm.hora_muestra}h${i === puntoJson.mediciones.length - 1 ? " (más reciente)" : ""}</button>`).join("")}
+        ${puntoJson.mediciones.map((mm, i) => `<button class="btn escena-tab" data-idx="${i}" style="font-size:12.5px">${mm.fecha_label.split(",")[0]} · ${mm.hora_muestra}h${pulsoEsOficial(mm) ? "" : " · prueba"}</button>`).join("")}
       </div>
       <div class="headline-sub" style="margin-bottom:10px">Cada vuelo es evidencia de una ventana puntual; el TPD, la composición y la velocidad de arriba ya combinan todos los vuelos — esto de abajo es el detalle de uno a la vez.</div>
       ` : ""}
@@ -157,7 +190,7 @@
 
     <!-- COMPOSICION VEHICULAR -->
     <div class="card">
-      <h2>Composición vehicular ${multiplesVuelos ? `(${puntoJson.mediciones.length} vuelos combinados)` : `(muestra de ${(m.duracion_s / 60).toFixed(0)} min)`}</h2>
+      <h2>Composición vehicular ${soloCalibracion ? `<span class="tag">vuelo de prueba del ${m.fecha_label.split(",")[0]}</span>` : multiplesVuelos ? `(${vuelos.length} vuelos combinados)` : `(muestra de ${(m.duracion_s / 60).toFixed(0)} min)`}</h2>
       ${(() => {
         const totalMuestra = combinado.categorias.reduce((a, c) => a + c.muestra, 0);
         return combinado.categorias.map((c) => `
@@ -184,7 +217,9 @@
     <!-- DINAMICA DE FLUJOS Y CONFLICTOS -->
     <div class="card">
       <h2>Dinámica de flujos y conflictos <span class="tag" id="tag-flujo">cargando mapa…</span></h2>
-      ${multiplesVuelos ? `<div class="headline-sub" style="margin-bottom:10px">Vehículos y velocidad combinados entre los ${puntoJson.mediciones.length} vuelos de este punto (promedio ponderado por cuántos vehículos aportó cada vuelo).</div>` : ""}
+      ${soloCalibracion
+        ? `<div class="headline-sub" style="margin-bottom:10px">Datos del vuelo de prueba del ${m.fecha_label.split(",")[0]} — este punto todavía no tiene vuelos oficiales que combinar.</div>`
+        : multiplesVuelos ? `<div class="headline-sub" style="margin-bottom:10px">Vehículos y velocidad combinados entre los ${vuelos.length} vuelos oficiales de este punto (promedio ponderado por cuántos vehículos aportó cada vuelo).</div>` : ""}
       <div id="mapa-flujo-wrap">
         <div class="curve-wrap"><svg class="curve-svg" width="800" height="480" viewBox="0 0 800 480" id="flujo-iso-svg"></svg></div>
         <div class="map-caption" id="mapa-flujo-caption">Trazando edificios y calles reales a partir de OpenStreetMap…</div>
@@ -287,7 +322,7 @@
         ? "este vuelo se grabó con el norte hacia arriba del cuadro, así que lo que se ve en la imagen coincide con un mapa normal."
         : mm.escena.rumbo_nota || ""} Con eso, el extremo <b>A</b> queda al ${rumbosEsc.extremo_A} y el <b>B</b> al ${rumbosEsc.extremo_B}: el sentido A→B viaja hacia el ${rumbosEsc.nombre_A_B} y el B→A hacia el ${rumbosEsc.nombre_B_A}.`;
     renderSupuestos(idx);
-    if (multiplesVuelos) {
+    if (puntoJson.mediciones.length > 1) {
       document.querySelectorAll(".escena-tab").forEach((b) => {
         const activo = Number(b.dataset.idx) === idx;
         b.classList.toggle("primary", activo);
@@ -298,7 +333,7 @@
 
   let vistaEscenaIdx = puntoJson.mediciones.length - 1;
   renderEscena(vistaEscenaIdx);
-  if (multiplesVuelos) {
+  if (puntoJson.mediciones.length > 1) {
     document.querySelectorAll(".escena-tab").forEach((btn) => {
       btn.addEventListener("click", () => { vistaEscenaIdx = Number(btn.dataset.idx); renderEscena(vistaEscenaIdx); });
     });

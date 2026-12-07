@@ -238,6 +238,7 @@ footer {
   border-radius: 20px;
   margin-top: 6px;
 }
+.estado-calibracion { background: #e7eaee; color: #4a5260; }
 .estado-preliminar { background: #fde9d0; color: #9a4b00; }
 .estado-aceptable { background: #fff3c4; color: #7a5c00; }
 .estado-solido { background: #d7f5df; color: #0e6b2d; }

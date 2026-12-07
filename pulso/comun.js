@@ -5,7 +5,26 @@
 // 5 mediciones a la misma hora no suman cobertura nueva.
 const PULSO_HORAS_OBJETIVO = 14; // 6:00 a 19:00
 
-function pulsoEstadoPunto(horasCubiertas) {
+// Un vuelo puede ser "oficial" (cuenta para el TPD publicado) o "calibracion"
+// (vuelo de prueba: sirvió para afinar el modelo, el encuadre o el método, pero
+// no representa tránsito real y NO debe ensuciar la cifra publicada). Un vuelo
+// sin campo `uso` se asume oficial, para no romper puntos viejos.
+function pulsoEsOficial(m) {
+  return (m.uso || "oficial") === "oficial";
+}
+
+function pulsoMedicionesOficiales(puntoJson) {
+  return puntoJson.mediciones.filter(pulsoEsOficial);
+}
+
+function pulsoMedicionesCalibracion(puntoJson) {
+  return puntoJson.mediciones.filter((m) => !pulsoEsOficial(m));
+}
+
+function pulsoEstadoPunto(horasCubiertas, medicionesOficiales) {
+  // Si el punto todavía no tiene ningún vuelo oficial, no hay TPD que mostrar:
+  // está en calibración, por más vuelos de prueba que se le hayan hecho.
+  if (medicionesOficiales === 0) return { clase: "calibracion", label: "En calibración" };
   if (horasCubiertas >= 10) return { clase: "solido", label: "Sólido" };
   if (horasCubiertas >= 4) return { clase: "aceptable", label: "Aceptable" };
   return { clase: "preliminar", label: "Preliminar" };
@@ -27,7 +46,7 @@ function pulsoFmtNum(n) {
 // se suman: son conteos de cruces distintos, no estimaciones del mismo total.
 function pulsoCombinarMediciones(puntoJson) {
   const porCategoria = {};
-  puntoJson.mediciones.forEach((m) => {
+  pulsoMedicionesOficiales(puntoJson).forEach((m) => {
     const peso = m.duracion_s || 1;
     m.categorias.forEach((c) => {
       const acc = porCategoria[c.nombre] || (porCategoria[c.nombre] = {
@@ -57,7 +76,7 @@ function pulsoCombinarMediciones(puntoJson) {
 // opinar sobre la velocidad de ese sentido).
 function pulsoFlujoCombinado(puntoJson) {
   const out = { A_B: { vehiculos: 0, velPeso: 0, pesoVel: 0 }, B_A: { vehiculos: 0, velPeso: 0, pesoVel: 0 } };
-  puntoJson.mediciones.forEach((m) => {
+  pulsoMedicionesOficiales(puntoJson).forEach((m) => {
     ["A_B", "B_A"].forEach((dir) => {
       const f = m.flujo[dir];
       out[dir].vehiculos += f.vehiculos;
@@ -74,7 +93,7 @@ function pulsoFlujoCombinado(puntoJson) {
 }
 
 function pulsoHorasCubiertas(puntoJson) {
-  const horas = new Set(puntoJson.mediciones.map((m) => m.hora_muestra));
+  const horas = new Set(pulsoMedicionesOficiales(puntoJson).map((m) => m.hora_muestra));
   return horas.size;
 }
 
@@ -121,8 +140,9 @@ function pulsoPrecisionEstimada(numMediciones) {
 function pulsoDibujarRelojPrecision(svg, puntoJson) {
   const ns = "http://www.w3.org/2000/svg";
   svg.innerHTML = "";
-  const horasCubiertas = new Set(puntoJson.mediciones.map((m) => m.hora_muestra));
-  const n = puntoJson.mediciones.length;
+  const oficiales = pulsoMedicionesOficiales(puntoJson);
+  const horasCubiertas = new Set(oficiales.map((m) => m.hora_muestra));
+  const n = oficiales.length;
   const precision = pulsoPrecisionEstimada(n);
 
   const W = 220, H = 220, cx = W / 2, cy = H / 2, rExterior = 92, rPunto = 7;
