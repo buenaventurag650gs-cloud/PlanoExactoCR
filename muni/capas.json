@@ -830,6 +830,21 @@
       ]
     },
     {
+      "eje": "Diagnóstico constructivo",
+      "capas": [
+        {
+          "nombre": "Huella construida por distrito (satelital)",
+          "fuente": "Google-Microsoft Open Buildings, combinado por VIDA (source.coop) — huellas de edificaciones detectadas por satélite, imagen 2014-2023",
+          "estado": "disponible",
+          "calculada": "distrital_huella_satelital",
+          "archivo": "muni/datos/huella_construida.json",
+          "campo": "cantidad_construcciones, huella_ha, construcciones_por_km2, ocupacion_pct",
+          "nota": "Conteo y huella de construcciones por distrito (494), contado por punto-en-polígono del centroide de cada huella detectada contra data/distritos.geojson. No verifica uso, legalidad ni fecha real de construcción. Distinta de la capa 'Edificaciones' (IGN 2017, WFS en vivo por cantón): esta es nacional, pre-calculada y con estadísticas por distrito (cantidad, densidad, huella en hectáreas, % de ocupación), no solo geometría cruda. Pendiente: wiring en app.js para renderizarla como coroplético (hoy es solo el dato).",
+          "unidad": "construcciones, ha, construcciones/km², % de ocupación"
+        }
+      ]
+    },
+    {
       "eje": "Eje económico",
       "capas": [
         {
