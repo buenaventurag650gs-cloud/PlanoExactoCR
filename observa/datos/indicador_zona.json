@@ -1,6 +1,6 @@
 {
   "esquema": "codigo_zona, canton, periodo, indicador, valor, cobertura, fuente, fecha_captura, estado",
-  "generado": "2026-12-07T16:13:09.619709+00:00",
+  "generado": "2026-12-07T16:27:04.623548+00:00",
   "indicadores": {
     "fuga_constructiva": "m2 CFIA (intencion) menos m2 INEC (obras aprobadas), por canton y periodo",
     "costo_m2_construccion": "valor de construccion declarado entre area edificada, INEC, por canton"
@@ -9,7 +9,7 @@
     {
       "codigo_zona": 601,
       "canton": "Puntarenas",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -20,7 +20,7 @@
     {
       "codigo_zona": 601,
       "canton": "Puntarenas",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -31,7 +31,7 @@
     {
       "codigo_zona": 507,
       "canton": "Abangares",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -42,7 +42,7 @@
     {
       "codigo_zona": 507,
       "canton": "Abangares",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -53,7 +53,7 @@
     {
       "codigo_zona": 509,
       "canton": "Nandayure",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -64,7 +64,7 @@
     {
       "codigo_zona": 509,
       "canton": "Nandayure",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -75,7 +75,7 @@
     {
       "codigo_zona": 502,
       "canton": "Nicoya",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -86,7 +86,7 @@
     {
       "codigo_zona": 502,
       "canton": "Nicoya",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -97,7 +97,7 @@
     {
       "codigo_zona": 511,
       "canton": "Hojancha",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -108,7 +108,7 @@
     {
       "codigo_zona": 511,
       "canton": "Hojancha",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -119,7 +119,7 @@
     {
       "codigo_zona": 503,
       "canton": "Santa Cruz",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -130,7 +130,7 @@
     {
       "codigo_zona": 503,
       "canton": "Santa Cruz",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -141,7 +141,7 @@
     {
       "codigo_zona": 506,
       "canton": "Cañas",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -152,7 +152,7 @@
     {
       "codigo_zona": 506,
       "canton": "Cañas",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -163,7 +163,7 @@
     {
       "codigo_zona": 508,
       "canton": "Tilarán",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -174,7 +174,7 @@
     {
       "codigo_zona": 508,
       "canton": "Tilarán",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -185,7 +185,7 @@
     {
       "codigo_zona": 505,
       "canton": "Carrillo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -196,7 +196,7 @@
     {
       "codigo_zona": 505,
       "canton": "Carrillo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -207,7 +207,7 @@
     {
       "codigo_zona": 504,
       "canton": "Bagaces",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -218,7 +218,7 @@
     {
       "codigo_zona": 504,
       "canton": "Bagaces",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -229,7 +229,7 @@
     {
       "codigo_zona": 501,
       "canton": "Liberia",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -240,7 +240,7 @@
     {
       "codigo_zona": 501,
       "canton": "Liberia",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -251,7 +251,7 @@
     {
       "codigo_zona": 213,
       "canton": "Upala",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -262,7 +262,7 @@
     {
       "codigo_zona": 213,
       "canton": "Upala",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -273,7 +273,7 @@
     {
       "codigo_zona": 215,
       "canton": "Guatuso",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -284,7 +284,7 @@
     {
       "codigo_zona": 215,
       "canton": "Guatuso",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -295,7 +295,7 @@
     {
       "codigo_zona": 510,
       "canton": "La Cruz",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -306,7 +306,7 @@
     {
       "codigo_zona": 510,
       "canton": "La Cruz",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -317,7 +317,7 @@
     {
       "codigo_zona": 119,
       "canton": "Pérez Zeledón",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -328,7 +328,7 @@
     {
       "codigo_zona": 119,
       "canton": "Pérez Zeledón",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -339,7 +339,7 @@
     {
       "codigo_zona": 606,
       "canton": "Quepos",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -350,7 +350,7 @@
     {
       "codigo_zona": 606,
       "canton": "Quepos",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -361,7 +361,7 @@
     {
       "codigo_zona": 609,
       "canton": "Parrita",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -372,7 +372,7 @@
     {
       "codigo_zona": 609,
       "canton": "Parrita",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -383,7 +383,7 @@
     {
       "codigo_zona": 105,
       "canton": "Tarrazú",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -394,7 +394,7 @@
     {
       "codigo_zona": 105,
       "canton": "Tarrazú",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -405,7 +405,7 @@
     {
       "codigo_zona": 117,
       "canton": "Dota",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -416,7 +416,7 @@
     {
       "codigo_zona": 117,
       "canton": "Dota",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -427,7 +427,7 @@
     {
       "codigo_zona": 611,
       "canton": "Garabito",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -438,7 +438,7 @@
     {
       "codigo_zona": 611,
       "canton": "Garabito",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -449,7 +449,7 @@
     {
       "codigo_zona": 120,
       "canton": "León Cortés Castro",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -460,7 +460,7 @@
     {
       "codigo_zona": 120,
       "canton": "León Cortés Castro",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -471,7 +471,7 @@
     {
       "codigo_zona": 104,
       "canton": "Puriscal",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -482,7 +482,7 @@
     {
       "codigo_zona": 104,
       "canton": "Puriscal",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -493,7 +493,7 @@
     {
       "codigo_zona": 106,
       "canton": "Aserrí",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -504,7 +504,7 @@
     {
       "codigo_zona": 106,
       "canton": "Aserrí",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -515,7 +515,7 @@
     {
       "codigo_zona": 103,
       "canton": "Desamparados",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -526,7 +526,7 @@
     {
       "codigo_zona": 103,
       "canton": "Desamparados",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -537,7 +537,7 @@
     {
       "codigo_zona": 112,
       "canton": "Acosta",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -548,7 +548,7 @@
     {
       "codigo_zona": 112,
       "canton": "Acosta",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -559,7 +559,7 @@
     {
       "codigo_zona": 116,
       "canton": "Turrubares",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -570,7 +570,7 @@
     {
       "codigo_zona": 116,
       "canton": "Turrubares",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -581,7 +581,7 @@
     {
       "codigo_zona": 308,
       "canton": "El Guarco",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -592,7 +592,7 @@
     {
       "codigo_zona": 308,
       "canton": "El Guarco",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -603,7 +603,7 @@
     {
       "codigo_zona": 301,
       "canton": "Cartago",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -614,7 +614,7 @@
     {
       "codigo_zona": 301,
       "canton": "Cartago",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -625,7 +625,7 @@
     {
       "codigo_zona": 302,
       "canton": "Paraíso",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -636,7 +636,7 @@
     {
       "codigo_zona": 302,
       "canton": "Paraíso",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -647,7 +647,7 @@
     {
       "codigo_zona": 610,
       "canton": "Corredores",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -658,7 +658,7 @@
     {
       "codigo_zona": 610,
       "canton": "Corredores",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -669,7 +669,7 @@
     {
       "codigo_zona": 607,
       "canton": "Golfito",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -680,7 +680,7 @@
     {
       "codigo_zona": 607,
       "canton": "Golfito",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -691,7 +691,7 @@
     {
       "codigo_zona": 608,
       "canton": "Coto Brus",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -702,7 +702,7 @@
     {
       "codigo_zona": 608,
       "canton": "Coto Brus",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -713,7 +713,7 @@
     {
       "codigo_zona": 605,
       "canton": "Osa",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -724,7 +724,7 @@
     {
       "codigo_zona": 605,
       "canton": "Osa",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -735,7 +735,7 @@
     {
       "codigo_zona": 603,
       "canton": "Buenos Aires",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -746,7 +746,7 @@
     {
       "codigo_zona": 603,
       "canton": "Buenos Aires",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -757,7 +757,7 @@
     {
       "codigo_zona": 704,
       "canton": "Talamanca",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -768,7 +768,7 @@
     {
       "codigo_zona": 704,
       "canton": "Talamanca",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -779,7 +779,7 @@
     {
       "codigo_zona": 303,
       "canton": "La Unión",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -790,7 +790,7 @@
     {
       "codigo_zona": 303,
       "canton": "La Unión",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -801,7 +801,7 @@
     {
       "codigo_zona": 110,
       "canton": "Alajuelita",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -812,7 +812,7 @@
     {
       "codigo_zona": 110,
       "canton": "Alajuelita",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -823,7 +823,7 @@
     {
       "codigo_zona": 118,
       "canton": "Curridabat",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -834,7 +834,7 @@
     {
       "codigo_zona": 118,
       "canton": "Curridabat",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -845,7 +845,7 @@
     {
       "codigo_zona": 307,
       "canton": "Oreamuno",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -856,7 +856,7 @@
     {
       "codigo_zona": 307,
       "canton": "Oreamuno",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -867,7 +867,7 @@
     {
       "codigo_zona": 101,
       "canton": "San José",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -878,7 +878,7 @@
     {
       "codigo_zona": 101,
       "canton": "San José",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -889,7 +889,7 @@
     {
       "codigo_zona": 107,
       "canton": "Mora",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -900,7 +900,7 @@
     {
       "codigo_zona": 107,
       "canton": "Mora",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -911,7 +911,7 @@
     {
       "codigo_zona": 306,
       "canton": "Alvarado",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -922,7 +922,7 @@
     {
       "codigo_zona": 306,
       "canton": "Alvarado",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -933,7 +933,7 @@
     {
       "codigo_zona": 102,
       "canton": "Escazú",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -944,7 +944,7 @@
     {
       "codigo_zona": 102,
       "canton": "Escazú",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -955,7 +955,7 @@
     {
       "codigo_zona": 209,
       "canton": "Orotina",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -966,7 +966,7 @@
     {
       "codigo_zona": 209,
       "canton": "Orotina",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -977,7 +977,7 @@
     {
       "codigo_zona": 109,
       "canton": "Santa Ana",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -988,7 +988,7 @@
     {
       "codigo_zona": 109,
       "canton": "Santa Ana",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -999,7 +999,7 @@
     {
       "codigo_zona": 115,
       "canton": "Montes de Oca",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1010,7 +1010,7 @@
     {
       "codigo_zona": 115,
       "canton": "Montes de Oca",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1021,7 +1021,7 @@
     {
       "codigo_zona": 108,
       "canton": "Goicoechea",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1032,7 +1032,7 @@
     {
       "codigo_zona": 108,
       "canton": "Goicoechea",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1043,7 +1043,7 @@
     {
       "codigo_zona": 113,
       "canton": "Tibás",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1054,7 +1054,7 @@
     {
       "codigo_zona": 113,
       "canton": "Tibás",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1065,7 +1065,7 @@
     {
       "codigo_zona": 305,
       "canton": "Turrialba",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1076,7 +1076,7 @@
     {
       "codigo_zona": 305,
       "canton": "Turrialba",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1087,7 +1087,7 @@
     {
       "codigo_zona": 204,
       "canton": "San Mateo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1098,7 +1098,7 @@
     {
       "codigo_zona": 204,
       "canton": "San Mateo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1109,7 +1109,7 @@
     {
       "codigo_zona": 205,
       "canton": "Atenas",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1120,7 +1120,7 @@
     {
       "codigo_zona": 205,
       "canton": "Atenas",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1131,7 +1131,7 @@
     {
       "codigo_zona": 201,
       "canton": "Alajuela",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1142,7 +1142,7 @@
     {
       "codigo_zona": 201,
       "canton": "Alajuela",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1153,7 +1153,7 @@
     {
       "codigo_zona": 114,
       "canton": "Moravia",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1164,7 +1164,7 @@
     {
       "codigo_zona": 114,
       "canton": "Moravia",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1175,7 +1175,7 @@
     {
       "codigo_zona": 111,
       "canton": "Vázquez de Coronado",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1186,7 +1186,7 @@
     {
       "codigo_zona": 111,
       "canton": "Vázquez de Coronado",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1197,7 +1197,7 @@
     {
       "codigo_zona": 403,
       "canton": "Santo Domingo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1208,7 +1208,7 @@
     {
       "codigo_zona": 403,
       "canton": "Santo Domingo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1219,7 +1219,7 @@
     {
       "codigo_zona": 407,
       "canton": "Belén",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1230,7 +1230,7 @@
     {
       "codigo_zona": 407,
       "canton": "Belén",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1241,7 +1241,7 @@
     {
       "codigo_zona": 401,
       "canton": "Heredia",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1252,7 +1252,7 @@
     {
       "codigo_zona": 401,
       "canton": "Heredia",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1263,7 +1263,7 @@
     {
       "codigo_zona": 409,
       "canton": "San Pablo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1274,7 +1274,7 @@
     {
       "codigo_zona": 409,
       "canton": "San Pablo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1285,7 +1285,7 @@
     {
       "codigo_zona": 202,
       "canton": "San Ramón",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1296,7 +1296,7 @@
     {
       "codigo_zona": 202,
       "canton": "San Ramón",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1307,7 +1307,7 @@
     {
       "codigo_zona": 602,
       "canton": "Esparza",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1318,7 +1318,7 @@
     {
       "codigo_zona": 602,
       "canton": "Esparza",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1329,7 +1329,7 @@
     {
       "codigo_zona": 408,
       "canton": "Flores",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1340,7 +1340,7 @@
     {
       "codigo_zona": 408,
       "canton": "Flores",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1351,7 +1351,7 @@
     {
       "codigo_zona": 405,
       "canton": "San Rafael",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1362,7 +1362,7 @@
     {
       "codigo_zona": 405,
       "canton": "San Rafael",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1373,7 +1373,7 @@
     {
       "codigo_zona": 402,
       "canton": "Barva",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1384,7 +1384,7 @@
     {
       "codigo_zona": 402,
       "canton": "Barva",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1395,7 +1395,7 @@
     {
       "codigo_zona": 406,
       "canton": "San Isidro",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1406,7 +1406,7 @@
     {
       "codigo_zona": 406,
       "canton": "San Isidro",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1417,7 +1417,7 @@
     {
       "codigo_zona": 404,
       "canton": "Santa Bárbara",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1428,7 +1428,7 @@
     {
       "codigo_zona": 404,
       "canton": "Santa Bárbara",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1439,7 +1439,7 @@
     {
       "codigo_zona": 207,
       "canton": "Palmares",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1450,7 +1450,7 @@
     {
       "codigo_zona": 207,
       "canton": "Palmares",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1461,7 +1461,7 @@
     {
       "codigo_zona": 208,
       "canton": "Poás",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1472,7 +1472,7 @@
     {
       "codigo_zona": 208,
       "canton": "Poás",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1483,7 +1483,7 @@
     {
       "codigo_zona": 203,
       "canton": "Grecia",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1494,7 +1494,7 @@
     {
       "codigo_zona": 203,
       "canton": "Grecia",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1505,7 +1505,7 @@
     {
       "codigo_zona": 206,
       "canton": "Naranjo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1516,7 +1516,7 @@
     {
       "codigo_zona": 206,
       "canton": "Naranjo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1527,7 +1527,7 @@
     {
       "codigo_zona": 604,
       "canton": "Montes de Oro",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1538,7 +1538,7 @@
     {
       "codigo_zona": 604,
       "canton": "Montes de Oro",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1549,7 +1549,7 @@
     {
       "codigo_zona": 212,
       "canton": "Sarchí",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1560,7 +1560,7 @@
     {
       "codigo_zona": 212,
       "canton": "Sarchí",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1571,7 +1571,7 @@
     {
       "codigo_zona": 211,
       "canton": "Zarcero",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1582,7 +1582,7 @@
     {
       "codigo_zona": 211,
       "canton": "Zarcero",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1593,7 +1593,7 @@
     {
       "codigo_zona": 702,
       "canton": "Pococí",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1604,7 +1604,7 @@
     {
       "codigo_zona": 702,
       "canton": "Pococí",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1615,7 +1615,7 @@
     {
       "codigo_zona": 210,
       "canton": "San Carlos",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1626,7 +1626,7 @@
     {
       "codigo_zona": 210,
       "canton": "San Carlos",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1637,7 +1637,7 @@
     {
       "codigo_zona": 410,
       "canton": "Sarapiquí",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1648,7 +1648,7 @@
     {
       "codigo_zona": 410,
       "canton": "Sarapiquí",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1659,7 +1659,7 @@
     {
       "codigo_zona": 216,
       "canton": "Río Cuarto",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1670,7 +1670,7 @@
     {
       "codigo_zona": 216,
       "canton": "Río Cuarto",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1681,7 +1681,7 @@
     {
       "codigo_zona": 214,
       "canton": "Los Chiles",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1692,7 +1692,7 @@
     {
       "codigo_zona": 214,
       "canton": "Los Chiles",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1703,7 +1703,7 @@
     {
       "codigo_zona": 701,
       "canton": "Limón",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1714,7 +1714,7 @@
     {
       "codigo_zona": 701,
       "canton": "Limón",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1725,7 +1725,7 @@
     {
       "codigo_zona": 705,
       "canton": "Matina",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1736,7 +1736,7 @@
     {
       "codigo_zona": 705,
       "canton": "Matina",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1747,7 +1747,7 @@
     {
       "codigo_zona": 703,
       "canton": "Siquirres",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1758,7 +1758,7 @@
     {
       "codigo_zona": 703,
       "canton": "Siquirres",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1769,7 +1769,7 @@
     {
       "codigo_zona": 612,
       "canton": "Monteverde",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1780,7 +1780,7 @@
     {
       "codigo_zona": 612,
       "canton": "Monteverde",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1791,7 +1791,7 @@
     {
       "codigo_zona": 304,
       "canton": "Jiménez",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1802,7 +1802,7 @@
     {
       "codigo_zona": 304,
       "canton": "Jiménez",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1813,7 +1813,7 @@
     {
       "codigo_zona": 706,
       "canton": "Guácimo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1824,7 +1824,7 @@
     {
       "codigo_zona": 706,
       "canton": "Guácimo",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
@@ -1835,7 +1835,7 @@
     {
       "codigo_zona": 613,
       "canton": "Puerto Jiménez",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "fuga_constructiva",
       "valor": null,
       "cobertura": 0,
@@ -1846,7 +1846,7 @@
     {
       "codigo_zona": 613,
       "canton": "Puerto Jiménez",
-      "periodo": "2026-Q3",
+      "periodo": "2025",
       "indicador": "costo_m2_construccion",
       "valor": null,
       "cobertura": 0,
