@@ -134,5 +134,13 @@
     "descripcion": "10. Aprueba remate/Aprobación de remate + una vez firme puesta en poseción + Audiencia de Liquidación 17-11-2026/EV=19/11/2026 11:16",
     "fecha": "2026-11-20T13:46:57.937",
     "detectado": "2026-12-04"
+  },
+  {
+    "ref": "2026213612",
+    "exp": "13-003422-1200-CJ",
+    "nom": "Finca agrícola · Palmar",
+    "descripcion": "10. Aprueba remate/EV=25/04/2022 11:05",
+    "fecha": "2022-04-26T15:01:52.71",
+    "detectado": "2026-12-08"
   }
 ]
