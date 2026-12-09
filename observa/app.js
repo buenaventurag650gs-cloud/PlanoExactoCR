@@ -20,12 +20,23 @@ const ETIQUETAS = {
   },
 };
 
+// Escala de intensidad: se arma con el acento de la app (--a-l de familia.css), de casi papel a casi tinta.
+// Así el mapa cambia de color con el acento y no queda ningún verde fijo en el código.
+function hexARgb(h) { h = h.replace("#", ""); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+function mezcla(a, b, t) { // t = parte de a
+  const A = hexARgb(a), B = hexARgb(b);
+  return "#" + A.map((v, i) => Math.round(v * t + B[i] * (1 - t)).toString(16).padStart(2, "0")).join("");
+}
+function leerToken(nombre, defecto) {
+  return getComputedStyle(document.documentElement).getPropertyValue(nombre).trim() || defecto;
+}
+const ACENTO = leerToken("--a-l", "#8177C9");
 const ESCALA = [
-  { max: 0, color: "#cfe3dc" },
-  { max: 2000, color: "#9ecbb8" },
-  { max: 8000, color: "#5fa98a" },
-  { max: 20000, color: "#2f7a5c" },
-  { max: Infinity, color: "#15503a" },
+  { max: 0, color: mezcla(ACENTO, "#FFFFFF", 0.25) },
+  { max: 2000, color: mezcla(ACENTO, "#FFFFFF", 0.45) },
+  { max: 8000, color: mezcla(ACENTO, "#FFFFFF", 0.75) },
+  { max: 20000, color: ACENTO },
+  { max: Infinity, color: mezcla(ACENTO, "#0B1210", 0.62) },
 ];
 
 function colorPara(valor, maxEscala) {
@@ -74,7 +85,7 @@ async function cargar() {
     return {
       fillColor: colorPara(fila?.valor, valorMaximo(indicadorActivo)),
       weight: 1,
-      color: "#ffffff",
+      color: "#FCFBF8", // borde claro fijo: la base del mapa (Esri gris claro) es clara también en modo oscuro
       fillOpacity: 0.85,
     };
   }
@@ -114,9 +125,9 @@ async function cargar() {
   leyenda.onAdd = () => {
     const div = L.DomUtil.create("div", "leyenda");
     div.innerHTML = `<strong>Intensidad</strong>
-      <span class="franja" style="background:${ESCALA[0].color}"></span>baja
-      <span class="franja" style="background:${ESCALA[ESCALA.length - 1].color}"></span>alta
-      <br><span class="franja" style="background:var(--sin-datos)"></span>sin dato`;
+      <span class="cuadro" style="background:${ESCALA[0].color}"></span>baja
+      <span class="cuadro" style="background:${ESCALA[ESCALA.length - 1].color}"></span>alta
+      <br><span class="cuadro" style="background:var(--sin-datos)"></span>sin dato`;
     return div;
   };
   leyenda.addTo(mapa);

@@ -1,19 +1,16 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-app="jacaranda">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metodología — OBSERVA</title>
+<script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
 <link rel="stylesheet" href="estilos.css">
-<style>
-  body { overflow-y: auto; padding: 32px 20px 64px; max-width: 720px; margin: 0 auto; }
-  h2 { font-size: 17px; margin-top: 36px; }
-  code { background: var(--sea); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
-  .fuente-tabla { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
-  .fuente-tabla th, .fuente-tabla td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-</style>
 </head>
 <body>
+<div class="franja"></div>
+<main class="texto">
 <p><a href="index.html">← Mapa</a></p>
 <h1>Metodología</h1>
 <p>OBSERVA es un observatorio de <strong>actividad y costo de construcción por cantón</strong>,
@@ -22,7 +19,7 @@ ningún indicador: esos datos no son confiables o no existen en Costa Rica a ese
 Cada indicador se calcula solo con fuentes públicas y oficiales, listadas abajo con su
 fecha de captura.</p>
 
-<h2>Intención de construcción <span style="font-weight:400;color:var(--muted);font-size:13px;">(preliminar)</span></h2>
+<h2>Intención de construcción <span class="pill">(preliminar)</span></h2>
 <p>Los metros cuadrados que los profesionales registran ante el CFIA como <em>intención
 de construcción</em> (antes del permiso municipal), por cantón. Es el mismo insumo que
 usa la Fuga constructiva, pero mostrado solo con el CFIA mientras el INEC no entrega el
@@ -56,7 +53,7 @@ indicadores se calculan y dejan de estar en "pendiente", sin tocar nada más de 
 página.</p>
 
 <h2>Fuentes</h2>
-<table class="fuente-tabla">
+<table class="tabla fuente-tabla">
   <tr><th>Fuente</th><th>Qué aporta</th></tr>
   <tr><td>CFIA — Perspectivas de la construcción</td><td>m² de intención de construcción por cantón y trimestre</td></tr>
   <tr><td>CFIA — Informe de obras sin permiso municipal</td><td>confirma el fenómeno de fuga que mide el indicador</td></tr>
@@ -64,7 +61,8 @@ página.</p>
   <tr><td>BCCR — Índice de Precios de Insumos para la Construcción (IPi-CTR)</td><td>contexto trimestral del costo, por tipo de obra</td></tr>
 </table>
 
-<p style="margin-top:40px;color:var(--muted);font-size:12px;">OBSERVA es un proyecto de
+<p class="pie-nota">OBSERVA es un proyecto de
 <a href="https://planoexactocr.com">PlanoExactoCR</a>.</p>
+</main>
 </body>
 </html>

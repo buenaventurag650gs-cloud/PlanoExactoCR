@@ -1,16 +1,21 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-app="jacaranda">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OBSERVA — actividad y costo de construcción por cantón</title>
 <meta name="description" content="Observatorio de actividad y costo real de construcción por cantón en Costa Rica, con datos públicos del CFIA, el INEC y el BCCR.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" type="image/svg+xml" href="https://planoexactocr.com/assets/img/favicon.svg">
+<script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<header>
-  <h1>OBSERVA<span>.</span>planoexactocr.com</h1>
+<div class="franja"></div>
+<header class="top">
+  <a class="wm" href="/" aria-label="OBSERVA">OBSERVA<i>.</i></a>
   <div id="selector">
     <label for="indicador">Indicador:</label>
     <select id="indicador">
@@ -24,10 +29,12 @@
     <a href="https://planoexactocr.com">PlanoExactoCR</a>
   </nav>
 </header>
-<p id="detalle-indicador" style="position:absolute;z-index:999;top:56px;left:16px;max-width:320px;font-size:12px;color:#5b6b78;margin:0;">
-  m² que el CFIA registra en trámite de construcción por cantón (dato preliminar: aún no cruzado con obras aprobadas del INEC).
-</p>
-<div id="mapa"></div>
+<div class="mapa-wrap">
+  <p id="detalle-indicador" class="detalle">
+    m² que el CFIA registra en trámite de construcción por cantón (dato preliminar: aún no cruzado con obras aprobadas del INEC).
+  </p>
+  <div id="mapa"></div>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="app.js"></script>

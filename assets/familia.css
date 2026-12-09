@@ -1,0 +1,99 @@
+/* Sistema visual de la familia PlanoExactoCR.
+   Un solo archivo para todas las apps: papel, tinta, tipografía, radios y componentes son iguales;
+   cada app solo declara su acento con <html data-app="…">. Se sirve desde https://planoexactocr.com/assets/familia.css
+   (no copiarlo a mano en otras apps: cambiar aquí cambia en todas).
+   Fuentes: cargar también https://planoexactocr.com/assets/fuentes.js (Archivo, IBM Plex Sans y Jost). */
+
+/* ---------- Tokens base (idénticos en todas las apps) ---------- */
+:root {
+  --bg: #F1EEE7; --panel: #FCFBF8; --ink: #073B32; --muted: #4C5953; --line: #DCD8CE;
+  --terra: #C8553D; --terra-soft: #F7E4DD; --gold: #8A6A00;
+  --accent-ink: #FFFFFF;
+  --a-l: #159B75; --a-d: #3DC79C; /* acento por defecto: verde mineral (PlanoExactoCR) */
+  --accent: var(--a-l);
+  --accent-soft: color-mix(in oklab, var(--accent) 15%, var(--panel));
+  --accent-text: color-mix(in oklab, var(--accent) 65%, var(--ink)); /* texto y enlaces sobre papel: ≈4.5:1 */
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; /* las cifras usan Plex Sans + tabular-nums */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #070A09; --panel: #0C1110; --ink: #E5ECE8; --muted: #A7B4AE; --line: #1E2724;
+    --terra: #F08C74; --terra-soft: #2A1C17; --gold: #F0CF62; --accent-ink: #08201D;
+    --accent: var(--a-d); --accent-soft: color-mix(in oklab, var(--accent) 12%, var(--panel)); --accent-text: var(--accent);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #070A09; --panel: #0C1110; --ink: #E5ECE8; --muted: #A7B4AE; --line: #1E2724;
+  --terra: #F08C74; --terra-soft: #2A1C17; --gold: #F0CF62; --accent-ink: #08201D;
+  --accent: var(--a-d); --accent-soft: color-mix(in oklab, var(--accent) 12%, var(--panel)); --accent-text: var(--accent);
+  color-scheme: dark;
+}
+
+/* ---------- Los 15 acentos (claro / oscuro). Misma luminosidad y saturación: combinan entre sí ---------- */
+:root[data-app="guayaba"]   { --a-l: #C06376; --a-d: #F3879C; }
+:root[data-app="ocre"]      { --a-l: #BA7031; --a-d: #EB9551; }
+:root[data-app="oliva"]     { --a-l: #8E881F; --a-d: #B7B140; }
+:root[data-app="musgo"]     { --a-l: #71913A; --a-d: #96BC5A; }
+:root[data-app="helecho"]   { --a-l: #4D9858; --a-d: #6FC379; }
+:root[data-app="mineral"]   { --a-l: #159B75; --a-d: #3DC79C; }
+:root[data-app="pacifico"]  { --a-l: #08988F; --a-d: #00C6BA; }
+:root[data-app="laguna"]    { --a-l: #0F95A4; --a-d: #08C2D5; }
+:root[data-app="caribe"]    { --a-l: #0691BB; --a-d: #30BCED; }
+:root[data-app="cielo"]     { --a-l: #4189C9; --a-d: #61B3FC; }
+:root[data-app="anil"]      { --a-l: #6580CD; --a-d: #89A9FF; }
+:root[data-app="jacaranda"] { --a-l: #8177C9; --a-d: #A89EFB; }
+:root[data-app="guaria"]    { --a-l: #996FBC; --a-d: #C494ED; }
+:root[data-app="orquidea"]  { --a-l: #AB68A9; --a-d: #D98DD7; }
+:root[data-app="pitahaya"]  { --a-l: #B96491; --a-d: #E988BB; }
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f-body); }
+a { color: var(--accent-text); }
+h1 { font: 800 clamp(26px, 4vw, 40px)/1.1 var(--f-display); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font: 700 clamp(18px, 2.4vw, 24px)/1.2 var(--f-display); margin: 0 0 6px; text-wrap: balance; }
+h3 { font: 700 18px/1.2 var(--f-display); margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.mut { color: var(--muted); font-size: 13.5px; }
+.eyebrow { margin: 0 0 10px; font: 600 13px/1.3 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
+.cifra { font: 600 26px/1.1 var(--f-mono); font-variant-numeric: tabular-nums; }
+:is(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Franja y marca ---------- */
+.franja { height: 4px; background: linear-gradient(90deg, var(--ink) 0 60%, var(--accent) 60%); }
+.wm { font: 700 20px/1 "Jost", var(--f-body); letter-spacing: .09em; white-space: nowrap; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+.wm i { font-style: normal; color: var(--accent); }
+.wm .ligero { font-weight: 300; }
+@media (max-width: 520px) { .wm { font-size: 16px; } }
+
+/* ---------- Componentes ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 600 14.5px/1 var(--f-body); text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s; }
+.btn:hover { border-color: var(--accent); }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.seg button { font: 600 13px/1 var(--f-body); padding: 8px 12px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.icnbtn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.icnbtn:hover { border-color: var(--accent); color: var(--accent-text); }
+.card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card.dest { border: 2px solid var(--accent); padding: 13px 15px; }
+.chip { display: inline-flex; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); font: 600 14px/1 var(--f-body); }
+.badge { display: inline-flex; align-items: center; gap: 4px; font: 700 11px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; padding: 4px 7px; border-radius: 5px; color: #FFFDF5; background: var(--accent); }
+.badge.pro { background: linear-gradient(135deg, #C9A227, #8A6A00); }
+.alerta { color: var(--terra); }
+input, select, textarea { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: 15px/1.3 var(--f-body); }
+label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 11px 12px 9px; font: 600 13px/1 var(--f-body); color: var(--muted); cursor: pointer; white-space: nowrap; }
+.tabs button[aria-selected="true"], .tabs button.on { color: var(--accent-text); border-bottom-color: var(--accent); }
+.tabla { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.tabla th, .tabla td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.tabla thead th { background: var(--accent-soft); color: var(--muted); font: 700 13px/1.3 var(--f-body); }
+.tabla tbody tr:last-child td { border-bottom: 0; }
+footer.pie { padding-block: 24px 36px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
