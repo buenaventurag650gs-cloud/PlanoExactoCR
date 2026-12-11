@@ -1,0 +1,679 @@
+{
+ "version": 1,
+ "generado": "2026-12-11",
+ "nota": "Cédula de los 84 cantones de Costa Rica: código DTA, nombre, provincia y clave normalizada para comparar nombres entre servicios. Generado por scripts/generar_base_cantones.py a partir de data/cantones.geojson. Lo consumen el atlas, el calibrador de planes reguladores y escucha.",
+ "cantones": [
+  {
+   "cod": "101",
+   "nombre": "San José",
+   "clave": "SAN JOSE",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "102",
+   "nombre": "Escazú",
+   "clave": "ESCAZU",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "103",
+   "nombre": "Desamparados",
+   "clave": "DESAMPARADOS",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "104",
+   "nombre": "Puriscal",
+   "clave": "PURISCAL",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "105",
+   "nombre": "Tarrazú",
+   "clave": "TARRAZU",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "106",
+   "nombre": "Aserrí",
+   "clave": "ASERRI",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "107",
+   "nombre": "Mora",
+   "clave": "MORA",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "108",
+   "nombre": "Goicoechea",
+   "clave": "GOICOECHEA",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "109",
+   "nombre": "Santa Ana",
+   "clave": "SANTA ANA",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "110",
+   "nombre": "Alajuelita",
+   "clave": "ALAJUELITA",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "111",
+   "nombre": "Vázquez de Coronado",
+   "clave": "VAZQUEZ DE CORONADO",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "112",
+   "nombre": "Acosta",
+   "clave": "ACOSTA",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "113",
+   "nombre": "Tibás",
+   "clave": "TIBAS",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "114",
+   "nombre": "Moravia",
+   "clave": "MORAVIA",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "115",
+   "nombre": "Montes de Oca",
+   "clave": "MONTES DE OCA",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "116",
+   "nombre": "Turrubares",
+   "clave": "TURRUBARES",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "117",
+   "nombre": "Dota",
+   "clave": "DOTA",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "118",
+   "nombre": "Curridabat",
+   "clave": "CURRIDABAT",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "119",
+   "nombre": "Pérez Zeledón",
+   "clave": "PEREZ ZELEDON",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "120",
+   "nombre": "León Cortés Castro",
+   "clave": "LEON CORTES CASTRO",
+   "prov": "San José",
+   "provCod": "1",
+   "alias": []
+  },
+  {
+   "cod": "201",
+   "nombre": "Alajuela",
+   "clave": "ALAJUELA",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "202",
+   "nombre": "San Ramón",
+   "clave": "SAN RAMON",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "203",
+   "nombre": "Grecia",
+   "clave": "GRECIA",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "204",
+   "nombre": "San Mateo",
+   "clave": "SAN MATEO",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "205",
+   "nombre": "Atenas",
+   "clave": "ATENAS",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "206",
+   "nombre": "Naranjo",
+   "clave": "NARANJO",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "207",
+   "nombre": "Palmares",
+   "clave": "PALMARES",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "208",
+   "nombre": "Poás",
+   "clave": "POAS",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "209",
+   "nombre": "Orotina",
+   "clave": "OROTINA",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "210",
+   "nombre": "San Carlos",
+   "clave": "SAN CARLOS",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "211",
+   "nombre": "Zarcero",
+   "clave": "ZARCERO",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "212",
+   "nombre": "Sarchí",
+   "clave": "SARCHI",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "213",
+   "nombre": "Upala",
+   "clave": "UPALA",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "214",
+   "nombre": "Los Chiles",
+   "clave": "LOS CHILES",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "215",
+   "nombre": "Guatuso",
+   "clave": "GUATUSO",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "216",
+   "nombre": "Río Cuarto",
+   "clave": "RIO CUARTO",
+   "prov": "Alajuela",
+   "provCod": "2",
+   "alias": []
+  },
+  {
+   "cod": "301",
+   "nombre": "Cartago",
+   "clave": "CARTAGO",
+   "prov": "Cartago",
+   "provCod": "3",
+   "alias": []
+  },
+  {
+   "cod": "302",
+   "nombre": "Paraíso",
+   "clave": "PARAISO",
+   "prov": "Cartago",
+   "provCod": "3",
+   "alias": []
+  },
+  {
+   "cod": "303",
+   "nombre": "La Unión",
+   "clave": "LA UNION",
+   "prov": "Cartago",
+   "provCod": "3",
+   "alias": []
+  },
+  {
+   "cod": "304",
+   "nombre": "Jiménez",
+   "clave": "JIMENEZ",
+   "prov": "Cartago",
+   "provCod": "3",
+   "alias": []
+  },
+  {
+   "cod": "305",
+   "nombre": "Turrialba",
+   "clave": "TURRIALBA",
+   "prov": "Cartago",
+   "provCod": "3",
+   "alias": []
+  },
+  {
+   "cod": "306",
+   "nombre": "Alvarado",
+   "clave": "ALVARADO",
+   "prov": "Cartago",
+   "provCod": "3",
+   "alias": []
+  },
+  {
+   "cod": "307",
+   "nombre": "Oreamuno",
+   "clave": "OREAMUNO",
+   "prov": "Cartago",
+   "provCod": "3",
+   "alias": []
+  },
+  {
+   "cod": "308",
+   "nombre": "El Guarco",
+   "clave": "EL GUARCO",
+   "prov": "Cartago",
+   "provCod": "3",
+   "alias": []
+  },
+  {
+   "cod": "401",
+   "nombre": "Heredia",
+   "clave": "HEREDIA",
+   "prov": "Heredia",
+   "provCod": "4",
+   "alias": []
+  },
+  {
+   "cod": "402",
+   "nombre": "Barva",
+   "clave": "BARVA",
+   "prov": "Heredia",
+   "provCod": "4",
+   "alias": []
+  },
+  {
+   "cod": "403",
+   "nombre": "Santo Domingo",
+   "clave": "SANTO DOMINGO",
+   "prov": "Heredia",
+   "provCod": "4",
+   "alias": []
+  },
+  {
+   "cod": "404",
+   "nombre": "Santa Bárbara",
+   "clave": "SANTA BARBARA",
+   "prov": "Heredia",
+   "provCod": "4",
+   "alias": []
+  },
+  {
+   "cod": "405",
+   "nombre": "San Rafael",
+   "clave": "SAN RAFAEL",
+   "prov": "Heredia",
+   "provCod": "4",
+   "alias": []
+  },
+  {
+   "cod": "406",
+   "nombre": "San Isidro",
+   "clave": "SAN ISIDRO",
+   "prov": "Heredia",
+   "provCod": "4",
+   "alias": []
+  },
+  {
+   "cod": "407",
+   "nombre": "Belén",
+   "clave": "BELEN",
+   "prov": "Heredia",
+   "provCod": "4",
+   "alias": []
+  },
+  {
+   "cod": "408",
+   "nombre": "Flores",
+   "clave": "FLORES",
+   "prov": "Heredia",
+   "provCod": "4",
+   "alias": []
+  },
+  {
+   "cod": "409",
+   "nombre": "San Pablo",
+   "clave": "SAN PABLO",
+   "prov": "Heredia",
+   "provCod": "4",
+   "alias": []
+  },
+  {
+   "cod": "410",
+   "nombre": "Sarapiquí",
+   "clave": "SARAPIQUI",
+   "prov": "Heredia",
+   "provCod": "4",
+   "alias": []
+  },
+  {
+   "cod": "501",
+   "nombre": "Liberia",
+   "clave": "LIBERIA",
+   "prov": "Guanacaste",
+   "provCod": "5",
+   "alias": []
+  },
+  {
+   "cod": "502",
+   "nombre": "Nicoya",
+   "clave": "NICOYA",
+   "prov": "Guanacaste",
+   "provCod": "5",
+   "alias": []
+  },
+  {
+   "cod": "503",
+   "nombre": "Santa Cruz",
+   "clave": "SANTA CRUZ",
+   "prov": "Guanacaste",
+   "provCod": "5",
+   "alias": []
+  },
+  {
+   "cod": "504",
+   "nombre": "Bagaces",
+   "clave": "BAGACES",
+   "prov": "Guanacaste",
+   "provCod": "5",
+   "alias": []
+  },
+  {
+   "cod": "505",
+   "nombre": "Carrillo",
+   "clave": "CARRILLO",
+   "prov": "Guanacaste",
+   "provCod": "5",
+   "alias": []
+  },
+  {
+   "cod": "506",
+   "nombre": "Cañas",
+   "clave": "CANAS",
+   "prov": "Guanacaste",
+   "provCod": "5",
+   "alias": []
+  },
+  {
+   "cod": "507",
+   "nombre": "Abangares",
+   "clave": "ABANGARES",
+   "prov": "Guanacaste",
+   "provCod": "5",
+   "alias": []
+  },
+  {
+   "cod": "508",
+   "nombre": "Tilarán",
+   "clave": "TILARAN",
+   "prov": "Guanacaste",
+   "provCod": "5",
+   "alias": []
+  },
+  {
+   "cod": "509",
+   "nombre": "Nandayure",
+   "clave": "NANDAYURE",
+   "prov": "Guanacaste",
+   "provCod": "5",
+   "alias": []
+  },
+  {
+   "cod": "510",
+   "nombre": "La Cruz",
+   "clave": "LA CRUZ",
+   "prov": "Guanacaste",
+   "provCod": "5",
+   "alias": []
+  },
+  {
+   "cod": "511",
+   "nombre": "Hojancha",
+   "clave": "HOJANCHA",
+   "prov": "Guanacaste",
+   "provCod": "5",
+   "alias": []
+  },
+  {
+   "cod": "601",
+   "nombre": "Puntarenas",
+   "clave": "PUNTARENAS",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "602",
+   "nombre": "Esparza",
+   "clave": "ESPARZA",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "603",
+   "nombre": "Buenos Aires",
+   "clave": "BUENOS AIRES",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "604",
+   "nombre": "Montes de Oro",
+   "clave": "MONTES DE ORO",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "605",
+   "nombre": "Osa",
+   "clave": "OSA",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "606",
+   "nombre": "Quepos",
+   "clave": "QUEPOS",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "607",
+   "nombre": "Golfito",
+   "clave": "GOLFITO",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "608",
+   "nombre": "Coto Brus",
+   "clave": "COTO BRUS",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "609",
+   "nombre": "Parrita",
+   "clave": "PARRITA",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "610",
+   "nombre": "Corredores",
+   "clave": "CORREDORES",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "611",
+   "nombre": "Garabito",
+   "clave": "GARABITO",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "612",
+   "nombre": "Monteverde",
+   "clave": "MONTEVERDE",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "613",
+   "nombre": "Puerto Jiménez",
+   "clave": "PUERTO JIMENEZ",
+   "prov": "Puntarenas",
+   "provCod": "6",
+   "alias": []
+  },
+  {
+   "cod": "701",
+   "nombre": "Limón",
+   "clave": "LIMON",
+   "prov": "Limón",
+   "provCod": "7",
+   "alias": []
+  },
+  {
+   "cod": "702",
+   "nombre": "Pococí",
+   "clave": "POCOCI",
+   "prov": "Limón",
+   "provCod": "7",
+   "alias": []
+  },
+  {
+   "cod": "703",
+   "nombre": "Siquirres",
+   "clave": "SIQUIRRES",
+   "prov": "Limón",
+   "provCod": "7",
+   "alias": []
+  },
+  {
+   "cod": "704",
+   "nombre": "Talamanca",
+   "clave": "TALAMANCA",
+   "prov": "Limón",
+   "provCod": "7",
+   "alias": []
+  },
+  {
+   "cod": "705",
+   "nombre": "Matina",
+   "clave": "MATINA",
+   "prov": "Limón",
+   "provCod": "7",
+   "alias": []
+  },
+  {
+   "cod": "706",
+   "nombre": "Guácimo",
+   "clave": "GUACIMO",
+   "prov": "Limón",
+   "provCod": "7",
+   "alias": []
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+/* pe-base.js — lector compartido de la información base de PlanoExactoCR.
+
+   PARA QUÉ SIRVE
+
+   Las apps de planoexactocr.com (el atlas, el calibrador de planes reguladores y escucha)
+   necesitan lo mismo una y otra vez: "dame los datos de tal tema, recortados a tal cantón".
+   Antes eso se programaba a mano en cada app y para cada fuente. Acá se hace una sola vez:
+
+     - cantones.json  dice cómo se llama y se numera cada cantón (la "cédula del cantón"),
+     - fuentes.json   dice de dónde sale cada dato y cómo se le pide el cantón a ese servicio,
+     - este archivo   sabe hablar con los dos tipos de servicio que usan las instituciones
+                      (ArcGIS y WFS) y devuelve siempre la misma forma de respuesta.
+
+   Agregar una fuente nueva = agregar una entrada en fuentes.json. No se programa nada más.
+
+   CÓMO SE USA
+
+     PEBase.config({ base: '/api/base', proxy: '/api/fuente' });   // ver nota abajo
+     const canton = await PEBase.canton('Santa Cruz');
+     const r = await PEBase.consultar('mopt-red-vial-nacional', canton);
+     // r = { ok, columnas, filas, resumen, agrupado, fuente, alcance, fecha }
+
+   "base" es de dónde se leen cantones.json y fuentes.json. En el atlas, que vive en el mismo
+   dominio, es '/data/base'. En el calibrador y en escucha, que viven en otro subdominio, es el
+   endpoint propio que los reenvía ('/api/base'), para no depender de cabeceras CORS.
+
+   "proxy" es el endpoint propio que consulta del lado del servidor las fuentes marcadas como
+   acceso "proxy": las que bloquean al navegador o las que tardan tanto que conviene guardar la
+   respuesta en caché. Si una app no tiene proxy, esas fuentes simplemente se reportan como no
+   disponibles en vez de romper. */
+(function (global) {
+  'use strict';
+
+  var cfg = { base: '/data/base', proxy: null, timeout: 15000 };
+  var cache = {};           // archivos base ya cargados
+  var cacheConsulta = {};   // respuestas por fuente+cantón, mientras dure la página
+
+  function config(o) { for (var k in (o || {})) cfg[k] = o[k]; return cfg; }
+
+  function clave(s) {
+    return String(s == null ? '' : s)
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .toUpperCase().trim().replace(/\s+/g, ' ');
+  }
+
+  function conTope(url, ms) {
+    var ctrl = new AbortController();
+    var t = setTimeout(function () { ctrl.abort(); }, ms || cfg.timeout);
+    return fetch(url, { signal: ctrl.signal }).finally(function () { clearTimeout(t); });
+  }
+
+  function archivo(nombre) {
+    if (cache[nombre]) return cache[nombre];
+    cache[nombre] = conTope(cfg.base + '/' + nombre + '.json')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function (e) { delete cache[nombre]; throw e; });
+    return cache[nombre];
+  }
+
+  function cantones() { return archivo('cantones').then(function (d) { return d.cantones || []; }); }
+  function fuentes() { return archivo('fuentes').then(function (d) { return d.fuentes || []; }); }
+
+  // Devuelve la cédula de un cantón, aceptando el nombre escrito de cualquier forma o el código.
+  function canton(nombreOcodigo) {
+    var q = clave(nombreOcodigo);
+    return cantones().then(function (lista) {
+      for (var i = 0; i < lista.length; i++) {
+        var c = lista[i];
+        if (c.cod === String(nombreOcodigo).trim() || c.clave === q) return c;
+        if ((c.alias || []).some(function (a) { return clave(a) === q; })) return c;
+      }
+      return null;
+    });
+  }
+
+  function fuente(id) {
+    return fuentes().then(function (lista) {
+      for (var i = 0; i < lista.length; i++) if (lista[i].id === id) return lista[i];
+      return null;
+    });
+  }
+
+  // Fuentes que alimentan un entregable ('DAE-006') o un punto suyo ('DAE-006.2').
+  function fuentesDe(ref) {
+    return fuentes().then(function (lista) {
+      return lista.filter(function (f) {
+        return (f.dae || []).some(function (d) { return d === ref || d.indexOf(ref + '.') === 0; });
+      });
+    });
+  }
+
+  // El valor con el que hay que nombrar al cantón ante cada servicio.
+  function valorFiltro(forma, ficha) {
+    if (forma === 'cod') return ficha.cod;
+    if (forma === 'clave') return ficha.clave;
+    if (forma === 'nombre') return ficha.nombre;
+    return ficha.nombre.toUpperCase();   // "mayusculas": con tildes, como lo guarda ARESEP
+  }
+
+  // ---- lectores, uno por tipo de servicio ----
+
+  function leerArcgis(f, ficha) {
+    var s = f.servicio, v = valorFiltro(s.filtro.forma, ficha);
+    var esNum = s.filtro.forma === 'cod';
+    var lit = esNum ? v : "'" + String(v).replace(/'/g, "''") + "'";
+    var where = s.filtro.campos.map(function (c) { return c + '=' + lit; }).join(' OR ') || '1=1';
+    var campos = (f.columnas || []).map(function (c) { return c.k; });
+    var url = s.url + '?where=' + encodeURIComponent(where)
+      + '&outFields=' + encodeURIComponent(campos.length ? campos.join(',') : '*')
+      + '&returnGeometry=false&f=json';
+    return conTope(url).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.error) throw new Error(j.error.message || 'error del servicio');
+      return (j.features || []).map(function (x) { return x.attributes; });
+    });
+  }
+
+  function leerWfs(f, ficha) {
+    var s = f.servicio, v = valorFiltro(s.filtro.forma, ficha);
+    var filtro = '<Filter>' + s.filtro.campos.map(function (c) {
+      return '<PropertyIsEqualTo><ValueReference>' + c + '</ValueReference><Literal>' + v + '</Literal></PropertyIsEqualTo>';
+    }).join('') + '</Filter>';
+    if (s.filtro.campos.length > 1) filtro = '<Filter><Or>' + filtro.slice(8, -9) + '</Or></Filter>';
+    var url = s.url + '?service=WFS&version=2.0.0&request=GetFeature'
+      + '&typeName=' + encodeURIComponent(s.capa) + '&outputFormat=geojson'
+      + '&filter=' + encodeURIComponent(filtro);
+    return conTope(url).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.exceptions) throw new Error('error del servicio');
+      return (j.features || []).map(function (x) { return x.properties; });
+    });
+  }
+
+  // ---- armado de la respuesta ----
+
+  function num(v) { var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : null; }
+
+  function armar(f, filas) {
+    var cols = f.columnas || [];
+    if (f.orden && f.orden.k) {
+      var k = f.orden.k, desc = f.orden.dir === 'desc';
+      filas = filas.slice().sort(function (a, b) {
+        var x = num(a[k]), y = num(b[k]);
+        if (x != null && y != null) return desc ? y - x : x - y;
+        return String(a[k] || '').localeCompare(String(b[k] || ''), 'es') * (desc ? -1 : 1);
+      });
+    }
+    var resumen = (f.resumen || []).map(function (r) {
+      if (r.op === 'conteo') return { t: r.t, v: filas.length };
+      if (r.op === 'distintos') {
+        var s = {}; filas.forEach(function (x) { if (x[r.k]) s[String(x[r.k]).trim()] = 1; });
+        return { t: r.t, v: Object.keys(s).length };
+      }
+      if (r.op === 'suma') {
+        var tot = filas.reduce(function (a, x) { return a + (num(x[r.k]) || 0); }, 0);
+        return { t: r.t, v: tot.toFixed(r.dec == null ? 2 : r.dec) };
+      }
+      return { t: r.t, v: '—' };
+    });
+    var agrupado = null;
+    if (f.agrupar && f.agrupar.k) {
+      var g = {};
+      filas.forEach(function (x) {
+        var key = String(x[f.agrupar.k] == null || x[f.agrupar.k] === '' ? 'Sin dato' : x[f.agrupar.k]).trim();
+        if (!g[key]) g[key] = { n: 0, suma: 0 };
+        g[key].n++; g[key].suma += num(x[f.agrupar.suma]) || 0;
+      });
+      agrupado = {
+        t: f.agrupar.t || '', etiqueta: f.agrupar.k,
+        filas: Object.keys(g).sort(function (a, b) { return g[b].suma - g[a].suma; })
+          .map(function (k2) { return { k: k2, n: g[k2].n, suma: g[k2].suma.toFixed(f.agrupar.dec == null ? 2 : f.agrupar.dec) }; })
+      };
+    }
+    return {
+      ok: true, id: f.id, titulo: f.titulo, columnas: cols, filas: filas,
+      resumen: resumen, agrupado: agrupado, fuente: f.fuenteTexto,
+      alcance: f.alcance || '', fecha: Date.now()
+    };
+  }
+
+  /* Consulta una fuente para un cantón. Nunca lanza: si algo falla devuelve
+     { ok:false, error } para que la app pueda mostrarlo y ofrecer reintentar. */
+  function consultar(fuenteId, ficha, opciones) {
+    var op = opciones || {};
+    var ck = fuenteId + '|' + (ficha && ficha.cod);
+    if (!op.refrescar && cacheConsulta[ck]) return Promise.resolve(cacheConsulta[ck]);
+    return fuente(fuenteId).then(function (f) {
+      if (!f) throw new Error('fuente no catalogada: ' + fuenteId);
+      if (!ficha) throw new Error('falta el cantón');
+      if (f.estado === 'pendiente') throw new Error('fuente declarada pero todavía no verificada');
+      var p;
+      if (f.acceso === 'proxy') {
+        if (!cfg.proxy) throw new Error('esta fuente necesita el consultor propio de la app');
+        p = conTope(cfg.proxy + '?id=' + encodeURIComponent(fuenteId) + '&canton=' + encodeURIComponent(ficha.cod), op.timeout || 45000)
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (j.error) throw new Error(j.error); return j.filas || []; });
+      } else {
+        p = (f.servicio.tipo === 'wfs' ? leerWfs : leerArcgis)(f, ficha);
+      }
+      return p.then(function (filas) { return armar(f, filas); });
+    }).then(function (res) { cacheConsulta[ck] = res; return res; })
+      .catch(function (e) {
+        var res = { ok: false, id: fuenteId, error: String((e && e.message) || e), fecha: Date.now() };
+        return res;
+      });
+  }
+
+  global.PEBase = {
+    config: config, clave: clave,
+    cantones: cantones, canton: canton,
+    fuentes: fuentes, fuente: fuente, fuentesDe: fuentesDe,
+    consultar: consultar
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

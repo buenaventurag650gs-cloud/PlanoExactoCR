@@ -1,0 +1,121 @@
+{
+ "version": 1,
+ "generado": "2026-12-11",
+ "nota": "Catálogo compartido de fuentes nacionales que se pueden armar por cantón. Cada entrada dice de dónde sale el dato, cómo se le pide el cantón a ese servicio y en qué forma se muestra. Lo consumen el atlas, el calibrador de planes reguladores y escucha, a través de data/base/pe-base.js. Agregar una fuente nueva es agregar una entrada acá, no programar en cada app.",
+ "campos": {
+  "dae": "Puntos del Diagnóstico Territorial (MAPRIOT) que alimenta, como DAE-006.2 = entregable DAE-006, punto 2.",
+  "acceso": "directo = el navegador puede consultarlo; proxy = hay que pasar por el worker de la app (porque el servicio bloquea al navegador o tarda demasiado).",
+  "filtro.forma": "cod = código DTA (503) · clave = nombre en mayúsculas sin tildes (SANTA CRUZ) · mayusculas = nombre en mayúsculas con tildes (SAN JOSÉ) · nombre = tal cual se escribe (Santa Cruz).",
+  "estado": "ok = probado y responde rápido · lento = responde, pero tarda, conviene caché · pendiente = declarado, falta probarlo en producción.",
+  "alcance": "Lo que el filtro NO alcanza a capturar. Se imprime junto a la tabla: en un documento técnico el dato tiene que poder defenderse."
+ },
+ "fuentes": [
+  {
+   "id": "aresep-rutas-bus",
+   "titulo": "Rutas de transporte público",
+   "tema": "Transporte e infraestructura vial",
+   "institucion": "ARESEP",
+   "fuenteTexto": "ARESEP, Intendencia de Transporte — ramales del servicio de autobús",
+   "dae": ["DAE-006.2"],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "arcgis",
+    "url": "https://mapas.aresep.go.cr/server/rest/services/I_Transporte_Externo/Sector_transporte/FeatureServer/0/query",
+    "filtro": { "tipo": "campos", "forma": "mayusculas", "campos": ["CANTONINICIO", "CANTONFINAL"] }
+   },
+   "columnas": [
+    { "k": "CODCTP2019", "t": "Código CTP" },
+    { "k": "OPERADOR", "t": "Operador" },
+    { "k": "DISTANCIA", "t": "Distancia (km)", "dec": 2, "der": true },
+    { "k": "RUTACTP2019", "t": "Nombre de la ruta" }
+   ],
+   "orden": { "k": "DISTANCIA", "dir": "desc" },
+   "resumen": [
+    { "t": "Ramales", "op": "conteo" },
+    { "t": "Operadores", "op": "distintos", "k": "OPERADOR" }
+   ],
+   "alcance": "El servicio registra solo el cantón de inicio y el de final de cada ramal, no los que atraviesa. Una ruta que pasa por el cantón sin empezar ni terminar en él no aparece en esta consulta."
+  },
+  {
+   "id": "mopt-red-vial-nacional",
+   "titulo": "Red vial nacional",
+   "tema": "Transporte e infraestructura vial",
+   "institucion": "MOPT",
+   "fuenteTexto": "MOPT — Red Vial Nacional clasificada (servicio WFS)",
+   "dae": ["DAE-006.1"],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "wfs",
+    "url": "https://dservices8.arcgis.com/ZqXGDrsqPTc7VmWp/arcgis/services/Mapa/WFSServer",
+    "capa": "Mapa:Red_Vial_Nacional_MOPT",
+    "filtro": { "tipo": "campos", "forma": "cod", "campos": ["Canton"] }
+   },
+   "columnas": [
+    { "k": "Ruta", "t": "Ruta" },
+    { "k": "Jerarquia", "t": "Jerarquía" },
+    { "k": "Descripcio", "t": "Tramo" },
+    { "k": "Longitud_K", "t": "Longitud (km)", "dec": 3, "der": true },
+    { "k": "Tipo_Super", "t": "Superficie" },
+    { "k": "N_Car", "t": "Carriles", "der": true }
+   ],
+   "orden": { "k": "Longitud_K", "dir": "desc" },
+   "agrupar": { "k": "Jerarquia", "suma": "Longitud_K", "dec": 2, "t": "Kilómetros de red vial nacional por jerarquía" },
+   "resumen": [
+    { "t": "Tramos", "op": "conteo" },
+    { "t": "Kilómetros totales", "op": "suma", "k": "Longitud_K", "dec": 2 }
+   ],
+   "alcance": "Solo red vial nacional (rutas del MOPT). La red cantonal, que suele ser la mayor parte del kilometraje de un cantón, viene de la capa del IGN 1:5mil y se consulta aparte. La fecha del inventario varía por tramo."
+  },
+  {
+   "id": "lanamme-puentes-rvn",
+   "titulo": "Puentes de la red vial nacional",
+   "tema": "Transporte e infraestructura vial",
+   "institucion": "LANAMME UCR",
+   "fuenteTexto": "LANAMME UCR — Inventario de puentes de la Red Vial Nacional",
+   "dae": ["DAE-006.1"],
+   "forma": "tabla",
+   "acceso": "proxy",
+   "estado": "lento",
+   "servicio": {
+    "tipo": "arcgis",
+    "url": "https://gis.lanamme.ucr.ac.cr/server/rest/services/Servicios_WMS/LanammeUCR_PUENTES_RVN_1/FeatureServer/0/query",
+    "filtro": { "tipo": "campos", "forma": "clave", "campos": ["canton"] }
+   },
+   "columnas": [
+    { "k": "ruta", "t": "Ruta" },
+    { "k": "nombre_pu", "t": "Puente" },
+    { "k": "kilometro", "t": "Kilómetro", "dec": 2, "der": true },
+    { "k": "largo_tota", "t": "Largo (m)", "dec": 1, "der": true },
+    { "k": "material_t", "t": "Material" },
+    { "k": "ult_cond", "t": "Última condición" },
+    { "k": "ano_insp", "t": "Año inspección", "der": true }
+   ],
+   "orden": { "k": "ruta", "dir": "asc" },
+   "resumen": [{ "t": "Puentes", "op": "conteo" }],
+   "alcance": "Solo puentes de la red vial nacional; los de la red cantonal no están en este inventario. El servicio tarda en filtrar por cantón, así que la respuesta se guarda en caché: la primera consulta puede demorar."
+  },
+  {
+   "id": "cosevi-siniestralidad",
+   "titulo": "Siniestralidad vial 2021–2025",
+   "tema": "Transporte e infraestructura vial",
+   "institucion": "COSEVI",
+   "fuenteTexto": "COSEVI — histórico de siniestros viales 2021-2025",
+   "dae": ["DAE-006.4"],
+   "forma": "tabla",
+   "acceso": "proxy",
+   "estado": "pendiente",
+   "servicio": {
+    "tipo": "wfs",
+    "url": "https://mapas.csv.go.cr/Geoservicios/wfs",
+    "capa": "cosevi:cosevi_historico_2021_2025",
+    "filtro": { "tipo": "pendiente", "forma": "clave", "campos": [] }
+   },
+   "columnas": [],
+   "alcance": "El servicio no admite consultas desde el navegador (no manda cabeceras CORS), por eso pasa por el worker. Falta confirmar con qué campo identifica el cantón."
+  }
+ ]
+}
