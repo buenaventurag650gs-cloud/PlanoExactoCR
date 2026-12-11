@@ -2269,6 +2269,20 @@ async function manejarPeticion(request, env) {
     if (env.DOMINIO && u.hostname !== env.DOMINIO && !p.startsWith("/api/catastro/") && u.hostname !== "localhost")
       return Response.redirect(`https://${env.DOMINIO}${p}${u.search}`, 301);
 
+    // Información base compartida (/data/base/): la cédula de cantones, el catálogo de fuentes
+    // y el lector pe-base.js. Son datos públicos de referencia y los leen las otras apps de la
+    // familia (el calibrador de planes reguladores y escucha), que viven en otro subdominio;
+    // por eso salen con permiso de lectura para cualquier origen. Solo lectura, solo esta carpeta.
+    if (p.startsWith("/data/base/")) {
+      if (request.method === "OPTIONS")
+        return new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Max-Age": "86400" } });
+      const r = await env.ASSETS.fetch(new Request(new URL(p, u), request));
+      const h = new Headers(r.headers);
+      h.set("Access-Control-Allow-Origin", "*");
+      h.set("cache-control", "public, max-age=600");
+      return new Response(r.body, { status: r.status, headers: h });
+    }
+
     if (p === "/api/ice-wms") return proxyIceWms(u);
     if (p === "/api/plano-correo") return planoCorreo(request, env, u);
     if (p.startsWith("/api/catastro/")) {
