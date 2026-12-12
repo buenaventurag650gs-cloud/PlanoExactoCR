@@ -391,6 +391,141 @@
    ],
    "resumen": [],
    "alcance": "Es población adscrita a los sectores EBAIS de la CCSS (personas asignadas a un equipo de atención), no el Censo ni las proyecciones del INEC: las cifras pueden diferir. La serie del dashboard llega a 2050, así que las cifras recientes y futuras son proyecciones de la CCSS, no conteos. Corresponde al año 2026, sumando todos los distritos del cantón. No separa hombres y mujeres."
+  },
+  {
+   "id": "aresep-acueductos-comunales",
+   "titulo": "Acueductos comunales registrados (ASADAS y similares)",
+   "tema": "Servicios públicos",
+   "institucion": "ARESEP",
+   "fuenteTexto": "ARESEP, Intendencia de Agua — acueductos comunales (capa del atlas PlanoExactoCR, corte 12 de noviembre de 2019)",
+   "dae": [
+    "DAE-007.1"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-acueductos-asadas"
+   },
+   "columnas": [
+    {
+     "k": "n",
+     "t": "Acueducto"
+    },
+    {
+     "k": "dist",
+     "t": "Distrito"
+    },
+    {
+     "k": "tipo",
+     "t": "Sistema"
+    },
+    {
+     "k": "zona",
+     "t": "Zona"
+    },
+    {
+     "k": "ab",
+     "t": "Abonados",
+     "der": true
+    },
+    {
+     "k": "adm",
+     "t": "Administrador"
+    }
+   ],
+   "resumen": [],
+   "alcance": "Solo incluye los acueductos comunales que la ARESEP tenía registrados al 12 de noviembre de 2019 (ASADAS, CAAR y asociaciones). No incluye los sistemas del AyA ni los municipales, ni mide cobertura ni capacidad del servicio: un cantón con pocas o ninguna fila puede estar atendido principalmente por el AyA o la municipalidad. Los abonados son los que reportó cada administrador."
+  },
+  {
+   "id": "minae-concesiones-agua",
+   "titulo": "Concesiones de agua vigentes por tipo de fuente",
+   "tema": "Servicios públicos",
+   "institucion": "MINAE",
+   "fuenteTexto": "Dirección de Agua, MINAE — DA_Concesiones, concesiones para acueducto rural (capa del atlas PlanoExactoCR)",
+   "dae": [
+    "DAE-007.1"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-concesiones-agua"
+   },
+   "columnas": [
+    {
+     "k": "t",
+     "t": "Tipo de fuente"
+    },
+    {
+     "k": "n",
+     "t": "Concesiones",
+     "der": true
+    },
+    {
+     "k": "q",
+     "t": "Caudal otorgado (l/s)",
+     "der": true
+    }
+   ],
+   "resumen": [],
+   "alcance": "Son las concesiones vigentes para acueducto rural registradas por la Dirección de Agua, ubicadas por sus coordenadas dentro del cantón; algunas no traen caudal registrado y cuentan con cero. Es el caudal otorgado en papel, no el que realmente se extrae ni la capacidad del sistema."
+  },
+  {
+   "id": "aresep-electricidad",
+   "titulo": "Operadores eléctricos y postes del cantón",
+   "tema": "Servicios públicos",
+   "institucion": "ARESEP",
+   "fuenteTexto": "ARESEP — límites de los operadores eléctricos y postes (Infraestructura vertical de energía eléctrica), capa del atlas PlanoExactoCR",
+   "dae": [
+    "DAE-007.5"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-electricidad"
+   },
+   "columnas": [
+    {
+     "k": "op",
+     "t": "Operador"
+    },
+    {
+     "k": "km2",
+     "t": "Área dentro del cantón (km²)",
+     "der": true
+    },
+    {
+     "k": "pct",
+     "t": "% del cantón",
+     "der": true
+    }
+   ],
+   "resumen": [],
+   "alcance": "Los límites son los que envió cada operador a la ARESEP y se cruzan con el cantón; solo se listan los que cubren al menos el 0,5 % de su área. Los postes son los registrados en la capa de la ARESEP. No mide el porcentaje de viviendas con servicio ni la capacidad de la red: que un cantón esté dentro del área de un operador no significa que toda su población esté conectada."
+  },
+  {
+   "id": "aresep-hidrantes",
+   "titulo": "Ubicación de hidrantes",
+   "tema": "Servicios públicos",
+   "institucion": "AyA / ARESEP",
+   "fuenteTexto": "Capa de hidrantes del catálogo del atlas PlanoExactoCR",
+   "dae": [
+    "DAE-007.3"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "pendiente",
+   "servicio": {
+    "tipo": "arcgis"
+   },
+   "columnas": [],
+   "resumen": [],
+   "alcance": "El atlas tiene identificada una capa de hidrantes, pero no se ha podido verificar su servicio ni los campos que trae; hasta entonces la ubicación de hidrantes se pide al AyA o al acueducto local."
   }
  ]
 }
