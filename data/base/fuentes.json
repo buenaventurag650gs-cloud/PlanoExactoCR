@@ -425,7 +425,7 @@
     }
    ],
    "resumen": [],
-   "alcance": "Es población adscrita a los sectores EBAIS de la CCSS (personas asignadas a un equipo de atención), no el Censo ni las proyecciones del INEC: las cifras pueden diferir. La serie del dashboard llega a 2050, así que las cifras recientes y futuras son proyecciones de la CCSS, no conteos. No distingue sexo ni zona urbana o rural. Donde un distrito está atendido por sectores registrados con provincia escrita distinto, se sumaron. El crecimiento anual es el compuesto entre 2019 y 2026."
+   "alcance": "Es población adscrita a los sectores EBAIS de la CCSS (personas asignadas a un equipo de atención), no el Censo ni las proyecciones del INEC: las cifras pueden diferir. La serie del dashboard llega a 2050, así que las cifras recientes y futuras son proyecciones de la CCSS, no conteos. No distingue sexo ni zona urbana o rural. Donde un distrito está atendido por sectores registrados con provincia escrita distinto, se sumaron. El crecimiento anual es el compuesto entre 2019 y 2026. La proyección por distrito (quinquenios) está en la tabla completa; el resumen trae además el total del cantón a 2030, 2040 y 2050 para no tener que sumar los distritos a mano —conviene usar el año más cercano al horizonte real del plan regulador, que no siempre es el mismo en todos los planes—."
   },
   {
    "id": "ccss-estructura-edad",
@@ -1265,6 +1265,35 @@
     }
    },
    "alcance": "No es una tabla ni un número: es un enlace a una búsqueda de texto libre por el nombre del cantón, ya armada, en el buscador oficial de SINALEVI (leyes, decretos, reglamentos municipales, acuerdos municipales, avisos del Registro y, cuando los indexa, dictámenes y pronunciamientos de la PGR). Hay que abrirla y revisar los resultados a mano: puede traer de más (otro lugar con el mismo nombre, una mención de paso) o de menos (una norma que no usa el nombre exacto del cantón). Para cantones con nombre homónimo a una provincia, distrito o lugar común (San José, Alajuela, Pococí, etc.) conviene revisar bien cada resultado."
+  },
+  {
+   "id": "oij-delitos-cantonales",
+   "titulo": "Delitos registrados por cantón (OIJ, 2025)",
+   "tema": "Seguridad ciudadana",
+   "institucion": "Organismo de Investigación Judicial — Poder Judicial",
+   "fuenteTexto": "OIJ / Poder Judicial — Estadísticas Policiales (datos abiertos), año 2025",
+   "dae": [
+    "DAE-001.6"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-oij-delitos"
+   },
+   "columnas": [
+    {
+     "k": "t",
+     "t": "Delito"
+    },
+    {
+     "k": "n",
+     "t": "Casos en 2025",
+     "der": true
+    }
+   ],
+   "alcance": "Son los 6 delitos que clasifican las estadísticas policiales del OIJ: homicidio, asalto, robo, hurto, robo de vehículo y tacha de vehículo. Son casos/denuncias registradas en 2025 (el último año completo), no condenas ni personas: un mismo hecho puede dar más de un caso, y hay subregistro —lo que no se denuncia no aparece—. No incluye otros delitos (drogas, violencia intrafamiliar, estafas, delitos informáticos) que el OIJ clasifica aparte. Es el cantón donde ocurrió el hecho, no necesariamente donde vive la víctima o la persona imputada. No sustituye un análisis de los factores de riesgo del espacio público, que sigue siendo trabajo de campo."
   }
  ]
 }

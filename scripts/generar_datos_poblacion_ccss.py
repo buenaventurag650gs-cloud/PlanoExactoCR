@@ -58,7 +58,10 @@ for cod in sorted(dist):
     pob[cod] = {'filas': filas, 'resumen': [
         {'t': 'habitantes adscritos en %d' % FIN, 'v': miles(t1)},
         {'t': 'crecimiento anual %d–%d (%%)' % (BASE, FIN), 'v': filas[-1]['cr']},
-        {'t': 'distritos', 'v': len(dist[cod])}]}
+        {'t': 'distritos', 'v': len(dist[cod])},
+        {'t': 'población proyectada a 2030', 'v': miles(tot[2030])},
+        {'t': 'población proyectada a 2040', 'v': miles(tot[2040])},
+        {'t': 'población proyectada a 2050', 'v': miles(tot[2050])}]}
     # estructura por edad del año FIN, sumando distritos
     g = collections.defaultdict(float)
     for d in dist[cod]:
