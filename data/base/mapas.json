@@ -1,0 +1,765 @@
+{
+ "version": 1,
+ "generado": "2026-12-12",
+ "nota": "Qué lámina del atlas ilustra cada sub-tema del MAPRIOT. El enlace se arma como atlas + \"?canton=<nombre>&mapa=<id>\". Generado por scripts/generar_mapas_dae.py — el mapeo vive en ese script, no en los proyectos que lo consumen.",
+ "atlas": "https://atlas.planoexactocr.com/",
+ "mapas": [
+  {
+   "id": "base_distritos",
+   "numero": "6.1b",
+   "nombre": "División político-administrativa y localidades",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Distritos del cantón, con nombre, sobre relieve sombreado.",
+   "insumos": [
+    "Límites distritales"
+   ],
+   "dae": [
+    "DAE-001.1"
+   ]
+  },
+  {
+   "id": "soc_densidad",
+   "numero": "8.2",
+   "nombre": "Densidad de población",
+   "bloque": "8. Diagnóstico social",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Densidad de población por distrito (hab/km²), coloreada por rangos. Manda M2.1.01 Densidad de población (DAE-001).",
+   "insumos": [
+    "Densidad de población por distrito"
+   ],
+   "dae": [
+    "DAE-001.1"
+   ]
+  },
+  {
+   "id": "soc_crecimiento",
+   "numero": "8.3",
+   "nombre": "Crecimiento y proyección de población por distrito",
+   "bloque": "8. Diagnóstico social",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Tasa de crecimiento poblacional por distrito (% anual, intercensal INEC), coloreada por rangos. Manda M2.1.02 (DAE-001).",
+   "insumos": [
+    "Crecimiento de población por distrito"
+   ],
+   "dae": [
+    "DAE-001.2",
+    "DAE-001.5"
+   ]
+  },
+  {
+   "id": "patrimonio_arqueologico",
+   "numero": "4.3",
+   "nombre": "Patrimonio arqueológico e histórico",
+   "bloque": "4. Antropoaptitud",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Sitios arqueológicos del Museo Nacional (MNCR), cada uno con 500 m de área de influencia donde una obra debe consultar al MNCR antes de intervenir. Coordenadas protegidas (riesgo de huaqueo).",
+   "insumos": [
+    "Área de influencia arqueológica (500 m)",
+    "Sitios arqueológicos registrados"
+   ],
+   "dae": [
+    "DAE-002.2"
+   ]
+  },
+  {
+   "id": "base_areas_protegidas",
+   "numero": "4.8",
+   "nombre": "Áreas de administración especial",
+   "bloque": "4. Antropoaptitud",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Reutiliza la misma lámina de Áreas Bajo Régimen Especial (ABRE) de M0.0.09: áreas protegidas del SINAC y territorios indígenas (ICE/CONAI) sobre relieve sombreado.",
+   "insumos": [
+    "Áreas silvestres protegidas",
+    "Territorios indígenas"
+   ],
+   "dae": [
+    "DAE-002.4",
+    "DAE-003.2"
+   ]
+  },
+  {
+   "id": "base_areas_protegidas",
+   "numero": "6.4",
+   "nombre": "Áreas silvestres protegidas",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Áreas protegidas del SINAC y territorios indígenas (ICE/CONAI) sobre relieve sombreado.",
+   "insumos": [
+    "Áreas silvestres protegidas",
+    "Territorios indígenas"
+   ],
+   "dae": [
+    "DAE-002.4",
+    "DAE-003.2"
+   ]
+  },
+  {
+   "id": "soc_pobreza_nbi",
+   "numero": "8.4",
+   "nombre": "Pobreza y vulnerabilidad social",
+   "bloque": "8. Diagnóstico social",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Porcentaje de hogares con al menos una NBI (Necesidades Básicas Insatisfechas, INEC) por distrito, coloreado por rangos. Manda M2.1.00, mapa de apoyo (antes M2.1.03 — DAE-001 ya lo cubren M2.1.01/M2.1.02).",
+   "insumos": [
+    "Pobreza y vulnerabilidad social (NBI) por distrito"
+   ],
+   "dae": [
+    "DAE-002.5"
+   ]
+  },
+  {
+   "id": "soc_deficit_vivienda",
+   "numero": "8.6",
+   "nombre": "Déficit de vivienda",
+   "bloque": "8. Diagnóstico social",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Déficit habitacional cualitativo por distrito (% de viviendas con carencias de materiales/espacio/servicios), coloreado por rangos. Manda M2.1.00, mapa de apoyo (antes M2.1.06 — ningún DAE del eje social lo pide con nombre propio).",
+   "insumos": [
+    "Déficit habitacional cualitativo por distrito"
+   ],
+   "dae": [
+    "DAE-002.5"
+   ]
+  },
+  {
+   "id": "eda_capacidad_uso",
+   "numero": "3.3",
+   "nombre": "IFA Capacidad de uso de la tierra",
+   "bloque": "3. Edafoaptitud",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Clases I-VIII de capacidad de uso (Decreto 23214) donde hay levantamiento municipal (Montes de Oca, Liberia); en el resto del país, aproximada por orden de suelo MAG/INTA-ITCR 2015 (falta pendiente, profundidad, drenaje y erosión a nivel nacional).",
+   "insumos": [
+    "Capacidad de uso de las tierras"
+   ],
+   "dae": [
+    "DAE-003.1"
+   ]
+  },
+  {
+   "id": "eda_uso_actual",
+   "numero": "3.45",
+   "nombre": "Uso actual de la tierra",
+   "bloque": "3. Edafoaptitud",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Bosque, urbano y cultivo, uniendo capas nacionales del IGN/SNIT y SINAC que ya existen por separado. No es cobertura completa (pastos y otros usos no mapeados quedan fuera) ni mapa de conflicto de uso. Insumo base de Sobreuso ambiental actual (M1.5, pendiente de incorporar).",
+   "insumos": [
+    "Uso actual de la tierra"
+   ],
+   "dae": [
+    "DAE-003.1"
+   ]
+  },
+  {
+   "id": "base_limites",
+   "numero": "6.1",
+   "nombre": "Localización y área de planificación",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Ubicación del cantón dentro del país, sobre imagen satelital.",
+   "insumos": [],
+   "dae": [
+    "DAE-003.1"
+   ]
+  },
+  {
+   "id": "uso_cultivos",
+   "numero": "6.10",
+   "nombre": "Cultivos",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Distribución de cultivos sobre relieve sombreado. 2026-12-02: según la Matriz de entregables, se traslada conceptualmente al diagnóstico productivo; se deja acá como capa de apoyo mientras ese bloque se define.",
+   "insumos": [
+    "Cultivos 1:5mil"
+   ],
+   "dae": [
+    "DAE-003.1"
+   ]
+  },
+  {
+   "id": "uso_cobertura",
+   "numero": "6.11",
+   "nombre": "Cobertura forestal",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Cobertura forestal 2023 sobre relieve sombreado: bosque maduro, secundario, deciduo, manglar, yolillal y plantación forestal. Incluye también el Registro Nacional de Humedales (biotopos sensibles: manglares, bosque ripario, marismas), por el Lineamiento 4.1 (Tipo de Cobertura Vegetal) de la Ley Orgánica del Ambiente.",
+   "insumos": [
+    "Cobertura forestal 2023",
+    "Registro Nacional de Humedales"
+   ],
+   "dae": [
+    "DAE-003.1"
+   ]
+  },
+  {
+   "id": "uso_actual_suelo",
+   "numero": "6.12",
+   "nombre": "Uso del suelo unificado",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "parcial",
+   "descripcion": "Todas las capas de uso del suelo juntas: urbano, cultivos y cobertura forestal sobre relieve sombreado.",
+   "insumos": [
+    "Uso urbano 1:5mil",
+    "Cultivos 1:5mil",
+    "Cobertura MAF2020"
+   ],
+   "dae": [
+    "DAE-003.1"
+   ]
+  },
+  {
+   "id": "base_curvas",
+   "numero": "6.2",
+   "nombre": "Curvas de nivel",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Curvas de nivel cada 10 metros sobre relieve sombreado.",
+   "insumos": [
+    "Curvas de nivel 10m"
+   ],
+   "dae": [
+    "DAE-003.1"
+   ]
+  },
+  {
+   "id": "base_cartografica",
+   "numero": "6.8",
+   "nombre": "Mapa base unificado",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Todas las capas base juntas: límites, curvas, hidrografía, áreas protegidas, vialidad, edificaciones y ZMT sobre relieve sombreado.",
+   "insumos": [
+    "Límites distritales",
+    "Curvas de nivel 10m",
+    "Red hídrica",
+    "Áreas silvestres protegidas",
+    "Red vial cantonal",
+    "Red vial nacional (MOPT)",
+    "Edificaciones",
+    "Zona marítimo terrestre"
+   ],
+   "dae": [
+    "DAE-003.1"
+   ]
+  },
+  {
+   "id": "bio_categorias_manejo",
+   "numero": "2.2",
+   "nombre": "IFA Categorías de manejo",
+   "bloque": "2. Bioaptitud",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Según la categoría de manejo de las áreas protegidas (Parque Nacional, Zona Protectora, etc.).",
+   "insumos": [
+    "Áreas silvestres protegidas"
+   ],
+   "dae": [
+    "DAE-003.2"
+   ]
+  },
+  {
+   "id": "bio_corredores",
+   "numero": "2.4",
+   "nombre": "Corredores biológicos y conectividad",
+   "bloque": "2. Bioaptitud",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Red nacional de corredores biológicos (SINAC), que conecta áreas silvestres protegidas y biotopos sensibles entre sí.",
+   "insumos": [
+    "Corredores biológicos"
+   ],
+   "dae": [
+    "DAE-003.2"
+   ]
+  },
+  {
+   "id": "base_zmt",
+   "numero": "6.7",
+   "nombre": "Zona marítimo terrestre",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Franja de zona marítimo terrestre sobre relieve sombreado.",
+   "insumos": [
+    "Zona marítimo terrestre"
+   ],
+   "dae": [
+    "DAE-003.2"
+   ]
+  },
+  {
+   "id": "geo_pendientes",
+   "numero": "1.3",
+   "nombre": "Pendientes",
+   "bloque": "1. Geoaptitud",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Mapa de pendientes en las cinco clases del IFA (Anexo 1, DE 44710): 0-5, 5-15, 15-30, 30-60 y más de 60 %. Se calcula del modelo de elevación (teselas SRTM ~30 m) por el método de Horn.",
+   "insumos": [
+    "Pendientes (5 clases IFA)"
+   ],
+   "dae": [
+    "DAE-003.3"
+   ]
+  },
+  {
+   "id": "geo_estabilidad",
+   "numero": "1.5",
+   "nombre": "Movimientos en masa",
+   "bloque": "1. Geoaptitud",
+   "grupo": "Amenazas naturales",
+   "estado": "parcial",
+   "descripcion": "Susceptibilidad a deslizamientos y procesos de remoción en masa (Mora-Vahrson). Dirección de talud (del DEM) e índice de los tres meses más lluviosos. 2026-12-02: incorpora además el inventario de deslizamientos y coronas registrados (fusionado desde 1.1.17 Deslizamientos, Matriz de entregables).",
+   "insumos": [
+    "Coronas de deslizamientos",
+    "Deslizamientos"
+   ],
+   "dae": [
+    "DAE-003.3"
+   ]
+  },
+  {
+   "id": "amenaza_fallas",
+   "numero": "1.6",
+   "nombre": "Sismicidad local",
+   "bloque": "1. Geoaptitud",
+   "grupo": "Amenazas naturales",
+   "estado": "disponible",
+   "descripcion": "Fallas geológicas activas del cuaternario (IGN) sobre relieve sombreado, como proxy: la densidad sísmica real (RSN/UCR) no está disponible en WFS público.",
+   "insumos": [
+    "Fallas del cuaternario"
+   ],
+   "dae": [
+    "DAE-003.3"
+   ]
+  },
+  {
+   "id": "amenaza_inundacion",
+   "numero": "1.7",
+   "nombre": "Inundación",
+   "bloque": "1. Geoaptitud",
+   "grupo": "Amenazas naturales",
+   "estado": "disponible",
+   "descripcion": "Áreas con potencial a inundación sobre relieve sombreado.",
+   "insumos": [
+    "Áreas con potencial a inundación"
+   ],
+   "dae": [
+    "DAE-003.3"
+   ]
+  },
+  {
+   "id": "amenaza_deslizamientos",
+   "numero": "6.13",
+   "nombre": "Deslizamientos (fusionado en 1.1.12 Movimientos en masa)",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Coronas y áreas de deslizamiento sobre relieve sombreado. 2026-12-02: fusionada dentro de Movimientos en masa (geo_estabilidad), Matriz de entregables cartográficos. Se deja acá solo por compatibilidad con selecciones anteriores.",
+   "insumos": [
+    "Coronas de deslizamientos",
+    "Deslizamientos"
+   ],
+   "dae": [
+    "DAE-003.3"
+   ]
+  },
+  {
+   "id": "amenaza_fallas",
+   "numero": "6.14",
+   "nombre": "Fallas del cuaternario",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Fallas geológicas activas sobre relieve sombreado.",
+   "insumos": [
+    "Fallas del cuaternario"
+   ],
+   "dae": [
+    "DAE-003.3"
+   ]
+  },
+  {
+   "id": "amenaza_inundacion",
+   "numero": "6.15",
+   "nombre": "Áreas de inundación",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Áreas con potencial a inundación sobre relieve sombreado.",
+   "insumos": [
+    "Áreas con potencial a inundación"
+   ],
+   "dae": [
+    "DAE-003.3"
+   ]
+  },
+  {
+   "id": "amenazas_condicionantes",
+   "numero": "6.16",
+   "nombre": "Amenazas unificado",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Todas las amenazas juntas: deslizamientos, fallas e inundación sobre relieve sombreado.",
+   "insumos": [
+    "Coronas de deslizamientos",
+    "Deslizamientos",
+    "Fallas del cuaternario",
+    "Áreas con potencial a inundación"
+   ],
+   "dae": [
+    "DAE-003.3"
+   ]
+  },
+  {
+   "id": "base_hidrica",
+   "numero": "6.3",
+   "nombre": "Red hídrica",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Ríos, quebradas y cuerpos de agua sobre relieve sombreado.",
+   "insumos": [
+    "Red hídrica"
+   ],
+   "dae": [
+    "DAE-003.3"
+   ]
+  },
+  {
+   "id": "uso_urbano",
+   "numero": "4.2",
+   "nombre": "Desarrollo urbano",
+   "bloque": "4. Antropoaptitud",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Suelo de uso urbano sobre relieve sombreado (misma capa del Mapa Base, M0.0.06).",
+   "insumos": [
+    "Uso urbano 1:5mil"
+   ],
+   "dae": [
+    "DAE-003.4"
+   ]
+  },
+  {
+   "id": "base_edificaciones",
+   "numero": "6.6",
+   "nombre": "Edificaciones",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Huellas de edificaciones sobre relieve sombreado.",
+   "insumos": [
+    "Edificaciones"
+   ],
+   "dae": [
+    "DAE-003.4"
+   ]
+  },
+  {
+   "id": "uso_urbano",
+   "numero": "6.9",
+   "nombre": "Uso urbano",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Suelo de uso urbano sobre relieve sombreado.",
+   "insumos": [
+    "Uso urbano 1:5mil"
+   ],
+   "dae": [
+    "DAE-003.4"
+   ]
+  },
+  {
+   "id": "eco_valores_zh",
+   "numero": "7.2",
+   "nombre": "Valores de suelo (zonas homogéneas ONT)",
+   "bloque": "7. Diagnóstico económico",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Plataforma de Valores de Terrenos por Zonas Homogéneas del ONT (Ministerio de Hacienda): valor unitario del terreno (colones/m²) por zona homogénea.",
+   "insumos": [
+    "Valores de suelo (zonas homogéneas ONT)"
+   ],
+   "dae": [
+    "DAE-003.5",
+    "DAE-010.3"
+   ]
+  },
+  {
+   "id": "soc_asentamientos_informales",
+   "numero": "8.5",
+   "nombre": "Asentamientos informales e irregulares",
+   "bloque": "8. Diagnóstico social",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Polígonos de asentamientos informales (MIVAH), con nombre, cantón, distrito y población/viviendas estimadas. Manda M2.2.02 Asentamientos informales e irregulares (Tabla 11 DAE-004); movido del Eje social (antes M2.1.04) al Eje físico-espacial y renumerado (pasó por M2.2.13) el 2026-12-05.",
+   "insumos": [
+    "Asentamientos informales"
+   ],
+   "dae": [
+    "DAE-004.1",
+    "DAE-004.2"
+   ]
+  },
+  {
+   "id": "base_catastro",
+   "numero": "6.22",
+   "nombre": "Mosaico catastral",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Predios del Registro Inmobiliario (SIRI/SNIT) como mosaico WMS sobre relieve sombreado. Es el mismo catastro que usa el visor de PlanoExactoCR.",
+   "insumos": [],
+   "dae": [
+    "DAE-005.1"
+   ]
+  },
+  {
+   "id": "ant_vialidad",
+   "numero": "4.4",
+   "nombre": "IFA Accesibilidad vial (fusionado en M0.0.05 Red vial)",
+   "bloque": "4. Antropoaptitud",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Distancia a la red vial existente, por anillos (100 m, 300 m, 1 km). Lo ya servido por una vía está intervenido y es menos frágil. 2026-12-02: según la Matriz de entregables, se fusiona con la cartografía base (M0.0.05 Red vial) — ya traía los mismos insumos. Se deja acá solo por compatibilidad con selecciones anteriores.",
+   "insumos": [
+    "Red vial cantonal",
+    "Red vial nacional (MOPT)"
+   ],
+   "dae": [
+    "DAE-006.1"
+   ]
+  },
+  {
+   "id": "base_vial",
+   "numero": "6.5",
+   "nombre": "Red vial",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Red vial cantonal y nacional, vía férrea y puentes sobre relieve sombreado.",
+   "insumos": [
+    "Red vial cantonal",
+    "Red vial nacional (MOPT)",
+    "Vía férrea",
+    "Puentes"
+   ],
+   "dae": [
+    "DAE-006.1"
+   ]
+  },
+  {
+   "id": "circulacion_transporte",
+   "numero": "6.21",
+   "nombre": "Circulación y transporte",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Red vial nacional y cantonal, vía férrea, aeropuertos/aeródromos y paradas de autobús (CTP) sobre relieve sombreado. Mapa del índice maestro para transporte (M2.2.04, antes M2.2.06).",
+   "insumos": [
+    "Red vial nacional (MOPT)",
+    "Red vial cantonal",
+    "Vía férrea",
+    "Aeropuertos",
+    "Aeródromos",
+    "Paradas de autobús"
+   ],
+   "dae": [
+    "DAE-006"
+   ]
+  },
+  {
+   "id": "geo_recarga",
+   "numero": "1.10",
+   "nombre": "Recarga potencial de acuíferos",
+   "bloque": "1. Geoaptitud",
+   "grupo": "Recurso hídrico",
+   "estado": "parcial",
+   "descripcion": "Recarga potencial por el balance de Schosinsky (2006): Ci = Kp (pendiente) + Kv (cobertura) + Kfc (suelo), por la precipitación anual. Aproximación de primer orden con datos nacionales, no el balance mensual completo del Anexo 1.",
+   "insumos": [
+    "Recarga potencial de acuíferos — balance de Schosinsky simplificado (M1.1.07)"
+   ],
+   "dae": [
+    "DAE-007.1"
+   ]
+  },
+  {
+   "id": "geo_radios_pozos",
+   "numero": "1.11",
+   "nombre": "Radios operativos de pozos",
+   "bloque": "1. Geoaptitud",
+   "grupo": "Recurso hídrico",
+   "estado": "disponible",
+   "descripcion": "Ubicación de pozos y manantiales según el registro de concesiones de aprovechamiento de agua de la Dirección de Agua (MINAE): un punto por cada captación subterránea otorgada, solicitada o vencida, clasificada como pozo o manantial.",
+   "insumos": [
+    "Radios operativos de pozos (M1.1.10)"
+   ],
+   "dae": [
+    "DAE-007.1"
+   ]
+  },
+  {
+   "id": "geo_hidrogeologico",
+   "numero": "1.4",
+   "nombre": "Vulnerabilidad de acuíferos",
+   "bloque": "1. Geoaptitud",
+   "grupo": "Recurso hídrico",
+   "estado": "parcial",
+   "descripcion": "Índice GOD de vulnerabilidad de acuíferos. Solo resuelve el factor O (litología), clasificando la geología de la Dirección de Agua en 4 clases de permeabilidad.",
+   "insumos": [
+    "Vulnerabilidad de acuíferos — permeabilidad litológica (M1.1.06)"
+   ],
+   "dae": [
+    "DAE-007.1"
+   ]
+  },
+  {
+   "id": "servicios",
+   "numero": "4.7",
+   "nombre": "Infraestructura y servicios",
+   "bloque": "4. Antropoaptitud",
+   "grupo": "",
+   "estado": "parcial",
+   "descripcion": "Reutiliza la lámina de Servicios públicos (M2.2.05: agua —AyA y ASADAS—, energía, telecomunicaciones e hidrantes) como componente de infraestructura de la antropoaptitud.",
+   "insumos": [
+    "Red eléctrica",
+    "Postes del tendido eléctrico",
+    "Cobertura del tendido eléctrico (100 m)",
+    "Radiobases (torres de telecomunicaciones)",
+    "ASADAS y abastecimiento de agua",
+    "Tomas de agua registradas",
+    "Cobertura implícita de agua (concesiones)",
+    "Sedes de salud",
+    "Hidrantes",
+    "Sistemas de agua potable: AyA y ASADAS (ARESEP)"
+   ],
+   "dae": [
+    "DAE-007.1",
+    "DAE-007.3",
+    "DAE-007.5"
+   ]
+  },
+  {
+   "id": "servicios",
+   "numero": "6.20",
+   "nombre": "Servicios públicos",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "parcial",
+   "descripcion": "Agua, energía, telecomunicaciones e hidrantes en un solo mapa: red y postes eléctricos, radiobases, ASADAS, tomas y concesiones de agua, sistemas de AyA y Asadas consolidados (ARESEP) e hidrantes (ARESEP/AyA/ESPH/Bomberos). Mapa único para M2.2.05; sin fuente nacional georreferenciada de saneamiento ni alcantarillado pluvial todavía.",
+   "insumos": [
+    "Red eléctrica",
+    "Postes del tendido eléctrico",
+    "Cobertura del tendido eléctrico (100 m)",
+    "Radiobases (torres de telecomunicaciones)",
+    "ASADAS y abastecimiento de agua",
+    "Tomas de agua registradas",
+    "Cobertura implícita de agua (concesiones)",
+    "Sedes de salud",
+    "Hidrantes",
+    "Sistemas de agua potable: AyA y ASADAS (ARESEP)"
+   ],
+   "dae": [
+    "DAE-007.1",
+    "DAE-007.3",
+    "DAE-007.5"
+   ]
+  },
+  {
+   "id": "soc_poblacion",
+   "numero": "8.1",
+   "nombre": "Facilidades comunales",
+   "bloque": "8. Diagnóstico social",
+   "grupo": "",
+   "estado": "parcial",
+   "descripcion": "Equipamiento social y comunal: EBAIS/salud (CCSS+INEC) y centros educativos (MEP). Manda M2.2.06 \"Facilidades comunales\" (MAPRIOT 1.3.64, Tabla 11 DAE-008); movido del Eje social (antes M2.1.05) al Eje físico-espacial y renumerado (pasó por M2.2.14) el 2026-12-05 Desde el 2026-12-05 suma 'Facilidades comunales: deporte, cultura y mercados (OSM)', que cierra (parcialmente, sujeto a qué tan mapeado esté cada cantón en OpenStreetMap) el vacío que tenía de instalaciones deportivas, comunales/culturales y mercados.",
+   "insumos": [
+    "Sedes de salud",
+    "Centros de salud (INEC)",
+    "Centros educativos públicos",
+    "Facilidades comunales: deporte, cultura y mercados (OSM)"
+   ],
+   "dae": [
+    "DAE-008.1",
+    "DAE-008.2",
+    "DAE-008.3",
+    "DAE-008.5"
+   ]
+  },
+  {
+   "id": "serv_salud",
+   "numero": "6.19",
+   "nombre": "Sedes de salud (fusionado en M2.2.05 Servicios públicos)",
+   "bloque": "6. Diagnóstico físico-espacial",
+   "grupo": "",
+   "estado": "disponible",
+   "descripcion": "Ubicación de sedes y establecimientos de salud (CCSS). Se unificó dentro de \"Servicios públicos\" (M2.2.05 / servicios), que ya trae este mismo insumo; se deja acá solo por compatibilidad con selecciones anteriores.",
+   "insumos": [
+    "Sedes de salud"
+   ],
+   "dae": [
+    "DAE-008.2"
+   ]
+  },
+  {
+   "id": "eco_actividades",
+   "numero": "7.1",
+   "nombre": "Actividades económicas",
+   "bloque": "7. Diagnóstico económico",
+   "grupo": "",
+   "estado": "parcial",
+   "descripcion": "Distribución de las actividades productivas. Corresponde a DAE-010 'Informe de Diagnóstico Económico' (Tabla 11, MAPRIOT) junto con Turismo y Valores de suelo (mapas de apoyo M2.3.00). Desde el 2026-12-05 trae 'Actividades económicas (OSM)': comercios, oficinas, talleres y servicios georreferenciados en OpenStreetMap.",
+   "insumos": [
+    "Actividades económicas (OSM)"
+   ],
+   "dae": [
+    "DAE-010.1",
+    "DAE-010.2"
+   ]
+  },
+  {
+   "id": "eco_turismo",
+   "numero": "7.3",
+   "nombre": "Turismo (apoyo)",
+   "bloque": "7. Diagnóstico económico",
+   "grupo": "",
+   "estado": "parcial",
+   "descripcion": "Mapa de apoyo de M2.3.01 Actividades económicas (DAE-010). Lee el turismo del cantón en cuatro planos: OFERTA (hospedaje y servicios al turista, de OSM), ATRACTIVO natural (áreas silvestres protegidas, humedales, corredores biológicos) y cultural (sitios arqueológicos), COSTA (zona marítimo terrestre y playas con Bandera Azul) y ACCESO (aeropuertos, aeródromos, red vial nacional, paradas de autobús) — sin acceso no hay turismo, y el acceso es justamente lo que un plan regulador sí puede ordenar. 2026-12-05: pasó de 1 a 11 insumos; la mayoría son capas que el atlas ya traía para otros mapas y acá se reutilizan.",
+   "insumos": [
+    "Turismo (OSM)",
+    "Áreas silvestres protegidas",
+    "Registro Nacional de Humedales",
+    "Corredores biológicos",
+    "Zona marítimo terrestre",
+    "Playas con Bandera Azul",
+    "Sitios arqueológicos registrados",
+    "Aeropuertos",
+    "Aeródromos",
+    "Red vial nacional (MOPT)",
+    "Paradas de autobús"
+   ],
+   "dae": [
+    "DAE-010.1"
+   ]
+  }
+ ]
+}

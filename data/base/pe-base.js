@@ -60,6 +60,26 @@
   function cantones() { return archivo('cantones').then(function (d) { return d.cantones || []; }); }
   function fuentes() { return archivo('fuentes').then(function (d) { return d.fuentes || []; }); }
 
+  /* Mapas del atlas ligados a los entregables del MAPRIOT. Es el puente entre las láminas
+     que el atlas ya dibuja por cantón y los sub-temas del diagnóstico: cada app puede
+     preguntar qué mapa ilustra un punto y con qué enlace se abre centrado en el cantón. */
+  function mapas() { return archivo('mapas').then(function (d) { return d.mapas || []; }); }
+  function mapasDe(ref) {
+    // 'DAE-006.2' trae los mapas de ese punto y también los del entregable completo.
+    var ent = String(ref || '').split('.')[0];
+    return mapas().then(function (ms) {
+      return ms.filter(function (m) {
+        return (m.dae || []).some(function (d) { return d === ref || d === ent; });
+      });
+    });
+  }
+  function enlaceMapa(m, nombreCanton) {
+    return archivo('mapas').then(function (d) {
+      return (d.atlas || '') + '?canton=' + encodeURIComponent(nombreCanton || '')
+        + '&mapa=' + encodeURIComponent((m && m.id) || m);
+    });
+  }
+
   // Devuelve la cédula de un cantón, aceptando el nombre escrito de cualquier forma o el código.
   function canton(nombreOcodigo) {
     var q = clave(nombreOcodigo);
@@ -226,6 +246,7 @@
     config: config, clave: clave,
     cantones: cantones, canton: canton,
     fuentes: fuentes, fuente: fuente, fuentesDe: fuentesDe,
+    mapas: mapas, mapasDe: mapasDe, enlaceMapa: enlaceMapa,
     consultar: consultar
   };
 })(typeof window !== 'undefined' ? window : globalThis);

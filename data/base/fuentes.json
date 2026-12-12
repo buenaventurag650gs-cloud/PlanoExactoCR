@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-11",
+ "generado": "2026-12-12",
  "nota": "Catálogo compartido de fuentes nacionales que se pueden armar por cantón. Cada entrada dice de dónde sale el dato, cómo se le pide el cantón a ese servicio y en qué forma se muestra. Lo consumen el atlas, el calibrador de planes reguladores y escucha, a través de data/base/pe-base.js. Agregar una fuente nueva es agregar una entrada acá, no programar en cada app.",
  "campos": {
   "dae": "Puntos del Diagnóstico Territorial (MAPRIOT) que alimenta, como DAE-006.2 = entregable DAE-006, punto 2.",
@@ -526,6 +526,331 @@
    "columnas": [],
    "resumen": [],
    "alcance": "El atlas tiene identificada una capa de hidrantes, pero no se ha podido verificar su servicio ni los campos que trae; hasta entonces la ubicación de hidrantes se pide al AyA o al acueducto local."
+  },
+  {
+   "id": "inec-poblacion-distrito",
+   "titulo": "Población por distrito, sexo y edad (estimación 2022)",
+   "tema": "Población y condiciones de vida",
+   "institucion": "INEC",
+   "fuenteTexto": "INEC — Estimaciones de Población y Vivienda 2022, por distrito",
+   "dae": [
+    "DAE-001.1",
+    "DAE-001.3"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-inec-poblacion"
+   },
+   "columnas": [
+    {
+     "k": "d",
+     "t": "Distrito"
+    },
+    {
+     "k": "tot",
+     "t": "Población",
+     "der": true
+    },
+    {
+     "k": "h",
+     "t": "Hombres",
+     "der": true
+    },
+    {
+     "k": "m",
+     "t": "Mujeres",
+     "der": true
+    },
+    {
+     "k": "pm",
+     "t": "% mujeres",
+     "der": true
+    },
+    {
+     "k": "a",
+     "t": "0 a 14",
+     "der": true
+    },
+    {
+     "k": "b",
+     "t": "15 a 64",
+     "der": true
+    },
+    {
+     "k": "c",
+     "t": "65 y más",
+     "der": true
+    },
+    {
+     "k": "p65",
+     "t": "% 65 y más",
+     "der": true
+    }
+   ],
+   "alcance": "Son las Estimaciones de Población y Vivienda 2022 del INEC, no el censo completo: el Censo 2022 tuvo cobertura parcial, así que el INEC publica estimaciones basadas en el Censo 2011 más registros administrativos. La tabla trae los 82 cantones de 2022, por lo que Puerto Jiménez y Monteverde aparecen dentro de Golfito y Puntarenas. Es la misma tabla que usa el atlas para sus mapas de densidad, NBI y déficit de vivienda."
+  },
+  {
+   "id": "inec-social-distrito",
+   "titulo": "NBI, vivienda y déficit habitacional por distrito",
+   "tema": "Población y condiciones de vida",
+   "institucion": "INEC",
+   "fuenteTexto": "INEC — Estimaciones de Población y Vivienda 2022: necesidades básicas insatisfechas y vivienda",
+   "dae": [
+    "DAE-002.5"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-inec-social"
+   },
+   "columnas": [
+    {
+     "k": "d",
+     "t": "Distrito"
+    },
+    {
+     "k": "n1",
+     "t": "% hogares con 1+ carencia",
+     "der": true
+    },
+    {
+     "k": "n2",
+     "t": "% con 2+ carencias",
+     "der": true
+    },
+    {
+     "k": "alb",
+     "t": "% carencia de albergue",
+     "der": true
+    },
+    {
+     "k": "con",
+     "t": "% carencia de conocimiento",
+     "der": true
+    },
+    {
+     "k": "vo",
+     "t": "Viviendas ocupadas",
+     "der": true
+    },
+    {
+     "k": "vd",
+     "t": "Desocupadas",
+     "der": true
+    },
+    {
+     "k": "po",
+     "t": "Ocupantes por vivienda",
+     "der": true
+    },
+    {
+     "k": "dc",
+     "t": "Déficit cualitativo",
+     "der": true
+    }
+   ],
+   "alcance": "Son las Estimaciones de Población y Vivienda 2022 del INEC, no el censo completo: el Censo 2022 tuvo cobertura parcial, así que el INEC publica estimaciones basadas en el Censo 2011 más registros administrativos. La tabla trae los 82 cantones de 2022, por lo que Puerto Jiménez y Monteverde aparecen dentro de Golfito y Puntarenas. Es la misma tabla que usa el atlas para sus mapas de densidad, NBI y déficit de vivienda. El déficit cualitativo cuenta viviendas que necesitan mejora, no viviendas faltantes."
+  },
+  {
+   "id": "inec-empleo-distrito",
+   "titulo": "Ocupación y sectores productivos por distrito",
+   "tema": "Actividad económica",
+   "institucion": "INEC",
+   "fuenteTexto": "INEC — Estimaciones de Población y Vivienda 2022: condición de actividad por distrito",
+   "dae": [
+    "DAE-010.5"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-inec-empleo"
+   },
+   "columnas": [
+    {
+     "k": "d",
+     "t": "Distrito"
+    },
+    {
+     "k": "oc",
+     "t": "% ocupada",
+     "der": true
+    },
+    {
+     "k": "de",
+     "t": "% desocupada",
+     "der": true
+    },
+    {
+     "k": "ff",
+     "t": "% fuera de la fuerza de trabajo",
+     "der": true
+    },
+    {
+     "k": "p1",
+     "t": "% sector primario",
+     "der": true
+    },
+    {
+     "k": "p2",
+     "t": "% secundario",
+     "der": true
+    },
+    {
+     "k": "p3",
+     "t": "% terciario",
+     "der": true
+    }
+   ],
+   "alcance": "Son las Estimaciones de Población y Vivienda 2022 del INEC, no el censo completo: el Censo 2022 tuvo cobertura parcial, así que el INEC publica estimaciones basadas en el Censo 2011 más registros administrativos. La tabla trae los 82 cantones de 2022, por lo que Puerto Jiménez y Monteverde aparecen dentro de Golfito y Puntarenas. Es la misma tabla que usa el atlas para sus mapas de densidad, NBI y déficit de vivienda. Los porcentajes de ocupación son sobre la población total del distrito, no sobre la población en edad de trabajar."
+  },
+  {
+   "id": "mivah-asentamientos-informales",
+   "titulo": "Asentamientos informales e irregulares",
+   "tema": "Vivienda y asentamientos",
+   "institucion": "MIVAH",
+   "fuenteTexto": "MIVAH — Geoservicio de asentamientos informales (capa nacional del atlas PlanoExactoCR)",
+   "dae": [
+    "DAE-004.1",
+    "DAE-004.2"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "arcgis",
+    "url": "https://sig.mivah.go.cr/server/rest/services/geoservice_diot/Geoservicio_Asentamientos_Informales_MIVAH/FeatureServer/0/query",
+    "filtro": {
+     "tipo": "campos",
+     "forma": "nombre",
+     "campos": [
+      "nom_cant"
+     ]
+    }
+   },
+   "columnas": [
+    {
+     "k": "nom_ai",
+     "t": "Asentamiento"
+    },
+    {
+     "k": "nom_dist",
+     "t": "Distrito"
+    },
+    {
+     "k": "pop_est",
+     "t": "Población estimada",
+     "der": true
+    },
+    {
+     "k": "num_viviendas",
+     "t": "Viviendas",
+     "der": true
+    },
+    {
+     "k": "num_hogares",
+     "t": "Hogares",
+     "der": true
+    }
+   ],
+   "orden": {
+    "k": "pop_est",
+    "dir": "desc"
+   },
+   "resumen": [
+    {
+     "t": "Asentamientos",
+     "op": "conteo"
+    },
+    {
+     "t": "Población estimada",
+     "op": "suma",
+     "k": "pop_est",
+     "dec": 0
+    },
+    {
+     "t": "Viviendas",
+     "op": "suma",
+     "k": "num_viviendas",
+     "dec": 0
+    }
+   ],
+   "alcance": "Los 574 asentamientos informales del registro nacional del MIVAH, que unifica las bases MIVAH-DVAH-DDIS 2012, SIG-MIVAH, TECHO y FUPROVI sobre las unidades geoestadísticas del INEC 2011. La población y las viviendas son estimaciones de esa consolidación, no un censo del asentamiento, y puede haber asentamientos nuevos que el registro todavía no recoge."
+  },
+  {
+   "id": "mep-centros-educativos",
+   "titulo": "Centros educativos públicos",
+   "tema": "Servicios comunales y de salud",
+   "institucion": "MEP",
+   "fuenteTexto": "MEP — GeoPortal SIGMEP, centros educativos públicos activos",
+   "dae": [
+    "DAE-008.2"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "pendiente",
+   "servicio": {
+    "tipo": "arcgis",
+    "url": "https://services1.arcgis.com/aWQmxJWy7lM2Qqmo/arcgis/rest/services/CE_Publicos_CR/FeatureServer/0/query"
+   },
+   "alcance": "Capa que el atlas ya consulta por recuadro del cantón. Falta confirmar con qué campo filtra por cantón para poder pedirla como tabla; mientras tanto el mapa del atlas sí la muestra."
+  },
+  {
+   "id": "ont-zonas-homogeneas",
+   "titulo": "Valores de suelo por zona homogénea",
+   "tema": "Suelo y mercado inmobiliario",
+   "institucion": "Ministerio de Hacienda (ONT)",
+   "fuenteTexto": "ONT, Ministerio de Hacienda — Plataforma de Valores de Terrenos por Zonas Homogéneas",
+   "dae": [
+    "DAE-003.5",
+    "DAE-010.3"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "pendiente",
+   "servicio": {
+    "tipo": "arcgis",
+    "url": "https://sig.hacienda.go.cr/server/rest/services/Zonas_Homogeneas_ONT/MapServer/0/query"
+   },
+   "alcance": "Polígonos con el valor por metro cuadrado de cada zona homogénea. El atlas la recorta por recuadro del cantón; falta confirmar el campo de cantón para pedirla como tabla."
+  },
+  {
+   "id": "ice-territorios-indigenas",
+   "titulo": "Territorios indígenas",
+   "tema": "Áreas bajo régimen especial",
+   "institucion": "ICE",
+   "fuenteTexto": "ICE — capa nacional de los 24 territorios indígenas establecidos por decreto",
+   "dae": [
+    "DAE-002.4"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "pendiente",
+   "servicio": {
+    "tipo": "arcgis",
+    "url": "https://geoportal.ice.go.cr/servertele/rest/services/Premisas_Modelo_K/MapServer/188/query"
+   },
+   "alcance": "Capa nacional de 24 polígonos. No trae campo de cantón: el atlas la trae completa y la recorta contra el límite cantonal. Para la tabla hay que precalcular por cantón, como se hizo con las sedes de salud."
+  },
+  {
+   "id": "mncr-sitios-arqueologicos",
+   "titulo": "Sitios arqueológicos registrados",
+   "tema": "Patrimonio cultural",
+   "institucion": "Museo Nacional de Costa Rica",
+   "fuenteTexto": "Museo Nacional — Registro Nacional de Sitios Arqueológicos (acceso restringido)",
+   "dae": [
+    "DAE-002.2"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "pendiente",
+   "alcance": "El registro completo está en el atlas, detrás de su control de acceso, porque las coordenadas exactas de sitios no resguardados no se publican (riesgo de huaqueo). Al informe va el conteo por cantón y el mapa del atlas; la certificación con el detalle se pide al Museo Nacional."
   }
  ]
 }
