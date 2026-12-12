@@ -135,7 +135,10 @@
      con un script del repositorio. */
   function leerArchivo(f, ficha) {
     return archivo(f.servicio.archivo).then(function (d) {
-      return (d.por_canton && d.por_canton[ficha.cod]) || [];
+      var x = d.por_canton && d.por_canton[ficha.cod];
+      // El valor puede ser la lista de filas, o { filas, resumen } cuando el archivo trae
+      // también sus propios totales ya calculados (población, estructura por edad).
+      return x || [];
     });
   }
 
@@ -143,7 +146,7 @@
 
   function num(v) { var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : null; }
 
-  function armar(f, filas) {
+  function armar(f, filas, resumenPropio) {
     var cols = f.columnas || [];
     if (f.orden && f.orden.k) {
       var k = f.orden.k, desc = f.orden.dir === 'desc';
@@ -168,6 +171,7 @@
       }
       return { t: r.t, v: '—' };
     });
+    if (resumenPropio) resumen = resumen.concat(resumenPropio.map(function (r) { return { t: r.t, v: r.v }; }));
     var agrupado = null;
     if (f.agrupar && f.agrupar.k) {
       var g = {};
@@ -208,7 +212,9 @@
       } else {
         p = (f.servicio.tipo === 'archivo' ? leerArchivo : f.servicio.tipo === 'wfs' ? leerWfs : leerArcgis)(f, ficha);
       }
-      return p.then(function (filas) { return armar(f, filas); });
+      return p.then(function (r) {
+        return Array.isArray(r) ? armar(f, r) : armar(f, r.filas || [], r.resumen);
+      });
     }).then(function (res) { cacheConsulta[ck] = res; return res; })
       .catch(function (e) {
         var res = { ok: false, id: fuenteId, error: String((e && e.message) || e), fecha: Date.now() };

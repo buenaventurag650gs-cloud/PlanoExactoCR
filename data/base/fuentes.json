@@ -294,6 +294,103 @@
     }
    ],
    "alcance": "Son las sedes que tiene registradas la capa de salud del atlas, ubicadas por coordenadas y asignadas al cantón que las contiene. No incluye centros educativos ni clínicas privadas, ni mide cobertura o capacidad de atención; para eso hay que pedir el dato a la CCSS."
+  },
+  {
+   "id": "ccss-poblacion-distrito",
+   "titulo": "Población adscrita por distrito, 2019–2050",
+   "tema": "Población",
+   "institucion": "CCSS",
+   "fuenteTexto": "CCSS — Dashboard Población Adscrita (población adscrita a sectores EBAIS por distrito y año)",
+   "dae": [
+    "DAE-001.1",
+    "DAE-001.2",
+    "DAE-001.5"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-poblacion-ccss"
+   },
+   "columnas": [
+    {
+     "k": "d",
+     "t": "Distrito"
+    },
+    {
+     "k": "y2019",
+     "t": "2019",
+     "der": true
+    },
+    {
+     "k": "y2022",
+     "t": "2022",
+     "der": true
+    },
+    {
+     "k": "y2026",
+     "t": "2026",
+     "der": true
+    },
+    {
+     "k": "y2030",
+     "t": "2030 (proy.)",
+     "der": true
+    },
+    {
+     "k": "y2040",
+     "t": "2040 (proy.)",
+     "der": true
+    },
+    {
+     "k": "y2050",
+     "t": "2050 (proy.)",
+     "der": true
+    },
+    {
+     "k": "cr",
+     "t": "Crec. anual 2019–2026 (%)",
+     "der": true
+    }
+   ],
+   "resumen": [],
+   "alcance": "Es población adscrita a los sectores EBAIS de la CCSS (personas asignadas a un equipo de atención), no el Censo ni las proyecciones del INEC: las cifras pueden diferir. La serie del dashboard llega a 2050, así que las cifras recientes y futuras son proyecciones de la CCSS, no conteos. No distingue sexo ni zona urbana o rural. Donde un distrito está atendido por sectores registrados con provincia escrita distinto, se sumaron. El crecimiento anual es el compuesto entre 2019 y 2026."
+  },
+  {
+   "id": "ccss-estructura-edad",
+   "titulo": "Estructura por grupos de edad (2026)",
+   "tema": "Población",
+   "institucion": "CCSS",
+   "fuenteTexto": "CCSS — Dashboard Población Adscrita (población adscrita a sectores EBAIS por distrito y año)",
+   "dae": [
+    "DAE-001.3"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-edad-ccss"
+   },
+   "columnas": [
+    {
+     "k": "g",
+     "t": "Grupo de edad (años)"
+    },
+    {
+     "k": "n",
+     "t": "Personas",
+     "der": true
+    },
+    {
+     "k": "p",
+     "t": "% del cantón",
+     "der": true
+    }
+   ],
+   "resumen": [],
+   "alcance": "Es población adscrita a los sectores EBAIS de la CCSS (personas asignadas a un equipo de atención), no el Censo ni las proyecciones del INEC: las cifras pueden diferir. La serie del dashboard llega a 2050, así que las cifras recientes y futuras son proyecciones de la CCSS, no conteos. Corresponde al año 2026, sumando todos los distritos del cantón. No separa hombres y mujeres."
   }
  ]
 }
