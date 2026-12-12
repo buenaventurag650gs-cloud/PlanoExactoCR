@@ -589,13 +589,49 @@
    ],
    "forma": "tabla",
    "acceso": "directo",
-   "estado": "pendiente",
+   "estado": "ok",
    "servicio": {
-    "tipo": "arcgis"
+    "tipo": "arcgis",
+    "url": "https://mapas.aresep.go.cr/server/rest/services/Base_de_datos_Geogr%C3%A1fica_ARESEP_MIL1/MapServer/13/query",
+    "filtro": {
+     "tipo": "campos",
+     "forma": "mayusculas_sin_tilde",
+     "campos": [
+      "Canton"
+     ]
+    }
    },
-   "columnas": [],
-   "resumen": [],
-   "alcance": "El atlas tiene identificada una capa de hidrantes, pero no se ha podido verificar su servicio ni los campos que trae; hasta entonces la ubicación de hidrantes se pide al AyA o al acueducto local."
+   "columnas": [
+    {
+     "k": "Distrito",
+     "t": "Distrito"
+    },
+    {
+     "k": "Direccion",
+     "t": "Dirección"
+    },
+    {
+     "k": "Acueducto",
+     "t": "Acueducto"
+    },
+    {
+     "k": "Operativo",
+     "t": "Estado"
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Hidrantes registrados",
+     "op": "conteo"
+    },
+    {
+     "t": "En buen estado",
+     "op": "contar",
+     "k": "Operativo",
+     "v": "BUENO"
+    }
+   ],
+   "alcance": "Capa nacional de hidrantes de la Comisión de Hidrantes (ARESEP, AyA, ESPH y Bomberos), pero con cobertura PARCIAL: a diciembre de 2026 solo trae 37 de los 84 cantones (sobre todo Valle Central y algunos de Guanacaste); un cantón sin hidrantes en la tabla puede ser que no los tenga mapeados todavía, no que no existan. El campo del cantón viene en mayúsculas sin tilde y con al menos un error de digitación detectado (\"Alavarado\" en vez de \"Alvarado\"), así que un cantón con tilde o nombre compuesto podría no calzar aunque sí tenga datos; si el conteo da 0, conviene pedir el dato al AyA o al acueducto local antes de asumir que no hay hidrantes. El campo \"Conexión\" trae mal la codificación de tildes y no se muestra."
   },
   {
    "id": "inec-poblacion-distrito",

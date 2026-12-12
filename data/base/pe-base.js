@@ -115,6 +115,9 @@
     if (forma === 'cod' || forma === 'codTexto') return ficha.cod;
     if (forma === 'clave') return ficha.clave;
     if (forma === 'nombre') return ficha.nombre;
+    // "mayusculas_sin_tilde": alguna capa de la ARESEP guarda el cantón en mayúsculas pero
+    // SIN tildes (p. ej. "BELEN", no "BELÉN"); clave() ya hace exactamente esa limpieza.
+    if (forma === 'mayusculas_sin_tilde') return clave(ficha.nombre);
     return ficha.nombre.toUpperCase();   // "mayusculas": con tildes, como lo guarda ARESEP
   }
 
