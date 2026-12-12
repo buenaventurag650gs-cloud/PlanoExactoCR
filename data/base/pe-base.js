@@ -162,6 +162,37 @@
     });
   }
 
+  /* Fuente "overpass": igual que en el atlas (muni/app.js), consultada DIRECTO desde el
+     navegador y no por el worker — Overpass limita cuántas consultas concurrentes acepta
+     por IP, y si todas las personas del sitio compartieran la IP del worker, el límite de
+     una sola persona se repartiría entre todas. s.selectores es la misma sintaxis Overpass
+     QL que usa el atlas (selectores separados por ";", sin el recuadro, que se agrega acá).
+     Cada elemento se clasifica por la primera etiqueta que calce (comercio, oficina, taller,
+     servicio o turismo) para poder agruparlos; "cnt":1 es un truco para que agrupar() (que
+     solo sabe sumar un campo numérico) pueda devolver un conteo por categoría. */
+  function leerOverpass(f, ficha) {
+    var s = f.servicio;
+    if (!ficha.bbox) throw new Error('el cantón no tiene recuadro en la base');
+    var bbox = ficha.bbox, sw = bbox[1], w = bbox[0], n = bbox[3], e = bbox[2];
+    var cuerpo = String(s.selectores || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean)
+      .map(function (sel) { return sel + '(' + sw + ',' + w + ',' + n + ',' + e + ');'; }).join('');
+    var ql = '[out:json][timeout:40];(' + cuerpo + ');out tags;';
+    var url = 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(ql);
+    return conTope(url, 45000).then(function (r) { return r.json(); }).then(function (j) {
+      return (j.elements || []).map(function (el) {
+        var t = el.tags || {};
+        var categoria = t.shop ? 'Comercio'
+          : t.office ? 'Oficina o servicio profesional'
+            : t.craft ? 'Taller o pequeña industria'
+              : t.amenity ? 'Servicio (restaurante, banco, combustible…)'
+                : t.tourism ? 'Hospedaje'
+                  : 'Otro';
+        var subtipo = t.shop || t.office || t.craft || t.amenity || t.tourism || '';
+        return { categoria: categoria, subtipo: subtipo, nombre: t.name || '', cnt: 1 };
+      });
+    });
+  }
+
   /* Fuente "archivo": datos ya repartidos por cantón en un archivo propio de la base
      (d-<nombre>.json, con una clave por código de cantón). Sirve para lo que no tiene un
      servicio en vivo que consultar —las sedes de la CCSS, el censo del INEC— y se regenera
@@ -249,7 +280,10 @@
           .then(function (r) { return r.json(); })
           .then(function (j) { if (j.error) throw new Error(j.error); return j.filas || []; });
       } else {
-        p = (f.servicio.tipo === 'archivo' ? leerArchivo : f.servicio.tipo === 'wfs' ? leerWfs : leerArcgis)(f, ficha);
+        p = (f.servicio.tipo === 'archivo' ? leerArchivo
+          : f.servicio.tipo === 'wfs' ? leerWfs
+            : f.servicio.tipo === 'overpass' ? leerOverpass
+              : leerArcgis)(f, ficha);
       }
       return p.then(function (r) {
         return Array.isArray(r) ? armar(f, r) : armar(f, r.filas || [], r.resumen);

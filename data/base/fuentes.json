@@ -1093,6 +1093,58 @@
      "der": true
     }
    ]
+  },
+  {
+   "id": "osm-actividades-economicas",
+   "titulo": "Actividades económicas registradas en OpenStreetMap",
+   "tema": "Actividad económica",
+   "institucion": "OpenStreetMap (Overpass API)",
+   "fuenteTexto": "OpenStreetMap, vía Overpass API — comercios, oficinas, talleres y servicios (misma capa del atlas PlanoExactoCR)",
+   "dae": [
+    "DAE-010.1",
+    "DAE-010.2"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "overpass",
+    "selectores": "node[\"shop\"];way[\"shop\"];node[\"office\"];way[\"office\"];node[\"craft\"];way[\"craft\"];node[\"amenity\"~\"^(restaurant|cafe|bar|fast_food|pub|bank|fuel|pharmacy|marketplace|money_transfer|car_wash|casino)$\"];way[\"amenity\"~\"^(restaurant|cafe|bar|fast_food|pub|bank|fuel|pharmacy|marketplace|money_transfer|car_wash|casino)$\"];node[\"tourism\"~\"^(hotel|guest_house|hostel|motel)$\"];way[\"tourism\"~\"^(hotel|guest_house|hostel|motel)$\"];",
+    "filtro": {
+     "tipo": "bbox"
+    }
+   },
+   "columnas": [
+    {
+     "k": "categoria",
+     "t": "Categoría"
+    },
+    {
+     "k": "subtipo",
+     "t": "Tipo"
+    },
+    {
+     "k": "nombre",
+     "t": "Nombre"
+    }
+   ],
+   "agrupar": {
+    "k": "categoria",
+    "suma": "cnt",
+    "t": "Comercios y servicios por categoría"
+   },
+   "resumen": [
+    {
+     "t": "Comercios y servicios identificados (OSM)",
+     "op": "conteo"
+    },
+    {
+     "t": "Categorías distintas",
+     "op": "distintos",
+     "k": "categoria"
+    }
+   ],
+   "alcance": "OpenStreetMap no es un registro oficial: no sustituye el censo de patentes municipal ni mide tamaño de empresa o empleo. Cuenta comercios (shop), oficinas y servicios profesionales (office), talleres y pequeña industria (craft), y una lista de amenities/turismo típicamente comerciales (restaurantes, bancos, gasolineras, farmacias, hospedaje, etc.). La cobertura de OSM en Costa Rica es despareja por cantón: buena donde hay mapeo comunitario activo, floja en otras zonas, así que un cantón con pocos resultados puede tener más actividad real de la que aparece. Se consulta directo desde el navegador (igual que el atlas): Overpass limita cuántas consultas concurrentes acepta por IP, y pasarla por el worker compartiría ese límite entre todas las personas del sitio."
   }
  ]
 }
