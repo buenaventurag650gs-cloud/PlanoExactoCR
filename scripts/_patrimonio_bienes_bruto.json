@@ -1,0 +1,3186 @@
+[
+ {
+  "nombre": "Antigua Carcel",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Alajuela",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Cuartel",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Alajuela",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Instituto de Alajuela y su Salón de Actos",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Alajuela",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Templo Católico Inmaculada Concepción",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Alajuela",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguos Tanques de Agua Potable",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Alajuela",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Ascensión Esquivel Ibarra",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Alajuela",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Gobernación",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Alajuela",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Hospital San Rafael (fachada sur)",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Alajuela",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Parque Central",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Alajuela",
+  "epoca": "1901-1950",
+  "clasif": "Parque"
+ },
+ {
+  "nombre": "Templo Metodista \"El Mesías\"",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Alajuela",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Aduana La Garita",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Garita",
+  "epoca": "1801-1850",
+  "clasif": "Muro"
+ },
+ {
+  "nombre": "Beneficio Finca Doka Estate",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Sabanilla",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San José",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "San Jose",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Estación del ferrocarril Nº 17 Turrúcares",
+  "provincia": "Alajuela",
+  "canton": "Alajuela",
+  "distrito": "Turrucares",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Central",
+  "provincia": "Alajuela",
+  "canton": "Atenas",
+  "distrito": "Atenas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela José Carlos Umaña",
+  "provincia": "Alajuela",
+  "canton": "Atenas",
+  "distrito": "Atenas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Palacio Municipal",
+  "provincia": "Alajuela",
+  "canton": "Atenas",
+  "distrito": "Atenas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Estación N° 19 Atenas",
+  "provincia": "Alajuela",
+  "canton": "Atenas",
+  "distrito": "Concepción",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Puente Ferroviario Río Grande",
+  "provincia": "Alajuela",
+  "canton": "Atenas",
+  "distrito": "Concepción",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Puente Río Grande",
+  "provincia": "Alajuela",
+  "canton": "Atenas",
+  "distrito": "Concepción",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Estación de tren Quebradas",
+  "provincia": "Alajuela",
+  "canton": "Atenas",
+  "distrito": "Escobal",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Estación del Ferrocarril Escobal",
+  "provincia": "Alajuela",
+  "canton": "Atenas",
+  "distrito": "Escobal",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo tramo de camino de carretas",
+  "provincia": "Alajuela",
+  "canton": "Atenas",
+  "distrito": "Jesús",
+  "epoca": "1801-1850",
+  "clasif": "Camino"
+ },
+ {
+  "nombre": "Puente de Piedra",
+  "provincia": "Alajuela",
+  "canton": "Grecia",
+  "distrito": "Puente De Piedra",
+  "epoca": "1851-1900",
+  "clasif": "Puente Natural"
+ },
+ {
+  "nombre": "Antigua Escuela de Santa Gertrudis Sur",
+  "provincia": "Alajuela",
+  "canton": "Grecia",
+  "distrito": "San Jose",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio Municipal",
+  "provincia": "Alajuela",
+  "canton": "Naranjo",
+  "distrito": "Naranjo",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de las Piedades",
+  "provincia": "Alajuela",
+  "canton": "Naranjo",
+  "distrito": "Naranjo",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Puente sobre el Río Colorado",
+  "provincia": "Alajuela",
+  "canton": "Naranjo",
+  "distrito": "Rosario",
+  "epoca": "1901-1950",
+  "clasif": "Puente"
+ },
+ {
+  "nombre": "Escuela República de Uruguay",
+  "provincia": "Alajuela",
+  "canton": "Naranjo",
+  "distrito": "San Miguel",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela de Hacienda Vieja",
+  "provincia": "Alajuela",
+  "canton": "Orotina",
+  "distrito": "Hacienda Vieja",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casona Hacienda El Coyolar",
+  "provincia": "Alajuela",
+  "canton": "Orotina",
+  "distrito": "Mastate",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Estación del Ferrocarril al Pacífico",
+  "provincia": "Alajuela",
+  "canton": "Orotina",
+  "distrito": "Orotina",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Mercado Municipal",
+  "provincia": "Alajuela",
+  "canton": "Orotina",
+  "distrito": "Orotina",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Cooperativa Tabacalera e Industrial, R.L.",
+  "provincia": "Alajuela",
+  "canton": "Palmares",
+  "distrito": "Palmares",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Mercado Municipal",
+  "provincia": "Alajuela",
+  "canton": "Palmares",
+  "distrito": "Palmares",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Parque y quiosco de Palmares",
+  "provincia": "Alajuela",
+  "canton": "Palmares",
+  "distrito": "Palmares",
+  "epoca": "1901-1950",
+  "clasif": "Parque"
+ },
+ {
+  "nombre": "Escuela Pedro Aguirre Cerda",
+  "provincia": "Alajuela",
+  "canton": "Poas",
+  "distrito": "San Pedro",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Puente Río La Vieja",
+  "provincia": "Alajuela",
+  "canton": "San Carlos",
+  "distrito": "Quesada",
+  "epoca": "1851-1900",
+  "clasif": "Puente"
+ },
+ {
+  "nombre": "Puente antiguo sobre Río Toro",
+  "provincia": "Alajuela",
+  "canton": "San Carlos",
+  "distrito": "Venecia",
+  "epoca": "1901-1950",
+  "clasif": "Puente"
+ },
+ {
+  "nombre": "Templo Católico NS de la Candelaria",
+  "provincia": "Alajuela",
+  "canton": "San Carlos",
+  "distrito": "Venecia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Mina de La Unión",
+  "provincia": "Alajuela",
+  "canton": "San Mateo",
+  "distrito": "Desmonte",
+  "epoca": "1801-1850",
+  "clasif": "Mina"
+ },
+ {
+  "nombre": "Puente Río Jesús María",
+  "provincia": "Alajuela",
+  "canton": "San Mateo",
+  "distrito": "Jesus Maria",
+  "epoca": "1801-1850",
+  "clasif": "Puente"
+ },
+ {
+  "nombre": "Puente de Piedra",
+  "provincia": "Alajuela",
+  "canton": "San Ramón",
+  "distrito": "Piedades Sur",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Palacio Municipal",
+  "provincia": "Alajuela",
+  "canton": "San Ramón",
+  "distrito": "San Ramón",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Jorge Washington",
+  "provincia": "Alajuela",
+  "canton": "San Ramón",
+  "distrito": "San Ramón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Muñoz Marenco",
+  "provincia": "Alajuela",
+  "canton": "Upala",
+  "distrito": "Upala",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Taller de las Carretas Eloy Alfaro",
+  "provincia": "Alajuela",
+  "canton": "Valverde Vega",
+  "distrito": "Sarchi Norte",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Escuela Encarnación Gamboa",
+  "provincia": "Cartago",
+  "canton": "Alvarado",
+  "distrito": "Capellades",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Escuela Alberto González Soto",
+  "provincia": "Cartago",
+  "canton": "Alvarado",
+  "distrito": "Pacayas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Cural",
+  "provincia": "Cartago",
+  "canton": "Alvarado",
+  "distrito": "Pacayas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casona Viguetas",
+  "provincia": "Cartago",
+  "canton": "Alvarado",
+  "distrito": "Pacayas",
+  "epoca": "1801-1850",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Sitio Aguacaliente",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Agua Caliente (San Francisco)",
+  "epoca": "1801-1850",
+  "clasif": "Sitio"
+ },
+ {
+  "nombre": "Puente Negro",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Corralillo",
+  "epoca": "1901-1950",
+  "clasif": "Puente"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de Guadalupe",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Corralillo",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Biblioteca Pública",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Estación del Ferrocarril al Atlántico",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Cine Teatro Apolo",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Bazar San Luis - Mercadito de Carnes",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Club Social de Cartago",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Colegio San Luis Gonzaga",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio Pirie",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Jesús Jiménez Zamora",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Instituto Nacional de Seguros",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1951-2000",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Mercado Central",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Parque Jesús Jiménez Zamora",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1901-1950",
+  "clasif": "Parque"
+ },
+ {
+  "nombre": "Templo Católico NS María Auxiliadora",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Occidental",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Botica Central",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Oriental",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Coto Monge",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Oriental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Jesús Jiménez Zamora",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Oriental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casita del Patronato Nacional de la Infancia",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Oriental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Cuartel",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Oriental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Ascensión Esquivel Ibarra",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Oriental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Pbro José Francisco de Peralta",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Oriental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "PLaza Mayor",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Oriental",
+  "epoca": "1801-1850",
+  "clasif": "Plaza"
+ },
+ {
+  "nombre": "Ruinas Templo Católico Santiago Apóstol",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Oriental",
+  "epoca": "1851-1900",
+  "clasif": "Ruinas"
+ },
+ {
+  "nombre": "Secciones de Piedra Canteada Aceras Parque Central",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Oriental",
+  "epoca": "1851-1900",
+  "clasif": "Calzada"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de los Ángeles",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Oriental",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico NS Inmaculada Concepción",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "San Nicolas",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa y Solar Garita Aragón",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Tierra Blanca",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Manuel de Jesús Jiménez",
+  "provincia": "Cartago",
+  "canton": "Cartago",
+  "distrito": "Tierra Blanca",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Ciudad del Lodo",
+  "provincia": "Cartago",
+  "canton": "El Guarco",
+  "distrito": "El Tejar",
+  "epoca": "1801-1850",
+  "clasif": "Sitio"
+ },
+ {
+  "nombre": "Silo",
+  "provincia": "Cartago",
+  "canton": "El Guarco",
+  "distrito": "El Tejar",
+  "epoca": "1901-1950",
+  "clasif": "Silo"
+ },
+ {
+  "nombre": "Casa de Refugio, Ojo de Agua",
+  "provincia": "Cartago",
+  "canton": "El Guarco",
+  "distrito": "San Isidro",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Dr. Carlos Luis Valverde Vega",
+  "provincia": "Cartago",
+  "canton": "El Guarco",
+  "distrito": "San Isidro",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Ermita Sagrado Corazón de Jesús.",
+  "provincia": "Cartago",
+  "canton": "El Guarco",
+  "distrito": "San Isidro",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Juan Ramírez",
+  "provincia": "Cartago",
+  "canton": "El Guarco",
+  "distrito": "Tobosi",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Edificio de Correos y Telégrafos",
+  "provincia": "Cartago",
+  "canton": "Jimenez",
+  "distrito": "Juan Vinas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Cecilio Lindo Morales",
+  "provincia": "Cartago",
+  "canton": "Jimenez",
+  "distrito": "Juan Vinas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Beneficio de Café",
+  "provincia": "Cartago",
+  "canton": "Jimenez",
+  "distrito": "Pejibaye",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Eduardo Peralta Jiménez",
+  "provincia": "Cartago",
+  "canton": "Jimenez",
+  "distrito": "Tucurrique",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Nicolás",
+  "provincia": "Cartago",
+  "canton": "La Unión",
+  "distrito": "San Diego",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "La Casona",
+  "provincia": "Cartago",
+  "canton": "La Unión",
+  "distrito": "San Juan",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Fuente del Padre Carazo # 2.",
+  "provincia": "Cartago",
+  "canton": "La Unión",
+  "distrito": "San Rafael",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Juanita Cantillo Méndez",
+  "provincia": "Cartago",
+  "canton": "La Unión",
+  "distrito": "Tres Ríos",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Unidad Sanitaria",
+  "provincia": "Cartago",
+  "canton": "La Unión",
+  "distrito": "Tres Ríos",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Sanatorio Carlos Durán Cartín",
+  "provincia": "Cartago",
+  "canton": "Oreamuno",
+  "distrito": "Potrero Cerrado",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Hotel Gestoria Irazú",
+  "provincia": "Cartago",
+  "canton": "Oreamuno",
+  "distrito": "Potrero Cerrado",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Capilla y Tumba de Monseñor Víctor Manuel Sanabria",
+  "provincia": "Cartago",
+  "canton": "Oreamuno",
+  "distrito": "San Rafael",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Palacio Municipal",
+  "provincia": "Cartago",
+  "canton": "Oreamuno",
+  "distrito": "San Rafael",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San José y Convento",
+  "provincia": "Cartago",
+  "canton": "Paraíso",
+  "distrito": "Orosí",
+  "epoca": "1801-1850",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Puente Ferroviario al Atlántico",
+  "provincia": "Cartago",
+  "canton": "Paraíso",
+  "distrito": "Paraíso",
+  "epoca": "1851-1900",
+  "clasif": "Puente Ferroviario"
+ },
+ {
+  "nombre": "TC NS Purísima Concepción del Rescate de Ujarrás",
+  "provincia": "Cartago",
+  "canton": "Paraíso",
+  "distrito": "Paraíso",
+  "epoca": "1851-1900",
+  "clasif": "Ruinas"
+ },
+ {
+  "nombre": "Puente Ferroviario Río Birrí",
+  "provincia": "Cartago",
+  "canton": "Paraíso",
+  "distrito": "Santiago",
+  "epoca": "1851-1900",
+  "clasif": "Puente Ferroviario"
+ },
+ {
+  "nombre": "Sitio Arqueológico Guardiria",
+  "provincia": "Cartago",
+  "canton": "Turrialba",
+  "distrito": "Pavones",
+  "epoca": "-",
+  "clasif": "Sitio Arqueológico"
+ },
+ {
+  "nombre": "Escuela de Santa Cruz",
+  "provincia": "Cartago",
+  "canton": "Turrialba",
+  "distrito": "Santa Cruz",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico La Pastora",
+  "provincia": "Cartago",
+  "canton": "Turrialba",
+  "distrito": "Santa Cruz",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San José de Aquiares",
+  "provincia": "Cartago",
+  "canton": "Turrialba",
+  "distrito": "Santa Rosa",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Monumento Nacional Guayabo",
+  "provincia": "Cartago",
+  "canton": "Turrialba",
+  "distrito": "Santa Teresita",
+  "epoca": "-",
+  "clasif": "Sitio arqueológico"
+ },
+ {
+  "nombre": "Antigua Casona Centro Universitario del Atlántico",
+  "provincia": "Cartago",
+  "canton": "Turrialba",
+  "distrito": "Turrialba",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Estación del Ferrocarril al Atlántico",
+  "provincia": "Cartago",
+  "canton": "Turrialba",
+  "distrito": "Turrialba",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Genaro Bonilla",
+  "provincia": "Cartago",
+  "canton": "Turrialba",
+  "distrito": "Turrialba",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Parque Rafael Ángel Quesada Casal",
+  "provincia": "Cartago",
+  "canton": "Turrialba",
+  "distrito": "Turrialba",
+  "epoca": "1901-1950",
+  "clasif": "Parque"
+ },
+ {
+  "nombre": "Escuela Central Delia Oviedo de Acuña",
+  "provincia": "Guanacaste",
+  "canton": "Abangares",
+  "distrito": "Juntas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Ecomuseo de las Minas de Abangares",
+  "provincia": "Guanacaste",
+  "canton": "Abangares",
+  "distrito": "Sierra",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Escuela Rafael Yglesias Castro",
+  "provincia": "Guanacaste",
+  "canton": "Bagaces",
+  "distrito": "Bagaces",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Casona Hacienda San Luis",
+  "provincia": "Guanacaste",
+  "canton": "Canas",
+  "distrito": "Canas",
+  "epoca": "1951-2000",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Luis Léipold Herberth",
+  "provincia": "Guanacaste",
+  "canton": "Canas",
+  "distrito": "Canas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Monumento Nacional El Farallón",
+  "provincia": "Guanacaste",
+  "canton": "Canas",
+  "distrito": "Canas",
+  "epoca": "500-1000",
+  "clasif": "Sitio Arqueológico"
+ },
+ {
+  "nombre": "Casa de la Cultura",
+  "provincia": "Guanacaste",
+  "canton": "Carrillo",
+  "distrito": "Filadelfia",
+  "epoca": "1801-1850",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Conjunto Casona Hacienda El Viejo",
+  "provincia": "Guanacaste",
+  "canton": "Carrillo",
+  "distrito": "Filadelfia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Granja Dávila",
+  "provincia": "Guanacaste",
+  "canton": "Carrillo",
+  "distrito": "Sardinal",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casona Hacienda Las Ánimas.",
+  "provincia": "Guanacaste",
+  "canton": "La Cruz",
+  "distrito": "Garita",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casona Hacienda El Jobo",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Canas Dulces",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Baltodano Agüero",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1801-1850",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Baltodano Briceño",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa de la Cultura",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Francisco Mayorga Rivas",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Zúñiga Clachar",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casona Hacienda Santa Rosa",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Cuartel",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Ascención Esquivel Ibarra",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Gobernación",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1801-1850",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Puente Real",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1901-1950",
+  "clasif": "Puente"
+ },
+ {
+  "nombre": "Quiosco del Parque Mario Cañas Ruiz",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico El Señor de La Agonía (Ermita)",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Vivienda Esperanza Castrillo Rovira",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Liberia",
+  "epoca": "1801-1850",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Puente, Guardia",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Nacascolo",
+  "epoca": "1901-1950",
+  "clasif": "Puente"
+ },
+ {
+  "nombre": "Antiguo TC NS de las Mercedes (Ermita), Guardia",
+  "provincia": "Guanacaste",
+  "canton": "Liberia",
+  "distrito": "Nacascolo",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Blas",
+  "provincia": "Guanacaste",
+  "canton": "Nicoya",
+  "distrito": "Nicoya",
+  "epoca": "1801-1850",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Andrés Briceño Acevedo",
+  "provincia": "Guanacaste",
+  "canton": "Nicoya",
+  "distrito": "Quebrada Honda",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Andrés",
+  "provincia": "Guanacaste",
+  "canton": "Nicoya",
+  "distrito": "Quebrada Honda",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Puerto de Ballena",
+  "provincia": "Guanacaste",
+  "canton": "Santa Cruz",
+  "distrito": "Bolson",
+  "epoca": "1851-1900",
+  "clasif": "Puerto"
+ },
+ {
+  "nombre": "Escuela de Bolsón",
+  "provincia": "Guanacaste",
+  "canton": "Santa Cruz",
+  "distrito": "Bolson",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Torre TC Santo Cristo de Esquipulas",
+  "provincia": "Guanacaste",
+  "canton": "Santa Cruz",
+  "distrito": "Santa Cruz",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Santa Rosa",
+  "provincia": "Guanacaste",
+  "canton": "Santa Cruz",
+  "distrito": "Tamarindo",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico La Sagrada Familia",
+  "provincia": "Guanacaste",
+  "canton": "Santa Cruz",
+  "distrito": "Veintisiete De Abril",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Escuela José María Calderón Mayorga",
+  "provincia": "Guanacaste",
+  "canton": "Tilarán",
+  "distrito": "Tilarán",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Bartolomé",
+  "provincia": "Heredia",
+  "canton": "Barva",
+  "distrito": "Barva",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Tapia de adobe",
+  "provincia": "Heredia",
+  "canton": "Barva",
+  "distrito": "San Roque",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa de Adobes",
+  "provincia": "Heredia",
+  "canton": "Barva",
+  "distrito": "Santa Lucia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo  Edificio Escuela Manuel del Pilar",
+  "provincia": "Heredia",
+  "canton": "Belén",
+  "distrito": "Asunción",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Edificio Municipal",
+  "provincia": "Heredia",
+  "canton": "Belén",
+  "distrito": "San Antonio",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Estación del Ferrocarril Nº 05 San Antonio",
+  "provincia": "Heredia",
+  "canton": "Belén",
+  "distrito": "San Antonio",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Puente Río Quebrada Seca",
+  "provincia": "Heredia",
+  "canton": "Belén",
+  "distrito": "San Antonio",
+  "epoca": "1851-1900",
+  "clasif": "Puente"
+ },
+ {
+  "nombre": "Escuela Estados Unidos de América",
+  "provincia": "Heredia",
+  "canton": "Flores",
+  "distrito": "San Joaquín",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Joaquín",
+  "provincia": "Heredia",
+  "canton": "Flores",
+  "distrito": "San Joaquín",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Escuela Moya",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Fortín",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1801-1850",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Alfredo González Flores",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Jenaro Leitón",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Comandancia",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificaciones Finca Cafetalera Miramontes",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio de Gobernación, Correos y Telégrafos",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Cleto González Víquez",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Joaquín Lizano Gutiérrez",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela República Argentina",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Estación del Ferrocarril",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Inmueble Calle 2ª, Avenida 1ª",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Liceo de Heredia",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Mercado Municipal",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Pileta, Kiosco y Monumentos del Parque Central",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1851-1900",
+  "clasif": "Parque"
+ },
+ {
+  "nombre": "Restaurante El Chaparral",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico NS Inmaculada Concepción",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Heredia",
+  "epoca": "1751-1800",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa de Bahareque, Beneficio La Perla, S.A.",
+  "provincia": "Heredia",
+  "canton": "Heredia",
+  "distrito": "Mercedes",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Escuela José Martí",
+  "provincia": "Heredia",
+  "canton": "San Isidro",
+  "distrito": "San Isidro",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Templo Católico San Pablo Apóstol",
+  "provincia": "Heredia",
+  "canton": "San Pablo",
+  "distrito": "San Pablo",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Planta Hidroeléctrica La Joya",
+  "provincia": "Heredia",
+  "canton": "San Rafael",
+  "distrito": "San Josecito",
+  "epoca": "1901-1950",
+  "clasif": "Planta Hidroléctrica"
+ },
+ {
+  "nombre": "Templo Católico San Rafael Arcángel",
+  "provincia": "Heredia",
+  "canton": "San Rafael",
+  "distrito": "San Rafael",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de El Carmen",
+  "provincia": "Heredia",
+  "canton": "Santo Domingo",
+  "distrito": "San Miguel",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Vivienda de Ladrillo",
+  "provincia": "Heredia",
+  "canton": "Santo Domingo",
+  "distrito": "San Vicente",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Área Rectora de Salud de Santo Domingo de Heredia",
+  "provincia": "Heredia",
+  "canton": "Santo Domingo",
+  "distrito": "Santo Domingo",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Cementerio",
+  "provincia": "Heredia",
+  "canton": "Santo Domingo",
+  "distrito": "Santo Domingo",
+  "epoca": "1801-1850",
+  "clasif": "Cementerio"
+ },
+ {
+  "nombre": "Edificio Histórico Esc. Félix Arcadio Montero M",
+  "provincia": "Heredia",
+  "canton": "Santo Domingo",
+  "distrito": "Santo Domingo",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Santo Domingo de Guzmán",
+  "provincia": "Heredia",
+  "canton": "Santo Domingo",
+  "distrito": "Santo Domingo",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Cristóbal Colón",
+  "provincia": "Heredia",
+  "canton": "Santo Domingo",
+  "distrito": "Tures",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Tramo Línea férrea Cabañas y Toro Amarillo",
+  "provincia": "Limón",
+  "canton": "Guácimo",
+  "distrito": "Guácimo",
+  "epoca": "1901-1950",
+  "clasif": "-"
+ },
+ {
+  "nombre": "Puente ferroviario sobre el río Guacimito.",
+  "provincia": "Limón",
+  "canton": "Guácimo",
+  "distrito": "Guácimo",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Puente ferroviario sobre el río Guácimo.",
+  "provincia": "Limón",
+  "canton": "Guácimo",
+  "distrito": "Guácimo",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Capitanía de Puerto",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Línea Férrea entre Limón y Toro Amarillo",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Línea de ferrocarríl"
+ },
+ {
+  "nombre": "Antiguos Edificios United Fruit Company",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa de la Cultura",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Episcopal",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Misionera Iglesia Bautista",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio de Correos y Telégrafos",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio Ingianna Rosito.",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio Patronato Nacional de la Infancia",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Tomás Guardia Gutiérrez",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Estadio Big Boy",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1851-1900",
+  "clasif": "Plaza"
+ },
+ {
+  "nombre": "Hotel Cariari",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Isla Quiribrí (Uvita)",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "-",
+  "clasif": "Isla"
+ },
+ {
+  "nombre": "Mercado Municipal",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Palacio Municipal",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1951-2000",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Parque Balvanero Vargas Molina",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1851-1900",
+  "clasif": "Parque"
+ },
+ {
+  "nombre": "Pasaje Cristal",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Pensión Costa Rica",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Tajamar",
+  "provincia": "Limón",
+  "canton": "Limón",
+  "distrito": "Limón",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Estación de Ferrocarril",
+  "provincia": "Limón",
+  "canton": "Pococi",
+  "distrito": "Guápiles",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa de Huéspedes El Diamante",
+  "provincia": "Limón",
+  "canton": "Pococi",
+  "distrito": "Guápiles",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Justo Antonio Facio de la Guardia",
+  "provincia": "Limón",
+  "canton": "Siquirres",
+  "distrito": "Siquirres",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Zona Americana",
+  "provincia": "Puntarenas",
+  "canton": "Aguirre",
+  "distrito": "Quepos",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Estación del Ferrocarril N° 44, Caldera",
+  "provincia": "Puntarenas",
+  "canton": "Esparza",
+  "distrito": "Espiritu Santo",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Túnel de Miraflores",
+  "provincia": "Puntarenas",
+  "canton": "Esparza",
+  "distrito": "Espiritu Santo",
+  "epoca": "1901-1950",
+  "clasif": "Tunel"
+ },
+ {
+  "nombre": "Capilla Funeraria y las esculturas en piedra",
+  "provincia": "Puntarenas",
+  "canton": "Esparza",
+  "distrito": "Espiritu Santo",
+  "epoca": "1851-1900",
+  "clasif": "Cementerio"
+ },
+ {
+  "nombre": "Casa de la Cultura",
+  "provincia": "Puntarenas",
+  "canton": "Esparza",
+  "distrito": "Espiritu Santo",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Arturo Torres Martínez",
+  "provincia": "Puntarenas",
+  "canton": "Esparza",
+  "distrito": "Espiritu Santo",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Parque Central",
+  "provincia": "Puntarenas",
+  "canton": "Esparza",
+  "distrito": "Espiritu Santo",
+  "epoca": "1851-1900",
+  "clasif": "Parque"
+ },
+ {
+  "nombre": "Túnel de Cambalache",
+  "provincia": "Puntarenas",
+  "canton": "Esparza",
+  "distrito": "San Juan Grande",
+  "epoca": "1901-1950",
+  "clasif": "Tunel"
+ },
+ {
+  "nombre": "Antiguo Club Centro y Gerencia Administrativa CBCR",
+  "provincia": "Puntarenas",
+  "canton": "Golfito",
+  "distrito": "Golfito",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San José",
+  "provincia": "Puntarenas",
+  "canton": "Golfito",
+  "distrito": "Golfito",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo católico San José, Cedral",
+  "provincia": "Puntarenas",
+  "canton": "Montes De Oro",
+  "distrito": "Unión",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casona Hacienda Bahía",
+  "provincia": "Puntarenas",
+  "canton": "Osa",
+  "distrito": "Bahía Ballena",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Sagrado Corazon de Jesus",
+  "provincia": "Puntarenas",
+  "canton": "Osa",
+  "distrito": "Palmar",
+  "epoca": "1951-2000",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Isla del Coco",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Isla Del Coco",
+  "epoca": "1751-1800",
+  "clasif": "Isla"
+ },
+ {
+  "nombre": "Ermita de San José",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Lepanto",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Aduana",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Puntarenas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Capitanía de Puerto",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Puntarenas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Escuela Barrio El Carmen",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Puntarenas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Cuartel",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Puntarenas",
+  "epoca": "1801-1850",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Matadero Municipal",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Puntarenas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Presidio - Isla San Lucas",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Puntarenas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Fait",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Puntarenas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Isla San Lucas",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Puntarenas",
+  "epoca": "500-1000",
+  "clasif": "Isla"
+ },
+ {
+  "nombre": "Mercado Municipal",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Puntarenas",
+  "epoca": "1951-2000",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Parque Mora y Cañas",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Puntarenas",
+  "epoca": "1901-1950",
+  "clasif": "Parque"
+ },
+ {
+  "nombre": "Templo Católico Sagrado Corazón de Jesús",
+  "provincia": "Puntarenas",
+  "canton": "Puntarenas",
+  "distrito": "Puntarenas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de Guadalupe",
+  "provincia": "San José",
+  "canton": "Acosta",
+  "distrito": "Guaitil",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "La Piedra de Aserrí",
+  "provincia": "San José",
+  "canton": "Aserrí",
+  "distrito": "Aserrí",
+  "epoca": "-",
+  "clasif": "Piedra"
+ },
+ {
+  "nombre": "Palacio Municipal",
+  "provincia": "San José",
+  "canton": "Aserrí",
+  "distrito": "Aserrí",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Luis de Tolosa",
+  "provincia": "San José",
+  "canton": "Aserrí",
+  "distrito": "Aserrí",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Hermanos Abarca Herrera",
+  "provincia": "San José",
+  "canton": "Aserrí",
+  "distrito": "San Gabriel",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa José Basileo Acuña Zeledón",
+  "provincia": "San José",
+  "canton": "Curridabat",
+  "distrito": "Curridabat",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa anexa a la Casa Joaquín García Monge",
+  "provincia": "San José",
+  "canton": "Desamparados",
+  "distrito": "Desamparados",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Joaquín García Monge",
+  "provincia": "San José",
+  "canton": "Desamparados",
+  "distrito": "Desamparados",
+  "epoca": "1801-1850",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de los Desamparados",
+  "provincia": "San José",
+  "canton": "Desamparados",
+  "distrito": "Desamparados",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casona de Salitral",
+  "provincia": "San José",
+  "canton": "Desamparados",
+  "distrito": "Gravilias",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Centro Educativo La Joya",
+  "provincia": "San José",
+  "canton": "Desamparados",
+  "distrito": "Rosario",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Ermita El Rosario",
+  "provincia": "San José",
+  "canton": "Desamparados",
+  "distrito": "Rosario",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Delgado Carvajal",
+  "provincia": "San José",
+  "canton": "Desamparados",
+  "distrito": "San Antonio",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Cristóbal Norte",
+  "provincia": "San José",
+  "canton": "Desamparados",
+  "distrito": "San Cristobal",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Camino de las Vueltas",
+  "provincia": "San José",
+  "canton": "Dota",
+  "distrito": "Copey",
+  "epoca": "1851-1900",
+  "clasif": "Camino"
+ },
+ {
+  "nombre": "Escuela República de Bolivia",
+  "provincia": "San José",
+  "canton": "Dota",
+  "distrito": "Santa Maria",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa López Montoya",
+  "provincia": "San José",
+  "canton": "Escazú",
+  "distrito": "Escazú",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Antonio de Padua",
+  "provincia": "San José",
+  "canton": "Escazú",
+  "distrito": "San Antonio",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Calle Real",
+  "provincia": "San José",
+  "canton": "Escazú",
+  "distrito": "San Rafael",
+  "epoca": "1901-1950",
+  "clasif": "Camino"
+ },
+ {
+  "nombre": "Escuela Dr. Ferraz",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "Calle Blancos",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Capilla Hospicio Dr.Carlos María Ulloa",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "Guadalupe",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Centro de Adaptación Social",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "Guadalupe",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Edificio Escuela de Enseñanza Especial",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "Guadalupe",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa de la Cultura del Este",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "Guadalupe",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa José Joaquín Jiménez Núñez",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "Guadalupe",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Ricardo Jiménez Núñez",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "Guadalupe",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Pilar Jiménez",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "Guadalupe",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Bautista",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "Guadalupe",
+  "epoca": "1951-2000",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casona de Viguetas",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "Mata de Plátano",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de El Carmen",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "Mata de Plátano",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Francisco",
+  "provincia": "San José",
+  "canton": "Goicoechea",
+  "distrito": "San Francisco",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Franklin D. Roosevelt",
+  "provincia": "San José",
+  "canton": "Montes de Oca",
+  "distrito": "San Pedro",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Fito’s Bar",
+  "provincia": "San José",
+  "canton": "Montes de Oca",
+  "distrito": "San Pedro",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Fuente Universidad de Costa Rica",
+  "provincia": "San José",
+  "canton": "Montes de Oca",
+  "distrito": "San Pedro",
+  "epoca": "1851-1900",
+  "clasif": "Fuente"
+ },
+ {
+  "nombre": "La Puerta del Sol.",
+  "provincia": "San José",
+  "canton": "Montes de Oca",
+  "distrito": "San Pedro",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Palacio Municipal",
+  "provincia": "San José",
+  "canton": "Montes de Oca",
+  "distrito": "San Pedro",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Restaurante La Mazorca",
+  "provincia": "San José",
+  "canton": "Montes de Oca",
+  "distrito": "San Pedro",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de Fátima",
+  "provincia": "San José",
+  "canton": "Montes de Oca",
+  "distrito": "San Pedro",
+  "epoca": "1951-2000",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa de Enseñanza de Villa Pacacua",
+  "provincia": "San José",
+  "canton": "Mora",
+  "distrito": "Colon",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Ermita de El Rodeo",
+  "provincia": "San José",
+  "canton": "Mora",
+  "distrito": "Colon",
+  "epoca": "1951-2000",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Mercado de Mora",
+  "provincia": "San José",
+  "canton": "Mora",
+  "distrito": "Colon",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Teatro La Palestra",
+  "provincia": "San José",
+  "canton": "Mora",
+  "distrito": "Colon",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Ermita de Balsilla",
+  "provincia": "San José",
+  "canton": "Mora",
+  "distrito": "Picagres",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Ermita de Llano Grande",
+  "provincia": "San José",
+  "canton": "Mora",
+  "distrito": "Picagres",
+  "epoca": "1951-2000",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Ermita de Picagres",
+  "provincia": "San José",
+  "canton": "Mora",
+  "distrito": "Picagres",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de los Ángeles",
+  "provincia": "San José",
+  "canton": "Mora",
+  "distrito": "Piedras Negras",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Ermita de Corralar",
+  "provincia": "San José",
+  "canton": "Mora",
+  "distrito": "Tabarcia",
+  "epoca": "1951-2000",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Lisímaco Chavarría",
+  "provincia": "San José",
+  "canton": "Mora",
+  "distrito": "Tabarcia",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Escuela de San Jerónimo",
+  "provincia": "San José",
+  "canton": "Moravia",
+  "distrito": "San Jerónimo",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Camino de Carrillo",
+  "provincia": "San José",
+  "canton": "Moravia",
+  "distrito": "San Jerónimo",
+  "epoca": "1851-1900",
+  "clasif": "Camino"
+ },
+ {
+  "nombre": "Antigua Casa Isaac Felipe Azofeifa",
+  "provincia": "San José",
+  "canton": "Moravia",
+  "distrito": "San Vicente",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Cecilio Umaña",
+  "provincia": "San José",
+  "canton": "Moravia",
+  "distrito": "San Vicente",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Porfirio Brenes Castro",
+  "provincia": "San José",
+  "canton": "Moravia",
+  "distrito": "San Vicente",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Palacio Municipal",
+  "provincia": "San José",
+  "canton": "Moravia",
+  "distrito": "San Vicente",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Quiosco del Parque Central",
+  "provincia": "San José",
+  "canton": "Moravia",
+  "distrito": "San Vicente",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Barrantes Elizondo",
+  "provincia": "San José",
+  "canton": "Pérez Zeledón",
+  "distrito": "San Isidro Del General",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela de Pedregoso",
+  "provincia": "San José",
+  "canton": "Pérez Zeledón",
+  "distrito": "San Isidro Del General",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Isidro Labrador.",
+  "provincia": "San José",
+  "canton": "Puriscal",
+  "distrito": "Barbacoas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Pedro Apóstol.",
+  "provincia": "San José",
+  "canton": "Puriscal",
+  "distrito": "Candelarita",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Templo Católico Santiago Apóstol.",
+  "provincia": "San José",
+  "canton": "Puriscal",
+  "distrito": "Santiago",
+  "epoca": "1901-1950",
+  "clasif": "Ruinas"
+ },
+ {
+  "nombre": "Palacio Municipal",
+  "provincia": "San José",
+  "canton": "Puriscal",
+  "distrito": "Santiago",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Aduana Principal",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Alianza Cultural Franco Costarricense",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Casa Brenes Méndez",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Casa Calderón Guardia",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Casa González Feo",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Casa Jiménez de la Guardia",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Fabrica Nacional de Licores",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Banco Baruch Carvajal Tristán",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Colegio Nuestra Señora de Sión",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Hospital Calderón Guardia",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguos Tanques de Agua",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Apartamentos Interamericanos",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Apartamentos Jiménez",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Asamblea Legislativa",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Balaustrada, Escalinata, Muro de Piedra",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Balaustrada, Escalinata, Muro"
+ },
+ {
+  "nombre": "Bar Key Largo",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Amarilla",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Anderson Sáenz",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Calvo Peña",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Coto Cubero",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Huete Quirós",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Knöhr Hoffmann",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa que habitó José Joaquín Tinoco Granados",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Rosada",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Saborío González",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Castillo Azul",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Centro Costarricense de Producción Cinematográfica",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio Macaya",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio Maroy",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio Metálico",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio Steinvorth",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "El Castillo del Moro",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Estación del Ferrocarril al Atlántico",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Hospicio de Huérfanos",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Kinder Maternal Montesoriano",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Las Acacias",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Librería Lehmann.",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Oficinas de APSE",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Parque Nacional",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Parque"
+ },
+ {
+  "nombre": "Paseo o Avenida de las Damas",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Paseo"
+ },
+ {
+  "nombre": "Puente sobre Río Torres entre Amón y Tournón",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Puente"
+ },
+ {
+  "nombre": "Teatro Variedades",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de El Carmen",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Santa Teresita del Niño Jesús",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo de la Música",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Carmen",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Escuela de Derecho",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Escuela Vitalia Madrigal",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Banco Anglo Costarricense",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Felipe González Flores",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Matute Gómez",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa San Pancracio",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Colegio Superior de Señoritas",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio Knöhr",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela República de Chile",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Gobernación",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Gran Hotel Costa Rica",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Las Arcadas",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Liceo de Costa Rica",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Museo Nacional de Costa Rica",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Teatro Nacional",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de la Soledad",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora La Dolorosa",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Cayetano",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San José (Catedral Metropolitana)",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Catedral",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Estación del Ferrocarril al Pacífico",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Soda Palace",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Teatro Raventós",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Capilla Antiguo Hospital Psiquiátrico Chapuí",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Cementerio General",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1851-1900",
+  "clasif": "Cementerio"
+ },
+ {
+  "nombre": "Edificio La Alhambra",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Mauro Fernández",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Hospital San Juan de Dios",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Instituto Nacional de Seguros “Sucursal La Merced”",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Ministerio de Salud Oficinas Centrales",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Parque Central",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1901-1950",
+  "clasif": "Parque"
+ },
+ {
+  "nombre": "Templo Católico Nuestra Señora de las Mercedes",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Hospital",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela Rafael Francisco Osejo",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Mata Redonda",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Museo de Arte Costarricense",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Mata Redonda",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Parque Metropolitano La Sabana",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Mata Redonda",
+  "epoca": "1901-1950",
+  "clasif": "Parque"
+ },
+ {
+  "nombre": "Antigua Penitenciaría Central",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Merced",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antiguo Edificio Luis Ollé",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Merced",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Botica Solera",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Merced",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Costa Rica Expeditions",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Merced",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio de Correos",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Merced",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Edificio Herdocia",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Merced",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "El Siglo Nuevo",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Merced",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela República de Argentina",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Merced",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Mercado Central",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Merced",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Ermita San Pedro, Rincón Grande",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Pavas",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casona Finca La Caja",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Uruca",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Puente sobre Río Torres",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Uruca",
+  "epoca": "1901-1950",
+  "clasif": "Puente"
+ },
+ {
+  "nombre": "Liceo José María Castro Madriz",
+  "provincia": "San José",
+  "canton": "San José",
+  "distrito": "Zapote",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa General Jorge Volio Jiménez",
+  "provincia": "San José",
+  "canton": "Santa Ana",
+  "distrito": "Santa Ana",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Casa Quitirrisí",
+  "provincia": "San José",
+  "canton": "Santa Ana",
+  "distrito": "Santa Ana",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico Santa Ana",
+  "provincia": "San José",
+  "canton": "Santa Ana",
+  "distrito": "Santa Ana",
+  "epoca": "1851-1900",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Trapiche y casa de adobes, antigua Finca Lornessa",
+  "provincia": "San José",
+  "canton": "Santa Ana",
+  "distrito": "Uruca",
+  "epoca": "1751-1800",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Antigua Unidad Sanitaria de San Marcos de Tarrazú",
+  "provincia": "San José",
+  "canton": "Tarrazú",
+  "distrito": "San Marcos",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Escuela León Cortes Castro",
+  "provincia": "San José",
+  "canton": "Tarrazú",
+  "distrito": "San Marcos",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Juan Bautista.",
+  "provincia": "San José",
+  "canton": "Tibas",
+  "distrito": "San Juan",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Municipalidad",
+  "provincia": "San José",
+  "canton": "Vásquez de Coronado",
+  "distrito": "San Isidro",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ },
+ {
+  "nombre": "Templo Católico San Isidro Labrador",
+  "provincia": "San José",
+  "canton": "Vásquez de Coronado",
+  "distrito": "San Isidro",
+  "epoca": "1901-1950",
+  "clasif": "Construcción"
+ }
+]

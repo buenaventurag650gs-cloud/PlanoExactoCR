@@ -1294,6 +1294,35 @@
     }
    ],
    "alcance": "Son los 6 delitos que clasifican las estadísticas policiales del OIJ: homicidio, asalto, robo, hurto, robo de vehículo y tacha de vehículo. Son casos/denuncias registradas en 2025 (el último año completo), no condenas ni personas: un mismo hecho puede dar más de un caso, y hay subregistro —lo que no se denuncia no aparece—. No incluye otros delitos (drogas, violencia intrafamiliar, estafas, delitos informáticos) que el OIJ clasifica aparte. Es el cantón donde ocurrió el hecho, no necesariamente donde vive la víctima o la persona imputada. No sustituye un análisis de los factores de riesgo del espacio público, que sigue siendo trabajo de campo."
+  },
+  {
+   "id": "patrimonio-bienes-culturales",
+   "titulo": "Bienes declarados Patrimonio Histórico-Arquitectónico",
+   "tema": "Patrimonio cultural",
+   "institucion": "Dirección de Patrimonio Cultural, Ministerio de Cultura y Juventud",
+   "fuenteTexto": "Ministerio de Cultura y Juventud — Bienes Inmuebles Patrimonio Histórico-Arquitectónico (Ley 7555)",
+   "dae": [
+    "DAE-002.2"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-patrimonio-bienes"
+   },
+   "columnas": [
+    {
+     "k": "t",
+     "t": "Clasificación"
+    },
+    {
+     "k": "n",
+     "t": "Cantidad",
+     "der": true
+    }
+   ],
+   "alcance": "Inmuebles, sitios y conjuntos con declaratoria vigente de Patrimonio Histórico-Arquitectónico (Ley 7555 y su reglamento), según el buscador público de la Dirección de Patrimonio Cultural (consultado en diciembre de 2026: 398 bienes declarados en todo el país, en 64 de los 84 cantones). No es lo mismo que el registro de sitios arqueológicos precolombinos del Museo Nacional (fila de arriba, otra ley y otra institución): ese protege restos prehispánicos; este protege construcciones y espacios de valor histórico más reciente, sin importar su edad exacta. Un cantón sin bienes en esta lista no necesariamente carece de patrimonio construido de valor: puede que nunca se haya tramitado la declaratoria, que es un trámite formal y no automático. El registro también tiene inmuebles inventariados pero sin declarar, que no se cuentan aquí."
   }
  ]
 }
