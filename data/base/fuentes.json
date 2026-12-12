@@ -229,19 +229,89 @@
    ],
    "forma": "tabla",
    "acceso": "proxy",
-   "estado": "pendiente",
+   "estado": "ok",
    "servicio": {
     "tipo": "wfs",
     "url": "https://mapas.csv.go.cr/Geoservicios/wfs",
-    "capa": "cosevi:cosevi_historico_2021_2025",
+    "capas": [
+     "COSEVI_OBSERVATORIO:cosevi_historico_2021",
+     "COSEVI_OBSERVATORIO:cosevi_historico_2022",
+     "COSEVI_OBSERVATORIO:cosevi_historico_2023",
+     "COSEVI_OBSERVATORIO:cosevi_historico_2024",
+     "COSEVI_OBSERVATORIO:cosevi_historico_2025"
+    ],
     "filtro": {
-     "tipo": "pendiente",
-     "forma": "clave",
-     "campos": []
+     "tipo": "campos",
+     "forma": "cod",
+     "campos": [
+      "codigocanton"
+     ]
     }
    },
-   "columnas": [],
-   "alcance": "El servicio no admite consultas desde el navegador (no manda cabeceras CORS), por eso pasa por el worker. Falta confirmar con qué campo identifica el cantón."
+   "columnas": [
+    {
+     "k": "ano",
+     "t": "Año",
+     "der": true
+    },
+    {
+     "k": "nombredistrito",
+     "t": "Distrito"
+    },
+    {
+     "k": "tipoaccidente",
+     "t": "Tipo de accidente"
+    },
+    {
+     "k": "muerto_sum",
+     "t": "Fallecidos",
+     "der": true
+    },
+    {
+     "k": "grave_sum",
+     "t": "Lesión grave",
+     "der": true
+    },
+    {
+     "k": "leve_sum",
+     "t": "Lesión leve",
+     "der": true
+    }
+   ],
+   "orden": {
+    "k": "ano",
+    "dir": "desc"
+   },
+   "agrupar": {
+    "k": "ano",
+    "suma": "muerto_sum",
+    "t": "Fallecidos por año"
+   },
+   "resumen": [
+    {
+     "t": "Accidentes registrados (2021–2025)",
+     "op": "conteo"
+    },
+    {
+     "t": "Personas fallecidas",
+     "op": "suma",
+     "k": "muerto_sum",
+     "dec": 0
+    },
+    {
+     "t": "Personas con lesión grave",
+     "op": "suma",
+     "k": "grave_sum",
+     "dec": 0
+    },
+    {
+     "t": "Personas con lesión leve",
+     "op": "suma",
+     "k": "leve_sum",
+     "dec": 0
+    }
+   ],
+   "alcance": "Registros de boleta de tránsito de COSEVI 2021-2025, filtrados por el código de cantón donde ocurrió el accidente (campo codigocanton del propio registro, no una capa geográfica aparte). El servicio no admite consultas desde el navegador (no manda cabeceras CORS), por eso pasa por el worker de cada app. Cada año vive en una capa separada del geoservicio; esta fuente consulta las cinco y las junta. \"Fallecidos/lesión grave/leve\" son personas, no accidentes: un mismo accidente puede sumar varias."
   },
   {
    "id": "ccss-sedes-salud",
