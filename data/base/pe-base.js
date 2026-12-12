@@ -129,6 +129,16 @@
     });
   }
 
+  /* Fuente "archivo": datos ya repartidos por cantón en un archivo propio de la base
+     (d-<nombre>.json, con una clave por código de cantón). Sirve para lo que no tiene un
+     servicio en vivo que consultar —las sedes de la CCSS, el censo del INEC— y se regenera
+     con un script del repositorio. */
+  function leerArchivo(f, ficha) {
+    return archivo(f.servicio.archivo).then(function (d) {
+      return (d.por_canton && d.por_canton[ficha.cod]) || [];
+    });
+  }
+
   // ---- armado de la respuesta ----
 
   function num(v) { var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : null; }
@@ -148,6 +158,9 @@
       if (r.op === 'distintos') {
         var s = {}; filas.forEach(function (x) { if (x[r.k]) s[String(x[r.k]).trim()] = 1; });
         return { t: r.t, v: Object.keys(s).length };
+      }
+      if (r.op === 'contar') {
+        return { t: r.t, v: filas.filter(function (x) { return x[r.k] === r.v; }).length };
       }
       if (r.op === 'suma') {
         var tot = filas.reduce(function (a, x) { return a + (num(x[r.k]) || 0); }, 0);
@@ -193,7 +206,7 @@
           .then(function (r) { return r.json(); })
           .then(function (j) { if (j.error) throw new Error(j.error); return j.filas || []; });
       } else {
-        p = (f.servicio.tipo === 'wfs' ? leerWfs : leerArcgis)(f, ficha);
+        p = (f.servicio.tipo === 'archivo' ? leerArchivo : f.servicio.tipo === 'wfs' ? leerWfs : leerArcgis)(f, ficha);
       }
       return p.then(function (filas) { return armar(f, filas); });
     }).then(function (res) { cacheConsulta[ck] = res; return res; })
