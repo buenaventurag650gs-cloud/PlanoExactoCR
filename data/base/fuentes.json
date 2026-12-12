@@ -1231,6 +1231,40 @@
     }
    ],
    "alcance": "Área de cada franja de la Zona Marítimo Terrestre (zona pública, los primeros 50 m desde la pleamar ordinaria; zona restringida, los siguientes 150 m) YA RECORTADA al límite del cantón —no es el área nacional de la franja, es la porción real dentro de este cantón—. Un cantón sin esta fuente no tiene costa, o su costa no alcanza a generar un área medible. La ZMT pública no es concesionable; la restringida sí, bajo plan regulador costero. No sustituye el plano de mojones del IGN ni una certificación de la Municipalidad o el ICT."
+  },
+  {
+   "id": "sinalevi-busqueda",
+   "titulo": "Normativa específica del cantón (SINALEVI)",
+   "tema": "Normativa y jurisprudencia administrativa",
+   "institucion": "Procuraduría General de la República",
+   "fuenteTexto": "SINALEVI — Sistema Nacional de Legislación Vigente, búsqueda por nombre del cantón",
+   "dae": [
+    "DAE-012"
+   ],
+   "forma": "enlace",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "enlace",
+    "nombreCorto": "SINALEVI",
+    "url": "https://sinalevi.go.cr/BusquedaSimple/Resultados",
+    "parametros": {
+     "pagina": "1",
+     "radioBtnGroup": "1",
+     "opcionSelected": "1",
+     "textBuscar": "{canton}",
+     "textAnnio": "",
+     "selectedBuscarEn": "F",
+     "TipoNorma_input": "",
+     "TipoNorma": "",
+     "TipoPronunciamiento_input": "",
+     "TipoPronunciamiento": "",
+     "ClaseAsunto_input": "",
+     "ClaseAsunto": "",
+     "cantidadResultados": "-1"
+    }
+   },
+   "alcance": "No es una tabla ni un número: es un enlace a una búsqueda de texto libre por el nombre del cantón, ya armada, en el buscador oficial de SINALEVI (leyes, decretos, reglamentos municipales, acuerdos municipales, avisos del Registro y, cuando los indexa, dictámenes y pronunciamientos de la PGR). Hay que abrirla y revisar los resultados a mano: puede traer de más (otro lugar con el mismo nombre, una mención de paso) o de menos (una norma que no usa el nombre exacto del cantón). Para cantones con nombre homónimo a una provincia, distrito o lugar común (San José, Alajuela, Pococí, etc.) conviene revisar bien cada resultado."
   }
  ]
 }
