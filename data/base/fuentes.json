@@ -1145,6 +1145,92 @@
     }
    ],
    "alcance": "OpenStreetMap no es un registro oficial: no sustituye el censo de patentes municipal ni mide tamaño de empresa o empleo. Cuenta comercios (shop), oficinas y servicios profesionales (office), talleres y pequeña industria (craft), y una lista de amenities/turismo típicamente comerciales (restaurantes, bancos, gasolineras, farmacias, hospedaje, etc.). La cobertura de OSM en Costa Rica es despareja por cantón: buena donde hay mapeo comunitario activo, floja en otras zonas, así que un cantón con pocos resultados puede tener más actividad real de la que aparece. Se consulta directo desde el navegador (igual que el atlas): Overpass limita cuántas consultas concurrentes acepta por IP, y pasarla por el worker compartiría ese límite entre todas las personas del sitio."
+  },
+  {
+   "id": "sinac-areas-protegidas",
+   "titulo": "Áreas silvestres protegidas (declaratorias SINAC)",
+   "tema": "Declaratorias y áreas protegidas",
+   "institucion": "SINAC",
+   "fuenteTexto": "SINAC (SNIT) — Áreas Silvestres Protegidas, geoservicio WFS oficial",
+   "dae": [
+    "DAE-012.4"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "wfs",
+    "url": "https://geos1pne.sirefor.go.cr/wfs",
+    "capa": "areas_silvestres_protegidas",
+    "filtro": {
+     "tipo": "bbox"
+    }
+   },
+   "columnas": [
+    {
+     "k": "nombre_asp",
+     "t": "Nombre"
+    },
+    {
+     "k": "cat_manejo",
+     "t": "Categoría de manejo"
+    },
+    {
+     "k": "estatus",
+     "t": "Estatus"
+    },
+    {
+     "k": "area_km2",
+     "t": "Área total (km²)",
+     "dec": 2,
+     "der": true
+    },
+    {
+     "k": "n_creacion",
+     "t": "Decreto de creación"
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Áreas protegidas que tocan el cantón",
+     "op": "conteo"
+    },
+    {
+     "t": "Categorías de manejo distintas",
+     "op": "distintos",
+     "k": "cat_manejo"
+    }
+   ],
+   "alcance": "El servicio no tiene campo de cantón, así que se consulta por el recuadro del cantón (como los territorios indígenas): puede traer de más, un área protegida vecina que solo toca el recuadro sin tocar el cantón real. El área en km² es la de toda el área protegida (que puede abarcar varios cantones), no la porción dentro de este cantón. No incluye la Zona Marítimo Terrestre, que es una franja costera aparte (ver la fuente de la ZMT)."
+  },
+  {
+   "id": "zmt-cantones",
+   "titulo": "Zona Marítimo Terrestre (Ley 6043) dentro del cantón",
+   "tema": "Declaratorias y áreas protegidas",
+   "institucion": "IGN / ICT — Ley 6043",
+   "fuenteTexto": "Zona Marítimo Terrestre, capa del atlas PlanoExactoCR, recortada al cantón",
+   "dae": [
+    "DAE-012.4"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-zmt"
+   },
+   "columnas": [
+    {
+     "k": "t",
+     "t": "Franja"
+    },
+    {
+     "k": "area_km2",
+     "t": "Área dentro del cantón (km²)",
+     "der": true
+    }
+   ],
+   "alcance": "Área de cada franja de la Zona Marítimo Terrestre (zona pública, los primeros 50 m desde la pleamar ordinaria; zona restringida, los siguientes 150 m) YA RECORTADA al límite del cantón —no es el área nacional de la franja, es la porción real dentro de este cantón—. Un cantón sin esta fuente no tiene costa, o su costa no alcanza a generar un área medible. La ZMT pública no es concesionable; la restringida sí, bajo plan regulador costero. No sustituye el plano de mojones del IGN ni una certificación de la Municipalidad o el ICT."
   }
  ]
 }

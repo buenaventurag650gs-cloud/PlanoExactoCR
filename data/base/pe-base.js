@@ -148,14 +148,24 @@
   }
 
   function leerWfs(f, ficha) {
-    var s = f.servicio, v = valorFiltro(s.filtro.forma, ficha);
-    var filtro = '<Filter>' + s.filtro.campos.map(function (c) {
-      return '<PropertyIsEqualTo><ValueReference>' + c + '</ValueReference><Literal>' + v + '</Literal></PropertyIsEqualTo>';
-    }).join('') + '</Filter>';
-    if (s.filtro.campos.length > 1) filtro = '<Filter><Or>' + filtro.slice(8, -9) + '</Or></Filter>';
-    var url = s.url + '?service=WFS&version=2.0.0&request=GetFeature'
-      + '&typeName=' + encodeURIComponent(s.capa) + '&outputFormat=geojson'
-      + '&filter=' + encodeURIComponent(filtro);
+    var s = f.servicio, url = s.url + '?service=WFS&version=2.0.0&request=GetFeature'
+      + '&typeName=' + encodeURIComponent(s.capa) + '&outputFormat=geojson';
+    if (s.filtro && s.filtro.tipo === 'bbox') {
+      /* Capas sin campo de cantón (áreas silvestres protegidas, por ejemplo): se pide por el
+         recuadro del cantón, igual que el modo bbox de leerArcgis. GeoServer acepta el
+         parámetro simplificado bbox=minx,miny,maxx,maxy,EPSG:4326 en vez de un <Filter> XML.
+         Trae de más —lo que toca el recuadro sin estar en el cantón—, y eso se advierte en
+         el alcance de la fuente. */
+      if (!ficha.bbox) throw new Error('el cantón no tiene recuadro en la base');
+      url += '&bbox=' + ficha.bbox.join(',') + ',EPSG:4326';
+    } else {
+      var v = valorFiltro(s.filtro.forma, ficha);
+      var filtro = '<Filter>' + s.filtro.campos.map(function (c) {
+        return '<PropertyIsEqualTo><ValueReference>' + c + '</ValueReference><Literal>' + v + '</Literal></PropertyIsEqualTo>';
+      }).join('') + '</Filter>';
+      if (s.filtro.campos.length > 1) filtro = '<Filter><Or>' + filtro.slice(8, -9) + '</Or></Filter>';
+      url += '&filter=' + encodeURIComponent(filtro);
+    }
     return conTope(url).then(function (r) { return r.json(); }).then(function (j) {
       if (j.exceptions) throw new Error('error del servicio');
       return (j.features || []).map(function (x) { return x.properties; });
