@@ -794,12 +794,57 @@
    ],
    "forma": "tabla",
    "acceso": "directo",
-   "estado": "pendiente",
+   "estado": "ok",
    "servicio": {
     "tipo": "arcgis",
-    "url": "https://services1.arcgis.com/aWQmxJWy7lM2Qqmo/arcgis/rest/services/CE_Publicos_CR/FeatureServer/0/query"
+    "url": "https://services1.arcgis.com/aWQmxJWy7lM2Qqmo/arcgis/rest/services/CE_Publicos_CR/FeatureServer/0/query",
+    "filtro": {
+     "tipo": "campos",
+     "forma": "mayusculas",
+     "campos": [
+      "CANTON"
+     ]
+    }
    },
-   "alcance": "Capa que el atlas ya consulta por recuadro del cantón. Falta confirmar con qué campo filtra por cantón para poder pedirla como tabla; mientras tanto el mapa del atlas sí la muestra."
+   "alcance": "Centros educativos públicos del MEP con su circuito y distrito. No incluye centros privados ni matrícula, capacidad o estado de la infraestructura: eso se pide a la Dirección Regional o al Departamento de Análisis Estadístico del MEP.",
+   "columnas": [
+    {
+     "k": "CENTRO_EDU",
+     "t": "Centro educativo"
+    },
+    {
+     "k": "DISTRITO",
+     "t": "Distrito"
+    },
+    {
+     "k": "TIPO_INSTI",
+     "t": "Tipo"
+    },
+    {
+     "k": "CIRCUITO",
+     "t": "Circuito"
+    },
+    {
+     "k": "ESTADO",
+     "t": "Estado"
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Centros educativos",
+     "op": "conteo"
+    },
+    {
+     "t": "Circuitos",
+     "op": "distintos",
+     "k": "CIRCUITO"
+    },
+    {
+     "t": "Distritos con centro",
+     "op": "distintos",
+     "k": "DISTRITO"
+    }
+   ]
   },
   {
    "id": "ont-zonas-homogeneas",
@@ -813,12 +858,59 @@
    ],
    "forma": "tabla",
    "acceso": "directo",
-   "estado": "pendiente",
+   "estado": "ok",
    "servicio": {
     "tipo": "arcgis",
-    "url": "https://sig.hacienda.go.cr/server/rest/services/Zonas_Homogeneas_ONT/MapServer/0/query"
+    "url": "https://sig.hacienda.go.cr/server/rest/services/Zonas_Homogeneas_ONT/MapServer/0/query",
+    "filtro": {
+     "tipo": "campos",
+     "forma": "codTexto",
+     "campos": [
+      "COD_CANT"
+     ]
+    }
    },
-   "alcance": "Polígonos con el valor por metro cuadrado de cada zona homogénea. El atlas la recorta por recuadro del cantón; falta confirmar el campo de cantón para pedirla como tabla."
+   "alcance": "Plataforma de Valores de Terrenos por Zonas Homogéneas del ONT: el valor por metro cuadrado que usa Hacienda para el impuesto de bienes inmuebles, no el precio de mercado. Las zonas se clasifican en urbanas (U), rurales (R) y mixtas (RU, UU). La plataforma se actualiza por cantón y en fechas distintas, así que conviene anotar la vigencia de la del cantón.",
+   "columnas": [
+    {
+     "k": "COD_ZONAH",
+     "t": "Zona"
+    },
+    {
+     "k": "NOMBRE_ZONAH",
+     "t": "Nombre de la zona homogénea"
+    },
+    {
+     "k": "CATEGORIZADA",
+     "t": "Tipo"
+    },
+    {
+     "k": "TIPO_DE_USO",
+     "t": "Uso"
+    },
+    {
+     "k": "VALOR",
+     "t": "Valor (₡/m²)",
+     "dec": 0,
+     "der": true
+    }
+   ],
+   "orden": {
+    "k": "VALOR",
+    "dir": "desc"
+   },
+   "resumen": [
+    {
+     "t": "Zonas homogéneas",
+     "op": "conteo"
+    },
+    {
+     "t": "Valor máximo (₡/m²)",
+     "op": "max",
+     "k": "VALOR",
+     "dec": 0
+    }
+   ]
   },
   {
    "id": "ice-territorios-indigenas",
@@ -831,12 +923,41 @@
    ],
    "forma": "tabla",
    "acceso": "directo",
-   "estado": "pendiente",
+   "estado": "ok",
    "servicio": {
     "tipo": "arcgis",
-    "url": "https://geoportal.ice.go.cr/servertele/rest/services/Premisas_Modelo_K/MapServer/188/query"
+    "url": "https://geoportal.ice.go.cr/servertele/rest/services/Premisas_Modelo_K/MapServer/188/query",
+    "filtro": {
+     "tipo": "bbox"
+    }
    },
-   "alcance": "Capa nacional de 24 polígonos. No trae campo de cantón: el atlas la trae completa y la recorta contra el límite cantonal. Para la tabla hay que precalcular por cantón, como se hizo con las sedes de salud."
+   "alcance": "Los 24 territorios indígenas establecidos por decreto. La capa no trae campo de cantón, así que se piden los que cruzan el recuadro del cantón: pueden aparecer territorios vecinos que no están dentro. Hay que confirmar cuáles quedan realmente dentro en el mapa 4.8 del atlas antes de afirmarlo en el informe.",
+   "columnas": [
+    {
+     "k": "NOMBRE",
+     "t": "Territorio"
+    },
+    {
+     "k": "PUEBLO",
+     "t": "Pueblo"
+    },
+    {
+     "k": "AREA_OFI",
+     "t": "Área oficial (ha)",
+     "dec": 0,
+     "der": true
+    },
+    {
+     "k": "DECR_CREAC",
+     "t": "Decreto de creación"
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Territorios que tocan el recuadro del cantón",
+     "op": "conteo"
+    }
+   ]
   },
   {
    "id": "mncr-sitios-arqueologicos",
@@ -849,8 +970,23 @@
    ],
    "forma": "tabla",
    "acceso": "directo",
-   "estado": "pendiente",
-   "alcance": "El registro completo está en el atlas, detrás de su control de acceso, porque las coordenadas exactas de sitios no resguardados no se publican (riesgo de huaqueo). Al informe va el conteo por cantón y el mapa del atlas; la certificación con el detalle se pide al Museo Nacional."
+   "estado": "ok",
+   "alcance": "Cantidad de sitios del Registro Nacional de Sitios Arqueológicos que caen dentro del cantón, contados sobre el archivo que el Museo Nacional envió al atlas en noviembre de 2026 (5 178 sitios en el país; 48 quedaron fuera de todo límite cantonal por imprecisión de coordenadas). Las ubicaciones no se publican, por riesgo de huaqueo en sitios no resguardados: el detalle y la certificación se piden al Museo Nacional, y el mapa 4.3 del atlas los muestra con su control de acceso.",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-arqueologia-mncr"
+   },
+   "columnas": [
+    {
+     "k": "t",
+     "t": "Registro"
+    },
+    {
+     "k": "n",
+     "t": "Cantidad",
+     "der": true
+    }
+   ]
   }
  ]
 }

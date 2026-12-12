@@ -9,7 +9,13 @@
    "clave": "SAN JOSE",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.18,
+    9.9,
+    -84.047,
+    9.972
+   ]
   },
   {
    "cod": "102",
@@ -17,7 +23,13 @@
    "clave": "ESCAZU",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.186,
+    9.859,
+    -84.121,
+    9.972
+   ]
   },
   {
    "cod": "103",
@@ -25,7 +37,13 @@
    "clave": "DESAMPARADOS",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.11,
+    9.714,
+    -83.949,
+    9.908
+   ]
   },
   {
    "cod": "104",
@@ -33,7 +51,13 @@
    "clave": "PURISCAL",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.491,
+    9.556,
+    -84.253,
+    9.911
+   ]
   },
   {
    "cod": "105",
@@ -41,7 +65,13 @@
    "clave": "TARRAZU",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.158,
+    9.447,
+    -83.972,
+    9.718
+   ]
   },
   {
    "cod": "106",
@@ -49,7 +79,13 @@
    "clave": "ASERRI",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.225,
+    9.618,
+    -84.06,
+    9.876
+   ]
   },
   {
    "cod": "107",
@@ -57,7 +93,13 @@
    "clave": "MORA",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.414,
+    9.809,
+    -84.146,
+    9.936
+   ]
   },
   {
    "cod": "108",
@@ -65,7 +107,13 @@
    "clave": "GOICOECHEA",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.079,
+    9.94,
+    -83.887,
+    9.974
+   ]
   },
   {
    "cod": "109",
@@ -73,7 +121,13 @@
    "clave": "SANTA ANA",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.244,
+    9.863,
+    -84.147,
+    9.973
+   ]
   },
   {
    "cod": "110",
@@ -81,7 +135,13 @@
    "clave": "ALAJUELITA",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.146,
+    9.848,
+    -84.084,
+    9.93
+   ]
   },
   {
    "cod": "111",
@@ -89,7 +149,13 @@
    "clave": "VAZQUEZ DE CORONADO",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.034,
+    9.964,
+    -83.859,
+    10.191
+   ]
   },
   {
    "cod": "112",
@@ -97,7 +163,13 @@
    "clave": "ACOSTA",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.342,
+    9.623,
+    -84.132,
+    9.861
+   ]
   },
   {
    "cod": "113",
@@ -105,7 +177,13 @@
    "clave": "TIBAS",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.107,
+    9.942,
+    -84.055,
+    9.973
+   ]
   },
   {
    "cod": "114",
@@ -113,7 +191,13 @@
    "clave": "MORAVIA",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.066,
+    9.953,
+    -83.975,
+    10.067
+   ]
   },
   {
    "cod": "115",
@@ -121,7 +205,13 @@
    "clave": "MONTES DE OCA",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.066,
+    9.922,
+    -83.957,
+    9.958
+   ]
   },
   {
    "cod": "116",
@@ -129,7 +219,13 @@
    "clave": "TURRUBARES",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.593,
+    9.57,
+    -84.403,
+    9.926
+   ]
   },
   {
    "cod": "117",
@@ -137,7 +233,13 @@
    "clave": "DOTA",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.989,
+    9.431,
+    -83.758,
+    9.739
+   ]
   },
   {
    "cod": "118",
@@ -145,7 +247,13 @@
    "clave": "CURRIDABAT",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.052,
+    9.894,
+    -84.005,
+    9.939
+   ]
   },
   {
    "cod": "119",
@@ -153,7 +261,13 @@
    "clave": "PEREZ ZELEDON",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.003,
+    9.075,
+    -83.429,
+    9.598
+   ]
   },
   {
    "cod": "120",
@@ -161,7 +275,13 @@
    "clave": "LEON CORTES CASTRO",
    "prov": "San José",
    "provCod": "1",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.153,
+    9.637,
+    -83.971,
+    9.751
+   ]
   },
   {
    "cod": "201",
@@ -169,7 +289,13 @@
    "clave": "ALAJUELA",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.368,
+    9.914,
+    -84.161,
+    10.414
+   ]
   },
   {
    "cod": "202",
@@ -177,7 +303,13 @@
    "clave": "SAN RAMON",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.794,
+    9.98,
+    -84.415,
+    10.457
+   ]
   },
   {
    "cod": "203",
@@ -185,7 +317,13 @@
    "clave": "GRECIA",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.362,
+    9.994,
+    -84.23,
+    10.189
+   ]
   },
   {
    "cod": "204",
@@ -193,7 +331,13 @@
    "clave": "SAN MATEO",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.668,
+    9.906,
+    -84.452,
+    10.015
+   ]
   },
   {
    "cod": "205",
@@ -201,7 +345,13 @@
    "clave": "ATENAS",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.469,
+    9.921,
+    -84.341,
+    10.039
+   ]
   },
   {
    "cod": "206",
@@ -209,7 +359,13 @@
    "clave": "NARANJO",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.444,
+    10.018,
+    -84.334,
+    10.193
+   ]
   },
   {
    "cod": "207",
@@ -217,7 +373,13 @@
    "clave": "PALMARES",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.47,
+    10.007,
+    -84.405,
+    10.086
+   ]
   },
   {
    "cod": "208",
@@ -225,7 +387,13 @@
    "clave": "POAS",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.299,
+    10.015,
+    -84.196,
+    10.198
+   ]
   },
   {
    "cod": "209",
@@ -233,7 +401,13 @@
    "clave": "OROTINA",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.69,
+    9.84,
+    -84.462,
+    9.946
+   ]
   },
   {
    "cod": "210",
@@ -241,7 +415,13 @@
    "clave": "SAN CARLOS",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.862,
+    10.247,
+    -84.161,
+    10.996
+   ]
   },
   {
    "cod": "211",
@@ -249,7 +429,13 @@
    "clave": "ZARCERO",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.517,
+    10.167,
+    -84.315,
+    10.271
+   ]
   },
   {
    "cod": "212",
@@ -257,7 +443,13 @@
    "clave": "SARCHI",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.362,
+    10.048,
+    -84.226,
+    10.276
+   ]
   },
   {
    "cod": "213",
@@ -265,7 +457,13 @@
    "clave": "UPALA",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.448,
+    10.671,
+    -84.881,
+    11.066
+   ]
   },
   {
    "cod": "214",
@@ -273,7 +471,13 @@
    "clave": "LOS CHILES",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.898,
+    10.629,
+    -84.451,
+    11.084
+   ]
   },
   {
    "cod": "215",
@@ -281,7 +485,13 @@
    "clave": "GUATUSO",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.012,
+    10.556,
+    -84.647,
+    10.851
+   ]
   },
   {
    "cod": "216",
@@ -289,7 +499,13 @@
    "clave": "RIO CUARTO",
    "prov": "Alajuela",
    "provCod": "2",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.266,
+    10.242,
+    -84.161,
+    10.577
+   ]
   },
   {
    "cod": "301",
@@ -297,7 +513,13 @@
    "clave": "CARTAGO",
    "prov": "Cartago",
    "provCod": "3",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.088,
+    9.604,
+    -83.765,
+    9.971
+   ]
   },
   {
    "cod": "302",
@@ -305,7 +527,13 @@
    "clave": "PARAISO",
    "prov": "Cartago",
    "provCod": "3",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.895,
+    9.551,
+    -83.629,
+    9.908
+   ]
   },
   {
    "cod": "303",
@@ -313,7 +541,13 @@
    "clave": "LA UNION",
    "prov": "Cartago",
    "provCod": "3",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.042,
+    9.876,
+    -83.948,
+    9.951
+   ]
   },
   {
    "cod": "304",
@@ -321,7 +555,13 @@
    "clave": "JIMENEZ",
    "prov": "Cartago",
    "provCod": "3",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.786,
+    9.69,
+    -83.599,
+    9.949
+   ]
   },
   {
    "cod": "305",
@@ -329,7 +569,13 @@
    "clave": "TURRIALBA",
    "prov": "Cartago",
    "provCod": "3",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.819,
+    9.484,
+    -83.312,
+    10.084
+   ]
   },
   {
    "cod": "306",
@@ -337,7 +583,13 @@
    "clave": "ALVARADO",
    "prov": "Cartago",
    "provCod": "3",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.843,
+    9.871,
+    -83.76,
+    10.016
+   ]
   },
   {
    "cod": "307",
@@ -345,7 +597,13 @@
    "clave": "OREAMUNO",
    "prov": "Cartago",
    "provCod": "3",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.947,
+    9.848,
+    -83.8,
+    10.148
+   ]
   },
   {
    "cod": "308",
@@ -353,7 +611,13 @@
    "clave": "EL GUARCO",
    "prov": "Cartago",
    "provCod": "3",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.03,
+    9.611,
+    -83.79,
+    9.853
+   ]
   },
   {
    "cod": "401",
@@ -361,7 +625,13 @@
    "clave": "HEREDIA",
    "prov": "Heredia",
    "provCod": "4",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.165,
+    9.96,
+    -83.913,
+    10.299
+   ]
   },
   {
    "cod": "402",
@@ -369,7 +639,13 @@
    "clave": "BARVA",
    "prov": "Heredia",
    "provCod": "4",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.146,
+    10.01,
+    -84.086,
+    10.137
+   ]
   },
   {
    "cod": "403",
@@ -377,7 +653,13 @@
    "clave": "SANTO DOMINGO",
    "prov": "Heredia",
    "provCod": "4",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.114,
+    9.961,
+    -84.023,
+    10.014
+   ]
   },
   {
    "cod": "404",
@@ -385,7 +667,13 @@
    "clave": "SANTA BARBARA",
    "prov": "Heredia",
    "provCod": "4",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.174,
+    10.006,
+    -84.122,
+    10.158
+   ]
   },
   {
    "cod": "405",
@@ -393,7 +681,13 @@
    "clave": "SAN RAFAEL",
    "prov": "Heredia",
    "provCod": "4",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.119,
+    9.998,
+    -84.044,
+    10.121
+   ]
   },
   {
    "cod": "406",
@@ -401,7 +695,13 @@
    "clave": "SAN ISIDRO",
    "prov": "Heredia",
    "provCod": "4",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.076,
+    9.996,
+    -84.01,
+    10.064
+   ]
   },
   {
    "cod": "407",
@@ -409,7 +709,13 @@
    "clave": "BELEN",
    "prov": "Heredia",
    "provCod": "4",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.2,
+    9.966,
+    -84.154,
+    10.005
+   ]
   },
   {
    "cod": "408",
@@ -417,7 +723,13 @@
    "clave": "FLORES",
    "prov": "Heredia",
    "provCod": "4",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.174,
+    9.99,
+    -84.134,
+    10.021
+   ]
   },
   {
    "cod": "409",
@@ -425,7 +737,13 @@
    "clave": "SAN PABLO",
    "prov": "Heredia",
    "provCod": "4",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.114,
+    9.971,
+    -84.075,
+    10.013
+   ]
   },
   {
    "cod": "410",
@@ -433,7 +751,13 @@
    "clave": "SARAPIQUI",
    "prov": "Heredia",
    "provCod": "4",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.161,
+    10.183,
+    -83.71,
+    10.792
+   ]
   },
   {
    "cod": "501",
@@ -441,7 +765,13 @@
    "clave": "LIBERIA",
    "prov": "Guanacaste",
    "provCod": "5",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.699,
+    10.419,
+    -85.292,
+    10.965
+   ]
   },
   {
    "cod": "502",
@@ -449,7 +779,13 @@
    "clave": "NICOYA",
    "prov": "Guanacaste",
    "provCod": "5",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.697,
+    9.861,
+    -85.189,
+    10.347
+   ]
   },
   {
    "cod": "503",
@@ -457,7 +793,13 @@
    "clave": "SANTA CRUZ",
    "prov": "Guanacaste",
    "provCod": "5",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.875,
+    9.983,
+    -85.406,
+    10.488
+   ]
   },
   {
    "cod": "504",
@@ -465,7 +807,13 @@
    "clave": "BAGACES",
    "prov": "Guanacaste",
    "provCod": "5",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.434,
+    10.248,
+    -85.062,
+    10.776
+   ]
   },
   {
    "cod": "505",
@@ -473,7 +821,13 @@
    "clave": "CARRILLO",
    "prov": "Guanacaste",
    "provCod": "5",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.812,
+    10.327,
+    -85.369,
+    10.637
+   ]
   },
   {
    "cod": "506",
@@ -481,7 +835,13 @@
    "clave": "CANAS",
    "prov": "Guanacaste",
    "provCod": "5",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.248,
+    10.192,
+    -84.95,
+    10.709
+   ]
   },
   {
    "cod": "507",
@@ -489,7 +849,13 @@
    "clave": "ABANGARES",
    "prov": "Guanacaste",
    "provCod": "5",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.225,
+    10.111,
+    -84.828,
+    10.389
+   ]
   },
   {
    "cod": "508",
@@ -497,7 +863,13 @@
    "clave": "TILARAN",
    "prov": "Guanacaste",
    "provCod": "5",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.047,
+    10.321,
+    -84.766,
+    10.652
+   ]
   },
   {
    "cod": "509",
@@ -505,7 +877,13 @@
    "clave": "NANDAYURE",
    "prov": "Guanacaste",
    "provCod": "5",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.458,
+    9.728,
+    -85.15,
+    10.077
+   ]
   },
   {
    "cod": "510",
@@ -513,7 +891,13 @@
    "clave": "LA CRUZ",
    "prov": "Guanacaste",
    "provCod": "5",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.95,
+    10.795,
+    -85.229,
+    11.22
+   ]
   },
   {
    "cod": "511",
@@ -521,7 +905,13 @@
    "clave": "HOJANCHA",
    "prov": "Guanacaste",
    "provCod": "5",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -85.496,
+    9.849,
+    -85.323,
+    10.101
+   ]
   },
   {
    "cod": "601",
@@ -529,7 +919,13 @@
    "clave": "PUNTARENAS",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -87.094,
+    5.499,
+    -84.661,
+    10.28
+   ]
   },
   {
    "cod": "602",
@@ -537,7 +933,13 @@
    "clave": "ESPARZA",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.741,
+    9.864,
+    -84.553,
+    10.128
+   ]
   },
   {
    "cod": "603",
@@ -545,7 +947,13 @@
    "clave": "BUENOS AIRES",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.564,
+    8.775,
+    -82.968,
+    9.383
+   ]
   },
   {
    "cod": "604",
@@ -553,7 +961,13 @@
    "clave": "MONTES DE ORO",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.812,
+    10.009,
+    -84.656,
+    10.284
+   ]
   },
   {
    "cod": "605",
@@ -561,7 +975,13 @@
    "clave": "OSA",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.869,
+    8.504,
+    -83.163,
+    9.281
+   ]
   },
   {
    "cod": "606",
@@ -569,7 +989,13 @@
    "clave": "QUEPOS",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.253,
+    9.255,
+    -83.84,
+    9.572
+   ]
   },
   {
    "cod": "607",
@@ -577,7 +1003,13 @@
    "clave": "GOLFITO",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.333,
+    8.04,
+    -82.886,
+    8.815
+   ]
   },
   {
    "cod": "608",
@@ -585,7 +1017,13 @@
    "clave": "COTO BRUS",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.107,
+    8.691,
+    -82.712,
+    9.096
+   ]
   },
   {
    "cod": "609",
@@ -593,7 +1031,13 @@
    "clave": "PARRITA",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.555,
+    9.447,
+    -84.13,
+    9.65
+   ]
   },
   {
    "cod": "610",
@@ -601,7 +1045,13 @@
    "clave": "CORREDORES",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.057,
+    8.342,
+    -82.822,
+    8.734
+   ]
   },
   {
    "cod": "611",
@@ -609,7 +1059,13 @@
    "clave": "GARABITO",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.702,
+    9.537,
+    -84.529,
+    9.879
+   ]
   },
   {
    "cod": "612",
@@ -617,7 +1073,13 @@
    "clave": "MONTEVERDE",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -84.873,
+    10.244,
+    -84.77,
+    10.337
+   ]
   },
   {
    "cod": "613",
@@ -625,7 +1087,13 @@
    "clave": "PUERTO JIMENEZ",
    "prov": "Puntarenas",
    "provCod": "6",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.652,
+    8.375,
+    -83.272,
+    8.693
+   ]
   },
   {
    "cod": "701",
@@ -633,7 +1101,13 @@
    "clave": "LIMON",
    "prov": "Limón",
    "provCod": "7",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.515,
+    9.484,
+    -82.87,
+    10.068
+   ]
   },
   {
    "cod": "702",
@@ -641,7 +1115,13 @@
    "clave": "POCOCI",
    "prov": "Limón",
    "provCod": "7",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.947,
+    10.064,
+    -83.416,
+    10.942
+   ]
   },
   {
    "cod": "703",
@@ -649,7 +1129,13 @@
    "clave": "SIQUIRRES",
    "prov": "Limón",
    "provCod": "7",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.7151,
+    9.982,
+    -83.271,
+    10.316
+   ]
   },
   {
    "cod": "704",
@@ -657,7 +1143,13 @@
    "clave": "TALAMANCA",
    "prov": "Limón",
    "provCod": "7",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.489,
+    9.075,
+    -82.553,
+    9.767
+   ]
   },
   {
    "cod": "705",
@@ -665,7 +1157,13 @@
    "clave": "MATINA",
    "prov": "Limón",
    "provCod": "7",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.468,
+    9.798,
+    -83.15,
+    10.221
+   ]
   },
   {
    "cod": "706",
@@ -673,7 +1171,13 @@
    "clave": "GUACIMO",
    "prov": "Limón",
    "provCod": "7",
-   "alias": []
+   "alias": [],
+   "bbox": [
+    -83.775,
+    10.039,
+    -83.342,
+    10.404
+   ]
   }
  ]
 }

@@ -365,22 +365,6 @@
    ]
   },
   {
-   "id": "amenaza_deslizamientos",
-   "numero": "6.13",
-   "nombre": "Deslizamientos (fusionado en 1.1.12 Movimientos en masa)",
-   "bloque": "6. Diagnóstico físico-espacial",
-   "grupo": "",
-   "estado": "disponible",
-   "descripcion": "Coronas y áreas de deslizamiento sobre relieve sombreado. 2026-12-02: fusionada dentro de Movimientos en masa (geo_estabilidad), Matriz de entregables cartográficos. Se deja acá solo por compatibilidad con selecciones anteriores.",
-   "insumos": [
-    "Coronas de deslizamientos",
-    "Deslizamientos"
-   ],
-   "dae": [
-    "DAE-003.3"
-   ]
-  },
-  {
    "id": "amenaza_fallas",
    "numero": "6.14",
    "nombre": "Fallas del cuaternario",
@@ -534,22 +518,6 @@
    ]
   },
   {
-   "id": "ant_vialidad",
-   "numero": "4.4",
-   "nombre": "IFA Accesibilidad vial (fusionado en M0.0.05 Red vial)",
-   "bloque": "4. Antropoaptitud",
-   "grupo": "",
-   "estado": "disponible",
-   "descripcion": "Distancia a la red vial existente, por anillos (100 m, 300 m, 1 km). Lo ya servido por una vía está intervenido y es menos frágil. 2026-12-02: según la Matriz de entregables, se fusiona con la cartografía base (M0.0.05 Red vial) — ya traía los mismos insumos. Se deja acá solo por compatibilidad con selecciones anteriores.",
-   "insumos": [
-    "Red vial cantonal",
-    "Red vial nacional (MOPT)"
-   ],
-   "dae": [
-    "DAE-006.1"
-   ]
-  },
-  {
    "id": "base_vial",
    "numero": "6.5",
    "nombre": "Red vial",
@@ -655,7 +623,8 @@
    "dae": [
     "DAE-007.1",
     "DAE-007.3",
-    "DAE-007.5"
+    "DAE-007.5",
+    "DAE-008.2"
    ]
   },
   {
@@ -681,7 +650,8 @@
    "dae": [
     "DAE-007.1",
     "DAE-007.3",
-    "DAE-007.5"
+    "DAE-007.5",
+    "DAE-008.2"
    ]
   },
   {
@@ -703,21 +673,6 @@
     "DAE-008.2",
     "DAE-008.3",
     "DAE-008.5"
-   ]
-  },
-  {
-   "id": "serv_salud",
-   "numero": "6.19",
-   "nombre": "Sedes de salud (fusionado en M2.2.05 Servicios públicos)",
-   "bloque": "6. Diagnóstico físico-espacial",
-   "grupo": "",
-   "estado": "disponible",
-   "descripcion": "Ubicación de sedes y establecimientos de salud (CCSS). Se unificó dentro de \"Servicios públicos\" (M2.2.05 / servicios), que ya trae este mismo insumo; se deja acá solo por compatibilidad con selecciones anteriores.",
-   "insumos": [
-    "Sedes de salud"
-   ],
-   "dae": [
-    "DAE-008.2"
    ]
   },
   {

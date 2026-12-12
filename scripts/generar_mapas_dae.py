@@ -41,7 +41,6 @@ DAE = {
     'amenazas_condicionantes': ['DAE-003.3'],
     'amenaza_inundacion': ['DAE-003.3'],
     'amenaza_fallas': ['DAE-003.3'],
-    'amenaza_deslizamientos': ['DAE-003.3'],
     'geo_estabilidad': ['DAE-003.3'],
     'geo_pendientes': ['DAE-003.3'],
     'uso_urbano': ['DAE-003.4'],
@@ -51,12 +50,10 @@ DAE = {
     'base_catastro': ['DAE-005.1'],
     'circulacion_transporte': ['DAE-006'],
     'base_vial': ['DAE-006.1'],
-    'ant_vialidad': ['DAE-006.1'],
-    'servicios': ['DAE-007.1', 'DAE-007.3', 'DAE-007.5'],
+    'servicios': ['DAE-007.1', 'DAE-007.3', 'DAE-007.5', 'DAE-008.2'],
     'geo_radios_pozos': ['DAE-007.1'],
     'geo_recarga': ['DAE-007.1'],
     'geo_hidrogeologico': ['DAE-007.1'],
-    'serv_salud': ['DAE-008.2'],
     'soc_poblacion': ['DAE-008.1', 'DAE-008.2', 'DAE-008.3', 'DAE-008.5'],
     # ── Eje económico ─────────────────────────────────────────────────────────
     'eco_actividades': ['DAE-010.1', 'DAE-010.2'],
@@ -69,6 +66,9 @@ for inst in src['instituciones']:
     bloque = inst.get('t') or inst.get('nombre') or inst.get('id')
     for m in inst['mapas']:
         refs = DAE.get(m['id'])
+        # Las láminas fusionadas en otra, retiradas o de legado ya no se dibujan por su cuenta.
+        if any(w in m['nombre'] for w in ('fusionado', 'retirado', 'legado')):
+            refs = None
         if not refs:
             sin_id.append('%s %s (%s)' % (m['numero'], m['nombre'], m['id']))
             continue
