@@ -142,5 +142,13 @@
     "descripcion": "10. Aprueba remate/EV=25/04/2022 11:05",
     "fecha": "2022-04-26T15:01:52.71",
     "detectado": "2026-12-08"
+  },
+  {
+    "ref": "2026213914",
+    "exp": "26-002033-1200-CJ",
+    "nom": "Casa · Buenos Aires",
+    "descripcion": "10. Aprueba remate/*RESOLVER LIQUIDACION//PUESTA EN POSESIÓN*/EV=20/11/2026 15:13",
+    "fecha": "2026-11-25T15:09:29.277",
+    "detectado": "2026-12-12"
   }
 ]
