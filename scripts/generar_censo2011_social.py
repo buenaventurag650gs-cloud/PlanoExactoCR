@@ -93,6 +93,8 @@ for k, c in por_clave.items():
             {'t': 'Población rural (Censo 2011)', 'n': int(rur)},
             {'t': 'Porcentaje urbano (Censo 2011)', 'n': pct_urb},
         ]
+        resumen.append({'t': 'Población urbana (Censo 2011)', 'v': int(urb)})
+        resumen.append({'t': 'Población rural (Censo 2011)', 'v': int(rur)})
         resumen.append({'t': '% población urbana (Censo 2011)', 'v': pct_urb})
     if e:
         pct_ind = round(e[2], 1)
