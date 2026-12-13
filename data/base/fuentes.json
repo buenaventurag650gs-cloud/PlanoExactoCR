@@ -547,7 +547,13 @@
     }
    ],
    "resumen": [],
-   "alcance": "Son las concesiones vigentes para acueducto rural registradas por la Dirección de Agua, ubicadas por sus coordenadas dentro del cantón; algunas no traen caudal registrado y cuentan con cero. Es el caudal otorgado en papel, no el que realmente se extrae ni la capacidad del sistema."
+   "alcance": "Son las concesiones vigentes para acueducto rural registradas por la Dirección de Agua, ubicadas por sus coordenadas dentro del cantón; algunas no traen caudal registrado y cuentan con cero. Es el caudal otorgado en papel, no el que realmente se extrae ni la capacidad del sistema.",
+   "grafico": {
+    "tipo": "barras_h",
+    "eje_x": "t",
+    "eje_y": "n",
+    "titulo": "Concesiones de agua vigentes por tipo de fuente"
+   }
   },
   {
    "id": "aresep-electricidad",
@@ -702,7 +708,14 @@
      "der": true
     }
    ],
-   "alcance": "Son las Estimaciones de Población y Vivienda 2022 del INEC, no el censo completo: el Censo 2022 tuvo cobertura parcial, así que el INEC publica estimaciones basadas en el Censo 2011 más registros administrativos. La tabla trae los 82 cantones de 2022, por lo que Puerto Jiménez y Monteverde aparecen dentro de Golfito y Puntarenas. Es la misma tabla que usa el atlas para sus mapas de densidad, NBI y déficit de vivienda."
+   "alcance": "Son las Estimaciones de Población y Vivienda 2022 del INEC, no el censo completo: el Censo 2022 tuvo cobertura parcial, así que el INEC publica estimaciones basadas en el Censo 2011 más registros administrativos. La tabla trae los 82 cantones de 2022, por lo que Puerto Jiménez y Monteverde aparecen dentro de Golfito y Puntarenas. Es la misma tabla que usa el atlas para sus mapas de densidad, NBI y déficit de vivienda.",
+   "grafico": {
+    "tipo": "barras_h",
+    "eje_x": "d",
+    "eje_y": "tot",
+    "excluir_etiqueta": "Total del cantón",
+    "titulo": "Población por distrito (estimación INEC 2022)"
+   }
   },
   {
    "id": "inec-social-distrito",
@@ -766,7 +779,14 @@
      "der": true
     }
    ],
-   "alcance": "Son las Estimaciones de Población y Vivienda 2022 del INEC, no el censo completo: el Censo 2022 tuvo cobertura parcial, así que el INEC publica estimaciones basadas en el Censo 2011 más registros administrativos. La tabla trae los 82 cantones de 2022, por lo que Puerto Jiménez y Monteverde aparecen dentro de Golfito y Puntarenas. Es la misma tabla que usa el atlas para sus mapas de densidad, NBI y déficit de vivienda. El déficit cualitativo cuenta viviendas que necesitan mejora, no viviendas faltantes."
+   "alcance": "Son las Estimaciones de Población y Vivienda 2022 del INEC, no el censo completo: el Censo 2022 tuvo cobertura parcial, así que el INEC publica estimaciones basadas en el Censo 2011 más registros administrativos. La tabla trae los 82 cantones de 2022, por lo que Puerto Jiménez y Monteverde aparecen dentro de Golfito y Puntarenas. Es la misma tabla que usa el atlas para sus mapas de densidad, NBI y déficit de vivienda. El déficit cualitativo cuenta viviendas que necesitan mejora, no viviendas faltantes.",
+   "grafico": {
+    "tipo": "barras_h",
+    "eje_x": "d",
+    "eje_y": "n2",
+    "excluir_etiqueta": "Total del cantón",
+    "titulo": "% de hogares con 2 o más carencias (NBI) por distrito"
+   }
   },
   {
    "id": "inec-empleo-distrito",
@@ -821,7 +841,14 @@
      "der": true
     }
    ],
-   "alcance": "Son las Estimaciones de Población y Vivienda 2022 del INEC, no el censo completo: el Censo 2022 tuvo cobertura parcial, así que el INEC publica estimaciones basadas en el Censo 2011 más registros administrativos. La tabla trae los 82 cantones de 2022, por lo que Puerto Jiménez y Monteverde aparecen dentro de Golfito y Puntarenas. Es la misma tabla que usa el atlas para sus mapas de densidad, NBI y déficit de vivienda. Los porcentajes de ocupación son sobre la población total del distrito, no sobre la población en edad de trabajar."
+   "alcance": "Son las Estimaciones de Población y Vivienda 2022 del INEC, no el censo completo: el Censo 2022 tuvo cobertura parcial, así que el INEC publica estimaciones basadas en el Censo 2011 más registros administrativos. La tabla trae los 82 cantones de 2022, por lo que Puerto Jiménez y Monteverde aparecen dentro de Golfito y Puntarenas. Es la misma tabla que usa el atlas para sus mapas de densidad, NBI y déficit de vivienda. Los porcentajes de ocupación son sobre la población total del distrito, no sobre la población en edad de trabajar.",
+   "grafico": {
+    "tipo": "barras_h",
+    "eje_x": "d",
+    "eje_y": "de",
+    "excluir_etiqueta": "Total del cantón",
+    "titulo": "% de población desocupada por distrito"
+   }
   },
   {
    "id": "mivah-asentamientos-informales",
@@ -1327,7 +1354,13 @@
      "der": true
     }
    ],
-   "alcance": "Son los 6 delitos que clasifican las estadísticas policiales del OIJ: homicidio, asalto, robo, hurto, robo de vehículo y tacha de vehículo. Son casos/denuncias registradas en 2025 (el último año completo), no condenas ni personas: un mismo hecho puede dar más de un caso, y hay subregistro —lo que no se denuncia no aparece—. No incluye otros delitos (drogas, violencia intrafamiliar, estafas, delitos informáticos) que el OIJ clasifica aparte. Es el cantón donde ocurrió el hecho, no necesariamente donde vive la víctima o la persona imputada. No sustituye un análisis de los factores de riesgo del espacio público, que sigue siendo trabajo de campo."
+   "alcance": "Son los 6 delitos que clasifican las estadísticas policiales del OIJ: homicidio, asalto, robo, hurto, robo de vehículo y tacha de vehículo. Son casos/denuncias registradas en 2025 (el último año completo), no condenas ni personas: un mismo hecho puede dar más de un caso, y hay subregistro —lo que no se denuncia no aparece—. No incluye otros delitos (drogas, violencia intrafamiliar, estafas, delitos informáticos) que el OIJ clasifica aparte. Es el cantón donde ocurrió el hecho, no necesariamente donde vive la víctima o la persona imputada. No sustituye un análisis de los factores de riesgo del espacio público, que sigue siendo trabajo de campo.",
+   "grafico": {
+    "tipo": "barras_h",
+    "eje_x": "t",
+    "eje_y": "n",
+    "titulo": "Casos registrados por tipo de delito (OIJ, 2025)"
+   }
   },
   {
    "id": "patrimonio-bienes-culturales",
@@ -1444,7 +1477,17 @@
      "der": true
     }
    ],
-   "alcance": "Del último Censo completo de Costa Rica (2011): % de población urbana y rural, y % de población indígena autoidentificada, por cantón. No se usó el Censo 2022 porque cubrió solo ~61% de la población y el propio Gobierno lo calificó de fracaso, por lo que el INEC pasó a llamarlo \"estimaciones\" en vez de censo. La contrapartida es que este dato tiene 15 años: la zona urbana/rural y la composición étnica de un cantón pueden haber cambiado bastante desde entonces, sobre todo donde hubo crecimiento urbano rápido. Los cantones creados después de 2011 —Río Cuarto, Monteverde y Puerto Jiménez— no tienen cifra propia aquí, porque en 2011 formaban parte de otro cantón y no se puede reconstruir su dato por separado."
+   "alcance": "Del último Censo completo de Costa Rica (2011): % de población urbana y rural, y % de población indígena autoidentificada, por cantón. No se usó el Censo 2022 porque cubrió solo ~61% de la población y el propio Gobierno lo calificó de fracaso, por lo que el INEC pasó a llamarlo \"estimaciones\" en vez de censo. La contrapartida es que este dato tiene 15 años: la zona urbana/rural y la composición étnica de un cantón pueden haber cambiado bastante desde entonces, sobre todo donde hubo crecimiento urbano rápido. Los cantones creados después de 2011 —Río Cuarto, Monteverde y Puerto Jiménez— no tienen cifra propia aquí, porque en 2011 formaban parte de otro cantón y no se puede reconstruir su dato por separado.",
+   "grafico": {
+    "tipo": "barras_h",
+    "eje_x": "t",
+    "eje_y": "n",
+    "incluir_etiquetas": [
+     "Población urbana (Censo 2011)",
+     "Población rural (Censo 2011)"
+    ],
+    "titulo": "Población urbana y rural (Censo 2011)"
+   }
   },
   {
    "id": "ign-cultivos-superficie",
