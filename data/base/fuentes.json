@@ -460,7 +460,13 @@
     }
    ],
    "resumen": [],
-   "alcance": "Es población adscrita a los sectores EBAIS de la CCSS (personas asignadas a un equipo de atención), no el Censo ni las proyecciones del INEC: las cifras pueden diferir. La serie del dashboard llega a 2050, así que las cifras recientes y futuras son proyecciones de la CCSS, no conteos. Corresponde al año 2026, sumando todos los distritos del cantón. No separa hombres y mujeres."
+   "alcance": "Es población adscrita a los sectores EBAIS de la CCSS (personas asignadas a un equipo de atención), no el Censo ni las proyecciones del INEC: las cifras pueden diferir. La serie del dashboard llega a 2050, así que las cifras recientes y futuras son proyecciones de la CCSS, no conteos. Corresponde al año 2026, sumando todos los distritos del cantón. No separa hombres y mujeres.",
+   "grafico": {
+    "tipo": "barras_h",
+    "eje_x": "g",
+    "eje_y": "n",
+    "titulo": "Personas por grupo quinquenal de edad (adscripción CCSS, 2026)"
+   }
   },
   {
    "id": "aresep-acueductos-comunales",
@@ -1523,7 +1529,13 @@
     }
    ],
    "resumen": [],
-   "alcance": "Valores oficiales de terreno (solo terreno, no incluye construcción) que el ONT usa para fines tributarios, agrupados por zona homogénea y promediados aquí por cantón según la clasificación propia del ONT ('U'/'UU' urbana, 'R' rural, 'RU' zona mixta de transición urbano-rural). Es un valor administrativo de referencia fiscal, no necesariamente el precio de mercado; zonas con pocas parcelas de referencia (el campo 'Zonas homogéneas' de cada fila) pueden tener un promedio poco representativo. No se actualiza automáticamente: refleja la última revisión de zonas que el ONT tenía publicada en el geoservicio al momento de la consulta."
+   "alcance": "Valores oficiales de terreno (solo terreno, no incluye construcción) que el ONT usa para fines tributarios, agrupados por zona homogénea y promediados aquí por cantón según la clasificación propia del ONT ('U'/'UU' urbana, 'R' rural, 'RU' zona mixta de transición urbano-rural). Es un valor administrativo de referencia fiscal, no necesariamente el precio de mercado; zonas con pocas parcelas de referencia (el campo 'Zonas homogéneas' de cada fila) pueden tener un promedio poco representativo. No se actualiza automáticamente: refleja la última revisión de zonas que el ONT tenía publicada en el geoservicio al momento de la consulta.",
+   "grafico": {
+    "tipo": "barras_h",
+    "eje_x": "tipo",
+    "eje_y": "prom",
+    "titulo": "Valor promedio del suelo por tipo de zona (₡/m²)"
+   }
   }
  ]
 }
