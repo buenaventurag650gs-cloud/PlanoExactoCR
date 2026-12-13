@@ -1352,6 +1352,35 @@
     }
    ],
    "alcance": "IDH cantonal del Atlas de Desarrollo Humano Cantonal 2026 del PNUD y Sinirube, año de corte 2024 (la edición más reciente al momento de conectar esta fuente). Combina salud, educación e ingreso con registros administrativos, no con una encuesta propia. Es un promedio cantonal: no muestra las diferencias entre distritos o barrios dentro del mismo cantón, que pueden ser grandes. La tabla se transcribió a mano del informe en PDF —el PNUD no publica un geoservicio ni una API, solo planillas en una carpeta de Google Drive— así que hay que repetirlo cuando salga la próxima edición del Atlas (normalmente cada uno o dos años)."
+  },
+  {
+   "id": "vitales-inec-cantonal",
+   "titulo": "Nacimientos y defunciones registrados por cantón",
+   "tema": "Dinámica demográfica",
+   "institucion": "INEC",
+   "fuenteTexto": "INEC — Estadísticas Vitales 2025",
+   "dae": [
+    "DAE-001.5"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-vitales-inec"
+   },
+   "columnas": [
+    {
+     "k": "t",
+     "t": "Indicador"
+    },
+    {
+     "k": "n",
+     "t": "Cantidad en 2025",
+     "der": true
+    }
+   ],
+   "alcance": "Nacimientos y defunciones ocurridos y registrados en 2025 (el último año completo), por cantón de residencia de la madre (nacimientos) o de la persona fallecida (defunciones) —no el cantón donde ocurrió el parto o la muerte, que puede ser otro con el hospital de referencia—. Son conteos, no tasas: el INEC publica la tasa bruta (por 1 000 habitantes) solo a nivel país —natalidad 8,7 y mortalidad 5,9 en 2025— porque calcular una tasa por cantón necesita una población de referencia cantonal del mismo año que estos cuadros no traen. Para comparar un cantón con su provincia se incluye también el total provincial de 2025, igual como conteo y no como tasa."
   }
  ]
 }
