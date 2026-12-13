@@ -1381,6 +1381,36 @@
     }
    ],
    "alcance": "Nacimientos y defunciones ocurridos y registrados en 2025 (el último año completo), por cantón de residencia de la madre (nacimientos) o de la persona fallecida (defunciones) —no el cantón donde ocurrió el parto o la muerte, que puede ser otro con el hospital de referencia—. Son conteos, no tasas: el INEC publica la tasa bruta (por 1 000 habitantes) solo a nivel país —natalidad 8,7 y mortalidad 5,9 en 2025— porque calcular una tasa por cantón necesita una población de referencia cantonal del mismo año que estos cuadros no traen. Para comparar un cantón con su provincia se incluye también el total provincial de 2025, igual como conteo y no como tasa."
+  },
+  {
+   "id": "censo2011-social-cantonal",
+   "titulo": "Población urbana/rural y etnia según el Censo 2011",
+   "tema": "Dinámica demográfica y diversidad étnica",
+   "institucion": "INEC",
+   "fuenteTexto": "INEC — X Censo Nacional de Población y VI de Vivienda 2011",
+   "dae": [
+    "DAE-001.4",
+    "DAE-002.4"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-censo2011-social"
+   },
+   "columnas": [
+    {
+     "k": "t",
+     "t": "Indicador"
+    },
+    {
+     "k": "n",
+     "t": "Valor",
+     "der": true
+    }
+   ],
+   "alcance": "Del último Censo completo de Costa Rica (2011): % de población urbana y rural, y % de población indígena autoidentificada, por cantón. No se usó el Censo 2022 porque cubrió solo ~61% de la población y el propio Gobierno lo calificó de fracaso, por lo que el INEC pasó a llamarlo \"estimaciones\" en vez de censo. La contrapartida es que este dato tiene 15 años: la zona urbana/rural y la composición étnica de un cantón pueden haber cambiado bastante desde entonces, sobre todo donde hubo crecimiento urbano rápido. Los cantones creados después de 2011 —Río Cuarto, Monteverde y Puerto Jiménez— no tienen cifra propia aquí, porque en 2011 formaban parte de otro cantón y no se puede reconstruir su dato por separado."
   }
  ]
 }
