@@ -1323,6 +1323,35 @@
     }
    ],
    "alcance": "Inmuebles, sitios y conjuntos con declaratoria vigente de Patrimonio Histórico-Arquitectónico (Ley 7555 y su reglamento), según el buscador público de la Dirección de Patrimonio Cultural (consultado en diciembre de 2026: 398 bienes declarados en todo el país, en 64 de los 84 cantones). No es lo mismo que el registro de sitios arqueológicos precolombinos del Museo Nacional (fila de arriba, otra ley y otra institución): ese protege restos prehispánicos; este protege construcciones y espacios de valor histórico más reciente, sin importar su edad exacta. Un cantón sin bienes en esta lista no necesariamente carece de patrimonio construido de valor: puede que nunca se haya tramitado la declaratoria, que es un trámite formal y no automático. El registro también tiene inmuebles inventariados pero sin declarar, que no se cuentan aquí."
+  },
+  {
+   "id": "idh-pnud-cantonal",
+   "titulo": "Índice de Desarrollo Humano cantonal",
+   "tema": "Desarrollo social",
+   "institucion": "PNUD / SINIRUBE",
+   "fuenteTexto": "PNUD-SINIRUBE — Atlas de Desarrollo Humano Cantonal Costa Rica 2026 (IDH, año 2024)",
+   "dae": [
+    "DAE-002.5"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-idh-pnud"
+   },
+   "columnas": [
+    {
+     "k": "t",
+     "t": "Indicador"
+    },
+    {
+     "k": "n",
+     "t": "Valor",
+     "der": true
+    }
+   ],
+   "alcance": "IDH cantonal del Atlas de Desarrollo Humano Cantonal 2026 del PNUD y Sinirube, año de corte 2024 (la edición más reciente al momento de conectar esta fuente). Combina salud, educación e ingreso con registros administrativos, no con una encuesta propia. Es un promedio cantonal: no muestra las diferencias entre distritos o barrios dentro del mismo cantón, que pueden ser grandes. La tabla se transcribió a mano del informe en PDF —el PNUD no publica un geoservicio ni una API, solo planillas en una carpeta de Google Drive— así que hay que repetirlo cuando salga la próxima edición del Atlas (normalmente cada uno o dos años)."
   }
  ]
 }
