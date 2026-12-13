@@ -120,6 +120,8 @@ for cod, b in por_canton.items():
         empleo[cod] = {'filas': filas, 'resumen': [
             {'t': 'población ocupada (%)', 'v': dec(e.get('pct_ocupada'))},
             {'t': 'población desocupada (%)', 'v': dec(e.get('pct_desocupada'))},
+            {'t': 'sector primario (%)', 'v': dec(e.get('pct_primario'))},
+            {'t': 'sector secundario (%)', 'v': dec(e.get('pct_secundario'))},
             {'t': 'sector terciario (%)', 'v': dec(e.get('pct_terciario'))}]}
 
 NOTA = ('Estimaciones de Población y Vivienda 2022 del INEC, agrupadas por cantón desde la '

@@ -769,6 +769,7 @@
    "institucion": "INEC",
    "fuenteTexto": "INEC — Estimaciones de Población y Vivienda 2022: condición de actividad por distrito",
    "dae": [
+    "DAE-010.1",
     "DAE-010.5"
    ],
    "forma": "tabla",
