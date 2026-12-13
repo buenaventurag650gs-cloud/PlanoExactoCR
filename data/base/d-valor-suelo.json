@@ -1,0 +1,3239 @@
+{
+ "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — Plataforma de Valores de Terrenos por Zonas Homogéneas (geoservicio ArcGIS)",
+ "fecha_fuente": "2026-12-13",
+ "generado": "2026-12-13",
+ "por_canton": {
+  "206": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 43,
+     "prom": 47686,
+     "min": 3500,
+     "max": 235000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 2,
+     "prom": 350,
+     "min": 350,
+     "max": 350
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 51,
+     "prom": 21961,
+     "min": 5000,
+     "max": 50000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 47686
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 350
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 96
+    }
+   ]
+  },
+  "304": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 28,
+     "prom": 27929,
+     "min": 2000,
+     "max": 75000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 7,
+     "prom": 151,
+     "min": 85,
+     "max": 225
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 15,
+     "prom": 14487,
+     "min": 2300,
+     "max": 32000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 27929
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 151
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 50
+    }
+   ]
+  },
+  "705": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 40,
+     "prom": 21142,
+     "min": 4300,
+     "max": 110000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 20,
+     "prom": 328,
+     "min": 55,
+     "max": 3500
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 23,
+     "prom": 6104,
+     "min": 1000,
+     "max": 20000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 21142
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 328
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 83
+    }
+   ]
+  },
+  "301": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 193,
+     "prom": 125564,
+     "min": 1100,
+     "max": 600000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 14,
+     "prom": 4379,
+     "min": 55,
+     "max": 25000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 63,
+     "prom": 37654,
+     "min": 2700,
+     "max": 110000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 125564
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 4379
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 270
+    }
+   ]
+  },
+  "211": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 25,
+     "prom": 52200,
+     "min": 15000,
+     "max": 145000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 4,
+     "prom": 318,
+     "min": 260,
+     "max": 375
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 38,
+     "prom": 22603,
+     "min": 1200,
+     "max": 50000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 52200
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 318
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 67
+    }
+   ]
+  },
+  "407": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 55,
+     "prom": 130827,
+     "min": 28000,
+     "max": 350000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 2,
+     "prom": 2500,
+     "min": 2500,
+     "max": 2500
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 4,
+     "prom": 112500,
+     "min": 75000,
+     "max": 125000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 130827
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 2500
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 61
+    }
+   ]
+  },
+  "115": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 93,
+     "prom": 150312,
+     "min": 12000,
+     "max": 635000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 3,
+     "prom": 2780,
+     "min": 170,
+     "max": 8000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 4,
+     "prom": 68000,
+     "min": 32000,
+     "max": 100000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 150312
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 2780
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 100
+    }
+   ]
+  },
+  "606": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 48,
+     "prom": 160458,
+     "min": 5000,
+     "max": 550000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 9,
+     "prom": 275,
+     "min": 150,
+     "max": 750
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 56,
+     "prom": 51886,
+     "min": 2600,
+     "max": 350000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 160458
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 275
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 113
+    }
+   ]
+  },
+  "608": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 20,
+     "prom": 39850,
+     "min": 5000,
+     "max": 130000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 11,
+     "prom": 258,
+     "min": 80,
+     "max": 400
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 55,
+     "prom": 16307,
+     "min": 3500,
+     "max": 70000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 39850
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 258
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 86
+    }
+   ]
+  },
+  "110": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 66,
+     "prom": 81061,
+     "min": 16500,
+     "max": 210000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 2,
+     "prom": 2650,
+     "min": 800,
+     "max": 4500
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 27,
+     "prom": 43089,
+     "min": 8900,
+     "max": 130000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 81061
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 2650
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 95
+    }
+   ]
+  },
+  "108": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 129,
+     "prom": 116818,
+     "min": 22000,
+     "max": 315000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 5,
+     "prom": 5846,
+     "min": 190,
+     "max": 14000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 8,
+     "prom": 34000,
+     "min": 12000,
+     "max": 60000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 116818
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 5846
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 142
+    }
+   ]
+  },
+  "216": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 4,
+     "prom": 28000,
+     "min": 7000,
+     "max": 50000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 4,
+     "prom": 181,
+     "min": 60,
+     "max": 300
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 11,
+     "prom": 22727,
+     "min": 15000,
+     "max": 35000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 28000
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 181
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 19
+    }
+   ]
+  },
+  "612": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 8,
+     "prom": 68188,
+     "min": 25500,
+     "max": 150000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 1,
+     "prom": 300,
+     "min": 300,
+     "max": 300
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 10,
+     "prom": 34000,
+     "min": 15000,
+     "max": 50000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 68188
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 300
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 19
+    }
+   ]
+  },
+  "603": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 17,
+     "prom": 40329,
+     "min": 3500,
+     "max": 125000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 11,
+     "prom": 200,
+     "min": 60,
+     "max": 675
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 56,
+     "prom": 13566,
+     "min": 2500,
+     "max": 42000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 40329
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 200
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 84
+    }
+   ]
+  },
+  "701": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 47,
+     "prom": 50126,
+     "min": 2400,
+     "max": 385000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 14,
+     "prom": 174,
+     "min": 45,
+     "max": 400
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 31,
+     "prom": 10190,
+     "min": 600,
+     "max": 80000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 50126
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 174
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 92
+    }
+   ]
+  },
+  "118": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 93,
+     "prom": 149688,
+     "min": 30000,
+     "max": 800000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 3,
+     "prom": 2167,
+     "min": 1000,
+     "max": 4000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 7,
+     "prom": 77429,
+     "min": 32000,
+     "max": 95000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 149688
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 2167
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 103
+    }
+   ]
+  },
+  "502": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 51,
+     "prom": 90471,
+     "min": 7500,
+     "max": 400000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 17,
+     "prom": 1479,
+     "min": 30,
+     "max": 5500
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 92,
+     "prom": 25371,
+     "min": 500,
+     "max": 145000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 90471
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1479
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 160
+    }
+   ]
+  },
+  "116": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 9,
+     "prom": 17222,
+     "min": 3000,
+     "max": 40000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 3,
+     "prom": 428,
+     "min": 375,
+     "max": 490
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 28,
+     "prom": 11579,
+     "min": 2500,
+     "max": 40000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 17222
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 428
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 40
+    }
+   ]
+  },
+  "213": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 22,
+     "prom": 24909,
+     "min": 3000,
+     "max": 115000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 10,
+     "prom": 136,
+     "min": 35,
+     "max": 250
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 45,
+     "prom": 5617,
+     "min": 650,
+     "max": 35000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 24909
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 136
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 77
+    }
+   ]
+  },
+  "703": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 44,
+     "prom": 21450,
+     "min": 2000,
+     "max": 140000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 6,
+     "prom": 202,
+     "min": 130,
+     "max": 250
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 61,
+     "prom": 8965,
+     "min": 1100,
+     "max": 50000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 21450
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 202
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 111
+    }
+   ]
+  },
+  "405": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 47,
+     "prom": 132681,
+     "min": 75000,
+     "max": 210000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 1,
+     "prom": 12000,
+     "min": 12000,
+     "max": 12000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 21,
+     "prom": 65190,
+     "min": 9500,
+     "max": 105000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 132681
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 12000
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 69
+    }
+   ]
+  },
+  "505": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 85,
+     "prom": 103262,
+     "min": 3400,
+     "max": 465000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 11,
+     "prom": 1445,
+     "min": 80,
+     "max": 4000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 55,
+     "prom": 44182,
+     "min": 6000,
+     "max": 175000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 103262
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1445
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 151
+    }
+   ]
+  },
+  "307": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 90,
+     "prom": 70656,
+     "min": 13000,
+     "max": 200000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 6,
+     "prom": 82,
+     "min": 60,
+     "max": 120
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 24,
+     "prom": 34083,
+     "min": 12000,
+     "max": 90000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 70656
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 82
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 120
+    }
+   ]
+  },
+  "106": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 30,
+     "prom": 52900,
+     "min": 13000,
+     "max": 160000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 9,
+     "prom": 328,
+     "min": 270,
+     "max": 400
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 37,
+     "prom": 27054,
+     "min": 5000,
+     "max": 75000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 52900
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 328
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 76
+    }
+   ]
+  },
+  "404": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 31,
+     "prom": 90048,
+     "min": 4500,
+     "max": 205000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 1,
+     "prom": 4000,
+     "min": 4000,
+     "max": 4000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 14,
+     "prom": 69250,
+     "min": 7500,
+     "max": 100000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 90048
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 4000
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 46
+    }
+   ]
+  },
+  "510": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 18,
+     "prom": 33083,
+     "min": 12000,
+     "max": 100000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 12,
+     "prom": 1257,
+     "min": 50,
+     "max": 6000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 38,
+     "prom": 18211,
+     "min": 5000,
+     "max": 80000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 33083
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1257
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 68
+    }
+   ]
+  },
+  "501": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 51,
+     "prom": 112182,
+     "min": 2300,
+     "max": 440000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 16,
+     "prom": 1272,
+     "min": 50,
+     "max": 9600
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 78,
+     "prom": 26186,
+     "min": 1300,
+     "max": 95000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 112182
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1272
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 145
+    }
+   ]
+  },
+  "604": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 21,
+     "prom": 48226,
+     "min": 750,
+     "max": 130000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 1,
+     "prom": 140,
+     "min": 140,
+     "max": 140
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 31,
+     "prom": 26665,
+     "min": 2800,
+     "max": 55000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 48226
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 140
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 53
+    }
+   ]
+  },
+  "203": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 63,
+     "prom": 67167,
+     "min": 4000,
+     "max": 350000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 3,
+     "prom": 755,
+     "min": 108,
+     "max": 2000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 42,
+     "prom": 47560,
+     "min": 15000,
+     "max": 170000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 67167
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 755
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 108
+    }
+   ]
+  },
+  "210": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 57,
+     "prom": 86719,
+     "min": 13000,
+     "max": 350000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 15,
+     "prom": 270,
+     "min": 180,
+     "max": 530
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 86,
+     "prom": 26226,
+     "min": 3100,
+     "max": 95000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 86719
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 270
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 158
+    }
+   ]
+  },
+  "209": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 50,
+     "prom": 48148,
+     "min": 5500,
+     "max": 250000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 7,
+     "prom": 1839,
+     "min": 50,
+     "max": 4200
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 52,
+     "prom": 24488,
+     "min": 5000,
+     "max": 50000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 48148
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1839
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 109
+    }
+   ]
+  },
+  "204": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 20,
+     "prom": 31550,
+     "min": 5500,
+     "max": 105000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 4,
+     "prom": 588,
+     "min": 450,
+     "max": 700
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 43,
+     "prom": 17502,
+     "min": 3000,
+     "max": 56000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 31550
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 588
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 67
+    }
+   ]
+  },
+  "507": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 12,
+     "prom": 48458,
+     "min": 6000,
+     "max": 125000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 1,
+     "prom": 500,
+     "min": 500,
+     "max": 500
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 25,
+     "prom": 16700,
+     "min": 7000,
+     "max": 30000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 48458
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 500
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 38
+    }
+   ]
+  },
+  "402": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 35,
+     "prom": 137800,
+     "min": 52000,
+     "max": 230000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 29,
+     "prom": 73009,
+     "min": 5250,
+     "max": 115000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 137800
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 64
+    }
+   ]
+  },
+  "401": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 145,
+     "prom": 164324,
+     "min": 18000,
+     "max": 500000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 5,
+     "prom": 19212,
+     "min": 30,
+     "max": 38000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 16,
+     "prom": 81625,
+     "min": 3000,
+     "max": 150000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 164324
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 19212
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 166
+    }
+   ]
+  },
+  "102": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 232,
+     "prom": 241606,
+     "min": 27000,
+     "max": 1000000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 5,
+     "prom": 9070,
+     "min": 2900,
+     "max": 30000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 13,
+     "prom": 103538,
+     "min": 8000,
+     "max": 175000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 241606
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 9070
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 250
+    }
+   ]
+  },
+  "201": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 330,
+     "prom": 114042,
+     "min": 1200,
+     "max": 550000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 9,
+     "prom": 3597,
+     "min": 90,
+     "max": 10000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 133,
+     "prom": 63546,
+     "min": 4000,
+     "max": 220000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 114042
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 3597
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 472
+    }
+   ]
+  },
+  "302": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 30,
+     "prom": 60560,
+     "min": 800,
+     "max": 175000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 3,
+     "prom": 1545,
+     "min": 135,
+     "max": 4000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 30,
+     "prom": 31367,
+     "min": 3000,
+     "max": 95000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 60560
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1545
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 63
+    }
+   ]
+  },
+  "119": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 63,
+     "prom": 71493,
+     "min": 540,
+     "max": 500000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 8,
+     "prom": 188,
+     "min": 45,
+     "max": 415
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 144,
+     "prom": 18128,
+     "min": 2200,
+     "max": 80000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 71493
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 188
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 215
+    }
+   ]
+  },
+  "609": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 32,
+     "prom": 53062,
+     "min": 3300,
+     "max": 290000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 7,
+     "prom": 395,
+     "min": 65,
+     "max": 825
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 33,
+     "prom": 24430,
+     "min": 2700,
+     "max": 75000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 53062
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 395
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 72
+    }
+   ]
+  },
+  "305": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 69,
+     "prom": 30138,
+     "min": 2500,
+     "max": 225000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 22,
+     "prom": 131,
+     "min": 30,
+     "max": 190
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 41,
+     "prom": 9702,
+     "min": 6000,
+     "max": 25000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 30138
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 131
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 132
+    }
+   ]
+  },
+  "214": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 33,
+     "prom": 13355,
+     "min": 3500,
+     "max": 60000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 8,
+     "prom": 101,
+     "min": 80,
+     "max": 150
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 21,
+     "prom": 3257,
+     "min": 700,
+     "max": 6500
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 13355
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 101
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 62
+    }
+   ]
+  },
+  "704": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 36,
+     "prom": 29283,
+     "min": 3100,
+     "max": 95000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 6,
+     "prom": 149,
+     "min": 65,
+     "max": 355
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 34,
+     "prom": 10774,
+     "min": 2000,
+     "max": 37000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 29283
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 149
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 76
+    }
+   ]
+  },
+  "403": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 44,
+     "prom": 164136,
+     "min": 50000,
+     "max": 370000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 1,
+     "prom": 80000,
+     "min": 80000,
+     "max": 80000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 13,
+     "prom": 115769,
+     "min": 60000,
+     "max": 180000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 164136
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 80000
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 58
+    }
+   ]
+  },
+  "408": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 32,
+     "prom": 142975,
+     "min": 5200,
+     "max": 230000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 9,
+     "prom": 113333,
+     "min": 75000,
+     "max": 140000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 142975
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 41
+    }
+   ]
+  },
+  "109": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 180,
+     "prom": 167506,
+     "min": 25000,
+     "max": 470000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 9,
+     "prom": 18453,
+     "min": 1100,
+     "max": 45000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 27,
+     "prom": 102704,
+     "min": 12000,
+     "max": 225000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 167506
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 18453
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 216
+    }
+   ]
+  },
+  "610": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 28,
+     "prom": 48668,
+     "min": 10000,
+     "max": 160000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 4,
+     "prom": 226,
+     "min": 150,
+     "max": 375
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 58,
+     "prom": 19140,
+     "min": 4500,
+     "max": 74000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 48668
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 226
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 90
+    }
+   ]
+  },
+  "406": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 47,
+     "prom": 96189,
+     "min": 40000,
+     "max": 215000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 6,
+     "prom": 6103,
+     "min": 210,
+     "max": 20000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 28,
+     "prom": 69339,
+     "min": 30000,
+     "max": 100000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 96189
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 6103
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 81
+    }
+   ]
+  },
+  "208": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 12,
+     "prom": 89167,
+     "min": 20000,
+     "max": 180000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 2,
+     "prom": 1100,
+     "min": 1100,
+     "max": 1100
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 13,
+     "prom": 42692,
+     "min": 20000,
+     "max": 70000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 89167
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1100
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 27
+    }
+   ]
+  },
+  "409": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 54,
+     "prom": 142630,
+     "min": 19000,
+     "max": 180000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 9,
+     "prom": 121667,
+     "min": 70000,
+     "max": 160000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 142630
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 63
+    }
+   ]
+  },
+  "107": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 19,
+     "prom": 135526,
+     "min": 25000,
+     "max": 200000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 1,
+     "prom": 350,
+     "min": 350,
+     "max": 350
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 37,
+     "prom": 30138,
+     "min": 1000,
+     "max": 130000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 135526
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 350
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 57
+    }
+   ]
+  },
+  "706": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 15,
+     "prom": 31367,
+     "min": 2500,
+     "max": 120000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 8,
+     "prom": 988,
+     "min": 70,
+     "max": 4400
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 33,
+     "prom": 8709,
+     "min": 500,
+     "max": 25000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 31367
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 988
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 56
+    }
+   ]
+  },
+  "511": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 13,
+     "prom": 48500,
+     "min": 13500,
+     "max": 100000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 7,
+     "prom": 1052,
+     "min": 135,
+     "max": 4000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 26,
+     "prom": 21123,
+     "min": 2500,
+     "max": 100000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 48500
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1052
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 46
+    }
+   ]
+  },
+  "117": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 9,
+     "prom": 31500,
+     "min": 5000,
+     "max": 90000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 1,
+     "prom": 115,
+     "min": 115,
+     "max": 115
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 20,
+     "prom": 14190,
+     "min": 1700,
+     "max": 45000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 31500
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 115
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 30
+    }
+   ]
+  },
+  "702": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 90,
+     "prom": 49672,
+     "min": 3500,
+     "max": 260000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 7,
+     "prom": 1605,
+     "min": 75,
+     "max": 4200
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 80,
+     "prom": 13433,
+     "min": 500,
+     "max": 60000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 49672
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1605
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 177
+    }
+   ]
+  },
+  "602": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 31,
+     "prom": 51853,
+     "min": 6000,
+     "max": 161000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 5,
+     "prom": 685,
+     "min": 37,
+     "max": 3000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 50,
+     "prom": 25750,
+     "min": 6000,
+     "max": 58000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 51853
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 685
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 86
+    }
+   ]
+  },
+  "611": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 126,
+     "prom": 242075,
+     "min": 5000,
+     "max": 1100000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 14,
+     "prom": 1656,
+     "min": 20,
+     "max": 15000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 66,
+     "prom": 87689,
+     "min": 3000,
+     "max": 360000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 242075
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1656
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 206
+    }
+   ]
+  },
+  "207": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 44,
+     "prom": 82477,
+     "min": 9000,
+     "max": 300000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 2,
+     "prom": 2850,
+     "min": 700,
+     "max": 5000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 50,
+     "prom": 35990,
+     "min": 4500,
+     "max": 95000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 82477
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 2850
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 96
+    }
+   ]
+  },
+  "308": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 68,
+     "prom": 83015,
+     "min": 16000,
+     "max": 185000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 1,
+     "prom": 565,
+     "min": 565,
+     "max": 565
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 21,
+     "prom": 34762,
+     "min": 2000,
+     "max": 90000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 83015
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 565
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 90
+    }
+   ]
+  },
+  "101": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 310,
+     "prom": 292832,
+     "min": 18000,
+     "max": 1300000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 3,
+     "prom": 7738,
+     "min": 215,
+     "max": 16000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 9,
+     "prom": 74444,
+     "min": 30000,
+     "max": 150000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 292832
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 7738
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 322
+    }
+   ]
+  },
+  "105": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 4,
+     "prom": 76250,
+     "min": 15000,
+     "max": 125000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 2,
+     "prom": 140,
+     "min": 140,
+     "max": 140
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 18,
+     "prom": 23806,
+     "min": 2000,
+     "max": 55000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 76250
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 140
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 24
+    }
+   ]
+  },
+  "504": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 9,
+     "prom": 42056,
+     "min": 5500,
+     "max": 100000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 5,
+     "prom": 231,
+     "min": 180,
+     "max": 350
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 31,
+     "prom": 14306,
+     "min": 2800,
+     "max": 40000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 42056
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 231
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 45
+    }
+   ]
+  },
+  "508": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 21,
+     "prom": 50262,
+     "min": 5000,
+     "max": 170000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 7,
+     "prom": 336,
+     "min": 120,
+     "max": 800
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 65,
+     "prom": 23385,
+     "min": 3000,
+     "max": 76000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 50262
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 336
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 93
+    }
+   ]
+  },
+  "112": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 8,
+     "prom": 42312,
+     "min": 3500,
+     "max": 90000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 6,
+     "prom": 322,
+     "min": 250,
+     "max": 400
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 9,
+     "prom": 10111,
+     "min": 5000,
+     "max": 25000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 42312
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 322
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 23
+    }
+   ]
+  },
+  "607": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 14,
+     "prom": 52114,
+     "min": 4600,
+     "max": 115000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 7,
+     "prom": 329,
+     "min": 200,
+     "max": 550
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 32,
+     "prom": 18400,
+     "min": 1000,
+     "max": 90000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 52114
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 329
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 53
+    }
+   ]
+  },
+  "120": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 17,
+     "prom": 39235,
+     "min": 12000,
+     "max": 100000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 4,
+     "prom": 334,
+     "min": 250,
+     "max": 485
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 26,
+     "prom": 14962,
+     "min": 6000,
+     "max": 35000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 39235
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 334
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 47
+    }
+   ]
+  },
+  "605": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 42,
+     "prom": 43642,
+     "min": 1750,
+     "max": 240000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 9,
+     "prom": 307,
+     "min": 50,
+     "max": 1000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 74,
+     "prom": 27114,
+     "min": 720,
+     "max": 160000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 43642
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 307
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 125
+    }
+   ]
+  },
+  "303": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 123,
+     "prom": 126201,
+     "min": 2700,
+     "max": 480000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 11,
+     "prom": 2540,
+     "min": 140,
+     "max": 4700
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 26,
+     "prom": 59769,
+     "min": 18000,
+     "max": 150000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 126201
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 2540
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 160
+    }
+   ]
+  },
+  "205": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 22,
+     "prom": 94955,
+     "min": 4000,
+     "max": 295000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 7,
+     "prom": 4520,
+     "min": 320,
+     "max": 12000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 57,
+     "prom": 51775,
+     "min": 4500,
+     "max": 100000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 94955
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 4520
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 86
+    }
+   ]
+  },
+  "509": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 24,
+     "prom": 25375,
+     "min": 3500,
+     "max": 65000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 8,
+     "prom": 1291,
+     "min": 90,
+     "max": 4800
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 37,
+     "prom": 12724,
+     "min": 2300,
+     "max": 90000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 25375
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1291
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 69
+    }
+   ]
+  },
+  "111": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 78,
+     "prom": 98063,
+     "min": 2900,
+     "max": 230000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 4,
+     "prom": 190,
+     "min": 80,
+     "max": 400
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 20,
+     "prom": 32420,
+     "min": 1600,
+     "max": 115000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 98063
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 190
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 102
+    }
+   ]
+  },
+  "506": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 12,
+     "prom": 64750,
+     "min": 6000,
+     "max": 200000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 4,
+     "prom": 131,
+     "min": 90,
+     "max": 240
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 22,
+     "prom": 19614,
+     "min": 3500,
+     "max": 60000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 64750
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 131
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 38
+    }
+   ]
+  },
+  "503": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 142,
+     "prom": 147332,
+     "min": 90,
+     "max": 650000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 18,
+     "prom": 1091,
+     "min": 75,
+     "max": 4200
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 126,
+     "prom": 34729,
+     "min": 2800,
+     "max": 140000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 147332
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 1091
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 286
+    }
+   ]
+  },
+  "202": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 98,
+     "prom": 73413,
+     "min": 5000,
+     "max": 350000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 8,
+     "prom": 449,
+     "min": 90,
+     "max": 2000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 140,
+     "prom": 21125,
+     "min": 3000,
+     "max": 70000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 73413
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 449
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 246
+    }
+   ]
+  },
+  "113": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 82,
+     "prom": 170378,
+     "min": 65000,
+     "max": 415000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 5,
+     "prom": 101000,
+     "min": 4000,
+     "max": 170000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 170378
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 87
+    }
+   ]
+  },
+  "306": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 11,
+     "prom": 43636,
+     "min": 25000,
+     "max": 85000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 3,
+     "prom": 333,
+     "min": 300,
+     "max": 350
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 9,
+     "prom": 13722,
+     "min": 4500,
+     "max": 20000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 43636
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 333
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 23
+    }
+   ]
+  },
+  "103": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 149,
+     "prom": 134473,
+     "min": 3000,
+     "max": 560000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 2,
+     "prom": 8350,
+     "min": 700,
+     "max": 16000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 59,
+     "prom": 62369,
+     "min": 9000,
+     "max": 145000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 134473
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 8350
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 210
+    }
+   ]
+  },
+  "613": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 6,
+     "prom": 117500,
+     "min": 8000,
+     "max": 500000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 4,
+     "prom": 410,
+     "min": 250,
+     "max": 660
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 13,
+     "prom": 13923,
+     "min": 1000,
+     "max": 45000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 117500
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 410
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 23
+    }
+   ]
+  },
+  "215": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 34,
+     "prom": 12812,
+     "min": 2000,
+     "max": 80000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 6,
+     "prom": 116,
+     "min": 25,
+     "max": 270
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 17,
+     "prom": 5671,
+     "min": 1500,
+     "max": 15000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 12812
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 116
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 57
+    }
+   ]
+  },
+  "212": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 37,
+     "prom": 45743,
+     "min": 1800,
+     "max": 150000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 5,
+     "prom": 706,
+     "min": 90,
+     "max": 2100
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 43,
+     "prom": 21907,
+     "min": 4500,
+     "max": 60000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 45743
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 706
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 85
+    }
+   ]
+  },
+  "104": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 14,
+     "prom": 69625,
+     "min": 1250,
+     "max": 200000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 3,
+     "prom": 240,
+     "min": 180,
+     "max": 270
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 64,
+     "prom": 25955,
+     "min": 2000,
+     "max": 95000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 69625
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 240
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 81
+    }
+   ]
+  },
+  "410": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 52,
+     "prom": 19006,
+     "min": 4200,
+     "max": 80000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 19,
+     "prom": 398,
+     "min": 50,
+     "max": 1800
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 55,
+     "prom": 6489,
+     "min": 1400,
+     "max": 20000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 19006
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 398
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 126
+    }
+   ]
+  },
+  "601": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 148,
+     "prom": 73863,
+     "min": 2100,
+     "max": 530000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 40,
+     "prom": 370,
+     "min": 20,
+     "max": 3500
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 146,
+     "prom": 25033,
+     "min": 1900,
+     "max": 290000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 73863
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 370
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 334
+    }
+   ]
+  },
+  "114": {
+   "filas": [
+    {
+     "tipo": "Urbana",
+     "zonas": 107,
+     "prom": 117336,
+     "min": 20000,
+     "max": 900000
+    },
+    {
+     "tipo": "Rural",
+     "zonas": 5,
+     "prom": 4660,
+     "min": 100,
+     "max": 13000
+    },
+    {
+     "tipo": "Mixta (transición urbano-rural)",
+     "zonas": 15,
+     "prom": 32733,
+     "min": 12000,
+     "max": 50000
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Valor promedio del suelo urbano (₡/m²)",
+     "v": 117336
+    },
+    {
+     "t": "Valor promedio del suelo rural (₡/m²)",
+     "v": 4660
+    },
+    {
+     "t": "Zonas homogéneas de valor registradas",
+     "v": 127
+    }
+   ]
+  }
+ }
+}

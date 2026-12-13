@@ -1439,6 +1439,91 @@
     }
    ],
    "alcance": "Del último Censo completo de Costa Rica (2011): % de población urbana y rural, y % de población indígena autoidentificada, por cantón. No se usó el Censo 2022 porque cubrió solo ~61% de la población y el propio Gobierno lo calificó de fracaso, por lo que el INEC pasó a llamarlo \"estimaciones\" en vez de censo. La contrapartida es que este dato tiene 15 años: la zona urbana/rural y la composición étnica de un cantón pueden haber cambiado bastante desde entonces, sobre todo donde hubo crecimiento urbano rápido. Los cantones creados después de 2011 —Río Cuarto, Monteverde y Puerto Jiménez— no tienen cifra propia aquí, porque en 2011 formaban parte de otro cantón y no se puede reconstruir su dato por separado."
+  },
+  {
+   "id": "ign-cultivos-superficie",
+   "titulo": "Superficie agrícola mapeada (capa de Cultivos, IGN 1:5 mil)",
+   "tema": "Diagnóstico económico",
+   "institucion": "IGN / SNIT",
+   "fuenteTexto": "Instituto Geográfico Nacional (IGN), capa nacional Cultivos 1:5 mil (cultivos2017_5k) vía SNIT, agregada por cantón por PlanoExactoCR (corte 13 de diciembre de 2026)",
+   "dae": [
+    "DAE-010.1",
+    "DAE-010.2"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-cultivos"
+   },
+   "columnas": [
+    {
+     "k": "tipo",
+     "t": "Capa"
+    },
+    {
+     "k": "parcelas",
+     "t": "Parcelas",
+     "der": true
+    },
+    {
+     "k": "area_ha",
+     "t": "Área (ha)",
+     "der": true,
+     "dec": 1
+    }
+   ],
+   "resumen": [],
+   "alcance": "Capa cartográfica del IGN (vintage 2017-2019, sin actualizaciones reportadas desde entonces) que identifica parcelas bajo cultivo a escala 1:5 mil; no distingue tipo de cultivo (café, caña, arroz, etc., todas quedan bajo una sola categoría 'Cultivos') ni separa cultivo de pastos/ganadería, por lo que mide solo una parte del uso agropecuario del cantón. El geoservicio no trae un campo de cantón: cada polígono se asignó al cantón cuya geometría oficial contiene su centroide, consultando por el recuadro (bbox) de cada cantón; una parcela cuyo centroide cae muy cerca del límite cantonal pudo asignarse al cantón vecino. El área es la que publica el propio IGN por polígono, convertida aquí de km² a hectáreas."
+  },
+  {
+   "id": "ont-valor-suelo",
+   "titulo": "Valor del suelo por zona homogénea, urbano y rural (ONT)",
+   "tema": "Diagnóstico económico",
+   "institucion": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda",
+   "fuenteTexto": "ONT, Ministerio de Hacienda — Plataforma de Valores de Terrenos por Zonas Homogéneas (geoservicio ArcGIS), agregada por cantón por PlanoExactoCR (corte 13 de diciembre de 2026)",
+   "dae": [
+    "DAE-010.3"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-valor-suelo"
+   },
+   "columnas": [
+    {
+     "k": "tipo",
+     "t": "Tipo de zona"
+    },
+    {
+     "k": "zonas",
+     "t": "Zonas homogéneas",
+     "der": true
+    },
+    {
+     "k": "prom",
+     "t": "Valor promedio (₡/m²)",
+     "der": true,
+     "dec": 0
+    },
+    {
+     "k": "min",
+     "t": "Mínimo (₡/m²)",
+     "der": true,
+     "dec": 0
+    },
+    {
+     "k": "max",
+     "t": "Máximo (₡/m²)",
+     "der": true,
+     "dec": 0
+    }
+   ],
+   "resumen": [],
+   "alcance": "Valores oficiales de terreno (solo terreno, no incluye construcción) que el ONT usa para fines tributarios, agrupados por zona homogénea y promediados aquí por cantón según la clasificación propia del ONT ('U'/'UU' urbana, 'R' rural, 'RU' zona mixta de transición urbano-rural). Es un valor administrativo de referencia fiscal, no necesariamente el precio de mercado; zonas con pocas parcelas de referencia (el campo 'Zonas homogéneas' de cada fila) pueden tener un promedio poco representativo. No se actualiza automáticamente: refleja la última revisión de zonas que el ONT tenía publicada en el geoservicio al momento de la consulta."
   }
  ]
 }

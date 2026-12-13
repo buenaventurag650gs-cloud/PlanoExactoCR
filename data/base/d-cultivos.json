@@ -1,0 +1,1603 @@
+{
+ "fuente": "Instituto Geográfico Nacional (IGN) / SNIT — capa nacional Cultivos 1:5 mil (cultivos2017_5k), geoservicio WFS",
+ "fecha_fuente": "2019-11-16",
+ "generado": "2026-12-13",
+ "por_canton": {
+  "101": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 1,
+     "area_ha": 1.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 1
+    }
+   ]
+  },
+  "102": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 54,
+     "area_ha": 280.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 280.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 54
+    }
+   ]
+  },
+  "103": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 549,
+     "area_ha": 3583.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 3583.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 549
+    }
+   ]
+  },
+  "104": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 596,
+     "area_ha": 3009.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 3009.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 596
+    }
+   ]
+  },
+  "105": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 1391,
+     "area_ha": 6535.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 6535.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 1391
+    }
+   ]
+  },
+  "106": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 697,
+     "area_ha": 3015.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 3015.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 697
+    }
+   ]
+  },
+  "107": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 250,
+     "area_ha": 1164.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1164.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 250
+    }
+   ]
+  },
+  "108": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 22,
+     "area_ha": 153.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 153.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 22
+    }
+   ]
+  },
+  "109": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 78,
+     "area_ha": 987.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 987.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 78
+    }
+   ]
+  },
+  "110": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 39,
+     "area_ha": 223.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 223.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 39
+    }
+   ]
+  },
+  "111": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 52,
+     "area_ha": 177.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 177.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 52
+    }
+   ]
+  },
+  "112": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 960,
+     "area_ha": 2850.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 2850.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 960
+    }
+   ]
+  },
+  "113": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 0,
+     "area_ha": 0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 0
+    }
+   ]
+  },
+  "114": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 61,
+     "area_ha": 261.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 261.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 61
+    }
+   ]
+  },
+  "115": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 3,
+     "area_ha": 19.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 19.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 3
+    }
+   ]
+  },
+  "116": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 278,
+     "area_ha": 1337.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1337.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 278
+    }
+   ]
+  },
+  "117": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 591,
+     "area_ha": 2165.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 2165.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 591
+    }
+   ]
+  },
+  "118": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 5,
+     "area_ha": 58.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 58.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 5
+    }
+   ]
+  },
+  "119": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 5731,
+     "area_ha": 27714.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 27714.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 5731
+    }
+   ]
+  },
+  "120": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 979,
+     "area_ha": 6066.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 6066.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 979
+    }
+   ]
+  },
+  "201": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 1357,
+     "area_ha": 6910.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 6910.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 1357
+    }
+   ]
+  },
+  "202": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 2732,
+     "area_ha": 8567.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 8567.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 2732
+    }
+   ]
+  },
+  "203": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 2023,
+     "area_ha": 6112.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 6112.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 2023
+    }
+   ]
+  },
+  "204": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 205,
+     "area_ha": 2317.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 2317.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 205
+    }
+   ]
+  },
+  "205": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 681,
+     "area_ha": 1619.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1619.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 681
+    }
+   ]
+  },
+  "206": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 1705,
+     "area_ha": 5925.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 5925.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 1705
+    }
+   ]
+  },
+  "207": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 478,
+     "area_ha": 1601.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1601.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 478
+    }
+   ]
+  },
+  "208": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 719,
+     "area_ha": 2951.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 2951.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 719
+    }
+   ]
+  },
+  "209": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 223,
+     "area_ha": 1242.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1242.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 223
+    }
+   ]
+  },
+  "210": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 4207,
+     "area_ha": 46907.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 46907.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 4207
+    }
+   ]
+  },
+  "211": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 471,
+     "area_ha": 918.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 918.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 471
+    }
+   ]
+  },
+  "212": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 668,
+     "area_ha": 1969.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1969.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 668
+    }
+   ]
+  },
+  "213": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 1943,
+     "area_ha": 21157.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 21157.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 1943
+    }
+   ]
+  },
+  "214": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 1879,
+     "area_ha": 30024.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 30024.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 1879
+    }
+   ]
+  },
+  "215": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 865,
+     "area_ha": 7011.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 7011.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 865
+    }
+   ]
+  },
+  "216": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 642,
+     "area_ha": 6915.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 6915.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 642
+    }
+   ]
+  },
+  "301": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 625,
+     "area_ha": 4786.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 4786.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 625
+    }
+   ]
+  },
+  "302": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 645,
+     "area_ha": 3630.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 3630.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 645
+    }
+   ]
+  },
+  "303": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 43,
+     "area_ha": 373.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 373.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 43
+    }
+   ]
+  },
+  "304": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 836,
+     "area_ha": 3437.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 3437.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 836
+    }
+   ]
+  },
+  "305": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 2713,
+     "area_ha": 8255.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 8255.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 2713
+    }
+   ]
+  },
+  "306": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 388,
+     "area_ha": 2365.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 2365.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 388
+    }
+   ]
+  },
+  "307": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 181,
+     "area_ha": 2321.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 2321.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 181
+    }
+   ]
+  },
+  "308": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 297,
+     "area_ha": 1074.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1074.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 297
+    }
+   ]
+  },
+  "401": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 77,
+     "area_ha": 487.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 487.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 77
+    }
+   ]
+  },
+  "402": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 129,
+     "area_ha": 1027.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1027.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 129
+    }
+   ]
+  },
+  "403": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 109,
+     "area_ha": 1066.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1066.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 109
+    }
+   ]
+  },
+  "404": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 343,
+     "area_ha": 1651.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1651.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 343
+    }
+   ]
+  },
+  "405": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 80,
+     "area_ha": 1317.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1317.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 80
+    }
+   ]
+  },
+  "406": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 144,
+     "area_ha": 931.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 931.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 144
+    }
+   ]
+  },
+  "407": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 23,
+     "area_ha": 78.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 78.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 23
+    }
+   ]
+  },
+  "408": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 16,
+     "area_ha": 102.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 102.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 16
+    }
+   ]
+  },
+  "409": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 35,
+     "area_ha": 322.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 322.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 35
+    }
+   ]
+  },
+  "410": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 2627,
+     "area_ha": 27185.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 27185.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 2627
+    }
+   ]
+  },
+  "501": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 852,
+     "area_ha": 20175.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 20175.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 852
+    }
+   ]
+  },
+  "502": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 1213,
+     "area_ha": 9389.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 9389.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 1213
+    }
+   ]
+  },
+  "503": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 998,
+     "area_ha": 7296.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 7296.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 998
+    }
+   ]
+  },
+  "504": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 1258,
+     "area_ha": 16410.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 16410.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 1258
+    }
+   ]
+  },
+  "505": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 577,
+     "area_ha": 16599.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 16599.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 577
+    }
+   ]
+  },
+  "506": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 1022,
+     "area_ha": 11816.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 11816.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 1022
+    }
+   ]
+  },
+  "507": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 679,
+     "area_ha": 4691.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 4691.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 679
+    }
+   ]
+  },
+  "508": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 346,
+     "area_ha": 901.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 901.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 346
+    }
+   ]
+  },
+  "509": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 643,
+     "area_ha": 6459.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 6459.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 643
+    }
+   ]
+  },
+  "510": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 1216,
+     "area_ha": 9845.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 9845.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 1216
+    }
+   ]
+  },
+  "511": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 379,
+     "area_ha": 2296.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 2296.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 379
+    }
+   ]
+  },
+  "601": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 2611,
+     "area_ha": 14483.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 14483.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 2611
+    }
+   ]
+  },
+  "602": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 172,
+     "area_ha": 1104.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 1104.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 172
+    }
+   ]
+  },
+  "603": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 3583,
+     "area_ha": 15512.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 15512.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 3583
+    }
+   ]
+  },
+  "604": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 128,
+     "area_ha": 643.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 643.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 128
+    }
+   ]
+  },
+  "605": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 842,
+     "area_ha": 21575.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 21575.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 842
+    }
+   ]
+  },
+  "606": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 387,
+     "area_ha": 12274.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 12274.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 387
+    }
+   ]
+  },
+  "607": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 515,
+     "area_ha": 15459.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 15459.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 515
+    }
+   ]
+  },
+  "608": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 3493,
+     "area_ha": 11514.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 11514.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 3493
+    }
+   ]
+  },
+  "609": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 401,
+     "area_ha": 10917.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 10917.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 401
+    }
+   ]
+  },
+  "610": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 677,
+     "area_ha": 29650.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 29650.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 677
+    }
+   ]
+  },
+  "611": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 223,
+     "area_ha": 2138.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 2138.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 223
+    }
+   ]
+  },
+  "612": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 68,
+     "area_ha": 96.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 96.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 68
+    }
+   ]
+  },
+  "613": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 271,
+     "area_ha": 4042.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 4042.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 271
+    }
+   ]
+  },
+  "701": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 255,
+     "area_ha": 5101.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 5101.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 255
+    }
+   ]
+  },
+  "702": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 2673,
+     "area_ha": 33075.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 33075.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 2673
+    }
+   ]
+  },
+  "703": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 857,
+     "area_ha": 17895.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 17895.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 857
+    }
+   ]
+  },
+  "704": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 365,
+     "area_ha": 10204.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 10204.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 365
+    }
+   ]
+  },
+  "705": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 293,
+     "area_ha": 16603.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 16603.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 293
+    }
+   ]
+  },
+  "706": {
+   "filas": [
+    {
+     "tipo": "Cultivos (IGN 1:5 mil)",
+     "parcelas": 1261,
+     "area_ha": 16475.0
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Superficie bajo cultivo mapeada (ha)",
+     "v": 16475.0
+    },
+    {
+     "t": "Parcelas de cultivo identificadas",
+     "v": 1261
+    }
+   ]
+  }
+ }
+}
