@@ -863,6 +863,27 @@
      "k": "num_hogares",
      "t": "Hogares",
      "der": true
+    },
+    {
+     "k": "ia_aream2",
+     "t": "Área (m²)",
+     "der": true,
+     "dec": 0
+    },
+    {
+     "k": "creacion",
+     "t": "Año de creación aprox.",
+     "der": true
+    },
+    {
+     "k": "pob_mayor_65",
+     "t": "Población mayor de 65 años",
+     "der": true
+    },
+    {
+     "k": "pob_hacinada",
+     "t": "Población en hacinamiento",
+     "der": true
     }
    ],
    "orden": {
@@ -885,9 +906,15 @@
      "op": "suma",
      "k": "num_viviendas",
      "dec": 0
+    },
+    {
+     "t": "Área ocupada por asentamientos informales (m²)",
+     "op": "suma",
+     "k": "ia_aream2",
+     "dec": 0
     }
    ],
-   "alcance": "Los 574 asentamientos informales del registro nacional del MIVAH, que unifica las bases MIVAH-DVAH-DDIS 2012, SIG-MIVAH, TECHO y FUPROVI sobre las unidades geoestadísticas del INEC 2011. La población y las viviendas son estimaciones de esa consolidación, no un censo del asentamiento, y puede haber asentamientos nuevos que el registro todavía no recoge."
+   "alcance": "Los 574 asentamientos informales del Registro Nacional de Asentamientos Informales (RNAI) del MIVAH, que unifica las bases MIVAH-DVAH-DDIS 2012, SIG-MIVAH, TECHO y FUPROVI. El MIVAH está actualizando este registro con apoyo de las estimaciones del Censo 2022 (algunos polígonos ya aparecen redibujados sobre las unidades geoestadísticas de ese censo); por eso cada asentamiento trae su propia fecha de actualización y el motivo del cambio. La población y las viviendas son estimaciones de esa consolidación, no un censo del asentamiento, y puede haber asentamientos nuevos o recién regularizados que el registro todavía no recoge. El MIVAH distingue asentamientos 'informales consolidados' (con cierta permanencia y organización) de 'irregulares', pero esa distinción no viene en un campo propio de esta capa. El área es la del polígono dibujado en el SIG del MIVAH, no un levantamiento catastral. El año de creación es aproximado y lo reporta el MIVAH; cuando aparece como 0 es que no lo tienen registrado. La población en hacinamiento solo viene reportada para una parte de los asentamientos; cuando no hay dato, la fila queda vacía."
   },
   {
    "id": "mep-centros-educativos",
