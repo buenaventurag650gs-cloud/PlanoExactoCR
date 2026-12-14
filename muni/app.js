@@ -116,6 +116,13 @@
   const capaPorNombre = {};
   cap.grupos.forEach((g) => g.capas.forEach((c) => { capaPorNombre[c.nombre] = c; }));
 
+  // A qué origen mandarle el postMessage del modo captura (ver más abajo): el que vino en
+  // ?origen=... de quien abrió esta página (el calibrador), o '*' si no lo mandó.
+  function destinoCaptura() {
+    try { return new URLSearchParams(location.search).get('origen') || '*'; }
+    catch (e) { return '*'; }
+  }
+
   // ---------- estado ----------
   const seleccion = new Set();          // ids de mapas marcados para imprimir
   const baseVisibles = new Set();       // nombres de capas base prendidas
@@ -1309,10 +1316,18 @@
        El calibrador enlaza cada mapa del índice maestro con
        atlas.planoexactocr.com/?canton=<cantón>&mapa=<id>. Acá se lee ese enlace: se elige el
        cantón, y si el mapa se puede dibujar se prende solo; si todavía no se puede, se abre
-       la pestaña de estructura en ese mapa, que es donde se ve qué le falta. */
+       la pestaña de estructura en ese mapa, que es donde se ve qué le falta.
+
+       Con &captura=1 además, en vez de abrir la pestaña del mapa para que la persona lo vea,
+       arma la lámina en silencio y se la manda por postMessage a quien abrió esta página —
+       es como abre el calibrador esta misma página, en un iframe invisible, para traerse el
+       PNG del mapa y meterlo en su PDF (ver capturarMapa en diagnostico.js). Necesita sesión
+       de Cloudflare Access igual que cualquier otra visita al atlas: si no hay sesión, esta
+       página ni carga y el calibrador avisa que no hubo respuesta. */
     const entrada = new URLSearchParams(location.search);
     const cantonPedido = (entrada.get('canton') || '').trim();
     const mapaPedido = (entrada.get('mapa') || '').trim();
+    const capturaPedida = entrada.get('captura') === '1';
     if (cantonPedido) {
       // Se busca sin tildes ni mayúsculas, porque el nombre viaja escrito a mano.
       const plano = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -1320,13 +1335,23 @@
       if (calce) {
         sel.value = calce;
         sel.dispatchEvent(new Event('change'));
-        // El cambio de cantón carga capas; se espera un respiro antes de ir al mapa.
-        if (mapaPedido) setTimeout(() => irAlMapa(mapaPedido), 400);
+        if (capturaPedida && mapaPedido) {
+          capturarParaCalibrador(mapaPedido);
+        } else if (mapaPedido) {
+          // El cambio de cantón carga capas; se espera un respiro antes de ir al mapa.
+          setTimeout(() => irAlMapa(mapaPedido), 400);
+        }
+      } else if (capturaPedida && mapaPedido) {
+        window.parent.postMessage({ tipo: 'pe-mapa-png', ok: false, mapa: mapaPedido, error: `no encontré el cantón "${cantonPedido}"` }, destinoCaptura());
       } else {
         avisar(`No encontré el cantón "${cantonPedido}" en la lista.`);
       }
     } else if (mapaPedido) {
-      irAlMapa(mapaPedido);
+      if (capturaPedida) {
+        window.parent.postMessage({ tipo: 'pe-mapa-png', ok: false, mapa: mapaPedido, error: 'no venía el cantón' }, destinoCaptura());
+      } else {
+        irAlMapa(mapaPedido);
+      }
     }
   }
 
@@ -4125,6 +4150,27 @@
     await construirLaminas([id], prog);
     prog.porcentaje(60);
     await capturarLaminasPNG(nombreArchivo, prog);
+  }
+
+  // Lo mismo que descargarMapaPNG, pero en silencio y para el calibrador de perillas: en vez
+  // de bajar el archivo, arma la misma lámina y se la devuelve por postMessage a quien abrió
+  // esta página (ver el bloque "llegar desde el calibrador", donde se llama con ?captura=1).
+  async function capturarParaCalibrador(id) {
+    try {
+      if (!cantonSel) throw new Error('no se pudo elegir el cantón pedido');
+      const m = defMapa(id);
+      if (!m) throw new Error(`no existe el mapa "${id}" en el catálogo del atlas`);
+      await construirLaminas([id]);
+      const laminas = $('laminas').querySelectorAll('.lamina');
+      if (!laminas.length) throw new Error('no se pudo armar la lámina de ese mapa');
+      const canvas = await laminaEnCanvas(laminas[0], 2);
+      const png = canvas.toDataURL('image/png');
+      limpiarLaminas();
+      window.parent.postMessage({ tipo: 'pe-mapa-png', ok: true, mapa: id, canton: $('selCanton').value, png }, destinoCaptura());
+    } catch (e) {
+      limpiarLaminas();
+      window.parent.postMessage({ tipo: 'pe-mapa-png', ok: false, mapa: id, error: String((e && e.message) || e) }, destinoCaptura());
+    }
   }
 
   // PNG de la vista actual del visor
