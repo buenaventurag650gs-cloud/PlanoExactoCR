@@ -1579,6 +1579,58 @@
     "eje_y": "prom",
     "titulo": "Valor promedio del suelo por tipo de zona (₡/m²)"
    }
+  },
+  {
+   "id": "icn-competitividad",
+   "titulo": "Índice de Competitividad Nacional (ICN), por pilar",
+   "tema": "Competitividad cantonal",
+   "institucion": "Consejo de Promoción de la Competitividad (CPC)",
+   "fuenteTexto": "Consejo de Promoción de la Competitividad (CPC) — Índice de Competitividad Nacional (ICN), edición 2026, datos abiertos publicados en icn.cr/data (corte 14 de diciembre de 2026)",
+   "dae": [
+    "DAE-011.2",
+    "DAE-006.1",
+    "DAE-007.5",
+    "DAE-008.2",
+    "DAE-010.1"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-icn"
+   },
+   "columnas": [
+    {
+     "k": "pilar",
+     "t": "Pilar"
+    },
+    {
+     "k": "puntos",
+     "t": "Puntaje (de 100)",
+     "der": true,
+     "dec": 1
+    },
+    {
+     "k": "ranking",
+     "t": "Posición (de 82)",
+     "der": true,
+     "dec": 0
+    },
+    {
+     "k": "desempeno",
+     "t": "Categoría"
+    }
+   ],
+   "resumen": [],
+   "alcance": "Puntaje de 0 a 100 que el CPC calcula para 82 de los 84 cantones del país (no incluye Monteverde ni Puerto Jiménez, cantones nuevos aún sin indicadores propios) a partir de 125 indicadores agrupados en 29 dimensiones y 6 pilares (Instituciones, Infraestructura, Acceso a TICS, Salud, Habilidades y Competencias, Dinamismo de Mercados). Es un índice compuesto y normalizado, no el dato bruto de cada indicador: sirve para comparar cantones entre sí y en el tiempo, no para leer directamente una cifra como 'cantidad de algo'. La categoría de desempeño ('Destacado', 'Altamente competente', 'Competente', 'Emergente', 'Limitado', 'Deficiente') usa un umbral propio por pilar, así que dos pilares con puntajes parecidos pueden caer en categorías distintas. Corresponde a la edición 2026 (la mayoría de los datos de base son de 2025); el sitio también publica los puntajes de 2021 a 2025, que no se trajeron aquí. Se actualiza una vez al año, normalmente en noviembre.",
+   "grafico": {
+    "tipo": "barras_h",
+    "eje_x": "pilar",
+    "eje_y": "puntos",
+    "titulo": "Puntaje del cantón en el Índice de Competitividad Nacional (ICN 2026), por pilar",
+    "excluir_etiqueta": "General (ICN)"
+   }
   }
  ]
 }
