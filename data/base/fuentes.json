@@ -1214,6 +1214,7 @@
    "institucion": "SINAC",
    "fuenteTexto": "SINAC (SNIT) — Áreas Silvestres Protegidas, geoservicio WFS oficial",
    "dae": [
+    "DAE-003.2",
     "DAE-012.4"
    ],
    "forma": "tabla",
@@ -1271,6 +1272,7 @@
    "institucion": "IGN / ICT — Ley 6043",
    "fuenteTexto": "Zona Marítimo Terrestre, capa del atlas PlanoExactoCR, recortada al cantón",
    "dae": [
+    "DAE-003.2",
     "DAE-012.4"
    ],
    "forma": "tabla",
@@ -1369,7 +1371,8 @@
    "institucion": "Dirección de Patrimonio Cultural, Ministerio de Cultura y Juventud",
    "fuenteTexto": "Ministerio de Cultura y Juventud — Bienes Inmuebles Patrimonio Histórico-Arquitectónico (Ley 7555)",
    "dae": [
-    "DAE-002.2"
+    "DAE-002.2",
+    "DAE-012.4"
    ],
    "forma": "tabla",
    "acceso": "directo",
