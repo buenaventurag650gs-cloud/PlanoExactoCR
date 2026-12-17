@@ -150,5 +150,13 @@
     "descripcion": "10. Aprueba remate/*RESOLVER LIQUIDACION//PUESTA EN POSESIÓN*/EV=20/11/2026 15:13",
     "fecha": "2026-11-25T15:09:29.277",
     "detectado": "2026-12-12"
+  },
+  {
+    "ref": "2026206422",
+    "exp": "24-004009-1207-CJ",
+    "nom": "Lote · Parrita",
+    "descripcion": "10. Aprueba remate/EV=08/12/2026 15:47",
+    "fecha": "2026-12-08T16:14:02.52",
+    "detectado": "2026-12-17"
   }
 ]
