@@ -1246,6 +1246,8 @@ async function guardarCatastro(request, env) {
   if (!env.GH_TOKEN) return j({ error: "Falta el token de GitHub (GH_TOKEN) en Cloudflare" }, 500);
   const nuevos = await request.json().catch(() => null);
   if (!nuevos || typeof nuevos !== "object") return j({ error: "Datos inválidos" }, 400);
+  const hoyCR = new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10);
+  for (const k in nuevos) if (nuevos[k] && nuevos[k].sin_resultado) nuevos[k].t = hoyCR;
   const ruta = "/contents/data/catastro_resultados.json";
   const actual = await gh(env, ruta + "?ref=main");
   let previo = {}, sha;

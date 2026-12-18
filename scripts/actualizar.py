@@ -496,14 +496,23 @@ def main():
 
     # 5. Pendientes de catastro, estado y metadatos
     pend = []
-    for r in leer('remates.json', []):
+    RR0 = leer('remates.json', [])
+    for r in RR0:
+        r.pop('ubi', None)
         if r.get('loc') in ('plano', 'finca'): continue
         k = clave(r.get('prov'), r.get('finca'), r.get('der'))
-        if k in cat and cat[k].get('sin_resultado'): continue
+        c = cat.get(k) or {}
+        # «No encontrado» se reintenta pasados 14 días (el SNIT a veces responde vacío por error)
+        if c.get('sin_resultado') and c.get('t') and (dt.date.fromisoformat(a.hoy) - dt.date.fromisoformat(c['t'])).days < 14:
+            r['ubi'] = 'El SNIT no encontró esta finca; se vuelve a intentar cada 14 días.'; continue
         plano = r.get('_planoSnit') or plano_snit(r.get('plano'))
-        if r.get('filial') and not plano: continue   # filial sin plano: la matrícula de filial no sirve para buscar en el catastro
+        if r.get('filial') and not plano:   # filial sin plano: la matrícula de filial no sirve para buscar en el catastro
+            r['ubi'] = 'Filial de condominio sin número de plano: no se puede buscar en el catastro.'; continue
+        r['ubi'] = ('El catastro devolvió un predio que no coincide con el edicto.' if r.get('rev') else
+                    'Pendiente: aún no se consulta al SNIT.' if k not in cat else 'Ubicada por distrito (aproximada).')
         pend.append({'k': k, 'prov': r.get('prov'), 'finca': r.get('finca'), 'der': r.get('der'), 'filial': r.get('filial', False),
                      'plano': plano})
+    escribir('remates.json', [{k: v for k, v in r.items() if v not in (None, [], '')} for r in RR0])
     escribir('pendientes.json', pend)
     resumen['pendientes'] = len(pend)
     estado['actualizado'] = a.hoy
