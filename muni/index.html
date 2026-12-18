@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-app="pacifico">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,14 +8,28 @@
 <link rel="icon" type="image/svg+xml" href="atlas-icon.svg">
 <link rel="apple-touch-icon" href="atlas-icon.svg">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<!-- Identidad de la familia PlanoExactoCR (mismo sistema que inicio.html, Escucha y OBSERVA),
+     acento propio del Atlas: "pacífico". Solo se usa para la franja superior y el logo de
+     abajo — el resto del tablero (oscuro, de trabajo interno) sigue con su propio --accent. -->
+<script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
 <style>
   :root { --bg:#0e1116; --panel:#161b22; --line:#2a313c; --ink:#e6edf3; --muted:#8b949e; --accent:#4f8cff;
           --ok:#3fb950; --warn:#d29922; --off:#8b949e; --bad:#f85149; }
+  /* La franja y el logo usan el acento de familia.css (--a-d) directamente, no --accent de
+     arriba: así no heredan el azul del resto de la interfaz. */
+  .franja { background: linear-gradient(90deg, var(--ink) 0 60%, var(--a-d) 60%); }
+  .marca-atlas { display:inline-flex; align-items:center; gap:6px; text-decoration:none; margin-right:14px; flex:0 0 auto; }
+  .marca-atlas .wm i { color: var(--a-d); }
   * { box-sizing: border-box; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, sans-serif; }
+  /* body en columna: la franja de marca (4px, fija) arriba y #app abajo ocupando el resto,
+     en vez de que ambos reclamen height:100% y el total se pase del viewport. */
+  body { display:flex; flex-direction:column; }
+  .franja { flex:0 0 auto; }
   /* Por defecto (pestaña Mapas) no hay panel lateral: una sola columna. mostrarVista() lo
      cambia a "380px 1fr" cuando se entra al Visor, que sí lo necesita. */
-  #app { display:grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr; height:100%; }
+  #app { display:grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr; flex:1 1 auto; min-height:0; }
   /* Siempre fuera del flujo del grid (position:fixed), para que nunca compitan por una celda
      con #panel/#derecha; solo se ven y actúan en celular (ver "@media (max-width: 780px)"). */
   #panelFondo { display:none; position:fixed; inset:0; z-index:2050; background:rgba(0,0,0,0);
@@ -646,8 +660,10 @@
 <style id="estiloPapel">@page { size: letter; margin: 0; }</style>
 </head>
 <body>
+<div class="franja"></div>
 <div id="app">
   <div id="barraCanton">
+    <a class="marca-atlas" href="https://planoexactocr.com" aria-label="PlanoExactoCR"><span class="wm">ATLAS<i>.</i></span></a>
     <label for="selCanton">Cantón</label>
     <select id="selCanton"><option value="">Elegí el cantón…</option></select>
     <p class="sub">La municipalidad y su escudo se completan solos según el cantón. Se puede cambiar desde cualquier pestaña.</p>
