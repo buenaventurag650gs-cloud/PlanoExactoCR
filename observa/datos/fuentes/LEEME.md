@@ -27,6 +27,20 @@
   respuesta, el archivo se arma con columnas
   `codigo_canton,canton,periodo,valor_colones,area_m2,m2_aprobados`.
 
+- `valor_terreno_cantonal.csv` — **real, histórico discontinuo 2007-2009 y 2015-2022.**
+  Mediana de US$/m² de terreno por cantón y año, agregada de ~69 300 puntos de
+  muestra georreferenciados del ONT (Ministerio de Hacienda): dos servicios
+  ArcGIS REST separados de los polígonos de zonas homogéneas (esos no tienen
+  año — son la plataforma vigente, no una serie histórica):
+  `Referencias_Valor_2007_2009` (33 350 puntos, 2007-2009) y
+  `Referencias_Valor_terreno` / capa "Muestras_Total" (35 954 puntos,
+  2015-2022). No cubre 2010-2014, 2019 ni 2023-2026 — esos huecos quedan
+  `pendiente`, no se interpolan. Se arma con `scripts/actualizar_valor_terreno.py`.
+  Se usa la mediana (no el promedio) porque el valor por punto va de ~US$0.24
+  a más de US$14 000/m² (zonas comerciales atípicas) y el promedio se deja
+  arrastrar por esos extremos. Columnas:
+  `codigo_canton,canton,periodo,valor_usd_m2,muestras`.
+
 `codigo_canton` es el código de tres dígitos que ya usa `data/cantones.geojson` (campo
 `c`: provincia + cantón, ej. `601` = Puntarenas). Mientras `inec_obras_cantonal.csv`
 no exista, `fuga_constructiva` y `costo_m2_construccion` se quedan con

@@ -18,6 +18,11 @@ const ETIQUETAS = {
     unidad: "₡/m²",
     detalle: "Valor de construcción declarado entre área edificada (INEC), por cantón.",
   },
+  valor_terreno_mercado: {
+    nombre: "Valor de terreno (mercado)",
+    unidad: "US$/m²",
+    detalle: "Mediana de referencias de valor de terreno del ONT, por cantón y año. Histórico real pero discontinuo: solo 2007-2009 y 2015-2022.",
+  },
 };
 
 // Escala de intensidad: se arma con el acento de la app (--a-l de familia.css), de casi papel a casi tinta.
@@ -58,10 +63,21 @@ async function cargar() {
     fetch("datos/indicador_zona.json").then((r) => r.json()),
   ]);
 
+  // filasPorCanton[codigo][indicador][periodo] = fila -- cada indicador trae sus
+  // propios periodos (el CFIA cubre 2014-2026, el ONT solo 2007-2009 y 2015-2022),
+  // así que no se puede indexar solo por indicador o se pisan los periodos entre sí.
   const filasPorCanton = {};
+  const periodosPorIndicador = {};
   for (const fila of indicadorZona.filas) {
     filasPorCanton[fila.codigo_zona] ??= {};
-    filasPorCanton[fila.codigo_zona][fila.indicador] = fila;
+    filasPorCanton[fila.codigo_zona][fila.indicador] ??= {};
+    filasPorCanton[fila.codigo_zona][fila.indicador][fila.periodo] = fila;
+
+    periodosPorIndicador[fila.indicador] ??= new Set();
+    if (fila.estado === "calculado") periodosPorIndicador[fila.indicador].add(fila.periodo);
+  }
+  for (const indicador of Object.keys(periodosPorIndicador)) {
+    periodosPorIndicador[indicador] = [...periodosPorIndicador[indicador]].sort();
   }
 
   const mapa = L.map("mapa", { zoomControl: true }).setView([9.7, -84.1], 8);
@@ -71,19 +87,20 @@ async function cargar() {
   ).addTo(mapa);
 
   let indicadorActivo = "intencion_construccion";
+  let periodoActivo = periodosPorIndicador[indicadorActivo]?.at(-1);
   let capa;
 
-  function valorMaximo(indicador) {
+  function valorMaximo(indicador, periodo) {
     const valores = Object.values(filasPorCanton)
-      .map((f) => f[indicador]?.valor)
+      .map((f) => f[indicador]?.[periodo]?.valor)
       .filter((v) => typeof v === "number");
     return valores.length ? Math.max(...valores) : 1;
   }
 
   function estiloPara(feature) {
-    const fila = filasPorCanton[feature.properties.c]?.[indicadorActivo];
+    const fila = filasPorCanton[feature.properties.c]?.[indicadorActivo]?.[periodoActivo];
     return {
-      fillColor: colorPara(fila?.valor, valorMaximo(indicadorActivo)),
+      fillColor: colorPara(fila?.valor, valorMaximo(indicadorActivo, periodoActivo)),
       weight: 1,
       color: "#FCFBF8", // borde claro fijo: la base del mapa (Esri gris claro) es clara también en modo oscuro
       fillOpacity: 0.85,
@@ -91,15 +108,15 @@ async function cargar() {
   }
 
   function popupPara(feature) {
-    const fila = filasPorCanton[feature.properties.c]?.[indicadorActivo];
+    const fila = filasPorCanton[feature.properties.c]?.[indicadorActivo]?.[periodoActivo];
     const etiqueta = ETIQUETAS[indicadorActivo];
     if (!fila || fila.estado === "pendiente") {
-      return `<div class="popup"><b>${feature.properties.k}</b><div class="sin-datos">${etiqueta.nombre}: sin dato todavía</div></div>`;
+      return `<div class="popup"><b>${feature.properties.k}</b><div class="sin-datos">${etiqueta.nombre} (${periodoActivo}): sin dato todavía</div></div>`;
     }
     return `<div class="popup">
       <b>${feature.properties.k}</b>
       <div>${etiqueta.nombre}: ${formatoValor(fila.valor, indicadorActivo)}</div>
-      <div class="cobertura">cobertura: ${fila.cobertura} · ${fila.periodo}</div>
+      <div class="cobertura">periodo: ${fila.periodo}</div>
       <div class="fuente">${fila.fuente ?? ""}${fila.fecha_captura ? " · capturado " + fila.fecha_captura : ""}</div>
     </div>`;
   }
@@ -112,12 +129,30 @@ async function cargar() {
     }).addTo(mapa);
   }
 
+  function repoblarPeriodos() {
+    const selectorPeriodo = document.getElementById("periodo");
+    const periodos = periodosPorIndicador[indicadorActivo] ?? [];
+    selectorPeriodo.innerHTML = periodos
+      .map((p) => `<option value="${p}">${p}</option>`)
+      .join("");
+    periodoActivo = periodos.at(-1);
+    selectorPeriodo.value = periodoActivo ?? "";
+    selectorPeriodo.disabled = periodos.length <= 1;
+  }
+
+  repoblarPeriodos();
   dibujar();
 
   const selector = document.getElementById("indicador");
   selector.addEventListener("change", () => {
     indicadorActivo = selector.value;
     document.getElementById("detalle-indicador").textContent = ETIQUETAS[indicadorActivo].detalle;
+    repoblarPeriodos();
+    dibujar();
+  });
+
+  document.getElementById("periodo").addEventListener("change", (e) => {
+    periodoActivo = e.target.value;
     dibujar();
   });
 

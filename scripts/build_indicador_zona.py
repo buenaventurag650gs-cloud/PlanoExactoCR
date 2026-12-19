@@ -6,11 +6,15 @@ intencion_construccion = m2 CFIA (intencion de construccion), solo por canton. I
                           que cruzarlo. Real, no fabricado -- solo mas parcial que los otros dos.
 fuga_constructiva      = m2 CFIA (intencion) - m2 INEC (obras aprobadas), por canton y periodo.
 costo_m2_construccion  = valor de construccion declarado / area edificada, por canton (INEC).
+valor_terreno_mercado  = mediana de $/m2 de terreno (referencias de muestra del ONT), por
+                          canton y año. Historico real pero discontinuo: 2007-2009 y
+                          2015-2022, nada mas -- ver scripts/actualizar_valor_terreno.py.
 
 Entrada (ver observa/datos/fuentes/LEEME.md — se transcriben a mano de los PDF del CFIA
-y del INEC, no se inventan):
-  observa/datos/fuentes/cfia_m2_cantonal.csv      codigo_canton,canton,periodo,m2_cfia
-  observa/datos/fuentes/inec_obras_cantonal.csv   codigo_canton,canton,periodo,valor_colones,area_m2,m2_aprobados
+y del INEC, o se agregan de los servicios ArcGIS del ONT; nunca se inventan):
+  observa/datos/fuentes/cfia_m2_cantonal.csv       codigo_canton,canton,periodo,m2_cfia
+  observa/datos/fuentes/inec_obras_cantonal.csv    codigo_canton,canton,periodo,valor_colones,area_m2,m2_aprobados
+  observa/datos/fuentes/valor_terreno_cantonal.csv codigo_canton,canton,periodo,valor_usd_m2,muestras
 
 Si el CSV correspondiente todavia no existe, el indicador queda con valor=None y
 estado="pendiente" para ese canton/periodo — nunca se calcula con un numero
@@ -28,6 +32,7 @@ CANTONES_GEOJSON = RAIZ / "data" / "cantones.geojson"
 
 FUENTE_CFIA = "CFIA — Perspectivas de la construcción (intención de construcción, m2 por cantón)"
 FUENTE_INEC = "INEC — Estadísticas de la Construcción (valor y área declarados por cantón)"
+FUENTE_ONT = "ONT, Ministerio de Hacienda — referencias de valor de terreno (muestras georreferenciadas)"
 
 # Periodos de las fuentes no coinciden en formato: CFIA usa el año de la publicación
 # (ej. "2025"), INEC publicaria por trimestre (ej. "2026-Q3"). intencion_construccion
@@ -57,14 +62,16 @@ def main():
 
     cfia = leer_csv(FUENTES / "cfia_m2_cantonal.csv")
     inec = leer_csv(FUENTES / "inec_obras_cantonal.csv")
+    ont = leer_csv(FUENTES / "valor_terreno_cantonal.csv")
 
-    periodos = sorted({p for (_, p) in cfia} | {p for (_, p) in inec}) or ["2026-Q3"]
+    periodos = sorted({p for (_, p) in cfia} | {p for (_, p) in inec} | {p for (_, p) in ont}) or ["2026-Q3"]
 
     filas = []
     for codigo, canton in cantones():
         for periodo in periodos:
             fila_cfia = cfia.get((codigo, periodo))
             fila_inec = inec.get((codigo, periodo))
+            fila_ont = ont.get((codigo, periodo))
 
             # --- intencion_construccion (solo CFIA; preliminar) ---
             if fila_cfia:
@@ -117,6 +124,22 @@ def main():
                     "fuente": None, "fecha_captura": None, "estado": "pendiente",
                 })
 
+            # --- valor_terreno_mercado (ONT, discontinuo: 2007-2009 y 2015-2022) ---
+            if fila_ont:
+                filas.append({
+                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
+                    "indicador": "valor_terreno_mercado",
+                    "valor": round(float(fila_ont["valor_usd_m2"]), 2),
+                    "cobertura": 1, "fuente": f"{FUENTE_ONT} (mediana de {fila_ont['muestras']} muestras)",
+                    "fecha_captura": hoy, "estado": "calculado",
+                })
+            else:
+                filas.append({
+                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
+                    "indicador": "valor_terreno_mercado", "valor": None, "cobertura": 0,
+                    "fuente": None, "fecha_captura": None, "estado": "pendiente",
+                })
+
     salida = {
         "esquema": "codigo_zona, canton, periodo, indicador, valor, cobertura, fuente, fecha_captura, estado",
         "generado": ahora,
@@ -124,6 +147,7 @@ def main():
             "intencion_construccion": "m2 CFIA (intencion de construccion), solo por canton -- preliminar, sin cruzar con INEC",
             "fuga_constructiva": "m2 CFIA (intencion) menos m2 INEC (obras aprobadas), por canton y periodo",
             "costo_m2_construccion": "valor de construccion declarado entre area edificada, INEC, por canton",
+            "valor_terreno_mercado": "mediana de USD/m2 de terreno (muestras del ONT), por canton y año -- historico discontinuo 2007-2009 y 2015-2022",
         },
         "filas": filas,
     }

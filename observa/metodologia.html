@@ -21,10 +21,24 @@ fecha de captura.</p>
 
 <h2>Intención de construcción <span class="pill">(preliminar)</span></h2>
 <p>Los metros cuadrados que los profesionales registran ante el CFIA como <em>intención
-de construcción</em> (antes del permiso municipal), por cantón. Es el mismo insumo que
-usa la Fuga constructiva, pero mostrado solo con el CFIA mientras el INEC no entrega el
-corte por cantón que permite cruzarlo (ver "Cobertura" abajo). Es un dato real, no una
+de construcción</em> (antes del permiso municipal), por cantón y año, 2014-2026 (2026
+parcial, enero-octubre). Se agrega directamente de los archivos de permisos del CFIA
+(un registro por permiso, con cantón, distrito, fecha, tipo de obra y área), no de un
+resumen publicado — se verificó que sumar el área por cantón reproduce exactamente los
+m² que el CFIA ya había publicado para 2025. Es el mismo insumo que usa la Fuga
+constructiva, pero mostrado solo con el CFIA mientras el INEC no entrega el corte por
+cantón que permite cruzarlo (ver "Cobertura" abajo). Es un dato real, no una
 estimación, solo que mide intención, todavía no construcción verificada.</p>
+
+<h2>Valor de terreno (mercado) <span class="pill">(histórico discontinuo)</span></h2>
+<p>Mediana de referencias de valor de terreno en dólares por m², por cantón y año,
+tomada de puntos de muestra georreferenciados que el ONT (Ministerio de Hacienda) usa
+para construir y validar sus zonas homogéneas. Es un dato distinto del de la capa
+"Valores de suelo" del Atlas municipal: esa capa son los polígonos de zona
+<em>vigentes hoy</em> (sin año, porque cada cantón se actualiza por separado), mientras
+que este indicador son las muestras individuales que sí traen año. Solo existen dos
+tramos: 2007-2009 y 2015-2022 — no hay dato para 2010-2014, 2019 ni 2023 en adelante,
+y esos huecos se muestran como "sin dato", nunca se interpolan.</p>
 
 <h2>Fuga constructiva</h2>
 <p>Resta, por cantón y por periodo, los metros cuadrados que los profesionales
@@ -55,10 +69,11 @@ página.</p>
 <h2>Fuentes</h2>
 <table class="tabla fuente-tabla">
   <tr><th>Fuente</th><th>Qué aporta</th></tr>
-  <tr><td>CFIA — Perspectivas de la construcción</td><td>m² de intención de construcción por cantón y trimestre</td></tr>
+  <tr><td>CFIA — Estadísticas APC (permisos)</td><td>m² de intención de construcción por cantón y año, 2014-2026</td></tr>
   <tr><td>CFIA — Informe de obras sin permiso municipal</td><td>confirma el fenómeno de fuga que mide el indicador</td></tr>
   <tr><td>INEC — Estadísticas de la Construcción</td><td>m² de obras aprobadas; valor y área de construcción declarados, por cantón</td></tr>
   <tr><td>BCCR — Índice de Precios de Insumos para la Construcción (IPi-CTR)</td><td>contexto trimestral del costo, por tipo de obra</td></tr>
+  <tr><td>ONT, Ministerio de Hacienda — referencias de valor de terreno</td><td>mediana de US$/m² de terreno por cantón y año, 2007-2009 y 2015-2022</td></tr>
 </table>
 
 <p class="pie-nota">OBSERVA es un proyecto de
