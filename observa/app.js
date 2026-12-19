@@ -67,17 +67,33 @@ async function cargar() {
   // propios periodos (el CFIA cubre 2014-2026, el ONT solo 2007-2009 y 2015-2022),
   // así que no se puede indexar solo por indicador o se pisan los periodos entre sí.
   const filasPorCanton = {};
-  const periodosPorIndicador = {};
+  const periodosPorIndicador = {}; // indicador -> [periodo, ...] ordenados cronologicamente
+  const coberturaPorIndicador = {}; // indicador -> { periodo: cantidad de cantones con dato }
   for (const fila of indicadorZona.filas) {
     filasPorCanton[fila.codigo_zona] ??= {};
     filasPorCanton[fila.codigo_zona][fila.indicador] ??= {};
     filasPorCanton[fila.codigo_zona][fila.indicador][fila.periodo] = fila;
 
-    periodosPorIndicador[fila.indicador] ??= new Set();
-    if (fila.estado === "calculado") periodosPorIndicador[fila.indicador].add(fila.periodo);
+    if (fila.estado === "calculado") {
+      periodosPorIndicador[fila.indicador] ??= new Set();
+      periodosPorIndicador[fila.indicador].add(fila.periodo);
+      coberturaPorIndicador[fila.indicador] ??= {};
+      coberturaPorIndicador[fila.indicador][fila.periodo] = (coberturaPorIndicador[fila.indicador][fila.periodo] ?? 0) + 1;
+    }
   }
   for (const indicador of Object.keys(periodosPorIndicador)) {
     periodosPorIndicador[indicador] = [...periodosPorIndicador[indicador]].sort();
+  }
+
+  // Periodo por defecto: el de mejor cobertura, no el mas reciente -- en
+  // valor_terreno_mercado el ultimo año (2022) tiene menos cantones con dato
+  // que años anteriores, y abrir ahi seria lo menos informativo.
+  function periodoPorDefecto(indicador) {
+    const cobertura = coberturaPorIndicador[indicador] ?? {};
+    const periodos = periodosPorIndicador[indicador] ?? [];
+    // >= en vez de > : entre dos periodos con la misma cobertura maxima, se
+    // queda con el mas reciente (periodos ya viene en orden cronologico).
+    return periodos.reduce((mejor, p) => (cobertura[p] >= (cobertura[mejor] ?? -1) ? p : mejor), periodos[0]);
   }
 
   const mapa = L.map("mapa", { zoomControl: true }).setView([9.7, -84.1], 8);
@@ -87,7 +103,7 @@ async function cargar() {
   ).addTo(mapa);
 
   let indicadorActivo = "intencion_construccion";
-  let periodoActivo = periodosPorIndicador[indicadorActivo]?.at(-1);
+  let periodoActivo = periodoPorDefecto(indicadorActivo);
   let capa;
 
   function valorMaximo(indicador, periodo) {
@@ -135,7 +151,7 @@ async function cargar() {
     selectorPeriodo.innerHTML = periodos
       .map((p) => `<option value="${p}">${p}</option>`)
       .join("");
-    periodoActivo = periodos.at(-1);
+    periodoActivo = periodoPorDefecto(indicadorActivo);
     selectorPeriodo.value = periodoActivo ?? "";
     selectorPeriodo.disabled = periodos.length <= 1;
   }
