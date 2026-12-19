@@ -10,3 +10,4 @@ ck
 
 # Salidas de scripts/build_atlas.py
 salida/
+.cache/

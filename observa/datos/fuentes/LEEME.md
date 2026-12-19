@@ -1,9 +1,15 @@
 # Fuentes crudas
 
-- `cfia_m2_cantonal.csv` — **ya transcrito y real.** m² de intención de construcción
-  por cantón, año 2025, de la tabla nacional de 84 cantones en la [presentación de
-  perspectivas de la construcción 2026 del
-  CFIA](https://cfia.or.cr/site/wp-content/uploads/2024/pdf/descargas/perspectivas/presentacion-de-perspectivas-de-la-construccion-2026.pdf).
+- `cfia_m2_cantonal.csv` — **real, histórico 2014-2026.** m² de intención de
+  construcción por cantón y año, agregados directamente de los archivos APC
+  del CFIA (permiso por permiso: cantón, distrito, fecha, tipo de obra, área
+  en m²), descargados de
+  [cfia.or.cr/site/estadisticas-e-informes-tecnicos/estadisticas-apc](https://cfia.or.cr/site/estadisticas-e-informes-tecnicos/estadisticas-apc/).
+  Se arma con `scripts/actualizar_cfia_apc.py`. 2026 queda marcado como parcial
+  (enero-octubre) porque el CFIA todavía no cierra el año. Verificado: sumar el
+  área del Excel de 2025 por cantón reproduce exactamente los m² que el CFIA ya
+  publicó en su lámina de perspectivas 2026 (ej. San José 533 880 m², Escazú
+  253 329 m²) — no es un cálculo propio, es la misma fuente desagregada.
   Columnas: `codigo_canton,canton,periodo,m2_cfia`.
 
 - `inec_obras_cantonal.csv` — **pendiente.** Necesita valor de construcción declarado
@@ -23,7 +29,7 @@
 
 `codigo_canton` es el código de tres dígitos que ya usa `data/cantones.geojson` (campo
 `c`: provincia + cantón, ej. `601` = Puntarenas). Mientras `inec_obras_cantonal.csv`
-no exista, los dos indicadores de `indicador_zona.json` se quedan con
+no exista, `fuga_constructiva` y `costo_m2_construccion` se quedan con
 `estado: "pendiente"` en todas sus filas — el mapa debe mostrar "sin datos", nunca
-inventar un valor. (`cfia_m2_cantonal.csv` por sí solo no alcanza para calcular nada:
-`fuga_constructiva` necesita restarle el área aprobada del INEC.)
+inventar un valor. (`cfia_m2_cantonal.csv` por sí solo no alcanza para calcular
+`fuga_constructiva`: necesita restarle el área aprobada del INEC.)
