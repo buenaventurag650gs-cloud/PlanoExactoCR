@@ -855,6 +855,28 @@
         "otro": "#bdbdbd"
       }
     },
+    "Puntos calientes de valor de terreno (ONT)": {
+      "color": "#762a83",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 1,
+      "geom": "punto",
+      "rangos": {
+        "campo": "Gi_Bin",
+        "breaks": [-3, -2, -1, 0, 1, 2, 3, 4],
+        "colores": ["#2166ac", "#67a9cf", "#d1e5f0", "#f0f0f0", "#fddbc7", "#ef8a62", "#b2182b"],
+        "etiquetas": [
+          "Punto frío (99% confianza)",
+          "Punto frío (95% confianza)",
+          "Punto frío (90% confianza)",
+          "No significativo",
+          "Punto caliente (90% confianza)",
+          "Punto caliente (95% confianza)",
+          "Punto caliente (99% confianza)"
+        ],
+        "otro": "#eeeeee"
+      }
+    },
     "Valores de suelo (zonas homogéneas ONT)": {
       "color": "#3182bd",
       "trazo": "solido",

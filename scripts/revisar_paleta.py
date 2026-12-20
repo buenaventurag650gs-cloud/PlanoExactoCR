@@ -75,7 +75,9 @@ def main() -> int:
                 if n in estilos and n not in visibles:
                     visibles.append(n)
             for a, b in itertools.combinations(visibles, 2):
-                ca, cb = estilos[a]["color"], estilos[b]["color"]
+                ca, cb = estilos[a].get("color"), estilos[b].get("color")
+                if not ca or not cb:
+                    continue  # capa sin color base (p. ej. las de suelo/geología: solo categorias)
                 if ca == cb:
                     continue          # mismo dato con dos nombres (Red hídrica / Hidrografía)
                 d = distancia(ca, cb)
@@ -98,7 +100,7 @@ def main() -> int:
             print(f"  [{d:5.1f}]  mapa {num}:  {a} ({ca})  ~  {b} ({cb})")
         return 1
 
-    total = len({e["color"] for e in estilos.values()})
+    total = len({e["color"] for e in estilos.values() if e.get("color")})
     print(f"Paleta revisada: {len(estilos)} capas, {total} colores distintos.")
     print(f"Ninguna pareja visible junta queda por debajo de CIE76 {UMBRAL}. Sin problemas.")
     return 0

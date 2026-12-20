@@ -710,6 +710,16 @@
           ]
         },
         {
+          "numero": "7.2b",
+          "id": "eco_valores_zh_calientes",
+          "nombre": "Puntos calientes de valor de terreno (ONT)",
+          "estado": "disponible",
+          "descripcion": "Análisis estadístico Getis-Ord Gi* del propio ONT sobre sus muestras de valor de terreno 2015-2022: dónde hay clústeres reales de valor alto o bajo (punto a punto), no solo el valor puntual de cada muestra. Complementa M7.2.",
+          "insumos": [
+            "Puntos calientes de valor de terreno (ONT)"
+          ]
+        },
+        {
           "numero": "7.3",
           "id": "eco_turismo",
           "nombre": "Turismo (apoyo)",
