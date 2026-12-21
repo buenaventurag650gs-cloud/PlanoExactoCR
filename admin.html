@@ -501,7 +501,7 @@
     badge.textContent = pend ? pend + ' pendiente' + (pend === 1 ? '' : 's') : '';
     badge.style.display = pend ? '' : 'none';
     tb.innerHTML = usuarios.length ? usuarios.map(u => `<tr data-id="${u.id}">
-      <td class="fw-medium">${esc(u.correo)}</td>
+      <td class="fw-medium">${esc(u.correo)} ${u.probado ? '<i class="ti ti-circle-check text-green" title="Abrió el enlace: el correo es suyo"></i>' : '<i class="ti ti-circle-dashed text-secondary" title="Todavía no abrió el enlace del correo"></i>'}</td>
       <td>${esc(u.nombre || '—')}</td>
       <td>${FECHA(u.creado)}</td>
       <td>${FECHA(u.ultimo)}</td>

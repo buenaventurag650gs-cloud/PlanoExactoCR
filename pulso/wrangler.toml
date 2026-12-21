@@ -9,10 +9,17 @@ main = "worker.js"
 compatibility_date = "2026-10-01"
 
 # Subdominio propio bajo la misma zona planoexactocr.com.
-workers_dev = true
+# workers_dev = false: sin la dirección pública *.workers.dev, para que no haya una segunda
+# puerta de entrada al sitio además de pulso.planoexactocr.com.
+workers_dev = false
 routes = [
   { pattern = "pulso.planoexactocr.com", custom_domain = true }
 ]
+
+[vars]
+# Dominio del panel al que apuntan los avisos, y correo que los recibe.
+DOMINIO = "planoexactocr.com"
+AVISOS_A = "planoexactocr@gmail.com"
 
 [assets]
 directory = "."

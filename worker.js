@@ -1108,7 +1108,7 @@ async function admin(request, env, u) {
     await initDBApp(env, app);
     const t = tablaApp(app);
     if (partes[2] === "usuarios" && request.method === "GET") {
-      const r = await env.DB.prepare(`SELECT id, correo, nombre, activo, creado, ultimo, nota FROM ${t} ORDER BY activo ASC, id DESC`).all();
+      const r = await env.DB.prepare(`SELECT id, correo, nombre, activo, probado, creado, ultimo, nota FROM ${t} ORDER BY activo ASC, id DESC`).all();
       return json({ usuarios: r.results }, 200, 0);
     }
     if (partes[2] === "usuario" && request.method === "POST") {
@@ -2344,7 +2344,7 @@ async function manejarPeticion(request, env) {
       const f = await request.formData().catch(() => null);
       const sig = f ? String(f.get("sig") || "/admin") : "/admin";
       if (!f || !igual(String(f.get("clave") || ""), pw)) return paginaAdmin(true, sig);
-      return new Response(null, { status: 303, headers: { "Location": sig.startsWith("/") && !sig.startsWith("//") ? sig : "/admin", "Set-Cookie": galleta(COOKIE_ADMIN, await firmaAdmin(pw), 2592000) } });
+      return new Response(null, { status: 303, headers: { "Location": sig.startsWith("/") && !sig.startsWith("//") ? sig : "/admin", "Set-Cookie": galleta(COOKIE_ADMIN, await firmaAdmin(pw), 86400) } });   // 1 día (antes 30); Cloudflare Access va delante
     }
     if (p === "/__salir") {
       const hs = new Headers({ "Location": "/" });
