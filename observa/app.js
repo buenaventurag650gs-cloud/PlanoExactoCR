@@ -341,9 +341,14 @@ async function cargar() {
       return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${anchoBarra.toFixed(1)}" height="${alto.toFixed(1)}" rx="2" fill="${color}">`
         + `<title>${d.periodo}: ${d.valor.toLocaleString("es-CR")} ${unidad}</title></rect>`;
     }).join("");
+    // Con series largas (p. ej. 2019-2050, 32 periodos) una etiqueta por barra se
+    // encima con la vecina; se muestra solo 1 de cada `salto`, más el periodo activo
+    // aunque no le toque turno, para que siempre se vea cuál año está seleccionado.
+    const salto = Math.max(1, Math.ceil(serie.length / 10));
     const etiquetas = serie.map((d, i) => {
-      const x = i * paso + paso / 2;
       const activa = d.periodo === periodoActivo;
+      if (i % salto !== 0 && !activa) return "";
+      const x = i * paso + paso / 2;
       // Etiqueta corta: solo el primer "token" (el año), para que periodos largos como
       // "2026 (parcial, ene-oct)" no se encimen con el vecino. El periodo completo va
       // en el <title> de la barra y arriba, en el valor grande de la ficha.
