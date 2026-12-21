@@ -91,6 +91,30 @@
           <tbody id="tbPulso"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
         </table></div>
       </div>
+
+      <div class="card mt-3">
+        <div class="card-header"><h3 class="card-title"><i class="ti ti-map-2 me-2"></i>Atlas — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendAtlas"></div></div>
+        <div class="table-responsive"><table class="table table-vcenter card-table">
+          <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+          <tbody id="tbAtlas"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+        </table></div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header"><h3 class="card-title"><i class="ti ti-adjustments me-2"></i>Calibrador PR — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendCalibrador"></div></div>
+        <div class="table-responsive"><table class="table table-vcenter card-table">
+          <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+          <tbody id="tbCalibrador"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+        </table></div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header"><h3 class="card-title"><i class="ti ti-ear me-2"></i>Escucha — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendEscucha"></div></div>
+        <div class="table-responsive"><table class="table table-vcenter card-table">
+          <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+          <tbody id="tbEscucha"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+        </table></div>
+      </div>
     </div></div>
   </div>
 </div>
@@ -463,15 +487,17 @@
     }
   });
 
-  // ---------- Usuarios de OBSERVA y PULSO (aprobación manual) ----------
+  // ---------- Usuarios de las apps satélite (aprobación manual) ----------
   const FECHA = (s) => s ? s.slice(0, 10) : '—';
+  const APPS_ID = { observa: 'Observa', pulso: 'Pulso', atlas: 'Atlas', calibrador: 'Calibrador', escucha: 'Escucha' };
+  const APPS_NOMBRE = { observa: 'OBSERVA', pulso: 'PULSO', atlas: 'ATLAS', calibrador: 'CALIBRA', escucha: 'ESCUCHA' };
   async function cargarApp(app) {
-    const tb = $('tb' + (app === 'observa' ? 'Observa' : 'Pulso'));
+    const tb = $('tb' + APPS_ID[app]);
     const r = await fetch('/api/admin/apps/' + app + '/usuarios', { cache: 'no-store' });
     if (!r.ok) { tb.innerHTML = '<tr><td colspan="7" class="text-secondary">No se pudo cargar.</td></tr>'; return; }
     const usuarios = (await r.json()).usuarios || [];
     const pend = usuarios.filter(u => !u.activo).length;
-    const badge = $('nPend' + (app === 'observa' ? 'Observa' : 'Pulso'));
+    const badge = $('nPend' + APPS_ID[app]);
     badge.textContent = pend ? pend + ' pendiente' + (pend === 1 ? '' : 's') : '';
     badge.style.display = pend ? '' : 'none';
     tb.innerHTML = usuarios.length ? usuarios.map(u => `<tr data-id="${u.id}">
@@ -487,12 +513,12 @@
       </div></td></tr>`).join('') : '<tr><td colspan="7" class="text-secondary">Todavía nadie pidió acceso.</td></tr>';
   }
   function cablearApp(app) {
-    const tb = $('tb' + (app === 'observa' ? 'Observa' : 'Pulso'));
+    const tb = $('tb' + APPS_ID[app]);
     tb.addEventListener('click', async e => {
       const b = e.target.closest('button[data-app-a]'); if (!b) return;
       const tr = b.closest('tr'), id = +tr.dataset.id;
       if (b.dataset.appA === 'eliminar') {
-        if (!(await confirmar('¿Eliminar cuenta?', `Se eliminará la cuenta de «${tr.children[0].textContent}» en ${app === 'observa' ? 'OBSERVA' : 'PULSO'}.`, { peligro: true, ok: 'Eliminar' }))) return;
+        if (!(await confirmar('¿Eliminar cuenta?', `Se eliminará la cuenta de «${tr.children[0].textContent}» en ${APPS_NOMBRE[app]}.`, { peligro: true, ok: 'Eliminar' }))) return;
         const r = await fetch('/api/admin/apps/' + app + '/usuario', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, accion: 'eliminar' }) });
         toast(r.ok ? 'Eliminado' : 'Error', r.ok ? 'success' : 'danger'); if (r.ok) cargarApp(app);
         return;
@@ -510,9 +536,11 @@
         .then(r => toast(r.ok ? 'Nota guardada' : 'No se pudo guardar', r.ok ? 'success' : 'danger'));
     });
   }
-  cablearApp('observa'); cablearApp('pulso');
+  const APPS_SATELITE = ['observa', 'pulso', 'atlas', 'calibrador', 'escucha'];
+  APPS_SATELITE.forEach(cablearApp);
 
-  cargarPagos(); cargar(); cargarCampanas(); cargarActividad(); cargarAbogados(); cargarApp('observa'); cargarApp('pulso');
+  cargarPagos(); cargar(); cargarCampanas(); cargarActividad(); cargarAbogados();
+  APPS_SATELITE.forEach(cargarApp);
 })();
 </script>
 </body></html>

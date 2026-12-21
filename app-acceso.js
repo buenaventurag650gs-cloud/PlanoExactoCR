@@ -32,7 +32,7 @@ async function hashClave(clave, salB64) {
 }
 
 // Nombre de tabla por app. Lista fija para no interpolar nombres de tabla desde afuera.
-export const APPS = ["observa", "pulso"];
+export const APPS = ["observa", "pulso", "atlas", "calibrador", "escucha"];
 export const tabla = (app) => app + "_usuarios";
 
 // Una promesa por app y por "instancia" del Worker (se repite fría en cada cold start,

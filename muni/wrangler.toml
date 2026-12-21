@@ -1,16 +1,18 @@
 # Clon privado para gestión municipal: visor de capas + atlas de cantón.
-# Worker aparte del público (planoexactocr), sin cuentas, sin pagos, sin remates.
-# Protección de acceso: Cloudflare Access (Zero Trust), no un SITE_PASSWORD propio —
-# se configura en el dashboard de Cloudflare, política por correo del equipo.
+# Worker aparte del público (planoexactocr), sin pagos, sin remates.
+# Acceso: cuenta propia (correo + clave), aprobada a mano — ver geoproxy.js y
+# ../app-acceso.js. Usa la MISMA base D1 "planoexactocr-usuarios" que el Worker
+# principal, para que el admin de planoexactocr.com pueda activar estas cuentas.
+# Puede seguir habiendo, además, una política de Cloudflare Access (Zero Trust)
+# configurada en el dashboard; si sigue activa, se suma delante de este candado.
 name = "planoexacto-muni"
 compatibility_date = "2026-10-01"
 
-# Script del Worker: sirve los assets y agrega /geoproxy para las capas del SNIT/CNE/SINAC
-# (que no habilitan CORS y algunas son solo http). Ver geoproxy.js.
+# Script del Worker: sirve los assets, agrega /geoproxy para las capas del SNIT/CNE/SINAC
+# (que no habilitan CORS y algunas son solo http) y el candado de cuentas. Ver geoproxy.js.
 main = "geoproxy.js"
 
-# Subdominio propio bajo la misma zona planoexactocr.com; mientras no exista el
-# registro DNS, Cloudflare Access igual puede protegerlo en la dirección workers.dev.
+# Subdominio propio bajo la misma zona planoexactocr.com.
 workers_dev = true
 routes = [
   { pattern = "atlas.planoexactocr.com", custom_domain = true }
@@ -20,3 +22,9 @@ routes = [
 directory = "."
 not_found_handling = "none"
 binding = "ASSETS"
+run_worker_first = true
+
+# Misma base que planoexactocr (binding DB): guarda la tabla atlas_usuarios.
+[[d1_databases]]
+binding = "DB"
+database_name = "planoexactocr-usuarios"
