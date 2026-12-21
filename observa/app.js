@@ -301,8 +301,12 @@ async function cargar() {
     const etiquetas = serie.map((d, i) => {
       const x = i * paso + paso / 2;
       const activa = d.periodo === periodoActivo;
+      // Etiqueta corta: solo el primer "token" (el año), para que periodos largos como
+      // "2026 (parcial, ene-oct)" no se encimen con el vecino. El periodo completo va
+      // en el <title> de la barra y arriba, en el valor grande de la ficha.
+      const corta = String(d.periodo).split(" ")[0];
       return `<text x="${x.toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="9"`
-        + ` fill="${activa ? "var(--ink)" : "var(--muted)"}" font-weight="${activa ? 700 : 400}">${d.periodo}</text>`;
+        + ` fill="${activa ? "var(--ink)" : "var(--muted)"}" font-weight="${activa ? 700 : 400}">${corta}</text>`;
     }).join("");
     const linea0 = min < 0 && max > 0
       ? `<line x1="0" y1="${y0.toFixed(1)}" x2="${W}" y2="${y0.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`
