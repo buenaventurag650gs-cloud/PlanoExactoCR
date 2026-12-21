@@ -11,3 +11,7 @@ ck
 # Salidas de scripts/build_atlas.py
 salida/
 .cache/
+
+# Descargas crudas del WFS del IGN (ver scripts/build_geometria_ign5k.py); se
+# vuelven a bajar del SNIT, no hace falta versionarlas (63 MB + 35 MB).
+scripts/ref/ign_5k/

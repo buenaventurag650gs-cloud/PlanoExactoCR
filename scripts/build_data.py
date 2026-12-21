@@ -1,4 +1,10 @@
-"""Une remates + predios del catastro + distritos IGN en un solo dataset compacto para el visor."""
+"""Une remates + predios del catastro + distritos IGN en un solo dataset compacto para el visor.
+
+NOTA (dic-2026): la geometría de distritos/cantones que este script y enrich.py armaban
+a partir de scripts/ref/distritos_ign.json (una fuente ya cuantizada a ~111 m) quedó
+reemplazada por scripts/build_geometria_ign5k.py, que usa las capas oficiales del IGN a
+escala 1:5.000 (WFS del SNIT). data/distritos.geojson y data/cantones.geojson ya no se
+regeneran desde acá."""
 import json, re, sys
 from pyproj import Transformer
 from shapely.geometry import shape, Point, Polygon, MultiPolygon, mapping

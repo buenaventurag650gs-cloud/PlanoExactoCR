@@ -1,4 +1,8 @@
-"""Nombre corto, barrio y atributos de cada lote; capas de cantones y zonas de vida para el sitio."""
+"""Nombre corto, barrio y atributos de cada lote; capas de cantones y zonas de vida para el sitio.
+
+NOTA (dic-2026): data/cantones.geojson ya no sale de acá (disolviendo distritos.geojson
+por unary_union). Ver scripts/build_geometria_ign5k.py — usa la capa cantonal oficial
+del IGN (escala 1:5.000), separada de la distrital, en vez de disolverla."""
 import json, re, unicodedata
 from shapely.geometry import shape, mapping, Polygon, MultiPolygon
 from shapely.ops import unary_union
