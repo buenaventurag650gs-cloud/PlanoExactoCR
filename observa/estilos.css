@@ -3,7 +3,7 @@
 
 :root {
   --sea: color-mix(in oklab, var(--accent) 6%, var(--bg));
-  --sin-datos: color-mix(in oklab, var(--line) 80%, var(--bg));
+  --sin-datos: #ffffff;
 }
 
 html, body { margin: 0; height: 100%; }
