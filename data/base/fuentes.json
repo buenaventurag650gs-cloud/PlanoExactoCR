@@ -1208,6 +1208,74 @@
    "alcance": "OpenStreetMap no es un registro oficial: no sustituye el censo de patentes municipal ni mide tamaño de empresa o empleo. Cuenta comercios (shop), oficinas y servicios profesionales (office), talleres y pequeña industria (craft), y una lista de amenities/turismo típicamente comerciales (restaurantes, bancos, gasolineras, farmacias, hospedaje, etc.). La cobertura de OSM en Costa Rica es despareja por cantón: buena donde hay mapeo comunitario activo, floja en otras zonas, así que un cantón con pocos resultados puede tener más actividad real de la que aparece. Se consulta directo desde el navegador (igual que el atlas): Overpass limita cuántas consultas concurrentes acepta por IP, y pasarla por el worker compartiría ese límite entre todas las personas del sitio."
   },
   {
+   "id": "osm-facilidades-comunales",
+   "titulo": "Instalaciones deportivas, comunales, culturales y mercados en OpenStreetMap",
+   "tema": "Equipamiento comunal",
+   "institucion": "OpenStreetMap (Overpass API)",
+   "fuenteTexto": "OpenStreetMap, vía Overpass API — canchas, gimnasios, piscinas, salones comunales, casas de la cultura, museos, teatros, cines y mercados (misma capa 'Facilidades comunales' del atlas PlanoExactoCR)",
+   "dae": [
+    "DAE-008.3",
+    "DAE-008.5"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "overpass",
+    "clasificar": "comunal",
+    "selectores": "node[\"leisure\"~\"^(sports_centre|pitch|stadium|track|swimming_pool|fitness_centre)$\"];way[\"leisure\"~\"^(sports_centre|pitch|stadium|track|swimming_pool|fitness_centre)$\"];node[\"amenity\"~\"^(community_centre|social_facility|marketplace|arts_centre|theatre|cinema|townhall)$\"];way[\"amenity\"~\"^(community_centre|social_facility|marketplace|arts_centre|theatre|cinema|townhall)$\"];node[\"tourism\"=\"museum\"];way[\"tourism\"=\"museum\"];",
+    "filtro": {
+     "tipo": "bbox"
+    }
+   },
+   "columnas": [
+    {
+     "k": "categoria",
+     "t": "Categoría"
+    },
+    {
+     "k": "subtipo",
+     "t": "Tipo"
+    },
+    {
+     "k": "nombre",
+     "t": "Nombre"
+    }
+   ],
+   "agrupar": {
+    "k": "categoria",
+    "suma": "cnt",
+    "t": "Facilidades por categoría"
+   },
+   "resumen": [
+    {
+     "t": "Instalaciones deportivas (OSM)",
+     "op": "contar",
+     "k": "categoria",
+     "v": "Deportivo"
+    },
+    {
+     "t": "Salones comunales y afines (OSM)",
+     "op": "contar",
+     "k": "categoria",
+     "v": "Comunal"
+    },
+    {
+     "t": "Mercados (OSM)",
+     "op": "contar",
+     "k": "categoria",
+     "v": "Mercado"
+    },
+    {
+     "t": "Espacios culturales (OSM)",
+     "op": "contar",
+     "k": "categoria",
+     "v": "Cultural"
+    }
+   ],
+   "alcance": "OpenStreetMap no es un registro oficial: no sustituye el inventario municipal ni dice quién administra cada instalación, en qué estado está o si tiene equipamiento. Cuenta canchas, gimnasios, piscinas y polideportivos (leisure), salones comunales, casas de la cultura y salones municipales, mercados (sin distinguir mercado municipal permanente de feria del agricultor, porque OpenStreetMap no siempre marca esa diferencia), y museos, teatros y cines. No incluye CEN-CINAI ni centros de cuido (no tienen una etiqueta propia y consistente en OpenStreetMap). La cobertura de OSM en Costa Rica es despareja por cantón: un cantón con pocos resultados puede tener más instalaciones reales de las que aparecen aquí. Se consulta directo desde el navegador, igual que la capa del atlas."
+  },
+  {
    "id": "sinac-areas-protegidas",
    "titulo": "Áreas silvestres protegidas (declaratorias SINAC)",
    "tema": "Declaratorias y áreas protegidas",

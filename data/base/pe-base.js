@@ -188,17 +188,34 @@
       .map(function (sel) { return sel + '(' + sw + ',' + w + ',' + n + ',' + e + ');'; }).join('');
     var ql = '[out:json][timeout:40];(' + cuerpo + ');out tags;';
     var url = 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(ql);
+    // Dos clasificaciones posibles según qué etiquetas trae el selector: la económica
+    // (comercios, oficinas, talleres, servicios, hospedaje — la de siempre) y la de
+    // facilidades comunales (deporte, salones comunales, cultura, mercados). Se elige
+    // con s.clasificar para no tocar el resultado de las fuentes que ya usan esto.
+    var clasificar = s.clasificar === 'comunal' ? function (t) {
+      var categoria = t.leisure ? 'Deportivo'
+        : t.amenity === 'marketplace' ? 'Mercado'
+          : (t.amenity === 'community_centre' || t.amenity === 'social_facility' || t.amenity === 'townhall') ? 'Comunal'
+            : (t.amenity === 'arts_centre' || t.amenity === 'theatre' || t.amenity === 'cinema') ? 'Cultural'
+              : t.tourism === 'museum' ? 'Cultural'
+                : 'Otro';
+      var subtipo = t.leisure || t.amenity || t.tourism || '';
+      return { categoria: categoria, subtipo: subtipo };
+    } : function (t) {
+      var categoria = t.shop ? 'Comercio'
+        : t.office ? 'Oficina o servicio profesional'
+          : t.craft ? 'Taller o pequeña industria'
+            : t.amenity ? 'Servicio (restaurante, banco, combustible…)'
+              : t.tourism ? 'Hospedaje'
+                : 'Otro';
+      var subtipo = t.shop || t.office || t.craft || t.amenity || t.tourism || '';
+      return { categoria: categoria, subtipo: subtipo };
+    };
     return conTope(url, 45000).then(function (r) { return r.json(); }).then(function (j) {
       return (j.elements || []).map(function (el) {
         var t = el.tags || {};
-        var categoria = t.shop ? 'Comercio'
-          : t.office ? 'Oficina o servicio profesional'
-            : t.craft ? 'Taller o pequeña industria'
-              : t.amenity ? 'Servicio (restaurante, banco, combustible…)'
-                : t.tourism ? 'Hospedaje'
-                  : 'Otro';
-        var subtipo = t.shop || t.office || t.craft || t.amenity || t.tourism || '';
-        return { categoria: categoria, subtipo: subtipo, nombre: t.name || '', cnt: 1 };
+        var c = clasificar(t);
+        return { categoria: c.categoria, subtipo: c.subtipo, nombre: t.name || '', cnt: 1 };
       });
     });
   }
