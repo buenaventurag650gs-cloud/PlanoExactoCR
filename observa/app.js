@@ -77,10 +77,26 @@ const ESCALA = [
   mezcla(ACENTO, "#0B1210", 0.62),
 ];
 
-function colorPara(valor, maxEscala) {
+// Cortes por cuantiles, no por fracción del máximo. La construcción está muy
+// concentrada: a nivel de distrito, unos pocos (Liberia, Osa) tienen valores
+// enormes y una escala lineal los pinta oscuros y deja los otros 490 del mismo
+// tono pálido, como si no pasara nada en ellos. Con cuantiles cada clase lleva
+// más o menos la misma cantidad de zonas y el mapa vuelve a distinguir.
+function cortesPorCuantil(valores) {
+  const ord = valores.filter((v) => typeof v === "number").sort((a, b) => a - b);
+  if (!ord.length) return [];
+  const cortes = [];
+  for (let i = 1; i < ESCALA.length; i++) {
+    cortes.push(ord[Math.floor((i / ESCALA.length) * (ord.length - 1))]);
+  }
+  return cortes;
+}
+
+function colorPara(valor, cortes) {
   if (valor === null || valor === undefined) return leerToken("--sin-datos", "#eeeeee");
-  const fraccion = maxEscala > 0 ? Math.max(0, Math.min(1, valor / maxEscala)) : 0;
-  return ESCALA[Math.min(ESCALA.length - 1, Math.floor(fraccion * (ESCALA.length - 1)))];
+  let i = 0;
+  while (i < cortes.length && valor >= cortes[i]) i++;
+  return ESCALA[Math.min(i, ESCALA.length - 1)];
 }
 
 function formatoValor(valor, indicador) {
@@ -154,25 +170,54 @@ async function cargar() {
     return ps.reduce((mejor, p) => (cob[p] >= (cob[mejor] ?? -1) ? p : mejor), ps[0]);
   }
 
-  function valorMaximo() {
-    let max = 0;
+  function valoresActivos() {
+    const vs = [];
     for (const porInd of Object.values(actual.porZona)) {
       const v = porInd[indicadorActivo]?.[periodoActivo]?.valor;
-      if (typeof v === "number" && v > max) max = v;
+      if (typeof v === "number") vs.push(v);
     }
-    return max || 1;
+    return vs;
   }
 
   function filaDe(feature) {
     return actual.porZona[feature.properties.c]?.[indicadorActivo]?.[periodoActivo];
   }
 
+  // La leyenda muestra los cortes reales de cada clase, no un "baja/alta" genérico:
+  // como los cortes son cuantiles del periodo que se está viendo, cambian al cambiar
+  // de indicador o de año, y sin los números no se sabría qué significa cada tono.
+  const leyenda = L.control({ position: "bottomleft" });
+  leyenda.onAdd = () => { leyenda._div = L.DomUtil.create("div", "leyenda"); return leyenda._div; };
+
+  function corto(v) {
+    if (Math.abs(v) >= 1e6) return (v / 1e6).toLocaleString("es-CR", { maximumFractionDigits: 1 }) + " M";
+    if (Math.abs(v) >= 1000) return Math.round(v / 1000).toLocaleString("es-CR") + " mil";
+    return v.toLocaleString("es-CR", { maximumFractionDigits: 2 });
+  }
+
+  function actualizarLeyenda(cortes) {
+    if (!leyenda._div) return;
+    const unidad = ETIQUETAS[indicadorActivo]?.unidad ?? "";
+    const filas = ESCALA.map((color, i) => {
+      const desde = i === 0 ? null : cortes[i - 1];
+      const hasta = cortes[i];
+      let txt;
+      if (desde === null) txt = `menos de ${corto(hasta)}`;
+      else if (hasta === undefined) txt = `${corto(desde)} o más`;
+      else txt = `${corto(desde)} a ${corto(hasta)}`;
+      return `<div><span class="cuadro" style="background:${color}"></span>${txt}</div>`;
+    });
+    leyenda._div.innerHTML = `<strong>${unidad}</strong>${filas.join("")}
+      <div><span class="cuadro" style="background:var(--sin-datos)"></span>sin dato</div>`;
+  }
+
   function dibujar() {
-    const max = valorMaximo();
+    const cortes = cortesPorCuantil(valoresActivos());
+    actualizarLeyenda(cortes);
     if (capa) mapa.removeLayer(capa);
     capa = L.geoJSON(actual.geo, {
       style: (feature) => ({
-        fillColor: colorPara(filaDe(feature)?.valor, max),
+        fillColor: colorPara(filaDe(feature)?.valor, cortes),
         weight: nivelActivo === "distrito" ? 0.5 : 1,
         color: "#FCFBF8", // borde claro fijo: la base Esri es clara también en modo oscuro
         fillOpacity: 0.85,
@@ -224,6 +269,7 @@ async function cargar() {
     dibujar();
   }
 
+  leyenda.addTo(mapa); // antes del primer dibujo: si no, la leyenda nace vacía
   refrescar();
 
   document.getElementById("nivel").addEventListener("change", async (e) => {
@@ -249,17 +295,6 @@ async function cargar() {
     periodoActivo = e.target.value;
     dibujar();
   });
-
-  const leyenda = L.control({ position: "bottomleft" });
-  leyenda.onAdd = () => {
-    const div = L.DomUtil.create("div", "leyenda");
-    div.innerHTML = `<strong>Intensidad</strong>
-      <span class="cuadro" style="background:${ESCALA[0]}"></span>baja
-      <span class="cuadro" style="background:${ESCALA[ESCALA.length - 1]}"></span>alta
-      <br><span class="cuadro" style="background:var(--sin-datos)"></span>sin dato`;
-    return div;
-  };
-  leyenda.addTo(mapa);
 }
 
 cargar().catch((err) => {
