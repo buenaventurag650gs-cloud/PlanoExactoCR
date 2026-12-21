@@ -240,31 +240,114 @@ async function cargar() {
     const cortes = cortesPorCuantil(valoresActivos());
     actualizarLeyenda(cortes);
     if (capa) mapa.removeLayer(capa);
+    const pesoBase = nivelActivo === "distrito" ? 0.5 : 1;
     capa = L.geoJSON(actual.geo, {
       style: (feature) => ({
+        className: "zona",
         fillColor: colorPara(filaDe(feature)?.valor, cortes),
-        weight: nivelActivo === "distrito" ? 0.5 : 1,
+        weight: pesoBase,
         color: "#FCFBF8", // borde claro fijo: la base Esri es clara también en modo oscuro
         fillOpacity: 0.85,
       }),
       onEachFeature: (feature, layer) => {
-        const fila = filaDe(feature);
-        const etiqueta = ETIQUETAS[indicadorActivo];
-        const nombre = actual.nombre(feature.properties);
-        if (!fila) {
-          layer.bindPopup(`<div class="popup"><b>${nombre}</b>
-            <div class="sin-datos">${etiqueta.nombre}${periodoActivo ? ` (${periodoActivo})` : ""}: sin dato</div></div>`);
-          return;
-        }
-        layer.bindPopup(`<div class="popup">
-          <b>${nombre}</b>
-          <div>${etiqueta.nombre}: ${formatoValor(fila.valor, indicadorActivo)}</div>
-          <div class="cobertura">periodo: ${periodoActivo}</div>
-          <div class="fuente">${fila.fuente}${actual.fechaCaptura ? " · capturado " + actual.fechaCaptura : ""}</div>
-        </div>`);
+        layer.on("click", () => abrirFicha(feature));
+        layer.on("mouseover", () => layer.setStyle({ weight: pesoBase + 1.5 }));
+        layer.on("mouseout", () => layer.setStyle({ weight: pesoBase }));
       },
     }).addTo(mapa);
+    if (codigoAbierto != null) pintarFicha(); // refleja el nuevo indicador/periodo si la ficha está abierta
   }
+
+  // ---------- ficha de detalle ----------
+  const panel = document.getElementById("ficha");
+  let codigoAbierto = null;
+  let nombreAbierto = "";
+
+  // Serie de todos los periodos con dato de este indicador para una zona, en orden.
+  // Es lo que alimenta el historial: deja ver dónde cae el periodo activo frente al resto.
+  function construirHistorial(codigo, indicador) {
+    const porPeriodo = actual.porZona[codigo]?.[indicador] ?? {};
+    const periodos = actual.periodos[indicador] ?? [];
+    return periodos
+      .map((p) => ({ periodo: p, valor: porPeriodo[p]?.valor }))
+      .filter((d) => typeof d.valor === "number");
+  }
+
+  // Gráfico de barras en SVG, sin librerías: una barra por periodo, con línea base en
+  // cero (hay indicadores como fuga_constructiva que pueden ser negativos) y la barra
+  // del periodo activo resaltada en el color de acento de la familia.
+  function graficoHistorial(serie, indicador) {
+    if (serie.length < 2) return "";
+    const unidad = ETIQUETAS[indicador]?.unidad ?? "";
+    const W = 300, H = 120, padT = 10, padB = 18;
+    const valores = serie.map((d) => d.valor);
+    const max = Math.max(...valores, 0);
+    const min = Math.min(...valores, 0);
+    const rango = (max - min) || 1;
+    const esc = (v) => H - padB - ((v - min) / rango) * (H - padT - padB);
+    const y0 = esc(0);
+    const paso = W / serie.length;
+    const anchoBarra = Math.max(paso * 0.55, 3);
+    const barras = serie.map((d, i) => {
+      const x = i * paso + (paso - anchoBarra) / 2;
+      const yVal = esc(d.valor);
+      const y = Math.min(yVal, y0);
+      const alto = Math.max(Math.abs(yVal - y0), 1.5);
+      const activa = d.periodo === periodoActivo;
+      const color = activa ? "var(--accent)" : "var(--line)";
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${anchoBarra.toFixed(1)}" height="${alto.toFixed(1)}" rx="2" fill="${color}">`
+        + `<title>${d.periodo}: ${d.valor.toLocaleString("es-CR")} ${unidad}</title></rect>`;
+    }).join("");
+    const etiquetas = serie.map((d, i) => {
+      const x = i * paso + paso / 2;
+      const activa = d.periodo === periodoActivo;
+      return `<text x="${x.toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="9"`
+        + ` fill="${activa ? "var(--ink)" : "var(--muted)"}" font-weight="${activa ? 700 : 400}">${d.periodo}</text>`;
+    }).join("");
+    const linea0 = min < 0 && max > 0
+      ? `<line x1="0" y1="${y0.toFixed(1)}" x2="${W}" y2="${y0.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`
+      : "";
+    return `<svg class="fhist-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${linea0}${barras}${etiquetas}</svg>`;
+  }
+
+  function pintarFicha() {
+    if (codigoAbierto == null) return;
+    const fila = actual.porZona[codigoAbierto]?.[indicadorActivo]?.[periodoActivo];
+    const etiqueta = ETIQUETAS[indicadorActivo];
+    const serie = construirHistorial(codigoAbierto, indicadorActivo);
+    const grafico = graficoHistorial(serie, indicadorActivo);
+    panel.innerHTML = `
+      <div class="fhead">
+        <div class="ftitle"><h2>${nombreAbierto}</h2><div class="where">${etiqueta.nombre}</div></div>
+        <button type="button" class="x" id="fx" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="fbody">
+        ${fila
+          ? `<div class="fvalor"><span class="big">${formatoValor(fila.valor, indicadorActivo)}</span>`
+            + `<span class="periodo">${periodoActivo}</span></div>`
+            + `<div class="ffuente">${fila.fuente}${actual.fechaCaptura ? " · capturado " + actual.fechaCaptura : ""}</div>`
+          : `<div class="fvalor sin-datos">${etiqueta.nombre}${periodoActivo ? ` (${periodoActivo})` : ""}: sin dato</div>`}
+        ${serie.length >= 2 ? `<div class="fhist"><h3>Historial</h3>${grafico}</div>` : ""}
+      </div>`;
+  }
+
+  function abrirFicha(feature) {
+    codigoAbierto = feature.properties.c;
+    nombreAbierto = actual.nombre(feature.properties);
+    pintarFicha();
+    panel.classList.add("abierta");
+    panel.setAttribute("aria-hidden", "false");
+  }
+
+  function cerrarFicha() {
+    panel.classList.remove("abierta");
+    panel.setAttribute("aria-hidden", "true");
+    codigoAbierto = null;
+  }
+
+  panel.addEventListener("click", (e) => {
+    if (e.target.closest("#fx")) cerrarFicha();
+  });
 
   function repoblarIndicadores() {
     const sel = document.getElementById("indicador");
@@ -302,6 +385,7 @@ async function cargar() {
     sel.disabled = true;
     try {
       nivelActivo = sel.value;
+      cerrarFicha();
       actual = await nivelDatos(nivelActivo);
       refrescar();
     } finally {
