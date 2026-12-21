@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
-"""Calcula los indicadores propios de OBSERVA y escribe observa/datos/indicador_zona.json.
+"""Calcula los indicadores de OBSERVA por cantón y por distrito.
 
-intencion_construccion = m2 CFIA (intencion de construccion), solo por canton. Indicador
-                          preliminar: usa unicamente el CFIA, mientras no haya INEC con
-                          que cruzarlo. Real, no fabricado -- solo mas parcial que los otros dos.
-fuga_constructiva      = m2 CFIA (intencion) - m2 INEC (obras aprobadas), por canton y periodo.
-costo_m2_construccion  = valor de construccion declarado / area edificada, por canton (INEC).
-valor_terreno_mercado  = mediana de $/m2 de terreno (referencias de muestra del ONT), por
-                          canton y año. Historico real pero discontinuo: 2007-2009 y
-                          2015-2022, nada mas -- ver scripts/actualizar_valor_terreno.py.
+Salidas:
+  observa/datos/indicador_zona.json      84 cantones  (codigo de 3 dígitos)
+  observa/datos/indicador_distrito.json  494 distritos (codigo de 5 dígitos)
 
-Entrada (ver observa/datos/fuentes/LEEME.md — se transcriben a mano de los PDF del CFIA
-y del INEC, o se agregan de los servicios ArcGIS del ONT; nunca se inventan):
-  observa/datos/fuentes/cfia_m2_cantonal.csv       codigo_canton,canton,periodo,m2_cfia
-  observa/datos/fuentes/inec_obras_cantonal.csv    codigo_canton,canton,periodo,valor_colones,area_m2,m2_aprobados
-  observa/datos/fuentes/valor_terreno_cantonal.csv codigo_canton,canton,periodo,valor_usd_m2,muestras
+Indicadores (los cinco primeros salen del CFIA y existen en los dos niveles):
 
-Si el CSV correspondiente todavia no existe, el indicador queda con valor=None y
-estado="pendiente" para ese canton/periodo — nunca se calcula con un numero
-inventado ni se deja en cero.
+  intencion_construccion     m2 en trámite ante el CFIA.
+  participacion_habitacional % del área que es vivienda (obra HABITACIONAL).
+  vivienda_interes_social    m2 de casa de interés social.
+  participacion_obra_nueva   % del área que es obra nueva, no remodelación ni ampliación.
+  densificacion              pisos promedio por proyecto.
+  valor_terreno_mercado      mediana de US$/m2 de terreno (ONT). Solo cantón.
+  fuga_constructiva          m2 CFIA menos m2 aprobados por el INEC. Pendiente.
+  costo_m2_construccion      valor declarado entre área edificada (INEC). Pendiente.
+
+Entrada (ver observa/datos/fuentes/LEEME.md; nunca se inventa un número):
+  cfia_cantonal.csv / cfia_distrital.csv   los arma scripts/actualizar_cfia_apc.py
+  valor_terreno_cantonal.csv               lo arma scripts/actualizar_valor_terreno.py
+  inec_obras_cantonal.csv                  todavía no existe
+
+Solo se escriben las filas que SÍ tienen dato. Una zona sin fila en un periodo se
+dibuja como "sin dato": nunca como cero, que significaría que no se construyó nada.
 """
 import csv
 import json
@@ -27,133 +31,172 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 FUENTES = RAIZ / "observa" / "datos" / "fuentes"
-SALIDA = RAIZ / "observa" / "datos" / "indicador_zona.json"
-CANTONES_GEOJSON = RAIZ / "data" / "cantones.geojson"
+DATOS = RAIZ / "observa" / "datos"
 
-FUENTE_CFIA = "CFIA — Perspectivas de la construcción (intención de construcción, m2 por cantón)"
-FUENTE_INEC = "INEC — Estadísticas de la Construcción (valor y área declarados por cantón)"
-FUENTE_ONT = "ONT, Ministerio de Hacienda — referencias de valor de terreno (muestras georreferenciadas)"
+FUENTE_CFIA = "CFIA — permisos registrados en el APC"
+FUENTE_INEC = "INEC — Estadísticas de la Construcción"
+FUENTE_ONT = "ONT, Ministerio de Hacienda — referencias de valor de terreno"
 
-# Periodos de las fuentes no coinciden en formato: CFIA usa el año de la publicación
-# (ej. "2025"), INEC publicaria por trimestre (ej. "2026-Q3"). intencion_construccion
-# es el unico indicador que depende solo de CFIA, asi que se calcula sobre los
-# periodos propios de CFIA, no sobre la union con INEC.
+# Pisos promedio: por debajo de este número de proyectos con el dato registrado, el
+# promedio es ruido (un solo edificio alto mueve toda la zona), así que no se publica.
+MIN_PROYECTOS_NIVELES = 5
+
+NIVELES = [
+    ("canton", "cfia_cantonal.csv", "indicador_zona.json"),
+    ("distrito", "cfia_distrital.csv", "indicador_distrito.json"),
+]
+
+INDICADORES = {
+    "intencion_construccion": {
+        "descripcion": "m2 de obra registrados ante el CFIA (intención de construcción)",
+        "unidad": "m²",
+    },
+    "participacion_habitacional": {
+        "descripcion": "porcentaje del área registrada que es vivienda",
+        "unidad": "%",
+    },
+    "vivienda_interes_social": {
+        "descripcion": "m2 de casa de interés social registrados ante el CFIA",
+        "unidad": "m²",
+    },
+    "participacion_obra_nueva": {
+        "descripcion": "porcentaje del área que es obra nueva (no remodelación ni ampliación)",
+        "unidad": "%",
+    },
+    "densificacion": {
+        "descripcion": f"pisos promedio por proyecto (mínimo {MIN_PROYECTOS_NIVELES} proyectos con el dato)",
+        "unidad": "pisos",
+    },
+    "valor_terreno_mercado": {
+        "descripcion": "mediana de US$/m2 de terreno, muestras del ONT; histórico discontinuo 2007-2009 y 2015-2022",
+        "unidad": "US$/m²",
+    },
+    "fuga_constructiva": {
+        "descripcion": "m2 registrados ante el CFIA menos m2 aprobados según el INEC",
+        "unidad": "m²",
+    },
+    "costo_m2_construccion": {
+        "descripcion": "valor de construcción declarado entre área edificada, según el INEC",
+        "unidad": "₡/m²",
+    },
+}
 
 
-def leer_csv(ruta):
+def leer_csv(ruta, campo_codigo="codigo"):
     if not ruta.exists():
         return {}
-    filas = {}
     with ruta.open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            clave = (int(row["codigo_canton"]), row["periodo"])
-            filas[clave] = row
-    return filas
+        return {(int(r[campo_codigo]), r["periodo"]): r for r in csv.DictReader(fh)}
 
 
-def cantones():
-    datos = json.loads(CANTONES_GEOJSON.read_text(encoding="utf-8"))
-    return [(f["properties"]["c"], f["properties"]["k"]) for f in datos["features"]]
+def indicadores_cfia(r):
+    """Devuelve [(indicador, valor), ...] a partir de una fila del CSV del CFIA."""
+    m2 = float(r["m2_total"])
+    out = [("intencion_construccion", round(m2, 1)),
+           ("vivienda_interes_social", round(float(r["m2_interes_social"]), 1))]
+    if m2 > 0:
+        out.append(("participacion_habitacional", round(100 * float(r["m2_habitacional"]) / m2, 1)))
+        out.append(("participacion_obra_nueva", round(100 * float(r["m2_nuevo"]) / m2, 1)))
+    con_niveles = int(r["proyectos_con_niveles"])
+    if con_niveles >= MIN_PROYECTOS_NIVELES:
+        out.append(("densificacion", round(float(r["niveles_suma"]) / con_niveles, 2)))
+    return out
 
 
 def main():
     hoy = date.today().isoformat()
     ahora = datetime.now(timezone.utc).isoformat()
+    ont = leer_csv(FUENTES / "valor_terreno_cantonal.csv", "codigo_canton")
+    inec = leer_csv(FUENTES / "inec_obras_cantonal.csv", "codigo_canton")
 
-    cfia = leer_csv(FUENTES / "cfia_m2_cantonal.csv")
-    inec = leer_csv(FUENTES / "inec_obras_cantonal.csv")
-    ont = leer_csv(FUENTES / "valor_terreno_cantonal.csv")
+    for nivel, archivo_cfia, archivo_salida in NIVELES:
+        cfia = leer_csv(FUENTES / archivo_cfia)
+        if not cfia:
+            print(f"falta {archivo_cfia}, se omite {nivel}")
+            continue
 
-    periodos = sorted({p for (_, p) in cfia} | {p for (_, p) in inec} | {p for (_, p) in ont}) or ["2026-Q3"]
+        filas = []
+        for (codigo, periodo), r in sorted(cfia.items()):
+            base = {"codigo_zona": codigo, "zona": r["nombre"], "periodo": periodo,
+                    "fecha_captura": hoy, "estado": "calculado"}
+            for indicador, valor in indicadores_cfia(r):
+                filas.append({**base, "indicador": indicador, "valor": valor,
+                              "cobertura": int(r["proyectos"]), "fuente": FUENTE_CFIA})
 
-    filas = []
-    for codigo, canton in cantones():
-        for periodo in periodos:
-            fila_cfia = cfia.get((codigo, periodo))
-            fila_inec = inec.get((codigo, periodo))
-            fila_ont = ont.get((codigo, periodo))
+            if nivel == "canton":
+                fila_ont = ont.get((codigo, periodo))
+                if fila_ont:
+                    filas.append({**base, "indicador": "valor_terreno_mercado",
+                                  "valor": round(float(fila_ont["valor_usd_m2"]), 2),
+                                  "cobertura": int(fila_ont["muestras"]),
+                                  "fuente": f"{FUENTE_ONT} (mediana de {fila_ont['muestras']} muestras)"})
+                fila_inec = inec.get((codigo, periodo))
+                if fila_inec:
+                    m2_cfia = float(r["m2_total"])
+                    filas.append({**base, "indicador": "fuga_constructiva",
+                                  "valor": round(m2_cfia - float(fila_inec["m2_aprobados"]), 1),
+                                  "cobertura": 1, "fuente": f"{FUENTE_CFIA}; {FUENTE_INEC}"})
+                    if float(fila_inec.get("area_m2") or 0) > 0:
+                        filas.append({**base, "indicador": "costo_m2_construccion",
+                                      "valor": round(float(fila_inec["valor_colones"]) / float(fila_inec["area_m2"])),
+                                      "cobertura": 1, "fuente": FUENTE_INEC})
 
-            # --- intencion_construccion (solo CFIA; preliminar) ---
-            if fila_cfia:
-                filas.append({
-                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
-                    "indicador": "intencion_construccion",
-                    "valor": round(float(fila_cfia["m2_cfia"]), 1),
-                    "cobertura": 1, "fuente": FUENTE_CFIA,
-                    "fecha_captura": hoy, "estado": "calculado",
-                })
-            else:
-                filas.append({
-                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
-                    "indicador": "intencion_construccion", "valor": None, "cobertura": 0,
-                    "fuente": None, "fecha_captura": None, "estado": "pendiente",
-                })
+        # Los periodos de valor_terreno_mercado (2007-2009) no existen en el CFIA, así
+        # que se agregan aparte; el bucle de arriba solo recorre periodos del CFIA.
+        if nivel == "canton":
+            vistos = {(f["codigo_zona"], f["periodo"]) for f in filas
+                      if f["indicador"] == "valor_terreno_mercado"}
+            nombres = {int(r["codigo"]): r["nombre"] for r in cfia.values()}
+            for (codigo, periodo), fila_ont in sorted(ont.items()):
+                if (codigo, periodo) in vistos:
+                    continue
+                filas.append({"codigo_zona": codigo, "zona": nombres.get(codigo, fila_ont["canton"]),
+                              "periodo": periodo, "fecha_captura": hoy, "estado": "calculado",
+                              "indicador": "valor_terreno_mercado",
+                              "valor": round(float(fila_ont["valor_usd_m2"]), 2),
+                              "cobertura": int(fila_ont["muestras"]),
+                              "fuente": f"{FUENTE_ONT} (mediana de {fila_ont['muestras']} muestras)"})
 
-            # --- fuga_constructiva ---
-            if fila_cfia and fila_inec:
-                m2_cfia = float(fila_cfia["m2_cfia"])
-                m2_aprobados = float(fila_inec["m2_aprobados"])
-                filas.append({
-                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
-                    "indicador": "fuga_constructiva",
-                    "valor": round(m2_cfia - m2_aprobados, 1),
-                    "cobertura": 1, "fuente": f"{FUENTE_CFIA}; {FUENTE_INEC}",
-                    "fecha_captura": hoy, "estado": "calculado",
-                })
-            else:
-                filas.append({
-                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
-                    "indicador": "fuga_constructiva", "valor": None, "cobertura": 0,
-                    "fuente": None, "fecha_captura": None, "estado": "pendiente",
-                })
+        presentes = {f["indicador"] for f in filas}
 
-            # --- costo_m2_construccion ---
-            if fila_inec and float(fila_inec.get("area_m2") or 0) > 0:
-                costo = float(fila_inec["valor_colones"]) / float(fila_inec["area_m2"])
-                filas.append({
-                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
-                    "indicador": "costo_m2_construccion",
-                    "valor": round(costo, 0),
-                    "cobertura": 1, "fuente": FUENTE_INEC,
-                    "fecha_captura": hoy, "estado": "calculado",
-                })
-            else:
-                filas.append({
-                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
-                    "indicador": "costo_m2_construccion", "valor": None, "cobertura": 0,
-                    "fuente": None, "fecha_captura": None, "estado": "pendiente",
-                })
+        # Formato compacto: una fila es un arreglo, y periodo/indicador/fuente son
+        # índices a los catálogos de abajo. A nivel de distrito son 31 000 filas, y
+        # repetir las llaves y los textos en cada una pesaba 7 MB -- demasiado para
+        # cargarlo en el navegador. Así baja a menos de 1 MB sin perder nada.
+        periodos = sorted({f["periodo"] for f in filas})
+        claves = sorted(presentes)
+        textos_fuente = sorted({f["fuente"] for f in filas})
+        i_periodo = {p: i for i, p in enumerate(periodos)}
+        i_clave = {k: i for i, k in enumerate(claves)}
+        i_fuente = {s: i for i, s in enumerate(textos_fuente)}
 
-            # --- valor_terreno_mercado (ONT, discontinuo: 2007-2009 y 2015-2022) ---
-            if fila_ont:
-                filas.append({
-                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
-                    "indicador": "valor_terreno_mercado",
-                    "valor": round(float(fila_ont["valor_usd_m2"]), 2),
-                    "cobertura": 1, "fuente": f"{FUENTE_ONT} (mediana de {fila_ont['muestras']} muestras)",
-                    "fecha_captura": hoy, "estado": "calculado",
-                })
-            else:
-                filas.append({
-                    "codigo_zona": codigo, "canton": canton, "periodo": periodo,
-                    "indicador": "valor_terreno_mercado", "valor": None, "cobertura": 0,
-                    "fuente": None, "fecha_captura": None, "estado": "pendiente",
-                })
+        compactas = sorted(
+            [i_clave[f["indicador"]], f["codigo_zona"], i_periodo[f["periodo"]],
+             f["valor"], f["cobertura"], i_fuente[f["fuente"]]]
+            for f in filas
+        )
 
-    salida = {
-        "esquema": "codigo_zona, canton, periodo, indicador, valor, cobertura, fuente, fecha_captura, estado",
-        "generado": ahora,
-        "indicadores": {
-            "intencion_construccion": "m2 CFIA (intencion de construccion), solo por canton -- preliminar, sin cruzar con INEC",
-            "fuga_constructiva": "m2 CFIA (intencion) menos m2 INEC (obras aprobadas), por canton y periodo",
-            "costo_m2_construccion": "valor de construccion declarado entre area edificada, INEC, por canton",
-            "valor_terreno_mercado": "mediana de USD/m2 de terreno (muestras del ONT), por canton y año -- historico discontinuo 2007-2009 y 2015-2022",
-        },
-        "filas": filas,
-    }
-    SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=2), encoding="utf-8")
-    calculadas = sum(1 for f in filas if f["estado"] == "calculado")
-    print(f"{len(filas)} filas escritas en {SALIDA} ({calculadas} calculadas, {len(filas) - calculadas} pendientes)")
+        salida = {
+            "nivel": nivel,
+            "generado": ahora,
+            "fecha_captura": hoy,
+            "nota": "Solo se incluyen las filas con dato. Una zona que no aparece en un periodo "
+                    "no tiene dato para ese periodo: se dibuja como sin dato, nunca como cero.",
+            "columnas": ["indicador", "codigo_zona", "periodo", "valor", "cobertura", "fuente"],
+            "formato": "Cada fila es un arreglo. indicador, periodo y fuente son índices a "
+                       "claves_indicador, periodos y textos_fuente.",
+            "claves_indicador": claves,
+            "periodos": periodos,
+            "textos_fuente": textos_fuente,
+            "indicadores": {k: {**v, "estado": "con datos" if k in presentes else "pendiente"}
+                            for k, v in INDICADORES.items()},
+            "filas": compactas,
+        }
+        destino = DATOS / archivo_salida
+        destino.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        zonas = len({f["codigo_zona"] for f in filas})
+        kb = destino.stat().st_size / 1024
+        print(f"{archivo_salida}: {len(filas)} filas, {zonas} zonas, {len(presentes)} indicadores con datos, {kb:,.0f} kB")
 
 
 if __name__ == "__main__":

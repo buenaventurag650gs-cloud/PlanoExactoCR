@@ -1,16 +1,24 @@
 # Fuentes crudas
 
-- `cfia_m2_cantonal.csv` — **real, histórico 2014-2026.** m² de intención de
-  construcción por cantón y año, agregados directamente de los archivos APC
-  del CFIA (permiso por permiso: cantón, distrito, fecha, tipo de obra, área
-  en m²), descargados de
-  [cfia.or.cr/site/estadisticas-e-informes-tecnicos/estadisticas-apc](https://cfia.or.cr/site/estadisticas-e-informes-tecnicos/estadisticas-apc/).
-  Se arma con `scripts/actualizar_cfia_apc.py`. 2026 queda marcado como parcial
-  (enero-octubre) porque el CFIA todavía no cierra el año. Verificado: sumar el
-  área del Excel de 2025 por cantón reproduce exactamente los m² que el CFIA ya
-  publicó en su lámina de perspectivas 2026 (ej. San José 533 880 m², Escazú
-  253 329 m²) — no es un cálculo propio, es la misma fuente desagregada.
-  Columnas: `codigo_canton,canton,periodo,m2_cfia`.
+- `cfia_cantonal.csv` y `cfia_distrital.csv` — **reales, históricos 2014-2026.**
+  Las mismas columnas en los dos niveles: `codigo,nombre,periodo,m2_total,
+  m2_habitacional,m2_interes_social,m2_nuevo,proyectos,proyectos_con_niveles,
+  niveles_suma`. Se agregan permiso por permiso de los archivos APC del CFIA
+  ([estadísticas APC](https://cfia.or.cr/site/estadisticas-e-informes-tecnicos/estadisticas-apc/)),
+  con `scripts/actualizar_cfia_apc.py`. 2026 va marcado como parcial (enero-octubre).
+  Verificado: sumar el área de 2025 por cantón reproduce exactamente los m² que el
+  CFIA ya publicó (San José 533 880 m², Escazú 253 329 m²), y la suma de los
+  distritos de cada cantón cuadra con el total cantonal salvo 185 m² en todo el
+  histórico, que son dos distritos inexistentes digitados por el CFIA
+  (Coronado/San Antonio y San José/San José).
+
+  Tres decisiones del script que conviene conocer, todas explicadas en su encabezado:
+  la columna `Niveles` no son los pisos de cada fila sino un peso cuya suma por
+  proyecto da los pisos; la vivienda de interés social se identifica por la subobra
+  y **no** por la columna `Exonerado`, que también cubre escuelas, puentes y
+  carreteras; y toda la serie se arma sobre la geografía de hoy, así que Río Cuarto,
+  Puerto Jiménez y Monteverde aparecen como cantones propios también en los años en
+  que el CFIA todavía los archivaba bajo Grecia, Golfito y Puntarenas.
 
 - `inec_obras_cantonal.csv` — **pendiente.** Necesita valor de construcción declarado
   y área edificada por cantón. El INEC sí mide esto por cantón a nivel de permiso

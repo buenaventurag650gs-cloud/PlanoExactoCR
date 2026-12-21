@@ -1,21 +1,39 @@
 #!/usr/bin/env python3
-"""Descarga el histórico de permisos del CFIA (APC) y arma la serie cantonal real.
+"""Descarga el histórico de permisos del CFIA (APC) y arma las series cantonal y distrital.
 
 Fuente: estadísticas APC del CFIA (https://cfia.or.cr/site/estadisticas-e-informes-tecnicos/estadisticas-apc/),
 un Excel por año con el detalle de cada permiso: cantón, distrito, fecha, tipo de
-obra y área en m². Esto reemplaza la transcripción manual de la lámina de
-"Perspectivas de la construcción" (un solo año, 2025): aquí se agregan los mismos
-m² de intención de construcción, pero por cantón y por año, 2014-2026 (el 2026
-viene parcial, enero-octubre, porque el CFIA todavía no cierra el año).
+obra, clasificación, niveles y área en m².
 
 Verificado: sumar la columna Area del Excel de 2025 por cantón reproduce
 exactamente los m² ya publicados por el CFIA en su lámina 2026 (ej. San José
 533 880 m², Escazú 253 329 m²) -- no es un cálculo propio, es la misma fuente
 desagregada.
 
-Escribe observa/datos/fuentes/cfia_m2_cantonal.csv con columnas
-codigo_canton,canton,periodo,m2_cfia -- el mismo formato que ya leía
-scripts/build_indicador_zona.py, solo que con 13 periodos en vez de uno.
+Escribe dos CSV con las mismas columnas, uno por nivel territorial:
+  observa/datos/fuentes/cfia_cantonal.csv   codigo de 3 dígitos (84 cantones)
+  observa/datos/fuentes/cfia_distrital.csv  codigo de 5 dígitos (494 distritos)
+
+Columnas: codigo,nombre,periodo,m2_total,m2_habitacional,m2_interes_social,
+m2_nuevo,proyectos,proyectos_con_niveles,niveles_suma
+
+Tres decisiones que conviene conocer:
+
+1. NIVELES. La columna Niveles no es el número de pisos de cada fila: es un peso
+   que reparte el proyecto entre sus filas, de modo que la SUMA de Niveles sobre
+   las filas de un proyecto da sus pisos. Verificado en 2025: de 35 683
+   proyectos, 35 669 suman un entero exacto. Los que suman 0 son proyectos donde
+   el dato no se registró (8 002 en 2025) y quedan fuera del promedio.
+
+2. VIVIENDA DE INTERÉS SOCIAL. NO se usa la columna Exonerado, aunque parezca lo
+   obvio: la exoneración también cubre escuelas (67% exoneradas), puentes (77%),
+   clínicas (59%) y carreteras (21%), así que contarla como vivienda social
+   mezclaría obra pública con vivienda. El marcador real es la SubObra
+   "CASA INTERÉS SOCIAL-EXONERADA", que está exonerada en el 100% de sus filas.
+
+3. UN PROYECTO, UN DISTRITO. Un proyecto puede traer filas en más de un distrito.
+   Para los conteos por proyecto (pisos) se le asigna el distrito donde tiene más
+   área. Los m² sí se suman donde cada fila dice.
 """
 import csv
 import json
@@ -28,33 +46,72 @@ import openpyxl
 
 RAIZ = Path(__file__).resolve().parent.parent
 CANTONES_GEOJSON = RAIZ / "data" / "cantones.geojson"
-SALIDA = RAIZ / "observa" / "datos" / "fuentes" / "cfia_m2_cantonal.csv"
+DISTRITOS_GEOJSON = RAIZ / "data" / "distritos.geojson"
+FUENTES = RAIZ / "observa" / "datos" / "fuentes"
 CACHE = RAIZ / ".cache" / "cfia_apc"
 
-# Años completos: archivo "{año}.xlsx". El año en curso se publica parcial bajo
-# otro nombre -- hay que revisar la página del CFIA si este patrón cambia.
 ANIOS_COMPLETOS = list(range(2014, 2026))
 URL_ANIO = "https://cfia.or.cr/site/wp-content/uploads/2026/08/{anio}.xlsx"
 URL_PARCIAL = "https://cfia.or.cr/site/wp-content/uploads/2026/11/2026Ene-Oct.xlsx"
 PERIODO_PARCIAL = "2026 (parcial, ene-oct)"
 
-
-def normalizar(s):
-    s = s.strip().upper()
-    s = "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
-    return ALIAS.get(s, s)
-
-
-# El CFIA usa nombres de cantón más cortos que el nombre oficial completo en
-# data/cantones.geojson. Verificado contra los 84 cantones: este es el único caso.
-ALIAS = {
+# El CFIA usa nombres más cortos que el nombre oficial de data/cantones.geojson.
+ALIAS_CANTON = {
     "LEON CORTES": "LEON CORTES CASTRO",
 }
 
+# Nombres de distrito que el CFIA escribe distinto a data/distritos.geojson.
+# Clave: (cantón ya normalizado y aliaseado, distrito del CFIA) -> distrito del geojson.
+# Los dos últimos son cantones nuevos: el CFIA todavía archiva Puerto Jiménez bajo
+# Golfito y Monteverde bajo Puntarenas, así que además cambian de cantón.
+ALIAS_DISTRITO = {
+    ("CARTAGO", "GUADALUPE (ARENILLA)"): ("CARTAGO", "GUADALUPE O ARENILLA"),
+    ("CARTAGO", "AGUACALIENTE (SAN FRANCISCO)"): ("CARTAGO", "AGUACALIENTE O SAN FRANCISCO"),
+    ("EL GUARCO", "TEJAR"): ("EL GUARCO", "EL TEJAR"),
+    ("MORAVIA", "TRINIDAD"): ("MORAVIA", "LA TRINIDAD"),
+    ("PALMARES", "GRANJA"): ("PALMARES", "LA GRANJA"),
+    ("PEREZ ZELEDON", "GENERAL"): ("PEREZ ZELEDON", "EL GENERAL"),
+    ("UPALA", "SAN JOSE (PIZOTE)"): ("UPALA", "SAN JOSE O PIZOTE"),
+    ("JIMENEZ", "PEJIBAYE"): ("JIMENEZ", "PEJIVALLE"),
+    ("HEREDIA", "VARABLANCA"): ("HEREDIA", "VARA BLANCA"),
+    ("ZARCERO", "TAPEZCO"): ("ZARCERO", "TAPESCO"),
+    ("LIMON", "VALLE DE LA ESTRELLA"): ("LIMON", "VALLE LA ESTRELLA"),
+    ("GOLFITO", "PUERTO JIMENEZ"): ("PUERTO JIMENEZ", "PUERTO JIMENEZ"),
+    ("PUNTARENAS", "MONTE VERDE"): ("MONTEVERDE", "MONTEVERDE"),
+    ("GRECIA", "RIO CUARTO"): ("RIO CUARTO", "RIO CUARTO"),
+}
 
-def mapa_cantones():
+# GEOGRAFÍA CONSTANTE. Los tres últimos alias mueven territorio de un cantón a
+# otro, y eso es a propósito: Río Cuarto, Puerto Jiménez y Monteverde eran
+# distritos de Grecia, Golfito y Puntarenas hasta que se convirtieron en cantones
+# propios, y el CFIA los siguió archivando bajo el cantón viejo durante años.
+# Toda la serie se arma sobre la geografía de HOY (la de data/distritos.geojson),
+# que es lo que hace cualquier oficina de estadística cuando cambian los límites:
+# si no, Grecia de 2014 incluiría territorio que hoy no es Grecia y la serie no
+# sería comparable consigo misma, y Río Cuarto aparecería sin construcción alguna
+# antes de 2018, lo cual es falso. El costo de esta decisión es que los totales
+# por cantón de los años viejos no coinciden con lo que el CFIA publicó entonces.
+
+SUBOBRA_INTERES_SOCIAL = "CASA INTERES SOCIAL-EXONERADA"
+CLASIFICACION_NUEVA = "NUEVO"
+
+
+def normalizar(s):
+    s = " ".join(str(s).strip().upper().split())  # colapsa espacios dobles ("La  Amistad")
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
+def cargar_cantones():
     datos = json.loads(CANTONES_GEOJSON.read_text(encoding="utf-8"))
-    return {normalizar(f["properties"]["k"]): (f["properties"]["c"], f["properties"]["k"]) for f in datos["features"]}
+    return {normalizar(f["properties"]["k"]): (f["properties"]["c"], f["properties"]["k"])
+            for f in datos["features"]}
+
+
+def cargar_distritos():
+    datos = json.loads(DISTRITOS_GEOJSON.read_text(encoding="utf-8"))
+    return {(normalizar(f["properties"]["k"]), normalizar(f["properties"]["d"])):
+            (f["properties"]["c"], f"{f['properties']['d']}, {f['properties']['k']}")
+            for f in datos["features"]}
 
 
 def descargar(url, destino):
@@ -66,56 +123,138 @@ def descargar(url, destino):
     return destino
 
 
-def sumar_por_canton(ruta_xlsx):
+class Acumulador:
+    """Suma las métricas de una zona (cantón o distrito) en un periodo."""
+
+    def __init__(self):
+        self.m2_total = 0.0
+        self.m2_habitacional = 0.0
+        self.m2_interes_social = 0.0
+        self.m2_nuevo = 0.0
+
+    def sumar(self, area, obra, subobra, clasificacion):
+        self.m2_total += area
+        if obra == "HABITACIONAL":
+            self.m2_habitacional += area
+        if subobra == SUBOBRA_INTERES_SOCIAL:
+            self.m2_interes_social += area
+        if clasificacion == CLASIFICACION_NUEVA:
+            self.m2_nuevo += area
+
+
+def procesar(ruta_xlsx, periodo, cantones, distritos, acum, proyectos, sin_calzar):
+    """Lee un Excel y acumula en acum[(nivel, codigo, periodo)] y proyectos[(pid, periodo)]."""
     wb = openpyxl.load_workbook(ruta_xlsx, read_only=True, data_only=True)
     ws = wb[wb.sheetnames[0]]
     filas = ws.iter_rows(values_only=True)
-    encabezado = next(filas)
-    idx = {c: i for i, c in enumerate(encabezado)}
-    suma = defaultdict(float)
+    idx = {c: i for i, c in enumerate(next(filas))}
+
     for fila in filas:
-        canton = fila[idx["Canton"]]
-        area = fila[idx["Area"]] or 0
-        suma[normalizar(canton)] += float(area)
+        area = float(fila[idx["Area"]] or 0)
+        cant_raw = normalizar(fila[idx["Canton"]])
+        cant = ALIAS_CANTON.get(cant_raw, cant_raw)
+        dist = normalizar(fila[idx["Distrito"]])
+        cant, dist = ALIAS_DISTRITO.get((cant, dist), (cant, dist))
+
+        obra = normalizar(fila[idx["Obra"]])
+        subobra = normalizar(fila[idx["SubObra"]])
+        clasificacion = normalizar(fila[idx["Clasificacion"]])
+
+        if cant in cantones:
+            codigo_c = cantones[cant][0]
+            acum[("canton", codigo_c, periodo)].sumar(area, obra, subobra, clasificacion)
+        else:
+            sin_calzar[("canton", cant, "")] += area
+            codigo_c = None
+
+        codigo_d = distritos.get((cant, dist), (None,))[0]
+        if codigo_d is not None:
+            acum[("distrito", codigo_d, periodo)].sumar(area, obra, subobra, clasificacion)
+        else:
+            sin_calzar[("distrito", cant, dist)] += area
+
+        # Para los pisos: se acumula por proyecto y se recuerda dónde tiene más área.
+        # El archivo de 2019 llama "Pisos" a la misma columna que el resto llama
+        # "Niveles"; se verificó que el contenido es idéntico (el mismo peso que
+        # suma los pisos del proyecto: 32 637 de 32 661 proyectos suman entero).
+        col_niveles = "Niveles" if "Niveles" in idx else "Pisos"
+        pid = fila[idx["Proyecto"]]
+        p = proyectos[(pid, periodo)]
+        p["niveles"] += float(fila[idx[col_niveles]] or 0)
+        if codigo_c is not None:
+            p["area_canton"][codigo_c] += area
+        if codigo_d is not None:
+            p["area_distrito"][codigo_d] += area
     wb.close()
-    return suma
 
 
 def main():
-    cantones = mapa_cantones()
-    registros = []  # (codigo, canton, periodo, m2)
+    cantones = cargar_cantones()
+    distritos = cargar_distritos()
 
-    for anio in ANIOS_COMPLETOS:
-        ruta = descargar(URL_ANIO.format(anio=anio), CACHE / f"{anio}.xlsx")
-        suma = sumar_por_canton(ruta)
-        for clave, m2 in suma.items():
-            if clave not in cantones:
-                print(f"  aviso: cantón '{clave}' ({anio}) no está en cantones.geojson, se omite")
+    acum = defaultdict(Acumulador)
+    proyectos = defaultdict(lambda: {"niveles": 0.0,
+                                     "area_canton": defaultdict(float),
+                                     "area_distrito": defaultdict(float)})
+    sin_calzar = defaultdict(float)
+
+    tareas = [(descargar(URL_ANIO.format(anio=a), CACHE / f"{a}.xlsx"), str(a)) for a in ANIOS_COMPLETOS]
+    tareas.append((descargar(URL_PARCIAL, CACHE / "2026-parcial.xlsx"), PERIODO_PARCIAL))
+
+    for ruta, periodo in tareas:
+        procesar(ruta, periodo, cantones, distritos, acum, proyectos, sin_calzar)
+        print(f"{periodo}: listo")
+
+    # Pisos: cada proyecto cuenta una vez, en la zona donde tiene más área.
+    pisos = defaultdict(lambda: {"proyectos": 0, "con_niveles": 0, "suma": 0.0})
+    for (pid, periodo), p in proyectos.items():
+        niveles = p["niveles"]
+        for nivel, areas in (("canton", p["area_canton"]), ("distrito", p["area_distrito"])):
+            if not areas:
                 continue
-            codigo, nombre = cantones[clave]
-            registros.append((codigo, nombre, str(anio), round(m2, 1)))
-        print(f"{anio}: {len(suma)} cantones, {sum(suma.values()):,.0f} m2 totales")
+            codigo = max(areas.items(), key=lambda x: x[1])[0]
+            d = pisos[(nivel, codigo, periodo)]
+            d["proyectos"] += 1
+            if niveles > 0:
+                d["con_niveles"] += 1
+                d["suma"] += niveles
 
-    ruta_parcial = descargar(URL_PARCIAL, CACHE / "2026-parcial.xlsx")
-    suma = sumar_por_canton(ruta_parcial)
-    for clave, m2 in suma.items():
-        if clave not in cantones:
-            print(f"  aviso: cantón '{clave}' (2026 parcial) no está en cantones.geojson, se omite")
-            continue
-        codigo, nombre = cantones[clave]
-        registros.append((codigo, nombre, PERIODO_PARCIAL, round(m2, 1)))
-    print(f"2026 (parcial): {len(suma)} cantones, {sum(suma.values()):,.0f} m2 totales")
+    nombres = {("canton", c): n for c, n in cantones.values()}
+    nombres.update({("distrito", c): n for c, n in distritos.values()})
 
-    registros.sort(key=lambda r: (r[2], r[0]))
+    for nivel, archivo in (("canton", "cfia_cantonal.csv"), ("distrito", "cfia_distrital.csv")):
+        filas = []
+        for (lv, codigo, periodo), a in acum.items():
+            if lv != nivel:
+                continue
+            p = pisos[(nivel, codigo, periodo)]
+            filas.append({
+                "codigo": codigo,
+                "nombre": nombres[(nivel, codigo)],
+                "periodo": periodo,
+                "m2_total": round(a.m2_total, 1),
+                "m2_habitacional": round(a.m2_habitacional, 1),
+                "m2_interes_social": round(a.m2_interes_social, 1),
+                "m2_nuevo": round(a.m2_nuevo, 1),
+                "proyectos": p["proyectos"],
+                "proyectos_con_niveles": p["con_niveles"],
+                "niveles_suma": round(p["suma"], 2),
+            })
+        filas.sort(key=lambda f: (f["periodo"], f["codigo"]))
+        destino = FUENTES / archivo
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        with destino.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(filas[0].keys()))
+            w.writeheader()
+            w.writerows(filas)
+        zonas = len({f["codigo"] for f in filas})
+        print(f"\n{archivo}: {len(filas)} filas, {zonas} {nivel}es distintos")
 
-    SALIDA.parent.mkdir(parents=True, exist_ok=True)
-    with SALIDA.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["codigo_canton", "canton", "periodo", "m2_cfia"])
-        for codigo, canton, periodo, m2 in registros:
-            w.writerow([codigo, canton, periodo, m2])
-
-    print(f"\n{len(registros)} filas escritas en {SALIDA}")
+    if sin_calzar:
+        total = sum(a.m2_total for (lv, _, _), a in acum.items() if lv == "canton")
+        print(f"\nSin calzar ({sum(sin_calzar.values()):,.0f} m2 de {total:,.0f}):")
+        for (nivel, a, b), area in sorted(sin_calzar.items(), key=lambda x: -x[1]):
+            print(f"  [{nivel}] {a} / {b}: {area:,.0f} m2")
 
 
 if __name__ == "__main__":
