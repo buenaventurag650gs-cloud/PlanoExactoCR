@@ -2,8 +2,17 @@
 
 - `cfia_cantonal.csv` y `cfia_distrital.csv` — **reales, históricos 2014-2026.**
   Las mismas columnas en los dos niveles: `codigo,nombre,periodo,m2_total,
-  m2_habitacional,m2_interes_social,m2_nuevo,proyectos,proyectos_con_niveles,
-  niveles_suma`. Se agregan permiso por permiso de los archivos APC del CFIA
+  m2_habitacional,m2_interes_social,m2_nuevo,m2_habitacional_nuevo,
+  m2_habitacional_casa,m2_habitacional_apartamento,m2_agroindustrial,m2_comercial,
+  m2_deportivo,m2_industrial,m2_institucional,m2_obras_complementarias,m2_religioso,
+  m2_salud,m2_sanitario,m2_turistico,m2_urbanistico,m2_otros_obra,proyectos,
+  proyectos_con_niveles,niveles_suma`. Las columnas `m2_<obra>` desglosan `m2_total`
+  por el tipo de obra que declara el CFIA (12 categorías estables más
+  `m2_otros_obra` para cualquier categoría rara que aparezca; verificado que, salvo
+  redondeo, siempre suman exactamente `m2_total`). `m2_habitacional_casa` y
+  `m2_habitacional_apartamento` desglosan, dentro de `m2_habitacional`, cuánto es
+  casa/cabaña unifamiliar vs. apartamento/condominio (columna `SubObra`). Se agregan
+  permiso por permiso de los archivos APC del CFIA
   ([estadísticas APC](https://cfia.or.cr/site/estadisticas-e-informes-tecnicos/estadisticas-apc/)),
   con `scripts/actualizar_cfia_apc.py`. 2026 va marcado como parcial (enero-octubre).
   Verificado: sumar el área de 2025 por cantón reproduce exactamente los m² que el

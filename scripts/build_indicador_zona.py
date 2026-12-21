@@ -18,6 +18,14 @@ Indicadores (los cinco primeros salen del CFIA y existen en los dos niveles):
                              año. Solo cantón, solo en los años con Compendio MIVAH.
   costo_m2_construccion      valor declarado entre área edificada de vivienda nueva,
                              según el Compendio del MIVAH (fuente: INEC). Solo cantón.
+  composicion_comercial      % del área que es obra comercial (columna "Obra" del CFIA).
+  composicion_industrial     % del área que es obra industrial.
+  composicion_institucional  % del área que es institucional o de salud.
+  composicion_otros_usos     % del área en el resto de usos (turístico, agroindustrial,
+                             deportivo, religioso, sanitario, urbanístico, obras
+                             complementarias y cualquier categoría rara sin bolsa propia).
+  participacion_apartamento  % del área habitacional que es apartamento/condominio
+                             (el resto es casa), según la columna "SubObra" del CFIA.
 
 Entrada (ver observa/datos/fuentes/LEEME.md; nunca se inventa un número):
   cfia_cantonal.csv / cfia_distrital.csv   los arma scripts/actualizar_cfia_apc.py
@@ -84,6 +92,26 @@ INDICADORES = {
         "descripcion": "valor de construcción declarado entre área edificada, según el INEC",
         "unidad": "₡/m²",
     },
+    "composicion_comercial": {
+        "descripcion": "porcentaje del área registrada que es obra comercial",
+        "unidad": "%",
+    },
+    "composicion_industrial": {
+        "descripcion": "porcentaje del área registrada que es obra industrial",
+        "unidad": "%",
+    },
+    "composicion_institucional": {
+        "descripcion": "porcentaje del área registrada que es obra institucional (incluye salud, educación y gobierno)",
+        "unidad": "%",
+    },
+    "composicion_otros_usos": {
+        "descripcion": "porcentaje del área registrada en otros usos (turístico, agroindustrial, deportivo, religioso, sanitario, urbanístico y obras complementarias)",
+        "unidad": "%",
+    },
+    "participacion_apartamento": {
+        "descripcion": "del área habitacional, porcentaje que es apartamento o condominio (vs. casa)",
+        "unidad": "%",
+    },
 }
 
 
@@ -105,6 +133,21 @@ def indicadores_cfia(r):
     con_niveles = int(r["proyectos_con_niveles"])
     if con_niveles >= MIN_PROYECTOS_NIVELES:
         out.append(("densificacion", round(float(r["niveles_suma"]) / con_niveles, 2)))
+    if m2 > 0:
+        otros_usos = sum(float(r[c]) for c in (
+            "m2_agroindustrial", "m2_deportivo", "m2_obras_complementarias", "m2_religioso",
+            "m2_sanitario", "m2_turistico", "m2_urbanistico", "m2_otros_obra"))
+        out.append(("composicion_comercial", round(100 * float(r["m2_comercial"]) / m2, 1)))
+        out.append(("composicion_industrial", round(100 * float(r["m2_industrial"]) / m2, 1)))
+        # "institucional" aquí junta la obra INSTITUCIONAL del CFIA (gobierno, educación)
+        # con SALUD, que el CFIA clasifica aparte pero que para fines de uso de suelo es
+        # el mismo tipo de equipamiento público/institucional.
+        institucional = float(r["m2_institucional"]) + float(r["m2_salud"])
+        out.append(("composicion_institucional", round(100 * institucional / m2, 1)))
+        out.append(("composicion_otros_usos", round(100 * otros_usos / m2, 1)))
+    m2_hab = float(r["m2_habitacional"])
+    if m2_hab > 0:
+        out.append(("participacion_apartamento", round(100 * float(r["m2_habitacional_apartamento"]) / m2_hab, 1)))
     return out
 
 

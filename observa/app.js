@@ -44,6 +44,31 @@ const ETIQUETAS = {
     unidad: "₡/m²",
     detalle: "Valor declarado de la vivienda nueva entre su área, según el Compendio Estadístico de Vivienda del MIVAH (fuente: INEC). Solo en los años con esa edición (2016-2018 y 2023-2024).",
   },
+  composicion_comercial: {
+    nombre: "Composición: comercial",
+    unidad: "%",
+    detalle: "Porcentaje del área registrada ante el CFIA que es obra comercial (columna \"Obra\" del permiso).",
+  },
+  composicion_industrial: {
+    nombre: "Composición: industrial",
+    unidad: "%",
+    detalle: "Porcentaje del área registrada ante el CFIA que es obra industrial.",
+  },
+  composicion_institucional: {
+    nombre: "Composición: institucional",
+    unidad: "%",
+    detalle: "Porcentaje del área registrada ante el CFIA que es institucional o de salud (gobierno, educación, clínicas y hospitales).",
+  },
+  composicion_otros_usos: {
+    nombre: "Composición: otros usos",
+    unidad: "%",
+    detalle: "Porcentaje del área en el resto de usos: turístico, agroindustrial, deportivo, religioso, sanitario, urbanístico y obras complementarias.",
+  },
+  participacion_apartamento: {
+    nombre: "Apartamento vs. casa",
+    unidad: "%",
+    detalle: "Del área habitacional registrada ante el CFIA, porcentaje que es apartamento o condominio (el resto es casa, según la columna \"SubObra\" del permiso).",
+  },
 };
 
 const NIVELES = {

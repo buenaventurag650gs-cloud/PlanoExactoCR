@@ -15,11 +15,22 @@ Escribe dos CSV con las mismas columnas, uno por nivel territorial:
   observa/datos/fuentes/cfia_distrital.csv  codigo de 5 dígitos (494 distritos)
 
 Columnas: codigo,nombre,periodo,m2_total,m2_habitacional,m2_interes_social,
-m2_nuevo,m2_habitacional_nuevo,proyectos,proyectos_con_niveles,niveles_suma
+m2_nuevo,m2_habitacional_nuevo,m2_habitacional_casa,m2_habitacional_apartamento,
+m2_agroindustrial,m2_comercial,m2_deportivo,m2_industrial,m2_institucional,
+m2_obras_complementarias,m2_religioso,m2_salud,m2_sanitario,m2_turistico,
+m2_urbanistico,m2_otros_obra,proyectos,proyectos_con_niveles,niveles_suma
 
 m2_habitacional_nuevo es la intersección (vivienda Y obra nueva): es el universo
 comparable con el cuadro de "construcción residencial" del Compendio del MIVAH/INEC,
 que tampoco cuenta remodelación ni ampliación. Sirve para el indicador fuga_constructiva.
+
+m2_<obra> desglosa m2_total por el tipo de obra que declara el CFIA (columna "Obra":
+habitacional, comercial, industrial, institucional, etc. -- 12 categorías estables
+más "m2_otros_obra" para cualquier categoría rara/nueva, sin inventarle columna
+propia). m2_habitacional_casa y m2_habitacional_apartamento desglosan, dentro de
+HABITACIONAL, cuánto es casa/cabaña unifamiliar vs. apartamento/condominio (columna
+"SubObra"); lo que no calza con ninguna de las dos bolsas no se fuerza a ninguna, así
+que las dos no necesariamente suman m2_habitacional exacto.
 
 Tres decisiones que conviene conocer:
 
@@ -99,6 +110,33 @@ ALIAS_DISTRITO = {
 SUBOBRA_INTERES_SOCIAL = "CASA INTERES SOCIAL-EXONERADA"
 CLASIFICACION_NUEVA = "NUEVO"
 
+# Categorías conocidas de la columna "Obra" (verificadas en los Excel de 2014, 2018,
+# 2020, 2024 y 2025 -- estables salvo por una categoría nueva en 2025, "OTROS
+# SERVICIOS PROFESIONALES", que cae en "otros_obra" para no inventarle una columna
+# propia a algo visto una sola vez). slug -> nombre normalizado tal como aparece
+# en el Excel.
+CATEGORIAS_OBRA = {
+    "agroindustrial": "AGROINDUSTRIAL",
+    "comercial": "COMERCIAL",
+    "deportivo": "DEPORTIVO",
+    "habitacional": "HABITACIONAL",
+    "industrial": "INDUSTRIAL",
+    "institucional": "INSTITUCIONAL",
+    "obras_complementarias": "OBRAS COMPLEMENTARIAS",
+    "religioso": "RELIGIOSO",
+    "salud": "SALUD",
+    "sanitario": "SANITARIO",
+    "turistico": "TURISTICO",
+    "urbanistico": "URBANISTICO",
+}
+
+# Dentro de HABITACIONAL, qué subobra es "casa" (unifamiliar en lote propio) y cuál es
+# "apartamento" (vivienda en edificio/condominio). Lo que no calza con ninguno de los
+# dos (subobras raras, sin dato) no se fuerza a ninguna de las dos bolsas.
+SUBOBRA_CASA = {"CASA", SUBOBRA_INTERES_SOCIAL, "CABANA"}
+SUBOBRA_APARTAMENTO = {"APARTAMENTO", "APARTAMENTO UNIFAMILIAR", "CONDOMINIO",
+                        "TRANSFORMACION A CONDOMINIO"}
+
 
 def normalizar(s):
     s = " ".join(str(s).strip().upper().split())  # colapsa espacios dobles ("La  Amistad")
@@ -136,6 +174,10 @@ class Acumulador:
         self.m2_interes_social = 0.0
         self.m2_nuevo = 0.0
         self.m2_habitacional_nuevo = 0.0
+        self.m2_habitacional_casa = 0.0
+        self.m2_habitacional_apartamento = 0.0
+        self.area_por_obra = defaultdict(float)
+        self.m2_otros_obra = 0.0
 
     def sumar(self, area, obra, subobra, clasificacion):
         self.m2_total += area
@@ -143,6 +185,10 @@ class Acumulador:
         es_nuevo = clasificacion == CLASIFICACION_NUEVA
         if es_habitacional:
             self.m2_habitacional += area
+            if subobra in SUBOBRA_CASA:
+                self.m2_habitacional_casa += area
+            elif subobra in SUBOBRA_APARTAMENTO:
+                self.m2_habitacional_apartamento += area
         if subobra == SUBOBRA_INTERES_SOCIAL:
             self.m2_interes_social += area
         if es_nuevo:
@@ -152,6 +198,12 @@ class Acumulador:
             # el INEC en su cuadro de "construcción residencial" del Compendio del MIVAH,
             # así que es la cifra comparable para el indicador fuga_constructiva.
             self.m2_habitacional_nuevo += area
+        if obra in CATEGORIAS_OBRA.values():
+            self.area_por_obra[obra] += area
+        else:
+            # Categoría nueva/rara no vista en la verificación -- se cuenta, no se
+            # descarta, pero sin inventarle una columna propia.
+            self.m2_otros_obra += area
 
 
 def procesar(ruta_xlsx, periodo, cantones, distritos, acum, proyectos, sin_calzar):
@@ -249,6 +301,11 @@ def main():
                 "m2_interes_social": round(a.m2_interes_social, 1),
                 "m2_nuevo": round(a.m2_nuevo, 1),
                 "m2_habitacional_nuevo": round(a.m2_habitacional_nuevo, 1),
+                "m2_habitacional_casa": round(a.m2_habitacional_casa, 1),
+                "m2_habitacional_apartamento": round(a.m2_habitacional_apartamento, 1),
+                **{f"m2_{slug}": round(a.area_por_obra.get(nombre, 0.0), 1)
+                   for slug, nombre in CATEGORIAS_OBRA.items() if slug != "habitacional"},
+                "m2_otros_obra": round(a.m2_otros_obra, 1),
                 "proyectos": p["proyectos"],
                 "proyectos_con_niveles": p["con_niveles"],
                 "niveles_suma": round(p["suma"], 2),
