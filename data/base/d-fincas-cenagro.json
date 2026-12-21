@@ -1,0 +1,2113 @@
+{
+ "fuente": "INEC — VI Censo Nacional Agropecuario 2014, Cuadro 44 (total de fincas por sexo de las personas productoras, según provincia y cantón)",
+ "nota": "Fincas agropecuarias censadas en 2014, no predios del cantón: no incluye lotes urbanos, residenciales ni comerciales. El Cuadro 44 cuenta las fincas por sexo de la persona productora, así que las fincas a nombre de personas jurídicas no entran en el total: la cifra es un piso. Río Cuarto, Monteverde y Puerto Jiménez no existían como cantones en 2014 y por eso no aparecen.",
+ "fecha_fuente": "2014",
+ "por_canton": {
+  "101": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 39
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 39
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.05
+    }
+   ]
+  },
+  "102": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 51
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 51
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.06
+    }
+   ]
+  },
+  "103": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1166
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1166
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.44
+    }
+   ]
+  },
+  "104": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1511
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1511
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.87
+    }
+   ]
+  },
+  "105": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1129
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1129
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.39
+    }
+   ]
+  },
+  "106": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 887
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 887
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.1
+    }
+   ]
+  },
+  "107": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 511
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 511
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.63
+    }
+   ]
+  },
+  "108": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 62
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 62
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.08
+    }
+   ]
+  },
+  "109": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 204
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 204
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.25
+    }
+   ]
+  },
+  "110": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 78
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 78
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.1
+    }
+   ]
+  },
+  "111": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 115
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 115
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.14
+    }
+   ]
+  },
+  "112": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1518
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1518
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.87
+    }
+   ]
+  },
+  "113": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 3
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 3
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.0
+    }
+   ]
+  },
+  "114": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 77
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 77
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.1
+    }
+   ]
+  },
+  "115": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 23
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 23
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.03
+    }
+   ]
+  },
+  "116": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 532
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 532
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.66
+    }
+   ]
+  },
+  "117": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 616
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 616
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.76
+    }
+   ]
+  },
+  "118": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 9
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 9
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.01
+    }
+   ]
+  },
+  "119": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 7533
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 7533
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 9.3
+    }
+   ]
+  },
+  "120": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1378
+    },
+    {
+     "t": "Total de la provincia de San José",
+     "n": 17442
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1378
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.7
+    }
+   ]
+  },
+  "201": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1640
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1640
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 2.03
+    }
+   ]
+  },
+  "202": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 2960
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 2960
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 3.66
+    }
+   ]
+  },
+  "203": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1727
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1727
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 2.13
+    }
+   ]
+  },
+  "204": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 388
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 388
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.48
+    }
+   ]
+  },
+  "205": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 856
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 856
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.06
+    }
+   ]
+  },
+  "206": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1256
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1256
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.55
+    }
+   ]
+  },
+  "207": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 521
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 521
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.64
+    }
+   ]
+  },
+  "208": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 625
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 625
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.77
+    }
+   ]
+  },
+  "209": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 305
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 305
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.38
+    }
+   ]
+  },
+  "210": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 4156
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 4156
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 5.13
+    }
+   ]
+  },
+  "211": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 587
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 587
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.72
+    }
+   ]
+  },
+  "212": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 696
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 696
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.86
+    }
+   ]
+  },
+  "213": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 2643
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 2643
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 3.26
+    }
+   ]
+  },
+  "214": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1373
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1373
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.7
+    }
+   ]
+  },
+  "215": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1559
+    },
+    {
+     "t": "Total de la provincia de Alajuela",
+     "n": 21292
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1559
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.93
+    }
+   ]
+  },
+  "301": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1825
+    },
+    {
+     "t": "Total de la provincia de Cartago",
+     "n": 8217
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1825
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 2.25
+    }
+   ]
+  },
+  "302": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1067
+    },
+    {
+     "t": "Total de la provincia de Cartago",
+     "n": 8217
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1067
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.32
+    }
+   ]
+  },
+  "303": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 52
+    },
+    {
+     "t": "Total de la provincia de Cartago",
+     "n": 8217
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 52
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.06
+    }
+   ]
+  },
+  "304": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 584
+    },
+    {
+     "t": "Total de la provincia de Cartago",
+     "n": 8217
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 584
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.72
+    }
+   ]
+  },
+  "305": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 3174
+    },
+    {
+     "t": "Total de la provincia de Cartago",
+     "n": 8217
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 3174
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 3.92
+    }
+   ]
+  },
+  "306": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 597
+    },
+    {
+     "t": "Total de la provincia de Cartago",
+     "n": 8217
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 597
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.74
+    }
+   ]
+  },
+  "307": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 467
+    },
+    {
+     "t": "Total de la provincia de Cartago",
+     "n": 8217
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 467
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.58
+    }
+   ]
+  },
+  "308": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 451
+    },
+    {
+     "t": "Total de la provincia de Cartago",
+     "n": 8217
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 451
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.56
+    }
+   ]
+  },
+  "401": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 90
+    },
+    {
+     "t": "Total de la provincia de Heredia",
+     "n": 4257
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 90
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.11
+    }
+   ]
+  },
+  "402": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 338
+    },
+    {
+     "t": "Total de la provincia de Heredia",
+     "n": 4257
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 338
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.42
+    }
+   ]
+  },
+  "403": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 342
+    },
+    {
+     "t": "Total de la provincia de Heredia",
+     "n": 4257
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 342
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.42
+    }
+   ]
+  },
+  "404": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 331
+    },
+    {
+     "t": "Total de la provincia de Heredia",
+     "n": 4257
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 331
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.41
+    }
+   ]
+  },
+  "405": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 298
+    },
+    {
+     "t": "Total de la provincia de Heredia",
+     "n": 4257
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 298
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.37
+    }
+   ]
+  },
+  "406": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 281
+    },
+    {
+     "t": "Total de la provincia de Heredia",
+     "n": 4257
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 281
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.35
+    }
+   ]
+  },
+  "407": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 35
+    },
+    {
+     "t": "Total de la provincia de Heredia",
+     "n": 4257
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 35
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.04
+    }
+   ]
+  },
+  "408": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 39
+    },
+    {
+     "t": "Total de la provincia de Heredia",
+     "n": 4257
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 39
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.05
+    }
+   ]
+  },
+  "409": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 51
+    },
+    {
+     "t": "Total de la provincia de Heredia",
+     "n": 4257
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 51
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.06
+    }
+   ]
+  },
+  "410": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 2452
+    },
+    {
+     "t": "Total de la provincia de Heredia",
+     "n": 4257
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 2452
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 3.03
+    }
+   ]
+  },
+  "501": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 482
+    },
+    {
+     "t": "Total de la provincia de Guanacaste",
+     "n": 8725
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 482
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.6
+    }
+   ]
+  },
+  "502": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1557
+    },
+    {
+     "t": "Total de la provincia de Guanacaste",
+     "n": 8725
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1557
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.92
+    }
+   ]
+  },
+  "503": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1617
+    },
+    {
+     "t": "Total de la provincia de Guanacaste",
+     "n": 8725
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1617
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 2.0
+    }
+   ]
+  },
+  "504": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 771
+    },
+    {
+     "t": "Total de la provincia de Guanacaste",
+     "n": 8725
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 771
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.95
+    }
+   ]
+  },
+  "505": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 434
+    },
+    {
+     "t": "Total de la provincia de Guanacaste",
+     "n": 8725
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 434
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.54
+    }
+   ]
+  },
+  "506": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 299
+    },
+    {
+     "t": "Total de la provincia de Guanacaste",
+     "n": 8725
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 299
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.37
+    }
+   ]
+  },
+  "507": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 544
+    },
+    {
+     "t": "Total de la provincia de Guanacaste",
+     "n": 8725
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 544
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.67
+    }
+   ]
+  },
+  "508": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 987
+    },
+    {
+     "t": "Total de la provincia de Guanacaste",
+     "n": 8725
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 987
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.22
+    }
+   ]
+  },
+  "509": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 555
+    },
+    {
+     "t": "Total de la provincia de Guanacaste",
+     "n": 8725
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 555
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.69
+    }
+   ]
+  },
+  "510": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 964
+    },
+    {
+     "t": "Total de la provincia de Guanacaste",
+     "n": 8725
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 964
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.19
+    }
+   ]
+  },
+  "511": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 515
+    },
+    {
+     "t": "Total de la provincia de Guanacaste",
+     "n": 8725
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 515
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.64
+    }
+   ]
+  },
+  "601": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1363
+    },
+    {
+     "t": "Total de la provincia de Puntarenas",
+     "n": 12887
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1363
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.68
+    }
+   ]
+  },
+  "602": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 537
+    },
+    {
+     "t": "Total de la provincia de Puntarenas",
+     "n": 12887
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 537
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.66
+    }
+   ]
+  },
+  "603": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 3089
+    },
+    {
+     "t": "Total de la provincia de Puntarenas",
+     "n": 12887
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 3089
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 3.81
+    }
+   ]
+  },
+  "604": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 454
+    },
+    {
+     "t": "Total de la provincia de Puntarenas",
+     "n": 12887
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 454
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.56
+    }
+   ]
+  },
+  "605": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1132
+    },
+    {
+     "t": "Total de la provincia de Puntarenas",
+     "n": 12887
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1132
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.4
+    }
+   ]
+  },
+  "606": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 301
+    },
+    {
+     "t": "Total de la provincia de Puntarenas",
+     "n": 12887
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 301
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.37
+    }
+   ]
+  },
+  "607": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1073
+    },
+    {
+     "t": "Total de la provincia de Puntarenas",
+     "n": 12887
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1073
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.33
+    }
+   ]
+  },
+  "608": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 3142
+    },
+    {
+     "t": "Total de la provincia de Puntarenas",
+     "n": 12887
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 3142
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 3.88
+    }
+   ]
+  },
+  "609": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 388
+    },
+    {
+     "t": "Total de la provincia de Puntarenas",
+     "n": 12887
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 388
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.48
+    }
+   ]
+  },
+  "610": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1194
+    },
+    {
+     "t": "Total de la provincia de Puntarenas",
+     "n": 12887
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1194
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.47
+    }
+   ]
+  },
+  "611": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 214
+    },
+    {
+     "t": "Total de la provincia de Puntarenas",
+     "n": 12887
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 214
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.26
+    }
+   ]
+  },
+  "701": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1372
+    },
+    {
+     "t": "Total de la provincia de Limón",
+     "n": 8152
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1372
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.69
+    }
+   ]
+  },
+  "702": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 2380
+    },
+    {
+     "t": "Total de la provincia de Limón",
+     "n": 8152
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 2380
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 2.94
+    }
+   ]
+  },
+  "703": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1294
+    },
+    {
+     "t": "Total de la provincia de Limón",
+     "n": 8152
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1294
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.6
+    }
+   ]
+  },
+  "704": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 1555
+    },
+    {
+     "t": "Total de la provincia de Limón",
+     "n": 8152
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 1555
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.92
+    }
+   ]
+  },
+  "705": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 701
+    },
+    {
+     "t": "Total de la provincia de Limón",
+     "n": 8152
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 701
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 0.87
+    }
+   ]
+  },
+  "706": {
+   "filas": [
+    {
+     "t": "Fincas en el cantón",
+     "n": 850
+    },
+    {
+     "t": "Total de la provincia de Limón",
+     "n": 8152
+    },
+    {
+     "t": "Total del país",
+     "n": 80972
+    }
+   ],
+   "resumen": [
+    {
+     "t": "Fincas agropecuarias (Cenagro 2014)",
+     "v": 850
+    },
+    {
+     "t": "Porcentaje de las fincas del país",
+     "v": 1.05
+    }
+   ]
+  }
+ }
+}

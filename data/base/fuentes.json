@@ -1584,6 +1584,36 @@
    }
   },
   {
+   "id": "cenagro-fincas",
+   "titulo": "Fincas agropecuarias del cantón (Censo Agropecuario 2014)",
+   "tema": "Suelo y mercado inmobiliario",
+   "institucion": "INEC",
+   "fuenteTexto": "INEC — VI Censo Nacional Agropecuario 2014, Cuadro 44 (total de fincas por sexo de las personas productoras, según provincia y cantón)",
+   "dae": [
+    "DAE-010.4"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "archivo",
+    "archivo": "d-fincas-cenagro"
+   },
+   "columnas": [
+    {
+     "k": "t",
+     "t": "Ámbito"
+    },
+    {
+     "k": "n",
+     "t": "Fincas",
+     "der": true
+    }
+   ],
+   "resumen": null,
+   "alcance": "Cuenta fincas AGROPECUARIAS (unidades de producción agrícola, pecuaria o forestal), no predios ni propiedades del cantón: no incluye lotes urbanos, residenciales ni comerciales, así que en cantones urbanos la cifra es baja por el universo que mide, no porque haya pocas propiedades. Es además un piso y no el total de fincas del Censo: el Cuadro 44 clasifica por sexo de la persona productora, y las fincas a nombre de personas jurídicas no tienen sexo que reportar, por lo que quedan fuera de su total nacional (80.972). Los datos son del Censo de 2014, el último censo agropecuario del país: no reflejan el fraccionamiento ni los cambios de uso posteriores. Río Cuarto, Monteverde y Puerto Jiménez no existían como cantones en 2014 (se crearon en 2017, 2021 y 2022) y por eso no tienen dato. No dice nada sobre el tamaño de las fincas, la forma de tenencia ni las transacciones del mercado: esos puntos del MAPRIOT siguen sin fuente nacional abierta por cantón."
+  },
+  {
    "id": "icn-competitividad",
    "titulo": "Índice de Competitividad Nacional (ICN), por pilar",
    "tema": "Competitividad cantonal",

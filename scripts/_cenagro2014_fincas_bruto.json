@@ -1,0 +1,411 @@
+{
+ "fuente": "INEC. VI Censo Nacional Agropecuario, 2014. Cuadro 44.",
+ "nacional": 80972,
+ "filas": [
+  {
+   "prov": "San José",
+   "canton": "San José",
+   "fincas": 39
+  },
+  {
+   "prov": "San José",
+   "canton": "Escazú",
+   "fincas": 51
+  },
+  {
+   "prov": "San José",
+   "canton": "Desamparados",
+   "fincas": 1166
+  },
+  {
+   "prov": "San José",
+   "canton": "Puriscal",
+   "fincas": 1511
+  },
+  {
+   "prov": "San José",
+   "canton": "Tarrazú",
+   "fincas": 1129
+  },
+  {
+   "prov": "San José",
+   "canton": "Aserrí",
+   "fincas": 887
+  },
+  {
+   "prov": "San José",
+   "canton": "Mora",
+   "fincas": 511
+  },
+  {
+   "prov": "San José",
+   "canton": "Goicoechea",
+   "fincas": 62
+  },
+  {
+   "prov": "San José",
+   "canton": "Santa Ana",
+   "fincas": 204
+  },
+  {
+   "prov": "San José",
+   "canton": "Alajuelita",
+   "fincas": 78
+  },
+  {
+   "prov": "San José",
+   "canton": "Vázquez de Coronado",
+   "fincas": 115
+  },
+  {
+   "prov": "San José",
+   "canton": "Acosta",
+   "fincas": 1518
+  },
+  {
+   "prov": "San José",
+   "canton": "Tibás",
+   "fincas": 3
+  },
+  {
+   "prov": "San José",
+   "canton": "Moravia",
+   "fincas": 77
+  },
+  {
+   "prov": "San José",
+   "canton": "Montes de Oca",
+   "fincas": 23
+  },
+  {
+   "prov": "San José",
+   "canton": "Turrubares",
+   "fincas": 532
+  },
+  {
+   "prov": "San José",
+   "canton": "Dota",
+   "fincas": 616
+  },
+  {
+   "prov": "San José",
+   "canton": "Curridabat",
+   "fincas": 9
+  },
+  {
+   "prov": "San José",
+   "canton": "Pérez Zeledón",
+   "fincas": 7533
+  },
+  {
+   "prov": "San José",
+   "canton": "León Cortés Castro",
+   "fincas": 1378
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Alajuela",
+   "fincas": 1640
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "San Ramón",
+   "fincas": 2960
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Grecia",
+   "fincas": 1727
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "San Mateo",
+   "fincas": 388
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Atenas",
+   "fincas": 856
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Naranjo",
+   "fincas": 1256
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Palmares",
+   "fincas": 521
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Poás",
+   "fincas": 625
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Orotina",
+   "fincas": 305
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "San Carlos",
+   "fincas": 4156
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Zarcero",
+   "fincas": 587
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Valverde Vega",
+   "fincas": 696
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Upala",
+   "fincas": 2643
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Los Chiles",
+   "fincas": 1373
+  },
+  {
+   "prov": "Alajuela",
+   "canton": "Guatuso",
+   "fincas": 1559
+  },
+  {
+   "prov": "Cartago",
+   "canton": "Cartago",
+   "fincas": 1825
+  },
+  {
+   "prov": "Cartago",
+   "canton": "Paraíso",
+   "fincas": 1067
+  },
+  {
+   "prov": "Cartago",
+   "canton": "La Unión",
+   "fincas": 52
+  },
+  {
+   "prov": "Cartago",
+   "canton": "Jiménez",
+   "fincas": 584
+  },
+  {
+   "prov": "Cartago",
+   "canton": "Turrialba",
+   "fincas": 3174
+  },
+  {
+   "prov": "Cartago",
+   "canton": "Alvarado",
+   "fincas": 597
+  },
+  {
+   "prov": "Cartago",
+   "canton": "Oreamuno",
+   "fincas": 467
+  },
+  {
+   "prov": "Cartago",
+   "canton": "El Guarco",
+   "fincas": 451
+  },
+  {
+   "prov": "Heredia",
+   "canton": "Heredia",
+   "fincas": 90
+  },
+  {
+   "prov": "Heredia",
+   "canton": "Barva",
+   "fincas": 338
+  },
+  {
+   "prov": "Heredia",
+   "canton": "Santo Domingo",
+   "fincas": 342
+  },
+  {
+   "prov": "Heredia",
+   "canton": "Santa Bárbara",
+   "fincas": 331
+  },
+  {
+   "prov": "Heredia",
+   "canton": "San Rafael",
+   "fincas": 298
+  },
+  {
+   "prov": "Heredia",
+   "canton": "San Isidro",
+   "fincas": 281
+  },
+  {
+   "prov": "Heredia",
+   "canton": "Belén",
+   "fincas": 35
+  },
+  {
+   "prov": "Heredia",
+   "canton": "Flores",
+   "fincas": 39
+  },
+  {
+   "prov": "Heredia",
+   "canton": "San Pablo",
+   "fincas": 51
+  },
+  {
+   "prov": "Heredia",
+   "canton": "Sarapiquí",
+   "fincas": 2452
+  },
+  {
+   "prov": "Guanacaste",
+   "canton": "Liberia",
+   "fincas": 482
+  },
+  {
+   "prov": "Guanacaste",
+   "canton": "Nicoya",
+   "fincas": 1557
+  },
+  {
+   "prov": "Guanacaste",
+   "canton": "Santa Cruz",
+   "fincas": 1617
+  },
+  {
+   "prov": "Guanacaste",
+   "canton": "Bagaces",
+   "fincas": 771
+  },
+  {
+   "prov": "Guanacaste",
+   "canton": "Carrillo",
+   "fincas": 434
+  },
+  {
+   "prov": "Guanacaste",
+   "canton": "Cañas",
+   "fincas": 299
+  },
+  {
+   "prov": "Guanacaste",
+   "canton": "Abangares",
+   "fincas": 544
+  },
+  {
+   "prov": "Guanacaste",
+   "canton": "Tilarán",
+   "fincas": 987
+  },
+  {
+   "prov": "Guanacaste",
+   "canton": "Nandayure",
+   "fincas": 555
+  },
+  {
+   "prov": "Guanacaste",
+   "canton": "La Cruz",
+   "fincas": 964
+  },
+  {
+   "prov": "Guanacaste",
+   "canton": "Hojancha",
+   "fincas": 515
+  },
+  {
+   "prov": "Puntarenas",
+   "canton": "Puntarenas",
+   "fincas": 1363
+  },
+  {
+   "prov": "Puntarenas",
+   "canton": "Esparza",
+   "fincas": 537
+  },
+  {
+   "prov": "Puntarenas",
+   "canton": "Buenos Aires",
+   "fincas": 3089
+  },
+  {
+   "prov": "Puntarenas",
+   "canton": "Montes de Oro",
+   "fincas": 454
+  },
+  {
+   "prov": "Puntarenas",
+   "canton": "Osa",
+   "fincas": 1132
+  },
+  {
+   "prov": "Puntarenas",
+   "canton": "Aguirre",
+   "fincas": 301
+  },
+  {
+   "prov": "Puntarenas",
+   "canton": "Golfito",
+   "fincas": 1073
+  },
+  {
+   "prov": "Puntarenas",
+   "canton": "Coto Brus",
+   "fincas": 3142
+  },
+  {
+   "prov": "Puntarenas",
+   "canton": "Parrita",
+   "fincas": 388
+  },
+  {
+   "prov": "Puntarenas",
+   "canton": "Corredores",
+   "fincas": 1194
+  },
+  {
+   "prov": "Puntarenas",
+   "canton": "Garabito",
+   "fincas": 214
+  },
+  {
+   "prov": "Limón",
+   "canton": "Limón",
+   "fincas": 1372
+  },
+  {
+   "prov": "Limón",
+   "canton": "Pococí",
+   "fincas": 2380
+  },
+  {
+   "prov": "Limón",
+   "canton": "Siquirres",
+   "fincas": 1294
+  },
+  {
+   "prov": "Limón",
+   "canton": "Talamanca",
+   "fincas": 1555
+  },
+  {
+   "prov": "Limón",
+   "canton": "Matina",
+   "fincas": 701
+  },
+  {
+   "prov": "Limón",
+   "canton": "Guácimo",
+   "fincas": 850
+  }
+ ]
+}
