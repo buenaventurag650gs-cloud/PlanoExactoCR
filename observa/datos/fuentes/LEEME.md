@@ -78,6 +78,48 @@
   arrastrar por esos extremos. Columnas:
   `codigo_canton,canton,periodo,valor_usd_m2,muestras`.
 
+- `deficit_mivah_cantonal.csv` / `deficit_mivah_distrital.csv` — **real, foto única del
+  Censo 2011.** Déficit habitacional por cantón y distrito, del MIVAH
+  ("Compendio de Indicadores de Vivienda", hoja de déficit habitacional
+  2011), arma `scripts/construir_deficit_mivah.py` desde
+  `.cache/mivah/deficit_canton_distrito_2011.xls` (archivo `.xls` binario, se
+  lee con `xlrd`). Columnas: `codigo_canton`/`codigo_distrito`, `canton`/`distrito`,
+  `periodo` (siempre "2011"), `dh` (déficit habitacional, viviendas), `peso_dh`
+  (% de hogares en déficit), `cuantitativo` (hogares que necesitan vivienda nueva),
+  `cualitativo` (viviendas con carencias que se pueden reparar), `total_viviendas`,
+  `total_hogares`, `mal_estado`, `regular_hacinamiento`, `bueno_hacinamiento`.
+
+  Es una sola foto de 2011, no una serie — el INEC no ha vuelto a publicar el déficit
+  desagregado a distrito desde entonces (las Estimaciones 2022 que usa el Atlas para
+  el déficit *cualitativo* sí son más recientes, pero el *cuantitativo* solo existe a
+  nivel de distrito en este Censo 2011).
+
+  El archivo fuente trae un cuadro por cantón: una columna de total cantonal seguida
+  de una columna por cada uno de sus distritos. El parser usa un algoritmo de
+  "lookahead" (consume columnas de distrito hasta que el nombre de la siguiente
+  columna calza con el siguiente cantón de la lista) en vez de contar distritos de
+  antemano, porque varios distritos de hoy no existían en 2011 (ej. Jaris en Mora,
+  Quitirrisí en Mora, La Victoria en Jiménez, Matambú en Hojancha) — esos quedan sin
+  fila, no en cero. Tres cantones tampoco existían como tales en 2011 — Río Cuarto
+  (216), Monteverde (612) y Puerto Jiménez (613) — su territorio está contado dentro
+  del total de su cantón madre (Grecia, Puntarenas y Golfito respectivamente) pero no
+  se desagrega a nivel de distrito porque el Censo no lo permite sin inventar un
+  reparto. Dos cantones (San José: "León Cortés") y unos pocos distritos (Pejibaye de
+  Jiménez = hoy Pejivalle; Varablanca de Heredia = hoy Vara Blanca; Rincón Sabanilla
+  de San Pablo = hoy Rincón de Sabanilla; además de dos erratas de la fuente:
+  "Veintisiete de abrl" y "Puente Carrillo") se renombraron o traen errores de tipeo
+  — se mapean con un `ALIAS_CANTON`/`ALIAS_DISTRITO` en el script, este último
+  indexado por (cantón, nombre) porque "Pejibaye" también es el nombre real y
+  correcto de un distrito de Pérez Zeledón. El script termina con una verificación
+  automática (suma de distritos vs. total del cantón); las únicas diferencias que
+  quedan son exactamente el déficit de los tres cantones sin desagregar arriba.
+
+  El déficit **cuantitativo** por distrito (`deficit_mivah_distrital.csv` →
+  `scripts/build_deficit_cuantitativo_geojson.py` → `muni/datos/deficit_cuantitativo_distrital.geojson`)
+  ya está conectado al Atlas como capa nueva (llena el hueco que M8.6 tenía
+  documentado). El cantonal y el resto de columnas distritales quedan en este CSV,
+  listos para usarse, pero aún no están conectados a ninguna capa/indicador.
+
 `codigo_canton` es el código de tres dígitos que ya usa `data/cantones.geojson` (campo
 `c`: provincia + cantón, ej. `601` = Puntarenas). `fuga_constructiva` y
 `costo_m2_construccion` solo tienen fila en los cantones y periodos donde

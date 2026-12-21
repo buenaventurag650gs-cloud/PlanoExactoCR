@@ -794,6 +794,39 @@
         "otro": "#eeeeee"
       }
     },
+    "Déficit habitacional cuantitativo por distrito (Censo 2011)": {
+      "color": "#54278f",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.8,
+      "geom": "poligono",
+      "rangos": {
+        "campo": "cuantitativo_pct",
+        "breaks": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          100
+        ],
+        "colores": [
+          "#f2f0f7",
+          "#cbc9e2",
+          "#9e9ac8",
+          "#756bb1",
+          "#54278f"
+        ],
+        "etiquetas": [
+          "Menos de 1% de viviendas",
+          "1 a 2%",
+          "2 a 3%",
+          "3 a 5%",
+          "Más de 5%"
+        ],
+        "otro": "#eeeeee"
+      }
+    },
     "Asentamientos informales": {
       "color": "#b30000",
       "trazo": "solido",

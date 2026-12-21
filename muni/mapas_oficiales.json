@@ -822,10 +822,10 @@
           "id": "soc_deficit_vivienda",
           "nombre": "Déficit de vivienda",
           "estado": "disponible",
-          "faltante": "Déficit cuantitativo (unidades nuevas): el INEC no lo publica con geometría distrital.",
-          "descripcion": "Déficit habitacional cualitativo por distrito (% de viviendas con carencias de materiales/espacio/servicios), coloreado por rangos. Manda M2.1.00, mapa de apoyo (antes M2.1.06 — ningún DAE del eje social lo pide con nombre propio).",
+          "descripcion": "Déficit habitacional cualitativo por distrito (% de viviendas con carencias de materiales/espacio/servicios, Estimaciones INEC 2022) y déficit cuantitativo por distrito (% de hogares que necesitan una vivienda nueva, Censo 2011 vía MIVAH — más viejo porque es la única fuente que lo desagrega a distrito). Manda M2.1.00, mapa de apoyo (antes M2.1.06 — ningún DAE del eje social lo pide con nombre propio).",
           "insumos": [
-            "Déficit habitacional cualitativo por distrito"
+            "Déficit habitacional cualitativo por distrito",
+            "Déficit habitacional cuantitativo por distrito (Censo 2011)"
           ]
         },
         {

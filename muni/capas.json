@@ -805,6 +805,15 @@
           "unidad": "% viviendas"
         },
         {
+          "nombre": "Déficit habitacional cuantitativo por distrito (Censo 2011)",
+          "archivo": "datos/deficit_cuantitativo_distrital.geojson",
+          "fuente": "MIVAH, con datos del Censo 2011 (INEC)",
+          "estado": "disponible",
+          "campo": "cuantitativo_pct",
+          "nota": "Déficit cuantitativo de vivienda (hogares que necesitan una unidad nueva, no una reparación) como % del total de viviendas del distrito, según el Censo 2011. Llena el hueco que M8.6 tenía documentado: el déficit cualitativo de arriba sí viene de una fuente más reciente (Estimaciones INEC 2022), pero el cuantitativo solo existe desagregado a distrito en el Censo 2011 — es una foto más vieja, no una serie. 469 de 494 distritos: los 25 sin dato son distritos que se crearon después de 2011 (su territorio quedó contado en el distrito del que se separaron) y los tres cantones más nuevos (Río Cuarto, Monteverde, Puerto Jiménez), cuyo total sí está en su cantón madre pero no se puede desagregar sin inventar un reparto.",
+          "unidad": "% viviendas"
+        },
+        {
           "nombre": "Asentamientos informales",
           "archivo": "https://sig.mivah.go.cr/server/rest/services/geoservice_diot/Geoservicio_Asentamientos_Informales_MIVAH/FeatureServer/0/query?where=1%3D1&outFields=nom_ai,nom_cant,nom_dist,pop_est,num_viviendas,num_hogares&outSR=4326&f=geojson",
           "fuente": "Ministerio de Vivienda y Asentamientos Humanos (MIVAH) — capa pública GeoExplora+i",
