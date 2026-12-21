@@ -22,12 +22,26 @@ header.top {
   z-index: 1000;
 }
 
-header.top nav { display: flex; gap: 16px; }
+header.top nav { display: flex; align-items: center; gap: 16px; }
 header.top nav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; }
 header.top nav a:hover { color: var(--accent-text); }
 
 #selector { display: flex; gap: 8px; align-items: center; font-size: 13px; }
 #selector select { padding: 6px 10px; border-radius: 10px; }
+
+.boton-icono {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 12px;
+  line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+}
+.boton-icono[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: transparent; }
+.boton-icono:disabled { opacity: .4; cursor: default; }
+
+.boton-texto {
+  border: 1px solid var(--line); background: transparent; color: var(--ink);
+  padding: 6px 12px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+}
+.boton-texto:hover { background: var(--chip, var(--sea)); }
 
 .mapa-wrap { position: relative; flex: 1; min-height: 0; }
 #mapa { position: absolute; inset: 0; background: var(--sea); }
@@ -109,6 +123,48 @@ header.top nav a:hover { color: var(--accent-text); }
 .fhist-svg { width: 100%; height: 130px; display: block; overflow: visible; }
 .fhist-svg rect { transition: fill-opacity .15s; }
 .fhist-svg rect:hover { fill-opacity: .8; }
+
+/* Comparar — mismo patrón de panel deslizante que .ficha, pero más ancho y a dos columnas */
+.comparar {
+  position: absolute; top: 12px; right: 12px; bottom: 12px;
+  width: min(760px, calc(100% - 24px));
+  z-index: 1001;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column; min-height: 0;
+  transform: translateX(calc(100% + 24px));
+  transition: transform .28s cubic-bezier(.3, .8, .4, 1);
+  pointer-events: none;
+}
+.comparar.abierta { transform: translateX(0); pointer-events: auto; }
+@media (max-width: 640px) {
+  .comparar { position: fixed; inset: 0; top: 0; width: auto; border-radius: 0; border: 0; transform: translateY(100%); }
+  .comparar.abierta { transform: translateY(0); }
+}
+.comparar .chead {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 14px 14px 12px 18px; border-bottom: 1px solid var(--line); flex: none;
+}
+.comparar .ctitle { flex: 1; min-width: 0; }
+.comparar .ctitle h2 { margin: 0 0 2px; font: 600 18px/1.25 var(--f-display); }
+.comparar .ctitle .where { color: var(--muted); font-size: 12.5px; }
+.comparar .x {
+  margin-left: auto; border: 0; background: var(--chip, var(--sin-datos));
+  width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 15px;
+  line-height: 1; flex: none; color: var(--ink);
+}
+.comparar .cbody {
+  flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+}
+@media (max-width: 640px) { .comparar .cbody { grid-template-columns: 1fr; } }
+.comparar .ccol {
+  padding: 14px 16px 20px; display: grid; gap: 14px; align-content: start; min-width: 0;
+}
+.comparar .ccol[data-col="a"] { border-right: 1px solid var(--line); }
+@media (max-width: 640px) { .comparar .ccol[data-col="a"] { border-right: 0; border-bottom: 1px solid var(--line); } }
+.comparar .ccol select { width: 100%; padding: 7px 10px; border-radius: 10px; }
+.comparar .ccontenido { display: grid; gap: 14px; min-height: 0; }
+.comparar .ccontenido:empty::before { content: "Elegí una zona para comparar."; color: var(--muted); font-size: 13px; font-style: italic; }
 
 /* Metodología */
 .texto { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }

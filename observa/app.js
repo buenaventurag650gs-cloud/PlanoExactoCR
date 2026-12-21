@@ -3,71 +3,90 @@
 // (cantones.geojson, distritos.geojson) — no se duplica.
 // Indicadores propios: observa/datos/indicador_zona.json y indicador_distrito.json.
 
+// "fuente" agrupa el selector de indicador en subcategorías (<optgroup>). Hoy casi todo
+// sale del CFIA; MIVAH/INVU/BCCR quedan listados aparte para cuando se conecten más
+// indicadores de esas fuentes (p. ej. el déficit habitacional ya vive en el Atlas, no
+// aquí, y el índice de precios del BCCR sigue pendiente — ver LEEME.md).
+const FUENTES_GRUPO = ["CFIA", "MIVAH / INEC", "Hacienda (ONT)"];
+
 const ETIQUETAS = {
   intencion_construccion: {
     nombre: "Intención de construcción",
     unidad: "m²",
+    fuente: "CFIA",
     detalle: "m² que el CFIA registra en trámite de construcción (dato preliminar: aún no cruzado con obras aprobadas del INEC).",
   },
   participacion_habitacional: {
     nombre: "Peso de la vivienda",
     unidad: "%",
+    fuente: "CFIA",
     detalle: "Porcentaje del área registrada ante el CFIA que es vivienda. El resto es comercio, industria, bodegas, obra pública.",
   },
   vivienda_interes_social: {
     nombre: "Vivienda de interés social",
     unidad: "m²",
+    fuente: "CFIA",
     detalle: "m² de casa de interés social registrados ante el CFIA. Se identifica por la subobra declarada, no por la exoneración (que también cubre escuelas, puentes y carreteras).",
   },
   participacion_obra_nueva: {
     nombre: "Obra nueva",
     unidad: "%",
+    fuente: "CFIA",
     detalle: "Porcentaje del área que es obra nueva. Lo que falta para 100% es remodelación, ampliación y obra temporal.",
   },
   densificacion: {
     nombre: "Densificación",
     unidad: "pisos",
+    fuente: "CFIA",
     detalle: "Pisos promedio por proyecto. Solo se publica donde al menos 5 proyectos traen el dato registrado.",
-  },
-  valor_terreno_mercado: {
-    nombre: "Valor de terreno (mercado)",
-    unidad: "US$/m²",
-    detalle: "Mediana de referencias de valor de terreno del ONT. Histórico real pero discontinuo: solo 2007-2009 y 2015-2022. No está ajustado por calidad, así que no debe leerse como una serie de precios.",
-  },
-  fuga_constructiva: {
-    nombre: "Fuga constructiva",
-    unidad: "m²",
-    detalle: "m² de vivienda nueva en trámite ante el CFIA menos m² de vivienda nueva que el INEC/MIVAH reportó construida ese año. Positivo sugiere construcción sin trámite o trámites que no se concretan; negativo, trámites de años anteriores que se terminan de construir. Solo en los años con Compendio del MIVAH (2016-2018 y 2023-2024; no hay edición 2019-2022).",
-  },
-  costo_m2_construccion: {
-    nombre: "Costo de construcción",
-    unidad: "₡/m²",
-    detalle: "Valor declarado de la vivienda nueva entre su área, según el Compendio Estadístico de Vivienda del MIVAH (fuente: INEC). Solo en los años con esa edición (2016-2018 y 2023-2024).",
   },
   composicion_comercial: {
     nombre: "Composición: comercial",
     unidad: "%",
+    fuente: "CFIA",
     detalle: "Porcentaje del área registrada ante el CFIA que es obra comercial (columna \"Obra\" del permiso).",
   },
   composicion_industrial: {
     nombre: "Composición: industrial",
     unidad: "%",
+    fuente: "CFIA",
     detalle: "Porcentaje del área registrada ante el CFIA que es obra industrial.",
   },
   composicion_institucional: {
     nombre: "Composición: institucional",
     unidad: "%",
+    fuente: "CFIA",
     detalle: "Porcentaje del área registrada ante el CFIA que es institucional o de salud (gobierno, educación, clínicas y hospitales).",
   },
   composicion_otros_usos: {
     nombre: "Composición: otros usos",
     unidad: "%",
+    fuente: "CFIA",
     detalle: "Porcentaje del área en el resto de usos: turístico, agroindustrial, deportivo, religioso, sanitario, urbanístico y obras complementarias.",
   },
   participacion_apartamento: {
     nombre: "Apartamento vs. casa",
     unidad: "%",
+    fuente: "CFIA",
     detalle: "Del área habitacional registrada ante el CFIA, porcentaje que es apartamento o condominio (el resto es casa, según la columna \"SubObra\" del permiso).",
+  },
+  fuga_constructiva: {
+    nombre: "Fuga constructiva",
+    unidad: "m²",
+    fuente: "MIVAH / INEC",
+    detalle: "m² de vivienda nueva en trámite ante el CFIA menos m² de vivienda nueva que el INEC/MIVAH reportó construida ese año. Positivo sugiere construcción sin trámite o trámites que no se concretan; negativo, trámites de años anteriores que se terminan de construir. Solo en los años con Compendio del MIVAH (2016-2018 y 2023-2024; no hay edición 2019-2022).",
+  },
+  costo_m2_construccion: {
+    nombre: "Costo de construcción",
+    unidad: "₡/m²",
+    fuente: "MIVAH / INEC",
+    detalle: "Valor declarado de la vivienda nueva entre su área, según el Compendio Estadístico de Vivienda del MIVAH (fuente: INEC). Solo en los años con esa edición (2016-2018 y 2023-2024).",
+  },
+  valor_terreno_mercado: {
+    nombre: "Valor de terreno (mercado)",
+    unidad: "US$/m²",
+    fuente: "Hacienda (ONT)",
+    detalle: "Mediana de referencias de valor de terreno del ONT. Histórico real pero discontinuo: solo 2007-2009 y 2015-2022. No está ajustado por calidad, así que no debe leerse como una serie de precios.",
   },
 };
 
@@ -256,6 +275,7 @@ async function cargar() {
       },
     }).addTo(mapa);
     if (codigoAbierto != null) pintarFicha(); // refleja el nuevo indicador/periodo si la ficha está abierta
+    if (compararAbierto) pintarComparar();
   }
 
   // ---------- ficha de detalle ----------
@@ -263,24 +283,25 @@ async function cargar() {
   let codigoAbierto = null;
   let nombreAbierto = "";
 
-  // Serie de todos los periodos con dato de este indicador para una zona, en orden.
-  // Es lo que alimenta el historial: deja ver dónde cae el periodo activo frente al resto.
+  // Serie de TODOS los periodos del indicador para una zona, en orden -- con dato o sin
+  // él. Es lo que alimenta el historial: deja ver dónde cae el periodo activo frente al
+  // resto, y también dónde hay huecos (un periodo sin dato se pinta gris, nunca se oculta
+  // ni se lee como cero).
   function construirHistorial(codigo, indicador) {
     const porPeriodo = actual.porZona[codigo]?.[indicador] ?? {};
     const periodos = actual.periodos[indicador] ?? [];
-    return periodos
-      .map((p) => ({ periodo: p, valor: porPeriodo[p]?.valor }))
-      .filter((d) => typeof d.valor === "number");
+    return periodos.map((p) => ({ periodo: p, valor: porPeriodo[p]?.valor }));
   }
 
   // Gráfico de barras en SVG, sin librerías: una barra por periodo, con línea base en
-  // cero (hay indicadores como fuga_constructiva que pueden ser negativos) y la barra
-  // del periodo activo resaltada en el color de acento de la familia.
+  // cero (hay indicadores como fuga_constructiva que pueden ser negativos), la barra
+  // del periodo activo resaltada en el color de acento de la familia, y una barra gris
+  // chata para los periodos sin dato (nunca se dibujan como si fueran cero).
   function graficoHistorial(serie, indicador) {
     if (serie.length < 2) return "";
     const unidad = ETIQUETAS[indicador]?.unidad ?? "";
     const W = 300, H = 120, padT = 10, padB = 18;
-    const valores = serie.map((d) => d.valor);
+    const valores = serie.map((d) => d.valor).filter((v) => typeof v === "number");
     const max = Math.max(...valores, 0);
     const min = Math.min(...valores, 0);
     const rango = (max - min) || 1;
@@ -290,10 +311,16 @@ async function cargar() {
     const anchoBarra = Math.max(paso * 0.55, 3);
     const barras = serie.map((d, i) => {
       const x = i * paso + (paso - anchoBarra) / 2;
+      const activa = d.periodo === periodoActivo;
+      if (typeof d.valor !== "number") {
+        // sin dato: barra chata gris apoyada en la base, no un valor inventado
+        const altoVacio = 4;
+        return `<rect x="${x.toFixed(1)}" y="${(y0 - altoVacio).toFixed(1)}" width="${anchoBarra.toFixed(1)}" height="${altoVacio}" rx="2"`
+          + ` fill="var(--sin-datos)" opacity="${activa ? 1 : 0.7}"><title>${d.periodo}: sin dato</title></rect>`;
+      }
       const yVal = esc(d.valor);
       const y = Math.min(yVal, y0);
       const alto = Math.max(Math.abs(yVal - y0), 1.5);
-      const activa = d.periodo === periodoActivo;
       const color = activa ? "var(--accent)" : "var(--line)";
       return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${anchoBarra.toFixed(1)}" height="${alto.toFixed(1)}" rx="2" fill="${color}">`
         + `<title>${d.periodo}: ${d.valor.toLocaleString("es-CR")} ${unidad}</title></rect>`;
@@ -314,28 +341,34 @@ async function cargar() {
     return `<svg class="fhist-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${linea0}${barras}${etiquetas}</svg>`;
   }
 
+  // Contenido compartido (valor del periodo activo + historial) entre la ficha de una
+  // sola zona y cada columna del comparador: una sola fuente de verdad para el bloque.
+  function contenidoValorHistorial(codigo) {
+    const fila = actual.porZona[codigo]?.[indicadorActivo]?.[periodoActivo];
+    const etiqueta = ETIQUETAS[indicadorActivo];
+    const serie = construirHistorial(codigo, indicadorActivo);
+    const grafico = graficoHistorial(serie, indicadorActivo);
+    return (fila
+      ? `<div class="fvalor"><span class="big">${formatoValor(fila.valor, indicadorActivo)}</span>`
+        + `<span class="periodo">${periodoActivo}</span></div>`
+        + `<div class="ffuente">${fila.fuente}${actual.fechaCaptura ? " · capturado " + actual.fechaCaptura : ""}</div>`
+      : `<div class="fvalor sin-datos">${etiqueta.nombre}${periodoActivo ? ` (${periodoActivo})` : ""}: sin dato</div>`)
+      + (serie.length >= 2 ? `<div class="fhist"><h3>Historial</h3>${grafico}</div>` : "");
+  }
+
   function pintarFicha() {
     if (codigoAbierto == null) return;
-    const fila = actual.porZona[codigoAbierto]?.[indicadorActivo]?.[periodoActivo];
     const etiqueta = ETIQUETAS[indicadorActivo];
-    const serie = construirHistorial(codigoAbierto, indicadorActivo);
-    const grafico = graficoHistorial(serie, indicadorActivo);
     panel.innerHTML = `
       <div class="fhead">
         <div class="ftitle"><h2>${nombreAbierto}</h2><div class="where">${etiqueta.nombre}</div></div>
         <button type="button" class="x" id="fx" aria-label="Cerrar">✕</button>
       </div>
-      <div class="fbody">
-        ${fila
-          ? `<div class="fvalor"><span class="big">${formatoValor(fila.valor, indicadorActivo)}</span>`
-            + `<span class="periodo">${periodoActivo}</span></div>`
-            + `<div class="ffuente">${fila.fuente}${actual.fechaCaptura ? " · capturado " + actual.fechaCaptura : ""}</div>`
-          : `<div class="fvalor sin-datos">${etiqueta.nombre}${periodoActivo ? ` (${periodoActivo})` : ""}: sin dato</div>`}
-        ${serie.length >= 2 ? `<div class="fhist"><h3>Historial</h3>${grafico}</div>` : ""}
-      </div>`;
+      <div class="fbody">${contenidoValorHistorial(codigoAbierto)}</div>`;
   }
 
   function abrirFicha(feature) {
+    if (compararAbierto) cerrarComparar(); // los dos paneles ocupan el mismo lugar
     codigoAbierto = feature.properties.c;
     nombreAbierto = actual.nombre(feature.properties);
     pintarFicha();
@@ -353,11 +386,74 @@ async function cargar() {
     if (e.target.closest("#fx")) cerrarFicha();
   });
 
+  // ---------- comparar dos zonas ----------
+  const panelComparar = document.getElementById("comparar");
+  const selA = document.getElementById("czona-a");
+  const selB = document.getElementById("czona-b");
+  const cwhere = document.getElementById("cwhere");
+  const ccontA = document.getElementById("ccontenido-a");
+  const ccontB = document.getElementById("ccontenido-b");
+  let compararAbierto = false;
+  let zonaA = null, zonaB = null;
+
+  // Lista de zonas del nivel activo, ordenada alfabéticamente, para los dos <select>.
+  // Se reconstruye al abrir el comparador o al cambiar de nivel (cantón <-> distrito
+  // usan espacios de código distintos, así que una selección vieja ya no vale).
+  function repoblarComparador() {
+    const opciones = (actual.geo.features ?? [])
+      .map((f) => ({ codigo: f.properties.c, nombre: actual.nombre(f.properties) }))
+      .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+    const html = `<option value="">Elegir una zona…</option>`
+      + opciones.map((o) => `<option value="${o.codigo}">${o.nombre}</option>`).join("");
+    selA.innerHTML = html;
+    selB.innerHTML = html;
+    zonaA = zonaB = null;
+    ccontA.innerHTML = "";
+    ccontB.innerHTML = "";
+  }
+
+  function pintarComparar() {
+    cwhere.textContent = `${ETIQUETAS[indicadorActivo].nombre} · ${periodoActivo ?? "sin periodo"}`;
+    ccontA.innerHTML = zonaA != null ? contenidoValorHistorial(zonaA) : "";
+    ccontB.innerHTML = zonaB != null ? contenidoValorHistorial(zonaB) : "";
+  }
+
+  function abrirComparar() {
+    cerrarFicha(); // los dos paneles ocupan el mismo lugar
+    compararAbierto = true;
+    pintarComparar();
+    panelComparar.classList.add("abierta");
+    panelComparar.setAttribute("aria-hidden", "false");
+  }
+
+  function cerrarComparar() {
+    compararAbierto = false;
+    panelComparar.classList.remove("abierta");
+    panelComparar.setAttribute("aria-hidden", "true");
+  }
+
+  document.getElementById("abrir-comparar").addEventListener("click", () => {
+    if (compararAbierto) cerrarComparar(); else abrirComparar();
+  });
+  panelComparar.addEventListener("click", (e) => {
+    if (e.target.closest("#cx")) cerrarComparar();
+  });
+  selA.addEventListener("change", () => { zonaA = selA.value || null; pintarComparar(); });
+  selB.addEventListener("change", () => { zonaB = selB.value || null; pintarComparar(); });
+
   function repoblarIndicadores() {
     const sel = document.getElementById("indicador");
-    sel.innerHTML = Object.entries(ETIQUETAS).map(([clave, e]) => {
-      const hay = (actual.periodos[clave] ?? []).length > 0;
-      return `<option value="${clave}"${hay ? "" : " disabled"}>${e.nombre}${hay ? "" : " — sin datos"}</option>`;
+    const porFuente = new Map(FUENTES_GRUPO.map((f) => [f, []]));
+    for (const [clave, e] of Object.entries(ETIQUETAS)) {
+      if (!porFuente.has(e.fuente)) porFuente.set(e.fuente, []); // fuente nueva, no listada arriba: igual se muestra
+      porFuente.get(e.fuente).push([clave, e]);
+    }
+    sel.innerHTML = [...porFuente.entries()].filter(([, items]) => items.length).map(([fuente, items]) => {
+      const opciones = items.map(([clave, e]) => {
+        const hay = (actual.periodos[clave] ?? []).length > 0;
+        return `<option value="${clave}"${hay ? "" : " disabled"}>${e.nombre}${hay ? "" : " — sin datos"}</option>`;
+      }).join("");
+      return `<optgroup label="${fuente}">${opciones}</optgroup>`;
     }).join("");
     if (!(actual.periodos[indicadorActivo] ?? []).length) {
       indicadorActivo = Object.keys(ETIQUETAS).find((k) => (actual.periodos[k] ?? []).length) ?? indicadorActivo;
@@ -366,6 +462,37 @@ async function cargar() {
     document.getElementById("detalle-indicador").textContent = ETIQUETAS[indicadorActivo].detalle;
   }
 
+  // ---------- reproducir periodos (visor dinámico) ----------
+  // Recorre, uno a uno y en loop, todos los periodos disponibles del indicador activo,
+  // repintando el mapa (y la ficha/comparador si están abiertos) en cada paso — para ver
+  // de un vistazo cómo se ha movido ese rubro a través del tiempo, sin dar clic periodo
+  // por periodo.
+  const botonReproducir = document.getElementById("reproducir");
+  let temporizadorReproduccion = null;
+
+  function detenerReproduccion() {
+    if (temporizadorReproduccion) { clearInterval(temporizadorReproduccion); temporizadorReproduccion = null; }
+    botonReproducir.setAttribute("aria-pressed", "false");
+    botonReproducir.textContent = "▶";
+  }
+
+  function alternarReproduccion() {
+    if (temporizadorReproduccion) { detenerReproduccion(); return; }
+    const ps = actual.periodos[indicadorActivo] ?? [];
+    if (ps.length <= 1) return;
+    botonReproducir.setAttribute("aria-pressed", "true");
+    botonReproducir.textContent = "⏸";
+    temporizadorReproduccion = setInterval(() => {
+      const lista = actual.periodos[indicadorActivo] ?? [];
+      const i = lista.indexOf(periodoActivo);
+      periodoActivo = lista[(i + 1) % lista.length] ?? lista[0];
+      document.getElementById("periodo").value = periodoActivo; // no dispara "change": no corta el loop
+      dibujar();
+    }, 1100);
+  }
+
+  botonReproducir.addEventListener("click", alternarReproduccion);
+
   function repoblarPeriodos() {
     const sel = document.getElementById("periodo");
     const ps = actual.periodos[indicadorActivo] ?? [];
@@ -373,11 +500,14 @@ async function cargar() {
     periodoActivo = periodoPorDefecto(indicadorActivo);
     sel.value = periodoActivo ?? "";
     sel.disabled = ps.length <= 1;
+    detenerReproduccion();
+    botonReproducir.disabled = ps.length <= 1;
   }
 
   function refrescar() {
     repoblarIndicadores();
     repoblarPeriodos();
+    repoblarComparador();
     dibujar();
   }
 
@@ -390,6 +520,7 @@ async function cargar() {
     try {
       nivelActivo = sel.value;
       cerrarFicha();
+      cerrarComparar();
       actual = await nivelDatos(nivelActivo);
       refrescar();
     } finally {
@@ -405,6 +536,7 @@ async function cargar() {
   });
 
   document.getElementById("periodo").addEventListener("change", (e) => {
+    detenerReproduccion(); // el usuario tomó el control manualmente
     periodoActivo = e.target.value;
     dibujar();
   });

@@ -26,8 +26,10 @@
     <select id="indicador"></select>
     <label for="periodo">Período:</label>
     <select id="periodo"></select>
+    <button type="button" id="reproducir" class="boton-icono" title="Reproducir la serie de periodos" aria-label="Reproducir la serie de periodos" aria-pressed="false">▶</button>
   </div>
   <nav>
+    <button type="button" id="abrir-comparar" class="boton-texto">Comparar zonas</button>
     <a href="metodologia.html">Metodología</a>
     <a href="https://planoexactocr.com">PlanoExactoCR</a>
   </nav>
@@ -38,6 +40,22 @@
   </p>
   <div id="mapa"></div>
   <section class="ficha" id="ficha" aria-hidden="true" aria-label="Detalle de la zona"></section>
+  <section class="comparar" id="comparar" aria-hidden="true" aria-label="Comparar dos zonas">
+    <div class="chead">
+      <div class="ctitle"><h2>Comparar zonas</h2><div class="where" id="cwhere"></div></div>
+      <button type="button" class="x" id="cx" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="cbody">
+      <div class="ccol" data-col="a">
+        <select id="czona-a"><option value="">Elegir una zona…</option></select>
+        <div class="ccontenido" id="ccontenido-a"></div>
+      </div>
+      <div class="ccol" data-col="b">
+        <select id="czona-b"><option value="">Elegir una zona…</option></select>
+        <div class="ccontenido" id="ccontenido-b"></div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
