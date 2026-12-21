@@ -52,6 +52,10 @@ for cod, bloques in por_cod.items():
         elif bloque == 'rural':
             resumen.append({'t': 'Valor promedio del suelo rural (₡/m²)', 'v': promedio})
     total_zonas = sum(b['n'] for b in bloques.values())
+    maximo = max(int(b['max_v']) for b in bloques.values())
+    minimo = min(int(b['min_v']) for b in bloques.values())
+    resumen.append({'t': 'Valor máximo registrado (₡/m²)', 'v': maximo})
+    resumen.append({'t': 'Valor mínimo registrado (₡/m²)', 'v': minimo})
     resumen.append({'t': 'Zonas homogéneas de valor registradas', 'v': total_zonas})
     por_canton[cod] = {'filas': filas, 'resumen': resumen}
 

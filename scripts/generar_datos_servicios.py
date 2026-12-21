@@ -101,7 +101,9 @@ for i, cod in enumerate(cods):
         if a / area >= 0.005: filas.append({'op': NOMBRES.get(nombre, nombre), 'km2': dec(a / 1e6, 1), 'pct': dec(a / area * 100, 1) + ' %', '_a': a})
     filas.sort(key=lambda x: -x['_a'])
     for f in filas: del f['_a']
-    out[cod] = {'filas': filas, 'resumen': [{'t': 'postes registrados', 'v': miles(cnt.get(cod, 0))},
+    principal = f"{filas[0]['op']} ({filas[0]['pct']} del territorio)" if filas else 'sin dato'
+    out[cod] = {'filas': filas, 'resumen': [{'t': 'operador eléctrico principal', 'v': principal},
+                {'t': 'postes registrados', 'v': miles(cnt.get(cod, 0))},
                 {'t': 'postes por km²', 'v': dec(cnt.get(cod, 0) / (area / 1e6), 1)}, {'t': 'km² del cantón', 'v': dec(area / 1e6, 1)}]}
 escribir('d-electricidad', {'fuente': 'ARESEP — límites de operadores eléctricos y postes (Infraestructura vertical de energía eléctrica)'}, out)
 print('postes', sum(cnt.values()), 'asignados;', sinp, 'sin cantón')
