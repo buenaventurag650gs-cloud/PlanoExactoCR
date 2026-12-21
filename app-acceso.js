@@ -209,7 +209,7 @@ function paginaAcceso(cfg, estado) {
   .campo label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
   .campo .opc{font-weight:400;color:var(--muted)}
   .campo input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:15px;background:var(--panel);color:inherit}
-  .btn{width:100%;padding:11px;border-radius:10px;border:none;background:var(--accent);color:var(--accent-text);font-weight:700;font-size:15px;cursor:pointer}
+  .btn{width:100%;padding:11px;border-radius:10px;border:none;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;cursor:pointer}
   .aviso{background:color-mix(in oklab, var(--accent) 10%, var(--panel));border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:16px}
   .err{background:#fde8e8;color:#8a1f1f;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:16px}
   .alt{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.5}

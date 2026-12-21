@@ -494,7 +494,11 @@
   async function cargarApp(app) {
     const tb = $('tb' + APPS_ID[app]);
     const r = await fetch('/api/admin/apps/' + app + '/usuarios', { cache: 'no-store' });
-    if (!r.ok) { tb.innerHTML = '<tr><td colspan="7" class="text-secondary">No se pudo cargar.</td></tr>'; return; }
+    if (!r.ok) {
+      const detalle = await r.text().catch(() => '');
+      tb.innerHTML = '<tr><td colspan="7" class="text-secondary">No se pudo cargar (' + r.status + '). ' + esc(detalle.slice(0, 200)) + '</td></tr>';
+      return;
+    }
     const usuarios = (await r.json()).usuarios || [];
     const pend = usuarios.filter(u => !u.activo).length;
     const badge = $('nPend' + APPS_ID[app]);
