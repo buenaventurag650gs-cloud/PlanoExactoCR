@@ -133,3 +133,18 @@
 `c`: provincia + cantón, ej. `601` = Puntarenas). `fuga_constructiva` y
 `costo_m2_construccion` solo tienen fila en los cantones y periodos donde
 `inec_obras_cantonal.csv` trae dato — el resto se queda "sin datos", nunca en cero.
+
+- `poblacion_distrital.csv` y `poblacion_cantonal.csv` — **proyección, no conteo
+  real.** Población adscrita a EBAIS por distrito, 2019-2050, según el export que el
+  usuario ya tenía del Dashboard de Población Adscrita de la CCSS
+  (`scripts/ref/ccss_pob_serie.json`; también existe `ccss_2019_2050.json` con la
+  pirámide de edad por distrito/año, sin usar todavía). "Adscrita a EBAIS" es, en la
+  práctica, el territorio que cubre cada ATAP, así que esta serie es lo que el
+  usuario pedía como "dashboard de la Caja" para datos demográficos: no hay, aparte
+  de esto, ningún archivo separado con el nombre "ATAP" en los insumos. El cantonal
+  es la suma de los distritos del cantón. Se arma con
+  `scripts/construir_poblacion_ccss.py`, que resuelve 3 variantes de nombre entre el
+  export de la CCSS y `data/distritos.geojson` (San Isidro de Alajuela, Pejibaye de
+  Jiménez → Pejivalle, Varablanca de Heredia → Vara Blanca — las dos últimas ya
+  conocidas de `deficit_mivah_distrital.csv`, ver arriba); de los 494 distritos
+  oficiales, 492 tienen esta serie.

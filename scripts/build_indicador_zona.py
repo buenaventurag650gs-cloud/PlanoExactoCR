@@ -49,6 +49,7 @@ DATOS = RAIZ / "observa" / "datos"
 FUENTE_CFIA = "CFIA — permisos registrados en el APC"
 FUENTE_INEC = "INEC — Estadísticas de la Construcción"
 FUENTE_ONT = "ONT, Ministerio de Hacienda — referencias de valor de terreno"
+FUENTE_CCSS = "CCSS — Dashboard de Población Adscrita (proyección 2019-2050)"
 
 # Pisos promedio: por debajo de este número de proyectos con el dato registrado, el
 # promedio es ruido (un solo edificio alto mueve toda la zona), así que no se publica.
@@ -58,6 +59,11 @@ NIVELES = [
     ("canton", "cfia_cantonal.csv", "indicador_zona.json"),
     ("distrito", "cfia_distrital.csv", "indicador_distrito.json"),
 ]
+
+ARCHIVO_POBLACION = {
+    "canton": "poblacion_cantonal.csv",
+    "distrito": "poblacion_distrital.csv",
+}
 
 INDICADORES = {
     "intencion_construccion": {
@@ -111,6 +117,10 @@ INDICADORES = {
     "participacion_apartamento": {
         "descripcion": "del área habitacional, porcentaje que es apartamento o condominio (vs. casa)",
         "unidad": "%",
+    },
+    "poblacion_adscrita": {
+        "descripcion": "población adscrita (proyección CCSS 2019-2050); a nivel cantón es la suma de sus distritos",
+        "unidad": "personas",
     },
 }
 
@@ -207,6 +217,18 @@ def main():
                               "valor": round(float(fila_ont["valor_usd_m2"]), 2),
                               "cobertura": int(fila_ont["muestras"]),
                               "fuente": f"{FUENTE_ONT} (mediana de {fila_ont['muestras']} muestras)"})
+
+        # Población adscrita (CCSS): periodos (2019-2050) y cobertura (todas las zonas,
+        # todos los años) no tienen nada que ver con el CFIA, así que se agrega aparte,
+        # igual que valor_terreno_mercado arriba.
+        archivo_poblacion = FUENTES / ARCHIVO_POBLACION[nivel]
+        if archivo_poblacion.exists():
+            with archivo_poblacion.open(encoding="utf-8") as fh:
+                for r in csv.DictReader(fh):
+                    filas.append({"codigo_zona": int(r["codigo"]), "zona": r["nombre"],
+                                  "periodo": r["periodo"], "fecha_captura": hoy, "estado": "calculado",
+                                  "indicador": "poblacion_adscrita", "valor": int(r["valor"]),
+                                  "cobertura": 1, "fuente": FUENTE_CCSS})
 
         presentes = {f["indicador"] for f in filas}
 

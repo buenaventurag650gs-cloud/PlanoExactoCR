@@ -7,7 +7,7 @@
 // sale del CFIA; MIVAH/INVU/BCCR quedan listados aparte para cuando se conecten más
 // indicadores de esas fuentes (p. ej. el déficit habitacional ya vive en el Atlas, no
 // aquí, y el índice de precios del BCCR sigue pendiente — ver LEEME.md).
-const FUENTES_GRUPO = ["CFIA", "MIVAH / INEC", "Hacienda (ONT)"];
+const FUENTES_GRUPO = ["CFIA", "MIVAH / INEC", "Hacienda (ONT)", "CCSS"];
 
 const ETIQUETAS = {
   intencion_construccion: {
@@ -87,6 +87,12 @@ const ETIQUETAS = {
     unidad: "US$/m²",
     fuente: "Hacienda (ONT)",
     detalle: "Mediana de referencias de valor de terreno del ONT. Histórico real pero discontinuo: solo 2007-2009 y 2015-2022. No está ajustado por calidad, así que no debe leerse como una serie de precios.",
+  },
+  poblacion_adscrita: {
+    nombre: "Población adscrita",
+    unidad: "personas",
+    fuente: "CCSS",
+    detalle: "Población adscrita a EBAIS (el área de cobertura de cada ATAP), según el Dashboard de Población Adscrita de la CCSS. Es una proyección 2019-2050, no un conteo censal: los años antes de hoy también son estimaciones del modelo, no un dato observado. A nivel de cantón es la suma de sus distritos.",
   },
 };
 
@@ -211,7 +217,17 @@ async function cargar() {
   function periodoPorDefecto(indicador) {
     const cob = actual.cobertura[indicador] ?? {};
     const ps = actual.periodos[indicador] ?? [];
-    return ps.reduce((mejor, p) => (cob[p] >= (cob[mejor] ?? -1) ? p : mejor), ps[0]);
+    const anioActual = new Date().getFullYear();
+    return ps.reduce((mejor, p) => {
+      const cp = cob[p] ?? -1, cm = cob[mejor] ?? -1;
+      if (cp !== cm) return cp > cm ? p : mejor;
+      // Empate en cobertura (p. ej. una serie proyectada donde todos los años
+      // tienen dato en todas las zonas, como poblacion_adscrita): no abrir
+      // automáticamente en el año más lejano, sino en el más cercano a hoy.
+      const dp = Math.abs(parseInt(p, 10) - anioActual);
+      const dm = Math.abs(parseInt(mejor, 10) - anioActual);
+      return dp <= dm ? p : mejor;
+    }, ps[0]);
   }
 
   function valoresActivos() {
