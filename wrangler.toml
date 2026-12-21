@@ -4,15 +4,17 @@ name = "planoexactocr"
 main = "worker.js"
 compatibility_date = "2026-10-01"
 
-# Dominio propio: el sitio vive en planoexactocr.com; la dirección workers.dev y www redirigen allí.
+# Dominios: planoexactocr.com es la landing de la plataforma; remates.planoexactocr.com es la app de remates.
 # workers_dev: mantiene viva la dirección anterior (redirige al dominio y atiende el botón del catastro)
 workers_dev = true
 routes = [
   { pattern = "planoexactocr.com", custom_domain = true },
-  { pattern = "www.planoexactocr.com", custom_domain = true }
+  { pattern = "www.planoexactocr.com", custom_domain = true },
+  { pattern = "remates.planoexactocr.com", custom_domain = true }
 ]
 [vars]
 DOMINIO = "planoexactocr.com"
+DOMINIO_REMATES = "remates.planoexactocr.com"
 # Correo que recibe los avisos de cuentas nuevas y solicitudes de plan (debe estar verificado en Email Routing)
 AVISOS_A = "planoexactocr@gmail.com"
 # SINPE Móvil donde se reciben los pagos (número y nombre del titular que verá quien paga)

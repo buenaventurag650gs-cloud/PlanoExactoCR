@@ -687,8 +687,9 @@ async function cuentaPorCorreo(env, request, correo, extra) {
     .bind(correo, String(e.nombre || "").slice(0, 80), PERFILES.has(e.perfil) ? e.perfil : "otro", String(e.prov || "").slice(0, 20), "-", azar(16), cp, fuente, (request.cf && request.cf.country) || "", ahora, ahora, e.sub || null, e.origen || "correo", referidoPor).first();
   await avisar(env, "Nueva cuenta: " + correo, ["Se creó una cuenta en PlanoExactoCR.", "", "Correo: " + correo, "Nombre: " + (us.nombre || "—"), "Entró con: " + (e.origen === "google" ? "Google" : "enlace por correo"),
     "Llegó por: " + (fuente || "directo"), "País: " + (us.pais || "—"), "Cupón: " + cp, referidoPor ? "Referido por: " + referidoPor : "", "", "Panel: https://" + (env.DOMINIO || "planoexactocr.com") + "/admin"].filter(Boolean));
-  await enviarCorreo(env, correo, "Bienvenido a PlanoExactoCR: tu cupón " + cp, `Tu cuenta en PlanoExactoCR está lista.\n\nTu cupón especial: ${cp} — ${pct} % de descuento en la primera mensualidad de cualquier plan. Escribí el código al pagar para que se aplique.\n\nEntra al mapa: https://${env.DOMINIO || "planoexactocr.com"}/mapa`,
-    correoHTML("Tu cuenta está lista", ["Ya puedes ver la información base de cada remate, guardar listas y generar un expediente PDF completo por semana.", `Tu cupón especial es <b style="font-size:18px;letter-spacing:1px">${cp}</b>: ${pct}&nbsp;% de descuento en la primera mensualidad de cualquier plan. Escribí el código al pagar para aplicarlo.`], "Ir al mapa", `https://${env.DOMINIO || "planoexactocr.com"}/mapa`));
+  const domRemates = env.DOMINIO_REMATES || "remates.planoexactocr.com";
+  await enviarCorreo(env, correo, "Bienvenido a PlanoExactoCR: tu cupón " + cp, `Tu cuenta en PlanoExactoCR está lista.\n\nTu cupón especial: ${cp} — ${pct} % de descuento en la primera mensualidad de cualquier plan. Escribí el código al pagar para que se aplique.\n\nEntra al mapa: https://${domRemates}/`,
+    correoHTML("Tu cuenta está lista", ["Ya puedes ver la información base de cada remate, guardar listas y generar un expediente PDF completo por semana.", `Tu cupón especial es <b style="font-size:18px;letter-spacing:1px">${cp}</b>: ${pct}&nbsp;% de descuento en la primera mensualidad de cualquier plan. Escribí el código al pagar para aplicarlo.`], "Ir al mapa", `https://${domRemates}/`));
   return { us, nuevo: true };
 }
 const volverA = (v) => (typeof v === "string" && v.startsWith("/") && !v.startsWith("//") ? v : "/mapa");
@@ -2267,9 +2268,22 @@ async function manejarPeticion(request, env) {
     const u = new URL(request.url);
     const p = u.pathname;
 
-    // Dominio propio: todo lo demás redirige (salvo el botón del catastro, que ya guardó la dirección anterior)
-    if (env.DOMINIO && u.hostname !== env.DOMINIO && !p.startsWith("/api/catastro/") && u.hostname !== "localhost")
+    // Dominios aceptados: planoexactocr.com (landing), remates.planoexactocr.com (app de remates), localhost (dev).
+    // El botón del catastro (bookmarklet) puede venir desde workers.dev, así que /api/catastro/ siempre pasa.
+    const esRemates = u.hostname === (env.DOMINIO_REMATES || "remates.planoexactocr.com");
+    const esPrincipal = u.hostname === env.DOMINIO;
+    if (env.DOMINIO && !esPrincipal && !esRemates && !p.startsWith("/api/catastro/") && u.hostname !== "localhost")
       return Response.redirect(`https://${env.DOMINIO}${p}${u.search}`, 301);
+
+    // Landing de la plataforma: planoexactocr.com/ sirve landing.html (la portada general).
+    // La app de remates vive ahora en remates.planoexactocr.com.
+    if (esPrincipal && (p === "/" || p === "/index.html")) {
+      const r = await env.ASSETS.fetch(new Request(new URL("/landing.html", u), request));
+      return new Response(r.body, { status: r.status, headers: r.headers });
+    }
+    // En el dominio principal, /mapa redirige al subdominio de remates
+    if (esPrincipal && (p === "/mapa" || p === "/remates" || p.startsWith("/remates/") || p.startsWith("/remate/")))
+      return Response.redirect(`https://${env.DOMINIO_REMATES || "remates.planoexactocr.com"}${p}${u.search}`, 301);
 
     // Información base compartida (/data/base/): la cédula de cantones, el catálogo de fuentes
     // y el lector pe-base.js. Son datos públicos de referencia y los leen las otras apps de la
@@ -2381,8 +2395,8 @@ async function manejarPeticion(request, env) {
     const ses = adm ? null : await leerSesion(request, env).catch(() => null);
     const dentro = adm || !!ses;
 
-    // Rutas limpias: / (presentación), /mapa (la aplicación)
-    if (p === "/index.html") return Response.redirect(new URL("/mapa" + u.search, u).toString(), 301);
+    // Rutas limpias: en remates.*, / es el mapa; en planoexactocr.com, /mapa redirige a remates.
+    if (p === "/index.html") return Response.redirect(new URL(esRemates ? "/" : "/mapa", u).toString() + u.search, 301);
     if (p === "/inicio.html") return Response.redirect(new URL("/" + u.search, u).toString(), 301);
     if ((p === "/expediente" || p === "/expediente.html") && !dentro) return Response.redirect(new URL("/mapa?entrar=1", u).toString(), 302);
     if (!dentro && SOLO_CUENTA_DATOS.has(p)) return json({ error: "Entra con tu cuenta para ver esta información." }, 401, 0);
@@ -2421,9 +2435,12 @@ async function manejarPeticion(request, env) {
     }
     else if (p.startsWith("/api/")) res = await api(u);
     else {
-      // Los archivos estáticos se sirven sin «.html» (/inicio, /admin…) y index.html en «/»
-      const archivo = p === "/" ? "/inicio" : p === "/mapa" ? "/" : null;
-      res = await env.ASSETS.fetch(archivo ? new Request(new URL(archivo, u), request) : request);
+      // Los archivos estáticos se sirven sin «.html» (/inicio, /admin…) y index.html en «/».
+      // En remates.planoexactocr.com: «/» y «/mapa» van al mapa (index.html, que es la app).
+      // En planoexactocr.com: «/» ya fue interceptada arriba (landing.html); /inicio es la
+      // página antigua de bienvenida a remates que sigue sirviendo como fallback.
+      const archivo = esRemates && p === "/" ? "/" : p === "/" ? "/inicio" : p === "/mapa" ? "/" : null;
+      res = await env.ASSETS.fetch(archivo != null ? new Request(new URL(archivo, u), request) : request);
     }
     // Versión en las direcciones de scripts y estilos: cada publicación los renueva sin esperar cachés
     if (env.VER && (res.headers.get("content-type") || "").includes("text/html")) {
@@ -2431,7 +2448,7 @@ async function manejarPeticion(request, env) {
       res = new HTMLRewriter().on("script[src]", { element: (el) => conV(el, "src") }).on("link[href]", { element: (el) => conV(el, "href") }).on("img[src]", { element: (el) => conV(el, "src") }).transform(res);
     }
     const out = new Response(res.body, res);
-    if (!(env.DOMINIO && u.hostname === env.DOMINIO && esIndexable(p))) out.headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (!((esPrincipal || esRemates) && esIndexable(p))) out.headers.set("X-Robots-Tag", "noindex, nofollow");
     out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     out.headers.set("X-Content-Type-Options", "nosniff");
     if (p.startsWith("/data/")) out.headers.set("Cache-Control", dentro && p === "/data/remates.json" ? "private, max-age=0, must-revalidate" : "public, max-age=0, must-revalidate");
