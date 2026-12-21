@@ -15,7 +15,11 @@ Escribe dos CSV con las mismas columnas, uno por nivel territorial:
   observa/datos/fuentes/cfia_distrital.csv  codigo de 5 dígitos (494 distritos)
 
 Columnas: codigo,nombre,periodo,m2_total,m2_habitacional,m2_interes_social,
-m2_nuevo,proyectos,proyectos_con_niveles,niveles_suma
+m2_nuevo,m2_habitacional_nuevo,proyectos,proyectos_con_niveles,niveles_suma
+
+m2_habitacional_nuevo es la intersección (vivienda Y obra nueva): es el universo
+comparable con el cuadro de "construcción residencial" del Compendio del MIVAH/INEC,
+que tampoco cuenta remodelación ni ampliación. Sirve para el indicador fuga_constructiva.
 
 Tres decisiones que conviene conocer:
 
@@ -131,15 +135,23 @@ class Acumulador:
         self.m2_habitacional = 0.0
         self.m2_interes_social = 0.0
         self.m2_nuevo = 0.0
+        self.m2_habitacional_nuevo = 0.0
 
     def sumar(self, area, obra, subobra, clasificacion):
         self.m2_total += area
-        if obra == "HABITACIONAL":
+        es_habitacional = obra == "HABITACIONAL"
+        es_nuevo = clasificacion == CLASIFICACION_NUEVA
+        if es_habitacional:
             self.m2_habitacional += area
         if subobra == SUBOBRA_INTERES_SOCIAL:
             self.m2_interes_social += area
-        if clasificacion == CLASIFICACION_NUEVA:
+        if es_nuevo:
             self.m2_nuevo += area
+        if es_habitacional and es_nuevo:
+            # Vivienda nueva (no remodelación/ampliación): es el mismo universo que mide
+            # el INEC en su cuadro de "construcción residencial" del Compendio del MIVAH,
+            # así que es la cifra comparable para el indicador fuga_constructiva.
+            self.m2_habitacional_nuevo += area
 
 
 def procesar(ruta_xlsx, periodo, cantones, distritos, acum, proyectos, sin_calzar):
@@ -236,6 +248,7 @@ def main():
                 "m2_habitacional": round(a.m2_habitacional, 1),
                 "m2_interes_social": round(a.m2_interes_social, 1),
                 "m2_nuevo": round(a.m2_nuevo, 1),
+                "m2_habitacional_nuevo": round(a.m2_habitacional_nuevo, 1),
                 "proyectos": p["proyectos"],
                 "proyectos_con_niveles": p["con_niveles"],
                 "niveles_suma": round(p["suma"], 2),

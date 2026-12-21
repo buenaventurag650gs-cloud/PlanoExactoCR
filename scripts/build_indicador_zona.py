@@ -13,13 +13,18 @@ Indicadores (los cinco primeros salen del CFIA y existen en los dos niveles):
   participacion_obra_nueva   % del área que es obra nueva, no remodelación ni ampliación.
   densificacion              pisos promedio por proyecto.
   valor_terreno_mercado      mediana de US$/m2 de terreno (ONT). Solo cantón.
-  fuga_constructiva          m2 CFIA menos m2 aprobados por el INEC. Pendiente.
-  costo_m2_construccion      valor declarado entre área edificada (INEC). Pendiente.
+  fuga_constructiva          m2 de vivienda nueva en trámite (CFIA) menos m2 de
+                             vivienda nueva que el INEC/MIVAH reportó construida ese
+                             año. Solo cantón, solo en los años con Compendio MIVAH.
+  costo_m2_construccion      valor declarado entre área edificada de vivienda nueva,
+                             según el Compendio del MIVAH (fuente: INEC). Solo cantón.
 
 Entrada (ver observa/datos/fuentes/LEEME.md; nunca se inventa un número):
   cfia_cantonal.csv / cfia_distrital.csv   los arma scripts/actualizar_cfia_apc.py
   valor_terreno_cantonal.csv               lo arma scripts/actualizar_valor_terreno.py
-  inec_obras_cantonal.csv                  todavía no existe
+  inec_obras_cantonal.csv                  lo arma scripts/construir_inec_obras.py
+                                            (Compendio Estadístico de Vivienda, MIVAH;
+                                            años disponibles: 2016-2018 y 2023-2024)
 
 Solo se escriben las filas que SÍ tienen dato. Una zona sin fila en un periodo se
 dibuja como "sin dato": nunca como cero, que significaría que no se construyó nada.
@@ -72,7 +77,7 @@ INDICADORES = {
         "unidad": "US$/m²",
     },
     "fuga_constructiva": {
-        "descripcion": "m2 registrados ante el CFIA menos m2 aprobados según el INEC",
+        "descripcion": "m2 de vivienda nueva en trámite ante el CFIA menos m2 de vivienda nueva reportados por el INEC/MIVAH",
         "unidad": "m²",
     },
     "costo_m2_construccion": {
@@ -132,9 +137,12 @@ def main():
                                   "fuente": f"{FUENTE_ONT} (mediana de {fila_ont['muestras']} muestras)"})
                 fila_inec = inec.get((codigo, periodo))
                 if fila_inec:
-                    m2_cfia = float(r["m2_total"])
+                    # Se comparan dos cifras del mismo universo (vivienda nueva, sin
+                    # remodelación ni ampliación): el CFIA es intención (trámite) y el
+                    # INEC/MIVAH es lo que el Compendio reporta como construido ese año.
+                    m2_cfia_nuevo = float(r["m2_habitacional_nuevo"])
                     filas.append({**base, "indicador": "fuga_constructiva",
-                                  "valor": round(m2_cfia - float(fila_inec["m2_aprobados"]), 1),
+                                  "valor": round(m2_cfia_nuevo - float(fila_inec["m2_aprobados"]), 1),
                                   "cobertura": 1, "fuente": f"{FUENTE_CFIA}; {FUENTE_INEC}"})
                     if float(fila_inec.get("area_m2") or 0) > 0:
                         filas.append({**base, "indicador": "costo_m2_construccion",

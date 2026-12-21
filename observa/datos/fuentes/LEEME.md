@@ -20,20 +20,49 @@
   Puerto Jiménez y Monteverde aparecen como cantones propios también en los años en
   que el CFIA todavía los archivaba bajo Grecia, Golfito y Puntarenas.
 
-- `inec_obras_cantonal.csv` — **pendiente.** Necesita valor de construcción declarado
-  y área edificada por cantón. El INEC sí mide esto por cantón a nivel de permiso
-  individual (confirmado en el catálogo de microdatos de su "Estadísticas de la
-  Construcción"), pero solo publica el agregado por **provincia** en su Anuario
-  (Cuadros 5.17 y 5.18) — nunca por los 84 cantones. Las cifras cantonales que
-  aparecen en prensa (La Nación, El Financiero) vienen de cortes especiales que esos
-  medios le pidieron al INEC, no de un archivo público descargable, y no cubren el
-  mismo periodo ni las mismas variables entre sí — no se pueden combinar sin fabricar
-  un cálculo que no es real.
+- `inec_obras_cantonal.csv` — **real, pero discontinuo: 2016, 2017, 2018, 2023 y 2024.**
+  El dato cantonal que el INEC no publica suelto (ver nota histórica más abajo) sí lo
+  publica el MIVAH, procesado: el **Compendio Estadístico de Vivienda**, en su
+  capítulo de "Construcción habitacional en Costa Rica", trae un cuadro por cantón de
+  número de obras, área y valor de la *vivienda nueva* (no remodelación ni
+  ampliación), citando como fuente al INEC. Cada edición solo reporta el cantonal del
+  año que le corresponde — no hay un cuadro histórico por cantón en una sola edición —
+  así que el histórico se arma juntando las ediciones disponibles:
+  [2025](https://www.mivah.go.cr/Documentos/estadisticas/compendio_estadistico/Compendio_Estadistico_Vivienda_2025.xlsx)
+  (año 2024),
+  [2024](https://www.mivah.go.cr/Documentos/estadisticas/compendio_estadistico/Compendio_Estadistico_Vivienda_2024-Ver-dic-2025.xlsx)
+  (año 2023),
+  [2018](https://www.mivah.go.cr/Documentos/estadisticas/compendio_estadistico/Compendio_Estadistico_2018.xlsx),
+  [2017](https://www.mivah.go.cr/Documentos/estadisticas/compendio_estadistico/Compendio_Estadistico_2017.xlsx) y
+  [2016](https://www.mivah.go.cr/Documentos/estadisticas/compendio_estadistico/Compendio_Estadistico_2016.xlsx).
+  El MIVAH no publicó compendio en 2019-2022 (no es un hueco de descarga, la edición
+  no existe) y tampoco hay ediciones previas a 2016 con este cuadro desagregado por
+  cantón. Se arma con `scripts/construir_inec_obras.py`.
 
-  Ver `solicitud-inec.md`: ahí está el borrador de correo ya listo para pedirle este
-  corte directamente al INEC (Unidad de Estadísticas Económicas). En cuanto llegue la
-  respuesta, el archivo se arma con columnas
-  `codigo_canton,canton,periodo,valor_colones,area_m2,m2_aprobados`.
+  Año de referencia recomendado: **2024** (la edición 2025, la más reciente, con
+  geografía completa de 84 cantones). 2016-2018 y 2023 quedan como el resto de la
+  serie, útiles para comparar en el tiempo pero con menos cantones (Río Cuarto,
+  Monteverde y Puerto Jiménez todavía no existían como cantón propio en esos años, así
+  que su construcción queda contada dentro de Grecia, Puntarenas y Golfito).
+
+  Dos cantones cambiaron de nombre oficial entre la edición y hoy y el MIVAH nunca
+  actualizó el rótulo de la tabla (mismo cantón, mismo código): "Alfaro Ruiz" es hoy
+  Zarcero, "Valverde Vega" es hoy Sarchí y "Aguirre" es hoy Quepos — resueltos con un
+  alias en el script, igual que con el CFIA.
+
+  Columnas: `codigo_canton,canton,periodo,obras,area_m2,valor_colones,m2_aprobados`
+  (`m2_aprobados` repite `area_m2`; es el nombre que espera
+  `scripts/build_indicador_zona.py`). `valor_colones` ya está normalizado a colones
+  corrientes (las ediciones 2016-2017 lo publican en millones; 2018, 2023 y 2024, en
+  miles).
+
+  Nota histórica sobre el INEC directo: el INEC sí mide esto por cantón a nivel de
+  permiso individual (confirmado en el catálogo de microdatos de su "Estadísticas de
+  la Construcción"), pero solo publica el agregado por **provincia** en su Anuario
+  (Cuadros 5.17 y 5.18) — nunca por los 84 cantones sueltos. Las cifras cantonales que
+  aparecen en prensa (La Nación, El Financiero) vienen de cortes especiales que esos
+  medios le pidieron al INEC, no de un archivo público descargable. El Compendio del
+  MIVAH evita ese problema porque ya es un corte cantonal público y descargable.
 
 - `valor_terreno_cantonal.csv` — **real, histórico discontinuo 2007-2009 y 2015-2022.**
   Mediana de US$/m² de terreno por cantón y año, agregada de ~69 300 puntos de
@@ -50,8 +79,6 @@
   `codigo_canton,canton,periodo,valor_usd_m2,muestras`.
 
 `codigo_canton` es el código de tres dígitos que ya usa `data/cantones.geojson` (campo
-`c`: provincia + cantón, ej. `601` = Puntarenas). Mientras `inec_obras_cantonal.csv`
-no exista, `fuga_constructiva` y `costo_m2_construccion` se quedan con
-`estado: "pendiente"` en todas sus filas — el mapa debe mostrar "sin datos", nunca
-inventar un valor. (`cfia_m2_cantonal.csv` por sí solo no alcanza para calcular
-`fuga_constructiva`: necesita restarle el área aprobada del INEC.)
+`c`: provincia + cantón, ej. `601` = Puntarenas). `fuga_constructiva` y
+`costo_m2_construccion` solo tienen fila en los cantones y periodos donde
+`inec_obras_cantonal.csv` trae dato — el resto se queda "sin datos", nunca en cero.

@@ -37,12 +37,12 @@ const ETIQUETAS = {
   fuga_constructiva: {
     nombre: "Fuga constructiva",
     unidad: "m²",
-    detalle: "m² CFIA (intención) menos m² INEC (obras aprobadas). Positivo = construcción sin licencia.",
+    detalle: "m² de vivienda nueva en trámite ante el CFIA menos m² de vivienda nueva que el INEC/MIVAH reportó construida ese año. Positivo sugiere construcción sin trámite o trámites que no se concretan; negativo, trámites de años anteriores que se terminan de construir. Solo en los años con Compendio del MIVAH (2016-2018 y 2023-2024; no hay edición 2019-2022).",
   },
   costo_m2_construccion: {
     nombre: "Costo de construcción",
     unidad: "₡/m²",
-    detalle: "Valor de construcción declarado entre área edificada (INEC).",
+    detalle: "Valor declarado de la vivienda nueva entre su área, según el Compendio Estadístico de Vivienda del MIVAH (fuente: INEC). Solo en los años con esa edición (2016-2018 y 2023-2024).",
   },
 };
 
