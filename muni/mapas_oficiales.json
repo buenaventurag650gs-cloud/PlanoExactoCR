@@ -511,6 +511,17 @@
           ]
         },
         {
+          "numero": "6.6b",
+          "id": "fis_actividad_constructiva",
+          "nombre": "Actividad constructiva registrada (CFIA)",
+          "estado": "disponible",
+          "descripcion": "Cuánto se está construyendo en cada distrito y de qué altura, según los permisos registrados ante el CFIA entre 2021 y 2025. Complementa M6.6 Edificaciones, que muestra lo ya construido: este muestra lo que entró a trámite. Es intención de construcción, no obra verificada.",
+          "insumos": [
+            "Construcción registrada por distrito (CFIA)",
+            "Densificación por distrito (CFIA)"
+          ]
+        },
+        {
           "numero": "6.21",
           "id": "circulacion_transporte",
           "nombre": "Circulación y transporte",
@@ -815,6 +826,16 @@
           "descripcion": "Déficit habitacional cualitativo por distrito (% de viviendas con carencias de materiales/espacio/servicios), coloreado por rangos. Manda M2.1.00, mapa de apoyo (antes M2.1.06 — ningún DAE del eje social lo pide con nombre propio).",
           "insumos": [
             "Déficit habitacional cualitativo por distrito"
+          ]
+        },
+        {
+          "numero": "8.6b",
+          "id": "soc_vivienda_interes_social",
+          "nombre": "Vivienda de interés social registrada (CFIA)",
+          "estado": "disponible",
+          "descripcion": "Metros cuadrados de casa de interés social que entraron a trámite ante el CFIA entre 2021 y 2025, por distrito. Leído junto a M8.6 Déficit de vivienda muestra si la vivienda social se está construyendo donde está la carencia.",
+          "insumos": [
+            "Vivienda de interés social por distrito (CFIA)"
           ]
         }
       ]
