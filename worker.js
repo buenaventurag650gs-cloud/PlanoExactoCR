@@ -1,4 +1,5 @@
 import { EmailMessage } from "cloudflare:email";
+import { APPS as APPS_SATELITE, tabla as tablaApp, initDB as initDBApp } from "./app-acceso.js";
 // PlanoExactoCR en Cloudflare Workers (con archivos estáticos).
 // · Cuentas de usuario con correo y contraseña (base de datos D1, binding DB): mapa abierto, ficha con cuenta gratis.
 // · Administración con la contraseña del sitio (variable secreta SITE_PASSWORD): /admin, catastro y vista PRO de prueba.
@@ -1098,6 +1099,33 @@ async function admin(request, env, u) {
     await env.DB.prepare("INSERT INTO tokens (t, uid, vence) VALUES (?, ?, ?)").bind(t, b.id, Date.now() + 72 * 3600 * 1000).run();
     return json({ ok: true, enlace: `${u.origin}/restablecer?t=${t}` }, 200, 0);
   }
+
+  // ---------- /api/admin/apps/<app>/... : usuarios de OBSERVA y PULSO (cuentas con aprobación manual) ----------
+  if (ruta.startsWith("apps/")) {
+    const partes = ruta.split("/"); // apps/<app>/usuarios | apps/<app>/usuario
+    const app = partes[1];
+    if (!APPS_SATELITE.includes(app)) return json({ error: "App desconocida" }, 404, 0);
+    await initDBApp(env, app);
+    const t = tablaApp(app);
+    if (partes[2] === "usuarios" && request.method === "GET") {
+      const r = await env.DB.prepare(`SELECT id, correo, nombre, activo, creado, ultimo, nota FROM ${t} ORDER BY activo ASC, id DESC`).all();
+      return json({ usuarios: r.results }, 200, 0);
+    }
+    if (partes[2] === "usuario" && request.method === "POST") {
+      const bb = await leerJSON(request);
+      if (!bb || !bb.id) return json({ error: "Falta el id" }, 400, 0);
+      if (bb.accion === "eliminar") { await env.DB.prepare(`DELETE FROM ${t} WHERE id = ?`).bind(bb.id).run(); return json({ ok: true }, 200, 0); }
+      const campos = [], valores = [];
+      if (typeof bb.activo !== "undefined") { campos.push("activo = ?"); valores.push(bb.activo ? 1 : 0); }
+      if (typeof bb.nota !== "undefined") { campos.push("nota = ?"); valores.push(String(bb.nota).slice(0, 500)); }
+      if (!campos.length) return json({ error: "Nada que guardar" }, 400, 0);
+      valores.push(bb.id);
+      await env.DB.prepare(`UPDATE ${t} SET ${campos.join(", ")} WHERE id = ?`).bind(...valores).run();
+      return json({ ok: true }, 200, 0);
+    }
+    return json({ error: "Ruta desconocida" }, 404, 0);
+  }
+
   return json({ error: "Ruta desconocida" }, 404, 0);
 }
 async function exportarUsuarios(env) {

@@ -75,6 +75,22 @@
           <tbody id="tb"><tr><td colspan="8" class="text-secondary">Cargando…</td></tr></tbody>
         </table></div>
       </div>
+
+      <div class="card mt-3">
+        <div class="card-header"><h3 class="card-title"><i class="ti ti-building-skyscraper me-2"></i>OBSERVA — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendObserva"></div></div>
+        <div class="table-responsive"><table class="table table-vcenter card-table">
+          <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+          <tbody id="tbObserva"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+        </table></div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header"><h3 class="card-title"><i class="ti ti-drone me-2"></i>PULSO — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendPulso"></div></div>
+        <div class="table-responsive"><table class="table table-vcenter card-table">
+          <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+          <tbody id="tbPulso"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+        </table></div>
+      </div>
     </div></div>
   </div>
 </div>
@@ -447,7 +463,56 @@
     }
   });
 
-  cargarPagos(); cargar(); cargarCampanas(); cargarActividad(); cargarAbogados();
+  // ---------- Usuarios de OBSERVA y PULSO (aprobación manual) ----------
+  const FECHA = (s) => s ? s.slice(0, 10) : '—';
+  async function cargarApp(app) {
+    const tb = $('tb' + (app === 'observa' ? 'Observa' : 'Pulso'));
+    const r = await fetch('/api/admin/apps/' + app + '/usuarios', { cache: 'no-store' });
+    if (!r.ok) { tb.innerHTML = '<tr><td colspan="7" class="text-secondary">No se pudo cargar.</td></tr>'; return; }
+    const usuarios = (await r.json()).usuarios || [];
+    const pend = usuarios.filter(u => !u.activo).length;
+    const badge = $('nPend' + (app === 'observa' ? 'Observa' : 'Pulso'));
+    badge.textContent = pend ? pend + ' pendiente' + (pend === 1 ? '' : 's') : '';
+    badge.style.display = pend ? '' : 'none';
+    tb.innerHTML = usuarios.length ? usuarios.map(u => `<tr data-id="${u.id}">
+      <td class="fw-medium">${esc(u.correo)}</td>
+      <td>${esc(u.nombre || '—')}</td>
+      <td>${FECHA(u.creado)}</td>
+      <td>${FECHA(u.ultimo)}</td>
+      <td><input type="text" class="form-control form-control-sm" data-nota value="${esc(u.nota || '')}" style="min-width:140px"></td>
+      <td><span class="badge bg-${u.activo ? 'green' : 'yellow'}-lt">${u.activo ? 'Activo' : 'Pendiente'}</span></td>
+      <td><div class="btn-list flex-nowrap">
+        <button class="btn btn-sm ${u.activo ? 'btn-outline-warning' : 'btn-outline-success'}" data-app-a="toggle" title="${u.activo ? 'Desactivar' : 'Activar'}"><i class="ti ti-${u.activo ? 'lock' : 'lock-open'}"></i></button>
+        <button class="btn btn-sm btn-outline-danger" data-app-a="eliminar" title="Eliminar"><i class="ti ti-trash"></i></button>
+      </div></td></tr>`).join('') : '<tr><td colspan="7" class="text-secondary">Todavía nadie pidió acceso.</td></tr>';
+  }
+  function cablearApp(app) {
+    const tb = $('tb' + (app === 'observa' ? 'Observa' : 'Pulso'));
+    tb.addEventListener('click', async e => {
+      const b = e.target.closest('button[data-app-a]'); if (!b) return;
+      const tr = b.closest('tr'), id = +tr.dataset.id;
+      if (b.dataset.appA === 'eliminar') {
+        if (!(await confirmar('¿Eliminar cuenta?', `Se eliminará la cuenta de «${tr.children[0].textContent}» en ${app === 'observa' ? 'OBSERVA' : 'PULSO'}.`, { peligro: true, ok: 'Eliminar' }))) return;
+        const r = await fetch('/api/admin/apps/' + app + '/usuario', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, accion: 'eliminar' }) });
+        toast(r.ok ? 'Eliminado' : 'Error', r.ok ? 'success' : 'danger'); if (r.ok) cargarApp(app);
+        return;
+      }
+      if (b.dataset.appA === 'toggle') {
+        const activarA = b.title === 'Activar';
+        const r = await fetch('/api/admin/apps/' + app + '/usuario', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, activo: activarA }) });
+        toast(r.ok ? (activarA ? 'Activado' : 'Desactivado') : 'Error', r.ok ? 'success' : 'danger'); if (r.ok) cargarApp(app);
+      }
+    });
+    tb.addEventListener('change', e => {
+      const inp = e.target.closest('input[data-nota]'); if (!inp) return;
+      const id = +inp.closest('tr').dataset.id;
+      fetch('/api/admin/apps/' + app + '/usuario', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, nota: inp.value }) })
+        .then(r => toast(r.ok ? 'Nota guardada' : 'No se pudo guardar', r.ok ? 'success' : 'danger'));
+    });
+  }
+  cablearApp('observa'); cablearApp('pulso');
+
+  cargarPagos(); cargar(); cargarCampanas(); cargarActividad(); cargarAbogados(); cargarApp('observa'); cargarApp('pulso');
 })();
 </script>
 </body></html>

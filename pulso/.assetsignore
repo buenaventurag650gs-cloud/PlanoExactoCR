@@ -1,3 +1,4 @@
 wrangler.toml
 .assetsignore
+worker.js
 *.md

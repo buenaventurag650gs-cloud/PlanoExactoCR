@@ -1,9 +1,12 @@
 # OBSERVA (by PlanoExacto) — observatorio de actividad y costo de construcción por cantón.
 # Worker aparte del público (planoexactocr), del municipal (muni) y de PULSO VIAL (pulso):
-# mismo repositorio, mismo dominio planoexactocr.com. Por ahora, solo archivos estáticos —
-# los indicadores se calculan aparte (scripts/build_indicador_zona.py) y se publican como
-# JSON ya armado; sin API ni base de datos todavía (ver README.md, "Qué falta").
+# mismo repositorio, mismo dominio planoexactocr.com. Los indicadores se calculan aparte
+# (scripts/build_indicador_zona.py) y se publican como JSON ya armado.
+# Acceso con cuenta propia (correo + contraseña), aprobada a mano: ver worker.js y
+# ../app-acceso.js. Usa la MISMA base D1 "planoexactocr-usuarios" que el Worker principal,
+# para que el admin de planoexactocr.com pueda activar estas cuentas desde su panel.
 name = "planoexacto-observa"
+main = "worker.js"
 compatibility_date = "2026-10-01"
 
 # Subdominio propio bajo la misma zona planoexactocr.com.
@@ -14,7 +17,11 @@ routes = [
 
 [assets]
 directory = "."
+binding = "ASSETS"
+run_worker_first = true
 not_found_handling = "none"
 
-# Nota: sin worker.js (sin "main") este es un Worker solo de archivos estáticos,
-# igual que pulso/wrangler.toml.
+# Misma base que planoexactocr (binding DB): guarda la tabla observa_usuarios.
+[[d1_databases]]
+binding = "DB"
+database_name = "planoexactocr-usuarios"
