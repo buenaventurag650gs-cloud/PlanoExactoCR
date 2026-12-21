@@ -83,7 +83,9 @@ body {
   letter-spacing: 0.04em;
   color: var(--series-blue);
   text-transform: uppercase;
+  text-decoration: none;
 }
+a.brand:hover { text-decoration: underline; }
 h1 {
   font-size: 22px;
   margin: 4px 0 14px;
