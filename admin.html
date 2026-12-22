@@ -22,7 +22,12 @@
 .tile .tile-ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
                  background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
 .tile .tile-ic svg { width: 19px; height: 19px; margin: 0; }
-.tile .tile-num { font-size: 22px; font-weight: 600; line-height: 1.1; }</style>
+.tile .tile-num { font-size: 22px; font-weight: 600; line-height: 1.1; }
+.tile .tile-salud { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; margin-top: 4px; background: var(--tblr-secondary); }
+.tile .tile-salud.ok { background: var(--tblr-green); }
+.tile .tile-salud.error { background: var(--tblr-red); }
+.dot-salud { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--tblr-secondary); }
+.dot-salud.ok { background: var(--tblr-green); } .dot-salud.error { background: var(--tblr-red); }</style>
 </head>
 <body>
 <div class="page">
@@ -42,6 +47,7 @@
       <div class="row mt-3"><div class="col">
         <ul class="nav nav-tabs" id="pestañas" role="tablist">
           <li class="nav-item"><a href="#" class="nav-link active" data-pestaña="resumen"><svg class="ic-app" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>RESUMEN</a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="salud"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>SALUD <span class="badge bg-red-lt ms-1" id="navPendSalud" style="display:none"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="remates"><svg class="ic-app" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg>REMATES <span class="badge bg-yellow-lt ms-1" id="navPendRemates"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="observa"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg>OBSERVA <span class="badge bg-yellow-lt ms-1" id="navPendObserva"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="pulso"><svg class="ic-app" viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>PULSO VIAL <span class="badge bg-yellow-lt ms-1" id="navPendPulso"></span></a></li>
@@ -62,8 +68,27 @@
         <div class="row row-deck row-cards" id="resumen"></div>
         <p class="text-secondary small mt-3 mb-0">
           Cada tarjeta lleva a la pestaña de su app. El número es lo que haya que mirar ahí:
-          cuentas, suscriptores o nada, si esa app es de entrada abierta.
+          cuentas, suscriptores o nada, si esa app es de entrada abierta. El punto de color
+          junto al nombre es su salud — se explica en la pestaña SALUD.
         </p>
+      </div>
+
+      <!-- SALUD: ¿el sitio de cada app contesta? ¿su base de datos contesta? Se revisa cada
+           vez que se abre el panel; «Revisar de nuevo» lo repite sin recargar la página. -->
+      <div class="pestaña-panel" data-panel="salud" hidden>
+        <div class="card mb-3"><div class="card-body d-flex align-items-center gap-3">
+          <div class="flex-fill">
+            <div class="fw-bold" id="saludResumenTxt">Revisando…</div>
+            <div class="text-secondary small">El sitio se revisa visitándolo desde este navegador; la base de datos, con la misma consulta que ya usa cada pestaña.</div>
+          </div>
+          <button class="btn btn-outline-secondary btn-sm" id="btnSaludRevisar"><i class="ti ti-refresh me-1"></i>Revisar de nuevo</button>
+        </div></div>
+        <div class="card">
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>App</th><th>Sitio</th><th>Base de datos</th><th>Revisado</th></tr></thead>
+            <tbody id="tbSalud"></tbody>
+          </table></div>
+        </div>
       </div>
 
       <div class="pestaña-panel" data-panel="remates" hidden>
@@ -301,8 +326,9 @@
   const kpi = (icono, color, valor, texto) => `<div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-body"><div class="row align-items-center"><div class="col-auto"><span class="bg-${color} text-white avatar"><i class="ti ti-${icono}"></i></span></div><div class="col"><div class="font-weight-medium">${valor}</div><div class="text-secondary">${texto}</div></div></div></div></div></div>`;
   async function cargar() {
     const r = await fetch('/api/admin/usuarios', { cache: 'no-store' });
-    if (!r.ok) { $('tb').innerHTML = `<tr><td colspan="8" class="text-secondary">${r.status === 401 ? 'La sesión de administración terminó. Recarga la página.' : 'No se pudo cargar la lista.'}</td></tr>`; return; }
+    if (!r.ok) { $('tb').innerHTML = `<tr><td colspan="8" class="text-secondary">${r.status === 401 ? 'La sesión de administración terminó. Recarga la página.' : 'No se pudo cargar la lista.'}</td></tr>`; marcarSalud('remates', { datos: 'error' }); return; }
     const j = await r.json(); U = j.usuarios; HOY = j.hoy; pintar();
+    marcarSalud('remates', { datos: 'ok' });
   }
   function pintar() {
     const sem = Date.now() - 7 * 864e5;
@@ -599,12 +625,14 @@
       const detalle = await r.text().catch(() => '');
       tb.innerHTML = '<tr><td colspan="7" class="text-secondary">No se pudo cargar (' + r.status + '). ' + esc(detalle.slice(0, 200)) + '</td></tr>';
       resumenDato(app, { num: '—', texto: 'no se pudo leer (' + r.status + ')' });
+      marcarSalud(app, { datos: 'error' });
       return;
     }
     const usuarios = (await r.json()).usuarios || [];
     const pend = usuarios.filter(u => !u.activo).length;
     const texto = pend ? pend + ' pendiente' + (pend === 1 ? '' : 's') : '';
     resumenDato(app, { num: usuarios.length, texto: usuarios.length === 1 ? 'cuenta' : 'cuentas', pendientes: pend });
+    marcarSalud(app, { datos: 'ok' });
     for (const badge of [$('nPend' + APPS_ID[app]), $('navPend' + APPS_ID[app])]) {
       badge.textContent = texto;
       badge.style.display = pend ? '' : 'none';
@@ -689,7 +717,7 @@
       <div class="card-body">
         <div class="d-flex align-items-start gap-3 mb-3">
           <span class="tile-ic">${glifo}</span>
-          <div class="flex-fill"><div class="fw-bold">${esc(nombre)}</div><div class="text-secondary small">${esc(a.que)}</div></div>
+          <div class="flex-fill"><div class="fw-bold d-flex align-items-center gap-2"><span class="tile-salud" data-tile-salud="${a.id}" title="Salud: revisando…"></span>${esc(nombre)}</div><div class="text-secondary small">${esc(a.que)}</div></div>
         </div>
         <div class="tile-num" data-tile-num="${a.id}">—</div>
         <div class="text-secondary small" data-tile-txt="${a.id}">Cargando…</div>
@@ -719,6 +747,76 @@
   }
   resumenDato('celeste', { num: 'Abierta', texto: 'No pide cuenta: nada que aprobar' });
 
+  // ---------- SALUD: ¿cada app está viva? ----------
+  // Dos preguntas por app, independientes entre sí:
+  //  · «sitio»: ¿el navegador logra siquiera conectarse a esa dirección? Se prueba visitándola
+  //    de verdad (no se puede leer la respuesta entre subdominios distintos, pero alcanza con
+  //    saber si contestó o si la conexión falló/se colgó).
+  //  · «datos»: ¿su base de datos contesta? No hace una consulta aparte — se entera de lo mismo
+  //    que ya le pasa a cada pestaña al cargar sus números, para no duplicar peticiones.
+  // CELESTE no tiene panel de administración (no guarda nada), así que solo se le revisa el sitio.
+  const SALUD = {};
+  const FECHA_HORA = d => d.toLocaleTimeString('es-CR', { hour: '2-digit', minute: '2-digit' });
+  async function revisarSitio(a) {
+    const t0 = performance.now();
+    try {
+      await fetch(a.url, { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(6000) });
+      marcarSalud(a.id, { sitio: 'ok', sitioMs: Math.round(performance.now() - t0) });
+    } catch (e) {
+      marcarSalud(a.id, { sitio: 'error', sitioMs: null });
+    }
+  }
+  function marcarSalud(id, cambios) {
+    SALUD[id] = Object.assign({}, SALUD[id], cambios, { rev: new Date() });
+    pintarSalud();
+  }
+  function pintarSalud() {
+    const faltan = [];
+    $('tbSalud').innerHTML = FAMILIA.map(a => {
+      const s = SALUD[a.id] || {};
+      const punto = (v, pendiente) => v === 'ok' ? '<span class="dot-salud ok"></span>Responde'
+        : v === 'error' ? '<span class="dot-salud error"></span>No responde'
+        : v === 'na' ? '<span class="text-secondary">No aplica</span>'
+        : (pendiente.push(a.id), '<span class="dot-salud"></span>Revisando…');
+      const p = [];
+      const sitio = punto(s.sitio, p), datos = punto(s.datos == null && a.id === 'celeste' ? 'na' : s.datos, p);
+      if (s.sitio === 'error' || s.datos === 'error') faltan.push(a.id);
+      // El punto de la tarjeta del resumen: rojo solo si algo falló; gris mientras se revisa.
+      const dot = document.querySelector(`[data-tile-salud="${a.id}"]`);
+      if (dot) {
+        const mal = s.sitio === 'error' || s.datos === 'error';
+        const listo = (s.sitio === 'ok' || s.sitio === 'error') && (s.datos != null || a.id === 'celeste');
+        dot.className = 'tile-salud' + (listo ? (mal ? ' error' : ' ok') : '');
+        dot.title = listo ? (mal ? 'Algo no responde — mirá la pestaña SALUD' : 'Todo responde') : 'Revisando…';
+      }
+      return `<tr><td class="fw-medium">${esc(a.id === 'calibrador' ? 'CALIBRA' : a.id.toUpperCase())}</td>
+        <td>${sitio}${s.sitioMs ? ` <span class="text-secondary small">(${s.sitioMs} ms)</span>` : ''}</td>
+        <td>${datos}</td>
+        <td class="text-secondary small">${s.rev ? FECHA_HORA(s.rev) : '—'}</td></tr>`;
+    }).join('');
+    const nav = $('navPendSalud');
+    nav.textContent = faltan.length || ''; nav.style.display = faltan.length ? '' : 'none';
+    const pendientesRevisar = FAMILIA.some(a => !SALUD[a.id] || SALUD[a.id].sitio == null);
+    $('saludResumenTxt').textContent = pendientesRevisar ? 'Revisando…'
+      : faltan.length ? `${faltan.length} app${faltan.length === 1 ? '' : 's'} con problemas: ${faltan.map(id => id.toUpperCase()).join(', ')}`
+      : 'Todo responde bien';
+  }
+  function revisarTodo() {
+    // Se borra lo anterior antes de volver a preguntar, para que «Revisar de nuevo» también
+    // muestre «Revisando…» mientras llegan las respuestas nuevas (si no, se queda pegado
+    // mostrando el resultado viejo hasta que la primera respuesta nueva llega).
+    FAMILIA.forEach(a => { SALUD[a.id] = { rev: SALUD[a.id] && SALUD[a.id].rev }; });
+    pintarSalud();
+    FAMILIA.forEach(a => revisarSitio(a));
+    // CELESTE no tiene datos que revisar: se marca de una vez para que no se quede «Revisando…».
+    marcarSalud('celeste', { datos: 'na' });
+  }
+  // «Revisar de nuevo» repite tanto el sitio como la base de datos de cada app (lo segundo,
+  // recargando sus pestañas de paso — así el número que se ve también queda al día).
+  $('btnSaludRevisar').onclick = () => {
+    revisarTodo(); cargar(); APPS_SATELITE.forEach(cargarApp); cargarMesoamerica();
+  };
+
   // MESOAMERICA (mesoameri.ca): solo lectura. Su base es de esa app; acá se mira, no se edita.
   async function cargarMesoamerica() {
     const tb = $('tbMesoamerica'), tot = $('nMesoamerica');
@@ -727,12 +825,14 @@
       const detalle = await r.text().catch(() => '');
       tb.innerHTML = '<tr><td colspan="6" class="text-secondary">No se pudo cargar (' + r.status + '). ' + esc(detalle.slice(0, 200)) + '</td></tr>';
       resumenDato('mesoamerica', { num: '—', texto: 'no se pudo leer (' + r.status + ')' });
+      marcarSalud('mesoamerica', { datos: 'error' });
       return;
     }
     const subs = (await r.json()).suscriptores || [];
     const confirmados = subs.filter(s => s.status === 'confirmed').length;
     tot.textContent = subs.length ? subs.length + ' suscritos · ' + confirmados + ' confirmados' : '';
     resumenDato('mesoamerica', { num: subs.length, texto: (subs.length === 1 ? 'suscrito' : 'suscritos') + ' · ' + confirmados + ' confirmados' });
+    marcarSalud('mesoamerica', { datos: 'ok' });
     tb.innerHTML = subs.length ? subs.map(s => `<tr>
       <td class="fw-medium">${esc(s.email)}</td>
       <td><span class="badge bg-${s.status === 'confirmed' ? 'green' : 'yellow'}-lt">${s.status === 'confirmed' ? 'Confirmado' : s.status === 'pending' ? 'Sin confirmar' : esc(s.status || 'sin confirmar')}</span></td>
@@ -746,6 +846,7 @@
   cargarPagos(); cargar(); cargarCampanas(); cargarActividad(); cargarAbogados();
   APPS_SATELITE.forEach(cargarApp);
   cargarMesoamerica();
+  revisarTodo();
 })();
 </script>
 </body></html>
