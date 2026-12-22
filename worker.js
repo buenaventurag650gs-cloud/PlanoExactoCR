@@ -693,7 +693,11 @@ async function cuentaPorCorreo(env, request, correo, extra) {
     correoHTML("Tu cuenta está lista", ["Ya puedes ver la información base de cada remate, guardar listas y generar un expediente PDF completo por semana.", `Tu cupón especial es <b style="font-size:18px;letter-spacing:1px">${cp}</b>: ${pct}&nbsp;% de descuento en la primera mensualidad de cualquier plan. Escribí el código al pagar para aplicarlo.`], "Ir al mapa", `https://${domRemates}/`));
   return { us, nuevo: true };
 }
-const volverA = (v) => (typeof v === "string" && v.startsWith("/") && !v.startsWith("//") ? v : "/mapa");
+// "/" ya no es el mapa (esRemates aparte): en planoexactocr.com es el landing de toda la
+// familia. Si alguien empezó a entrar estando ahí, "volver" a "/" lo dejaría viendo el
+// landing en vez de adentro de REMATES ya con su sesión iniciada — por eso "/" también
+// cae al "/mapa" de respaldo, igual que cualquier destino inválido.
+const volverA = (v) => (typeof v === "string" && v.startsWith("/") && !v.startsWith("//") && v !== "/" ? v : "/mapa");
 async function ingresoExterno(request, env, u) {
   await initDB(env);
   const p = u.pathname, base = "https://" + (env.DOMINIO && u.hostname === env.DOMINIO ? env.DOMINIO : u.host);
@@ -1061,18 +1065,18 @@ async function admin(request, env, u) {
     return json({ abogados: r.results }, 200, 0);
   }
 
-  // ---------- /api/admin/amigo/suscriptores : suscriptores de AMIGO (mesoameri.ca) ----------
-  // AMIGO guarda sus suscriptores en su propia base (mesoamerica-db), que es de ese Worker;
+  // ---------- /api/admin/mesoamerica/suscriptores : suscriptores de MESOAMERICA (mesoameri.ca) ----------
+  // MESOAMERICA guarda sus suscriptores en su propia base (mesoamerica-db), que es de ese Worker;
   // acá solo se leen, para verlos en el panel sin salir de aquí. No se editan desde acá.
-  if (ruta === "amigo/suscriptores" && request.method === "GET") {
-    if (!env.DB_AMIGO) return json({ error: "La base de AMIGO no está conectada a este Worker" }, 503, 0);
+  if (ruta === "mesoamerica/suscriptores" && request.method === "GET") {
+    if (!env.DB_MESOAMERICA) return json({ error: "La base de MESOAMERICA no está conectada a este Worker" }, 503, 0);
     try {
-      const r = await env.DB_AMIGO.prepare(
+      const r = await env.DB_MESOAMERICA.prepare(
         "SELECT email, status, country, topics, created_at, confirmed_at FROM subscribers ORDER BY created_at DESC LIMIT 500"
       ).all();
       return json({ suscriptores: r.results }, 200, 0);
     } catch (e) {
-      return json({ error: "No se pudo leer la base de AMIGO: " + e.message }, 502, 0);
+      return json({ error: "No se pudo leer la base de MESOAMERICA: " + e.message }, 502, 0);
     }
   }
 

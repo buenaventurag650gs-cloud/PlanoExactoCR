@@ -38,8 +38,8 @@
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="pulso"><svg class="ic-app" viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>PULSO VIAL <span class="badge bg-yellow-lt ms-1" id="navPendPulso"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="atlas"><svg class="ic-app" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>ATLAS <span class="badge bg-yellow-lt ms-1" id="navPendAtlas"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="calibrador"><svg class="ic-app" viewBox="0 0 24 24"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>CALIBRA <span class="badge bg-yellow-lt ms-1" id="navPendCalibrador"></span></a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="escucha"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10M19 21V10"/><path d="M3 10l9-6 9 6"/><path d="M9 21v-6h6v6"/></svg>ESCUCHA <span class="badge bg-yellow-lt ms-1" id="navPendEscucha"></span></a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="amigo"><svg class="ic-app" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>AMIGO</a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="escucha"><svg class="ic-app" viewBox="0 0 24 24"><path d="M8 12.5a6 6 0 1 1 11 3.3c0 2.3-1.9 2.9-3.3 4.2-1 .9-1.4 1.7-1.4 2.5"/><path d="M13.3 9a3 3 0 0 1 2 4.8c-1 .6-1.4 1.2-1.4 2.2"/></svg>ESCUCHA <span class="badge bg-yellow-lt ms-1" id="navPendEscucha"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="mesoamerica"><svg class="ic-app" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>MESOAMERICA</a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="celeste"><svg class="ic-app" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4-1.8A4 4 0 0 0 7 19h10.5z"/></svg>CELESTE</a></li>
         </ul>
       </div></div>
@@ -145,17 +145,17 @@
         </div>
       </div>
 
-      <div class="pestaña-panel" data-panel="amigo" hidden>
+      <div class="pestaña-panel" data-panel="mesoamerica" hidden>
         <div class="card">
-          <div class="card-header"><h3 class="card-title">AMIGO — suscriptores</h3><div class="card-actions text-secondary small" id="nAmigo"></div></div>
+          <div class="card-header"><h3 class="card-title">MESOAMERICA — suscriptores</h3><div class="card-actions text-secondary small" id="nMesoamerica"></div></div>
           <div class="card-body border-bottom py-2 text-secondary small">
-            AMIGO (mesoameri.ca) no pide cuenta para entrar: cualquiera puede ver las licitaciones.
+            MESOAMERICA (mesoameri.ca) no pide cuenta para entrar: cualquiera puede ver las licitaciones.
             Lo que se administra son los correos suscritos al aviso de licitaciones nuevas, que viven
             en la base de esa app. Acá se ven, pero se dan de baja desde el enlace del propio correo.
           </div>
           <div class="table-responsive"><table class="table table-vcenter card-table">
             <thead><tr><th>Correo</th><th>Estado</th><th>País</th><th>Temas</th><th>Se suscribió</th><th>Confirmó</th></tr></thead>
-            <tbody id="tbAmigo"><tr><td colspan="6" class="text-secondary">Cargando…</td></tr></tbody>
+            <tbody id="tbMesoamerica"><tr><td colspan="6" class="text-secondary">Cargando…</td></tr></tbody>
           </table></div>
         </div>
       </div>
@@ -617,10 +617,10 @@
   const linkInicial = inicial && document.querySelector(`[data-pestaña="${inicial}"]`);
   if (linkInicial) linkInicial.click();
 
-  // AMIGO (mesoameri.ca): solo lectura. Su base es de esa app; acá se mira, no se edita.
-  async function cargarAmigo() {
-    const tb = $('tbAmigo'), tot = $('nAmigo');
-    const r = await fetch('/api/admin/amigo/suscriptores', { cache: 'no-store' });
+  // MESOAMERICA (mesoameri.ca): solo lectura. Su base es de esa app; acá se mira, no se edita.
+  async function cargarMesoamerica() {
+    const tb = $('tbMesoamerica'), tot = $('nMesoamerica');
+    const r = await fetch('/api/admin/mesoamerica/suscriptores', { cache: 'no-store' });
     if (!r.ok) {
       const detalle = await r.text().catch(() => '');
       tb.innerHTML = '<tr><td colspan="6" class="text-secondary">No se pudo cargar (' + r.status + '). ' + esc(detalle.slice(0, 200)) + '</td></tr>';
@@ -641,7 +641,7 @@
 
   cargarPagos(); cargar(); cargarCampanas(); cargarActividad(); cargarAbogados();
   APPS_SATELITE.forEach(cargarApp);
-  cargarAmigo();
+  cargarMesoamerica();
 })();
 </script>
 </body></html>

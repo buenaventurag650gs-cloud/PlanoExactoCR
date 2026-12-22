@@ -41,10 +41,10 @@ binding = "REGISTROS"
 binding = "DB"
 database_name = "planoexactocr-usuarios"
 
-# Suscriptores de AMIGO (mesoameri.ca). La base es de ese Worker; acá se conecta
+# Suscriptores de MESOAMERICA (mesoameri.ca). La base es de ese Worker; acá se conecta
 # solo para leerla y poder ver los suscriptores desde el panel de administración.
 [[d1_databases]]
-binding = "DB_AMIGO"
+binding = "DB_MESOAMERICA"
 database_name = "mesoamerica-db"
 database_id = "f81c5c39-c605-4ea2-be52-bd7322fd76eb"
 
