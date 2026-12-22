@@ -808,12 +808,15 @@ async function cuenta(request, env, u, pw) {
     const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM intentos WHERE correo = ?").bind("enlace:" + correo).first();
     if (n && n.n >= 4) return json({ error: "Ya te enviamos varios enlaces. Revisa tu correo (y la carpeta de spam) o espera unos minutos." }, 429, 0);
     await env.DB.prepare("INSERT INTO intentos (correo, ts) VALUES (?, ?)").bind("enlace:" + correo, Date.now()).run();
-    const utm = b.utm || {}, t = azar(24), base = "https://" + (env.DOMINIO || u.host);
+    // El enlace apunta siempre al subdominio de remates, que es donde vive la app y donde
+    // tiene que quedar la galleta de sesión. Mandarlo al dominio principal obligaba a un
+    // salto de host y la sesión se perdía por el camino.
+    const utm = b.utm || {}, t = azar(24), base = "https://" + (env.DOMINIO_REMATES || "remates.planoexactocr.com");
     const datos = { vuelta: volverA(b.vuelta), fuente: [utm.utm_source, utm.utm_medium, utm.utm_campaign, utm.ref].filter(Boolean).join("/").slice(0, 120), ref: String(utm.ref || "").slice(0, 20) };
     await env.DB.prepare("INSERT INTO enlaces (t, correo, vence, datos) VALUES (?, ?, ?, ?)").bind(t, correo, Date.now() + 20 * 60 * 1000, JSON.stringify(datos)).run();
     const enlace = base + "/auth/correo?t=" + t;
-    const ok = await enviarCorreo(env, correo, "Tu enlace para entrar a PlanoExactoCR", `Para entrar a PlanoExactoCR abre este enlace (vale 20 minutos):\n${enlace}\n\nSi no lo pediste, ignora este correo.`,
-      correoHTML("Tu enlace para entrar", ["Haz clic en el botón para entrar a PlanoExactoCR. El enlace vale 20 minutos y sirve una sola vez.", "Si es tu primera vez, con este paso queda creada tu cuenta gratis."], "Entrar a PlanoExactoCR", enlace));
+    const ok = await enviarCorreo(env, correo, "Tu enlace para entrar a REMATES", `Para entrar a REMATES abre este enlace (vale 20 minutos):\n${enlace}\n\nSi no lo pediste, ignora este correo.`,
+      correoHTML("Tu enlace para entrar", ["Haz clic en el botón para entrar a REMATES. El enlace vale 20 minutos y sirve una sola vez.", "Si es tu primera vez, con este paso queda creada tu cuenta gratis."], "Entrar a REMATES", enlace));
     if (!ok) return json({ error: "No pudimos enviar el correo. Intenta de nuevo en un momento." }, 502, 0);
     return json({ ok: true }, 200, 0);
   }
@@ -2327,12 +2330,28 @@ async function manejarPeticion(request, env) {
     // Landing de la plataforma: planoexactocr.com/ sirve landing.html (la portada general).
     // La app de remates vive ahora en remates.planoexactocr.com.
     if (esPrincipal && (p === "/" || p === "/index.html")) {
-      const r = await env.ASSETS.fetch(new Request(new URL("/landing.html", u), request));
+      // Pedir «/landing.html» hacía que el servidor de archivos contestara con un redirector
+      // a «/landing», así que quien escribía planoexactocr.com terminaba viendo
+      // planoexactocr.com/landing en la barra de direcciones. Pidiendo «/landing» directo la
+      // portada se sirve en la raíz, sin mover a nadie. Si eso fallara, se usa el camino viejo.
+      let r = await env.ASSETS.fetch(new Request(new URL("/landing", u), request));
+      if (!r.ok) r = await env.ASSETS.fetch(new Request(new URL("/landing.html", u), request));
       return new Response(r.body, { status: r.status, headers: r.headers });
     }
-    // En el dominio principal, /mapa redirige al subdominio de remates
-    if (esPrincipal && (p === "/mapa" || p === "/remates" || p.startsWith("/remates/") || p.startsWith("/remate/")))
+    // En el dominio principal, /mapa redirige al subdominio de remates.
+    // /cuenta y /expediente van con él: dependen de la sesión, que solo existe allá.
+    if (esPrincipal && (p === "/mapa" || p === "/remates" || p.startsWith("/remates/") || p.startsWith("/remate/")
+                        || p === "/cuenta" || p === "/expediente" || p === "/expediente.html"))
       return Response.redirect(`https://${env.DOMINIO_REMATES || "remates.planoexactocr.com"}${p}${u.search}`, 301);
+
+    // El ingreso entero ocurre en el subdominio de remates. La galleta de sesión se guarda
+    // sin «Domain», así que vale solo para el host que la pone: si el enlace del correo se
+    // abriera acá, la sesión quedaría en planoexactocr.com y se perdería en el salto a
+    // remates.planoexactocr.com — la persona llegaría al mapa sin haber entrado. Por eso el
+    // ingreso se manda al subdominio con su token intacto (se gasta allá, no acá). Esto
+    // también rescata los enlaces viejos que ya están en los correos de la gente.
+    if (esPrincipal && (p === "/auth/correo" || p === "/auth/google"))
+      return Response.redirect(`https://${env.DOMINIO_REMATES || "remates.planoexactocr.com"}${p}${u.search}`, 302);
 
     // Información base compartida (/data/base/): la cédula de cantones, el catálogo de fuentes
     // y el lector pe-base.js. Son datos públicos de referencia y los leen las otras apps de la
