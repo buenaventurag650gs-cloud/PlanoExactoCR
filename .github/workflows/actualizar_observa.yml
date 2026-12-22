@@ -1,0 +1,53 @@
+name: Actualizar OBSERVA
+on:
+  schedule:
+    - cron: '17 13 3 * *'   # el 3 de cada mes, 7:17 a. m. hora de Costa Rica
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: actualizar_observa
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        run: pip install --quiet openpyxl
+      - name: Caché de los Excel del CFIA (los años cerrados no cambian)
+        uses: actions/cache@v4
+        with:
+          path: .cache/cfia_apc
+          # Sin el año en la llave: el archivo parcial del año en curso cambia de
+          # contenido sin cambiar de nombre (se actualiza cada mes), así que su
+          # caché debe vencer solo. restore-keys recupera los años cerrados aunque
+          # la llave principal no pegue, y el paso de abajo solo re-descarga lo
+          # que falte en caché (ver scripts/actualizar_cfia_apc.py:descargar()).
+          key: cfia-apc-${{ github.run_id }}
+          restore-keys: cfia-apc-
+      - name: Botar del caché el archivo del año en curso (ese sí cambia cada mes)
+        run: rm -f .cache/cfia_apc/*-parcial.xlsx
+      - name: Guardar el indicador_*.json de antes, para poder comparar
+        run: |
+          mkdir -p /tmp/antes
+          cp observa/datos/indicador_zona.json /tmp/antes/ 2>/dev/null || true
+          cp observa/datos/indicador_distrito.json /tmp/antes/ 2>/dev/null || true
+      - name: Traer el Excel APC más reciente del CFIA
+        run: python3 scripts/actualizar_cfia_apc.py
+      - name: Reconstruir los indicadores de OBSERVA
+        run: python3 scripts/build_indicador_zona.py
+      - name: Validar que la reconstrucción no haya roto nada
+        run: |
+          python3 scripts/validar_indicador_zona.py /tmp/antes/indicador_zona.json observa/datos/indicador_zona.json
+          python3 scripts/validar_indicador_zona.py /tmp/antes/indicador_distrito.json observa/datos/indicador_distrito.json
+      - name: Guardar cambios (Cloudflare publica solo)
+        run: |
+          git config user.name "PlanoExactoCR (actualización)"
+          git config user.email "actions@users.noreply.github.com"
+          git add observa/datos/
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "OBSERVA: actualización mensual $(date -u +%F)"
+          git push

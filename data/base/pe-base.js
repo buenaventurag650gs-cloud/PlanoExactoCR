@@ -200,10 +200,11 @@
         : t.leisure ? 'Deportivo'
           : (t.amenity === 'bus_station' || t.public_transport === 'station') ? 'Terminal de transporte'
             : t.amenity === 'marketplace' ? 'Mercado'
-              : (t.amenity === 'community_centre' || t.amenity === 'social_facility' || t.amenity === 'townhall') ? 'Comunal'
-                : (t.amenity === 'arts_centre' || t.amenity === 'theatre' || t.amenity === 'cinema') ? 'Cultural'
-                  : t.tourism === 'museum' ? 'Cultural'
-                    : 'Otro';
+              : t.amenity === 'parking' ? 'Estacionamiento'
+                : (t.amenity === 'community_centre' || t.amenity === 'social_facility' || t.amenity === 'townhall') ? 'Comunal'
+                  : (t.amenity === 'arts_centre' || t.amenity === 'theatre' || t.amenity === 'cinema') ? 'Cultural'
+                    : t.tourism === 'museum' ? 'Cultural'
+                      : 'Otro';
       var subtipo = t.leisure || t.amenity || t.public_transport || t.tourism || '';
       return { categoria: categoria, subtipo: subtipo };
     } : function (t) {

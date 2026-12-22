@@ -65,6 +65,13 @@ DISTRITOS_GEOJSON = RAIZ / "data" / "distritos.geojson"
 FUENTES = RAIZ / "observa" / "datos" / "fuentes"
 CACHE = RAIZ / ".cache" / "cfia_apc"
 
+# MANTENIMIENTO ANUAL (lo único que este script no se actualiza solo): cuando el
+# CFIA publique el Excel del año cerrado (normalmente a mitad del año siguiente,
+# en /estadisticas-e-informes-tecnicos/estadisticas-apc/), sumarlo a
+# ANIOS_COMPLETOS y apuntar URL_PARCIAL/PERIODO_PARCIAL al archivo parcial del
+# año nuevo. Mientras tanto, correrlo sin tocar nada es seguro: el workflow
+# mensual (.github/workflows/actualizar_observa.yml) solo vuelve a traer el
+# archivo parcial vigente, que el CFIA sí actualiza cada mes con el mismo nombre.
 ANIOS_COMPLETOS = list(range(2014, 2026))
 URL_ANIO = "https://cfia.or.cr/site/wp-content/uploads/2026/08/{anio}.xlsx"
 URL_PARCIAL = "https://cfia.or.cr/site/wp-content/uploads/2026/11/2026Ene-Oct.xlsx"
@@ -91,6 +98,7 @@ ALIAS_DISTRITO = {
     ("HEREDIA", "VARABLANCA"): ("HEREDIA", "VARA BLANCA"),
     ("ZARCERO", "TAPEZCO"): ("ZARCERO", "TAPESCO"),
     ("LIMON", "VALLE DE LA ESTRELLA"): ("LIMON", "VALLE LA ESTRELLA"),
+    ("NICOYA", "MANSION"): ("NICOYA", "LA MANSION"),
     ("GOLFITO", "PUERTO JIMENEZ"): ("PUERTO JIMENEZ", "PUERTO JIMENEZ"),
     ("PUNTARENAS", "MONTE VERDE"): ("MONTEVERDE", "MONTEVERDE"),
     ("GRECIA", "RIO CUARTO"): ("RIO CUARTO", "RIO CUARTO"),
@@ -161,7 +169,15 @@ def descargar(url, destino):
         return destino
     destino.parent.mkdir(parents=True, exist_ok=True)
     print(f"Descargando {url} ...")
-    urllib.request.urlretrieve(url, destino)
+    # Sin un User-Agent de navegador, el servidor del CFIA responde 406 Not
+    # Acceptable al User-Agent por defecto de Python (visto primero corriendo esto
+    # en GitHub Actions).
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+    })
+    with urllib.request.urlopen(req) as resp, open(destino, "wb") as fh:
+        fh.write(resp.read())
     return destino
 
 

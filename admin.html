@@ -11,29 +11,38 @@
 <style>:root, [data-bs-theme] { --tblr-primary: #159B75; --tblr-primary-rgb: 31, 90, 71; }
 /* El glifo de cada app: el mismo dibujo que su tarjeta en la portada y su favicon. */
 .ic-app { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; fill: none;
-          stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }</style>
+          stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Tarjetas del resumen: el mismo acento que cada app tiene en la portada, para que se
+   reconozcan de una sola mirada sin tener que leer el nombre. */
+.tile { display: flex; flex-direction: column; text-decoration: none; color: inherit; height: 100%; border-left: 3px solid var(--c); }
+.tile > .card-body { flex: 1 1 auto; }   /* empuja el pie al fondo, para que todas se alineen */
+.tile:hover { border-color: var(--c); box-shadow: 0 0 0 1px var(--c); }
+/* De noche cada app usa su tono claro, el mismo de la portada: el oscuro se pierde en el fondo. */
+[data-bs-theme="dark"] .tile { --c: var(--c-d); }
+.tile .tile-ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+                 background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
+.tile .tile-ic svg { width: 19px; height: 19px; margin: 0; }
+.tile .tile-num { font-size: 22px; font-weight: 600; line-height: 1.1; }</style>
 </head>
 <body>
 <div class="page">
   <header class="navbar navbar-expand-md d-print-none">
     <div class="container-xl">
       <a class="navbar-brand" href="/"><img src="assets/img/logo-mark.svg" alt="" width="40" height="32" class="me-2">PlanoExactoCR <span class="text-secondary fw-normal ms-2">Administración</span></a>
+      <!-- Esta barra es de toda la familia, no de REMATES. Los atajos que solo sirven para
+           REMATES (mapa, ubicar remates, exportar sus listas) viven adentro de su pestaña. -->
       <div class="navbar-nav flex-row order-md-last gap-2">
-        <a class="btn btn-ghost-secondary" href="/mapa"><i class="ti ti-map me-1"></i>Mapa</a>
-        <a class="btn btn-ghost-secondary" href="/catastro"><i class="ti ti-map-pin-search me-1"></i>Ubicar remates</a>
-        <div class="dropdown">
-          <a href="#" class="btn btn-ghost-secondary" data-menu="exportar"><i class="ti ti-download me-1"></i>Exportar</a>
-          <div class="dropdown-menu dropdown-menu-end" id="menuExportar"><a class="dropdown-item" href="/admin/usuarios.csv">Usuarios (CSV)</a><a class="dropdown-item" href="/admin/registros.csv">Lista de espera previa (CSV)</a></div>
-        </div>
+        <a class="btn btn-ghost-secondary" href="/" title="La portada con todas las apps"><i class="ti ti-layout-grid me-1"></i>Portada</a>
         <a class="btn btn-ghost-danger" href="/__salir"><i class="ti ti-logout me-1"></i>Salir</a>
       </div>
     </div>
   </header>
   <div class="page-wrapper">
-    <div class="page-header"><div class="container-xl"><div class="row align-items-center"><div class="col"><div class="page-pretitle">Panel</div><h2 class="page-title">Usuarios, planes y pagos</h2></div></div>
+    <div class="page-header"><div class="container-xl"><div class="row align-items-center"><div class="col"><div class="page-pretitle">Plataforma</div><h2 class="page-title">Administración de las apps</h2></div></div>
       <div class="row mt-3"><div class="col">
         <ul class="nav nav-tabs" id="pestañas" role="tablist">
-          <li class="nav-item"><a href="#" class="nav-link active" data-pestaña="remates"><svg class="ic-app" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg>REMATES</a></li>
+          <li class="nav-item"><a href="#" class="nav-link active" data-pestaña="resumen"><svg class="ic-app" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>RESUMEN</a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="remates"><svg class="ic-app" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg>REMATES <span class="badge bg-yellow-lt ms-1" id="navPendRemates"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="observa"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg>OBSERVA <span class="badge bg-yellow-lt ms-1" id="navPendObserva"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="pulso"><svg class="ic-app" viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>PULSO VIAL <span class="badge bg-yellow-lt ms-1" id="navPendPulso"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="atlas"><svg class="ic-app" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>ATLAS <span class="badge bg-yellow-lt ms-1" id="navPendAtlas"></span></a></li>
@@ -46,7 +55,27 @@
     </div></div>
     <div class="page-body"><div class="container-xl">
 
-      <div class="pestaña-panel" data-panel="remates">
+      <!-- RESUMEN: la portada del panel. Una tarjeta por app, con su color y su número al día.
+           Las tarjetas se dibujan desde el guion (lista FAMILIA) para no repetir el mismo
+           bloque ocho veces, y cada una lleva a la pestaña de esa app. -->
+      <div class="pestaña-panel" data-panel="resumen">
+        <div class="row row-deck row-cards" id="resumen"></div>
+        <p class="text-secondary small mt-3 mb-0">
+          Cada tarjeta lleva a la pestaña de su app. El número es lo que haya que mirar ahí:
+          cuentas, suscriptores o nada, si esa app es de entrada abierta.
+        </p>
+      </div>
+
+      <div class="pestaña-panel" data-panel="remates" hidden>
+        <div class="card mb-3"><div class="card-body py-2 d-flex flex-wrap gap-2 align-items-center">
+          <span class="text-secondary small me-auto">Atajos de REMATES</span>
+          <a class="btn btn-sm btn-ghost-secondary" href="https://remates.planoexactocr.com/mapa"><i class="ti ti-map me-1"></i>Mapa</a>
+          <a class="btn btn-sm btn-ghost-secondary" href="https://remates.planoexactocr.com/catastro"><i class="ti ti-map-pin-search me-1"></i>Ubicar remates</a>
+          <div class="dropdown">
+            <a href="#" class="btn btn-sm btn-ghost-secondary" data-menu="exportar"><i class="ti ti-download me-1"></i>Exportar</a>
+            <div class="dropdown-menu dropdown-menu-end" id="menuExportar"><a class="dropdown-item" href="/admin/usuarios.csv">Usuarios (CSV)</a><a class="dropdown-item" href="/admin/registros.csv">Lista de espera previa (CSV)</a></div>
+          </div>
+        </div></div>
         <div class="row row-deck row-cards mb-3" id="kpis"></div>
 
         <div class="card mb-3">
@@ -279,6 +308,12 @@
     const sem = Date.now() - 7 * 864e5;
     const n7 = U.filter(u => new Date(u.creado) >= sem).length, pro = U.filter(esPro).length, pideN = U.filter(u => u.solicita_pro && !esPro(u)).length;
     $('kpis').innerHTML = kpi('users', 'primary', U.length, 'cuentas') + kpi('user-plus', 'green', n7, 'nuevas en 7 días') + kpi('star', 'yellow', pro, 'con plan de pago') + kpi('bell', 'orange', pideN, 'solicitan plan');
+    // Lo «pendiente» de REMATES no es aprobar una cuenta (entra cualquiera): es que alguien
+    // pidió un plan de pago y todavía no se lo activaron.
+    resumenDato('remates', { num: U.length, texto: (U.length === 1 ? 'cuenta' : 'cuentas') + ' · ' + pro + ' con plan', pendientes: pideN });
+    const nav = $('navPendRemates');
+    nav.textContent = pideN ? pideN + ' pendiente' + (pideN === 1 ? '' : 's') : '';
+    nav.style.display = pideN ? '' : 'none';
     const fu = {}, pf = {}; U.forEach(u => { const k = (u.fuente || 'directo').split('/')[0]; fu[k] = (fu[k] || 0) + 1; pf[u.perfil] = (pf[u.perfil] || 0) + 1; });
     const lst = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="badge bg-secondary-lt me-1">${esc(k)} ${v}</span>`).join('');
     $('fuentes').innerHTML = U.length ? `Origen ${lst(fu)} <span class="ms-3">Perfiles</span> ${lst(pf)}` : 'Sin cuentas todavía.';
@@ -453,7 +488,9 @@
     if (!r.ok) { $('actSig').textContent = 'No se pudo cargar.'; $('actFav').textContent = ''; return; }
     const j = await r.json(), t = j.totales || {};
     $('actTot').textContent = `${t.usuariosConGuardado || 0} usuarios guardan · ${t.favoritos || 0} en favoritos · ${t.seguidos || 0} seguidos · ${t.listas || 0} listas`;
-    const fila = x => `<div class="d-flex align-items-center justify-content-between py-1 border-bottom"><a href="/mapa#${esc(x.key)}" target="_blank" rel="noopener" class="text-reset text-truncate me-2">${esc(x.nom)}${x.pecr != null ? ` <span class="text-secondary">· PECR ${x.pecr}/10</span>` : ''}</a><span class="badge bg-primary-lt">${x.n}</span></div>`;
+    // Al subdominio directo: desde planoexactocr.com «/mapa» es un redirector, y en el salto
+    // el «#» del remate puede quedarse por el camino.
+    const fila = x => `<div class="d-flex align-items-center justify-content-between py-1 border-bottom"><a href="https://remates.planoexactocr.com/mapa#${esc(x.key)}" target="_blank" rel="noopener" class="text-reset text-truncate me-2">${esc(x.nom)}${x.pecr != null ? ` <span class="text-secondary">· PECR ${x.pecr}/10</span>` : ''}</a><span class="badge bg-primary-lt">${x.n}</span></div>`;
     $('actSig').innerHTML = (j.topSeguidos || []).length ? j.topSeguidos.map(fila).join('') : 'Nadie sigue remates todavía.';
     $('actFav').innerHTML = (j.topFavoritos || []).length ? j.topFavoritos.map(fila).join('') : 'Nadie ha guardado favoritos todavía.';
     if ((j.topBusquedas || []).length) { $('actBusqWrap').style.display = ''; $('actBusq').innerHTML = j.topBusquedas.map(b => `<span class="badge bg-secondary-lt">${esc(b.t)} <span class="text-secondary">×${b.n}</span></span>`).join(''); }
@@ -561,11 +598,13 @@
     if (!r.ok) {
       const detalle = await r.text().catch(() => '');
       tb.innerHTML = '<tr><td colspan="7" class="text-secondary">No se pudo cargar (' + r.status + '). ' + esc(detalle.slice(0, 200)) + '</td></tr>';
+      resumenDato(app, { num: '—', texto: 'no se pudo leer (' + r.status + ')' });
       return;
     }
     const usuarios = (await r.json()).usuarios || [];
     const pend = usuarios.filter(u => !u.activo).length;
     const texto = pend ? pend + ' pendiente' + (pend === 1 ? '' : 's') : '';
+    resumenDato(app, { num: usuarios.length, texto: usuarios.length === 1 ? 'cuenta' : 'cuentas', pendientes: pend });
     for (const badge of [$('nPend' + APPS_ID[app]), $('navPend' + APPS_ID[app])]) {
       badge.textContent = texto;
       badge.style.display = pend ? '' : 'none';
@@ -611,18 +650,74 @@
 
   // Pestañas: Remates + una por app satélite. Los datos de todas se cargan de una vez
   // (son pocos registros); las pestañas solo deciden qué se muestra.
+  function abrirPestaña(elegida) {
+    if (!document.querySelector(`.pestaña-panel[data-panel="${elegida}"]`)) return;
+    document.querySelectorAll('[data-pestaña]').forEach(l => l.classList.toggle('active', l.dataset.pestaña === elegida));
+    document.querySelectorAll('.pestaña-panel').forEach(p => p.hidden = p.dataset.panel !== elegida);
+    if (location.hash !== '#' + elegida) history.replaceState(null, '', '#' + elegida);
+    scrollTo({ top: 0, behavior: 'smooth' });
+  }
   document.querySelectorAll('[data-pestaña]').forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      const elegida = link.dataset.pestaña;
-      document.querySelectorAll('[data-pestaña]').forEach(l => l.classList.toggle('active', l === link));
-      document.querySelectorAll('.pestaña-panel').forEach(p => p.hidden = p.dataset.panel !== elegida);
-      if (location.hash !== '#' + elegida) history.replaceState(null, '', '#' + elegida);
-    });
+    link.addEventListener('click', e => { e.preventDefault(); abrirPestaña(link.dataset.pestaña); });
   });
-  const inicial = location.hash.slice(1);
-  const linkInicial = inicial && document.querySelector(`[data-pestaña="${inicial}"]`);
-  if (linkInicial) linkInicial.click();
+  abrirPestaña(location.hash.slice(1) || 'resumen');
+  // Si alguien edita el «#» de la barra de direcciones (o llega con un enlace a una pestaña
+  // estando ya en la página), el panel sigue a la dirección en vez de quedarse pegado.
+  addEventListener('hashchange', () => abrirPestaña(location.hash.slice(1) || 'resumen'));
+
+  // ---------- RESUMEN ----------
+  // Una sola lista manda sobre el resumen: nombre, color y dirección real de cada app.
+  // Si mañana nace otra app, se agrega acá (y su pestaña arriba) y el resumen se entera solo.
+  const FAMILIA = [
+    { id: 'remates',    c: '#159B75', cd: '#3DC79C', url: 'https://remates.planoexactocr.com/',                   que: 'Remates judiciales en el mapa' },
+    { id: 'atlas',      c: '#BA7031', cd: '#EB9551', url: 'https://atlas.planoexactocr.com/',                     que: 'Visor catastral y planes reguladores' },
+    { id: 'escucha',    c: '#AB68A9', cd: '#D98DD7', url: 'https://escucha.planoexactocr.com/',                   que: 'Actas y acuerdos de concejos' },
+    { id: 'observa',    c: '#8177C9', cd: '#A89EFB', url: 'https://observa.planoexactocr.com/',                   que: 'Observatorio inmobiliario' },
+    { id: 'calibrador', c: '#71913A', cd: '#96BC5A', url: 'https://calibra.planoexactocr.com/',                   que: 'Calibración de planes reguladores' },
+    { id: 'pulso',      c: '#C06376', cd: '#F3879C', url: 'https://pulso.planoexactocr.com/',                     que: 'Conteo de tránsito con dron' },
+    { id: 'celeste',    c: '#0F95A4', cd: '#08C2D5', url: 'https://celesteapp.buenaventurag650gs.workers.dev/',   que: 'Clima de Costa Rica' },
+    { id: 'mesoamerica',c: '#4189C9', cd: '#61B3FC', url: 'https://mesoameri-ca.buenaventurag650gs.workers.dev/', que: 'Licitaciones de la región' },
+  ];
+  // El glifo y el nombre de cada app ya están dibujados en su pestaña: se copian de ahí en
+  // vez de escribirlos otra vez, así nunca se desfasan del resto del panel.
+  const pestañaDe = id => document.querySelector(`[data-pestaña="${id}"]`);
+  $('resumen').innerHTML = FAMILIA.map(a => {
+    const nav = pestañaDe(a.id);
+    const glifo = nav ? nav.querySelector('svg').outerHTML : '';
+    const nombre = nav ? nav.textContent.trim() : a.id.toUpperCase();
+    return `<div class="col-sm-6 col-lg-3"><div class="card tile" style="--c:${a.c};--c-d:${a.cd}" data-tile="${a.id}" role="button" tabindex="0">
+      <div class="card-body">
+        <div class="d-flex align-items-start gap-3 mb-3">
+          <span class="tile-ic">${glifo}</span>
+          <div class="flex-fill"><div class="fw-bold">${esc(nombre)}</div><div class="text-secondary small">${esc(a.que)}</div></div>
+        </div>
+        <div class="tile-num" data-tile-num="${a.id}">—</div>
+        <div class="text-secondary small" data-tile-txt="${a.id}">Cargando…</div>
+        <div class="mt-2" data-tile-pend="${a.id}"></div>
+      </div>
+      <div class="card-footer py-2 d-flex justify-content-between align-items-center">
+        <span class="text-secondary small">Ver en el panel</span>
+        <a class="btn btn-sm btn-ghost-secondary" href="${a.url}" target="_blank" rel="noopener" data-abrir><i class="ti ti-external-link me-1"></i>Abrir</a>
+      </div>
+    </div></div>`;
+  }).join('');
+  $('resumen').addEventListener('click', e => {
+    if (e.target.closest('[data-abrir]')) return;      // el botón «Abrir» va a la app, no a la pestaña
+    const t = e.target.closest('[data-tile]'); if (t) abrirPestaña(t.dataset.tile);
+  });
+  $('resumen').addEventListener('keydown', e => {
+    const t = e.target.closest('[data-tile]');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirPestaña(t.dataset.tile); }
+  });
+  // Cada carga de datos avisa acá su número; el resumen no consulta nada por su cuenta.
+  function resumenDato(id, { num, texto, pendientes }) {
+    const n = document.querySelector(`[data-tile-num="${id}"]`), t = document.querySelector(`[data-tile-txt="${id}"]`);
+    const p = document.querySelector(`[data-tile-pend="${id}"]`);
+    if (n) n.textContent = num;
+    if (t) t.textContent = texto;
+    if (p) p.innerHTML = pendientes ? `<span class="badge bg-yellow-lt">${pendientes} pendiente${pendientes === 1 ? '' : 's'}</span>` : '';
+  }
+  resumenDato('celeste', { num: 'Abierta', texto: 'No pide cuenta: nada que aprobar' });
 
   // MESOAMERICA (mesoameri.ca): solo lectura. Su base es de esa app; acá se mira, no se edita.
   async function cargarMesoamerica() {
@@ -631,14 +726,16 @@
     if (!r.ok) {
       const detalle = await r.text().catch(() => '');
       tb.innerHTML = '<tr><td colspan="6" class="text-secondary">No se pudo cargar (' + r.status + '). ' + esc(detalle.slice(0, 200)) + '</td></tr>';
+      resumenDato('mesoamerica', { num: '—', texto: 'no se pudo leer (' + r.status + ')' });
       return;
     }
     const subs = (await r.json()).suscriptores || [];
     const confirmados = subs.filter(s => s.status === 'confirmed').length;
     tot.textContent = subs.length ? subs.length + ' suscritos · ' + confirmados + ' confirmados' : '';
+    resumenDato('mesoamerica', { num: subs.length, texto: (subs.length === 1 ? 'suscrito' : 'suscritos') + ' · ' + confirmados + ' confirmados' });
     tb.innerHTML = subs.length ? subs.map(s => `<tr>
       <td class="fw-medium">${esc(s.email)}</td>
-      <td><span class="badge bg-${s.status === 'confirmed' ? 'green' : 'yellow'}-lt">${s.status === 'confirmed' ? 'Confirmado' : esc(s.status || 'pendiente')}</span></td>
+      <td><span class="badge bg-${s.status === 'confirmed' ? 'green' : 'yellow'}-lt">${s.status === 'confirmed' ? 'Confirmado' : s.status === 'pending' ? 'Sin confirmar' : esc(s.status || 'sin confirmar')}</span></td>
       <td>${esc(s.country || '—')}</td>
       <td class="text-secondary small">${esc(s.topics || 'todos')}</td>
       <td>${FECHA(s.created_at)}</td>
