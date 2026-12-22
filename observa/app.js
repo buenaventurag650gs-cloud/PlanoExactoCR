@@ -7,7 +7,7 @@
 // sale del CFIA; MIVAH/INVU/BCCR quedan listados aparte para cuando se conecten más
 // indicadores de esas fuentes (p. ej. el déficit habitacional ya vive en el Atlas, no
 // aquí, y el índice de precios del BCCR sigue pendiente — ver LEEME.md).
-const FUENTES_GRUPO = ["CFIA", "MIVAH / INEC", "Hacienda (ONT)", "CCSS"];
+const FUENTES_GRUPO = ["CFIA", "MIVAH / INEC", "Hacienda (ONT)", "CCSS", "INEC (nacional)"];
 
 const ETIQUETAS = {
   intencion_construccion: {
@@ -93,6 +93,18 @@ const ETIQUETAS = {
     unidad: "personas",
     fuente: "CCSS",
     detalle: "Población adscrita a EBAIS (el área de cobertura de cada ATAP), según el Dashboard de Población Adscrita de la CCSS. Es una proyección 2019-2050, no un conteo censal: los años antes de hoy también son estimaciones del modelo, no un dato observado. A nivel de cantón es la suma de sus distritos.",
+  },
+  indice_precios_edificios: {
+    nombre: "Índice de precios: edificios (nacional)",
+    unidad: "índice",
+    fuente: "INEC (nacional)",
+    detalle: "Índice de Precios de Edificios del INEC (boletín mensual IPCONS). Es un dato NACIONAL único — el INEC no lo desglosa por cantón ni distrito — por eso el mapa se pinta de un solo color: lo que varía aquí es el tiempo, no el territorio. Útil para ver la tendencia del costo de construir en el historial de cualquier zona.",
+  },
+  indice_precios_vivienda_interes_social: {
+    nombre: "Índice de precios: vivienda de interés social (nacional)",
+    unidad: "índice",
+    fuente: "INEC (nacional)",
+    detalle: "Índice de Precios de Viviendas de Interés Social del INEC (boletín mensual IPCONS). Es un dato NACIONAL único — el INEC no lo desglosa por cantón ni distrito — por eso el mapa se pinta de un solo color: lo que varía aquí es el tiempo, no el territorio.",
   },
 };
 

@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-app="guayaba">
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="https://planoexactocr.com/assets/img/favicon-pulso.svg">
   <title>PULSO VIAL · Puntos de medición · PlanoExactoCR</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1EEE7">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
 <link rel="stylesheet" href="estilos.css">
+<script src="tema.js"></script>
 <style>
   .mapa-portada { height: 280px; margin-bottom: 18px; }
   .resumen-top { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 4px; }
@@ -19,8 +22,8 @@
 <div class="franja"></div>
 
 <div class="toolbar">
-  <a class="brand" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Pulso Vial</span></span></a>
-  <span></span>
+  <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Pulso Vial</span></span></a>
+  <button type="button" class="icnbtn" id="bTema" title="Cambiar colores" aria-label="Cambiar colores"></button>
 </div>
 
 <div class="page">

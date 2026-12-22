@@ -148,3 +148,29 @@
   Jiménez → Pejivalle, Varablanca de Heredia → Vara Blanca — las dos últimas ya
   conocidas de `deficit_mivah_distrital.csv`, ver arriba); de los 494 distritos
   oficiales, 492 tienen esta serie.
+
+- `indice_construccion_cantonal.csv` y `indice_construccion_distrital.csv` —
+  Índice de Precios de Edificios e Índice de Precios de Viviendas de Interés
+  Social, boletín mensual "IPCONS" del INEC (inec.cr → Buscar → "índices de
+  precios de la construcción" → tipo "Resultado" → el más reciente trae
+  "Formatos: XLSX"). **Es un dato NACIONAL único: el INEC no lo desglosa por
+  cantón ni distrito.** Por eso estos dos CSV repiten el mismo valor en las 84
+  filas de cantón / 494 de distrito de cada periodo — no es un error, es cómo
+  se decidió mostrarlo en el mapa (una sola tonalidad en todo el país, pero
+  disponible en el selector, la ficha y el historial de cualquier zona, igual
+  que los demás indicadores). Se arma con `scripts/construir_ipcons.py`, que
+  trae instrucciones en su docstring para agregar el boletín de cada mes nuevo.
+
+  Se descarta explícitamente la idea original de extraer esto del PDF
+  trimestral del CFIA ("informe de coyuntura económica"): ese PDF solo trae
+  los valores sueltos en prosa y las series completas como gráficas (no como
+  tabla), así que no es una fuente extraíble de forma confiable. El Excel
+  mensual del INEC sí trae una tabla limpia (hoja "Cuadro 1"), y es además la
+  fuente primaria real de estos dos índices — el BCCR, cuya plataforma de
+  Indicadores Económicos está pausada durante su migración a sdd.bccr.fi.cr
+  (ver tareas de OBSERVA), solo las republicaba.
+
+  Por ahora solo hay un periodo cargado (2026-11, el boletín más reciente al
+  momento de conectar esto); los meses anteriores con la base vigente
+  (febrero 2025 en adelante) se pueden agregar después, uno por uno, siguiendo
+  las instrucciones del script.

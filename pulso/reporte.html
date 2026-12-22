@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-app="guayaba">
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="https://planoexactocr.com/assets/img/favicon-pulso.svg">
   <title>PULSO VIAL · Reporte TPD · PlanoExactoCR</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1EEE7">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
 <link rel="stylesheet" href="estilos.css">
+<script src="tema.js"></script>
 </head>
 <body>
 
 <div class="toolbar">
   <a class="back" href="index.html">← Todos los puntos</a>
   <div class="actions">
+    <button type="button" class="icnbtn" id="bTema" title="Cambiar colores" aria-label="Cambiar colores"></button>
     <button class="btn" id="btn-print-alt">Imprimir</button>
     <button class="btn excel" id="btn-excel">Descargar Excel</button>
     <button class="btn primary" id="btn-pdf">Descargar PDF</button>
@@ -84,7 +89,7 @@
     <!-- ENCABEZADO -->
     <div class="card header-card">
       <div>
-        <div class="brand">PlanoExacto · PULSO</div>
+        <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps" style="margin-bottom:10px"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="40" height="32"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="40" height="32"><span class="mf-txt"><span class="mf-wm" style="font-size:15px">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app" style="font-size:10px">Pulso Vial</span></span></a>
         <h1>${puntoJson.nombre}</h1>
         <div class="meta-row"><span>Fecha de grabación</span><span>${fechaTexto}</span></div>
         <div class="meta-row"><span>Duración de muestra</span><span>${duracionTexto}</span></div>
@@ -208,7 +213,7 @@
       </table>
       ${!multiplesVuelos && m.flujo.nota ? `<div class="headline-sub" style="margin-top:14px">${m.flujo.nota}</div>` : ""}
       ${m.conflicto ? `<div class="headline-sub" style="margin-top:10px"><b>Conflicto identificado${multiplesVuelos ? ` (vuelo del ${m.fecha_label.split(",")[0]})` : ""}:</b> ${m.conflicto.descripcion}</div>` : ""}
-      <div class="headline-sub" style="margin-top:10px;color:#9a4b00" id="nota-diagrama"></div>
+      <div class="headline-sub" style="margin-top:10px;color:color-mix(in oklab, var(--gold) 85%, var(--ink))" id="nota-diagrama"></div>
 
       <details style="margin-top:16px">
         <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--text-secondary)">Ver también el diagrama esquemático</summary>
@@ -227,7 +232,7 @@
         salvo en las horas ya marcadas. Para un TPD defendible en todas las horas, hacen falta más muestras repartidas en el día.
       </div>
 
-      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid #eceef1">
+      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)">
         <svg id="reloj-precision-svg" width="220" height="220" style="flex:0 0 auto"></svg>
         <div style="flex:1;min-width:240px">
           <h3 style="margin:0 0 6px;font-size:14.5px">Reloj de precisión</h3>
@@ -384,7 +389,7 @@
     if (!avisoFlujo) {
       avisoFlujo = document.createElement("div");
       avisoFlujo.className = "headline-sub";
-      avisoFlujo.style.color = "#9a4b00";
+      avisoFlujo.style.color = "color-mix(in oklab, var(--gold) 85%, var(--ink))";
       card.insertBefore(avisoFlujo, card.querySelector(".legend"));
     }
     avisoFlujo.textContent = mensaje;

@@ -50,6 +50,8 @@ FUENTE_CFIA = "CFIA — permisos registrados en el APC"
 FUENTE_INEC = "INEC — Estadísticas de la Construcción"
 FUENTE_ONT = "ONT, Ministerio de Hacienda — referencias de valor de terreno"
 FUENTE_CCSS = "CCSS — Dashboard de Población Adscrita (proyección 2019-2050)"
+FUENTE_IPCONS = ("INEC — Unidad de Índices de Precios, boletín mensual IPCONS "
+                  "(Índices de Precios de la Construcción)")
 
 # Pisos promedio: por debajo de este número de proyectos con el dato registrado, el
 # promedio es ruido (un solo edificio alto mueve toda la zona), así que no se publica.
@@ -63,6 +65,11 @@ NIVELES = [
 ARCHIVO_POBLACION = {
     "canton": "poblacion_cantonal.csv",
     "distrito": "poblacion_distrital.csv",
+}
+
+ARCHIVO_IPCONS = {
+    "canton": "indice_construccion_cantonal.csv",
+    "distrito": "indice_construccion_distrital.csv",
 }
 
 INDICADORES = {
@@ -121,6 +128,14 @@ INDICADORES = {
     "poblacion_adscrita": {
         "descripcion": "población adscrita (proyección CCSS 2019-2050); a nivel cantón es la suma de sus distritos",
         "unidad": "personas",
+    },
+    "indice_precios_edificios": {
+        "descripcion": "Índice de Precios de Edificios (INEC, IPCONS); dato NACIONAL único, igual en todas las zonas",
+        "unidad": "índice",
+    },
+    "indice_precios_vivienda_interes_social": {
+        "descripcion": "Índice de Precios de Viviendas de Interés Social (INEC, IPCONS); dato NACIONAL único, igual en todas las zonas",
+        "unidad": "índice",
     },
 }
 
@@ -229,6 +244,18 @@ def main():
                                   "periodo": r["periodo"], "fecha_captura": hoy, "estado": "calculado",
                                   "indicador": "poblacion_adscrita", "valor": int(r["valor"]),
                                   "cobertura": 1, "fuente": FUENTE_CCSS})
+
+        # Índice de precios de la construcción (INEC, IPCONS): dato nacional único,
+        # repetido en cada zona (ver scripts/construir_ipcons.py). Igual que
+        # población arriba, no tiene nada que ver con los periodos del CFIA.
+        archivo_ipcons = FUENTES / ARCHIVO_IPCONS[nivel]
+        if archivo_ipcons.exists():
+            with archivo_ipcons.open(encoding="utf-8") as fh:
+                for r in csv.DictReader(fh):
+                    filas.append({"codigo_zona": int(r["codigo"]), "zona": r["nombre"],
+                                  "periodo": r["periodo"], "fecha_captura": hoy, "estado": "calculado",
+                                  "indicador": r["indicador"], "valor": float(r["valor"]),
+                                  "cobertura": 1, "fuente": FUENTE_IPCONS})
 
         presentes = {f["indicador"] for f in filas}
 
