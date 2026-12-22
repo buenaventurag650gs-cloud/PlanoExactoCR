@@ -19,8 +19,12 @@
   /* La franja y el logo usan el acento de familia.css (--a-d) directamente, no --accent de
      arriba: así no heredan el azul del resto de la interfaz. */
   .franja { background: linear-gradient(90deg, var(--ink) 0 60%, var(--a-d) 60%); }
-  .marca-atlas { display:inline-flex; align-items:center; gap:6px; text-decoration:none; margin-right:14px; flex:0 0 auto; }
+  .marca-atlas { margin-right:14px; flex:0 0 auto; }
   .marca-atlas .wm i { color: var(--a-d); }
+  /* La barra de Atlas es oscura siempre (no depende del modo claro/oscuro del sistema),
+     así que el logo usa la variante clara fija, no el cambio automático de familia.css. */
+  .marca-atlas img.lg-claro { display: none !important; }
+  .marca-atlas img.lg-oscuro { display: block !important; }
   * { box-sizing: border-box; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, sans-serif; }
   /* body en columna: la franja de marca (4px, fija) arriba y #app abajo ocupando el resto,
@@ -663,7 +667,7 @@
 <div class="franja"></div>
 <div id="app">
   <div id="barraCanton">
-    <a class="marca-atlas" href="https://planoexactocr.com" aria-label="PlanoExactoCR"><span class="wm">ATLAS<i>.</i></span></a>
+    <a class="marca-atlas marca-familia" href="https://planoexactocr.com" aria-label="PlanoExactoCR" title="Ir al inicio"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="40" height="32"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="40" height="32"><span class="wm">ATLAS<i>.</i></span></a>
     <label for="selCanton">Cantón</label>
     <select id="selCanton"><option value="">Elegí el cantón…</option></select>
     <p class="sub">La municipalidad y su escudo se completan solos según el cantón. Se puede cambiar desde cualquier pestaña.</p>
