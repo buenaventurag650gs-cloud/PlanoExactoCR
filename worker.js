@@ -1083,6 +1083,23 @@ async function admin(request, env, u) {
     }
   }
 
+  // ---------- /api/admin/escucha/alertas : resumen de las alertas por correo de ESCUCHA ----------
+  // Las alertas viven en un Durable Object de ese Worker (no un D1 al que este Worker se pueda
+  // conectar), así que se le pregunta por HTTP con la misma clave que ya usa su propio robot
+  // (ALERTAS_CLAVE, un secreto que hay que configurar también acá — ver nota en wrangler.toml).
+  if (ruta === "escucha/alertas" && request.method === "GET") {
+    if (!env.ALERTAS_CLAVE) return json({ error: "Falta configurar el secreto ALERTAS_CLAVE en este Worker (el mismo valor que tiene en ESCUCHA)." }, 503, 0);
+    try {
+      const r = await fetch(`https://${env.DOMINIO_ESCUCHA || "escucha.planoexactocr.com"}/alertas/resumen`, {
+        headers: { authorization: `Bearer ${env.ALERTAS_CLAVE}` },
+      });
+      if (!r.ok) return json({ error: `ESCUCHA respondió ${r.status} al pedir el resumen de alertas.` }, 502, 0);
+      return json(await r.json(), 200, 0);
+    } catch (e) {
+      return json({ error: "No se pudo contactar a ESCUCHA: " + e.message }, 502, 0);
+    }
+  }
+
   // ---------- /api/admin/apps/<app>/... : usuarios de las apps satélite (aprobación manual) ----------
   // Va antes del "if (request.method !== 'POST')" de abajo: esa regla es para las rutas
   // de más adelante (usuario, pago, enlace), que nunca necesitan GET, pero esta sí.

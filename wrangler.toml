@@ -15,8 +15,14 @@ routes = [
 [vars]
 DOMINIO = "planoexactocr.com"
 DOMINIO_REMATES = "remates.planoexactocr.com"
+DOMINIO_ESCUCHA = "escucha.planoexactocr.com"
 # Correo que recibe los avisos de cuentas nuevas y solicitudes de plan (debe estar verificado en Email Routing)
 AVISOS_A = "planoexactocr@gmail.com"
+# ALERTAS_CLAVE NO va acá: es un secreto, no una variable de texto plano (este archivo se sube
+# a GitHub). Hay que ponerlo a mano con el mismo valor que ya tiene el Worker de ESCUCHA:
+#   npx wrangler secret put ALERTAS_CLAVE
+# (o desde el dashboard de Cloudflare: este Worker → Settings → Variables → Secrets). Sin esto,
+# la pestaña ESCUCHA del admin va a decir que falta configurarlo, pero el resto sigue andando.
 # SINPE Móvil donde se reciben los pagos (número y nombre del titular que verá quien paga)
 SINPE_NUMERO = ""
 SINPE_NOMBRE = ""

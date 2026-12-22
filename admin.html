@@ -190,6 +190,12 @@
       </div>
 
       <div class="pestaña-panel" data-panel="escucha" hidden>
+        <!-- Alertas por correo: viven en un Durable Object del propio Worker de ESCUCHA, no
+             acá, así que esta tarjeta solo pregunta y muestra — no se edita nada desde aquí. -->
+        <div class="card mb-3">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-bell-ringing me-2"></i>Alertas por correo</h3></div>
+          <div class="card-body" id="escuchaAlertas"><span class="text-secondary">Cargando…</span></div>
+        </div>
         <div class="card">
           <div class="card-header"><h3 class="card-title">ESCUCHA — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendEscucha"></div></div>
           <div class="table-responsive"><table class="table table-vcenter card-table">
@@ -843,9 +849,40 @@
       : '<tr><td colspan="6" class="text-secondary">Todavía nadie se ha suscrito.</td></tr>';
   }
 
+  // «Hace X» en vez de una fecha pelada — más fácil de leer de un vistazo que 2026-12-18T09:02:00Z.
+  function haceCuanto(iso) {
+    if (!iso) return null;
+    const ms = Date.now() - new Date(iso).getTime(), min = Math.round(ms / 60000);
+    if (min < 1) return 'hace instante';
+    if (min < 60) return `hace ${min} min`;
+    const h = Math.round(min / 60); if (h < 24) return `hace ${h} hora${h === 1 ? '' : 's'}`;
+    const d = Math.round(h / 24); return `hace ${d} día${d === 1 ? '' : 's'}`;
+  }
+
+  // Alertas de ESCUCHA: viven en un Durable Object de ese Worker, no en una base a la que este
+  // Worker se conecte directo — por eso solo se pide un resumen (números, nunca correos ni
+  // tokens) en vez de leerlas como a las demás apps.
+  async function cargarAlertasEscucha() {
+    const cont = $('escuchaAlertas');
+    const r = await fetch('/api/admin/escucha/alertas', { cache: 'no-store' });
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      cont.innerHTML = `<span class="text-secondary">No se pudo leer (${r.status}). ${esc(d.error || '')}</span>`;
+      return;
+    }
+    const j = await r.json();
+    const ultimo = haceCuanto(j.ultimoEnvio);
+    cont.innerHTML = `<div class="row g-3">
+      <div class="col-auto"><div class="h2 mb-0">${j.activas}</div><div class="text-secondary small">alerta${j.activas === 1 ? '' : 's'} activa${j.activas === 1 ? '' : 's'}</div></div>
+      <div class="col-auto"><div class="h2 mb-0">${j.correosEnviados}</div><div class="text-secondary small">correo${j.correosEnviados === 1 ? '' : 's'} enviado${j.correosEnviados === 1 ? '' : 's'} en total</div></div>
+      <div class="col-auto"><div class="h2 mb-0">${ultimo || '—'}</div><div class="text-secondary small">el último aviso</div></div>
+    </div>${j.nuncaEnviadas ? `<div class="text-secondary small mt-2">${j.nuncaEnviadas} alerta${j.nuncaEnviadas === 1 ? ' está' : 's están'} confirmada${j.nuncaEnviadas === 1 ? '' : 's'} y todavía no ha${j.nuncaEnviadas === 1 ? '' : 'n'} encontrado nada que avisar.</div>` : ''}`;
+  }
+
   cargarPagos(); cargar(); cargarCampanas(); cargarActividad(); cargarAbogados();
   APPS_SATELITE.forEach(cargarApp);
   cargarMesoamerica();
+  cargarAlertasEscucha();
   revisarTodo();
 })();
 </script>
