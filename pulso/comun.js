@@ -323,7 +323,7 @@ function pulsoDibujarFlujo(svg, flujo, conflicto, duracionS) {
   const hAB = 0.5 + (flujo.A_B.vehiculos / maxVeh) * 0.9;
   const hBA = 0.5 + (flujo.B_A.vehiculos / maxVeh) * 0.9;
 
-  poly([[-0.6, -0.6, 0], [L + 0.6, -0.6, 0], [L + 0.6, 2.6, 0], [-0.6, 2.6, 0]], "#d8dde3");
+  poly([[-0.6, -0.6, 0], [L + 0.6, -0.6, 0], [L + 0.6, 2.6, 0], [-0.6, 2.6, 0]], "var(--line)");
   poly([[-0.2, 1.0, 0.01], [L + 0.2, 1.0, 0.01], [L + 0.2, 1.12, 0.01], [-0.2, 1.12, 0.01]], "#aeb6bf");
 
   box(0, L, 1.15, 2.0, hBA, "#f47230");
@@ -367,7 +367,7 @@ function pulsoDibujarFlujo(svg, flujo, conflicto, duracionS) {
     const bg = document.createElementNS(ns, "rect");
     bg.setAttribute("x", cPos[0] - bgW / 2); bg.setAttribute("y", cPos[1] - headR - 30);
     bg.setAttribute("width", bgW); bg.setAttribute("height", 20);
-    bg.setAttribute("rx", 5); bg.setAttribute("fill", "white"); bg.setAttribute("stroke", "#e2e4e8");
+    bg.setAttribute("rx", 5); bg.setAttribute("fill", "var(--panel)"); bg.setAttribute("stroke", "var(--line)");
     svg.appendChild(bg);
     const clabel = document.createElementNS(ns, "text");
     clabel.setAttribute("x", cPos[0]); clabel.setAttribute("y", cPos[1] - headR - 16);
@@ -419,7 +419,7 @@ function pulsoDibujarCurva(svg, curva, horasCubiertasSet) {
       t.setAttribute("y", H - 6);
       t.setAttribute("text-anchor", "middle");
       t.setAttribute("font-size", "10.5");
-      t.setAttribute("fill", "#666666");
+      t.setAttribute("fill", "var(--muted)");
       t.textContent = h + "h";
       svg.appendChild(t);
     }
@@ -427,7 +427,7 @@ function pulsoDibujarCurva(svg, curva, horasCubiertasSet) {
   const axis = document.createElementNS(ns, "line");
   axis.setAttribute("x1", padL); axis.setAttribute("y1", padT + plotH);
   axis.setAttribute("x2", W - padR); axis.setAttribute("y2", padT + plotH);
-  axis.setAttribute("stroke", "#e2e4e8");
+  axis.setAttribute("stroke", "var(--line)");
   svg.appendChild(axis);
 }
 
@@ -920,7 +920,7 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     const b2 = [p1[0] + Math.cos(sAng - spread) * base, p1[1] + Math.sin(sAng - spread) * base];
     const tri = document.createElementNS(ns, "polygon");
     tri.setAttribute("points", `${tip.join(",")} ${b1.join(",")} ${b2.join(",")}`);
-    tri.setAttribute("fill", "#ffffff"); tri.setAttribute("stroke", color); tri.setAttribute("stroke-width", "1.1");
+    tri.setAttribute("fill", "var(--panel)"); tri.setAttribute("stroke", color); tri.setAttribute("stroke-width", "1.1");
     tri.setAttribute("stroke-linejoin", "round"); tri.setAttribute("opacity", "0.95");
     grupo.appendChild(tri);
   }
@@ -980,7 +980,7 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
     const bg = document.createElementNS(ns, "rect");
     bg.setAttribute("x", cx - ancho / 2); bg.setAttribute("y", cy - alto / 2);
     bg.setAttribute("width", ancho); bg.setAttribute("height", alto); bg.setAttribute("rx", alto / 2);
-    bg.setAttribute("fill", "rgba(255,255,255,0.95)"); bg.setAttribute("stroke", "#e2e4e8"); bg.setAttribute("stroke-width", "1");
+    bg.setAttribute("fill", "var(--panel)"); bg.setAttribute("stroke", "var(--line)"); bg.setAttribute("stroke-width", "1");
     bg.setAttribute("filter", `url(#${sombraId})`);
     svg.appendChild(bg);
     const t = document.createElementNS(ns, "text");
@@ -992,10 +992,10 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
   }
 
   // fondo
-  poly([[-radioM * 1.5, -radioM * 1.5, 0], [radioM * 1.5, -radioM * 1.5, 0], [radioM * 1.5, radioM * 1.5, 0], [-radioM * 1.5, radioM * 1.5, 0]], "#fbfbfc");
+  poly([[-radioM * 1.5, -radioM * 1.5, 0], [radioM * 1.5, -radioM * 1.5, 0], [radioM * 1.5, radioM * 1.5, 0], [-radioM * 1.5, radioM * 1.5, 0]], "var(--panel)");
 
   // calles (la principal también, como pavimento base; la dinámica de flujos va encima)
-  viasM.forEach((v) => cinta(v.puntos, pulsoAnchoVia(v.tipo), "#d8dde3"));
+  viasM.forEach((v) => cinta(v.puntos, pulsoAnchoVia(v.tipo), "var(--line)"));
 
   // Calles secundarias con nombre (no la principal): un rótulo donde cruzan la
   // escena visible, agrupando primero los tramos que OSM parte por cruce.
@@ -1123,11 +1123,11 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
   function fila(cy, color, relleno, textoPrincipal, textoSecundario) {
     const sw = document.createElementNS(ns, "rect");
     sw.setAttribute("x", 18); sw.setAttribute("y", cy - 7); sw.setAttribute("width", 14); sw.setAttribute("height", 14); sw.setAttribute("rx", 4);
-    sw.setAttribute("fill", relleno ? color : "#ffffff"); sw.setAttribute("stroke", color); sw.setAttribute("stroke-width", "1.6");
+    sw.setAttribute("fill", relleno ? color : "var(--panel)"); sw.setAttribute("stroke", color); sw.setAttribute("stroke-width", "1.6");
     svg.appendChild(sw);
     const t1 = document.createElementNS(ns, "text");
     t1.setAttribute("x", 40); t1.setAttribute("y", cy - 0.5); t1.setAttribute("font-size", "12.5");
-    t1.setAttribute("font-weight", "700"); t1.setAttribute("fill", "#1d1d1f");
+    t1.setAttribute("font-weight", "700"); t1.setAttribute("fill", "var(--ink)");
     t1.textContent = textoPrincipal;
     svg.appendChild(t1);
     if (textoSecundario) {
@@ -1150,13 +1150,13 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
   const anchoTarjeta = Math.max(232, titulo ? titulo.length * 7.1 + 36 : 0);
   const tarjeta = document.createElementNS(ns, "rect");
   tarjeta.setAttribute("x", 10); tarjeta.setAttribute("y", 10); tarjeta.setAttribute("width", anchoTarjeta); tarjeta.setAttribute("height", altoTarjeta);
-  tarjeta.setAttribute("rx", 12); tarjeta.setAttribute("fill", "rgba(255,255,255,0.96)"); tarjeta.setAttribute("stroke", "#e2e4e8"); tarjeta.setAttribute("stroke-width", "1");
+  tarjeta.setAttribute("rx", 12); tarjeta.setAttribute("fill", "var(--panel)"); tarjeta.setAttribute("stroke", "var(--line)"); tarjeta.setAttribute("stroke-width", "1");
   tarjeta.setAttribute("filter", `url(#${sombraId})`);
   svg.appendChild(tarjeta);
   if (titulo) {
     const t = document.createElementNS(ns, "text");
     t.setAttribute("x", 18); t.setAttribute("y", 10 + 24);
-    t.setAttribute("font-size", "13.5"); t.setAttribute("font-weight", "800"); t.setAttribute("fill", "#1d1d1f");
+    t.setAttribute("font-size", "13.5"); t.setAttribute("font-weight", "800"); t.setAttribute("fill", "var(--ink)");
     t.textContent = titulo;
     svg.appendChild(t);
     const linea = document.createElementNS(ns, "line");
@@ -1192,7 +1192,7 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
   // Borde tenue de la viñeta, para que el recorte circular se lea como intencional.
   const aro = document.createElementNS(ns, "circle");
   aro.setAttribute("cx", ORIGIN_X); aro.setAttribute("cy", centroClipY); aro.setAttribute("r", radioPx);
-  aro.setAttribute("fill", "none"); aro.setAttribute("stroke", "#e2e4e8"); aro.setAttribute("stroke-width", "1.5");
+  aro.setAttribute("fill", "none"); aro.setAttribute("stroke", "var(--line)"); aro.setAttribute("stroke-width", "1.5");
   svg.appendChild(aro);
 
   // Brújula: hacia dónde cae el norte geográfico real en esta proyección. El
@@ -1204,7 +1204,7 @@ function pulsoDibujarIsometricoReal(svg, ctx, viaPrincipal, flujo, conflicto, du
   const cx = W - 62, cy = H - 52, rB = 26;
   const disco = document.createElementNS(ns, "circle");
   disco.setAttribute("cx", cx); disco.setAttribute("cy", cy); disco.setAttribute("r", rB);
-  disco.setAttribute("fill", "rgba(255,255,255,0.96)"); disco.setAttribute("stroke", "#e2e4e8"); disco.setAttribute("stroke-width", "1.5");
+  disco.setAttribute("fill", "var(--panel)"); disco.setAttribute("stroke", "var(--line)"); disco.setAttribute("stroke-width", "1.5");
   disco.setAttribute("filter", `url(#${sombraId})`);
   svg.appendChild(disco);
   const nLinea = document.createElementNS(ns, "line");

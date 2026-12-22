@@ -1,41 +1,44 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-app="guayaba">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="https://planoexactocr.com/assets/img/favicon-pulso.svg">
   <title>PULSO VIAL · Registrar una medición · PlanoExactoCR</title>
+<meta name="theme-color" content="#F1EEE7">
 <script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
 <link rel="stylesheet" href="estilos.css">
+<script src="tema.js"></script>
 <style>
   .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 14px 0 18px; }
-  .campo label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6b7280; margin-bottom: 6px; }
+  .campo label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
   .campo input, .campo select, .campo textarea {
     width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; font-size: 15px;
-    border: 1px solid #d9dde3; border-radius: 10px; background: #fff; color: #1d1d1f;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink);
   }
   .campo textarea { resize: vertical; min-height: 64px; }
-  .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: #257de0; box-shadow: 0 0 0 3px rgba(37,125,224,.14); }
-  .campo .pista { font-size: 11.5px; color: #8b94a0; margin-top: 5px; }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--series-blue); box-shadow: 0 0 0 3px color-mix(in oklab, var(--series-blue) 14%, transparent); }
+  .campo .pista { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
   .acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
   .estado { margin-top: 14px; font-size: 14px; }
-  .estado.error { color: #b3261e; }
-  .estado.ok { color: #0a7a3d; }
+  .estado.error { color: color-mix(in oklab, #b3261e 80%, var(--ink)); }
+  .estado.ok { color: color-mix(in oklab, #0a7a3d 80%, var(--ink)); }
   h2 { margin-bottom: 4px; }
   .paso-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
-              background: #257de0; color: #fff; font-size: 13px; font-weight: 800; margin-right: 8px; }
+              background: var(--series-blue); color: #fff; font-size: 13px; font-weight: 800; margin-right: 8px; }
   .fila-cat { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr auto; gap: 10px; align-items: end; margin-bottom: 10px; }
   .fila-cat label { font-size: 10.5px; }
-  .fila-cat .quitar { background: none; border: none; color: #b3261e; font-size: 20px; cursor: pointer; line-height: 1; padding: 8px; }
+  .fila-cat .quitar { background: none; border: none; color: color-mix(in oklab, #b3261e 80%, var(--ink)); font-size: 20px; cursor: pointer; line-height: 1; padding: 8px; }
   .modo-grupo { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
-  .modo-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid #d9dde3; background: #fff; font-size: 12.5px; font-weight: 600;
-              color: #4b5563; cursor: pointer; }
-  .modo-btn.activo { background: #257de0; border-color: #257de0; color: #fff; }
+  .modo-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 12.5px; font-weight: 600;
+              color: var(--muted); cursor: pointer; }
+  .modo-btn.activo { background: var(--series-blue); border-color: var(--series-blue); color: #fff; }
   .modo-btn .punto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
-  .lienzo-wrap { position: relative; display: inline-block; max-width: 100%; border: 1px solid #eceef1; border-radius: 12px; overflow: hidden; background: #f6f7f9; }
+  .lienzo-wrap { position: relative; display: inline-block; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
   .lienzo-wrap canvas { display: block; max-width: 100%; height: auto; cursor: crosshair; }
-  .lienzo-vacio { padding: 60px 20px; text-align: center; color: #8b94a0; font-size: 13.5px; }
+  .lienzo-vacio { padding: 60px 20px; text-align: center; color: var(--muted); font-size: 13.5px; }
   pre.salida { background: #1d1f23; color: #e6e8eb; padding: 14px; border-radius: 12px; font-size: 11.5px;
                max-height: 320px; overflow: auto; margin-top: 16px; white-space: pre-wrap; word-break: break-all; }
   details.avanzado { margin-top: 10px; }
@@ -44,8 +47,8 @@
   ol.pasos code { background: #f1f3f5; padding: 1.5px 6px; border-radius: 5px; font-size: 13px; }
   .coberturas { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
   .hora-chip { width: 26px; height: 22px; border-radius: 5px; font-size: 10.5px; display: flex; align-items: center; justify-content: center;
-               background: #eceef1; color: #9aa3af; }
-  .hora-chip.cubierta { background: #257de0; color: #fff; font-weight: 700; }
+               background: var(--line); color: var(--muted); }
+  .hora-chip.cubierta { background: var(--series-blue); color: #fff; font-weight: 700; }
   .hora-chip.nueva { background: #0a7a3d; color: #fff; font-weight: 700; }
 </style>
 </head>
@@ -54,7 +57,10 @@
 <div class="wrap">
 
   <div class="card">
-    <a class="brand" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Pulso Vial</span></span></a>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+      <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Pulso Vial</span></span></a>
+      <button type="button" class="icnbtn" id="bTema" title="Cambiar colores" aria-label="Cambiar colores"></button>
+    </div>
     <h1 style="margin-top:4px">Registrar una medición (un vuelo)</h1>
     <p class="headline-sub">
       Arma el bloque JSON de un vuelo nuevo sobre un punto que ya existe — tipeando los números
@@ -410,7 +416,7 @@
     fila.innerHTML = `
       <div class="campo"><label>Nombre</label><input class="cat-nombre" value="${datos && datos.nombre || ""}"></div>
       <div class="campo"><label>En la muestra</label><input class="cat-muestra" type="number" value="${datos && datos.muestra || 0}"></div>
-      <div class="campo"><label>Est./hora</label><input class="cat-est-hora" type="number" readonly style="background:#f6f7f9;color:#8b94a0"></div>
+      <div class="campo"><label>Est./hora</label><input class="cat-est-hora" type="number" readonly style="background:var(--bg);color:var(--muted)"></div>
       <div class="campo"><label>TPD (tu cálculo)</label><input class="cat-tpd" type="number" value="${datos && datos.tpd || 0}"></div>
       <div class="campo"><label>Velocidad km/h</label><input class="cat-vel" type="number" value="${datos && datos.velocidad_kmh || 0}"></div>
       <button type="button" class="quitar" title="Quitar">×</button>

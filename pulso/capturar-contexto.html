@@ -1,29 +1,32 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-app="guayaba">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="https://planoexactocr.com/assets/img/favicon-pulso.svg">
   <title>PULSO VIAL · Capturar contexto de un punto · PlanoExactoCR</title>
+<meta name="theme-color" content="#F1EEE7">
 <script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
 <link rel="stylesheet" href="estilos.css">
+<script src="tema.js"></script>
 <style>
   .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 18px 0 20px; }
-  .campo label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6b7280; margin-bottom: 6px; }
+  .campo label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
   .campo input { width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; font-size: 15px;
-                 border: 1px solid #d9dde3; border-radius: 10px; background: #fff; color: #1d1d1f; }
-  .campo input:focus { outline: none; border-color: #257de0; box-shadow: 0 0 0 3px rgba(37,125,224,.14); }
-  .campo .pista { font-size: 11.5px; color: #8b94a0; margin-top: 5px; }
+                 border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); }
+  .campo input:focus { outline: none; border-color: var(--series-blue); box-shadow: 0 0 0 3px color-mix(in oklab, var(--series-blue) 14%, transparent); }
+  .campo .pista { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
   .acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .estado { margin-top: 18px; font-size: 14px; }
-  .estado.error { color: #b3261e; }
+  .estado.error { color: color-mix(in oklab, #b3261e 80%, var(--ink)); }
   .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
-  .dato { background: #f6f7f9; border: 1px solid #eceef1; border-radius: 12px; padding: 12px 14px; }
-  .dato .n { font-size: 24px; font-weight: 800; color: #257de0; line-height: 1.1; }
-  .dato .et { font-size: 11.5px; color: #6b7280; margin-top: 3px; }
+  .dato { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .dato .n { font-size: 24px; font-weight: 800; color: var(--series-blue); line-height: 1.1; }
+  .dato .et { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
   .vista { margin-top: 20px; }
-  .vista svg { width: 100%; height: auto; background: #fbfbfc; border: 1px solid #eceef1; border-radius: 14px; }
+  .vista svg { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
   pre.salida { background: #1d1f23; color: #e6e8eb; padding: 14px; border-radius: 12px; font-size: 11.5px;
                max-height: 220px; overflow: auto; margin-top: 16px; white-space: pre-wrap; word-break: break-all; }
   ol.pasos { line-height: 1.75; padding-left: 20px; }
@@ -35,7 +38,10 @@
 <div class="wrap">
 
   <div class="card">
-    <a class="brand" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Pulso Vial</span></span></a>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+      <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Pulso Vial</span></span></a>
+      <button type="button" class="icnbtn" id="bTema" title="Cambiar colores" aria-label="Cambiar colores"></button>
+    </div>
     <h1 style="margin-top:4px">Dar de alta un punto — captura y validación</h1>
     <p class="headline-sub">
       Baja de OpenStreetMap los edificios y calles alrededor de un punto de medición, y valida en el
