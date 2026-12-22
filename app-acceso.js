@@ -214,12 +214,14 @@ function paginaAcceso(cfg, estado) {
   .err{background:#fde8e8;color:#8a1f1f;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:16px}
   .alt{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.5}
   .alt a{color:var(--accent-text);font-weight:600;text-decoration:none}
-  .wm{font-weight:800;font-size:19px;display:block;text-align:center;margin-bottom:22px;color:var(--accent-text);text-decoration:none}
+  /* La marca de familia (familia.css), centrada: es la primera pantalla que ve
+     alguien nuevo, así que acá el logo también manda. */
+  .marca-familia{display:flex;justify-content:center;margin:0 0 26px}
 </style>
 </head>
 <body>
 <div class="caja">
-  <a class="wm" href="https://planoexactocr.com/">${esc(marca)}<i>.</i></a>
+  <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="60" height="47"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="60" height="47"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">${esc(marca)}</span></span></a>
   ${cuerpo}
 </div>
 </body>

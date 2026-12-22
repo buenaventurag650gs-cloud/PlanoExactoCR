@@ -71,17 +71,33 @@ h3 { font: 700 18px/1.2 var(--f-display); margin: 0; }
 .wm .ligero { font-weight: 300; }
 @media (max-width: 520px) { .wm { font-size: 16px; } }
 
-/* Marca de familia: logo de PlanoExacto arriba, nombre de la app debajo (apps satélite). */
-.marca-familia { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px; text-decoration: none; line-height: 1; }
-.marca-familia img { display: block; height: 15px; width: auto; }
-.marca-familia img.lg-oscuro { display: none; }
+/* ---------- Marca de familia ----------
+   El mismo bloque en las siete apps, para que se note que son una sola familia:
+   el logo de PlanoExacto (grande, idéntico en todas), al lado el nombre
+   PlanoExactoCR y debajo el nombre de la app, en el acento de esa app.
+   Siempre enlaza a planoexactocr.com. */
+.marca-familia { display: inline-flex; align-items: center; gap: 12px; flex: 0 0 auto; text-decoration: none; color: var(--ink); transition: opacity .15s; }
+.marca-familia:hover { opacity: .72; }
+.marca-familia > img { display: block; width: 60px; height: auto; flex: none; }
+.marca-familia > img.lg-oscuro { display: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .marca-familia img.lg-claro { display: none; }
-  :root:not([data-theme="light"]) .marca-familia img.lg-oscuro { display: block; }
+  :root:not([data-theme="light"]) .marca-familia > img.lg-claro { display: none; }
+  :root:not([data-theme="light"]) .marca-familia > img.lg-oscuro { display: block; }
 }
-:root[data-theme="dark"] .marca-familia img.lg-claro { display: none; }
-:root[data-theme="dark"] .marca-familia img.lg-oscuro { display: block; }
-@media (max-width: 520px) { .marca-familia img { height: 13px; } }
+:root[data-theme="dark"] .marca-familia > img.lg-claro { display: none; }
+:root[data-theme="dark"] .marca-familia > img.lg-oscuro { display: block; }
+.mf-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mf-wm { margin: 0; font: 300 22px/1 "Jost", var(--f-body); letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; color: var(--ink); }
+.mf-wm b { font-weight: 700; }
+.mf-wm i { font-style: normal; color: var(--accent); }
+.mf-app { font: 700 13px/1 "Jost", var(--f-body); letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; color: var(--accent); }
+@media (max-width: 640px) {
+  .marca-familia { gap: 9px; }
+  .marca-familia > img { width: 44px; }
+  .mf-txt { gap: 4px; }
+  .mf-wm { font-size: 17px; }
+  .mf-app { font-size: 10.5px; letter-spacing: .16em; }
+}
 
 /* ---------- Componentes ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 600 14.5px/1 var(--f-body); text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s; }

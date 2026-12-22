@@ -145,7 +145,8 @@ dl.kv small.sub { display: block; color: var(--muted); font-size: 11.5px; }
 .wm { margin: 0; font: 300 19px/1 "Jost", var(--f-body); letter-spacing: .1em; color: var(--brand); white-space: nowrap; }
 .wm .w2 { font-weight: 700; }
 .wm .w3 { color: var(--brand-green); }
-.tagl { font: 500 9.5px/1 "Jost", var(--f-body); letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+/* Segunda línea de la marca: el nombre de la app, como en el resto de la familia. */
+.tagl { font: 700 13px/1 "Jost", var(--f-body); letter-spacing: .22em; text-transform: uppercase; color: var(--brand-green); }
 .mark { display: inline-grid; place-items: center; border-radius: 9px; background: var(--mark-bg); padding: 2px 3px; flex: none; }
 .mark img { display: block; width: 52px; height: auto; }
 .dlgmark { width: 52px; height: auto; border-radius: 8px; background: var(--mark-bg); padding: 2px; }
@@ -393,17 +394,18 @@ dl.kv dd { font-size: 14px; line-height: 1.4; }
 .sw.mk { width: 4px; height: 13px; background: var(--ink); }
 .sw.zh { width: 9px; height: 9px; transform: rotate(45deg); background: #C9A227; }
 
-/* Marca */
-.mark img { width: 66px; }
-.wm { font-size: 23px; letter-spacing: .09em; }
-.tagl { font-size: 11px; margin-top: 3px; }
+/* Marca — mismas medidas que .marca-familia en familia.css, para que las siete apps
+   muestren el logo igual de grande y con la misma proporción. */
+.mark img { width: 60px; }
+.wm { font-size: 22px; letter-spacing: .09em; }
+.tagl { margin-top: 5px; }
 header.top { position: relative; padding-top: 12px; }
 header.top::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #073B32 0 60%, #159B75 60%); }
 .brand { padding-right: 16px; margin-right: 2px; border-right: 1px solid var(--line); }
 .attrb { text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; color: var(--ink); font: 300 11px/1 "Jost", var(--f-body); letter-spacing: .06em; }
 .attrb b { font-weight: 700; }
 .attrb img { width: 18px; height: auto; }
-@media (max-width: 900px) { .brand { border-right: 0; padding-right: 0; } .mark img { width: 54px; } .wm { font-size: 20px; } }
+@media (max-width: 900px) { .brand { border-right: 0; padding-right: 0; } .mark img { width: 44px; } .wm { font-size: 17px; } .tagl { font-size: 10.5px; letter-spacing: .16em; } }
 
 .iphn { white-space: nowrap; }
 .pecrb .iphn.lt { color: #2B2A1E; }
