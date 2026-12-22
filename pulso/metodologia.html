@@ -10,21 +10,22 @@
 <style>
   .paso { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #eceef1; }
   .paso:last-child { border-bottom: none; }
-  .paso .num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--series-blue); color: #fff;
+  .paso .num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff;
                font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
   .paso .cont h3 { margin: 2px 0 6px; font-size: 16.5px; }
   .paso .cont p { margin: 0 0 8px; color: var(--text-secondary); font-size: 14.5px; line-height: 1.6; }
   .paso .cont .herramienta { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-                             background: #eef4fd; color: var(--series-blue); margin-bottom: 8px; }
+                             background: var(--accent-soft); color: var(--accent); margin-bottom: 8px; }
   .paso .cont ul { margin: 6px 0 0; padding-left: 18px; color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
   .nota-destacada { background: #f6f9ff; border: 1px solid #dbe6fb; border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; }
   .dos-flujos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 14px; margin: 12px 0; }
   .flujo-card { border: 1px solid #eceef1; border-radius: 12px; padding: 14px; }
-  .flujo-card h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--series-blue); }
+  .flujo-card h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--accent); }
   .flujo-card p { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
 </style>
 </head>
 <body>
+<div class="franja"></div>
 
 <div class="toolbar">
   <a class="back" href="index.html">← Todos los puntos</a>

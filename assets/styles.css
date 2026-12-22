@@ -400,7 +400,10 @@ dl.kv dd { font-size: 14px; line-height: 1.4; }
 .wm { font-size: 22px; letter-spacing: .09em; }
 .tagl { margin-top: 5px; }
 header.top { position: relative; padding-top: 12px; }
-header.top::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #073B32 0 60%, #159B75 60%); }
+/* Franja de familia: igual que .franja en familia.css (4 px, 60 % tinta y 40 % acento).
+   Antes iba a 3 px y con los colores escritos a mano, así que en modo oscuro se quedaba
+   con los claros; ahora usa las variables y cambia con el tema, como en las demás apps. */
+header.top::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--brand) 0 60%, var(--brand-green) 60%); }
 .brand { padding-right: 16px; margin-right: 2px; border-right: 1px solid var(--line); }
 .attrb { text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; color: var(--ink); font: 300 11px/1 "Jost", var(--f-body); letter-spacing: .06em; }
 .attrb b { font-weight: 700; }
