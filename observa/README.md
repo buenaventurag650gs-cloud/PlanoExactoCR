@@ -1,63 +1,79 @@
 # OBSERVA (by PlanoExacto)
 
-Observatorio de **actividad y costo real de construcción por cantón**. Worker aparte
-del público (`planoexactocr`), del municipal (`muni`) y de PULSO VIAL (`pulso`): mismo
-repositorio, mismo dominio `planoexactocr.com`. Plan completo en el Claude Doc
-"OBSERVA.planoexactocr.com — Estructura de desarrollo".
+Observatorio de **actividad y costo real de construcción**, por cantón y por distrito.
+Worker aparte del público (`planoexactocr`), del municipal (`muni`) y de PULSO VIAL
+(`pulso`): mismo repositorio, mismo dominio `planoexactocr.com`.
 
-No usa precios de remate ni de venta como insumo de ningún indicador. Responde dos
-preguntas, nunca cuánto vale una propiedad: qué tanto se está construyendo de verdad, y
-cuánto cuesta ese metro cuadrado. La pregunta de qué se puede construir ahí la resuelve
-el atlas (Calibrador-PR + catastro) — OBSERVA no la repite.
+No usa precios de remate ni de venta como insumo de ningún indicador. Responde qué
+tanto se está construyendo de verdad, cuánto cuesta ese metro cuadrado, y cómo se
+compone esa construcción — nunca cuánto vale una propiedad. La pregunta de qué se
+puede construir ahí la resuelve el atlas (Calibrador-PR + catastro) — OBSERVA no la
+repite.
 
 ## Estructura
 
-- `index.html` + `app.js` + `estilos.css` — el mapa: coroplético de los 84 cantones,
-  con un selector entre los dos indicadores. La capa base (`data/cantones.geojson`) se
-  reutiliza en vivo desde `planoexactocr.com` — no se duplica.
+- `index.html` + `app.js` + `estilos.css` — el mapa: coroplético de cantón o distrito
+  (selector de nivel), con selector de indicador agrupado por fuente, ficha de detalle
+  al hacer clic en una zona (historial completo + comparador de 2 zonas + loop de
+  reproducción por periodo), y "sin dato" siempre en blanco, nunca en cero. La capa
+  base (`data/cantones.geojson` / `data/distritos.geojson`, geometría oficial del IGN
+  1:5.000) se reutiliza en vivo desde `planoexactocr.com` — no se duplica.
 - `metodologia.html` — página pública: qué mide cada indicador, de qué fuente sale y
   qué quiere decir la cobertura. Enlazada desde el mapa.
-- `datos/indicador_zona.json` — el resultado ya calculado, lo que lee `app.js`.
-  Esquema: `codigo_zona, canton, periodo, indicador, valor, cobertura, fuente,
-  fecha_captura, estado`. `codigo_zona` es el mismo código de tres dígitos que usa
-  `data/cantones.geojson` (campo `c`). `estado: "pendiente"` con `valor: null` para
-  todo lo que aún no tiene dato real — nunca un cero inventado.
-- `datos/fuentes/` — los dos CSV transcritos a mano de los PDF del CFIA y del INEC (ver
-  `datos/fuentes/LEEME.md`). No se suben ejemplos con números inventados.
-- `scripts/build_indicador_zona.py` (en la raíz del repo) — lee esos dos CSV, calcula
-  los tres indicadores y regenera `datos/indicador_zona.json`. Se corre a mano cada vez
-  que hay una fuente nueva; no hay cron todavía.
+- `datos/indicador_zona.json` (84 cantones) y `datos/indicador_distrito.json` (494
+  distritos) — el resultado ya calculado, en formato compacto (ver el propio JSON,
+  campo `formato`). `estado: "pendiente"` para todo lo que aún no tiene dato real —
+  nunca un cero inventado.
+- `datos/fuentes/` — los CSV de entrada, uno por fuente (ver `datos/fuentes/LEEME.md`
+  para el detalle de cada uno). No se suben ejemplos con números inventados.
+- `scripts/build_indicador_zona.py` (en la raíz del repo) — lee esos CSV y regenera los
+  dos JSON de arriba. Se corre solo cada vez que hay una fuente nueva: ver
+  "Automatización" abajo.
+- Acceso con cuenta propia (correo + enlace mágico, aprobada a mano), misma base D1
+  `planoexactocr-usuarios` que `planoexactocr.com` — ver `worker.js` y
+  `../app-acceso.js`.
 
-## Estado de los tres indicadores (2026-12-07)
+## Indicadores (25, cantón y distrito salvo donde se diga lo contrario)
 
-- **Intención de construcción** — calculado, 84 cantones, 2025. Solo CFIA
-  (`cfia_m2_cantonal.csv`, transcrito a mano del PDF oficial). Indicador preliminar: real,
-  pero sin cruzar todavía con obras aprobadas del INEC.
-- **Fuga constructiva** y **Costo de construcción** — pendientes en los 84 cantones. Ambos
-  necesitan el corte cantonal de área/valor del INEC, que hoy solo se publica por
-  provincia. Ya se redactó la solicitud directa (`datos/fuentes/solicitud-inec.md`); falta
-  que el usuario la envíe. En cuanto llegue la respuesta, transcribir a
-  `datos/fuentes/inec_obras_cantonal.csv` y volver a correr
-  `scripts/build_indicador_zona.py` — ningún otro archivo necesita cambiar.
+| Fuente (grupo del selector) | Indicadores |
+|---|---|
+| **CFIA** | Intención de construcción, peso de la vivienda, vivienda de interés social, obra nueva, densificación, apartamento vs. casa, y composición por tipo de obra (comercial, industrial, institucional, otros usos). Serie 2014-2026 (parcial). |
+| **MIVAH / INEC** | Fuga constructiva y costo de construcción (cruce CFIA × Compendio del MIVAH). Solo cantón, solo años con Compendio (2016-2018, 2023-2024). |
+| **Hacienda (ONT)** | Valor de terreno de mercado. Solo cantón, 2007-2009 y 2015-2022 (discontinuo). |
+| **CCSS** | Población adscrita a EBAIS (proyección 2019-2050). |
+| **INEC (nacional)** | Índice de precios de edificios e índice de precios de vivienda de interés social (boletín mensual IPCONS). Dato nacional único — el mapa se pinta de un solo color, pero el historial de cualquier zona muestra la serie. Hoy con un solo mes cargado (nov-2026); ver `scripts/construir_ipcons.py` para sumar meses. |
+| **MIVAH (Censo 2011)** | Déficit habitacional (total, peso, cuantitativo, cualitativo y sus tres componentes) y totales de viviendas/hogares. Foto única del Censo 2011 — no hay otro censo con este desglose distrital. |
 
-## Qué falta (siguientes fases)
+## Automatización
 
-- Enviar `datos/fuentes/solicitud-inec.md` al INEC y, cuando responda, transcribir
-  `datos/fuentes/inec_obras_cantonal.csv` y volver a correr `scripts/build_indicador_zona.py`.
-- Ficha por cantón (clic → detalle con ambos indicadores y su serie, no solo el mapa).
-- Vista Finca (EstadoFinca) y Vista Serie — ver el documento de arquitectura.
-- Mover la ingesta de un script manual a Workers con cron, con `fuente` + `fecha_captura`
-  + `url_origen` por fila (nivel 0 compartido, Cloudflare D1) — hoy cada app guarda su
-  propio JSON; unificarlo es la base para que una app futura no vuelva a cargar los
-  mismos datos.
+- `.github/workflows/actualizar_observa.yml` — corre el día 3 de cada mes: trae el
+  Excel más reciente del CFIA (`scripts/actualizar_cfia_apc.py`), reconstruye los dos
+  JSON de indicadores, y **valida antes de publicar**
+  (`scripts/validar_indicador_zona.py`: ninguna zona por debajo de lo esperado, ningún
+  indicador que caiga a 0 filas respecto a la corrida anterior). Solo hace commit y
+  push si algo cambió y pasó la validación — igual que `actualizar.yml` de Remates,
+  pero mensual.
+- Las demás fuentes (MIVAH Censo 2011, ONT, CCSS, INEC IPCONS) son archivos que no
+  cambian con esa frecuencia (una foto única, o un boletín que hay que traer a mano) —
+  no están en el cron; se arman a mano con su script correspondiente y se vuelve a
+  correr `build_indicador_zona.py`.
+
+## Qué falta
+
+- Sumar más meses al IPCONS (hoy solo nov-2026; la base vigente empieza en feb-2025).
+- Geometría en dos resoluciones: `data/distritos.geojson` pesa 4.2 MB desde el cambio
+  al IGN 1:5.000 — conviene una versión liviana para la vista de país completo y cargar
+  la fina solo al hacer zoom.
+- Vista Finca (EstadoFinca) y Vista Serie — ver el documento de arquitectura en el
+  Claude Doc "OBSERVA.planoexactocr.com — Estructura de desarrollo".
+- Mover la ingesta de script manual a una base compartida (Cloudflare D1) con `fuente`
+  + `fecha_captura` + `url_origen` por fila — hoy cada app guarda su propio JSON.
 
 ## Publicación en Cloudflare
 
 - `wrangler.toml`: Worker `planoexacto-observa`, ruta `observa.planoexactocr.com`,
-  publica esta carpeta como archivos estáticos (lo listado en `.assetsignore` no se
-  publica). Sin `main` ni bindings: es un Worker 100% de archivos estáticos, igual que
-  `pulso/wrangler.toml`.
-- Falta conectar, en el dashboard de Cloudflare, un proyecto de **Workers Builds** con
-  **directorio raíz `observa/`** apuntando a este repositorio (rama `main`) — el mismo
-  paso manual que ya se hizo para `pulso` y para `planoexacto-muni`. Sin ese paso, el
-  código queda en GitHub pero no se publica solo.
+  publica esta carpeta como archivos estáticos (`[assets]`, `run_worker_first = true`)
+  pero el Worker SÍ tiene código (`worker.js`): el acceso por cuenta y el puente al D1
+  compartido, igual que `planoexactocr.com`.
+- Conectado a **Workers Builds** (directorio raíz `observa/`, rama `main`): cada push a
+  `main` publica solo.
