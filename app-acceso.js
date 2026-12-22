@@ -18,6 +18,18 @@ export const CORREO_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const DURACION_ENLACE = 20 * 60 * 1000;        // el enlace del correo vale 20 minutos
 const DURACION_SESION = 60 * 60 * 24 * 30;     // la sesión dura 30 días
 const MAX_ENLACES = 4;                          // por correo cada 15 minutos
+const MAX_NUEVAS_POR_HORA = 20;                 // cuentas nuevas por app cada hora
+
+// El límite de arriba es por correo, así que un robot que va cambiando de dirección
+// desechable lo esquiva: no entra a ningún lado (la cuenta nace inactiva), pero
+// dispara un correo por cada intento y gasta la cuota de envío. MAX_NUEVAS_POR_HORA
+// le pone techo a eso. Solo frena cuentas NUEVAS: quien ya tiene cuenta siempre
+// puede pedir su enlace para entrar, aunque haya una avalancha.
+
+// Nombres que son publicidad, no nombres. Se descartan en vez de rechazar el
+// registro, para no dejar fuera a alguien por tener un nombre raro: queda el correo,
+// que es lo que importa, y el aviso al admin no lleva enlaces de nadie más.
+const NOMBRE_BASURA = /https?:\/\/|www\.|@|[<>{}[\]|\\]|\.(com|net|org|io|cc|ru|xyz|top|click|shop|live)\b/i;
 
 function leerCookie(request, n) {
   const c = request.headers.get("cookie") || "";
@@ -132,6 +144,7 @@ async function avisarAdmin(env, etiqueta, correo, nombre) {
 export async function pedirEnlace(env, app, { correo, nombre }, base, etiqueta) {
   correo = String(correo || "").trim().toLowerCase().slice(0, 120);
   nombre = String(nombre || "").trim().slice(0, 80);
+  if (NOMBRE_BASURA.test(nombre)) nombre = "";
   if (!CORREO_OK.test(correo)) return { error: "Revisa el correo: parece incompleto." };
   if (!env.RESEND_API_KEY) return { error: "El ingreso por correo todavía no está disponible. Escribinos a hola@planoexactocr.com." };
 
@@ -145,6 +158,13 @@ export async function pedirEnlace(env, app, { correo, nombre }, base, etiqueta) 
   let us = await env.DB.prepare(`SELECT id, nombre, activo FROM ${tabla(app)} WHERE correo = ?`).bind(correo).first();
   let nueva = false;
   if (!us) {
+    // Techo de cuentas nuevas por hora: frena una avalancha de registros con correos
+    // desechables sin estorbarle a quien ya tiene cuenta (ese caso no pasa por acá).
+    const haceUnaHora = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const recientes = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${tabla(app)} WHERE creado > ?`).bind(haceUnaHora).first();
+    if (recientes && recientes.n >= MAX_NUEVAS_POR_HORA) {
+      return { error: "Estamos recibiendo muchas solicitudes nuevas. Probá de nuevo en un rato." };
+    }
     await env.DB.prepare(`INSERT INTO ${tabla(app)} (correo, nombre, hash, sal, creado, ultimo) VALUES (?,?,'','',?,?)`)
       .bind(correo, nombre, ahora, ahora).run();
     us = await env.DB.prepare(`SELECT id, nombre, activo FROM ${tabla(app)} WHERE correo = ?`).bind(correo).first();
