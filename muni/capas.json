@@ -13,6 +13,8 @@
         },
         {
           "nombre": "Límites distritales",
+          "id": "limites-distritales",
+          "fuente_id": "limites-distritales",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_5_CO/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=limitedistrital_5k&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:5mil — División Territorial Administrativa (SNIT)",
           "estado": "disponible",
@@ -29,6 +31,8 @@
         },
         {
           "nombre": "Unidades Geoestadísticas Mínimas (UGM) 2025",
+          "id": "unidades-geoestadisticas-minimas-ugm-2025",
+          "fuente_id": "unidades-geoestadisticas-minimas-ugm-2025",
           "archivo": "https://gestorgeo.inec.go.cr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=geonode:unidad_geoestadistica_minima_2025",
           "fuente": "INEC — Marco Geoestadístico Nacional 2025 (geoportal)",
           "estado": "disponible",
@@ -55,6 +59,8 @@
         },
         {
           "nombre": "Uso urbano 1:5mil",
+          "id": "uso-urbano-1-5mil",
+          "fuente_id": "uso-urbano-1-5mil",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=urbano_5000&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
@@ -63,6 +69,8 @@
         },
         {
           "nombre": "Cultivos 1:5mil",
+          "id": "cultivos-1-5mil",
+          "fuente_id": "cultivos-1-5mil",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=cultivos2017_5k&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
@@ -71,6 +79,8 @@
         },
         {
           "nombre": "Grado de urbanización por UGM (DEGURBA)",
+          "id": "grado-de-urbanizacion-por-ugm-degurba",
+          "fuente_id": "grado-de-urbanizacion-por-ugm-degurba",
           "archivo": "https://gestorgeo.inec.go.cr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=geonode:ugm_degurb_web_2m",
           "fuente": "INEC — geoportal estadístico (GeoServer)",
           "estado": "disponible",
@@ -79,6 +89,8 @@
         },
         {
           "nombre": "Densidad de viviendas — cuadrícula 500 m",
+          "id": "densidad-de-viviendas-cuadricula-500-m",
+          "fuente_id": "densidad-de-viviendas-cuadricula-500-m",
           "archivo": "https://gestorgeo.inec.go.cr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=geonode:viviendas_grid_500m",
           "fuente": "INEC — geoportal estadístico (GeoServer)",
           "estado": "disponible",
@@ -87,6 +99,8 @@
         },
         {
           "nombre": "Densidad de viviendas — cuadrícula 1 km",
+          "id": "densidad-de-viviendas-cuadricula-1-km",
+          "fuente_id": "densidad-de-viviendas-cuadricula-1-km",
           "archivo": "https://gestorgeo.inec.go.cr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=geonode:viviendas_grid_1km",
           "fuente": "INEC — geoportal estadístico (GeoServer)",
           "estado": "disponible",
@@ -95,6 +109,8 @@
         },
         {
           "nombre": "Estimaciones 2022 por distrito (con geometría)",
+          "id": "estimaciones-2022-por-distrito-con-geometria",
+          "fuente_id": "estimaciones-2022-por-distrito-con-geometria",
           "archivo": "https://gestorgeo.inec.go.cr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=geonode:UGED_ESTIMACIONES_2022",
           "fuente": "INEC — geoportal estadístico (GeoServer)",
           "estado": "disponible",
@@ -122,6 +138,8 @@
         },
         {
           "nombre": "Cobertura forestal 2023",
+          "id": "cobertura-forestal-2023",
+          "fuente_id": "cobertura-forestal-2023",
           "archivo": "https://geos1pne.sirefor.go.cr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=PNE:cobertura_forestal_2023&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "SINAC (SNIT, capa oficial, uso libre)",
           "estado": "disponible",
@@ -182,6 +200,8 @@
         },
         {
           "nombre": "Fincas bajo Pago por Servicios Ambientales",
+          "id": "fincas-bajo-pago-por-servicios-ambientales",
+          "fuente_id": "fincas-bajo-pago-por-servicios-ambientales",
           "archivo": "https://geodatos.sinia.go.cr/geoserver/FONAFIFO/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=FONAFIFO:psa2023&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "FONAFIFO (SINIA, capa oficial)",
           "estado": "disponible",
@@ -190,6 +210,8 @@
         },
         {
           "nombre": "Cobertura MAF2020",
+          "id": "cobertura-maf2020",
+          "fuente_id": "cobertura-maf2020",
           "archivo": null,
           "fuente": "MINAE / SINIA (Mapa Agropecuario y Forestal 2020)",
           "estado": "pendiente",
@@ -203,6 +225,8 @@
       "capas": [
         {
           "nombre": "Capacidad de uso de la tierra",
+          "id": "capacidad-de-uso-de-la-tierra",
+          "fuente_id": "capacidad-de-uso-de-la-tierra",
           "archivo": "https://geoserver.mag.go.cr/geoserver/inta/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=inta:INTA-MAG_capUso_50&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "INTA (MAG)",
           "estado": "disponible",
@@ -327,6 +351,8 @@
         },
         {
           "nombre": "Inundaciones LiDAR (ZMT)",
+          "id": "inundaciones-lidar-zmt",
+          "fuente_id": "inundaciones-lidar-zmt",
           "archivo": "http://mapas.cne.go.cr/servicios/cne/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=Inundaciones_lidar&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "CNE (SNIT)",
           "estado": "disponible",
@@ -335,6 +361,8 @@
         },
         {
           "nombre": "Curvas de nivel 10m",
+          "id": "curvas-de-nivel-10m",
+          "fuente_id": "curvas-de-nivel-10m",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=curvas_5000&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
@@ -344,6 +372,8 @@
         },
         {
           "nombre": "Geología",
+          "id": "geologia",
+          "fuente_id": "geologia",
           "archivo": "https://services9.arcgis.com/RrvMEynxDB8hycVO/arcgis/rest/services/Mapa_Geol%C3%B3gico_de_Costa_Rica_WFL1/FeatureServer/0",
           "fuente": "Tournon & Alvarado (1997), digitalizado ESRI Hub (belkis.ramirez)",
           "estado": "disponible",
@@ -352,6 +382,8 @@
         },
         {
           "nombre": "Zona de restricción absoluta (SENARA)",
+          "id": "zona-de-restriccion-absoluta-senara",
+          "fuente_id": "zona-de-restriccion-absoluta-senara",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:SENARA_ZONA_DE_RESTRICCION_ABSOLUTA",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
@@ -360,6 +392,8 @@
         },
         {
           "nombre": "Zona de restricción con estudio (SENARA)",
+          "id": "zona-de-restriccion-con-estudio-senara",
+          "fuente_id": "zona-de-restriccion-con-estudio-senara",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:SENARA_ZONA_RESTRICCION_CON_ESTUDIO",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
@@ -368,6 +402,8 @@
         },
         {
           "nombre": "Geología general (Dirección de Agua)",
+          "id": "geologia-general-direccion-de-agua",
+          "fuente_id": "geologia-general-direccion-de-agua",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:DA_GEOLOGIA_GENERAL",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "parcial",
@@ -392,6 +428,8 @@
         },
         {
           "nombre": "Amenaza por eventos secos (IMN)",
+          "id": "amenaza-por-eventos-secos-imn",
+          "fuente_id": "amenaza-por-eventos-secos-imn",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:IMN_AMENAZA_EVENTOS_SECOS",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
@@ -413,6 +451,8 @@
       "capas": [
         {
           "nombre": "Red hídrica",
+          "id": "red-hidrica",
+          "fuente_id": "red-hidrica",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=hidrografia_5000&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
@@ -421,6 +461,8 @@
         },
         {
           "nombre": "Red hídrica (nombres)",
+          "id": "red-hidrica-nombres",
+          "fuente_id": "red-hidrica-nombres",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_200/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=reddrenaje_200k&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:200mil — red de drenaje (SNIT)",
           "estado": "disponible",
@@ -430,6 +472,8 @@
         },
         {
           "nombre": "Edificaciones",
+          "id": "edificaciones",
+          "fuente_id": "edificaciones",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=edificaciones2017_5k&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:5mil 2017 (SNIT)",
           "estado": "disponible",
@@ -478,6 +522,8 @@
         },
         {
           "nombre": "Sistemas de agua potable: AyA y ASADAS (ARESEP)",
+          "id": "sistemas-de-agua-potable-aya-y-asadas-aresep",
+          "fuente_id": "sistemas-de-agua-potable-aya-y-asadas-aresep",
           "archivo": "https://mapas.aresep.go.cr/server/rest/services/Base_de_datos_Geogr%C3%A1fica_ARESEP_MIL1/MapServer/12",
           "fuente": "ARESEP — Negocio de Agua Potable e Hidrantes, geoservicio ArcGIS (capa \"PR05 AYA ASADAS\")",
           "estado": "disponible",
@@ -493,6 +539,8 @@
         },
         {
           "nombre": "Red vial cantonal",
+          "id": "red-vial-cantonal",
+          "fuente_id": "red-vial-cantonal",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=vias_5000&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
@@ -537,6 +585,8 @@
         },
         {
           "nombre": "Organismos comunitarios de agua (OCAS)",
+          "id": "organismos-comunitarios-de-agua-ocas",
+          "fuente_id": "organismos-comunitarios-de-agua-ocas",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:OCAS_ORGANISMO_COMUNITARIO_DE_AGUA",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
@@ -545,6 +595,8 @@
         },
         {
           "nombre": "Centros de salud (INEC)",
+          "id": "centros-de-salud-inec",
+          "fuente_id": "centros-de-salud-inec",
           "archivo": "https://gestorgeo.inec.go.cr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=geonode:centros_de_salud_956d3d2ca53b726cb33cc231720afa39",
           "fuente": "INEC — geoportal estadístico (GeoServer)",
           "estado": "disponible",
@@ -553,6 +605,8 @@
         },
         {
           "nombre": "Hidrantes",
+          "id": "hidrantes",
+          "fuente_id": "hidrantes",
           "archivo": "https://mapas.aresep.go.cr/server/rest/services/I_Agua_Externo/Estudio_Hidrantes_180_m/MapServer/5",
           "fuente": "ARESEP / AyA / ESPH / Bomberos — geoservicio ArcGIS (Estudio de cobertura de hidrantes a 180 m)",
           "estado": "disponible",
@@ -566,6 +620,8 @@
       "capas": [
         {
           "nombre": "Siniestralidad vial 2021–2025",
+          "id": "siniestralidad-vial-2021-2025",
+          "fuente_id": "siniestralidad-vial-2021-2025",
           "archivo": "https://mapas.csv.go.cr/Geoservicios/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=cosevi:cosevi_historico_2021_2025&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "COSEVI (CSV) — GeoServer",
           "estado": "disponible",
@@ -574,6 +630,8 @@
         },
         {
           "nombre": "Estaciones de conteo vehicular (TPD)",
+          "id": "estaciones-de-conteo-vehicular-tpd",
+          "fuente_id": "estaciones-de-conteo-vehicular-tpd",
           "archivo": "https://dservices8.arcgis.com/ZqXGDrsqPTc7VmWp/arcgis/rest/services/Mapa/FeatureServer/0",
           "fuente": "MOPT — ArcGIS FeatureServer",
           "estado": "disponible",
@@ -582,6 +640,8 @@
         },
         {
           "nombre": "Red vial nacional (MOPT)",
+          "id": "red-vial-nacional-mopt",
+          "fuente_id": "red-vial-cantonal",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=vias_5000&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:5mil (SNIT) — clasificación nacional",
           "estado": "disponible",
@@ -598,6 +658,8 @@
         },
         {
           "nombre": "Puentes",
+          "id": "puentes",
+          "fuente_id": "red-vial-cantonal",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=vias_5000&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
@@ -611,6 +673,8 @@
         },
         {
           "nombre": "Vía férrea",
+          "id": "via-ferrea",
+          "fuente_id": "red-vial-cantonal",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=vias_5000&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:5mil (SNIT)",
           "estado": "disponible",
@@ -623,6 +687,8 @@
         },
         {
           "nombre": "Aeropuertos",
+          "id": "aeropuertos",
+          "fuente_id": "aeropuertos",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_200/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=aeropuertointernacional_200k&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:200mil (SNIT)",
           "estado": "disponible",
@@ -631,6 +697,8 @@
         },
         {
           "nombre": "Aeródromos",
+          "id": "aerodromos",
+          "fuente_id": "aerodromos",
           "archivo": "https://geos.snitcr.go.cr/be/IGN_200/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=aerodromos_200k&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "IGN 1:200mil (SNIT)",
           "estado": "disponible",
@@ -646,6 +714,8 @@
         },
         {
           "nombre": "Inventario de puentes (Red Vial Nacional)",
+          "id": "inventario-de-puentes-red-vial-nacional",
+          "fuente_id": "inventario-de-puentes-red-vial-nacional",
           "archivo": "https://gis.lanamme.ucr.ac.cr/server/rest/services/Servicios_WMS/LanammeUCR_PUENTES_RVN_1/FeatureServer/0",
           "fuente": "LANAMME UCR — ArcGIS FeatureServer público",
           "estado": "disponible",
@@ -654,6 +724,8 @@
         },
         {
           "nombre": "Superficies limitadoras de obstáculos (aviación)",
+          "id": "superficies-limitadoras-de-obstaculos-aviacion",
+          "fuente_id": "superficies-limitadoras-de-obstaculos-aviacion",
           "archivo": "https://dservices7.arcgis.com/b5sBca6uZSGrXbnq/arcgis/rest/services/SLO_CR/FeatureServer/0",
           "fuente": "DGAC — ArcGIS FeatureServer",
           "estado": "disponible",
@@ -662,6 +734,8 @@
         },
         {
           "nombre": "Rutas de autobús",
+          "id": "rutas-de-autobus",
+          "fuente_id": "rutas-de-autobus",
           "archivo": "https://mapas.aresep.go.cr/server/rest/services/I_Transporte_Externo/Sector_transporte/FeatureServer/0",
           "fuente": "ARESEP — ArcGIS FeatureServer",
           "estado": "disponible",
@@ -670,6 +744,8 @@
         },
         {
           "nombre": "Recorrido del tren",
+          "id": "recorrido-del-tren",
+          "fuente_id": "recorrido-del-tren",
           "archivo": "https://mapas.aresep.go.cr/server/rest/services/I_Transporte_Externo/Sector_transporte/FeatureServer/1",
           "fuente": "ARESEP — ArcGIS FeatureServer",
           "estado": "disponible",
@@ -703,6 +779,8 @@
       "capas": [
         {
           "nombre": "Pozos de monitoreo de aguas subterráneas",
+          "id": "pozos-de-monitoreo-de-aguas-subterraneas",
+          "fuente_id": "pozos-de-monitoreo-de-aguas-subterraneas",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:DA_Monitoreo_Aguas_Subterraneas",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
@@ -711,6 +789,8 @@
         },
         {
           "nombre": "Concesiones de agua (técnico)",
+          "id": "concesiones-de-agua-tecnico",
+          "fuente_id": "concesiones-de-agua-tecnico",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:Z_CONCESIONES_TECNICO",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
@@ -719,6 +799,8 @@
         },
         {
           "nombre": "Zonas de protección de captaciones",
+          "id": "zonas-de-proteccion-de-captaciones",
+          "fuente_id": "zonas-de-proteccion-de-captaciones",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:ZONAS_DE_PROTECCION",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
@@ -735,6 +817,8 @@
         },
         {
           "nombre": "Acuífero Barva (SENARA)",
+          "id": "acuifero-barva-senara",
+          "fuente_id": "acuifero-barva-senara",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:SENARA_ACUIFERO_BARVA",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
@@ -743,6 +827,8 @@
         },
         {
           "nombre": "Obras en cauce",
+          "id": "obras-en-cauce",
+          "fuente_id": "obras-en-cauce",
           "archivo": "https://visor.da.go.cr/geoserver/Aguas/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=Aguas:DA_OBRAS_EN_CAUCE",
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
@@ -822,6 +908,8 @@
         },
         {
           "nombre": "Centros educativos públicos",
+          "id": "centros-educativos-publicos",
+          "fuente_id": "centros-educativos-publicos",
           "archivo": "https://services1.arcgis.com/aWQmxJWy7lM2Qqmo/arcgis/rest/services/CE_Publicos_CR/FeatureServer/0",
           "fuente": "Ministerio de Educación Pública (MEP) — GeoPortal SIGMEP",
           "estado": "disponible",
@@ -830,6 +918,8 @@
         },
         {
           "nombre": "Facilidades comunales: deporte, cultura y mercados (OSM)",
+          "id": "facilidades-comunales-deporte-cultura-y-mercados-osm",
+          "fuente_id": "facilidades-comunales-deporte-cultura-y-mercados-osm",
           "archivo": "overpass:node[\"leisure\"~\"^(sports_centre|pitch|stadium|track|swimming_pool|fitness_centre)$\"];way[\"leisure\"~\"^(sports_centre|pitch|stadium|track|swimming_pool|fitness_centre)$\"];node[\"amenity\"~\"^(community_centre|social_facility|marketplace|arts_centre|theatre|cinema|townhall)$\"];way[\"amenity\"~\"^(community_centre|social_facility|marketplace|arts_centre|theatre|cinema|townhall)$\"];node[\"tourism\"=\"museum\"];way[\"tourism\"=\"museum\"];",
           "fuente": "OpenStreetMap (Overpass API) — mapeo colaborativo, no es un registro oficial",
           "estado": "disponible",
@@ -885,6 +975,8 @@
       "capas": [
         {
           "nombre": "Valores de suelo (zonas homogéneas ONT)",
+          "id": "valores-de-suelo-zonas-homogeneas-ont",
+          "fuente_id": "valores-de-suelo-zonas-homogeneas-ont",
           "archivo": "https://sig.hacienda.go.cr/server/rest/services/Zonas_Homogeneas_ONT/MapServer/0",
           "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — geoservicio ArcGIS",
           "estado": "disponible",
@@ -893,6 +985,8 @@
         },
         {
           "nombre": "Puntos calientes de valor de terreno (ONT)",
+          "id": "puntos-calientes-de-valor-de-terreno-ont",
+          "fuente_id": "puntos-calientes-de-valor-de-terreno-ont",
           "archivo": "https://sig.hacienda.go.cr/server/rest/services/Puntos_calientes_Referencias_Valor_2023/MapServer/0",
           "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — geoservicio ArcGIS",
           "estado": "disponible",
@@ -901,6 +995,8 @@
         },
         {
           "nombre": "Actividades económicas (OSM)",
+          "id": "actividades-economicas-osm",
+          "fuente_id": "actividades-economicas-osm",
           "archivo": "overpass:node[\"shop\"];way[\"shop\"];node[\"office\"];way[\"office\"];node[\"craft\"];way[\"craft\"];node[\"amenity\"~\"^(restaurant|cafe|bar|fast_food|pub|bank|fuel|pharmacy|marketplace|money_transfer|car_wash|casino)$\"];way[\"amenity\"~\"^(restaurant|cafe|bar|fast_food|pub|bank|fuel|pharmacy|marketplace|money_transfer|car_wash|casino)$\"];node[\"tourism\"~\"^(hotel|guest_house|hostel|motel)$\"];way[\"tourism\"~\"^(hotel|guest_house|hostel|motel)$\"];",
           "fuente": "OpenStreetMap (Overpass API) — mapeo colaborativo, no es un registro oficial",
           "estado": "disponible",
@@ -909,6 +1005,8 @@
         },
         {
           "nombre": "Turismo (OSM)",
+          "id": "turismo-osm",
+          "fuente_id": "turismo-osm",
           "archivo": "overpass:node[\"tourism\"~\"^(hotel|guest_house|hostel|motel|apartment|camp_site|caravan_site|chalet|wilderness_hut|alpine_hut)$\"];way[\"tourism\"~\"^(hotel|guest_house|hostel|motel|apartment|camp_site|caravan_site|chalet|wilderness_hut|alpine_hut)$\"];node[\"tourism\"~\"^(attraction|viewpoint|theme_park|zoo|artwork|museum|gallery|aquarium)$\"];way[\"tourism\"~\"^(attraction|viewpoint|theme_park|zoo|artwork|museum|gallery|aquarium)$\"];node[\"natural\"~\"^(beach|hot_spring|volcano|cave_entrance)$\"];way[\"natural\"~\"^(beach|hot_spring|volcano|cave_entrance)$\"];node[\"historic\"~\"^(monument|memorial|archaeological_site|ruins|castle|fort|church)$\"];way[\"historic\"~\"^(monument|memorial|archaeological_site|ruins|castle|fort|church)$\"];node[\"amenity\"~\"^(car_rental|bicycle_rental|boat_rental|dive_centre)$\"];way[\"amenity\"~\"^(car_rental|bicycle_rental|boat_rental|dive_centre)$\"];node[\"shop\"~\"^(travel_agency|scuba_diving|surf)$\"];way[\"shop\"~\"^(travel_agency|scuba_diving|surf)$\"];node[\"sport\"~\"^(surfing|scuba_diving|climbing|rafting|canoe|horse_riding)$\"];way[\"sport\"~\"^(surfing|scuba_diving|climbing|rafting|canoe|horse_riding)$\"];node[\"leisure\"~\"^(marina|golf_course|water_park)$\"];way[\"leisure\"~\"^(marina|golf_course|water_park)$\"];node[\"waterway\"=\"waterfall\"];way[\"waterway\"=\"waterfall\"];node[\"zoo\"=\"butterfly\"];way[\"zoo\"=\"butterfly\"];node[\"office\"=\"travel_agent\"];way[\"office\"=\"travel_agent\"];node[\"tourism\"=\"information\"][\"information\"~\"^(office|visitor_centre)$\"];way[\"tourism\"=\"information\"][\"information\"~\"^(office|visitor_centre)$\"];",
           "fuente": "OpenStreetMap (Overpass API) — mapeo colaborativo, no es un registro oficial",
           "estado": "disponible",

@@ -55,6 +55,65 @@
     return url;
   }
 
+  // Capas que se piden por cantón (filtrar_canton en capas.json): en vez del proxy de una
+  // hora, van por la copia guardada en R2 (ver /capas/snapshot en geoproxy.js), que dura
+  // ~un mes y sigue respondiendo aunque el servidor del gobierno esté caído. "fuenteId" es
+  // fuente_id de capas.json (slug estable, compartido entre capas que vienen del mismo
+  // archivo); "codCanton" es el código DTA de 3 dígitos.
+  function viaSnapshot(fuenteId, codCanton, url) {
+    return '/capas/snapshot?capa=' + encodeURIComponent(fuenteId) +
+      '&canton=' + encodeURIComponent(codCanton) +
+      '&url=' + encodeURIComponent(url) +
+      (forzarActualizarCapas ? '&forzar=1' : '');
+  }
+  // El botón "Actualizar capas de este cantón" lo prende por un instante: fuerza que la
+  // próxima tanda de capas ignore la copia guardada, sin tener que tocar cada pedido.
+  let forzarActualizarCapas = false;
+
+  // Pinta, debajo de "Capas base", hace cuántos días se guardó la copia más vieja de las
+  // capas del gobierno que se han pedido para este cantón, y el botón para forzar que se
+  // vuelvan a pedir ya mismo. Se llama cada vez que /capas/snapshot contesta una capa.
+  function pintarEstadoCapas() {
+    const el = $('estadoCapas'), txt = $('estadoCapasTxt'), btn = $('btnActualizarCapas');
+    if (!el || !txt || !btn) return;
+    if (!estadoCapasPorFuente.size) { el.hidden = true; return; }
+    let masVieja = null, hayVieja = false;
+    for (const { estado, fecha } of estadoCapasPorFuente.values()) {
+      if (estado === 'guardada-vieja') hayVieja = true;
+      if (fecha) {
+        const t = new Date(fecha).getTime();
+        if (!Number.isNaN(t) && (masVieja == null || t < masVieja)) masVieja = t;
+      }
+    }
+    const dias = masVieja != null ? Math.floor((Date.now() - masVieja) / 86400000) : null;
+    let texto = dias == null ? 'Capas del gobierno: recién pedidas.'
+      : dias <= 0 ? 'Capas del gobierno: actualizadas hoy.'
+      : `Capas del gobierno: la más antigua tiene ${dias} día${dias === 1 ? '' : 's'}.`;
+    if (hayVieja) texto += ' Un servidor del gobierno no respondió; se muestra la última copia guardada.';
+    el.hidden = false;
+    txt.textContent = texto;
+    btn.hidden = false;
+  }
+
+  async function forzarYRecargarCapas() {
+    const btn = $('btnActualizarCapas');
+    if (btn) { btn.disabled = true; btn.textContent = 'Actualizando…'; }
+    forzarActualizarCapas = true;
+    datosCapa.clear(); crudoPorUrl.clear(); estadoCapasPorFuente.clear();
+    const sel = $('selCanton');
+    if (sel) sel.dispatchEvent(new Event('change'));
+    // "change" vuelve a pedir las capas activas en segundo plano; no hay un único momento
+    // en que "terminaron todas" (cada una tarda lo suyo), así que la bandera se suelta sola
+    // a los 15 s en vez de esperar — para entonces ya salieron todos los pedidos de este cantón.
+    setTimeout(() => {
+      forzarActualizarCapas = false;
+      if (btn) { btn.disabled = false; btn.textContent = 'Actualizar capas de este cantón'; }
+    }, 15000);
+  }
+  // app.js se carga al final de <body>, así que el botón ya existe en el DOM a esta altura
+  // (no hace falta esperar a DOMContentLoaded).
+  if ($('btnActualizarCapas')) $('btnActualizarCapas').addEventListener('click', forzarYRecargarCapas);
+
   // ---------- iconografía ----------
   const ICO = {
     ojo: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 12S5.5 5.5 12 5.5 22.5 12 22.5 12 18.5 18.5 12 18.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
@@ -130,6 +189,7 @@
   const layerLookup = {};               // nombre de capa -> leaflet layer en el mapa principal
   const datosCapa = new Map();          // nombre -> FeatureCollection recortada (cache por cantón)
   const crudoPorUrl = new Map();        // URL -> Promise<json crudo> (varias capas comparten descarga)
+  const estadoCapasPorFuente = new Map(); // fuente_id -> {estado, fecha} de la última vez que respondió /capas/snapshot
   let cantonSel = null;
   let cantonLayer = null;
   let maskPreview = null;
@@ -576,11 +636,18 @@
     const archivo = archivoDeCapa(c);
     let fc = null;
     if (c && archivo && !String(archivo).startsWith('api:')) {
-      let url, recortar;
+      let url, recortar, porCanton;
       if (c.filtrar_canton && !esArchivoPorCanton(c, archivo)) {
-        url = urlConBbox(archivo, bboxDe(cantonSel)); recortar = false;
-      } else { url = archivo; recortar = true; }
-      const final = viaProxy(url);
+        url = urlConBbox(archivo, bboxDe(cantonSel)); recortar = false; porCanton = true;
+      } else { url = archivo; recortar = true; porCanton = false; }
+      const codCanton = cantonSel && cantonSel.properties && cantonSel.properties.c != null
+        ? String(cantonSel.properties.c).padStart(3, '0') : '';
+      // fuente_id (no id): varias capas pueden salir del MISMO archivo del gobierno (p. ej.
+      // vias_5000 alimenta red cantonal, nacional, puentes y vía férrea) — así comparten una
+      // sola copia guardada en vez de 4, igual que ya comparten la descarga en vivo (ver abajo).
+      const final = (porCanton && c.fuente_id && codCanton)
+        ? viaSnapshot(c.fuente_id, codCanton, url)
+        : viaProxy(url);
       try {
         // Caché por URL: varias capas distintas pueden salir del MISMO archivo (p. ej. vias_5000
         // alimenta red cantonal, nacional, puentes y vía férrea). Sin esto cada una bajaría los
@@ -595,6 +662,13 @@
               const cuerpo = await r.text().catch(() => '');
               console.error(`[capa] ${nombre}: HTTP ${r.status} en ${final}`, cuerpo.slice(0, 300));
               throw new Error(`HTTP ${r.status}`);
+            }
+            if (porCanton && c.fuente_id) {
+              const estado = r.headers.get('x-capas-estado');
+              if (estado) {
+                estadoCapasPorFuente.set(c.fuente_id, { estado, fecha: r.headers.get('x-capas-fecha') || null });
+                pintarEstadoCapas();
+              }
             }
             return r.json();
           })();
@@ -1287,6 +1361,7 @@
       aplicarIdentidadCanton(sel.value);
       datosCapa.clear();                       // el cache es por cantón
       crudoPorUrl.clear();                     // y la caché cruda por URL (las URL llevan el bbox del cantón)
+      estadoCapasPorFuente.clear(); pintarEstadoCapas(); // la fecha de las capas guardadas también es por cantón
       geomCantonCache.clear();                 // geometría precisa del cantón
       Object.keys(layerLookup).forEach((n) => { map.removeLayer(layerLookup[n]); delete layerLookup[n]; });
       // Capas base por defecto, la primera vez.

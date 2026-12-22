@@ -1,11 +1,14 @@
-/* Worker del tablero municipal. Sirve los archivos estáticos (binding ASSETS) y agrega un
-   único endpoint: /geoproxy?url=<URL de geoservicio>.
+/* Worker del tablero municipal. Sirve los archivos estáticos (binding ASSETS) y agrega dos
+   endpoints para las capas del SNIT/CNE/SINAC:
+
+     /geoproxy?url=<URL de geoservicio>                      caché de borde, una hora
+     /capas/snapshot?capa=<id>&canton=<cod>&url=<...>        copia guardada en R2, ~un mes
 
    Para qué: el navegador no puede pedir directo las capas del SNIT/CNE/SINAC porque esos
    servidores no habilitan CORS, y algunos son solo http (contenido mixto, bloqueado en una
    página https). El proxy las pide desde el Worker (mismo origen, https) y las devuelve con
    las cabeceras CORS puestas. NO es un proxy abierto: solo deja pasar GET a una lista fija de
-   servidores de geoservicios oficiales. */
+   servidores de geoservicios oficiales — la misma lista vale para los dos endpoints. */
 
 const HOSTS_PERMITIDOS = new Set([
   "geos.snitcr.go.cr",
@@ -131,6 +134,97 @@ async function geoproxy(url, request) {
   return resp;
 }
 
+/* Copia guardada (R2) de las capas del gobierno que se piden por cantón.
+
+   El problema que resuelve: 49 de las capas del atlas se piden en vivo, cantón por cantón,
+   a 18 servidores distintos del gobierno (SNIT, CNE, MAG, Dirección de Agua, etc.). El caché
+   de borde de /geoproxy de arriba solo dura una hora, así que si esos servidores están
+   lentos o caídos, el atlas también se ve lento o caído, y se les pide lo mismo una y otra vez.
+
+   Esta copia es más duradera: vive en R2 (binding CAPAS) y se refresca sola, cantón por
+   cantón, la primera vez que alguien la pide después de que pasó más de un mes desde la
+   última vez — "el robot mensual" no es un cron a ciegas, es que cada pedido revisa su
+   propia fecha y decide si ya le toca. Mientras tanto, responde desde la copia guardada:
+   más rápido, y sigue funcionando aunque el servidor del gobierno esté caído.
+
+   GET /capas/snapshot?capa=<id>&canton=<código DTA, 3 dígitos>&url=<fuente original>
+     - capa y canton arman la llave de guardado en R2 (capas/<canton>/<capa>.bin).
+     - url es de dónde se trae el dato la primera vez o cuando toca refrescar; tiene que
+       ser uno de los mismos servidores de la lista de arriba (HOSTS_PERMITIDOS) o un
+       servicio de ArcGIS.
+     - &forzar=1 ignora la copia guardada y vuelve a pedir ya mismo, aunque no haya pasado
+       un mes (lo usa el botón "Actualizar ahora" del atlas).
+
+   Si el pedido en vivo falla y hay una copia guardada (aunque esté vieja), se devuelve esa
+   en vez de un error: una respuesta desactualizada es mejor que ninguna. La cabecera
+   x-capas-estado dice cuál de los tres casos fue: fresca | guardada | guardada-vieja. */
+const UN_MES_MS = 32 * 24 * 3600 * 1000; // con holgura sobre 30 días, para no refrescar de más
+
+function claveCapas(capa, canton) {
+  // Los dos tienen que ser slugs/códigos simples: así no se puede usar esto para escribir
+  // en rutas arbitrarias del balde.
+  if (!/^[a-z0-9-]{1,80}$/.test(capa || "") || !/^\d{3}$/.test(canton || "")) return null;
+  return `capas/${canton}/${capa}.bin`;
+}
+
+async function capasSnapshot(url, request, env) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  if (request.method !== "GET") return new Response("Solo GET", { status: 405, headers: CORS });
+  if (!env.CAPAS) return new Response("Falta configurar el almacenamiento de capas (R2) en este Worker.", { status: 503, headers: CORS });
+
+  const capa = url.searchParams.get("capa") || "";
+  const canton = url.searchParams.get("canton") || "";
+  const destino = url.searchParams.get("url") || "";
+  const forzar = url.searchParams.get("forzar") === "1";
+
+  const llave = claveCapas(capa, canton);
+  if (!llave || !destino) return new Response("Faltan o no son válidos: capa, canton o url.", { status: 400, headers: CORS });
+
+  let u;
+  try { u = new URL(destino); } catch { return new Response("URL inválida", { status: 400, headers: CORS }); }
+  const esArcGIS = /(^|\.)arcgis\.com$/.test(u.hostname) || /(^|\.)arcgisonline\.com$/.test(u.hostname);
+  if (!HOSTS_PERMITIDOS.has(u.hostname) && !esArcGIS) {
+    return new Response(`Host no permitido: ${u.hostname}`, { status: 403, headers: CORS });
+  }
+
+  const guardado = await env.CAPAS.get(llave);
+  const fechaGuardado = guardado && guardado.customMetadata && guardado.customMetadata.actualizado;
+  const fresca = !forzar && fechaGuardado && (Date.now() - new Date(fechaGuardado).getTime()) < UN_MES_MS;
+
+  const respuestaGuardada = (estado) => {
+    const tipo = (guardado.httpMetadata && guardado.httpMetadata.contentType) || "application/json";
+    return guardado.arrayBuffer().then((cuerpo) => new Response(cuerpo, {
+      headers: { ...CORS, "content-type": tipo, "x-capas-estado": estado, "x-capas-fecha": fechaGuardado || "", "cache-control": "no-store" },
+    }));
+  };
+
+  if (fresca) return respuestaGuardada("guardada");
+
+  let upstream;
+  try {
+    upstream = await fetch(u.toString(), { headers: { accept: "application/json, */*" } });
+  } catch (e) {
+    if (guardado) return respuestaGuardada("guardada-vieja");
+    return new Response(`No se pudo contactar el geoservicio: ${e}`, { status: 502, headers: CORS });
+  }
+  if (!upstream.ok) {
+    if (guardado) return respuestaGuardada("guardada-vieja");
+    return new Response(`El geoservicio respondió ${upstream.status}`, { status: 502, headers: CORS });
+  }
+
+  const tipo = upstream.headers.get("content-type") || "application/json";
+  const cuerpo = await upstream.arrayBuffer();
+  const ahora = new Date().toISOString();
+  await env.CAPAS.put(llave, cuerpo, {
+    httpMetadata: { contentType: tipo },
+    customMetadata: { actualizado: ahora, capa, canton },
+  });
+
+  return new Response(cuerpo, {
+    headers: { ...CORS, "content-type": tipo, "x-capas-estado": "fresca", "x-capas-fecha": ahora, "cache-control": "no-store" },
+  });
+}
+
 /* Base de datos de escudos municipales, abierta al resto de las apps de PlanoExactoCR.
 
    Los 82 escudos se identifican una sola vez acá y los demás productos del mundo privado
@@ -213,8 +307,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Rutas abiertas: proxy de capas y base de escudos municipales.
+    // Rutas abiertas: proxy de capas, copia guardada de capas (R2) y base de escudos municipales.
     if (url.pathname === "/geoproxy") return geoproxy(url, request);
+    if (url.pathname === "/capas/snapshot") return capasSnapshot(url, request, env);
     if (url.pathname === "/api/escudos") return apiEscudos(url, request, env);
 
     if (!env.DB) return new Response("Falta la base de datos (D1).", { status: 503 });

@@ -35,3 +35,16 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "planoexactocr-usuarios"
+
+# Copia guardada de las capas del gobierno que se piden por cantón (zonificación, riesgos,
+# catastro, etc.), para no depender de que esos 18 servidores respondan en el momento.
+# Se actualiza sola, cantón por cantón, cuando alguien la pide y ya pasó más de un mes
+# desde la última vez — ver /capas/snapshot en geoproxy.js. Nombre genérico ("capas", no
+# "atlas"): la idea es que el día de mañana Calibrador PR pueda leer de este mismo balde
+# en vez de mantener su propio sistema de "fuentes" por separado (eso queda pendiente,
+# no se tocó Calibrador PR en esta ronda).
+# El balde ("bucket") hay que crearlo una vez a mano en el panel de Cloudflare (R2 →
+# Create bucket → nombre exacto "planoexactocr-capas") antes de desplegar este cambio.
+[[r2_buckets]]
+binding = "CAPAS"
+bucket_name = "planoexactocr-capas"
