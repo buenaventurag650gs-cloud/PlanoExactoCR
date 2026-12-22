@@ -7,8 +7,9 @@
     "canton": "San José",
     "distrito": "Mata Redonda",
     "tipo_via": "Secundaria / colectora",
-    "tpda_estimado": 12084,
-    "mediciones": 2,
-    "horas_cubiertas": 2
+    "tpda_estimado": null,
+    "mediciones": 0,
+    "mediciones_calibracion": 2,
+    "horas_cubiertas": 0
   }
 ]

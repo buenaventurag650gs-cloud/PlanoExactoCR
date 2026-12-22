@@ -14,6 +14,8 @@
       "fecha_label": "Sábado 5 dic. 2026, 2:00 p.m.",
       "hora_muestra": 14,
       "dia_tipo": "Fin de semana",
+      "uso": "calibracion",
+      "motivo_uso": "Vuelo de prueba y calibración. Contó el Boulevard Ernesto Rohrmoser (la vía ancha, que en este cuadro corre vertical porque el norte quedó hacia la izquierda). Es un sábado a las 2 p.m., así que no representa el tránsito típico de la vía y no entra en el TPD publicado.",
       "duracion_s": 601.8,
       "altura_vuelo_m": 49.8,
       "escena": {
@@ -146,6 +148,8 @@
       "fecha_label": "Domingo 6 dic. 2026, 8:30 a.m.",
       "hora_muestra": 8,
       "dia_tipo": "Fin de semana",
+      "uso": "calibracion",
+      "motivo_uso": "Vuelo de prueba y calibración. IMPORTANTE: el dron se grabó girado 90° respecto al primer vuelo (este sí con el norte hacia arriba), pero la línea de conteo se dejó en la misma posición del cuadro — por eso este vuelo NO contó el boulevard, sino la calle secundaria norte-sur que lo cruza. De ahí los 6 vehículos en 5 minutos. No es comparable con el primer vuelo ni entra en el TPD publicado; es justamente el hallazgo que motivó definir vía principal/secundaria y extremos A-B-C-D por nombre de calle.",
       "duracion_s": 300.0,
       "altura_vuelo_m": 49.8,
       "escena": {
