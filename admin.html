@@ -39,7 +39,7 @@
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="atlas"><svg class="ic-app" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>ATLAS <span class="badge bg-yellow-lt ms-1" id="navPendAtlas"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="calibrador"><svg class="ic-app" viewBox="0 0 24 24"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>CALIBRA <span class="badge bg-yellow-lt ms-1" id="navPendCalibrador"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="escucha"><svg class="ic-app" viewBox="0 0 24 24"><path d="M8 12.5a6 6 0 1 1 11 3.3c0 2.3-1.9 2.9-3.3 4.2-1 .9-1.4 1.7-1.4 2.5"/><path d="M13.3 9a3 3 0 0 1 2 4.8c-1 .6-1.4 1.2-1.4 2.2"/></svg>ESCUCHA <span class="badge bg-yellow-lt ms-1" id="navPendEscucha"></span></a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="mesoamerica"><svg class="ic-app" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>MESOAMERICA</a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="mesoamerica"><svg class="ic-app" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>MESOAMERICA <span class="badge bg-yellow-lt ms-1" id="navPendMesoamericaCuentas"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="celeste"><svg class="ic-app" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4-1.8A4 4 0 0 0 7 19h10.5z"/></svg>CELESTE</a></li>
         </ul>
       </div></div>
@@ -146,12 +146,19 @@
       </div>
 
       <div class="pestaña-panel" data-panel="mesoamerica" hidden>
+        <div class="card mb-3">
+          <div class="card-header"><h3 class="card-title">MESOAMERICA — usuarios (acceso al sitio)</h3><div class="card-actions badge bg-yellow-lt" id="nPendMesoamericaCuentas"></div></div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+            <tbody id="tbMesoamericaCuentas"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
+        </div>
         <div class="card">
-          <div class="card-header"><h3 class="card-title">MESOAMERICA — suscriptores</h3><div class="card-actions text-secondary small" id="nMesoamerica"></div></div>
+          <div class="card-header"><h3 class="card-title">MESOAMERICA — suscriptores al aviso por correo</h3><div class="card-actions text-secondary small" id="nMesoamerica"></div></div>
           <div class="card-body border-bottom py-2 text-secondary small">
-            MESOAMERICA (mesoameri.ca) no pide cuenta para entrar: cualquiera puede ver las licitaciones.
-            Lo que se administra son los correos suscritos al aviso de licitaciones nuevas, que viven
-            en la base de esa app. Acá se ven, pero se dan de baja desde el enlace del propio correo.
+            Esto es aparte de la cuenta para entrar al sitio: son los correos suscritos al aviso de
+            licitaciones nuevas, que viven en la base de esa app. Acá se ven, pero se dan de baja
+            desde el enlace del propio correo.
           </div>
           <div class="table-responsive"><table class="table table-vcenter card-table">
             <thead><tr><th>Correo</th><th>Estado</th><th>País</th><th>Temas</th><th>Se suscribió</th><th>Confirmó</th></tr></thead>
@@ -546,8 +553,8 @@
 
   // ---------- Usuarios de las apps satélite (aprobación manual) ----------
   const FECHA = (s) => s ? s.slice(0, 10) : '—';
-  const APPS_ID = { observa: 'Observa', pulso: 'Pulso', atlas: 'Atlas', calibrador: 'Calibrador', escucha: 'Escucha' };
-  const APPS_NOMBRE = { observa: 'OBSERVA', pulso: 'PULSO', atlas: 'ATLAS', calibrador: 'CALIBRA', escucha: 'ESCUCHA' };
+  const APPS_ID = { observa: 'Observa', pulso: 'Pulso', atlas: 'Atlas', calibrador: 'Calibrador', escucha: 'Escucha', mesoamerica: 'MesoamericaCuentas' };
+  const APPS_NOMBRE = { observa: 'OBSERVA', pulso: 'PULSO', atlas: 'ATLAS', calibrador: 'CALIBRA', escucha: 'ESCUCHA', mesoamerica: 'MESOAMERICA' };
   async function cargarApp(app) {
     const tb = $('tb' + APPS_ID[app]);
     const r = await fetch('/api/admin/apps/' + app + '/usuarios', { cache: 'no-store' });
@@ -599,7 +606,7 @@
         .then(r => toast(r.ok ? 'Nota guardada' : 'No se pudo guardar', r.ok ? 'success' : 'danger'));
     });
   }
-  const APPS_SATELITE = ['observa', 'pulso', 'atlas', 'calibrador', 'escucha'];
+  const APPS_SATELITE = ['observa', 'pulso', 'atlas', 'calibrador', 'escucha', 'mesoamerica'];
   APPS_SATELITE.forEach(cablearApp);
 
   // Pestañas: Remates + una por app satélite. Los datos de todas se cargan de una vez
