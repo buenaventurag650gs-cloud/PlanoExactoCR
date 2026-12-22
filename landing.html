@@ -30,12 +30,13 @@ h1 { font: 800 clamp(32px, 5vw, 52px)/1.05 var(--f-display); letter-spacing: -.0
 h1 em { font-style: normal; color: var(--terra); }
 .lead { font-size: 18px; color: var(--muted); margin: 0 auto 32px; max-width: 42em; }
 
-.vista { max-width: 920px; margin: 0 auto 12px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px -28px rgba(0,0,0,.35); }
-.vista img { display: block; width: 100%; height: auto; }
-.vista-pie { text-align: center; font-size: 13px; color: var(--muted); margin: 0 0 40px; }
-
 .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; padding-bottom: 40px; }
-.app-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 10px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+.app-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 10px; align-content: start; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+/* La captura de la app, dentro de su propia casilla. Va al ancho de la tarjeta,
+   pegada al borde de arriba, con el mismo redondeo que la esquina. */
+.app-card .shot { margin: -22px -22px 4px; border-bottom: 1px solid var(--line);
+                  border-radius: 13px 13px 0 0; overflow: hidden; background: var(--bg); }
+.app-card .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
 .app-card:hover { border-color: var(--c-txt); transform: translateY(-2px); }
 /* La pastilla va en color sólido, igual que el favicon de esa app: antes era un
    tinte del 13 % sobre el panel y sobre fondo oscuro casi no se veía, así que las
@@ -102,13 +103,9 @@ footer a { color: var(--muted); text-decoration: none; } footer a:hover { color:
     <p class="lead">Una familia de herramientas que reúne, cruza y presenta la información pública que necesitás para tomar decisiones sobre propiedades, territorio y mercado inmobiliario.</p>
   </div>
 
-  <div class="vista">
-    <img src="/assets/img/vista-app.webp" alt="Mapa de remates judiciales de PlanoExactoCR, con filtros por ubicación, etapa del remate y base, y la lista de fincas vigentes" width="800" height="500" loading="lazy">
-  </div>
-  <p class="vista-pie">Remates, una de las apps de la familia, en uso.</p>
-
   <div class="apps">
     <a class="app-card remates" href="https://remates.planoexactocr.com/">
+      <span class="shot"><img src="/assets/img/vista-remates.webp" alt="Mapa de remates judiciales con filtros por ubicación y etapa, y el listado de fincas" width="760" height="475" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></span>
       <h2>REMATES</h2>
       <p class="desc">Todos los remates judiciales de inmuebles de Costa Rica en el mapa, con catastro, plan regulador, valor de Hacienda, agua, señal y entorno.</p>
@@ -145,12 +142,14 @@ footer a { color: var(--muted); text-decoration: none; } footer a:hover { color:
       <span class="badge soon">Próximamente</span>
     </a>
     <a class="app-card celeste" href="https://celesteapp.buenaventurag650gs.workers.dev/">
+      <span class="shot"><img src="/assets/img/vista-celeste.webp" alt="Mapa de Costa Rica con el panel de capas de radar, estaciones y pronóstico" width="760" height="475" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4-1.8A4 4 0 0 0 7 19h10.5z"/></svg></span>
       <h2>CELESTE</h2>
       <p class="desc">Visor climático de Costa Rica: radar de lluvia, satélite, pronóstico y clima histórico de cualquier punto del país.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card amigo" href="https://mesoameri-ca.buenaventurag650gs.workers.dev/">
+      <span class="shot"><img src="/assets/img/vista-amigo.webp" alt="Listado de licitaciones vigentes de la región, con filtros por país y por tema" width="760" height="475" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></span>
       <h2>AMIGO</h2>
       <p class="desc">Licitaciones y compras públicas de Centroamérica, Panamá y República Dominicana, recogidas a diario de las fuentes oficiales. Con aviso por correo de lo nuevo.</p>
