@@ -27,94 +27,119 @@
     </div>
   </header>
   <div class="page-wrapper">
-    <div class="page-header"><div class="container-xl"><div class="row align-items-center"><div class="col"><div class="page-pretitle">Panel</div><h2 class="page-title">Usuarios, planes y pagos</h2></div></div></div></div>
+    <div class="page-header"><div class="container-xl"><div class="row align-items-center"><div class="col"><div class="page-pretitle">Panel</div><h2 class="page-title">Usuarios, planes y pagos</h2></div></div>
+      <div class="row mt-3"><div class="col">
+        <ul class="nav nav-tabs" id="pestañas" role="tablist">
+          <li class="nav-item"><a href="#" class="nav-link active" data-pestaña="remates"><i class="ti ti-gavel me-1"></i>Remates</a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="observa"><i class="ti ti-building-skyscraper me-1"></i>OBSERVA <span class="badge bg-yellow-lt ms-1" id="navPendObserva"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="pulso"><i class="ti ti-drone me-1"></i>PULSO <span class="badge bg-yellow-lt ms-1" id="navPendPulso"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="atlas"><i class="ti ti-map-2 me-1"></i>Atlas <span class="badge bg-yellow-lt ms-1" id="navPendAtlas"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="calibrador"><i class="ti ti-adjustments me-1"></i>Calibrador PR <span class="badge bg-yellow-lt ms-1" id="navPendCalibrador"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="escucha"><i class="ti ti-ear me-1"></i>Escucha <span class="badge bg-yellow-lt ms-1" id="navPendEscucha"></span></a></li>
+        </ul>
+      </div></div>
+    </div></div>
     <div class="page-body"><div class="container-xl">
-      <div class="row row-deck row-cards mb-3" id="kpis"></div>
 
-      <div class="card mb-3">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-cash me-2"></i>Pagos por SINPE Móvil</h3><div class="card-actions"><span class="badge bg-yellow-lt" id="nPend"></span></div></div>
-        <div class="table-responsive"><table class="table table-vcenter card-table">
-          <thead><tr><th>Usuario</th><th>Concepto</th><th>Monto</th><th>Comprobante</th><th>Reportado</th><th>Estado</th><th class="w-1"></th></tr></thead>
-          <tbody id="tp"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
-        </table></div>
-      </div>
+      <div class="pestaña-panel" data-panel="remates">
+        <div class="row row-deck row-cards mb-3" id="kpis"></div>
 
-      <div class="card mb-3">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-mail-forward me-2"></i>Correos a los suscritos</h3></div>
-        <div class="table-responsive"><table class="table table-vcenter card-table">
-          <thead><tr><th>Mensaje</th><th>Elegibles</th><th>Ya enviado</th><th class="w-1"></th></tr></thead>
-          <tbody id="tc"><tr><td colspan="4" class="text-secondary">Cargando…</td></tr></tbody>
-        </table></div>
-      </div>
-
-      <div class="card mb-3">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-heart me-2"></i>Qué guardan y siguen los usuarios</h3><div class="card-actions text-secondary small" id="actTot"></div></div>
-        <div class="row g-0">
-          <div class="col-md-6 border-end"><div class="card-body"><div class="subheader mb-2">Remates más seguidos</div><div id="actSig" class="text-secondary small">Cargando…</div></div></div>
-          <div class="col-md-6"><div class="card-body"><div class="subheader mb-2">Remates más en favoritos</div><div id="actFav" class="text-secondary small">Cargando…</div></div></div>
+        <div class="card mb-3">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-cash me-2"></i>Pagos por SINPE Móvil</h3><div class="card-actions"><span class="badge bg-yellow-lt" id="nPend"></span></div></div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Usuario</th><th>Concepto</th><th>Monto</th><th>Comprobante</th><th>Reportado</th><th>Estado</th><th class="w-1"></th></tr></thead>
+            <tbody id="tp"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
         </div>
-        <div class="card-body border-top" id="actBusqWrap" style="display:none"><div class="subheader mb-2">Búsquedas guardadas</div><div id="actBusq" class="d-flex flex-wrap gap-1"></div></div>
+
+        <div class="card mb-3">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-mail-forward me-2"></i>Correos a los suscritos</h3></div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Mensaje</th><th>Elegibles</th><th>Ya enviado</th><th class="w-1"></th></tr></thead>
+            <tbody id="tc"><tr><td colspan="4" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-heart me-2"></i>Qué guardan y siguen los usuarios</h3><div class="card-actions text-secondary small" id="actTot"></div></div>
+          <div class="row g-0">
+            <div class="col-md-6 border-end"><div class="card-body"><div class="subheader mb-2">Remates más seguidos</div><div id="actSig" class="text-secondary small">Cargando…</div></div></div>
+            <div class="col-md-6"><div class="card-body"><div class="subheader mb-2">Remates más en favoritos</div><div id="actFav" class="text-secondary small">Cargando…</div></div></div>
+          </div>
+          <div class="card-body border-top" id="actBusqWrap" style="display:none"><div class="subheader mb-2">Búsquedas guardadas</div><div id="actBusq" class="d-flex flex-wrap gap-1"></div></div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-scale me-2"></i>Apoyo legal en sitio</h3>
+            <div class="card-actions"><button class="btn btn-primary btn-sm" id="btnAgrAbog"><i class="ti ti-plus me-1"></i>Agregar abogado</button></div></div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Juzgados</th><th>Zona</th><th>Especialidad</th><th>Estado</th><th class="w-1"></th></tr></thead>
+            <tbody id="tabog"><tr><td colspan="8" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-users me-2"></i>Usuarios</h3>
+            <div class="card-actions d-flex gap-2"><div class="input-icon"><span class="input-icon-addon"><i class="ti ti-search"></i></span><input id="q" type="search" class="form-control" placeholder="Correo, nombre o cupón" aria-label="Buscar"></div>
+              <select id="fp" class="form-select w-auto" aria-label="Filtrar"><option value="">Todos</option><option value="pide">Solicitan plan</option><option value="pro">Con plan de pago</option><option value="free">Gratis</option></select></div></div>
+          <div class="card-body border-bottom py-2 text-secondary small" id="fuentes"></div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Usuario</th><th>Perfil</th><th>Llegó por</th><th>Fechas</th><th>Plan</th><th>Vence</th><th>Nota</th><th class="w-1"></th></tr></thead>
+            <tbody id="tb"><tr><td colspan="8" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
+        </div>
       </div>
 
-      <div class="card mb-3">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-scale me-2"></i>Apoyo legal en sitio</h3>
-          <div class="card-actions"><button class="btn btn-primary btn-sm" id="btnAgrAbog"><i class="ti ti-plus me-1"></i>Agregar abogado</button></div></div>
-        <div class="table-responsive"><table class="table table-vcenter card-table">
-          <thead><tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Juzgados</th><th>Zona</th><th>Especialidad</th><th>Estado</th><th class="w-1"></th></tr></thead>
-          <tbody id="tabog"><tr><td colspan="8" class="text-secondary">Cargando…</td></tr></tbody>
-        </table></div>
+      <div class="pestaña-panel" data-panel="observa" hidden>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-building-skyscraper me-2"></i>OBSERVA — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendObserva"></div></div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+            <tbody id="tbObserva"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-users me-2"></i>Usuarios</h3>
-          <div class="card-actions d-flex gap-2"><div class="input-icon"><span class="input-icon-addon"><i class="ti ti-search"></i></span><input id="q" type="search" class="form-control" placeholder="Correo, nombre o cupón" aria-label="Buscar"></div>
-            <select id="fp" class="form-select w-auto" aria-label="Filtrar"><option value="">Todos</option><option value="pide">Solicitan plan</option><option value="pro">Con plan de pago</option><option value="free">Gratis</option></select></div></div>
-        <div class="card-body border-bottom py-2 text-secondary small" id="fuentes"></div>
-        <div class="table-responsive"><table class="table table-vcenter card-table">
-          <thead><tr><th>Usuario</th><th>Perfil</th><th>Llegó por</th><th>Fechas</th><th>Plan</th><th>Vence</th><th>Nota</th><th class="w-1"></th></tr></thead>
-          <tbody id="tb"><tr><td colspan="8" class="text-secondary">Cargando…</td></tr></tbody>
-        </table></div>
+      <div class="pestaña-panel" data-panel="pulso" hidden>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-drone me-2"></i>PULSO — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendPulso"></div></div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+            <tbody id="tbPulso"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
+        </div>
       </div>
 
-      <div class="card mt-3">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-building-skyscraper me-2"></i>OBSERVA — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendObserva"></div></div>
-        <div class="table-responsive"><table class="table table-vcenter card-table">
-          <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
-          <tbody id="tbObserva"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
-        </table></div>
+      <div class="pestaña-panel" data-panel="atlas" hidden>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-map-2 me-2"></i>Atlas — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendAtlas"></div></div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+            <tbody id="tbAtlas"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
+        </div>
       </div>
 
-      <div class="card mt-3">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-drone me-2"></i>PULSO — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendPulso"></div></div>
-        <div class="table-responsive"><table class="table table-vcenter card-table">
-          <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
-          <tbody id="tbPulso"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
-        </table></div>
+      <div class="pestaña-panel" data-panel="calibrador" hidden>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-adjustments me-2"></i>Calibrador PR — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendCalibrador"></div></div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+            <tbody id="tbCalibrador"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
+        </div>
       </div>
 
-      <div class="card mt-3">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-map-2 me-2"></i>Atlas — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendAtlas"></div></div>
-        <div class="table-responsive"><table class="table table-vcenter card-table">
-          <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
-          <tbody id="tbAtlas"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
-        </table></div>
+      <div class="pestaña-panel" data-panel="escucha" hidden>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-ear me-2"></i>Escucha — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendEscucha"></div></div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+            <tbody id="tbEscucha"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
+        </div>
       </div>
 
-      <div class="card mt-3">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-adjustments me-2"></i>Calibrador PR — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendCalibrador"></div></div>
-        <div class="table-responsive"><table class="table table-vcenter card-table">
-          <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
-          <tbody id="tbCalibrador"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
-        </table></div>
-      </div>
-
-      <div class="card mt-3">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-ear me-2"></i>Escucha — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendEscucha"></div></div>
-        <div class="table-responsive"><table class="table table-vcenter card-table">
-          <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
-          <tbody id="tbEscucha"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
-        </table></div>
-      </div>
     </div></div>
   </div>
 </div>
@@ -501,9 +526,11 @@
     }
     const usuarios = (await r.json()).usuarios || [];
     const pend = usuarios.filter(u => !u.activo).length;
-    const badge = $('nPend' + APPS_ID[app]);
-    badge.textContent = pend ? pend + ' pendiente' + (pend === 1 ? '' : 's') : '';
-    badge.style.display = pend ? '' : 'none';
+    const texto = pend ? pend + ' pendiente' + (pend === 1 ? '' : 's') : '';
+    for (const badge of [$('nPend' + APPS_ID[app]), $('navPend' + APPS_ID[app])]) {
+      badge.textContent = texto;
+      badge.style.display = pend ? '' : 'none';
+    }
     tb.innerHTML = usuarios.length ? usuarios.map(u => `<tr data-id="${u.id}">
       <td class="fw-medium">${esc(u.correo)} ${u.probado ? '<i class="ti ti-circle-check text-green" title="Abrió el enlace: el correo es suyo"></i>' : '<i class="ti ti-circle-dashed text-secondary" title="Todavía no abrió el enlace del correo"></i>'}</td>
       <td>${esc(u.nombre || '—')}</td>
@@ -542,6 +569,21 @@
   }
   const APPS_SATELITE = ['observa', 'pulso', 'atlas', 'calibrador', 'escucha'];
   APPS_SATELITE.forEach(cablearApp);
+
+  // Pestañas: Remates + una por app satélite. Los datos de todas se cargan de una vez
+  // (son pocos registros); las pestañas solo deciden qué se muestra.
+  document.querySelectorAll('[data-pestaña]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const elegida = link.dataset.pestaña;
+      document.querySelectorAll('[data-pestaña]').forEach(l => l.classList.toggle('active', l === link));
+      document.querySelectorAll('.pestaña-panel').forEach(p => p.hidden = p.dataset.panel !== elegida);
+      if (location.hash !== '#' + elegida) history.replaceState(null, '', '#' + elegida);
+    });
+  });
+  const inicial = location.hash.slice(1);
+  const linkInicial = inicial && document.querySelector(`[data-pestaña="${inicial}"]`);
+  if (linkInicial) linkInicial.click();
 
   cargarPagos(); cargar(); cargarCampanas(); cargarActividad(); cargarAbogados();
   APPS_SATELITE.forEach(cargarApp);
