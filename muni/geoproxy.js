@@ -203,8 +203,8 @@ import { initDB, manejarAcceso, exigirCuenta } from "../app-acceso.js";
 const CFG = {
   app: "atlas",
   cookie: "atlas_u",
-  marca: "Atlas",
-  etiqueta: "Atlas",
+  marca: "ATLAS",
+  etiqueta: "ATLAS",
   acento: "pacifico",
   sub: "Atlas municipal de PlanoExacto.",
 };
