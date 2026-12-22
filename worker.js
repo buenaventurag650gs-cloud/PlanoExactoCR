@@ -1061,6 +1061,21 @@ async function admin(request, env, u) {
     return json({ abogados: r.results }, 200, 0);
   }
 
+  // ---------- /api/admin/amigo/suscriptores : suscriptores de AMIGO (mesoameri.ca) ----------
+  // AMIGO guarda sus suscriptores en su propia base (mesoamerica-db), que es de ese Worker;
+  // acá solo se leen, para verlos en el panel sin salir de aquí. No se editan desde acá.
+  if (ruta === "amigo/suscriptores" && request.method === "GET") {
+    if (!env.DB_AMIGO) return json({ error: "La base de AMIGO no está conectada a este Worker" }, 503, 0);
+    try {
+      const r = await env.DB_AMIGO.prepare(
+        "SELECT email, status, country, topics, created_at, confirmed_at FROM subscribers ORDER BY created_at DESC LIMIT 500"
+      ).all();
+      return json({ suscriptores: r.results }, 200, 0);
+    } catch (e) {
+      return json({ error: "No se pudo leer la base de AMIGO: " + e.message }, 502, 0);
+    }
+  }
+
   // ---------- /api/admin/apps/<app>/... : usuarios de las apps satélite (aprobación manual) ----------
   // Va antes del "if (request.method !== 'POST')" de abajo: esa regla es para las rutas
   // de más adelante (usuario, pago, enlace), que nunca necesitan GET, pero esta sí.

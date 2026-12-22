@@ -8,7 +8,10 @@
 <!-- Sistema de diseño: Tabler (sobre Bootstrap). Sin estilos propios salvo el color de marca. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/css/tabler.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.47.0/dist/tabler-icons.min.css">
-<style>:root, [data-bs-theme] { --tblr-primary: #159B75; --tblr-primary-rgb: 31, 90, 71; }</style>
+<style>:root, [data-bs-theme] { --tblr-primary: #159B75; --tblr-primary-rgb: 31, 90, 71; }
+/* El glifo de cada app: el mismo dibujo que su tarjeta en la portada y su favicon. */
+.ic-app { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; fill: none;
+          stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }</style>
 </head>
 <body>
 <div class="page">
@@ -30,12 +33,14 @@
     <div class="page-header"><div class="container-xl"><div class="row align-items-center"><div class="col"><div class="page-pretitle">Panel</div><h2 class="page-title">Usuarios, planes y pagos</h2></div></div>
       <div class="row mt-3"><div class="col">
         <ul class="nav nav-tabs" id="pestañas" role="tablist">
-          <li class="nav-item"><a href="#" class="nav-link active" data-pestaña="remates"><i class="ti ti-gavel me-1"></i>Remates</a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="observa"><i class="ti ti-building-skyscraper me-1"></i>OBSERVA <span class="badge bg-yellow-lt ms-1" id="navPendObserva"></span></a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="pulso"><i class="ti ti-drone me-1"></i>PULSO <span class="badge bg-yellow-lt ms-1" id="navPendPulso"></span></a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="atlas"><i class="ti ti-map-2 me-1"></i>ATLAS <span class="badge bg-yellow-lt ms-1" id="navPendAtlas"></span></a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="calibrador"><i class="ti ti-adjustments me-1"></i>CALIBRA <span class="badge bg-yellow-lt ms-1" id="navPendCalibrador"></span></a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="escucha"><i class="ti ti-ear me-1"></i>Escucha <span class="badge bg-yellow-lt ms-1" id="navPendEscucha"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link active" data-pestaña="remates"><svg class="ic-app" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg>REMATES</a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="observa"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg>OBSERVA <span class="badge bg-yellow-lt ms-1" id="navPendObserva"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="pulso"><svg class="ic-app" viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>PULSO VIAL <span class="badge bg-yellow-lt ms-1" id="navPendPulso"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="atlas"><svg class="ic-app" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>ATLAS <span class="badge bg-yellow-lt ms-1" id="navPendAtlas"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="calibrador"><svg class="ic-app" viewBox="0 0 24 24"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>CALIBRA <span class="badge bg-yellow-lt ms-1" id="navPendCalibrador"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="escucha"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10M19 21V10"/><path d="M3 10l9-6 9 6"/><path d="M9 21v-6h6v6"/></svg>ESCUCHA <span class="badge bg-yellow-lt ms-1" id="navPendEscucha"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="amigo"><svg class="ic-app" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>AMIGO</a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="celeste"><svg class="ic-app" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4-1.8A4 4 0 0 0 7 19h10.5z"/></svg>CELESTE</a></li>
         </ul>
       </div></div>
     </div></div>
@@ -92,7 +97,7 @@
 
       <div class="pestaña-panel" data-panel="observa" hidden>
         <div class="card">
-          <div class="card-header"><h3 class="card-title"><i class="ti ti-building-skyscraper me-2"></i>OBSERVA — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendObserva"></div></div>
+          <div class="card-header"><h3 class="card-title">OBSERVA — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendObserva"></div></div>
           <div class="table-responsive"><table class="table table-vcenter card-table">
             <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
             <tbody id="tbObserva"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
@@ -102,7 +107,7 @@
 
       <div class="pestaña-panel" data-panel="pulso" hidden>
         <div class="card">
-          <div class="card-header"><h3 class="card-title"><i class="ti ti-drone me-2"></i>PULSO — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendPulso"></div></div>
+          <div class="card-header"><h3 class="card-title">PULSO VIAL — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendPulso"></div></div>
           <div class="table-responsive"><table class="table table-vcenter card-table">
             <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
             <tbody id="tbPulso"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
@@ -112,7 +117,7 @@
 
       <div class="pestaña-panel" data-panel="atlas" hidden>
         <div class="card">
-          <div class="card-header"><h3 class="card-title"><i class="ti ti-map-2 me-2"></i>ATLAS — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendAtlas"></div></div>
+          <div class="card-header"><h3 class="card-title">ATLAS — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendAtlas"></div></div>
           <div class="table-responsive"><table class="table table-vcenter card-table">
             <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
             <tbody id="tbAtlas"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
@@ -122,7 +127,7 @@
 
       <div class="pestaña-panel" data-panel="calibrador" hidden>
         <div class="card">
-          <div class="card-header"><h3 class="card-title"><i class="ti ti-adjustments me-2"></i>CALIBRA — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendCalibrador"></div></div>
+          <div class="card-header"><h3 class="card-title">CALIBRA — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendCalibrador"></div></div>
           <div class="table-responsive"><table class="table table-vcenter card-table">
             <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
             <tbody id="tbCalibrador"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
@@ -132,11 +137,38 @@
 
       <div class="pestaña-panel" data-panel="escucha" hidden>
         <div class="card">
-          <div class="card-header"><h3 class="card-title"><i class="ti ti-ear me-2"></i>Escucha — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendEscucha"></div></div>
+          <div class="card-header"><h3 class="card-title">ESCUCHA — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendEscucha"></div></div>
           <div class="table-responsive"><table class="table table-vcenter card-table">
             <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
             <tbody id="tbEscucha"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
           </table></div>
+        </div>
+      </div>
+
+      <div class="pestaña-panel" data-panel="amigo" hidden>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">AMIGO — suscriptores</h3><div class="card-actions text-secondary small" id="nAmigo"></div></div>
+          <div class="card-body border-bottom py-2 text-secondary small">
+            AMIGO (mesoameri.ca) no pide cuenta para entrar: cualquiera puede ver las licitaciones.
+            Lo que se administra son los correos suscritos al aviso de licitaciones nuevas, que viven
+            en la base de esa app. Acá se ven, pero se dan de baja desde el enlace del propio correo.
+          </div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Correo</th><th>Estado</th><th>País</th><th>Temas</th><th>Se suscribió</th><th>Confirmó</th></tr></thead>
+            <tbody id="tbAmigo"><tr><td colspan="6" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="pestaña-panel" data-panel="celeste" hidden>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">CELESTE</h3></div>
+          <div class="card-body text-secondary">
+            CELESTE es de entrada abierta: no pide cuenta ni guarda usuarios, así que no hay nada
+            que aprobar ni administrar acá. La pestaña está para que se vea que la app existe y
+            que esa es su decisión, no un olvido.
+            <div class="mt-3"><a class="btn btn-outline-primary btn-sm" href="https://celesteapp.buenaventurag650gs.workers.dev/" target="_blank" rel="noopener">Abrir CELESTE</a></div>
+          </div>
         </div>
       </div>
 
@@ -585,8 +617,31 @@
   const linkInicial = inicial && document.querySelector(`[data-pestaña="${inicial}"]`);
   if (linkInicial) linkInicial.click();
 
+  // AMIGO (mesoameri.ca): solo lectura. Su base es de esa app; acá se mira, no se edita.
+  async function cargarAmigo() {
+    const tb = $('tbAmigo'), tot = $('nAmigo');
+    const r = await fetch('/api/admin/amigo/suscriptores', { cache: 'no-store' });
+    if (!r.ok) {
+      const detalle = await r.text().catch(() => '');
+      tb.innerHTML = '<tr><td colspan="6" class="text-secondary">No se pudo cargar (' + r.status + '). ' + esc(detalle.slice(0, 200)) + '</td></tr>';
+      return;
+    }
+    const subs = (await r.json()).suscriptores || [];
+    const confirmados = subs.filter(s => s.status === 'confirmed').length;
+    tot.textContent = subs.length ? subs.length + ' suscritos · ' + confirmados + ' confirmados' : '';
+    tb.innerHTML = subs.length ? subs.map(s => `<tr>
+      <td class="fw-medium">${esc(s.email)}</td>
+      <td><span class="badge bg-${s.status === 'confirmed' ? 'green' : 'yellow'}-lt">${s.status === 'confirmed' ? 'Confirmado' : esc(s.status || 'pendiente')}</span></td>
+      <td>${esc(s.country || '—')}</td>
+      <td class="text-secondary small">${esc(s.topics || 'todos')}</td>
+      <td>${FECHA(s.created_at)}</td>
+      <td>${s.confirmed_at ? FECHA(s.confirmed_at) : '—'}</td></tr>`).join('')
+      : '<tr><td colspan="6" class="text-secondary">Todavía nadie se ha suscrito.</td></tr>';
+  }
+
   cargarPagos(); cargar(); cargarCampanas(); cargarActividad(); cargarAbogados();
   APPS_SATELITE.forEach(cargarApp);
+  cargarAmigo();
 })();
 </script>
 </body></html>
