@@ -4,11 +4,11 @@
   --border: #e2e4e8;
   --text-primary: #191919;
   --text-secondary: #666666;
-  /* Acento de PULSO en la familia PlanoExacto (laguna). Pinta la interfaz:
+  /* Acento de PULSO en la familia PlanoExacto (guayaba). Pinta la interfaz:
      botones, enlaces, cifras destacadas. Es aparte de la paleta de datos de
      abajo, que codifica sentidos y tipos de vehículo y no debe tocarse. */
-  --accent: #0F95A4;
-  --accent-soft: #E2F2F4;
+  --accent: #C06376;
+  --accent-soft: #F7E8EB;
 
   /* Paleta de datos: cada color significa algo en las gráficas y la leyenda. */
   --series-blue: #257de0;

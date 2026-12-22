@@ -11,7 +11,7 @@ const CFG = {
   cookie: "pulso_u",
   marca: "PULSO",
   etiqueta: "PULSO VIAL",
-  acento: "laguna",
+  acento: "guayaba",
   sub: "Conteo vehicular y tránsito promedio diario a partir de video de dron.",
 };
 

@@ -205,7 +205,7 @@ const CFG = {
   cookie: "atlas_u",
   marca: "ATLAS",
   etiqueta: "ATLAS",
-  acento: "pacifico",
+  acento: "ocre",
   sub: "Atlas municipal de PlanoExacto.",
 };
 

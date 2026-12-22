@@ -36,13 +36,17 @@ h1 em { font-style: normal; color: var(--terra); }
 
 .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; padding-bottom: 40px; }
 .app-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 10px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
-.app-card:hover { border-color: var(--c); transform: translateY(-2px); }
-.app-card .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; }
-.app-card .ic svg { width: 19px; height: 19px; }
+.app-card:hover { border-color: var(--c-txt); transform: translateY(-2px); }
+/* La pastilla va en color sólido, igual que el favicon de esa app: antes era un
+   tinte del 13 % sobre el panel y sobre fondo oscuro casi no se veía, así que las
+   ocho tarjetas parecían del mismo color. */
+.app-card .ic { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center;
+                background: var(--c); color: #fff; }
+.app-card .ic svg { width: 21px; height: 21px; }
 .app-card h2 { font: 700 18px/1.2 var(--f-display); margin: 0; }
 .app-card .desc { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.5; }
 .app-card .badge { display: inline-block; justify-self: start; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
-.badge.live { background: color-mix(in oklab, var(--c) 15%, var(--panel)); color: var(--c); }
+.badge.live { background: color-mix(in oklab, var(--c-txt) 15%, var(--panel)); color: var(--c-txt); }
 .badge.soon { background: var(--terra-soft); color: var(--terra); }
 
 /* Iconos sutiles por app: fondo apenas teñido + trazo en el color propio
@@ -50,15 +54,26 @@ h1 em { font-style: normal; color: var(--terra); }
    Cada color es el acento que esa app ya declara en familia.css (data-app), para que
    la tarjeta de la portada y la app se vean del mismo color. */
 .app-card { --c: var(--accent); }
-.app-card.remates  { --c: #159B75; } /* mineral   */
-.app-card.atlas    { --c: #08988F; } /* pacifico  */
-.app-card.escucha  { --c: #6580CD; } /* anil      */
-.app-card.observa  { --c: #8177C9; } /* jacaranda */
-.app-card.pulso    { --c: #0F95A4; } /* laguna    */
-.app-card.calibra  { --c: #4189C9; } /* cielo     */
-.app-card.celeste  { --c: #0691BB; } /* caribe    */
-.app-card.amigo    { --c: #0A66C2; } /* el azul propio de mesoameri.ca */
-.app-card .ic { background: color-mix(in oklab, var(--c) 13%, var(--panel)); color: var(--c); }
+/* Los acentos están repartidos a lo ancho de la paleta, no en un tramo seguido:
+   la paleta de familia.css es un degradé pensado para armonizar, así que acentos
+   vecinos se parecen demasiado entre sí. Repartidos así, las dos apps más
+   parecidas quedan al doble de distancia visual.
+   Cada app lleva su pareja de la paleta: --c es el tono sólido de la pastilla, que
+   no cambia con el tema (como el favicon), y --c-d es el tono claro que la paleta
+   usa en modo oscuro, para el texto de la etiqueta y el borde al pasar el cursor. */
+.app-card.remates  { --c: #159B75; --c-d: #3DC79C; } /* mineral   — el verde del logo */
+.app-card.atlas    { --c: #BA7031; --c-d: #EB9551; } /* ocre      — tierra, catastro */
+.app-card.calibra  { --c: #71913A; --c-d: #96BC5A; } /* musgo     — territorio */
+.app-card.celeste  { --c: #0F95A4; --c-d: #08C2D5; } /* laguna    — agua y cielo */
+.app-card.amigo    { --c: #4189C9; --c-d: #61B3FC; } /* cielo     */
+.app-card.observa  { --c: #8177C9; --c-d: #A89EFB; } /* jacaranda */
+.app-card.escucha  { --c: #AB68A9; --c-d: #D98DD7; } /* orquidea  — la guaria morada */
+.app-card.pulso    { --c: #C06376; --c-d: #F3879C; } /* guayaba   — tránsito */
+
+/* En modo oscuro, el texto y el borde pasan al tono claro del acento. */
+.app-card { --c-txt: var(--c); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app-card { --c-txt: var(--c-d); } }
+:root[data-theme="dark"] .app-card { --c-txt: var(--c-d); }
 
 section.about { padding: 32px 0 40px; border-top: 1px solid var(--line); max-width: 600px; margin: 0 auto; text-align: center; }
 section.about h2 { font: 700 clamp(22px, 3vw, 28px)/1.15 var(--f-display); margin: 0 0 12px; }
