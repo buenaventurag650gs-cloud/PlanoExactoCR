@@ -26,7 +26,17 @@ Para agregar un mes nuevo:
 
 La hoja "Cuadro 1" de cada boletín trae el nivel del índice (columna
 "Nivel <mes> <año>"), ya con base y metodología oficiales — nunca se
-recalcula ni se re-escala aquí.
+recalcula ni se re-escala aquí. IMPORTANTE: el INEC cambió el formato de esa
+hoja a mitad de la serie (desde marzo-2025 hasta ~enero-2026 trae una columna
+en blanco al inicio y DOS columnas "Nivel" —la del mes anterior y la del mes
+actual—; desde ~marzo-2026 en adelante no trae columna en blanco y solo una
+"Nivel"). leer_boletin() no asume una posición fija de columna: busca la fila
+de encabezados, ubica la columna "Nivel" cuyo texto nombra el mes y año del
+periodo pedido, y lee cada fila de dato buscando el nombre del índice en
+cualquier columna. El primer boletín bajo la base febrero 2025 es el de
+marzo-2025 (fecha reference de la base ella misma no lleva nivel propio, por
+eso no hay archivo "022025": ese mes es un boletín de la base anterior,
+febrero 2012, y no es comparable con esta serie — nunca se debe mezclar).
 """
 import csv
 import json
@@ -43,8 +53,30 @@ FUENTES = RAIZ / "observa" / "datos" / "fuentes"
 FUENTE_IPCONS = ("INEC — Unidad de Índices de Precios, boletín mensual IPCONS "
                   "(Índices de Precios de la Construcción)")
 
-# (archivo en scripts/ref/, periodo "YYYY-MM" del dato que contiene)
+# (archivo en scripts/ref/, periodo "YYYY-MM" del dato que contiene). La base
+# febrero 2025 arranca en marzo 2025 (ver nota arriba sobre por qué no hay
+# febrero 2025 en esta lista).
 ARCHIVOS = [
+    ("inec_ipcons_032025.xlsx", "2025-03"),
+    ("inec_ipcons_042025.xlsx", "2025-04"),
+    ("inec_ipcons_052025.xlsx", "2025-05"),
+    ("inec_ipcons_062025.xlsx", "2025-06"),
+    ("inec_ipcons_072025.xlsx", "2025-07"),
+    ("inec_ipcons_082025.xlsx", "2025-08"),
+    ("inec_ipcons_092025.xlsx", "2025-09"),
+    ("inec_ipcons_102025.xlsx", "2025-10"),
+    ("inec_ipcons_112025.xlsx", "2025-11"),
+    ("inec_ipcons_122025.xlsx", "2025-12"),
+    ("inec_ipcons_012026.xlsx", "2026-01"),
+    ("inec_ipcons_022026.xlsx", "2026-02"),
+    ("inec_ipcons_032026.xlsx", "2026-03"),
+    ("inec_ipcons_042026.xlsx", "2026-04"),
+    ("inec_ipcons_052026.xlsx", "2026-05"),
+    ("inec_ipcons_062026.xlsx", "2026-06"),
+    ("inec_ipcons_072026.xlsx", "2026-07"),
+    ("inec_ipcons_082026.xlsx", "2026-08"),
+    ("inec_ipcons_092026.xlsx", "2026-09"),
+    ("inec_ipcons_102026.xlsx", "2026-10"),
     ("inec_ipcons_112026.xlsx", "2026-11"),
 ]
 
@@ -64,18 +96,54 @@ def norm(s):
 
 INDICE_A_CLAVE_NORM = {norm(k): v for k, v in INDICE_A_CLAVE.items()}
 
+MESES = {
+    1: "enero", 2: "febrero", 3: "marzo", 4: "abril", 5: "mayo", 6: "junio",
+    7: "julio", 8: "agosto", 9: "setiembre", 10: "octubre", 11: "noviembre",
+    12: "diciembre",
+}
 
-def leer_boletin(ruta):
-    """Devuelve {clave_indicador: nivel} para un boletín mensual."""
+
+def leer_boletin(ruta, periodo):
+    """Devuelve {clave_indicador: nivel} para un boletín mensual.
+
+    No asume una posición fija de columna: el INEC cambió el formato de
+    "Cuadro 1" a mitad de la serie (ver nota al inicio del archivo). En su
+    lugar busca la fila de encabezados, ubica la columna "Nivel <mes> <año>"
+    que nombra el periodo pedido, y para cada fila de dato busca el nombre
+    del índice en cualquier columna de esa misma fila.
+    """
+    anio, mes = periodo.split("-")
+    mes_nombre = MESES[int(mes)]
+    objetivo = norm(f"nivel {mes_nombre} {anio}")
+
     wb = openpyxl.load_workbook(ruta, data_only=True)
     ws = wb["Cuadro 1"]
+    filas = list(ws.iter_rows(values_only=True))
+
+    col_nivel = None
+    for row in filas:
+        for i, celda in enumerate(row):
+            if isinstance(celda, str) and norm(celda) == objetivo:
+                col_nivel = i
+                break
+        if col_nivel is not None:
+            break
+    if col_nivel is None:
+        raise ValueError(f"{ruta.name}: no se encontró la columna '{objetivo}' en Cuadro 1")
+
     out = {}
-    for row in ws.iter_rows(values_only=True):
-        if not row or row[0] is None or not isinstance(row[1], str):
+    for row in filas:
+        clave = None
+        for celda in row:
+            if isinstance(celda, str):
+                clave = INDICE_A_CLAVE_NORM.get(norm(celda))
+                if clave is not None:
+                    break
+        if clave is None or col_nivel >= len(row):
             continue
-        clave = INDICE_A_CLAVE_NORM.get(norm(row[1]))
-        if clave is not None:
-            out[clave] = round(float(row[2]), 2)
+        valor = row[col_nivel]
+        if isinstance(valor, (int, float)):
+            out[clave] = round(float(valor), 2)
     return out
 
 
@@ -101,7 +169,7 @@ def main():
         if not ruta.exists():
             print(f"falta {ruta}, se omite {periodo}")
             continue
-        valores = leer_boletin(ruta)
+        valores = leer_boletin(ruta, periodo)
         if not valores:
             print(f"{nombre_archivo}: no se encontró ninguna fila reconocida en Cuadro 1")
             continue

@@ -43,7 +43,7 @@ repite.
 | **MIVAH / INEC** | Fuga constructiva y costo de construcción (cruce CFIA × Compendio del MIVAH). Solo cantón, solo años con Compendio (2016-2018, 2023-2024). |
 | **Hacienda (ONT)** | Valor de terreno de mercado. Solo cantón, 2007-2009 y 2015-2022 (discontinuo). |
 | **CCSS** | Población adscrita a EBAIS (proyección 2019-2050). |
-| **INEC (nacional)** | Índice de precios de edificios e índice de precios de vivienda de interés social (boletín mensual IPCONS). Dato nacional único — el mapa se pinta de un solo color, pero el historial de cualquier zona muestra la serie. Hoy con un solo mes cargado (nov-2026); ver `scripts/construir_ipcons.py` para sumar meses. |
+| **INEC (nacional)** | Índice de precios de edificios e índice de precios de vivienda de interés social (boletín mensual IPCONS). Dato nacional único — el mapa se pinta de un solo color, pero el historial de cualquier zona muestra la serie completa, marzo 2025-noviembre 2026 (21 meses, toda la serie bajo la base vigente). Nuevo mes: `scripts/construir_ipcons.py`. |
 | **MIVAH (Censo 2011)** | Déficit habitacional (total, peso, cuantitativo, cualitativo y sus tres componentes) y totales de viviendas/hogares. Foto única del Censo 2011 — no hay otro censo con este desglose distrital. |
 
 ## Automatización
@@ -62,10 +62,6 @@ repite.
 
 ## Qué falta
 
-- Sumar más meses al IPCONS (hoy solo nov-2026; la base vigente empieza en feb-2025).
-- Geometría en dos resoluciones: `data/distritos.geojson` pesa 4.2 MB desde el cambio
-  al IGN 1:5.000 — conviene una versión liviana para la vista de país completo y cargar
-  la fina solo al hacer zoom.
 - Vista Finca (EstadoFinca) y Vista Serie — ver el documento de arquitectura en el
   Claude Doc "OBSERVA.planoexactocr.com — Estructura de desarrollo".
 - Mover la ingesta de script manual a una base compartida (Cloudflare D1) con `fuente`
