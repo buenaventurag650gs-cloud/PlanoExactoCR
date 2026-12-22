@@ -27,28 +27,34 @@ header { padding: 14px 0; display: flex; align-items: center; justify-content: s
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lg-claro { display: none !important; } :root:not([data-theme="light"]) .lg-oscuro { display: inline-block !important; } }
 :root[data-theme="dark"] .lg-claro { display: none !important; } :root[data-theme="dark"] .lg-oscuro { display: inline-block !important; }
 
-.hero { text-align: center; padding: 48px 0 40px; max-width: 680px; margin: 0 auto; }
+.hero { text-align: center; padding: 48px 0 32px; max-width: 680px; margin: 0 auto; }
 h1 { font: 800 clamp(32px, 5vw, 52px)/1.05 var(--f-display); letter-spacing: -.02em; margin: 0 0 16px; }
 h1 em { font-style: normal; color: var(--terra); }
 .lead { font-size: 18px; color: var(--muted); margin: 0 auto 32px; max-width: 42em; }
 
+.vista { max-width: 920px; margin: 0 auto 12px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px -28px rgba(0,0,0,.35); }
+.vista img { display: block; width: 100%; height: auto; }
+.vista-pie { text-align: center; font-size: 13px; color: var(--muted); margin: 0 0 40px; }
+
 .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; padding-bottom: 40px; }
 .app-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 10px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
 .app-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-.app-card .ic { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; color: #fff; font-size: 20px; }
+.app-card .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; }
+.app-card .ic svg { width: 19px; height: 19px; }
 .app-card h2 { font: 700 18px/1.2 var(--f-display); margin: 0; }
 .app-card .desc { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.5; }
-.app-card .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.app-card .badge { display: inline-block; justify-self: start; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
 .badge.live { background: color-mix(in oklab, var(--accent) 15%, var(--panel)); color: var(--accent); }
 .badge.soon { background: var(--terra-soft); color: var(--terra); }
 
-/* colores de icono por app */
-.ic.remates  { background: #159B75; }
-.ic.atlas    { background: #0691BB; }
-.ic.escucha  { background: #BA7031; }
-.ic.observa  { background: #996FBC; }
-.ic.pulso    { background: #C06376; }
-.ic.calibra  { background: #71913A; }
+/* Iconos sutiles por app: fondo apenas teñido + trazo en el color propio
+   (mismo lenguaje visual que los íconos de línea de remates.planoexactocr.com). */
+.ic.remates  { background: color-mix(in oklab, #159B75 13%, var(--panel)); color: #159B75; }
+.ic.atlas    { background: color-mix(in oklab, #0691BB 13%, var(--panel)); color: #0691BB; }
+.ic.escucha  { background: color-mix(in oklab, #BA7031 13%, var(--panel)); color: #BA7031; }
+.ic.observa  { background: color-mix(in oklab, #996FBC 13%, var(--panel)); color: #996FBC; }
+.ic.pulso    { background: color-mix(in oklab, #C06376 13%, var(--panel)); color: #C06376; }
+.ic.calibra  { background: color-mix(in oklab, #71913A 13%, var(--panel)); color: #71913A; }
 
 section.about { padding: 32px 0 40px; border-top: 1px solid var(--line); max-width: 600px; margin: 0 auto; text-align: center; }
 section.about h2 { font: 700 clamp(22px, 3vw, 28px)/1.15 var(--f-display); margin: 0 0 12px; }
@@ -77,39 +83,44 @@ footer a { color: var(--muted); text-decoration: none; } footer a:hover { color:
     <p class="lead">Una familia de herramientas que reúne, cruza y presenta la información pública que necesitás para tomar decisiones sobre propiedades, territorio y mercado inmobiliario.</p>
   </div>
 
+  <div class="vista">
+    <img src="/assets/img/vista-app.webp" alt="Mapa de remates judiciales de PlanoExactoCR, con filtros por ubicación, etapa del remate y base, y la lista de fincas vigentes" width="800" height="500" loading="lazy">
+  </div>
+  <p class="vista-pie">Remates, una de las apps de la familia, en uso.</p>
+
   <div class="apps">
     <a class="app-card" href="https://remates.planoexactocr.com/">
-      <span class="ic remates" aria-hidden="true">🏛️</span>
+      <span class="ic remates" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></span>
       <h2>REMATES</h2>
       <p class="desc">Todos los remates judiciales de inmuebles de Costa Rica en el mapa, con catastro, plan regulador, valor de Hacienda, agua, señal y entorno.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card" href="https://atlas.planoexactocr.com/">
-      <span class="ic atlas" aria-hidden="true">🗺️</span>
+      <span class="ic atlas" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
       <h2>ATLAS</h2>
       <p class="desc">Visor catastral público con capas de plan regulador, ortofotos, zonas de riesgo y servicios públicos. Buscá por plano o finca.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card" href="https://escucha.planoexactocr.com/">
-      <span class="ic escucha" aria-hidden="true">🏛️</span>
+      <span class="ic escucha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10M19 21V10"/><path d="M3 10l9-6 9 6"/><path d="M9 21v-6h6v6"/></svg></span>
       <h2>ESCUCHA</h2>
       <p class="desc">Observatorio de concejos municipales: actas, acuerdos y votaciones de los cantones de Costa Rica, organizados y fáciles de buscar.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card" href="https://observa.planoexactocr.com/">
-      <span class="ic observa" aria-hidden="true">📊</span>
+      <span class="ic observa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg></span>
       <h2>OBSERVA</h2>
       <p class="desc">Observatorio inmobiliario: tendencias de precio por zona, volúmenes de oferta y datos de mercado de propiedades en Costa Rica.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card" href="https://calibra.planoexactocr.com/">
-      <span class="ic calibra" aria-hidden="true">🎚️</span>
+      <span class="ic calibra" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg></span>
       <h2>CALIBRA</h2>
       <p class="desc">Herramienta para calibrar planes reguladores territoriales: transectos, coberturas y perfiles de cada zona del cantón.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card" href="https://pulso.planoexactocr.com/">
-      <span class="ic pulso" aria-hidden="true">🚗</span>
+      <span class="ic pulso" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg></span>
       <h2>PULSO VIAL</h2>
       <p class="desc">Conteo de tránsito promedio diario (TPD) a partir de video de dron con inteligencia artificial, para estudios viales.</p>
       <span class="badge soon">Próximamente</span>
