@@ -1209,13 +1209,16 @@
   },
   {
    "id": "osm-facilidades-comunales",
-   "titulo": "Instalaciones deportivas, comunales, culturales y mercados en OpenStreetMap",
+   "titulo": "Instalaciones deportivas, comunales, culturales, parques, mercados y terminales en OpenStreetMap",
    "tema": "Equipamiento comunal",
    "institucion": "OpenStreetMap (Overpass API)",
-   "fuenteTexto": "OpenStreetMap, vía Overpass API — canchas, gimnasios, piscinas, salones comunales, casas de la cultura, museos, teatros, cines y mercados (misma capa 'Facilidades comunales' del atlas PlanoExactoCR)",
+   "fuenteTexto": "OpenStreetMap, vía Overpass API — canchas, gimnasios, piscinas, salones comunales, casas de la cultura, museos, teatros, cines, parques, mercados y terminales de buses (misma capa 'Facilidades comunales' del atlas PlanoExactoCR)",
    "dae": [
+    "DAE-006.3",
+    "DAE-008.1",
     "DAE-008.3",
-    "DAE-008.5"
+    "DAE-008.5",
+    "DAE-009.1"
    ],
    "forma": "tabla",
    "acceso": "directo",
@@ -1223,7 +1226,7 @@
    "servicio": {
     "tipo": "overpass",
     "clasificar": "comunal",
-    "selectores": "node[\"leisure\"~\"^(sports_centre|pitch|stadium|track|swimming_pool|fitness_centre)$\"];way[\"leisure\"~\"^(sports_centre|pitch|stadium|track|swimming_pool|fitness_centre)$\"];node[\"amenity\"~\"^(community_centre|social_facility|marketplace|arts_centre|theatre|cinema|townhall)$\"];way[\"amenity\"~\"^(community_centre|social_facility|marketplace|arts_centre|theatre|cinema|townhall)$\"];node[\"tourism\"=\"museum\"];way[\"tourism\"=\"museum\"];",
+    "selectores": "node[\"leisure\"~\"^(sports_centre|pitch|stadium|track|swimming_pool|fitness_centre)$\"];way[\"leisure\"~\"^(sports_centre|pitch|stadium|track|swimming_pool|fitness_centre)$\"];node[\"leisure\"=\"park\"];way[\"leisure\"=\"park\"];node[\"amenity\"~\"^(community_centre|social_facility|marketplace|arts_centre|theatre|cinema|townhall|bus_station)$\"];way[\"amenity\"~\"^(community_centre|social_facility|marketplace|arts_centre|theatre|cinema|townhall|bus_station)$\"];node[\"public_transport\"=\"station\"];way[\"public_transport\"=\"station\"];node[\"tourism\"=\"museum\"];way[\"tourism\"=\"museum\"];",
     "filtro": {
      "tipo": "bbox"
     }
@@ -1255,6 +1258,12 @@
      "v": "Deportivo"
     },
     {
+     "t": "Parques y áreas verdes (OSM)",
+     "op": "contar",
+     "k": "categoria",
+     "v": "Parque"
+    },
+    {
      "t": "Salones comunales y afines (OSM)",
      "op": "contar",
      "k": "categoria",
@@ -1271,9 +1280,15 @@
      "op": "contar",
      "k": "categoria",
      "v": "Cultural"
+    },
+    {
+     "t": "Terminales y estaciones de transporte (OSM)",
+     "op": "contar",
+     "k": "categoria",
+     "v": "Terminal de transporte"
     }
    ],
-   "alcance": "OpenStreetMap no es un registro oficial: no sustituye el inventario municipal ni dice quién administra cada instalación, en qué estado está o si tiene equipamiento. Cuenta canchas, gimnasios, piscinas y polideportivos (leisure), salones comunales, casas de la cultura y salones municipales, mercados (sin distinguir mercado municipal permanente de feria del agricultor, porque OpenStreetMap no siempre marca esa diferencia), y museos, teatros y cines. No incluye CEN-CINAI ni centros de cuido (no tienen una etiqueta propia y consistente en OpenStreetMap). La cobertura de OSM en Costa Rica es despareja por cantón: un cantón con pocos resultados puede tener más instalaciones reales de las que aparecen aquí. Se consulta directo desde el navegador, igual que la capa del atlas."
+   "alcance": "OpenStreetMap no es un registro oficial: no sustituye el inventario municipal ni dice quién administra cada instalación, en qué estado está o si tiene equipamiento. Cuenta canchas, gimnasios, piscinas y polideportivos (leisure, sin incluir parques), parques y áreas verdes etiquetadas como leisure=park (sin distinguir parque urbano de plaza o área verde residual, porque OpenStreetMap no siempre marca esa diferencia, y sin su área en m²: esta fuente solo cuenta cuántos hay, no cuánto miden), salones comunales, casas de la cultura y salones municipales, mercados (sin distinguir mercado municipal permanente de feria del agricultor), museos, teatros y cines, y terminales o estaciones de transporte público (sin su capacidad ni si son formales o informales: muchas terminales de buses en Costa Rica no están mapeadas en OpenStreetMap, así que un cantón sin resultados puede sí tener terminal). No incluye CEN-CINAI ni centros de cuido (no tienen una etiqueta propia y consistente en OpenStreetMap). La cobertura de OSM en Costa Rica es despareja por cantón: un cantón con pocos resultados puede tener más instalaciones reales de las que aparecen aquí. Se consulta directo desde el navegador, igual que la capa del atlas."
   },
   {
    "id": "sinac-areas-protegidas",

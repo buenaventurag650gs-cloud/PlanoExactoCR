@@ -193,13 +193,18 @@
     // facilidades comunales (deporte, salones comunales, cultura, mercados). Se elige
     // con s.clasificar para no tocar el resultado de las fuentes que ya usan esto.
     var clasificar = s.clasificar === 'comunal' ? function (t) {
-      var categoria = t.leisure ? 'Deportivo'
-        : t.amenity === 'marketplace' ? 'Mercado'
-          : (t.amenity === 'community_centre' || t.amenity === 'social_facility' || t.amenity === 'townhall') ? 'Comunal'
-            : (t.amenity === 'arts_centre' || t.amenity === 'theatre' || t.amenity === 'cinema') ? 'Cultural'
-              : t.tourism === 'museum' ? 'Cultural'
-                : 'Otro';
-      var subtipo = t.leisure || t.amenity || t.tourism || '';
+      // El orden importa: "park" cae también bajo la etiqueta genérica leisure=*, así que se
+      // revisa aparte y primero para no mezclarlo con canchas/gimnasios ("Deportivo"). Lo
+      // mismo con las terminales: bus_station es un amenity más, pero se separa de "Servicio".
+      var categoria = t.leisure === 'park' ? 'Parque'
+        : t.leisure ? 'Deportivo'
+          : (t.amenity === 'bus_station' || t.public_transport === 'station') ? 'Terminal de transporte'
+            : t.amenity === 'marketplace' ? 'Mercado'
+              : (t.amenity === 'community_centre' || t.amenity === 'social_facility' || t.amenity === 'townhall') ? 'Comunal'
+                : (t.amenity === 'arts_centre' || t.amenity === 'theatre' || t.amenity === 'cinema') ? 'Cultural'
+                  : t.tourism === 'museum' ? 'Cultural'
+                    : 'Otro';
+      var subtipo = t.leisure || t.amenity || t.public_transport || t.tourism || '';
       return { categoria: categoria, subtipo: subtipo };
     } : function (t) {
       var categoria = t.shop ? 'Comercio'
