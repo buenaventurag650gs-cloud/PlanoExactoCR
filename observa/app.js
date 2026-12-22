@@ -7,7 +7,7 @@
 // sale del CFIA; MIVAH/INVU/BCCR quedan listados aparte para cuando se conecten más
 // indicadores de esas fuentes (p. ej. el déficit habitacional ya vive en el Atlas, no
 // aquí, y el índice de precios del BCCR sigue pendiente — ver LEEME.md).
-const FUENTES_GRUPO = ["CFIA", "MIVAH / INEC", "Hacienda (ONT)", "CCSS", "INEC (nacional)"];
+const FUENTES_GRUPO = ["CFIA", "MIVAH / INEC", "Hacienda (ONT)", "CCSS", "INEC (nacional)", "MIVAH (Censo 2011)"];
 
 const ETIQUETAS = {
   intencion_construccion: {
@@ -105,6 +105,60 @@ const ETIQUETAS = {
     unidad: "índice",
     fuente: "INEC (nacional)",
     detalle: "Índice de Precios de Viviendas de Interés Social del INEC (boletín mensual IPCONS). Es un dato NACIONAL único — el INEC no lo desglosa por cantón ni distrito — por eso el mapa se pinta de un solo color: lo que varía aquí es el tiempo, no el territorio.",
+  },
+  deficit_habitacional: {
+    nombre: "Déficit habitacional",
+    unidad: "viviendas",
+    fuente: "MIVAH (Censo 2011)",
+    detalle: "Déficit habitacional total: cuantitativo (faltan viviendas) más cualitativo (las que hay, pero en mal estado o con hacinamiento). Censo 2011 (MIVAH/INEC) — es una sola foto, no una serie: no existe otro censo con este desglose por distrito.",
+  },
+  peso_deficit_habitacional: {
+    nombre: "Peso del déficit habitacional",
+    unidad: "%",
+    fuente: "MIVAH (Censo 2011)",
+    detalle: "Déficit habitacional como porcentaje del total de hogares de la zona. Censo 2011 (MIVAH/INEC).",
+  },
+  deficit_cuantitativo: {
+    nombre: "Déficit cuantitativo",
+    unidad: "viviendas",
+    fuente: "MIVAH (Censo 2011)",
+    detalle: "Viviendas que faltan (hogares sin una vivienda propia o en viviendas no recuperables). Censo 2011 (MIVAH/INEC).",
+  },
+  deficit_cualitativo: {
+    nombre: "Déficit cualitativo",
+    unidad: "viviendas",
+    fuente: "MIVAH (Censo 2011)",
+    detalle: "Viviendas que existen pero no cumplen condiciones mínimas: mal estado físico o hacinamiento. Censo 2011 (MIVAH/INEC).",
+  },
+  viviendas_mal_estado: {
+    nombre: "Viviendas en mal estado",
+    unidad: "viviendas",
+    fuente: "MIVAH (Censo 2011)",
+    detalle: "Viviendas en mal estado físico (parte del déficit cualitativo). Censo 2011 (MIVAH/INEC).",
+  },
+  viviendas_regular_con_hacinamiento: {
+    nombre: "Viviendas regulares con hacinamiento",
+    unidad: "viviendas",
+    fuente: "MIVAH (Censo 2011)",
+    detalle: "Viviendas en estado físico regular, con hacinamiento (parte del déficit cualitativo). Censo 2011 (MIVAH/INEC).",
+  },
+  viviendas_buen_estado_con_hacinamiento: {
+    nombre: "Viviendas en buen estado con hacinamiento",
+    unidad: "viviendas",
+    fuente: "MIVAH (Censo 2011)",
+    detalle: "Viviendas en buen estado físico, pero con hacinamiento (parte del déficit cualitativo: tener buena casa no quita el hacinamiento). Censo 2011 (MIVAH/INEC).",
+  },
+  total_viviendas_ocupadas: {
+    nombre: "Total de viviendas ocupadas",
+    unidad: "viviendas",
+    fuente: "MIVAH (Censo 2011)",
+    detalle: "Total de viviendas individuales ocupadas. Censo 2011 (MIVAH/INEC).",
+  },
+  total_hogares: {
+    nombre: "Total de hogares",
+    unidad: "hogares",
+    fuente: "MIVAH (Censo 2011)",
+    detalle: "Total de hogares (un hogar puede compartir vivienda con otro). Censo 2011 (MIVAH/INEC).",
   },
 };
 

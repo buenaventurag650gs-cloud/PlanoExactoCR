@@ -52,6 +52,7 @@ FUENTE_ONT = "ONT, Ministerio de Hacienda — referencias de valor de terreno"
 FUENTE_CCSS = "CCSS — Dashboard de Población Adscrita (proyección 2019-2050)"
 FUENTE_IPCONS = ("INEC — Unidad de Índices de Precios, boletín mensual IPCONS "
                   "(Índices de Precios de la Construcción)")
+FUENTE_DEFICIT = "MIVAH — Déficit habitacional por cantón y distrito, Censo 2011 (INEC)"
 
 # Pisos promedio: por debajo de este número de proyectos con el dato registrado, el
 # promedio es ruido (un solo edificio alto mueve toda la zona), así que no se publica.
@@ -70,6 +71,31 @@ ARCHIVO_POBLACION = {
 ARCHIVO_IPCONS = {
     "canton": "indice_construccion_cantonal.csv",
     "distrito": "indice_construccion_distrital.csv",
+}
+
+ARCHIVO_DEFICIT = {
+    "canton": ("deficit_mivah_cantonal.csv", "codigo_canton", "canton"),
+    "distrito": ("deficit_mivah_distrital.csv", "codigo_distrito", "distrito"),
+}
+
+# Columna del CSV -> (clave de indicador en OBSERVA, unidad). Etiquetas y relaciones
+# verificadas contra los encabezados reales de la hoja del MIVAH (no son un cálculo
+# propio): dh = cuantitativo + cualitativo; cualitativo = mal_estado +
+# regular_hacinamiento + bueno_hacinamiento (las tres son viviendas CON déficit
+# cualitativo, aunque "bueno_hacinamiento" suene a que no debería contar: la hoja dice
+# literalmente "Viviendas en estado físico bueno CON hacinamiento").
+COLUMNAS_DEFICIT = {
+    "dh": ("deficit_habitacional", "viviendas"),
+    "cuantitativo": ("deficit_cuantitativo", "viviendas"),
+    "cualitativo": ("deficit_cualitativo", "viviendas"),
+    "mal_estado": ("viviendas_mal_estado", "viviendas"),
+    "regular_hacinamiento": ("viviendas_regular_con_hacinamiento", "viviendas"),
+    "bueno_hacinamiento": ("viviendas_buen_estado_con_hacinamiento", "viviendas"),
+    "total_viviendas": ("total_viviendas_ocupadas", "viviendas"),
+    "total_hogares": ("total_hogares", "hogares"),
+    # peso_dh no se transcribe tal cual (viene como fracción de total_hogares, p. ej.
+    # 0.148): se multiplica por 100 al armar la fila, para que quede en las mismas
+    # unidades (%) que el resto de indicadores porcentuales de OBSERVA.
 }
 
 INDICADORES = {
@@ -136,6 +162,42 @@ INDICADORES = {
     "indice_precios_vivienda_interes_social": {
         "descripcion": "Índice de Precios de Viviendas de Interés Social (INEC, IPCONS); dato NACIONAL único, igual en todas las zonas",
         "unidad": "índice",
+    },
+    "deficit_habitacional": {
+        "descripcion": "Déficit habitacional total (cuantitativo + cualitativo), Censo 2011 (MIVAH/INEC). Foto única: no hay otro censo con este desglose distrital",
+        "unidad": "viviendas",
+    },
+    "peso_deficit_habitacional": {
+        "descripcion": "Déficit habitacional como % del total de hogares, Censo 2011 (MIVAH/INEC)",
+        "unidad": "%",
+    },
+    "deficit_cuantitativo": {
+        "descripcion": "Déficit cuantitativo (faltan viviendas), Censo 2011 (MIVAH/INEC)",
+        "unidad": "viviendas",
+    },
+    "deficit_cualitativo": {
+        "descripcion": "Déficit cualitativo (viviendas que existen pero en mal estado o con hacinamiento), Censo 2011 (MIVAH/INEC)",
+        "unidad": "viviendas",
+    },
+    "viviendas_mal_estado": {
+        "descripcion": "Viviendas en mal estado físico (parte del déficit cualitativo), Censo 2011 (MIVAH/INEC)",
+        "unidad": "viviendas",
+    },
+    "viviendas_regular_con_hacinamiento": {
+        "descripcion": "Viviendas en estado físico regular con hacinamiento (parte del déficit cualitativo), Censo 2011 (MIVAH/INEC)",
+        "unidad": "viviendas",
+    },
+    "viviendas_buen_estado_con_hacinamiento": {
+        "descripcion": "Viviendas en buen estado físico pero con hacinamiento (parte del déficit cualitativo), Censo 2011 (MIVAH/INEC)",
+        "unidad": "viviendas",
+    },
+    "total_viviendas_ocupadas": {
+        "descripcion": "Total de viviendas individuales ocupadas, Censo 2011 (MIVAH/INEC)",
+        "unidad": "viviendas",
+    },
+    "total_hogares": {
+        "descripcion": "Total de hogares, Censo 2011 (MIVAH/INEC)",
+        "unidad": "hogares",
     },
 }
 
@@ -256,6 +318,24 @@ def main():
                                   "periodo": r["periodo"], "fecha_captura": hoy, "estado": "calculado",
                                   "indicador": r["indicador"], "valor": float(r["valor"]),
                                   "cobertura": 1, "fuente": FUENTE_IPCONS})
+
+        # Déficit habitacional (MIVAH, Censo 2011): una sola foto, 2011, igual que
+        # valor_terreno_mercado y población arriba no tiene periodos del CFIA.
+        archivo_def, col_codigo, col_nombre = ARCHIVO_DEFICIT[nivel]
+        ruta_def = FUENTES / archivo_def
+        if ruta_def.exists():
+            with ruta_def.open(encoding="utf-8") as fh:
+                for r in csv.DictReader(fh):
+                    codigo = int(r[col_codigo])
+                    base_def = {"codigo_zona": codigo, "zona": r[col_nombre], "periodo": r["periodo"],
+                                "fecha_captura": hoy, "estado": "calculado"}
+                    for columna, (indicador, _unidad) in COLUMNAS_DEFICIT.items():
+                        filas.append({**base_def, "indicador": indicador,
+                                      "valor": round(float(r[columna]), 1),
+                                      "cobertura": 1, "fuente": FUENTE_DEFICIT})
+                    filas.append({**base_def, "indicador": "peso_deficit_habitacional",
+                                  "valor": round(float(r["peso_dh"]) * 100, 2),
+                                  "cobertura": 1, "fuente": FUENTE_DEFICIT})
 
         presentes = {f["indicador"] for f in filas}
 

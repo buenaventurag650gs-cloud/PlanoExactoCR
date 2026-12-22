@@ -97,6 +97,11 @@
   (% de hogares en déficit), `cuantitativo` (hogares que necesitan vivienda nueva),
   `cualitativo` (viviendas con carencias que se pueden reparar), `total_viviendas`,
   `total_hogares`, `mal_estado`, `regular_hacinamiento`, `bueno_hacinamiento`.
+  Verificado contra los encabezados reales de la hoja del MIVAH: `dh` = `cuantitativo`
+  + `cualitativo`, y `cualitativo` = `mal_estado` + `regular_hacinamiento` +
+  `bueno_hacinamiento` — las tres son viviendas CON déficit cualitativo (el nombre
+  "bueno_hacinamiento" engaña: es "viviendas en buen estado físico, pero con
+  hacinamiento", no viviendas sin problema).
 
   Es una sola foto de 2011, no una serie — el INEC no ha vuelto a publicar el déficit
   desagregado a distrito desde entonces (las Estimaciones 2022 que usa el Atlas para
@@ -126,8 +131,10 @@
   El déficit **cuantitativo** por distrito (`deficit_mivah_distrital.csv` →
   `scripts/build_deficit_cuantitativo_geojson.py` → `muni/datos/deficit_cuantitativo_distrital.geojson`)
   ya está conectado al Atlas como capa nueva (llena el hueco que M8.6 tenía
-  documentado). El cantonal y el resto de columnas distritales quedan en este CSV,
-  listos para usarse, pero aún no están conectados a ninguna capa/indicador.
+  documentado). Las 9 columnas (`dh`, `peso_dh`, `cuantitativo`, `cualitativo`,
+  `mal_estado`, `regular_hacinamiento`, `bueno_hacinamiento`, `total_viviendas`,
+  `total_hogares`) también están conectadas como indicadores de OBSERVA, cantón y
+  distrito, bajo la fuente "MIVAH (Censo 2011)" — ver `scripts/build_indicador_zona.py`.
 
 `codigo_canton` es el código de tres dígitos que ya usa `data/cantones.geojson` (campo
 `c`: provincia + cantón, ej. `601` = Puntarenas). `fuga_constructiva` y
