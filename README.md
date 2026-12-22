@@ -13,6 +13,12 @@ PlanoExactoCR: visor de remates judiciales de fincas en Costa Rica, ubicados por
 - `data/planes_reguladores.geojson` — estado del plan regulador por cantón (INVU vía SNIT).
 - `data/salud.json` — sedes de salud de la CCSS.
 - `data/cantones.geojson`, `data/zonasvida.geojson` — límites cantonales y zonas de vida.
+- `data/cantones_liviano.geojson`, `data/distritos_liviano.geojson` — mismos 84 cantones
+  y 494 distritos de los dos archivos de arriba, simplificados con mapshaper (topología
+  compartida, mismos códigos y nombres). Los usa OBSERVA para la carga inicial del mapa
+  de país completo (85% más livianos), trayendo la versión precisa del IGN solo al hacer
+  zoom a una zona puntual — ver `observa/app.js`. El resto de apps (remates, muni, pulso)
+  sigue usando la precisa, que no cambia.
 - `netlify/edge-functions/api.ts` — puente a servicios públicos: `/api/plano`, `/api/finca` (catastro SNIT) y `/api/cobertura` (MINAE).
 - `netlify/edge-functions/auth.ts` — contraseña de la etapa de prueba (variable `SITE_PASSWORD` en Netlify).
 - `scripts/` — extractor de edictos y armado de datos (base del robot diario, fase siguiente).

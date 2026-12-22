@@ -16,8 +16,10 @@ repite.
   (selector de nivel), con selector de indicador agrupado por fuente, ficha de detalle
   al hacer clic en una zona (historial completo + comparador de 2 zonas + loop de
   reproducción por periodo), y "sin dato" siempre en blanco, nunca en cero. La capa
-  base (`data/cantones.geojson` / `data/distritos.geojson`, geometría oficial del IGN
-  1:5.000) se reutiliza en vivo desde `planoexactocr.com` — no se duplica.
+  base se reutiliza en vivo desde `planoexactocr.com` — no se duplica. Arranca con
+  `data/cantones_liviano.geojson` / `data/distritos_liviano.geojson` (mismas zonas,
+  simplificadas, ~85% más livianas) y solo trae la precisa del IGN 1:5.000
+  (`data/cantones.geojson` / `data/distritos.geojson`) al hacer zoom a una zona puntual.
 - `metodologia.html` — página pública: qué mide cada indicador, de qué fuente sale y
   qué quiere decir la cobertura. Enlazada desde el mapa.
 - `datos/indicador_zona.json` (84 cantones) y `datos/indicador_distrito.json` (494

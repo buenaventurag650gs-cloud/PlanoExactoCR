@@ -1,6 +1,9 @@
 // OBSERVA — mapa coroplético por indicador, en dos niveles territoriales.
 // Geometría: se reutiliza la misma que ya sirve planoexactocr.com y que lee muni/app.js
-// (cantones.geojson, distritos.geojson) — no se duplica.
+// (cantones.geojson, distritos.geojson) — no se duplica el archivo. Pero sí se usa una
+// versión simplificada (cantones_liviano.geojson, distritos_liviano.geojson) para la
+// carga inicial, y solo se trae la precisa del IGN cuando el usuario hace zoom a una
+// zona puntual (ver NIVELES, UMBRAL_ZOOM_FINO y cambiarResolucion más abajo).
 // Indicadores propios: observa/datos/indicador_zona.json y indicador_distrito.json.
 
 // "fuente" agrupa el selector de indicador en subcategorías (<optgroup>). Hoy casi todo
@@ -162,18 +165,30 @@ const ETIQUETAS = {
   },
 };
 
+// Dos resoluciones de geometría por nivel. OBSERVA es un mapa coroplético de país
+// completo, no una herramienta catastral: no necesita el trazo preciso del IGN
+// 1:5.000 (geoFino, el mismo que usa muni/app.js) salvo cuando el usuario hace zoom
+// a una zona puntual. "liviano" es ese mismo trazo simplificado con mapshaper
+// (-simplify dp, topología compartida para que los límites entre zonas sigan
+// calzando) — 84 cantones y 494 distritos idénticos, solo con menos vértices.
+// La carga inicial siempre usa "liviano" (cantones: 2,0 MB → 300 kB; distritos:
+// 4,3 MB → 685 kB); geoFino se trae una sola vez, bajo demanda, al cruzar
+// UMBRAL_ZOOM_FINO (ver más abajo).
 const NIVELES = {
   canton: {
     datos: "datos/indicador_zona.json",
-    geo: "https://planoexactocr.com/data/cantones.geojson",
+    geoLiviano: "https://planoexactocr.com/data/cantones_liviano.geojson",
+    geoFino: "https://planoexactocr.com/data/cantones.geojson",
     nombre: (p) => p.k,
   },
   distrito: {
     datos: "datos/indicador_distrito.json",
-    geo: "https://planoexactocr.com/data/distritos.geojson",
+    geoLiviano: "https://planoexactocr.com/data/distritos_liviano.geojson",
+    geoFino: "https://planoexactocr.com/data/distritos.geojson",
     nombre: (p) => `${p.d}, ${p.k}`,
   },
 };
+const UMBRAL_ZOOM_FINO = 11; // vista inicial es zoom 8 (país completo); 11 ya es escala de cantón/distrito individual
 
 // Escala de intensidad: se arma con el acento de la app (--a-l de familia.css), de casi papel a casi tinta.
 function hexARgb(h) { h = h.replace("#", ""); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
@@ -262,13 +277,42 @@ async function cargar() {
   async function nivelDatos(nivel) {
     if (!cache[nivel]) {
       const cfg = NIVELES[nivel];
-      const [geo, crudo] = await Promise.all([
-        fetch(cfg.geo).then((r) => r.json()),
+      const [geoLiviano, crudo] = await Promise.all([
+        fetch(cfg.geoLiviano).then((r) => r.json()),
         fetch(cfg.datos).then((r) => r.json()),
       ]);
-      cache[nivel] = { geo, ...decodificar(crudo), nombre: cfg.nombre };
+      // geoLiviano: se queda fija, siempre disponible para volver a ella.
+      // geo: la geometría activa para dibujar (arranca en liviano).
+      // geoFino: null hasta que cambiarResolucion() la trae (una sola vez por nivel).
+      cache[nivel] = { geo: geoLiviano, geoLiviano, geoFino: null, geoFinoPidiendo: false, ...decodificar(crudo), nombre: cfg.nombre };
     }
     return cache[nivel];
+  }
+
+  // Trae (una sola vez por nivel) la geometría fina del IGN y, si el nivel sigue
+  // siendo el activo cuando llega, redibuja con ella. Vuelve a la liviana si el
+  // usuario hace zoom-out otra vez, sin volver a pedirla (ambas quedan en caché).
+  async function cambiarResolucion(nivel, fino) {
+    const c = cache[nivel];
+    if (!c) return;
+    if (fino) {
+      if (c.geoFino) {
+        c.geo = c.geoFino;
+      } else if (!c.geoFinoPidiendo) {
+        c.geoFinoPidiendo = true; // evita pedir el archivo dos veces si el zoom oscila mientras carga
+        try {
+          c.geoFino = await fetch(NIVELES[nivel].geoFino).then((r) => r.json());
+          c.geo = c.geoFino;
+        } finally {
+          c.geoFinoPidiendo = false;
+        }
+      } else {
+        return; // ya hay una petición en curso; cuando llegue, geo quedará en fino igual
+      }
+    } else {
+      c.geo = c.geoLiviano;
+    }
+    if (nivel === nivelActivo) dibujar();
   }
 
   let nivelActivo = "canton";
@@ -276,6 +320,17 @@ async function cargar() {
   let periodoActivo;
   let capa;
   let actual = await nivelDatos("canton");
+
+  // Cambia de geometría liviana a fina (o viceversa) solo al cruzar el umbral, no en
+  // cada pixel de zoom — mapa.getZoom() es un entero, así que esto ya corre poco.
+  let finoActivo = false;
+  function revisarResolucion() {
+    const quiereFino = mapa.getZoom() >= UMBRAL_ZOOM_FINO;
+    if (quiereFino === finoActivo) return;
+    finoActivo = quiereFino;
+    cambiarResolucion(nivelActivo, quiereFino);
+  }
+  mapa.on("zoomend", revisarResolucion);
 
   // Periodo por defecto: el de mejor cobertura, no el más reciente. En
   // valor_terreno_mercado el último año (2022) tiene menos zonas con dato que años
@@ -609,6 +664,7 @@ async function cargar() {
       cerrarFicha();
       cerrarComparar();
       actual = await nivelDatos(nivelActivo);
+      if (finoActivo) await cambiarResolucion(nivelActivo, true); // ya se había cruzado el umbral: traer la fina de este nivel también
       refrescar();
     } finally {
       sel.disabled = false;
