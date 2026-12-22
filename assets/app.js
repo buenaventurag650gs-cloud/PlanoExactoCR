@@ -1873,7 +1873,7 @@
   const utmQ = () => { const q = new URLSearchParams(location.search), u = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'ref'].forEach(k => { if (q.get(k)) u[k] = q.get(k).slice(0, 60); }); return u; };
   function openIngreso(porque) {
     const I = PX.ingreso, vuelta = location.pathname + location.hash, utm = utmQ(), f = Object.values(utm).join('/');
-    ventana({ titulo: 'Entra a PlanoExactoCR', tam: 'sm', marca: true,
+    ventana({ titulo: 'Entra a REMATES', tam: 'sm', marca: true,
       cuerpo: `${porque ? `<div class="alert alert-info"><div>${esc(porque)}</div></div>` : ''}
         <p class="text-secondary">Si es tu primera vez, se crea tu cuenta gratis. Sin contraseñas.</p>
         ${I.google ? `<a class="btn w-100" href="/auth/google?v=${encodeURIComponent(vuelta)}${f ? '&f=' + encodeURIComponent(f) : ''}${utm.ref ? '&ref=' + encodeURIComponent(utm.ref) : ''}">${GLOGO}Continuar con Google</a>` : ''}

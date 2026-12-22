@@ -32,10 +32,16 @@ h1 em { font-style: normal; color: var(--terra); }
 
 .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; padding-bottom: 40px; }
 .app-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 10px; align-content: start; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
-/* La captura de la app, dentro de su propia casilla. Va al ancho de la tarjeta,
-   pegada al borde de arriba, con el mismo redondeo que la esquina. */
+/* La captura de la app, dentro de su propia casilla, con un marco de ventana de
+   navegador (puntos + la dirección real) para que se note que es la app en vivo. */
 .app-card .shot { margin: -22px -22px 4px; border-bottom: 1px solid var(--line);
                   border-radius: 13px 13px 0 0; overflow: hidden; background: var(--bg); }
+.app-card .shot-bar { display: flex; align-items: center; gap: 6px; padding: 9px 11px;
+                      background: color-mix(in oklab, var(--c) 7%, var(--panel)); border-bottom: 1px solid var(--line); }
+.app-card .shot-bar .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); flex: 0 0 auto; }
+.app-card .shot-bar .dot:nth-child(3) { background: var(--c); }
+.app-card .shot-bar .url { margin-left: 4px; font: 500 11px/1 ui-monospace, "SF Mono", Consolas, monospace;
+                           color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .app-card .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
 .app-card:hover { border-color: var(--c-txt); transform: translateY(-2px); }
 /* La pastilla va en color sólido, igual que el favicon de esa app: antes era un
@@ -105,51 +111,55 @@ footer a { color: var(--muted); text-decoration: none; } footer a:hover { color:
 
   <div class="apps">
     <a class="app-card remates" href="https://remates.planoexactocr.com/">
-      <span class="shot"><img src="/assets/img/vista-remates.webp" alt="Mapa de remates judiciales con filtros por ubicación y etapa, y el listado de fincas" width="760" height="475" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></span>
       <h2>REMATES</h2>
       <p class="desc">Todos los remates judiciales de inmuebles de Costa Rica en el mapa, con catastro, plan regulador, valor de Hacienda, agua, señal y entorno.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card atlas" href="https://atlas.planoexactocr.com/">
+      <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">atlas.planoexactocr.com</span></span><img src="/assets/img/vista-atlas.webp" alt="Listado de mapas del plan regulador con sus insumos y disponibilidad, por cantón" width="760" height="466" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
       <h2>ATLAS</h2>
       <p class="desc">Visor catastral público con capas de plan regulador, ortofotos, zonas de riesgo y servicios públicos. Buscá por plano o finca.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card escucha" href="https://escucha.planoexactocr.com/">
+      <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">escucha.planoexactocr.com</span></span><img src="/assets/img/vista-escucha.webp" alt="Red de relaciones de votación entre miembros de un concejo municipal" width="760" height="543" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10M19 21V10"/><path d="M3 10l9-6 9 6"/><path d="M9 21v-6h6v6"/></svg></span>
       <h2>ESCUCHA</h2>
       <p class="desc">Observatorio de concejos municipales: actas, acuerdos y votaciones de los cantones de Costa Rica, organizados y fáciles de buscar.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card observa" href="https://observa.planoexactocr.com/">
+      <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">observa.planoexactocr.com</span></span><img src="/assets/img/vista-observa.webp" alt="Mapa de densificación por distrito, con el historial de un distrito seleccionado" width="760" height="477" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg></span>
       <h2>OBSERVA</h2>
       <p class="desc">Observatorio inmobiliario: tendencias de precio por zona, volúmenes de oferta y datos de mercado de propiedades en Costa Rica.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card calibra" href="https://calibra.planoexactocr.com/">
+      <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">calibra.planoexactocr.com</span></span><img src="/assets/img/vista-calibra.webp" alt="Glosario del plan regulador con los términos del transecto y las zonas" width="760" height="472" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg></span>
       <h2>CALIBRA</h2>
       <p class="desc">Herramienta para calibrar planes reguladores territoriales: transectos, coberturas y perfiles de cada zona del cantón.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card pulso" href="https://pulso.planoexactocr.com/">
+      <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">pulso.planoexactocr.com</span></span><img src="/assets/img/vista-pulso.webp" alt="Conteo de tránsito por video de dron, con el cuadro procesado y la composición vehicular" width="760" height="759" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg></span>
       <h2>PULSO VIAL</h2>
       <p class="desc">Conteo de tránsito promedio diario (TPD) a partir de video de dron con inteligencia artificial, para estudios viales.</p>
       <span class="badge soon">Próximamente</span>
     </a>
     <a class="app-card celeste" href="https://celesteapp.buenaventurag650gs.workers.dev/">
-      <span class="shot"><img src="/assets/img/vista-celeste.webp" alt="Mapa de Costa Rica con el panel de capas de radar, estaciones y pronóstico" width="760" height="475" loading="lazy"></span>
+      <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">celesteapp.workers.dev</span></span><img src="/assets/img/vista-celeste.webp" alt="Mapa de Costa Rica con el panel de capas de radar, estaciones y pronóstico" width="760" height="472" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4-1.8A4 4 0 0 0 7 19h10.5z"/></svg></span>
       <h2>CELESTE</h2>
       <p class="desc">Visor climático de Costa Rica: radar de lluvia, satélite, pronóstico y clima histórico de cualquier punto del país.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card amigo" href="https://mesoameri-ca.buenaventurag650gs.workers.dev/">
-      <span class="shot"><img src="/assets/img/vista-amigo.webp" alt="Listado de licitaciones vigentes de la región, con filtros por país y por tema" width="760" height="475" loading="lazy"></span>
+      <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">mesoameri.ca</span></span><img src="/assets/img/vista-amigo.webp" alt="Listado de licitaciones vigentes de la región, con filtros por país y por tema" width="760" height="473" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></span>
       <h2>AMIGO</h2>
       <p class="desc">Licitaciones y compras públicas de Centroamérica, Panamá y República Dominicana, recogidas a diario de las fuentes oficiales. Con aviso por correo de lo nuevo.</p>
