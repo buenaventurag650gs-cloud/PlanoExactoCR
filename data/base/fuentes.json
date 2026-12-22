@@ -1759,6 +1759,64 @@
     "titulo": "Puntaje del cantón en el Índice de Competitividad Nacional (ICN 2026), por pilar",
     "excluir_etiqueta": "General (ICN)"
    }
+  },
+  {
+   "id": "sinac-corredores-biologicos",
+   "titulo": "Corredores biológicos (Programa Nacional de Corredores Biológicos)",
+   "tema": "Declaratorias y áreas protegidas",
+   "institucion": "SINAC",
+   "fuenteTexto": "SINAC (SNIT) — Corredores Biológicos de Costa Rica, geoservicio oficial",
+   "dae": [
+    "DAE-003.2"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "wfs",
+    "url": "https://geos1pne.sirefor.go.cr/wfs",
+    "capa": "corredoresbiologicos",
+    "filtro": {
+     "tipo": "bbox"
+    }
+   },
+   "columnas": [],
+   "resumen": [
+    {
+     "t": "Corredores biológicos que tocan el cantón",
+     "op": "conteo"
+    }
+   ],
+   "alcance": "Capa oficial del Programa Nacional de Corredores Biológicos de SINAC (decreto 33106-MINAE, reformado por el 40043), publicada en el nodo SINAC del SNIT. El servicio no tiene campo de cantón, así que se consulta por el recuadro del cantón (como las Áreas Silvestres Protegidas): puede traer de más, un corredor vecino que solo toca el recuadro sin tocar el cantón real. Por ahora solo cuenta cuántos corredores tocan el cantón: no se verificó el nombre de los campos de esta capa (nombre del corredor, año de oficialización, Comité Local a cargo), así que no se muestra una tabla con esos datos todavía."
+  },
+  {
+   "id": "sinac-patrimonio-natural-estado",
+   "titulo": "Patrimonio Natural del Estado",
+   "tema": "Declaratorias y áreas protegidas",
+   "institucion": "SINAC",
+   "fuenteTexto": "SINAC (SNIT) — Patrimonio Natural del Estado, geoservicio oficial",
+   "dae": [
+    "DAE-003.2"
+   ],
+   "forma": "tabla",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "wfs",
+    "url": "https://geos1pne.sirefor.go.cr/wfs",
+    "capa": "patrimonio_natural_del_estado",
+    "filtro": {
+     "tipo": "bbox"
+    }
+   },
+   "columnas": [],
+   "resumen": [
+    {
+     "t": "Polígonos de Patrimonio Natural del Estado que tocan el cantón",
+     "op": "conteo"
+    }
+   ],
+   "alcance": "El Patrimonio Natural del Estado (terrenos forestales reintegrados al Estado bajo la Ley Forestal, distinto de las Áreas Silvestres Protegidas con declaratoria) tiene esta capa oficial en el nodo SINAC del SNIT, pero un informe de auditoría de la Contraloría General de la República sobre este tema señala que su consolidación territorial a nivel nacional sigue incompleta: la capa puede no cubrir todo lo que legalmente es Patrimonio Natural del Estado. El servicio tampoco tiene campo de cantón, así que se consulta por el recuadro del cantón, igual que las otras capas de SINAC. Por ahora solo cuenta cuántos polígonos tocan el cantón: no se verificó el nombre de los campos de esta capa, así que no se muestra una tabla con más detalle."
   }
  ]
 }
