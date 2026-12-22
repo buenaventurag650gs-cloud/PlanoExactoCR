@@ -34,7 +34,9 @@ header.top nav a:hover { color: var(--accent-text); }
   width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 12px;
   line-height: 1; display: inline-flex; align-items: center; justify-content: center;
 }
-.boton-icono[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: transparent; }
+/* --accent-ink, no blanco a mano: en modo oscuro el acento se aclara y el blanco
+   encima quedaba en 2,3:1 de contraste. Con la variable sube a 7,2:1. */
+.boton-icono[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .boton-icono:disabled { opacity: .4; cursor: default; }
 
 .boton-texto {

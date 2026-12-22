@@ -111,7 +111,10 @@ h3 { font: 700 18px/1.2 var(--f-display); margin: 0; }
 .card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 .card.dest { border: 2px solid var(--accent); padding: 13px 15px; }
 .chip { display: inline-flex; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); font: 600 14px/1 var(--f-body); }
-.badge { display: inline-flex; align-items: center; gap: 4px; font: 700 11px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; padding: 4px 7px; border-radius: 5px; color: #FFFDF5; background: var(--accent); }
+/* El texto va con --accent-ink, no con un blanco a mano: en modo oscuro el acento se
+   aclara, y un texto casi blanco encima quedaba en 2,1:1 de contraste (ilegible).
+   Con la variable queda cerca de 8:1, porque --accent-ink se oscurece con el tema. */
+.badge { display: inline-flex; align-items: center; gap: 4px; font: 700 11px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; padding: 4px 7px; border-radius: 5px; color: var(--accent-ink); background: var(--accent); }
 .badge.pro { background: linear-gradient(135deg, #C9A227, #8A6A00); }
 .alerta { color: var(--terra); }
 input, select, textarea { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: 15px/1.3 var(--f-body); }
