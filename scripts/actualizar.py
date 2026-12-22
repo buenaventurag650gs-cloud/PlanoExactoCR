@@ -503,7 +503,10 @@ def main():
         k = clave(r.get('prov'), r.get('finca'), r.get('der'))
         c = cat.get(k) or {}
         # «No encontrado» se reintenta pasados 14 días (el SNIT a veces responde vacío por error)
-        if c.get('sin_resultado') and c.get('t') and (dt.date.fromisoformat(a.hoy) - dt.date.fromisoformat(c['t'])).days < 14:
+        # a.hoy trae fecha Y hora ('2026-12-21T15:45'), y el 't' del catastro podría traerla
+        # también: se recorta a los 10 primeros caracteres (la fecha) antes de restar, igual
+        # que en hace7 más abajo. Sin el recorte, date.fromisoformat revienta la corrida entera.
+        if c.get('sin_resultado') and c.get('t') and (dt.date.fromisoformat(a.hoy[:10]) - dt.date.fromisoformat(str(c['t'])[:10])).days < 14:
             r['ubi'] = 'El SNIT no encontró esta finca; se vuelve a intentar cada 14 días.'; continue
         plano = r.get('_planoSnit') or plano_snit(r.get('plano'))
         if r.get('filial') and not plano:   # filial sin plano: la matrícula de filial no sirve para buscar en el catastro
