@@ -1,16 +1,20 @@
+/* PULSO — estilos propios. Colores, tipografía, radios, el acento ("guayaba") y la
+   marca de familia salen de https://planoexactocr.com/assets/familia.css (data-app
+   en el <html>, igual que OBSERVA, Atlas, etc.); aquí solo va lo específico de PULSO:
+   la paleta de datos (abajo, no toca el acento) y los componentes del reporte.
+   Los nombres de variable de abajo (--surface-1, --text-primary, etc.) son los que
+   ya usan comun.js y las páginas; quedan como alias de los tokens de familia.css para
+   no tener que tocar cada referencia, y así heredan el modo oscuro automáticamente. */
 :root {
-  --surface-1: #ffffff;
-  --surface-2: #f6f7f8;
-  --border: #e2e4e8;
-  --text-primary: #191919;
-  --text-secondary: #666666;
-  /* Acento de PULSO en la familia PlanoExacto (guayaba). Pinta la interfaz:
-     botones, enlaces, cifras destacadas. Es aparte de la paleta de datos de
-     abajo, que codifica sentidos y tipos de vehículo y no debe tocarse. */
-  --accent: #C06376;
-  --accent-soft: #F7E8EB;
+  --surface-1: var(--panel);
+  --surface-2: var(--bg);
+  --border: var(--line);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
 
-  /* Paleta de datos: cada color significa algo en las gráficas y la leyenda. */
+  /* Paleta de datos: cada color significa algo en las gráficas y la leyenda;
+     se mantiene fija (no depende del acento) para que un vehículo tipo A o un
+     sentido se reconozcan siempre por el mismo color en cualquier app. */
   --series-blue: #257de0;
   --series-orange: #f47230;
   --series-aqua: #00b894;
@@ -23,7 +27,7 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--f-body);
   color: var(--text-primary);
   background: var(--surface-2);
 }
@@ -59,15 +63,17 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
+/* --accent-ink en vez de blanco fijo: en modo oscuro el acento se aclara y un
+   blanco encima queda en bajo contraste (ver el mismo comentario en familia.css). */
 .btn.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: white;
+  color: var(--accent-ink);
 }
 .btn.excel {
   background: var(--series-green);
   border-color: var(--series-green);
-  color: white;
+  color: #fff;
 }
 .card {
   background: var(--surface-1);
@@ -84,47 +90,10 @@ body {
 @media (max-width: 680px) {
   .header-card { grid-template-columns: 1fr; }
 }
-/* Franja de familia: la misma barra de 4 px que llevan las demás apps arriba
-   (60 % tinta, 40 % acento). Acá se repite porque PULSO no carga familia.css. */
-.franja { height: 4px; background: linear-gradient(90deg, var(--text-primary) 0 60%, var(--accent) 60%); }
+/* La franja y la marca de familia (.marca-familia, .mf-*) ya las da familia.css. */
 
-/* Marca de familia. PULSO no carga familia.css (tiene su propio sistema de estilos),
-   así que el bloque se repite aquí con las mismas medidas, para que se vea igual
-   que en las demás apps. El acento es "laguna", el que PULSO tiene declarado en la familia. */
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  flex: 0 0 auto;
-  text-decoration: none;
-  color: var(--text-primary);
-  transition: opacity .15s;
-}
-.brand:hover { opacity: .72; }
-.brand img { display: block; width: 52px; height: auto; flex: none; }
-.brand .mf-txt { display: flex; flex-direction: column; gap: 6px; }
-.brand .mf-wm {
-  font: 300 21px/1 "Jost", sans-serif;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.brand .mf-wm b { font-weight: 700; }
-.brand .mf-wm i { font-style: normal; color: var(--accent); }
-.brand .mf-app {
-  font: 700 13px/1 "Jost", sans-serif;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--accent);
-}
-@media (max-width: 640px) {
-  .brand { gap: 9px; }
-  .brand img { width: 40px; }
-  .brand .mf-txt { gap: 4px; }
-  .brand .mf-wm { font-size: 16px; }
-  .brand .mf-app { font-size: 10.5px; letter-spacing: .16em; }
-}
+/* Botón de modo claro/oscuro (misma pieza en todas las páginas de PULSO, ver tema.js) */
+#bTema svg { display: block; }
 h1 {
   font-size: 22px;
   margin: 4px 0 14px;
@@ -242,7 +211,7 @@ table.data td.num, table.data th.num { text-align: right; }
 
 .assum-list { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
 .assum-list li { margin-bottom: 8px; }
-.assum-list li.limit { color: #9a4b00; }
+.assum-list li.limit { color: color-mix(in oklab, var(--gold) 85%, var(--ink)); }
 
 footer {
   text-align: center;
@@ -279,9 +248,11 @@ footer {
   border-radius: 20px;
   margin-top: 6px;
 }
-.estado-preliminar { background: #fde9d0; color: #9a4b00; }
-.estado-aceptable { background: #fff3c4; color: #7a5c00; }
-.estado-solido { background: #d7f5df; color: #0e6b2d; }
+/* Mezclados contra --panel (no un hex fijo) para que el mismo semáforo funcione
+   en modo claro y oscuro, igual que --accent-soft/--accent-text de familia.css. */
+.estado-preliminar { background: color-mix(in oklab, var(--gold) 20%, var(--panel)); color: color-mix(in oklab, var(--gold) 75%, var(--ink)); }
+.estado-aceptable { background: color-mix(in oklab, #d4b106 20%, var(--panel)); color: color-mix(in oklab, #7a5c00 85%, var(--ink)); }
+.estado-solido { background: color-mix(in oklab, #159B75 20%, var(--panel)); color: color-mix(in oklab, #159B75 80%, var(--ink)); }
 
 .empty-state {
   text-align: center;

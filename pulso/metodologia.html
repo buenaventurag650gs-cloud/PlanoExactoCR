@@ -1,25 +1,28 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-app="guayaba">
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="https://planoexactocr.com/assets/img/favicon-pulso.svg">
   <title>PULSO VIAL · Metodología · PlanoExactoCR</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1EEE7">
 <script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
 <link rel="stylesheet" href="estilos.css">
+<script src="tema.js"></script>
 <style>
-  .paso { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #eceef1; }
+  .paso { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
   .paso:last-child { border-bottom: none; }
-  .paso .num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff;
+  .paso .num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
                font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
   .paso .cont h3 { margin: 2px 0 6px; font-size: 16.5px; }
   .paso .cont p { margin: 0 0 8px; color: var(--text-secondary); font-size: 14.5px; line-height: 1.6; }
   .paso .cont .herramienta { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
                              background: var(--accent-soft); color: var(--accent); margin-bottom: 8px; }
   .paso .cont ul { margin: 6px 0 0; padding-left: 18px; color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
-  .nota-destacada { background: #f6f9ff; border: 1px solid #dbe6fb; border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; }
+  .nota-destacada { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; }
   .dos-flujos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 14px; margin: 12px 0; }
-  .flujo-card { border: 1px solid #eceef1; border-radius: 12px; padding: 14px; }
+  .flujo-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
   .flujo-card h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--accent); }
   .flujo-card p { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
 </style>
@@ -29,13 +32,13 @@
 
 <div class="toolbar">
   <a class="back" href="index.html">← Todos los puntos</a>
-  <span></span>
+  <button type="button" class="icnbtn" id="bTema" title="Cambiar colores" aria-label="Cambiar colores"></button>
 </div>
 
 <div class="page">
 
   <div class="card">
-    <a class="brand" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Pulso Vial</span></span></a>
+    <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Pulso Vial</span></span></a>
     <h1 style="margin-top:4px">Cómo se mide cada punto</h1>
     <p class="headline-sub">
       PULSO no tiene un sensor permanente en cada esquina: cada número sale de uno o más vuelos de dron,
