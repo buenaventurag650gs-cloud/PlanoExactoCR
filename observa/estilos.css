@@ -49,11 +49,18 @@ header.top nav a:hover { color: var(--accent-text); }
 #mapa { position: absolute; inset: 0; background: var(--sea); }
 
 .detalle {
-  position: absolute; z-index: 999; top: 10px; left: 56px; right: 16px; max-width: 340px; margin: 0;
+  position: absolute; z-index: 999; top: 10px; left: 56px; right: 16px; max-width: 340px;
   padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px;
   background: color-mix(in srgb, var(--panel) 94%, transparent);
   font-size: 12.5px; line-height: 1.45; color: var(--muted);
 }
+.detalle p { margin: 0; }
+/* Cuántas zonas tienen dato en el periodo activo (p. ej. "19 de 84 cantones con
+   dato este año"): el valor de terreno (mercado) del ONT es un histórico real pero
+   discontinuo (releva cantón por cantón, no el país entero cada año), así que un mapa
+   casi vacío en 2021 no es un error — es justo lo que pasó ese año. Oculto cuando la
+   cobertura es completa, para no repetir "84 de 84" en cada indicador sin huecos. */
+.cobertura { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); font-weight: 600; color: var(--ink); }
 
 .leyenda {
   background: color-mix(in srgb, var(--panel) 94%, transparent);

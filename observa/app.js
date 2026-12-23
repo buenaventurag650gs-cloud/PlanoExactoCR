@@ -457,10 +457,29 @@ async function cargar() {
       <div><span class="cuadro" style="background:var(--sin-datos)"></span>sin dato</div>`;
   }
 
+  const NOMBRE_NIVEL = { canton: "cantones", distrito: "distritos" };
+
+  // Cuántas zonas tienen dato en el periodo activo. Indicadores como valor_terreno_mercado
+  // son un histórico real pero discontinuo (el ONT releva cantón por cantón, en fechas
+  // propias de cada uno, no el país entero cada año): un año con pocas zonas coloreadas
+  // no es un hueco del pipeline, es lo que de verdad pasó ese año. Se oculta cuando la
+  // cobertura ya es completa, para no repetir "84 de 84" en los indicadores sin huecos.
+  function actualizarCobertura() {
+    const el = document.getElementById("cobertura-indicador");
+    if (!el) return;
+    const total = actual.geo.features?.length ?? 0;
+    const n = actual.cobertura[indicadorActivo]?.[periodoActivo] ?? 0;
+    if (!periodoActivo || total === 0 || n >= total) { el.hidden = true; return; }
+    el.hidden = false;
+    const nivel = NOMBRE_NIVEL[nivelActivo] ?? "zonas";
+    el.textContent = `${n} de ${total} ${nivel} con dato en ${periodoActivo}`;
+  }
+
   function dibujar() {
     const cortes = cortesDe(indicadorActivo, valoresActivos());
     const escala = escalaDe(indicadorActivo);
     actualizarLeyenda(cortes);
+    actualizarCobertura();
     if (capa) mapa.removeLayer(capa);
     const pesoBase = nivelActivo === "distrito" ? 0.5 : 1;
     capa = L.geoJSON(actual.geo, {
