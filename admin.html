@@ -28,6 +28,23 @@
 .tile .tile-salud.error { background: var(--tblr-red); }
 .dot-salud { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--tblr-secondary); }
 .dot-salud.ok { background: var(--tblr-green); } .dot-salud.error { background: var(--tblr-red); }
+/* La barra de arriba son dos cosas distintas, y se ven distintas: las vistas de toda la
+   plataforma son pastillas dentro de un recuadro; las de cada app son pestañas pegadas al
+   contenido. Antes era una sola fila con una barrita vertical, pero al caer los nombres en
+   dos líneas la barrita se perdía y no se entendía la división. */
+.grupo-etiqueta { display: flex; align-items: center; flex: 0 0 72px; padding-right: .75rem;
+                  font-size: 10.5px; font-weight: 700; letter-spacing: .1em;
+                  text-transform: uppercase; color: var(--tblr-secondary); }
+.barra-generales { display: flex; padding: .4rem .7rem; border-radius: 10px;
+                   background: rgba(130, 140, 150, .09); border: 1px solid rgba(130, 140, 150, .22); }
+.barra-generales .nav { gap: .25rem; }
+.barra-generales .nav-link { border-radius: 7px; padding: .3rem .7rem; font-size: 13px; }
+.barra-generales .nav-link:hover { background: rgba(130, 140, 150, .18); }
+.barra-generales .nav-link.active { background: var(--tblr-primary); color: #fff; }
+.barra-apps { display: flex; align-items: flex-end; padding-left: .7rem; }
+/* La etiqueta continúa la línea de las pestañas, para que se lea como una sola fila. */
+.barra-apps .grupo-etiqueta { padding-bottom: .6rem;
+                              border-bottom: 1px solid var(--tblr-border-color, rgba(130, 140, 150, .28)); }
 /* Diagrama del Cerebro de datos (pestaña CEREBRO): mismos colores que el whiteboard de
    donde salió (gris=fuente oficial, azul=script propio, verde=donde viven los datos,
    morado=apps), con su propia versión para modo oscuro. */
@@ -64,13 +81,21 @@
   <div class="page-wrapper">
     <div class="page-header"><div class="container-xl"><div class="row align-items-center"><div class="col"><div class="page-pretitle">Plataforma</div><h2 class="page-title">Administración de las apps</h2></div></div>
       <div class="row mt-3"><div class="col">
-        <ul class="nav nav-tabs" id="pestañas" role="tablist">
-          <!-- Generales: de toda la plataforma, ninguna es de una sola app. -->
-          <li class="nav-item"><a href="#" class="nav-link active" data-pestaña="resumen"><svg class="ic-app" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>RESUMEN</a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="salud"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>SALUD <span class="badge bg-red-lt ms-1" id="navPendSalud" style="display:none"></span></a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="cerebro"><svg class="ic-app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>CEREBRO</a></li>
-          <li class="nav-item d-flex align-items-center px-2" aria-hidden="true"><div class="vr" style="height:1.5rem"></div></li>
-          <!-- Admin de cada app: cuentas, suscriptores, lo que le pertenece solo a esa app. -->
+        <!-- Vistas de toda la plataforma: ninguna es de una sola app, así que van aparte,
+             en pastillas dentro de su propio recuadro. -->
+        <div class="barra-generales mb-2">
+          <div class="grupo-etiqueta">General</div>
+          <ul class="nav nav-pills" role="tablist">
+            <li class="nav-item"><a href="#" class="nav-link active" data-pestaña="resumen"><svg class="ic-app" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>RESUMEN</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" data-pestaña="salud"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>SALUD <span class="badge bg-red-lt ms-1" id="navPendSalud" style="display:none"></span></a></li>
+            <li class="nav-item"><a href="#" class="nav-link" data-pestaña="cerebro"><svg class="ic-app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>CEREBRO</a></li>
+          </ul>
+        </div>
+        <!-- Admin de cada app: cuentas, suscriptores, lo que le pertenece solo a esa app.
+             Estas sí son pestañas, pegadas al contenido que abren abajo. -->
+        <div class="barra-apps">
+          <div class="grupo-etiqueta">Apps</div>
+          <ul class="nav nav-tabs flex-fill" id="pestañas" role="tablist">
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="remates"><svg class="ic-app" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg>REMATES <span class="badge bg-yellow-lt ms-1" id="navPendRemates"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="observa"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg>OBSERVA <span class="badge bg-yellow-lt ms-1" id="navPendObserva"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="pulso"><svg class="ic-app" viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>PULSO VIAL <span class="badge bg-yellow-lt ms-1" id="navPendPulso"></span></a></li>
@@ -79,7 +104,8 @@
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="escucha"><svg class="ic-app" viewBox="0 0 24 24"><path d="M8 12.5a6 6 0 1 1 11 3.3c0 2.3-1.9 2.9-3.3 4.2-1 .9-1.4 1.7-1.4 2.5"/><path d="M13.3 9a3 3 0 0 1 2 4.8c-1 .6-1.4 1.2-1.4 2.2"/></svg>ESCUCHA <span class="badge bg-yellow-lt ms-1" id="navPendEscucha"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="mesoamerica"><svg class="ic-app" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>MESOAMERICA <span class="badge bg-yellow-lt ms-1" id="navPendMesoamericaCuentas"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="celeste"><svg class="ic-app" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4-1.8A4 4 0 0 0 7 19h10.5z"/></svg>CELESTE</a></li>
-        </ul>
+          </ul>
+        </div>
       </div></div>
     </div></div>
     <div class="page-body"><div class="container-xl">
