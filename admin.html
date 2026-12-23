@@ -262,13 +262,29 @@
       </div>
 
       <div class="pestaña-panel" data-panel="calibrador" hidden>
-        <div class="card">
+        <div class="card mb-3">
           <div class="card-header"><h3 class="card-title">CALIBRA — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendCalibrador"></div></div>
           <div class="table-responsive"><table class="table table-vcenter card-table">
             <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
             <tbody id="tbCalibrador"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
           </table></div>
         </div>
+
+        <!-- DIAGNÓSTICO PR: qué tan completa está la información que pide la etapa 4 del
+             MAPRIOT (Diagnóstico Territorial), cantón por cantón. Antes esto vivía solo en el
+             navegador de quien lo llenaba en el Calibrador (localStorage), sin separar
+             siquiera por cantón; ahora el Calibrador lo guarda por cantón en su propia base y
+             lo expone público en /api/diagnostico/resumen (igual que el Atlas con /api/matriz),
+             así que esta sección lo lee sin necesitar cuenta propia del Calibrador. -->
+        <h3 class="mb-2">Diagnóstico Territorial</h3>
+        <div class="card mb-3"><div class="card-body d-flex align-items-center gap-3 flex-wrap">
+          <div class="flex-fill">
+            <div class="fw-bold">Estado de la información del Diagnóstico Territorial</div>
+            <div class="text-secondary small">Por cantón, cuánto del checklist que pide el MAPRIOT (etapa 4, 12 entregables en 5 ejes) ya se consiguió.</div>
+          </div>
+          <button class="btn btn-outline-secondary btn-sm" id="btnDiagPrRevisar"><i class="ti ti-refresh me-1"></i>Actualizar</button>
+        </div></div>
+        <div id="diagPrCuerpo"><div class="text-secondary">Cargando…</div></div>
       </div>
 
       <div class="pestaña-panel" data-panel="escucha" hidden>
@@ -1181,6 +1197,49 @@
   });
   $('btnMatrizRevisar').onclick = cargarMatriz;
 
+  // ---------- DIAGNÓSTICO PR: estado de la información que pide el MAPRIOT, por cantón ----------
+  // Lee /api/diagnostico/resumen del Calibrador (público, sin cuenta), que a su vez compara
+  // lo guardado en su base D1 contra public/diagnostico/diag-manifest.json (el total de
+  // puntos de checklist que trae cada entregable, generado por
+  // scripts/generar_diag_manifest.mjs). Mismo patrón que Matriz PR con el Atlas: un dato
+  // propio de otra app, leído por su endpoint público, sin pedirle cuenta.
+  async function cargarDiagPr() {
+    $('diagPrCuerpo').innerHTML = '<div class="text-secondary">Cargando…</div>';
+    try {
+      const r = await fetch('https://calibra.planoexactocr.com/api/diagnostico/resumen', { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'respuesta sin ok');
+      pintarDiagPr(d);
+    } catch (e) {
+      $('diagPrCuerpo').innerHTML = '<div class="text-secondary">No se pudo cargar el estado del Diagnóstico (' + esc(e.message) + ').</div>';
+    }
+  }
+  function pintarDiagPr(d) {
+    if (!d.cantones.length) {
+      $('diagPrCuerpo').innerHTML = '<div class="card"><div class="card-body text-secondary">Todavía ningún cantón tiene avance guardado en el Diagnóstico del Calibrador-PR.</div></div>';
+      return;
+    }
+    const filas = d.cantones.map(c => {
+      const pct = d.totalGlobal ? Math.round((c.marcadosTotal / d.totalGlobal) * 100) : 0;
+      const porEje = d.porEje.map(e => {
+        const x = c.porEje[e.id] || { marcados: 0, total: e.total };
+        const p = x.total ? Math.round((x.marcados / x.total) * 100) : 0;
+        return `<div class="small text-secondary" title="${esc(e.t)}">${esc(e.t)}: ${x.marcados}/${x.total}
+          <div class="progress progress-sm"><div class="progress-bar" style="width:${p}%"></div></div></div>`;
+      }).join('');
+      const cuando = c.actualizado ? new Date(c.actualizado).toLocaleString('es-CR', { timeZone: 'America/Costa_Rica', dateStyle: 'medium', timeStyle: 'short' }) : '—';
+      return `<div class="col-md-6 col-xl-4"><div class="card"><div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-2"><div class="fw-bold">${esc(c.canton)}</div>
+          <span class="badge bg-${pct >= 100 ? 'green' : pct > 0 ? 'yellow' : 'secondary'}-lt">${c.marcadosTotal}/${d.totalGlobal} · ${pct}%</span></div>
+        ${porEje}
+        <div class="text-secondary small mt-2">Actualizado: ${esc(cuando)}</div>
+      </div></div></div>`;
+    }).join('');
+    $('diagPrCuerpo').innerHTML = `<div class="row row-cards">${filas}</div>`;
+  }
+  $('btnDiagPrRevisar').onclick = cargarDiagPr;
+
   // MESOAMERICA (mesoameri.ca): solo lectura. Su base es de esa app; acá se mira, no se edita.
   async function cargarMesoamerica() {
     const tb = $('tbMesoamerica'), tot = $('nMesoamerica');
@@ -1264,6 +1323,7 @@
   $('btnEnviarResumen').onclick = () => pedirResumen(true);
   revisarTodo();
   cargarMatriz();
+  cargarDiagPr();
 })();
 </script>
 </body></html>
