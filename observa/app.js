@@ -91,6 +91,24 @@ const ETIQUETAS = {
     fuente: "Hacienda (ONT)",
     detalle: "Mediana de referencias de valor de terreno del ONT. Histórico real pero discontinuo: solo 2007-2009 y 2015-2022. No está ajustado por calidad, así que no debe leerse como una serie de precios.",
   },
+  plusvalia_anual: {
+    nombre: "Plusvalía (cambio anual)",
+    unidad: "%/año",
+    fuente: "Hacienda (ONT)",
+    detalle: "Cuánto subió por año el valor del terreno entre el levantamiento viejo del ONT y el nuevo. El ONT no mide el país entero cada año: levanta cantón por cantón en fechas distintas, así que cada zona tiene su propio par de años (de 2007-2009 a 2015-2022) y por eso todo se expresa por año, que es lo único comparable entre zonas. Es cambio nominal en dólares: parte de ese porcentaje es inflación del propio dólar, no plusvalía. Ojo con el punto de partida: las zonas que más suben en porcentaje casi siempre son las que arrancaron más baratas — véalo junto a \"Valor de terreno al inicio\".",
+  },
+  plusvalia_relativa: {
+    nombre: "Plusvalía relativa al país",
+    unidad: "pp/año",
+    fuente: "Hacienda (ONT)",
+    detalle: "Puntos porcentuales por año por encima (positivo) o por debajo (negativo) de la mediana nacional en el mismo ejercicio. Responde algo distinto al indicador anterior: no \"cuánto subió\", sino \"cuánto subió de más\". Separa la zona que subió porque todo el país subió, de la que de verdad se valorizó.",
+  },
+  valor_terreno_base: {
+    nombre: "Valor de terreno al inicio",
+    unidad: "US$/m²",
+    fuente: "Hacienda (ONT)",
+    detalle: "El valor con el que arranca el cálculo de plusvalía (levantamiento viejo del ONT, 2007-2009 según el cantón). Sirve para leer bien el porcentaje: un terreno que pasa de $1 a $8/m² sube muchísimo en porcentaje y sigue siendo barato.",
+  },
   poblacion_adscrita: {
     nombre: "Población adscrita",
     unidad: "personas",
@@ -208,6 +226,30 @@ const ESCALA = [
   mezcla(ACENTO, "#0B1210", 0.62),
 ];
 
+// Hay indicadores donde el cero significa algo y lo que importa es de qué lado
+// cae cada zona, no solo cuánto. La escala de intensidad de arriba no sirve
+// para esos: pinta -8 y +2 con tonos del mismo color y hay que ir a la leyenda
+// para saber cuál es cuál. Estos llevan dos rampas opuestas con el corte en
+// cero — terracota del lado negativo (el contrapunto cálido de familia.css,
+// así que no se inventa color nuevo) y el acento del positivo.
+const TERRA = leerToken("--terra", "#C8553D");
+const ESCALA_DIVERGENTE = [
+  mezcla(TERRA, "#0B1210", 0.68),
+  TERRA,
+  mezcla(TERRA, "#FFFFFF", 0.38),
+  mezcla(ACENTO, "#FFFFFF", 0.38),
+  ACENTO,
+  mezcla(ACENTO, "#0B1210", 0.68),
+];
+const INDICADORES_DIVERGENTES = new Set([
+  "plusvalia_relativa",  // + = se valorizó más que el país; - = menos
+  "fuga_constructiva",   // + = más trámite que obra reportada; - = al revés
+]);
+
+function escalaDe(indicador) {
+  return INDICADORES_DIVERGENTES.has(indicador) ? ESCALA_DIVERGENTE : ESCALA;
+}
+
 // Cortes por cuantiles, no por fracción del máximo. La construcción está muy
 // concentrada: a nivel de distrito, unos pocos (Liberia, Osa) tienen valores
 // enormes y una escala lineal los pinta oscuros y deja los otros 490 del mismo
@@ -223,11 +265,28 @@ function cortesPorCuantil(valores) {
   return cortes;
 }
 
-function colorPara(valor, cortes) {
+// Cortes simétricos alrededor de cero, para los indicadores divergentes. Los
+// cuantiles se sacan del valor absoluto, así que las clases quedan espejadas y
+// el signo nunca depende de dónde cayó el reparto.
+function cortesSimetricos(valores) {
+  const abs = valores.filter((v) => typeof v === "number").map(Math.abs).sort((a, b) => a - b);
+  if (!abs.length) return [];
+  const q = (p) => abs[Math.floor(p * (abs.length - 1))];
+  const cerca = q(0.4), lejos = q(0.78);
+  return [-lejos, -cerca, 0, cerca, lejos];
+}
+
+function cortesDe(indicador, valores) {
+  return INDICADORES_DIVERGENTES.has(indicador)
+    ? cortesSimetricos(valores)
+    : cortesPorCuantil(valores);
+}
+
+function colorPara(valor, cortes, escala = ESCALA) {
   if (valor === null || valor === undefined) return leerToken("--sin-datos", "#eeeeee");
   let i = 0;
   while (i < cortes.length && valor >= cortes[i]) i++;
-  return ESCALA[Math.min(i, ESCALA.length - 1)];
+  return escala[Math.min(i, escala.length - 1)];
 }
 
 function formatoValor(valor, indicador) {
@@ -379,7 +438,7 @@ async function cargar() {
   function actualizarLeyenda(cortes) {
     if (!leyenda._div) return;
     const unidad = ETIQUETAS[indicadorActivo]?.unidad ?? "";
-    const filas = ESCALA.map((color, i) => {
+    const filas = escalaDe(indicadorActivo).map((color, i) => {
       const desde = i === 0 ? null : cortes[i - 1];
       const hasta = cortes[i];
       let txt;
@@ -393,14 +452,15 @@ async function cargar() {
   }
 
   function dibujar() {
-    const cortes = cortesPorCuantil(valoresActivos());
+    const cortes = cortesDe(indicadorActivo, valoresActivos());
+    const escala = escalaDe(indicadorActivo);
     actualizarLeyenda(cortes);
     if (capa) mapa.removeLayer(capa);
     const pesoBase = nivelActivo === "distrito" ? 0.5 : 1;
     capa = L.geoJSON(actual.geo, {
       style: (feature) => ({
         className: "zona",
-        fillColor: colorPara(filaDe(feature)?.valor, cortes),
+        fillColor: colorPara(filaDe(feature)?.valor, cortes, escala),
         weight: pesoBase,
         color: "#FCFBF8", // borde claro fijo: la base Esri es clara también en modo oscuro
         fillOpacity: 0.85,

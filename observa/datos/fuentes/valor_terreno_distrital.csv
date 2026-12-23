@@ -1,0 +1,969 @@
+codigo_distrito,distrito,periodo,valor_usd_m2,muestras
+10101,"Carmen, San José",2008,357.82,76
+10101,"Carmen, San José",2021,876.77,66
+10102,"Merced, San José",2008,192.03,91
+10102,"Merced, San José",2020,36.45,1
+10102,"Merced, San José",2021,394.51,88
+10103,"Hospital, San José",2008,299.55,119
+10103,"Hospital, San José",2021,566.64,64
+10104,"Catedral, San José",2008,259.4,115
+10104,"Catedral, San José",2021,547.25,89
+10105,"Zapote, San José",2008,171.92,77
+10105,"Zapote, San José",2021,370.07,72
+10106,"San Francisco de Dos Ríos, San José",2008,126.11,72
+10106,"San Francisco de Dos Ríos, San José",2021,312.34,84
+10107,"Uruca, San José",2008,131.43,105
+10107,"Uruca, San José",2021,285.84,110
+10108,"Mata Redonda, San José",2008,233.3,100
+10108,"Mata Redonda, San José",2020,827.82,2
+10108,"Mata Redonda, San José",2021,561.8,190
+10109,"Pavas, San José",2008,196.56,124
+10109,"Pavas, San José",2021,404.61,198
+10110,"Hatillo, San José",2008,112.9,67
+10110,"Hatillo, San José",2021,231.78,46
+10111,"San Sebastián, San José",2008,130.0,107
+10111,"San Sebastián, San José",2021,234.94,86
+10201,"Escazú, Escazú",2008,171.3,93
+10201,"Escazú, Escazú",2016,323.73,108
+10202,"San Antonio, Escazú",2008,78.17,132
+10202,"San Antonio, Escazú",2016,145.82,163
+10203,"San Rafael, Escazú",2008,157.87,200
+10203,"San Rafael, Escazú",2016,488.04,574
+10301,"Desamparados, Desamparados",2009,166.97,71
+10301,"Desamparados, Desamparados",2015,326.36,107
+10302,"San Miguel, Desamparados",2009,54.37,95
+10302,"San Miguel, Desamparados",2015,89.38,126
+10303,"San Juan de Dios, Desamparados",2009,66.11,38
+10303,"San Juan de Dios, Desamparados",2015,137.65,61
+10304,"San Rafael Arriba, Desamparados",2009,78.7,69
+10304,"San Rafael Arriba, Desamparados",2015,148.49,69
+10305,"San Antonio, Desamparados",2009,125.92,53
+10305,"San Antonio, Desamparados",2015,266.12,73
+10306,"Frailes, Desamparados",2009,15.3,25
+10306,"Frailes, Desamparados",2015,54.32,20
+10307,"Patarrá, Desamparados",2009,24.68,62
+10307,"Patarrá, Desamparados",2015,50.68,66
+10308,"San Cristobal, Desamparados",2009,17.85,40
+10308,"San Cristobal, Desamparados",2015,34.87,39
+10309,"Rosario, Desamparados",2009,10.49,35
+10309,"Rosario, Desamparados",2015,34.87,30
+10310,"Damas, Desamparados",2009,113.67,54
+10310,"Damas, Desamparados",2015,189.46,51
+10311,"San Rafael Abajo, Desamparados",2009,122.42,53
+10311,"San Rafael Abajo, Desamparados",2015,211.52,58
+10312,"Gravilias, Desamparados",2009,139.91,44
+10312,"Gravilias, Desamparados",2015,282.04,43
+10313,"Los Guido, Desamparados",2009,41.97,40
+10313,"Los Guido, Desamparados",2015,140.71,19
+10401,"Santiago, Puriscal",2009,32.16,102
+10401,"Santiago, Puriscal",2018,28.68,86
+10402,"Mercedes Sur, Puriscal",2009,7.87,72
+10402,"Mercedes Sur, Puriscal",2018,13.89,64
+10403,"Barbacoas, Puriscal",2009,18.49,43
+10403,"Barbacoas, Puriscal",2018,20.8,33
+10404,"Grifo Alto, Puriscal",2009,10.49,19
+10404,"Grifo Alto, Puriscal",2018,10.03,32
+10405,"San Rafael, Puriscal",2009,14.87,33
+10405,"San Rafael, Puriscal",2018,21.25,18
+10406,"Candelarita, Puriscal",2009,8.74,25
+10406,"Candelarita, Puriscal",2018,13.08,17
+10407,"Desamparaditos, Puriscal",2009,13.12,9
+10407,"Desamparaditos, Puriscal",2018,2.29,19
+10408,"San Antonio, Puriscal",2009,23.8,36
+10408,"San Antonio, Puriscal",2018,25.34,38
+10409,"Chires, Puriscal",2009,1.4,56
+10409,"Chires, Puriscal",2018,1.53,48
+10501,"San Marcos, Tarrazú",2007,13.45,68
+10501,"San Marcos, Tarrazú",2020,52.64,88
+10502,"San Lorenzo, Tarrazú",2007,2.0,34
+10502,"San Lorenzo, Tarrazú",2020,4.05,43
+10503,"San Carlos, Tarrazú",2007,5.39,16
+10503,"San Carlos, Tarrazú",2020,24.7,10
+10601,"Aserrí, Aserrí",2007,46.16,66
+10601,"Aserrí, Aserrí",2016,104.88,64
+10602,"Tarbaca, Aserrí",2007,8.73,47
+10602,"Tarbaca, Aserrí",2016,21.64,42
+10603,"Vuelta de Jorco, Aserrí",2007,10.24,54
+10603,"Vuelta de Jorco, Aserrí",2016,37.18,36
+10604,"San Gabriel, Aserrí",2007,13.31,63
+10604,"San Gabriel, Aserrí",2016,28.96,73
+10605,"Legua, Aserrí",2007,0.84,27
+10605,"Legua, Aserrí",2016,5.35,24
+10606,"Monterrey, Aserrí",2007,3.95,18
+10606,"Monterrey, Aserrí",2016,1.58,15
+10607,"Salitrillos, Aserrí",2007,7.67,35
+10607,"Salitrillos, Aserrí",2016,16.84,46
+10701,"Colón, Mora",2007,54.83,60
+10701,"Colón, Mora",2020,237.16,3
+10701,"Colón, Mora",2021,147.0,163
+10702,"Guayabo, Mora",2007,7.23,13
+10702,"Guayabo, Mora",2021,5.08,27
+10703,"Tabarcia, Mora",2007,2.83,23
+10703,"Tabarcia, Mora",2021,19.13,30
+10704,"Piedras Negras, Mora",2007,3.32,7
+10704,"Piedras Negras, Mora",2021,11.17,6
+10705,"Picagres, Mora",2007,4.08,12
+10705,"Picagres, Mora",2021,3.42,23
+10706,"Jaris, Mora",2021,40.76,10
+10707,"Quitirrisí, Mora",2021,0.96,9
+10801,"Guadalupe, Goicoechea",2009,209.86,99
+10801,"Guadalupe, Goicoechea",2016,377.92,113
+10802,"San Francisco, Goicoechea",2009,209.86,29
+10802,"San Francisco, Goicoechea",2016,448.97,39
+10803,"Calle Blancos, Goicoechea",2009,209.86,52
+10803,"Calle Blancos, Goicoechea",2016,321.62,74
+10804,"Mata de Plátano, Goicoechea",2009,96.19,88
+10804,"Mata de Plátano, Goicoechea",2016,213.54,127
+10805,"Ipís, Goicoechea",2009,122.42,55
+10805,"Ipís, Goicoechea",2016,181.14,60
+10806,"Rancho Redondo, Goicoechea",2009,31.48,39
+10806,"Rancho Redondo, Goicoechea",2016,32.77,36
+10807,"Purral, Goicoechea",2009,87.29,40
+10807,"Purral, Goicoechea",2016,143.88,50
+10901,"Santa Ana, Santa Ana",2007,161.11,101
+10901,"Santa Ana, Santa Ana",2016,369.81,197
+10902,"Salitral, Santa Ana",2007,41.3,32
+10902,"Salitral, Santa Ana",2016,53.57,44
+10903,"Pozos, Santa Ana",2007,111.96,64
+10903,"Pozos, Santa Ana",2016,276.31,227
+10904,"Uruca, Santa Ana",2007,123.9,54
+10904,"Uruca, Santa Ana",2016,296.4,92
+10905,"Piedades, Santa Ana",2007,63.88,27
+10905,"Piedades, Santa Ana",2016,240.74,101
+10906,"Brasil, Santa Ana",2007,65.46,44
+10906,"Brasil, Santa Ana",2016,175.12,64
+11001,"Alajuelita, Alajuelita",2009,104.93,74
+11001,"Alajuelita, Alajuelita",2018,107.23,61
+11002,"San Josecito, Alajuelita",2009,52.46,67
+11002,"San Josecito, Alajuelita",2018,81.73,59
+11003,"San Antonio, Alajuelita",2009,12.68,42
+11003,"San Antonio, Alajuelita",2018,13.42,32
+11004,"Concepción, Alajuelita",2009,61.21,50
+11004,"Concepción, Alajuelita",2018,66.58,51
+11005,"San Felipe, Alajuelita",2009,78.7,106
+11005,"San Felipe, Alajuelita",2018,89.91,79
+11101,"San Isidro, Vázquez de Coronado",2009,120.04,117
+11101,"San Isidro, Vázquez de Coronado",2020,233.97,90
+11102,"San Rafael, Vázquez de Coronado",2009,41.97,77
+11102,"San Rafael, Vázquez de Coronado",2020,85.63,59
+11103,"Dulce Nombre de Jesús, Vázquez de Coronado",2009,43.72,69
+11103,"Dulce Nombre de Jesús, Vázquez de Coronado",2020,56.59,38
+11104,"Patalillo, Vázquez de Coronado",2009,116.31,66
+11104,"Patalillo, Vázquez de Coronado",2020,202.49,79
+11105,"Cascajal, Vázquez de Coronado",2009,18.26,69
+11105,"Cascajal, Vázquez de Coronado",2020,35.79,44
+11201,"San Ignacio, Acosta",2007,22.99,23
+11201,"San Ignacio, Acosta",2016,93.79,22
+11202,"Guaitil, Acosta",2007,1.18,10
+11202,"Guaitil, Acosta",2016,8.77,16
+11203,"Palmichal, Acosta",2007,1.3,11
+11203,"Palmichal, Acosta",2016,6.31,18
+11204,"Cangrejal, Acosta",2007,0.95,17
+11204,"Cangrejal, Acosta",2016,3.54,16
+11205,"Sabanillas, Acosta",2007,0.96,22
+11205,"Sabanillas, Acosta",2016,5.75,22
+11301,"San Juan, Tibás",2008,133.73,143
+11301,"San Juan, Tibás",2016,353.53,110
+11302,"Cinco Esquinas, Tibás",2008,120.35,42
+11302,"Cinco Esquinas, Tibás",2016,270.17,20
+11303,"Anselmo Llorente, Tibás",2008,178.3,42
+11303,"Anselmo Llorente, Tibás",2016,692.96,46
+11304,"León XIII, Tibás",2008,89.15,22
+11304,"León XIII, Tibás",2016,203.59,6
+11305,"Colima, Tibás",2008,124.81,62
+11305,"Colima, Tibás",2016,296.39,27
+11401,"San Vicente, Moravia",2009,170.25,195
+11401,"San Vicente, Moravia",2016,330.95,228
+11402,"San Jerónimo, Moravia",2009,22.73,101
+11402,"San Jerónimo, Moravia",2016,39.45,89
+11403,"La Trinidad, Moravia",2009,104.93,154
+11403,"La Trinidad, Moravia",2016,180.91,167
+11501,"San Pedro, Montes de Oca",2008,192.01,165
+11501,"San Pedro, Montes de Oca",2021,285.11,122
+11502,"Sabanilla, Montes de Oca",2008,124.81,73
+11502,"Sabanilla, Montes de Oca",2021,258.3,85
+11503,"Mercedes, Montes de Oca",2008,115.9,38
+11503,"Mercedes, Montes de Oca",2021,329.59,31
+11504,"San Rafael, Montes de Oca",2008,69.63,83
+11504,"San Rafael, Montes de Oca",2021,160.9,81
+11601,"San Pablo, Turrubares",2007,8.21,38
+11601,"San Pablo, Turrubares",2016,18.23,42
+11602,"San Pedro, Turrubares",2007,6.38,34
+11602,"San Pedro, Turrubares",2016,12.48,41
+11603,"San Juan de Mata, Turrubares",2007,1.6,25
+11603,"San Juan de Mata, Turrubares",2016,11.69,50
+11604,"San Luis, Turrubares",2007,3.33,25
+11604,"San Luis, Turrubares",2016,8.91,27
+11605,"Carara, Turrubares",2007,5.74,41
+11605,"Carara, Turrubares",2016,13.89,39
+11701,"Santa María, Dota",2009,10.49,73
+11701,"Santa María, Dota",2020,55.46,58
+11702,"Jardín, Dota",2009,8.04,34
+11702,"Jardín, Dota",2020,18.49,36
+11703,"Copey, Dota",2009,12.82,30
+11703,"Copey, Dota",2020,6.32,50
+11801,"Curridabat, Curridabat",2008,152.93,206
+11801,"Curridabat, Curridabat",2017,285.12,221
+11802,"Granadilla, Curridabat",2008,120.03,59
+11802,"Granadilla, Curridabat",2017,237.15,106
+11803,"Sánchez, Curridabat",2008,142.64,53
+11803,"Sánchez, Curridabat",2017,278.81,120
+11804,"Tirrases, Curridabat",2008,62.65,27
+11804,"Tirrases, Curridabat",2017,110.23,30
+11901,"San Isidro de El General, Pérez Zeledón",2009,24.46,457
+11901,"San Isidro de El General, Pérez Zeledón",2018,26.49,391
+11902,"El General, Pérez Zeledón",2009,12.54,84
+11902,"El General, Pérez Zeledón",2018,11.38,50
+11903,"Daniel Flores, Pérez Zeledón",2009,31.48,208
+11903,"Daniel Flores, Pérez Zeledón",2018,34.79,215
+11904,"Rivas, Pérez Zeledón",2009,5.25,77
+11904,"Rivas, Pérez Zeledón",2018,3.43,55
+11905,"San Pedro, Pérez Zeledón",2009,6.95,97
+11905,"San Pedro, Pérez Zeledón",2018,7.59,68
+11906,"Platanares, Pérez Zeledón",2009,5.25,52
+11906,"Platanares, Pérez Zeledón",2018,8.86,38
+11907,"Pejibaye, Pérez Zeledón",2009,3.5,73
+11907,"Pejibaye, Pérez Zeledón",2018,6.97,50
+11908,"Cajón, Pérez Zeledón",2009,7.35,37
+11908,"Cajón, Pérez Zeledón",2018,10.18,44
+11909,"Barú, Pérez Zeledón",2009,4.37,63
+11909,"Barú, Pérez Zeledón",2018,5.75,62
+11910,"Río Nuevo, Pérez Zeledón",2009,3.5,56
+11910,"Río Nuevo, Pérez Zeledón",2018,4.92,24
+11911,"Páramo, Pérez Zeledón",2009,1.75,48
+11911,"Páramo, Pérez Zeledón",2018,4.58,30
+11912,"La  Amistad, Pérez Zeledón",2018,0.75,21
+12001,"San Pablo, León Cortés Castro",2009,32.02,62
+12001,"San Pablo, León Cortés Castro",2020,60.75,54
+12002,"San Andrés, León Cortés Castro",2009,4.02,21
+12002,"San Andrés, León Cortés Castro",2020,2.0,26
+12003,"Llano Bonito, León Cortés Castro",2009,9.18,26
+12003,"Llano Bonito, León Cortés Castro",2020,14.17,25
+12004,"San Isidro, León Cortés Castro",2009,17.98,13
+12004,"San Isidro, León Cortés Castro",2020,26.42,16
+12005,"Santa Cruz, León Cortés Castro",2009,8.74,23
+12005,"Santa Cruz, León Cortés Castro",2020,21.56,20
+12006,"San Antonio, León Cortés Castro",2009,31.48,15
+12006,"San Antonio, León Cortés Castro",2020,51.64,10
+20101,"Alajuela, Alajuela",2009,134.91,255
+20101,"Alajuela, Alajuela",2015,252.35,269
+20102,"San José, Alajuela",2009,110.18,179
+20102,"San José, Alajuela",2015,200.48,203
+20103,"Carrizal, Alajuela",2009,22.76,47
+20103,"Carrizal, Alajuela",2015,49.35,49
+20104,"San Antonio, Alajuela",2009,98.37,73
+20104,"San Antonio, Alajuela",2015,181.24,99
+20105,"Guácima, Alajuela",2009,44.77,150
+20105,"Guácima, Alajuela",2015,132.97,266
+20106,"San Isidro, Alajuela",2009,23.3,87
+20106,"San Isidro, Alajuela",2015,82.93,104
+20107,"Sabanilla, Alajuela",2009,30.76,55
+20107,"Sabanilla, Alajuela",2015,48.02,58
+20108,"San Rafael, Alajuela",2009,78.7,127
+20108,"San Rafael, Alajuela",2015,155.35,147
+20109,"Río Segundo, Alajuela",2009,83.94,87
+20109,"Río Segundo, Alajuela",2015,266.28,76
+20110,"Desamparados, Alajuela",2009,111.44,88
+20110,"Desamparados, Alajuela",2015,171.29,145
+20111,"Turrúcares, Alajuela",2009,29.89,80
+20111,"Turrúcares, Alajuela",2015,66.18,87
+20112,"Tambor, Alajuela",2009,37.56,32
+20112,"Tambor, Alajuela",2015,68.16,50
+20113,"Garita, Alajuela",2009,52.46,109
+20113,"Garita, Alajuela",2015,103.07,164
+20114,"Sarapiquí, Alajuela",2009,4.87,61
+20114,"Sarapiquí, Alajuela",2015,9.18,67
+20201,"San Ramón, San Ramón",2009,262.32,46
+20201,"San Ramón, San Ramón",2017,531.6,62
+20202,"Santiago, San Ramón",2009,18.89,101
+20202,"Santiago, San Ramón",2017,33.18,107
+20203,"San Juan, San Ramón",2009,87.44,53
+20203,"San Juan, San Ramón",2017,110.25,76
+20204,"Piedades Norte, San Ramón",2009,35.21,54
+20204,"Piedades Norte, San Ramón",2017,46.57,77
+20205,"Piedades Sur, San Ramón",2009,14.87,30
+20205,"Piedades Sur, San Ramón",2017,16.07,50
+20206,"San Rafael, San Ramón",2009,52.46,52
+20206,"San Rafael, San Ramón",2017,89.27,80
+20207,"San Isidro, San Ramón",2009,43.72,65
+20207,"San Isidro, San Ramón",2017,57.01,68
+20208,"Ángeles, San Ramón",2009,12.4,119
+20208,"Ángeles, San Ramón",2017,18.66,55
+20209,"Alfaro, San Ramón",2009,50.16,77
+20209,"Alfaro, San Ramón",2017,54.15,85
+20210,"Volio, San Ramón",2009,17.49,47
+20210,"Volio, San Ramón",2017,31.74,38
+20211,"Concepción, San Ramón",2009,17.49,33
+20211,"Concepción, San Ramón",2017,33.18,26
+20212,"Zapotal, San Ramón",2009,4.37,25
+20212,"Zapotal, San Ramón",2017,4.03,18
+20213,"Peñas Blancas, San Ramón",2009,15.32,90
+20213,"Peñas Blancas, San Ramón",2017,19.25,208
+20214,"San Lorenzo, San Ramón",2017,15.67,81
+20301,"Grecia, Grecia",2008,54.38,71
+20301,"Grecia, Grecia",2015,163.53,108
+20302,"San Isidro, Grecia",2008,25.68,35
+20302,"San Isidro, Grecia",2015,74.02,55
+20303,"San José, Grecia",2008,32.4,39
+20303,"San José, Grecia",2015,47.83,54
+20304,"San Roque, Grecia",2008,25.21,54
+20304,"San Roque, Grecia",2015,70.61,113
+20305,"Tacares, Grecia",2008,35.66,50
+20305,"Tacares, Grecia",2015,91.77,67
+20307,"Puente de Piedra, Grecia",2008,49.92,103
+20307,"Puente de Piedra, Grecia",2015,102.78,173
+20308,"Bolivar, Grecia",2008,21.55,64
+20308,"Bolivar, Grecia",2015,48.1,73
+20401,"San Mateo, San Mateo",2009,10.49,118
+20401,"San Mateo, San Mateo",2016,23.85,55
+20401,"San Mateo, San Mateo",2017,12.48,75
+20402,"Desmonte, San Mateo",2009,10.49,43
+20402,"Desmonte, San Mateo",2016,13.2,4
+20402,"Desmonte, San Mateo",2017,26.2,33
+20403,"Jesús María, San Mateo",2009,8.74,130
+20403,"Jesús María, San Mateo",2016,20.05,21
+20403,"Jesús María, San Mateo",2017,20.15,40
+20404,"Labrador, San Mateo",2016,18.26,28
+20404,"Labrador, San Mateo",2017,10.7,26
+20501,"Atenas, Atenas",2008,35.66,83
+20501,"Atenas, Atenas",2016,106.04,111
+20502,"Jesús, Atenas",2008,31.65,50
+20502,"Jesús, Atenas",2016,69.13,58
+20503,"Mercedes, Atenas",2008,35.5,51
+20503,"Mercedes, Atenas",2016,63.85,59
+20504,"San Isidro, Atenas",2008,18.9,32
+20504,"San Isidro, Atenas",2016,30.62,28
+20505,"Concepción, Atenas",2008,21.71,51
+20505,"Concepción, Atenas",2016,44.56,55
+20506,"San José, Atenas",2008,26.75,36
+20506,"San José, Atenas",2016,35.64,39
+20507,"Santa Eulalia, Atenas",2008,29.94,28
+20507,"Santa Eulalia, Atenas",2016,71.29,29
+20508,"Escobal, Atenas",2008,17.83,41
+20508,"Escobal, Atenas",2016,33.86,35
+20601,"Naranjo, Naranjo",2008,35.66,107
+20601,"Naranjo, Naranjo",2016,95.14,68
+20602,"San Miguel, Naranjo",2008,17.54,47
+20602,"San Miguel, Naranjo",2016,51.68,44
+20603,"San José, Naranjo",2008,21.4,42
+20603,"San José, Naranjo",2016,35.64,28
+20604,"Cirrí Sur, Naranjo",2008,19.61,72
+20604,"Cirrí Sur, Naranjo",2016,35.64,55
+20605,"San Jerónimo, Naranjo",2008,19.61,40
+20605,"San Jerónimo, Naranjo",2016,57.92,34
+20606,"San Juan, Naranjo",2008,21.4,23
+20606,"San Juan, Naranjo",2016,48.37,15
+20607,"El Rosario, Naranjo",2008,23.54,55
+20607,"El Rosario, Naranjo",2016,44.35,60
+20608,"Palmitos, Naranjo",2008,14.55,23
+20608,"Palmitos, Naranjo",2016,42.08,28
+20701,"Palmares, Palmares",2009,57.23,69
+20701,"Palmares, Palmares",2016,172.29,42
+20702,"Zaragoza, Palmares",2009,17.49,95
+20702,"Zaragoza, Palmares",2016,58.46,99
+20703,"Buenos Aires, Palmares",2009,26.73,73
+20703,"Buenos Aires, Palmares",2016,56.01,71
+20704,"Santiago, Palmares",2009,8.74,53
+20704,"Santiago, Palmares",2016,15.26,36
+20705,"Candelaria, Palmares",2009,13.12,40
+20705,"Candelaria, Palmares",2016,23.29,22
+20706,"Esquipulas, Palmares",2009,17.49,37
+20706,"Esquipulas, Palmares",2016,76.04,33
+20707,"La Granja, Palmares",2009,13.62,54
+20707,"La Granja, Palmares",2016,77.95,38
+20801,"San Pedro, Poás",2007,74.7,30
+20801,"San Pedro, Poás",2015,114.71,41
+20802,"San Juan, Poás",2007,35.13,18
+20802,"San Juan, Poás",2015,44.05,27
+20803,"San Rafael, Poás",2007,29.8,10
+20803,"San Rafael, Poás",2015,62.61,43
+20804,"Carrillos, Poás",2007,19.21,15
+20804,"Carrillos, Poás",2015,95.44,49
+20805,"Sabana Redonda, Poás",2007,22.02,13
+20805,"Sabana Redonda, Poás",2015,44.6,27
+20901,"Orotina, Orotina",2009,31.48,165
+20901,"Orotina, Orotina",2016,58.31,194
+20902,"El Mastate, Orotina",2009,16.26,56
+20902,"El Mastate, Orotina",2016,21.97,37
+20903,"Hacienda Vieja, Orotina",2009,11.37,36
+20903,"Hacienda Vieja, Orotina",2016,40.17,32
+20903,"Hacienda Vieja, Orotina",2017,13.97,3
+20904,"Coyolar, Orotina",2009,14.65,136
+20904,"Coyolar, Orotina",2016,35.46,134
+20904,"Coyolar, Orotina",2017,64.94,2
+20905,"La Ceiba, Orotina",2009,9.79,93
+20905,"La Ceiba, Orotina",2016,32.08,107
+20905,"La Ceiba, Orotina",2017,8.73,1
+21001,"Quesada, San Carlos",2008,44.58,163
+21001,"Quesada, San Carlos",2016,83.32,193
+21002,"Florencia, San Carlos",2008,9.62,79
+21002,"Florencia, San Carlos",2016,24.43,83
+21003,"Buenavista, San Carlos",2008,7.13,7
+21003,"Buenavista, San Carlos",2016,10.5,6
+21004,"Aguas Zarcas, San Carlos",2008,11.41,95
+21004,"Aguas Zarcas, San Carlos",2016,29.37,98
+21005,"Venecia, San Carlos",2008,17.0,64
+21005,"Venecia, San Carlos",2016,26.18,61
+21006,"Pital, San Carlos",2008,17.91,69
+21006,"Pital, San Carlos",2016,22.72,77
+21007,"La Fortuna, San Carlos",2008,30.31,169
+21007,"La Fortuna, San Carlos",2016,40.99,153
+21008,"La Tigra, San Carlos",2008,9.52,36
+21008,"La Tigra, San Carlos",2016,18.05,55
+21009,"La Palmera, San Carlos",2008,11.25,63
+21009,"La Palmera, San Carlos",2016,21.39,62
+21010,"Venado, San Carlos",2008,3.64,27
+21010,"Venado, San Carlos",2016,11.45,15
+21011,"Cutris, San Carlos",2008,2.69,41
+21011,"Cutris, San Carlos",2016,12.84,49
+21012,"Monterrey, San Carlos",2008,3.57,36
+21012,"Monterrey, San Carlos",2016,17.82,25
+21013,"Pocosol, San Carlos",2008,7.13,58
+21013,"Pocosol, San Carlos",2016,17.47,69
+21101,"Zarcero, Zarcero",2009,40.22,75
+21101,"Zarcero, Zarcero",2018,66.07,55
+21102,"Laguna, Zarcero",2009,15.74,44
+21102,"Laguna, Zarcero",2018,31.14,26
+21103,"Tapesco, Zarcero",2009,23.61,30
+21103,"Tapesco, Zarcero",2018,15.61,30
+21104,"Guadalupe, Zarcero",2009,17.49,32
+21104,"Guadalupe, Zarcero",2018,24.04,21
+21105,"Palmira, Zarcero",2009,12.24,39
+21105,"Palmira, Zarcero",2018,2.72,31
+21106,"Zapote, Zarcero",2009,13.99,29
+21106,"Zapote, Zarcero",2018,21.45,16
+21107,"Brisas, Zarcero",2009,13.99,38
+21107,"Brisas, Zarcero",2018,32.69,21
+21201,"Sarchí Norte, Sarchí",2009,26.23,151
+21201,"Sarchí Norte, Sarchí",2018,40.87,106
+21202,"Sarchí Sur, Sarchí",2009,20.99,101
+21202,"Sarchí Sur, Sarchí",2018,34.09,67
+21203,"Toro Amarillo, Sarchí",2009,2.27,23
+21203,"Toro Amarillo, Sarchí",2018,4.0,28
+21204,"San Pedro, Sarchí",2009,6.12,69
+21204,"San Pedro, Sarchí",2018,17.57,46
+21205,"Rodríguez, Sarchí",2009,8.74,60
+21205,"Rodríguez, Sarchí",2018,27.24,35
+21301,"Upala, Upala",2009,8.04,101
+21301,"Upala, Upala",2018,26.15,77
+21302,"Aguas Claras, Upala",2009,1.4,61
+21302,"Aguas Claras, Upala",2018,5.13,48
+21303,"San José O Pizote, Upala",2009,1.75,43
+21303,"San José O Pizote, Upala",2018,3.79,20
+21304,"Bijagua, Upala",2009,4.11,28
+21304,"Bijagua, Upala",2018,6.54,57
+21305,"Delicias, Upala",2009,1.05,53
+21305,"Delicias, Upala",2018,5.99,19
+21306,"Dos Ríos, Upala",2009,0.52,33
+21306,"Dos Ríos, Upala",2018,1.63,21
+21307,"Yolillal, Upala",2009,0.73,32
+21307,"Yolillal, Upala",2018,5.96,19
+21308,"Canalete, Upala",2018,14.12,14
+21401,"Los Chiles, Los Chiles",2009,5.6,127
+21401,"Los Chiles, Los Chiles",2018,9.65,88
+21402,"Caño Negro, Los Chiles",2009,0.85,27
+21402,"Caño Negro, Los Chiles",2018,2.95,26
+21403,"El Amparo, Los Chiles",2009,5.25,48
+21403,"El Amparo, Los Chiles",2018,8.88,47
+21404,"San Jorge, Los Chiles",2009,5.25,15
+21404,"San Jorge, Los Chiles",2018,8.31,30
+21501,"San Rafael, Guatuso",2009,7.0,128
+21501,"San Rafael, Guatuso",2018,13.08,109
+21502,"Buenavista, Guatuso",2009,7.35,28
+21502,"Buenavista, Guatuso",2018,10.63,22
+21503,"Cote, Guatuso",2009,0.52,37
+21503,"Cote, Guatuso",2018,4.18,29
+21504,"Katira, Guatuso",2009,13.99,38
+21504,"Katira, Guatuso",2018,16.0,37
+30101,"Oriental, Cartago",2009,162.18,80
+30101,"Oriental, Cartago",2016,297.62,74
+30102,"Occidental, Cartago",2009,174.32,102
+30102,"Occidental, Cartago",2016,367.94,61
+30103,"Carmen, Cartago",2009,61.21,87
+30103,"Carmen, Cartago",2016,154.79,74
+30104,"San Nicolás, Cartago",2009,43.72,121
+30104,"San Nicolás, Cartago",2016,129.37,121
+30105,"Aguacaliente o San Francisco, Cartago",2009,51.82,112
+30105,"Aguacaliente o San Francisco, Cartago",2016,164.85,133
+30106,"Guadalupe o Arenilla, Cartago",2009,78.7,57
+30106,"Guadalupe o Arenilla, Cartago",2016,203.87,61
+30107,"Corralillo, Cartago",2009,20.99,55
+30107,"Corralillo, Cartago",2016,43.57,53
+30108,"Tierra Blanca, Cartago",2009,17.49,49
+30108,"Tierra Blanca, Cartago",2016,56.44,28
+30109,"Dulce Nombre, Cartago",2009,104.67,104
+30109,"Dulce Nombre, Cartago",2016,191.24,159
+30110,"Llano Grande, Cartago",2009,13.12,49
+30110,"Llano Grande, Cartago",2016,36.83,44
+30111,"Quebradilla, Cartago",2009,19.24,79
+30111,"Quebradilla, Cartago",2016,78.42,93
+30201,"Paraíso, Paraíso",2009,48.84,121
+30201,"Paraíso, Paraíso",2020,78.41,144
+30202,"Santiago, Paraíso",2009,8.67,14
+30202,"Santiago, Paraíso",2020,40.5,48
+30203,"Orosi, Paraíso",2009,8.74,46
+30203,"Orosi, Paraíso",2020,22.39,48
+30204,"Cachí, Paraíso",2009,19.24,30
+30204,"Cachí, Paraíso",2020,26.32,38
+30205,"Llanos de Santa Lucía, Paraíso",2009,62.43,47
+30205,"Llanos de Santa Lucía, Paraíso",2020,137.7,77
+30301,"Tres Ríos, La Unión",2007,104.34,57
+30301,"Tres Ríos, La Unión",2020,263.16,65
+30302,"San Diego, La Unión",2007,68.62,51
+30302,"San Diego, La Unión",2020,221.02,80
+30303,"San Juan, La Unión",2007,104.63,52
+30303,"San Juan, La Unión",2020,288.51,121
+30304,"San Rafael, La Unión",2007,55.93,46
+30304,"San Rafael, La Unión",2020,182.25,61
+30305,"Concepción, La Unión",2007,52.68,45
+30305,"Concepción, La Unión",2020,307.75,92
+30306,"Dulce Nombre, La Unión",2007,27.95,21
+30306,"Dulce Nombre, La Unión",2020,26.83,24
+30307,"San Ramón, La Unión",2007,48.07,52
+30307,"San Ramón, La Unión",2020,158.89,64
+30308,"Río Azul, La Unión",2007,14.97,22
+30308,"Río Azul, La Unión",2020,26.81,28
+30401,"Juan Viñas, Jiménez",2009,34.98,63
+30401,"Juan Viñas, Jiménez",2020,46.89,53
+30402,"Tucurrique, Jiménez",2009,21.86,56
+30402,"Tucurrique, Jiménez",2020,37.8,61
+30403,"Pejivalle, Jiménez",2009,6.12,67
+30403,"Pejivalle, Jiménez",2020,12.87,60
+30501,"Turrialba, Turrialba",2009,43.72,125
+30501,"Turrialba, Turrialba",2020,70.54,128
+30502,"La Suiza, Turrialba",2009,11.89,77
+30502,"La Suiza, Turrialba",2020,25.11,55
+30503,"Peralta, Turrialba",2009,15.74,4
+30503,"Peralta, Turrialba",2020,15.39,7
+30504,"Santa Cruz, Turrialba",2009,10.06,43
+30504,"Santa Cruz, Turrialba",2020,15.44,50
+30505,"Santa Teresita, Turrialba",2009,8.07,44
+30505,"Santa Teresita, Turrialba",2020,17.72,46
+30506,"Pavones, Turrialba",2009,20.99,35
+30506,"Pavones, Turrialba",2020,24.18,28
+30507,"Tuis, Turrialba",2009,13.99,18
+30507,"Tuis, Turrialba",2020,27.03,14
+30508,"Tayutic, Turrialba",2009,7.44,22
+30508,"Tayutic, Turrialba",2020,11.97,27
+30509,"Santa Rosa, Turrialba",2009,19.24,17
+30509,"Santa Rosa, Turrialba",2020,23.62,15
+30510,"Tres Equis, Turrialba",2009,12.0,15
+30510,"Tres Equis, Turrialba",2020,15.62,12
+30511,"La Isabel, Turrialba",2009,12.79,26
+30511,"La Isabel, Turrialba",2020,29.25,10
+30512,"Chirripó, Turrialba",2009,0.17,28
+30512,"Chirripó, Turrialba",2020,0.38,27
+30601,"Pacayas, Alvarado",2008,7.13,55
+30601,"Pacayas, Alvarado",2016,50.79,40
+30602,"Cervantes, Alvarado",2008,14.26,25
+30602,"Cervantes, Alvarado",2016,50.6,64
+30603,"Capellades, Alvarado",2008,5.35,43
+30603,"Capellades, Alvarado",2016,12.38,21
+30701,"San Rafael, Oreamuno",2009,104.0,235
+30701,"San Rafael, Oreamuno",2020,168.49,232
+30702,"Cot, Oreamuno",2009,61.21,61
+30702,"Cot, Oreamuno",2020,87.9,67
+30703,"Potrero Cerrado, Oreamuno",2009,16.7,48
+30703,"Potrero Cerrado, Oreamuno",2020,58.67,21
+30704,"Cipreses, Oreamuno",2009,52.46,47
+30704,"Cipreses, Oreamuno",2020,73.54,38
+30705,"Santa Rosa, Oreamuno",2009,19.24,46
+30705,"Santa Rosa, Oreamuno",2020,38.95,30
+30801,"El Tejar, El Guarco",2009,122.42,179
+30801,"El Tejar, El Guarco",2020,202.49,202
+30802,"San Isidro, El Guarco",2009,11.88,139
+30802,"San Isidro, El Guarco",2020,28.96,102
+30803,"Tobosi, El Guarco",2009,52.46,39
+30803,"Tobosi, El Guarco",2020,94.39,32
+30804,"Patio de Agua, El Guarco",2009,13.99,24
+30804,"Patio de Agua, El Guarco",2020,18.51,21
+40101,"Heredia, Heredia",2009,214.5,120
+40101,"Heredia, Heredia",2016,332.89,105
+40101,"Heredia, Heredia",2017,794.68,8
+40102,"Mercedes, Heredia",2009,176.5,105
+40102,"Mercedes, Heredia",2016,253.72,125
+40102,"Mercedes, Heredia",2017,39.92,4
+40103,"San Francisco, Heredia",2009,184.89,155
+40103,"San Francisco, Heredia",2016,286.73,146
+40103,"San Francisco, Heredia",2017,361.64,3
+40104,"Ulloa, Heredia",2009,186.54,141
+40104,"Ulloa, Heredia",2016,402.54,257
+40104,"Ulloa, Heredia",2017,253.25,3
+40105,"Vara Blanca, Heredia",2009,2.0,30
+40105,"Vara Blanca, Heredia",2016,5.42,17
+40201,"Barva, Barva",2008,115.9,35
+40201,"Barva, Barva",2015,337.28,37
+40202,"San Pedro, Barva",2008,74.89,55
+40202,"San Pedro, Barva",2015,176.98,39
+40203,"San Pablo, Barva",2008,62.41,39
+40203,"San Pablo, Barva",2015,168.38,46
+40204,"San Roque, Barva",2008,126.32,37
+40204,"San Roque, Barva",2015,246.16,42
+40205,"Santa Lucía, Barva",2008,99.41,48
+40205,"Santa Lucía, Barva",2015,219.22,46
+40206,"San José de la Montaña, Barva",2008,21.4,57
+40206,"San José de la Montaña, Barva",2015,85.1,63
+40301,"Santo Domingo, Santo Domingo",2007,179.65,26
+40301,"Santo Domingo, Santo Domingo",2015,417.75,22
+40302,"San Vicente, Santo Domingo",2007,115.83,52
+40302,"San Vicente, Santo Domingo",2015,295.56,43
+40303,"San Miguel, Santo Domingo",2007,49.9,19
+40303,"San Miguel, Santo Domingo",2015,197.56,23
+40304,"Paracito, Santo Domingo",2007,29.94,17
+40304,"Paracito, Santo Domingo",2015,110.12,5
+40305,"Santo Tomás, Santo Domingo",2007,89.83,25
+40305,"Santo Tomás, Santo Domingo",2015,264.85,45
+40306,"Santa Rosa, Santo Domingo",2007,109.79,30
+40306,"Santa Rosa, Santo Domingo",2015,266.06,19
+40307,"Tures, Santo Domingo",2007,37.53,14
+40307,"Tures, Santo Domingo",2015,211.72,33
+40308,"Pará, Santo Domingo",2007,64.78,18
+40308,"Pará, Santo Domingo",2015,133.33,16
+40401,"Santa Bárbara, Santa Bárbara",2007,137.97,36
+40401,"Santa Bárbara, Santa Bárbara",2015,218.75,23
+40402,"San Pedro, Santa Bárbara",2007,51.03,19
+40402,"San Pedro, Santa Bárbara",2015,155.43,34
+40403,"San Juan, Santa Bárbara",2007,38.84,27
+40403,"San Juan, Santa Bárbara",2015,181.59,46
+40404,"Jesús, Santa Bárbara",2007,39.92,23
+40404,"Jesús, Santa Bárbara",2015,148.26,36
+40405,"Santo Domingo, Santa Bárbara",2007,14.89,43
+40405,"Santo Domingo, Santa Bárbara",2015,18.02,47
+40406,"Purabá, Santa Bárbara",2007,29.94,23
+40406,"Purabá, Santa Bárbara",2015,44.41,22
+40501,"San Rafael, San Rafael",2008,115.9,59
+40501,"San Rafael, San Rafael",2015,287.54,37
+40502,"San Josecito, San Rafael",2008,106.98,54
+40502,"San Josecito, San Rafael",2015,275.3,57
+40503,"Santiago, San Rafael",2008,71.32,47
+40503,"Santiago, San Rafael",2015,289.61,90
+40504,"Ángeles, San Rafael",2008,35.56,114
+40504,"Ángeles, San Rafael",2015,85.0,163
+40505,"Concepción, San Rafael",2008,25.32,76
+40505,"Concepción, San Rafael",2015,104.99,80
+40601,"San Isidro, San Isidro",2009,69.88,104
+40601,"San Isidro, San Isidro",2022,150.06,124
+40602,"San José, San Isidro",2009,46.49,114
+40602,"San José, San Isidro",2022,84.72,106
+40603,"Concepción, San Isidro",2009,34.98,37
+40603,"Concepción, San Isidro",2022,33.22,21
+40604,"San Francisco, San Isidro",2009,78.7,51
+40604,"San Francisco, San Isidro",2022,111.36,68
+40701,"San Antonio, Belén",2008,115.9,95
+40701,"San Antonio, Belén",2022,244.49,81
+40702,"La Ribera, Belén",2008,98.07,103
+40702,"La Ribera, Belén",2022,199.34,69
+40703,"La Asunción, Belén",2008,118.87,94
+40703,"La Asunción, Belén",2022,220.45,75
+40801,"San Joaquín, Flores",2007,89.05,37
+40801,"San Joaquín, Flores",2016,281.93,45
+40802,"Barrantes, Flores",2007,97.54,30
+40802,"Barrantes, Flores",2015,249.6,1
+40802,"Barrantes, Flores",2016,204.03,32
+40802,"Barrantes, Flores",2017,363.28,3
+40803,"Llorente, Flores",2007,108.7,26
+40803,"Llorente, Flores",2016,199.75,35
+40901,"San Pablo, San Pablo",2007,119.77,110
+40901,"San Pablo, San Pablo",2008,106.98,3
+40901,"San Pablo, San Pablo",2022,232.56,214
+40902,"Rincón de Sabanilla, San Pablo",2022,251.32,86
+41001,"Puerto Viejo, Sarapiquí",2009,8.74,165
+41001,"Puerto Viejo, Sarapiquí",2020,12.89,168
+41002,"La Virgen, Sarapiquí",2009,6.42,151
+41002,"La Virgen, Sarapiquí",2020,11.67,147
+41003,"Las Horquetas, Sarapiquí",2009,7.61,235
+41003,"Las Horquetas, Sarapiquí",2020,11.67,224
+41004,"Llanuras del Gaspar, Sarapiquí",2009,0.85,32
+41004,"Llanuras del Gaspar, Sarapiquí",2020,0.81,13
+41005,"Cureña, Sarapiquí",2009,0.83,30
+41005,"Cureña, Sarapiquí",2020,1.12,16
+50101,"Liberia, Liberia",2009,50.72,378
+50101,"Liberia, Liberia",2016,327.31,16
+50101,"Liberia, Liberia",2017,82.39,409
+50102,"Cañas Dulces, Liberia",2009,9.62,70
+50102,"Cañas Dulces, Liberia",2016,28.21,5
+50102,"Cañas Dulces, Liberia",2017,12.2,44
+50103,"Mayorga, Liberia",2009,4.55,61
+50103,"Mayorga, Liberia",2017,6.77,29
+50104,"Nacascolo, Liberia",2009,18.36,88
+50104,"Nacascolo, Liberia",2017,32.75,77
+50105,"Curubandé, Liberia",2009,12.24,56
+50105,"Curubandé, Liberia",2016,44.56,18
+50105,"Curubandé, Liberia",2017,24.63,30
+50201,"Nicoya, Nicoya",2008,15.75,223
+50201,"Nicoya, Nicoya",2017,32.26,235
+50202,"La Mansión, Nicoya",2008,1.78,53
+50202,"La Mansión, Nicoya",2017,6.79,70
+50203,"San Antonio, Nicoya",2008,2.14,64
+50203,"San Antonio, Nicoya",2017,9.05,90
+50204,"Quebrada Honda, Nicoya",2008,1.07,39
+50204,"Quebrada Honda, Nicoya",2017,1.6,36
+50205,"Sámara, Nicoya",2008,24.96,147
+50205,"Sámara, Nicoya",2017,42.34,176
+50206,"Nosara, Nicoya",2008,25.85,116
+50206,"Nosara, Nicoya",2017,54.6,158
+50207,"Belén de Nosarita, Nicoya",2008,4.46,28
+50207,"Belén de Nosarita, Nicoya",2017,9.02,30
+50301,"Santa Cruz, Santa Cruz",2009,19.2,171
+50301,"Santa Cruz, Santa Cruz",2017,44.1,178
+50302,"Bolsón, Santa Cruz",2009,3.29,18
+50302,"Bolsón, Santa Cruz",2017,7.41,12
+50303,"Veintisiete de Abril, Santa Cruz",2009,20.08,106
+50303,"Veintisiete de Abril, Santa Cruz",2017,33.36,138
+50304,"Tempate, Santa Cruz",2009,35.12,136
+50304,"Tempate, Santa Cruz",2017,56.54,169
+50305,"Cartagena, Santa Cruz",2009,17.49,49
+50305,"Cartagena, Santa Cruz",2017,28.93,44
+50306,"Cuajiniquil, Santa Cruz",2009,16.34,64
+50306,"Cuajiniquil, Santa Cruz",2017,28.0,110
+50307,"Diriá, Santa Cruz",2009,9.62,31
+50307,"Diriá, Santa Cruz",2017,29.99,30
+50308,"Cabo Velas, Santa Cruz",2009,44.54,151
+50308,"Cabo Velas, Santa Cruz",2017,56.74,208
+50309,"Tamarindo, Santa Cruz",2009,45.47,179
+50309,"Tamarindo, Santa Cruz",2017,58.22,248
+50401,"Bagaces, Bagaces",2007,9.98,61
+50401,"Bagaces, Bagaces",2017,12.2,175
+50402,"La Fortuna, Bagaces",2007,8.3,13
+50402,"La Fortuna, Bagaces",2017,21.33,24
+50403,"Mogote, Bagaces",2007,1.17,20
+50403,"Mogote, Bagaces",2017,24.71,46
+50404,"Río Naranjo, Bagaces",2007,0.89,8
+50404,"Río Naranjo, Bagaces",2017,20.24,10
+50501,"Filadelfia, Carrillo",2009,24.48,108
+50501,"Filadelfia, Carrillo",2017,39.04,76
+50502,"Palmira, Carrillo",2009,27.84,92
+50502,"Palmira, Carrillo",2017,46.57,75
+50503,"Sardinal, Carrillo",2009,69.95,512
+50503,"Sardinal, Carrillo",2017,88.47,553
+50504,"Belén, Carrillo",2009,22.73,79
+50504,"Belén, Carrillo",2017,30.56,85
+50601,"Cañas, Cañas",2007,25.31,73
+50601,"Cañas, Cañas",2017,47.06,102
+50602,"Palmira, Cañas",2007,2.32,16
+50602,"Palmira, Cañas",2017,5.17,12
+50603,"San Miguel, Cañas",2007,2.99,13
+50603,"San Miguel, Cañas",2017,17.47,17
+50604,"Bebedero, Cañas",2007,5.71,7
+50604,"Bebedero, Cañas",2017,12.92,9
+50605,"Porozal, Cañas",2007,0.5,13
+50605,"Porozal, Cañas",2017,4.22,12
+50701,"Las Juntas, Abangares",2008,14.19,68
+50701,"Las Juntas, Abangares",2017,25.01,63
+50702,"Sierra, Abangares",2008,11.59,41
+50702,"Sierra, Abangares",2017,20.96,24
+50703,"San Juan, Abangares",2008,11.37,36
+50703,"San Juan, Abangares",2017,17.59,14
+50704,"Colorado, Abangares",2008,11.5,64
+50704,"Colorado, Abangares",2017,12.02,40
+50801,"Tilarán, Tilarán",2008,26.76,110
+50801,"Tilarán, Tilarán",2017,39.36,120
+50802,"Quebrada Grande, Tilarán",2008,7.13,55
+50802,"Quebrada Grande, Tilarán",2017,11.19,34
+50803,"Tronadora, Tilarán",2008,11.47,68
+50803,"Tronadora, Tilarán",2017,16.14,38
+50804,"Santa Rosa, Tilarán",2008,15.16,38
+50804,"Santa Rosa, Tilarán",2017,19.46,40
+50805,"Líbano, Tilarán",2008,5.35,30
+50805,"Líbano, Tilarán",2017,4.37,21
+50806,"Tierras Morenas, Tilarán",2008,12.87,67
+50806,"Tierras Morenas, Tilarán",2017,10.64,55
+50807,"Arenal, Tilarán",2008,12.69,93
+50807,"Arenal, Tilarán",2017,15.95,88
+50901,"Carmona, Nandayure",2008,21.4,61
+50901,"Carmona, Nandayure",2017,35.66,28
+50902,"Santa Rita, Nandayure",2008,6.69,24
+50902,"Santa Rita, Nandayure",2017,10.8,35
+50903,"Zapotal, Nandayure",2008,11.79,58
+50903,"Zapotal, Nandayure",2017,19.21,39
+50904,"San Pablo, Nandayure",2008,12.48,30
+50904,"San Pablo, Nandayure",2017,16.45,34
+50905,"Porvenir, Nandayure",2008,6.24,25
+50905,"Porvenir, Nandayure",2017,16.94,12
+50906,"Bejuco, Nandayure",2008,12.66,104
+50906,"Bejuco, Nandayure",2017,15.04,102
+51001,"La Cruz, La Cruz",2009,13.99,147
+51001,"La Cruz, La Cruz",2017,28.35,177
+51002,"Santa Cecilia, La Cruz",2009,0.96,41
+51002,"Santa Cecilia, La Cruz",2017,2.98,32
+51003,"La Garita, La Cruz",2009,0.61,36
+51003,"La Garita, La Cruz",2017,3.49,34
+51004,"Santa Elena, La Cruz",2009,8.74,61
+51004,"Santa Elena, La Cruz",2017,8.07,44
+51101,"Hojancha, Hojancha",2008,18.29,79
+51101,"Hojancha, Hojancha",2017,20.52,73
+51102,"Monte Romo, Hojancha",2008,2.67,29
+51102,"Monte Romo, Hojancha",2017,3.86,18
+51103,"Puerto Carrillo, Hojancha",2008,39.23,93
+51103,"Puerto Carrillo, Hojancha",2017,23.44,88
+51104,"Huacas, Hojancha",2008,10.43,14
+51104,"Huacas, Hojancha",2017,5.06,20
+60101,"Puntarenas, Puntarenas",2009,175.75,87
+60101,"Puntarenas, Puntarenas",2018,199.24,113
+60102,"Pitahaya, Puntarenas",2009,17.49,26
+60102,"Pitahaya, Puntarenas",2018,18.8,23
+60103,"Chomes, Puntarenas",2009,7.46,79
+60103,"Chomes, Puntarenas",2018,12.14,62
+60104,"Lepanto, Puntarenas",2009,8.57,166
+60104,"Lepanto, Puntarenas",2018,6.42,186
+60105,"Paquera, Puntarenas",2009,8.74,219
+60105,"Paquera, Puntarenas",2018,13.7,207
+60106,"Manzanillo, Puntarenas",2009,10.49,35
+60106,"Manzanillo, Puntarenas",2018,13.05,40
+60107,"Guacimal, Puntarenas",2009,9.62,17
+60107,"Guacimal, Puntarenas",2018,2.79,9
+60108,"Barranca, Puntarenas",2009,27.98,129
+60108,"Barranca, Puntarenas",2018,35.54,94
+60111,"Cóbano, Puntarenas",2009,34.98,228
+60111,"Cóbano, Puntarenas",2018,30.67,302
+60112,"Chacarita, Puntarenas",2009,21.07,86
+60112,"Chacarita, Puntarenas",2018,39.96,67
+60113,"Chira, Puntarenas",2009,2.71,42
+60113,"Chira, Puntarenas",2018,3.64,36
+60114,"Acapulco, Puntarenas",2009,15.74,22
+60114,"Acapulco, Puntarenas",2018,22.9,17
+60115,"El Roble, Puntarenas",2009,34.98,71
+60115,"El Roble, Puntarenas",2018,56.67,107
+60116,"Arancibia, Puntarenas",2009,6.03,15
+60116,"Arancibia, Puntarenas",2018,9.42,9
+60201,"Espíritu Santo, Esparza",2008,26.75,187
+60201,"Espíritu Santo, Esparza",2018,47.53,128
+60202,"San Juan Grande, Esparza",2008,13.84,93
+60202,"San Juan Grande, Esparza",2018,18.0,48
+60203,"Macacona, Esparza",2008,25.85,54
+60203,"Macacona, Esparza",2018,43.33,82
+60204,"San Rafael, Esparza",2008,9.81,42
+60204,"San Rafael, Esparza",2018,13.43,46
+60205,"San Jerónimo, Esparza",2008,4.46,37
+60205,"San Jerónimo, Esparza",2018,5.62,36
+60206,"Caldera, Esparza",2018,27.01,86
+60301,"Buenos Aires, Buenos Aires",2008,26.01,111
+60301,"Buenos Aires, Buenos Aires",2018,26.36,119
+60302,"Volcán, Buenos Aires",2008,3.8,64
+60302,"Volcán, Buenos Aires",2018,16.89,48
+60303,"Potrero Grande, Buenos Aires",2008,1.6,53
+60303,"Potrero Grande, Buenos Aires",2018,1.74,31
+60304,"Boruca, Buenos Aires",2008,7.57,16
+60304,"Boruca, Buenos Aires",2018,10.46,7
+60305,"Pilas, Buenos Aires",2008,3.57,30
+60305,"Pilas, Buenos Aires",2018,7.27,21
+60306,"Colinas, Buenos Aires",2008,3.57,35
+60306,"Colinas, Buenos Aires",2018,3.92,21
+60307,"Chánguena, Buenos Aires",2008,1.96,30
+60307,"Chánguena, Buenos Aires",2018,4.74,22
+60308,"Biolley, Buenos Aires",2008,0.82,23
+60308,"Biolley, Buenos Aires",2018,3.94,17
+60309,"Brunka, Buenos Aires",2008,2.67,52
+60309,"Brunka, Buenos Aires",2018,5.86,46
+60401,"Miramar, Montes de Oro",2008,24.96,119
+60401,"Miramar, Montes de Oro",2018,42.94,94
+60402,"La Unión, Montes de Oro",2008,7.13,39
+60402,"La Unión, Montes de Oro",2018,7.66,36
+60403,"San Isidro, Montes de Oro",2008,26.75,33
+60403,"San Isidro, Montes de Oro",2018,53.13,57
+60501,"Puerto Cortés, Osa",2009,24.48,119
+60501,"Puerto Cortés, Osa",2018,21.84,209
+60502,"Palmar, Osa",2009,20.99,115
+60502,"Palmar, Osa",2018,24.08,110
+60503,"Sierpe, Osa",2009,6.12,119
+60503,"Sierpe, Osa",2018,3.21,54
+60504,"Bahía Ballena, Osa",2009,50.94,103
+60504,"Bahía Ballena, Osa",2018,32.69,147
+60505,"Piedras Blancas, Osa",2009,3.73,68
+60505,"Piedras Blancas, Osa",2018,4.82,40
+60506,"Bahía Drake, Osa",2018,0.46,41
+60601,"Quepos, Quepos",2009,73.32,258
+60601,"Quepos, Quepos",2018,36.92,266
+60602,"Savegre, Quepos",2009,9.23,96
+60602,"Savegre, Quepos",2018,5.7,96
+60603,"Naranjito, Quepos",2009,17.31,63
+60603,"Naranjito, Quepos",2018,13.62,56
+60701,"Golfito, Golfito",2008,10.59,125
+60701,"Golfito, Golfito",2018,8.87,116
+60703,"Guaycara, Golfito",2008,2.85,105
+60703,"Guaycara, Golfito",2018,4.9,73
+60704,"Pavón, Golfito",2008,2.32,55
+60704,"Pavón, Golfito",2018,5.17,69
+60801,"San Vito, Coto Brus",2009,21.01,92
+60801,"San Vito, Coto Brus",2018,19.62,110
+60802,"Sabalito, Coto Brus",2009,8.74,106
+60802,"Sabalito, Coto Brus",2018,16.35,78
+60803,"Aguabuena, Coto Brus",2009,6.9,57
+60803,"Aguabuena, Coto Brus",2018,14.27,64
+60804,"Limoncito, Coto Brus",2009,3.5,48
+60804,"Limoncito, Coto Brus",2018,5.31,38
+60805,"Pittier, Coto Brus",2009,1.25,57
+60805,"Pittier, Coto Brus",2018,1.92,23
+60806,"Gutiérrez Braun, Coto Brus",2018,1.96,23
+60901,"Parrita, Parrita",2009,23.7,240
+60901,"Parrita, Parrita",2018,18.0,349
+61001,"Corredor, Corredores",2009,13.12,149
+61001,"Corredor, Corredores",2018,12.42,154
+61002,"La Cuesta, Corredores",2009,13.6,33
+61002,"La Cuesta, Corredores",2018,13.89,48
+61003,"Canoas, Corredores",2009,12.28,82
+61003,"Canoas, Corredores",2018,14.49,87
+61004,"Laurel, Corredores",2009,9.04,56
+61004,"Laurel, Corredores",2018,7.03,71
+61101,"Jacó, Garabito",2009,122.42,337
+61101,"Jacó, Garabito",2018,130.77,449
+61102,"Tárcoles, Garabito",2009,20.99,241
+61102,"Tárcoles, Garabito",2018,14.88,267
+70101,"Limón, Limón",2009,26.23,139
+70101,"Limón, Limón",2020,50.62,165
+70102,"Valle La Estrella, Limón",2009,1.38,86
+70102,"Valle La Estrella, Limón",2020,2.83,81
+70103,"Río Blanco, Limón",2009,10.59,55
+70103,"Río Blanco, Limón",2020,20.25,56
+70104,"Matama, Limón",2009,3.5,72
+70104,"Matama, Limón",2020,11.6,60
+70201,"Guápiles, Pococí",2009,29.85,351
+70201,"Guápiles, Pococí",2020,46.97,347
+70202,"Jiménez, Pococí",2009,16.79,105
+70202,"Jiménez, Pococí",2020,24.9,133
+70203,"Rita, Pococí",2009,10.49,59
+70203,"Rita, Pococí",2020,9.8,92
+70204,"Roxana, Pococí",2009,10.49,65
+70204,"Roxana, Pococí",2020,14.47,60
+70205,"Cariari, Pococí",2009,13.99,145
+70205,"Cariari, Pococí",2020,25.85,152
+70206,"Colorado, Pococí",2009,3.5,81
+70206,"Colorado, Pococí",2020,7.29,51
+70207,"La Colonia, Pococí",2020,37.92,37
+70301,"Siquirres, Siquirres",2009,11.28,168
+70301,"Siquirres, Siquirres",2020,25.31,125
+70302,"Pacuarito, Siquirres",2009,8.74,67
+70302,"Pacuarito, Siquirres",2020,9.98,77
+70303,"Florida, Siquirres",2009,3.5,40
+70303,"Florida, Siquirres",2020,6.07,52
+70304,"Germania, Siquirres",2009,8.74,52
+70304,"Germania, Siquirres",2020,19.47,24
+70305,"El Cairo, Siquirres",2009,8.74,54
+70305,"El Cairo, Siquirres",2020,12.28,58
+70306,"Alegría, Siquirres",2009,11.89,57
+70306,"Alegría, Siquirres",2020,11.04,84
+70307,"Reventazón, Siquirres",2020,2.23,37
+70401,"Bratsi, Talamanca",2009,4.81,68
+70401,"Bratsi, Talamanca",2020,6.11,73
+70402,"Sixaola, Talamanca",2009,5.25,104
+70402,"Sixaola, Talamanca",2020,11.74,51
+70403,"Cahuita, Talamanca",2009,17.49,157
+70403,"Cahuita, Talamanca",2020,50.62,195
+70404,"Telire, Talamanca",2009,0.17,36
+70404,"Telire, Talamanca",2020,5.2,6
+70501,"Matina, Matina",2008,4.9,120
+70501,"Matina, Matina",2020,14.26,79
+70502,"Batán, Matina",2008,7.13,126
+70502,"Batán, Matina",2020,14.22,108
+70503,"Carrandi, Matina",2008,3.57,86
+70503,"Carrandi, Matina",2020,13.28,64
+70601,"Guácimo, Guácimo",2008,7.06,63
+70601,"Guácimo, Guácimo",2020,10.18,101
+70602,"Mercedes, Guácimo",2008,3.03,46
+70602,"Mercedes, Guácimo",2020,3.68,16
+70603,"Pocora, Guácimo",2008,1.96,41
+70603,"Pocora, Guácimo",2020,14.17,39
+70604,"Río Jiménez, Guácimo",2008,3.49,46
+70604,"Río Jiménez, Guácimo",2020,10.34,38
+70605,"Duacarí, Guácimo",2008,3.68,28
+70605,"Duacarí, Guácimo",2020,5.3,26

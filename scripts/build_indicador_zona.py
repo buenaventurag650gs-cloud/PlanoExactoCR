@@ -63,6 +63,25 @@ NIVELES = [
     ("distrito", "cfia_distrital.csv", "indicador_distrito.json"),
 ]
 
+# Serie de valor de terreno del ONT: existe en los dos niveles (el ONT trae el
+# distrito en cada punto de muestra). (archivo, campo de código, campo de nombre)
+ARCHIVO_VALOR_TERRENO = {
+    "canton": ("valor_terreno_cantonal.csv", "codigo_canton", "canton"),
+    "distrito": ("valor_terreno_distrital.csv", "codigo_distrito", "distrito"),
+}
+
+# Plusvalía: una sola fila por zona (no es una serie), con el cambio anualizado
+# entre el levantamiento viejo del ONT y el nuevo. Ver scripts/construir_plusvalia.py.
+ARCHIVO_PLUSVALIA = {
+    "canton": ("plusvalia_cantonal.csv", "codigo_canton", "canton"),
+    "distrito": ("plusvalia_distrital.csv", "codigo_distrito", "distrito"),
+}
+# Periodo con el que entran al mapa. Cada zona tiene su propio par de años (el
+# ONT levanta cantón por cantón en fechas distintas), así que no hay un año
+# común: se usa una etiqueta única que cubre toda la ventana, y el año exacto
+# de cada zona va en el texto de la fuente.
+PERIODO_PLUSVALIA = "2007-2022"
+
 ARCHIVO_POBLACION = {
     "canton": "poblacion_cantonal.csv",
     "distrito": "poblacion_distrital.csv",
@@ -121,6 +140,22 @@ INDICADORES = {
     },
     "valor_terreno_mercado": {
         "descripcion": "mediana de US$/m2 de terreno, muestras del ONT; histórico discontinuo 2007-2009 y 2015-2022",
+        "unidad": "US$/m²",
+    },
+    "plusvalia_anual": {
+        "descripcion": ("cuánto subió por año el valor del terreno entre el levantamiento viejo "
+                        "del ONT (2007-2009) y el nuevo (2015-2022), en dólares nominales"),
+        "unidad": "%/año",
+    },
+    "plusvalia_relativa": {
+        "descripcion": ("puntos porcentuales por año por encima o por debajo de la mediana del país "
+                        "en el mismo ejercicio: separa la zona que subió porque todo subió de la que "
+                        "se valorizó de verdad"),
+        "unidad": "pp/año",
+    },
+    "valor_terreno_base": {
+        "descripcion": ("valor del terreno en el levantamiento viejo del ONT, el punto de partida "
+                        "con el que se calcula la plusvalía"),
         "unidad": "US$/m²",
     },
     "fuga_constructiva": {
@@ -241,11 +276,12 @@ def indicadores_cfia(r):
 def main():
     hoy = date.today().isoformat()
     ahora = datetime.now(timezone.utc).isoformat()
-    ont = leer_csv(FUENTES / "valor_terreno_cantonal.csv", "codigo_canton")
     inec = leer_csv(FUENTES / "inec_obras_cantonal.csv", "codigo_canton")
 
     for nivel, archivo_cfia, archivo_salida in NIVELES:
         cfia = leer_csv(FUENTES / archivo_cfia)
+        archivo_ont, col_codigo_ont, col_nombre_ont = ARCHIVO_VALOR_TERRENO[nivel]
+        ont = leer_csv(FUENTES / archivo_ont, col_codigo_ont)
         if not cfia:
             print(f"falta {archivo_cfia}, se omite {nivel}")
             continue
@@ -258,13 +294,14 @@ def main():
                 filas.append({**base, "indicador": indicador, "valor": valor,
                               "cobertura": int(r["proyectos"]), "fuente": FUENTE_CFIA})
 
+            fila_ont = ont.get((codigo, periodo))
+            if fila_ont:
+                filas.append({**base, "indicador": "valor_terreno_mercado",
+                              "valor": round(float(fila_ont["valor_usd_m2"]), 2),
+                              "cobertura": int(fila_ont["muestras"]),
+                              "fuente": f"{FUENTE_ONT} (mediana de {fila_ont['muestras']} muestras)"})
+
             if nivel == "canton":
-                fila_ont = ont.get((codigo, periodo))
-                if fila_ont:
-                    filas.append({**base, "indicador": "valor_terreno_mercado",
-                                  "valor": round(float(fila_ont["valor_usd_m2"]), 2),
-                                  "cobertura": int(fila_ont["muestras"]),
-                                  "fuente": f"{FUENTE_ONT} (mediana de {fila_ont['muestras']} muestras)"})
                 fila_inec = inec.get((codigo, periodo))
                 if fila_inec:
                     # Se comparan dos cifras del mismo universo (vivienda nueva, sin
@@ -281,19 +318,43 @@ def main():
 
         # Los periodos de valor_terreno_mercado (2007-2009) no existen en el CFIA, así
         # que se agregan aparte; el bucle de arriba solo recorre periodos del CFIA.
-        if nivel == "canton":
-            vistos = {(f["codigo_zona"], f["periodo"]) for f in filas
-                      if f["indicador"] == "valor_terreno_mercado"}
-            nombres = {int(r["codigo"]): r["nombre"] for r in cfia.values()}
-            for (codigo, periodo), fila_ont in sorted(ont.items()):
-                if (codigo, periodo) in vistos:
-                    continue
-                filas.append({"codigo_zona": codigo, "zona": nombres.get(codigo, fila_ont["canton"]),
-                              "periodo": periodo, "fecha_captura": hoy, "estado": "calculado",
-                              "indicador": "valor_terreno_mercado",
-                              "valor": round(float(fila_ont["valor_usd_m2"]), 2),
-                              "cobertura": int(fila_ont["muestras"]),
-                              "fuente": f"{FUENTE_ONT} (mediana de {fila_ont['muestras']} muestras)"})
+        vistos = {(f["codigo_zona"], f["periodo"]) for f in filas
+                  if f["indicador"] == "valor_terreno_mercado"}
+        nombres = {int(r["codigo"]): r["nombre"] for r in cfia.values()}
+        for (codigo, periodo), fila_ont in sorted(ont.items()):
+            if (codigo, periodo) in vistos:
+                continue
+            filas.append({"codigo_zona": codigo, "zona": nombres.get(codigo, fila_ont[col_nombre_ont]),
+                          "periodo": periodo, "fecha_captura": hoy, "estado": "calculado",
+                          "indicador": "valor_terreno_mercado",
+                          "valor": round(float(fila_ont["valor_usd_m2"]), 2),
+                          "cobertura": int(fila_ont["muestras"]),
+                          "fuente": f"{FUENTE_ONT} (mediana de {fila_ont['muestras']} muestras)"})
+
+        # Plusvalía: una fila por zona, no una serie. Cada zona tiene su propio par de
+        # años, así que todas entran con el mismo periodo (PERIODO_PLUSVALIA) y el par
+        # real de esa zona se escribe en el texto de la fuente.
+        archivo_pv, col_codigo_pv, col_nombre_pv = ARCHIVO_PLUSVALIA[nivel]
+        ruta_pv = FUENTES / archivo_pv
+        if ruta_pv.exists():
+            with ruta_pv.open(encoding="utf-8") as fh:
+                for r_pv in csv.DictReader(fh):
+                    codigo = int(r_pv[col_codigo_pv])
+                    fuente_pv = (f"{FUENTE_ONT}; {r_pv['anio_base']}→{r_pv['anio_final']} "
+                                 f"({r_pv['lapso_anios']} años), "
+                                 f"{r_pv['muestras_base']} y {r_pv['muestras_final']} muestras")
+                    base_pv = {"codigo_zona": codigo, "zona": r_pv[col_nombre_pv],
+                               "periodo": PERIODO_PLUSVALIA, "fecha_captura": hoy,
+                               "estado": "calculado", "fuente": fuente_pv,
+                               # La cobertura es la punta más floja: es la que manda
+                               # sobre cuánto se puede confiar en la comparación.
+                               "cobertura": min(int(r_pv["muestras_base"]),
+                                                int(r_pv["muestras_final"]))}
+                    for indicador, columna in (("plusvalia_anual", "cambio_anual_pct"),
+                                               ("plusvalia_relativa", "cambio_relativo_pp"),
+                                               ("valor_terreno_base", "valor_base_usd_m2")):
+                        filas.append({**base_pv, "indicador": indicador,
+                                      "valor": round(float(r_pv[columna]), 2)})
 
         # Población adscrita (CCSS): periodos (2019-2050) y cobertura (todas las zonas,
         # todos los años) no tienen nada que ver con el CFIA, así que se agrega aparte,

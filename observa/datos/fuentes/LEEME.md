@@ -87,6 +87,45 @@
   arrastrar por esos extremos. Columnas:
   `codigo_canton,canton,periodo,valor_usd_m2,muestras`.
 
+- `valor_terreno_distrital.csv` — **la misma serie de arriba, pero por distrito.**
+  Cada punto de muestra del ONT trae el distrito; simplemente no se estaba usando.
+  Lo arma `scripts/construir_plusvalia.py` en la misma corrida que los dos de abajo.
+  Columnas: `codigo_distrito,distrito,periodo,valor_usd_m2,muestras`.
+
+- `plusvalia_cantonal.csv` / `plusvalia_distrital.csv` — **real, una sola fila por
+  zona (no es una serie).** Cuánto subió por año el valor del terreno entre el
+  levantamiento viejo del ONT y el nuevo. Lo arma `scripts/construir_plusvalia.py`
+  con los mismos ~69 300 puntos.
+
+  Por qué va anualizado y no como porcentaje total: el ONT no levanta el país
+  entero cada año, lo hace **cantón por cantón en fechas distintas**, así que
+  ningún año tiene cobertura nacional (2009 tiene 43 cantones, 2015 tiene 9, 2022
+  tiene 3). Pero cada cantón sí tiene su propio par — La Unión es 2007→2020,
+  Alvarado 2008→2016, Palmares 2009→2016 — y comparar un +228 % de 13 años contra
+  un +575 % de 8 años no dice nada. Anualizado sí son comparables.
+
+  Cobertura real: 81 de 84 cantones y 456 de 494 distritos, con el mínimo de 10
+  muestras en cada punta; lo que no llega queda fuera del CSV, no se rellena.
+
+  Tres cuidados al leerlo, que también están en la ficha de cada indicador en
+  `observa/app.js`:
+  1. Es cambio **nominal en dólares**: parte de ese porcentaje es inflación del
+     propio dólar (entre 2008 y 2022 perdió cerca de un tercio de su poder de
+     compra), no plusvalía. No se descuenta aquí, se declara.
+  2. **Efecto del punto de partida**: las zonas que más suben en porcentaje son
+     casi siempre las que arrancaron más baratas (hay un distrito que pasa de
+     US$1,2 a US$24,7/m² = +35 %/año y sigue siendo terreno barato). Por eso el
+     CSV trae `valor_base_usd_m2` y se publica como indicador aparte
+     (`valor_terreno_base`): el porcentaje solo, sin el nivel al lado, engaña.
+  3. Son valores de **referencia del ONT para el impuesto de bienes inmuebles**,
+     levantados con muestras de mercado pero no son precios de venta.
+
+  La columna `cambio_relativo_pp` es la más interesante: puntos porcentuales por
+  año por encima o por debajo de la mediana del país en el mismo ejercicio.
+  Separa la zona que subió porque todo subió, de la que se valorizó de verdad.
+  Columnas: `codigo_*,<zona>,anio_base,anio_final,lapso_anios,valor_base_usd_m2,
+  valor_final_usd_m2,muestras_base,muestras_final,cambio_anual_pct,cambio_relativo_pp`.
+
 - `deficit_mivah_cantonal.csv` / `deficit_mivah_distrital.csv` — **real, foto única del
   Censo 2011.** Déficit habitacional por cantón y distrito, del MIVAH
   ("Compendio de Indicadores de Vivienda", hoja de déficit habitacional
