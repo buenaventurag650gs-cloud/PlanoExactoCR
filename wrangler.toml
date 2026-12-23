@@ -17,7 +17,7 @@ DOMINIO = "planoexactocr.com"
 DOMINIO_REMATES = "remates.planoexactocr.com"
 DOMINIO_ESCUCHA = "escucha.planoexactocr.com"
 # Correo que recibe los avisos de cuentas nuevas y solicitudes de plan (debe estar verificado en Email Routing)
-AVISOS_A = "buenaventurag650gs@gmail.com"
+AVISOS_A = "planoexactocr@gmail.com"
 # ALERTAS_CLAVE NO va acá: es un secreto, no una variable de texto plano (este archivo se sube
 # a GitHub). Hay que ponerlo a mano con el mismo valor que ya tiene el Worker de ESCUCHA:
 #   npx wrangler secret put ALERTAS_CLAVE
