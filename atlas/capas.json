@@ -994,6 +994,42 @@
           "nota": "Alimenta M2.3.00, mapa de apoyo: Valores de suelo. Mismas 35 954 muestras de valor de terreno 2015-2022 que usa el indicador valor_terreno_mercado de OBSERVA, pero ya corridas por el propio ONT con un análisis estadístico Getis-Ord Gi* (Optimized Hot Spot Analysis): cada punto queda clasificado en el campo Gi_Bin, de -3 (punto frío, 99% de confianza: valor bajo rodeado de valores bajos) a +3 (punto caliente, 99% de confianza: valor alto rodeado de valores altos), con 0 = sin significancia estadística. No es un promedio por zona, es el resultado de la prueba estadística punto por punto, tal como lo público el ONT — no se recalculó nada acá. Sirve para ver dónde el mercado de terrenos tiene clústeres reales de valor alto o bajo, más allá del valor puntual de cada muestra."
         },
         {
+          "nombre": "Plusvalía del terreno por distrito (ONT)",
+          "archivo": "datos/plusvalia_distrital.geojson",
+          "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — referencias de valor de terreno 2007-2009 y 2015-2022",
+          "estado": "disponible",
+          "campo": "cambio_anual_pct",
+          "unidad": "% por año",
+          "nota": "Alimenta M2.3.00, mapa de apoyo: Valores de suelo. Cuánto subió por año el valor del terreno entre el levantamiento viejo del ONT y el nuevo. Va anualizado y no como porcentaje total porque el ONT no levanta el país entero cada año: lo hace cantón por cantón en fechas distintas, así que cada distrito tiene su propio par de años (La Unión 2007→2020, Alvarado 2008→2016) y comparar un +228% de 13 años contra un +575% de 8 años no dice nada. Dos cuidados: es cambio NOMINAL en dólares, así que parte del porcentaje es inflación del propio dólar y no plusvalía; y los distritos que más suben en porcentaje son casi siempre los que arrancaron más baratos, por eso conviene verla junto a la capa 'Valor de terreno al inicio'. 456 de 494 distritos tienen dato (mínimo 10 muestras en cada punta; lo que no llega queda sin dato, no se rellena). Los valores vienen pegados a la geometría en atlas/datos/plusvalia_distrital.geojson (lo arma scripts/build_plusvalia_distrital_geojson.py a partir de scripts/construir_plusvalia.py). Son valores de referencia del ONT para el impuesto de bienes inmuebles, no precios de venta."
+        },
+        {
+          "nombre": "Plusvalía relativa al país por distrito (ONT)",
+          "archivo": "datos/plusvalia_distrital.geojson",
+          "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — referencias de valor de terreno 2007-2009 y 2015-2022",
+          "estado": "disponible",
+          "campo": "cambio_relativo_pp",
+          "unidad": "puntos porcentuales por año",
+          "nota": "Alimenta M2.3.00, mapa de apoyo: Valores de suelo. Puntos porcentuales por año por encima (positivo) o por debajo (negativo) de la mediana nacional en el mismo ejercicio. Responde algo distinto a la capa anterior: no 'cuánto subió' sino 'cuánto subió de más', y así separa el distrito que subió porque todo el país subió del que de verdad se valorizó. Por eso se pinta con escala divergente y el cero es el corte que importa, no el valor más alto. Mismo archivo y mismas 456 zonas que la capa de plusvalía."
+        },
+        {
+          "nombre": "Valor de terreno al inicio por distrito (ONT)",
+          "archivo": "datos/plusvalia_distrital.geojson",
+          "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — referencias de valor de terreno 2007-2009",
+          "estado": "disponible",
+          "campo": "valor_base_usd_m2",
+          "unidad": "US$/m²",
+          "nota": "Alimenta M2.3.00, mapa de apoyo: Valores de suelo. El valor con el que arranca el cálculo de plusvalía (levantamiento viejo del ONT, 2007-2009 según el cantón). No se publica por sí solo sino para leer bien el porcentaje de las otras dos capas: un terreno que pasa de US$1 a US$8/m² sube muchísimo en porcentaje y sigue siendo terreno barato. Mismo archivo y mismas 456 zonas que la capa de plusvalía."
+        },
+        {
+          "nombre": "Valor de terreno vigente por distrito (ONT)",
+          "archivo": "datos/plusvalia_distrital.geojson",
+          "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — zonas homogéneas vigentes",
+          "estado": "disponible",
+          "campo": "valor_ont_crc_m2",
+          "unidad": "₡/m²",
+          "nota": "Alimenta M2.3.00, mapa de apoyo: Valores de suelo. Mediana de ₡/m² de las zonas homogéneas vigentes de cada distrito — la misma plataforma de valores que la capa 'Valores de suelo (zonas homogéneas ONT)', pero agregada por distrito en vez de polígono por polígono, para poder comparar distritos entre sí de un vistazo. 492 de 494 distritos tienen dato. OJO: va en COLONES y las otras tres capas de este bloque van en DÓLARES, porque son levantamientos distintos (estas son las zonas vigentes de hoy; aquellas, muestras puntuales de 2007-2022). No se convierte una a la otra ni se calcula plusvalía contra este valor. El dato lo mantiene al día scripts/historizar_zonas_homogeneas.py, un robot mensual que guarda un periodo nuevo solo cuando detecta un cambio real en la plataforma del ONT."
+        },
+        {
           "nombre": "Actividades económicas (OSM)",
           "id": "actividades-economicas-osm",
           "fuente_id": "actividades-economicas-osm",

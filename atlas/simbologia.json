@@ -966,6 +966,118 @@
         "otro": "#eeeeee"
       }
     },
+    "Plusvalía del terreno por distrito (ONT)": {
+      "color": "#bd0026",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.78,
+      "geom": "poligono",
+      "rangos": {
+        "campo": "cambio_anual_pct",
+        "breaks": [-100, 0, 3, 6, 9, 13, 100],
+        "colores": [
+          "#6baed6",
+          "#ffffb2",
+          "#fed976",
+          "#feb24c",
+          "#f03b20",
+          "#bd0026"
+        ],
+        "etiquetas": [
+          "Bajó de valor",
+          "0 a 3 % por año",
+          "3 a 6 % por año",
+          "6 a 9 % por año",
+          "9 a 13 % por año",
+          "Más de 13 % por año"
+        ],
+        "otro": "#eeeeee"
+      }
+    },
+    "Plusvalía relativa al país por distrito (ONT)": {
+      "color": "#01665e",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.78,
+      "geom": "poligono",
+      "rangos": {
+        "campo": "cambio_relativo_pp",
+        "breaks": [-100, -5, -2, 0, 2, 5, 100],
+        "colores": [
+          "#8c510a",
+          "#d8b365",
+          "#f6e8c3",
+          "#c7eae5",
+          "#5ab4ac",
+          "#01665e"
+        ],
+        "etiquetas": [
+          "5 pp/año o más por debajo del país",
+          "2 a 5 pp/año por debajo",
+          "Hasta 2 pp/año por debajo",
+          "Hasta 2 pp/año por encima",
+          "2 a 5 pp/año por encima",
+          "5 pp/año o más por encima del país"
+        ],
+        "otro": "#eeeeee"
+      }
+    },
+    "Valor de terreno al inicio por distrito (ONT)": {
+      "color": "#6e4b1f",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.78,
+      "geom": "poligono",
+      "rangos": {
+        "campo": "valor_base_usd_m2",
+        "breaks": [0, 5, 15, 30, 70, 160, 100000000],
+        "colores": [
+          "#f6e8c3",
+          "#e6d2a0",
+          "#cfa858",
+          "#a87c2c",
+          "#7f5a16",
+          "#5c3d0a"
+        ],
+        "etiquetas": [
+          "Menos de US$5/m²",
+          "US$5 a 15/m²",
+          "US$15 a 30/m²",
+          "US$30 a 70/m²",
+          "US$70 a 160/m²",
+          "Más de US$160/m²"
+        ],
+        "otro": "#eeeeee"
+      }
+    },
+    "Valor de terreno vigente por distrito (ONT)": {
+      "color": "#ae017e",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.78,
+      "geom": "poligono",
+      "rangos": {
+        "campo": "valor_ont_crc_m2",
+        "breaks": [0, 9000, 19000, 35000, 85000, 150000, 100000000],
+        "colores": [
+          "#feebe2",
+          "#fcc5c0",
+          "#fa9fb5",
+          "#f768a1",
+          "#c51b8a",
+          "#7a0177"
+        ],
+        "etiquetas": [
+          "Menos de ₡9 000/m²",
+          "₡9 000 a 19 000/m²",
+          "₡19 000 a 35 000/m²",
+          "₡35 000 a 85 000/m²",
+          "₡85 000 a 150 000/m²",
+          "Más de ₡150 000/m²"
+        ],
+        "otro": "#eeeeee"
+      }
+    },
     "Tipos de suelo (zonificación edafológica)": {
       "trazo": "solido",
       "peso": 0.3,
