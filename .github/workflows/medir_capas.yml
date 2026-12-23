@@ -18,6 +18,22 @@ jobs:
           python-version: '3.12'
       - name: Instalar dependencias
         run: pip install --quiet requests
+      - name: Diagnóstico de conectividad (temporal)
+        run: |
+          python3 -c "
+          import requests
+          UA = {'user-agent': 'PlanoExactoCR/1.0 (prueba de conectividad)'}
+          urls = [
+              'https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&request=GetCapabilities',
+              'https://geos.snitcr.go.cr/',
+          ]
+          for u in urls:
+              try:
+                  r = requests.get(u, headers=UA, timeout=20)
+                  print(u, '->', r.status_code, len(r.content), 'bytes')
+              except Exception as e:
+                  print(u, '-> ERROR', repr(e))
+          "
       - name: Medir
         run: python3 scripts/medir_capas_pesadas.py
       - uses: actions/upload-artifact@v4
