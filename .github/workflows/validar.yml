@@ -1,0 +1,50 @@
+name: Validar antes de publicar
+
+# No construye ni prueba nada "de verdad" — Cloudflare publica solo con cada envío a main,
+# sin pasar por CI. Esto es la red mínima: agarra un JS con un error de sintaxis o un JSON
+# mal formado ANTES de que llegue a producción, en vez de descubrirlo cuando algo se rompe
+# en vivo (como pasó el 21 de diciembre con el job diario de remates).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sintaxis de los .js (ignora node_modules)
+        run: |
+          fallo=0
+          while IFS= read -r -d '' f; do
+            node --check "$f" || { echo "::error file=$f::sintaxis inválida"; fallo=1; }
+          done < <(find . -name "*.js" -not -path "*/node_modules/*" -not -path "./.git/*" -print0)
+          exit $fallo
+
+      - name: JSON bien formado
+        run: |
+          fallo=0
+          while IFS= read -r -d '' f; do
+            python3 -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$f" \
+              || { echo "::error file=$f::JSON inválido"; fallo=1; }
+          done < <(find . -name "*.json" -not -path "*/node_modules/*" -not -path "./.git/*" -print0)
+          exit $fallo
+
+      - name: Sintaxis de los scripts Python
+        run: |
+          fallo=0
+          while IFS= read -r -d '' f; do
+            python3 -c "import ast,sys; ast.parse(open(sys.argv[1], encoding='utf-8').read())" "$f" \
+              || { echo "::error file=$f::sintaxis inválida"; fallo=1; }
+          done < <(find . -name "*.py" -not -path "./.git/*" -print0)
+          exit $fallo
