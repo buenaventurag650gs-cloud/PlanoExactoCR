@@ -30,7 +30,7 @@ Los dos niveles ya existen como capas propias del IGN (no uno disuelto del
 otro), así que los límites de cantón no heredan el ruido de disolver 494
 polígonos de distrito.
 
-Mismo esquema de propiedades que ya consume planoexactocr.com/muni/observa:
+Mismo esquema de propiedades que ya consume planoexactocr.com/atlas/observa:
   distritos: {"c": código de distrito (5 díg.), "d": nombre, "k": cantón}
   cantones:  {"c": código de cantón (3 díg.), "k": nombre}
 """

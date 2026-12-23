@@ -1,9 +1,9 @@
 """Mapa de pendientes del terreno, clasificado según el Decreto 23214-MAG-MIRENEM.
 
 Es el primer insumo analítico del IFA (factores geodinámico externo y estabilidad de
-laderas de la geoaptitud; ver muni/METODOLOGIA_IFA.md). Toma un Modelo de Elevación
+laderas de la geoaptitud; ver atlas/METODOLOGIA_IFA.md). Toma un Modelo de Elevación
 Digital (DEM) — p. ej. el que publica el IGN, descargable por hoja 1:25mil desde el SNIT
-(ver muni/FUENTES_SNIT.md) — calcula la pendiente en porcentaje y la reclasifica en las
+(ver atlas/FUENTES_SNIT.md) — calcula la pendiente en porcentaje y la reclasifica en las
 siete categorías de relieve del Decreto 23214.
 
 Rangos oficiales (sección 6.1.1.1 del Decreto 23214):

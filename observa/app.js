@@ -1,5 +1,5 @@
 // OBSERVA — mapa coroplético por indicador, en dos niveles territoriales.
-// Geometría: se reutiliza la misma que ya sirve planoexactocr.com y que lee muni/app.js
+// Geometría: se reutiliza la misma que ya sirve planoexactocr.com y que lee atlas/app.js
 // (cantones.geojson, distritos.geojson) — no se duplica el archivo. Pero sí se usa una
 // versión simplificada (cantones_liviano.geojson, distritos_liviano.geojson) para la
 // carga inicial, y solo se trae la precisa del IGN cuando el usuario hace zoom a una
@@ -185,7 +185,7 @@ const ETIQUETAS = {
 
 // Dos resoluciones de geometría por nivel. OBSERVA es un mapa coroplético de país
 // completo, no una herramienta catastral: no necesita el trazo preciso del IGN
-// 1:5.000 (geoFino, el mismo que usa muni/app.js) salvo cuando el usuario hace zoom
+// 1:5.000 (geoFino, el mismo que usa atlas/app.js) salvo cuando el usuario hace zoom
 // a una zona puntual. "liviano" es ese mismo trazo simplificado con mapshaper
 // (-simplify dp, topología compartida para que los límites entre zonas sigan
 // calzando) — 84 cantones y 494 distritos idénticos, solo con menos vértices.

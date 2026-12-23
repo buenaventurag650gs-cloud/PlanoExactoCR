@@ -6,11 +6,11 @@ asignó cada polígono al cantón cuya geometría oficial (data/cantones.geojson
 centroide del polígono (punto-en-polígono), consultando el WFS recortado al bbox de cada
 cantón para no traer la capa nacional completa (70 824 polígonos). Cálculo hecho en vivo
 el 2026-12-13 vía el navegador conectado (sandbox no tiene salida a geos.snitcr.go.cr);
-el resultado ya agregado por cantón vive en muni/datos/cultivos_por_canton_2026.json."""
+el resultado ya agregado por cantón vive en atlas/datos/cultivos_por_canton_2026.json."""
 import json, pathlib
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-crudo = json.loads((RAIZ / 'muni/datos/cultivos_por_canton_2026.json').read_text(encoding='utf-8'))['por_canton']
+crudo = json.loads((RAIZ / 'atlas/datos/cultivos_por_canton_2026.json').read_text(encoding='utf-8'))['por_canton']
 
 por_canton = {}
 for cod, d in crudo.items():

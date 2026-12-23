@@ -177,7 +177,7 @@ async function main() {
 
   const errores = [];
   pagina.on('pageerror', (e) => errores.push(String(e)));
-  await pagina.goto(`${base}/muni/index.html`, { waitUntil: 'networkidle' });
+  await pagina.goto(`${base}/atlas/index.html`, { waitUntil: 'networkidle' });
 
   await pagina.selectOption('#selPapel', PAPEL);
   await pagina.selectOption('#selCanton', CANTON);

@@ -233,7 +233,7 @@ def probar_catalogo_y_exportacion():
     import json
     import re
     raiz = pathlib.Path(__file__).resolve().parent.parent
-    catalogo = json.loads((raiz / "muni" / "mapas_oficiales.json").read_text(encoding="utf-8"))
+    catalogo = json.loads((raiz / "atlas" / "mapas_oficiales.json").read_text(encoding="utf-8"))
     fuente = (raiz / "scripts" / "build_atlas.py").read_text(encoding="utf-8")
 
     bloque = fuente[fuente.index("EJES_IFA = {"):fuente.index("EJES_IFA = {") + 1600]

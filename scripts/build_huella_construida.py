@@ -7,7 +7,7 @@ Entrada:
   data/distritos.geojson         poligonos de los 494 distritos (campos c,d,k)
 
 Salida:
-  muni/datos/huella_construida.json
+  atlas/datos/huella_construida.json
 
 Metodologia (igual a la ficha de referencia): punto-en-poligono con el
 centroide del bbox de cada huella contra los poligonos de distrito. Area de
@@ -28,7 +28,7 @@ from shapely.strtree import STRtree
 RAIZ = Path(__file__).resolve().parent.parent
 PARQUET = RAIZ / "_insumos-observa" / "CRI.parquet"
 DISTRITOS_GEOJSON = RAIZ / "data" / "distritos.geojson"
-SALIDA = RAIZ / "muni" / "datos" / "huella_construida.json"
+SALIDA = RAIZ / "atlas" / "datos" / "huella_construida.json"
 
 GEOD = Geod(ellps="WGS84")
 

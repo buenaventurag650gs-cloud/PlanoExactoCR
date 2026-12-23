@@ -7,7 +7,7 @@ cartografía que ya está en el repositorio:
    de cantón (es el caso de los territorios indígenas del ICE).
 
 2. El conteo de sitios arqueológicos por cantón, a partir del registro del Museo Nacional
-   que vive en muni/datos/. Se publica SOLO el conteo: las coordenadas de los sitios no
+   que vive en atlas/datos/. Se publica SOLO el conteo: las coordenadas de los sitios no
    salen del atlas, que está detrás de control de acceso, porque exponerlas facilita el
    huaqueo de sitios no resguardados."""
 import json, collections, pathlib
@@ -38,7 +38,7 @@ faltan = [c['cod'] for c in base['cantones'] if 'bbox' not in c]
 print('bbox agregado a %d cantones; sin bbox: %s' % (len(base['cantones']) - len(faltan), faltan or 'ninguno'))
 
 # ── Sitios arqueológicos: solo el conteo ──────────────────────────────────────
-arq = json.loads((RAIZ / 'muni/datos/origenes_mncr.geojson').read_text(encoding='utf-8'))
+arq = json.loads((RAIZ / 'atlas/datos/origenes_mncr.geojson').read_text(encoding='utf-8'))
 arbol = STRtree(geoms)
 preps = [prep(g) for g in geoms]
 cuenta = collections.Counter()

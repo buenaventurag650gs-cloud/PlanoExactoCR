@@ -2,13 +2,13 @@
 """DAE-010.3: valor del suelo urbano y rural por zona homogénea (ONT, Ministerio de
 Hacienda). Toma el resumen por cantón y categoría ('U'/'UU' urbana, 'R' rural, 'RU'
 zona mixta de transición urbano-rural) ya agregado en el servidor ArcGIS del ONT
-(groupByFieldsForStatistics=COD_CANT,CATEGORIZADA) -- ver muni/datos/valor_suelo_ont_2026.json,
+(groupByFieldsForStatistics=COD_CANT,CATEGORIZADA) -- ver atlas/datos/valor_suelo_ont_2026.json,
 obtenido en vivo el 2026-12-13 -- y arma data/base/d-valor-suelo.json con el promedio
 ponderado (por cantidad de zonas) de valor de cada bloque, por cantón."""
 import json, collections, pathlib
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-crudo = json.loads((RAIZ / 'muni/datos/valor_suelo_ont_2026.json').read_text(encoding='utf-8'))['grupos']
+crudo = json.loads((RAIZ / 'atlas/datos/valor_suelo_ont_2026.json').read_text(encoding='utf-8'))['grupos']
 
 BLOQUES = {
     'U': 'urbana', 'UU': 'urbana',

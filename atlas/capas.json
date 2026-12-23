@@ -762,7 +762,7 @@
           "archivo": "datos/origenes_mncr.geojson",
           "fuente": "Museo Nacional",
           "estado": "disponible",
-          "nota": "Nov 2026: reenviado por el Museo como Origenes_MNCR_sitios_CR_2026-11-20.geojson, ya con los 5,178 sitios registrados (coordenadas exactas incluidas, no solo zonas de sensibilidad). Se guarda en muni/datos/ (no en el /data/ público de planoexactocr.com) para que quede protegido por el mismo Cloudflare Access de todo el atlas — no es un dato para exponer sin control de acceso, por riesgo de huaqueo en sitios no resguardados."
+          "nota": "Nov 2026: reenviado por el Museo como Origenes_MNCR_sitios_CR_2026-11-20.geojson, ya con los 5,178 sitios registrados (coordenadas exactas incluidas, no solo zonas de sensibilidad). Se guarda en atlas/datos/ (no en el /data/ público de planoexactocr.com) para que quede protegido por el mismo Cloudflare Access de todo el atlas — no es un dato para exponer sin control de acceso, por riesgo de huaqueo en sitios no resguardados."
         },
         {
           "nombre": "Área de influencia arqueológica (500 m)",
@@ -936,7 +936,7 @@
           "fuente": "Google-Microsoft Open Buildings, combinado por VIDA (source.coop) — huellas de edificaciones detectadas por satélite, imagen 2014-2023",
           "estado": "disponible",
           "calculada": "distrital_huella_satelital",
-          "archivo": "muni/datos/huella_construida.json",
+          "archivo": "atlas/datos/huella_construida.json",
           "campo": "cantidad_construcciones, huella_ha, construcciones_por_km2, ocupacion_pct",
           "nota": "Conteo y huella de construcciones por distrito (494), contado por punto-en-polígono del centroide de cada huella detectada contra data/distritos.geojson. No verifica uso, legalidad ni fecha real de construcción. Distinta de la capa 'Edificaciones' (IGN 2017, WFS en vivo por cantón): esta es nacional, pre-calculada y con estadísticas por distrito (cantidad, densidad, huella en hectáreas, % de ocupación), no solo geometría cruda. Pendiente: wiring en app.js para renderizarla como coroplético (hoy es solo el dato).",
           "unidad": "construcciones, ha, construcciones/km², % de ocupación"
@@ -948,7 +948,7 @@
           "estado": "disponible",
           "campo": "m2_total",
           "unidad": "m²",
-          "nota": "Metros cuadrados totales registrados en el distrito. Sale de los permisos registrados ante el CFIA (archivos APC, permiso por permiso), agregados por distrito sobre los cinco años completos más recientes, 2021-2025. No se usa 2026 porque viene parcial (enero-octubre). Se acumulan cinco años y no uno porque a nivel de distrito un solo año es ruidoso: hay distritos con dos o tres proyectos al año. Los valores vienen ya pegados a la geometría en muni/datos/cfia_distrital.geojson (lo arma scripts/build_cfia_distrital_geojson.py), no se unen por nombre en vivo, porque las fuentes escriben los nombres de distrito distinto entre sí. Es intención de construcción: lo que entró a trámite, no necesariamente lo que se construyó. 492 de los 494 distritos tienen dato."
+          "nota": "Metros cuadrados totales registrados en el distrito. Sale de los permisos registrados ante el CFIA (archivos APC, permiso por permiso), agregados por distrito sobre los cinco años completos más recientes, 2021-2025. No se usa 2026 porque viene parcial (enero-octubre). Se acumulan cinco años y no uno porque a nivel de distrito un solo año es ruidoso: hay distritos con dos o tres proyectos al año. Los valores vienen ya pegados a la geometría en atlas/datos/cfia_distrital.geojson (lo arma scripts/build_cfia_distrital_geojson.py), no se unen por nombre en vivo, porque las fuentes escriben los nombres de distrito distinto entre sí. Es intención de construcción: lo que entró a trámite, no necesariamente lo que se construyó. 492 de los 494 distritos tienen dato."
         },
         {
           "nombre": "Vivienda de interés social por distrito (CFIA)",
@@ -957,7 +957,7 @@
           "estado": "disponible",
           "campo": "m2_interes_social",
           "unidad": "m²",
-          "nota": "Metros cuadrados de casa de interés social. Se identifica por la subobra declarada y NO por la columna de exoneración del CFIA, que también cubre escuelas (67% exoneradas), puentes (77%), clínicas (59%) y carreteras (21%): contarla como vivienda social mezclaría obra pública con vivienda. Sale de los permisos registrados ante el CFIA (archivos APC, permiso por permiso), agregados por distrito sobre los cinco años completos más recientes, 2021-2025. No se usa 2026 porque viene parcial (enero-octubre). Se acumulan cinco años y no uno porque a nivel de distrito un solo año es ruidoso: hay distritos con dos o tres proyectos al año. Los valores vienen ya pegados a la geometría en muni/datos/cfia_distrital.geojson (lo arma scripts/build_cfia_distrital_geojson.py), no se unen por nombre en vivo, porque las fuentes escriben los nombres de distrito distinto entre sí. Es intención de construcción: lo que entró a trámite, no necesariamente lo que se construyó. 492 de los 494 distritos tienen dato."
+          "nota": "Metros cuadrados de casa de interés social. Se identifica por la subobra declarada y NO por la columna de exoneración del CFIA, que también cubre escuelas (67% exoneradas), puentes (77%), clínicas (59%) y carreteras (21%): contarla como vivienda social mezclaría obra pública con vivienda. Sale de los permisos registrados ante el CFIA (archivos APC, permiso por permiso), agregados por distrito sobre los cinco años completos más recientes, 2021-2025. No se usa 2026 porque viene parcial (enero-octubre). Se acumulan cinco años y no uno porque a nivel de distrito un solo año es ruidoso: hay distritos con dos o tres proyectos al año. Los valores vienen ya pegados a la geometría en atlas/datos/cfia_distrital.geojson (lo arma scripts/build_cfia_distrital_geojson.py), no se unen por nombre en vivo, porque las fuentes escriben los nombres de distrito distinto entre sí. Es intención de construcción: lo que entró a trámite, no necesariamente lo que se construyó. 492 de los 494 distritos tienen dato."
         },
         {
           "nombre": "Densificación por distrito (CFIA)",
@@ -966,7 +966,7 @@
           "estado": "disponible",
           "campo": "pisos_prom",
           "unidad": "pisos promedio por proyecto",
-          "nota": "Pisos promedio por proyecto: muestra dónde se está construyendo en altura y dónde a ras. El CFIA no trae los pisos como un número por fila sino como un peso cuya suma sobre las filas del proyecto da sus pisos (verificado: 35 669 de 35 683 proyectos de 2025 suman un entero exacto). Solo se publica donde al menos 5 proyectos traen el dato registrado; por eso 490 distritos y no 492. Sale de los permisos registrados ante el CFIA (archivos APC, permiso por permiso), agregados por distrito sobre los cinco años completos más recientes, 2021-2025. No se usa 2026 porque viene parcial (enero-octubre). Se acumulan cinco años y no uno porque a nivel de distrito un solo año es ruidoso: hay distritos con dos o tres proyectos al año. Los valores vienen ya pegados a la geometría en muni/datos/cfia_distrital.geojson (lo arma scripts/build_cfia_distrital_geojson.py), no se unen por nombre en vivo, porque las fuentes escriben los nombres de distrito distinto entre sí. Es intención de construcción: lo que entró a trámite, no necesariamente lo que se construyó. 492 de los 494 distritos tienen dato."
+          "nota": "Pisos promedio por proyecto: muestra dónde se está construyendo en altura y dónde a ras. El CFIA no trae los pisos como un número por fila sino como un peso cuya suma sobre las filas del proyecto da sus pisos (verificado: 35 669 de 35 683 proyectos de 2025 suman un entero exacto). Solo se publica donde al menos 5 proyectos traen el dato registrado; por eso 490 distritos y no 492. Sale de los permisos registrados ante el CFIA (archivos APC, permiso por permiso), agregados por distrito sobre los cinco años completos más recientes, 2021-2025. No se usa 2026 porque viene parcial (enero-octubre). Se acumulan cinco años y no uno porque a nivel de distrito un solo año es ruidoso: hay distritos con dos o tres proyectos al año. Los valores vienen ya pegados a la geometría en atlas/datos/cfia_distrital.geojson (lo arma scripts/build_cfia_distrital_geojson.py), no se unen por nombre en vivo, porque las fuentes escriben los nombres de distrito distinto entre sí. Es intención de construcción: lo que entró a trámite, no necesariamente lo que se construyó. 492 de los 494 distritos tienen dato."
         }
       ]
     },

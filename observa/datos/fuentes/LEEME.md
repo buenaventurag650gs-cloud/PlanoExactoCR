@@ -168,7 +168,7 @@
   quedan son exactamente el déficit de los tres cantones sin desagregar arriba.
 
   El déficit **cuantitativo** por distrito (`deficit_mivah_distrital.csv` →
-  `scripts/build_deficit_cuantitativo_geojson.py` → `muni/datos/deficit_cuantitativo_distrital.geojson`)
+  `scripts/build_deficit_cuantitativo_geojson.py` → `atlas/datos/deficit_cuantitativo_distrital.geojson`)
   ya está conectado al Atlas como capa nueva (llena el hueco que M8.6 tenía
   documentado). Las 9 columnas (`dh`, `peso_dh`, `cuantitativo`, `cualitativo`,
   `mal_estado`, `regular_hacinamiento`, `bueno_hacinamiento`, `total_viviendas`,

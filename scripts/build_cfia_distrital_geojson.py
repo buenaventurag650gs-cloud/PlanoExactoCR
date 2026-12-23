@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pega los indicadores distritales del CFIA a la geometría de los 494 distritos.
 
-Salida: muni/datos/cfia_distrital.geojson, que el Atlas municipal carga como un
+Salida: atlas/datos/cfia_distrital.geojson, que el Atlas municipal carga como un
 archivo local más (igual que datos/suelos_ordenes_cr_2015.geojson). Se arma así, y
 no uniendo tablas en vivo por nombre de distrito, porque las fuentes escriben los
 nombres distinto entre sí ("Varablanca" contra "Vara Blanca", "Pejibaye" contra
@@ -22,7 +22,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 ENTRADA = RAIZ / "observa" / "datos" / "fuentes" / "cfia_distrital.csv"
 DISTRITOS = RAIZ / "data" / "distritos.geojson"
-SALIDA = RAIZ / "muni" / "datos" / "cfia_distrital.geojson"
+SALIDA = RAIZ / "atlas" / "datos" / "cfia_distrital.geojson"
 
 VENTANA = [str(a) for a in range(2021, 2026)]
 MIN_PROYECTOS_NIVELES = 5

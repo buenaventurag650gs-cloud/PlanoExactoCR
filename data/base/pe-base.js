@@ -172,7 +172,7 @@
     });
   }
 
-  /* Fuente "overpass": igual que en el atlas (muni/app.js), consultada DIRECTO desde el
+  /* Fuente "overpass": igual que en el atlas (atlas/app.js), consultada DIRECTO desde el
      navegador y no por el worker — Overpass limita cuántas consultas concurrentes acepta
      por IP, y si todas las personas del sitio compartieran la IP del worker, el límite de
      una sola persona se repartiría entre todas. s.selectores es la misma sintaxis Overpass

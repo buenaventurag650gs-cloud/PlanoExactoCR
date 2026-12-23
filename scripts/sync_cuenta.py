@@ -5,7 +5,7 @@ zonasvida, infra, salud) solo se ven con una cuenta gratis iniciada. En vez
 de que el atlas municipal dependa de esa cuenta/cookie en el navegador de
 cada quien (lo que obligaría a compartir sesión entre los dos sitios), este
 script baja esas 5 capas UNA VEZ, con una cookie que usted pega a mano, y
-las guarda como archivos propios dentro de muni/data/. El visor del atlas
+las guarda como archivos propios dentro de atlas/data/. El visor del atlas
 las lee de ahí, como cualquier otro archivo — sin cuentas, sin cookies, sin
 depender del sitio público en el momento de verlas.
 
@@ -31,9 +31,9 @@ from datetime import date
 
 import requests
 
-MUNI_DIR = pathlib.Path(__file__).resolve().parent.parent / "muni"
-CAPAS_JSON = MUNI_DIR / "capas.json"
-DATA_DIR = MUNI_DIR / "data"
+ATLAS_DIR = pathlib.Path(__file__).resolve().parent.parent / "atlas"
+CAPAS_JSON = ATLAS_DIR / "capas.json"
+DATA_DIR = ATLAS_DIR / "data"
 
 # nombre de la capa en capas.json -> archivo de origen en el sitio público
 ARCHIVOS_CUENTA = {
@@ -69,7 +69,7 @@ def main() -> None:
                 print(f"ERROR {resp.status_code} — revise que la cookie siga vigente")
                 continue
             (DATA_DIR / archivo_origen).write_bytes(resp.content)
-            print(f"→ guardado en muni/data/{archivo_origen}")
+            print(f"→ guardado en atlas/data/{archivo_origen}")
 
             capa["archivo"] = f"data/{archivo_origen}"
             capa["copia_local"] = hoy
@@ -77,7 +77,7 @@ def main() -> None:
 
     CAPAS_JSON.write_text(json.dumps(catalogo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\nListo. capas.json actualizado con fecha de copia: {hoy}")
-    print("Revise los cambios con git status / git diff antes de hacer commit — muni/data/ no se")
+    print("Revise los cambios con git status / git diff antes de hacer commit — atlas/data/ no se")
     print("sube a git por defecto en este script (ver nota de tamaño en el README antes de forzarlo).")
 
 

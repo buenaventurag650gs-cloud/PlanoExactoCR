@@ -13,7 +13,7 @@ Capas que exigen cuenta gratis:
     sesión de cuenta gratis en planoexactocr.com (así está hecho el sitio
     público: SOLO_CUENTA_DATOS en worker.js). En vez de iniciar sesión cada
     vez, usamos una copia propia: scripts/sync_cuenta.py las baja una sola
-    vez y las guarda en muni/data/, y actualiza capas.json para que apunten
+    vez y las guarda en atlas/data/, y actualiza capas.json para que apunten
     ahí ("archivo": "data/zonasvida.geojson" en vez de la URL del sitio
     público). Este script lee esas copias igual que cualquier otra capa —
     no necesita cookie para ellas.
@@ -25,7 +25,7 @@ Capas que exigen cuenta gratis:
     para esta corrida.
 
 Qué hace:
-  1. Lee muni/capas.json y toma las capas marcadas "disponible".
+  1. Lee atlas/capas.json y toma las capas marcadas "disponible".
   2. Cada capa puede venir en tres formas (las tres existen hoy en el sitio):
        - GeoJSON (FeatureCollection) normal.
        - una lista de registros con coordenadas en la clave "ll": [lon, lat]
@@ -63,7 +63,7 @@ import pandas as pd
 import requests
 from shapely.geometry import Point
 
-MUNI_DIR = pathlib.Path(__file__).resolve().parent.parent / "muni"
+ATLAS_DIR = pathlib.Path(__file__).resolve().parent.parent / "atlas"
 CRS_GEOGRAFICO = "EPSG:4326"
 CRS_METRICO = "EPSG:5367"  # CRTM05, el oficial de Costa Rica — para áreas/recortes correctos
 
@@ -77,7 +77,7 @@ def normalizar(texto: str) -> str:
 
 
 def cargar_catalogo() -> dict:
-    return json.loads((MUNI_DIR / "capas.json").read_text(encoding="utf-8"))
+    return json.loads((ATLAS_DIR / "capas.json").read_text(encoding="utf-8"))
 
 
 def cargar_estructura_pr() -> dict:
@@ -87,7 +87,7 @@ def cargar_estructura_pr() -> dict:
     mapa lleve el MISMO código en el EsIVA, el Diagnóstico, la Propuesta y el expediente del
     INVU, así que el código no se inventa acá: se lee de data/estructura_pr.json.
     """
-    ruta = MUNI_DIR.parent / "data" / "estructura_pr.json"
+    ruta = ATLAS_DIR.parent / "data" / "estructura_pr.json"
     if not ruta.exists():
         return {}
     try:
@@ -115,7 +115,7 @@ def cargar_mapas_oficiales() -> dict[str, dict]:
     no tenga que saber de dónde salió: usa mdef["codigo"] y listo. Si no hay estructura
     compartida se cae a la numeración propia del atlas, para no quedar sin rótulo.
     """
-    ruta = MUNI_DIR / "mapas_oficiales.json"
+    ruta = ATLAS_DIR / "mapas_oficiales.json"
     if not ruta.exists():
         return {}
     data = json.loads(ruta.read_text(encoding="utf-8"))
@@ -138,7 +138,7 @@ def leer_config(ruta: str) -> dict:
 
 def capas_descargables(catalogo: dict) -> list[dict]:
     """Capas 'disponible' que son un archivo: URL absoluta del sitio público, o ruta
-    relativa (copia propia en muni/, p. ej. "data/zonasvida.geojson"). Las 'api:/...'
+    relativa (copia propia en atlas/, p. ej. "data/zonasvida.geojson"). Las 'api:/...'
     se consultan por lote, no se descargan completas, así que se excluyen aquí."""
     vistas = set()
     resultado = []
@@ -158,8 +158,8 @@ def capas_descargables(catalogo: dict) -> list[dict]:
 
 def leer_json(archivo: str, local_root: pathlib.Path | None, cookie: str | None) -> dict | list:
     if not archivo.startswith("http"):
-        # Ruta relativa: copia propia dentro de muni/ (ver scripts/sync_cuenta.py).
-        return json.loads((MUNI_DIR / archivo).read_text(encoding="utf-8"))
+        # Ruta relativa: copia propia dentro de atlas/ (ver scripts/sync_cuenta.py).
+        return json.loads((ATLAS_DIR / archivo).read_text(encoding="utf-8"))
     if local_root is not None:
         nombre_archivo = archivo.rsplit("/", 1)[-1]
         ruta = local_root / "data" / nombre_archivo

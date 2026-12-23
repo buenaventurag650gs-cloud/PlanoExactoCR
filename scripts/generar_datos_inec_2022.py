@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Arma, por cantón, las Estimaciones de Población y Vivienda 2022 del INEC para la base
-compartida, a partir de la tabla que ya usa el atlas (muni/datos/inec_2022.json).
+compartida, a partir de la tabla que ya usa el atlas (atlas/datos/inec_2022.json).
 
 Salida: tres archivos en data/base/, uno por tema, para que cada uno quede pegado al
 sub-tema del MAPRIOT que le corresponde:
@@ -34,7 +34,7 @@ def dec(n, d=1):
     return ('%.*f' % (d, n)).replace('.', ',')
 
 
-src = json.loads((RAIZ / 'muni/datos/inec_2022.json').read_text(encoding='utf-8'))
+src = json.loads((RAIZ / 'atlas/datos/inec_2022.json').read_text(encoding='utf-8'))
 cant = {clave(c['nombre']): c for c in json.loads(
     (RAIZ / 'data/base/cantones.json').read_text(encoding='utf-8'))['cantones']}
 # El INEC escribe dos cantones distinto a como están en la cédula: nombre corto y 's' por 'z'.
@@ -125,7 +125,7 @@ for cod, b in por_canton.items():
             {'t': 'sector terciario (%)', 'v': dec(e.get('pct_terciario'))}]}
 
 NOTA = ('Estimaciones de Población y Vivienda 2022 del INEC, agrupadas por cantón desde la '
-        'misma tabla que usa el atlas (muni/datos/inec_2022.json). Generado por '
+        'misma tabla que usa el atlas (atlas/datos/inec_2022.json). Generado por '
         'scripts/generar_datos_inec_2022.py — no editar a mano.')
 for nombre, datos in (('d-inec-poblacion', pob), ('d-inec-social', social), ('d-inec-empleo', empleo)):
     (RAIZ / 'data/base' / (nombre + '.json')).write_text(json.dumps(

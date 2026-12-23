@@ -568,7 +568,7 @@
     const c = capaPorNombre[nombre];
     // Capas "distrital_inec": no tienen archivo propio. Su geometría es la de "Límites
     // distritales" (ya se baja para el mapa base) y su valor sale de datos/inec_2022.json
-    // (muni/datos/inec_2022.json), unido por cantón+distrito. Así se arman los mapas
+    // (atlas/datos/inec_2022.json), unido por cantón+distrito. Así se arman los mapas
     // estadísticos del Eje Social (densidad, crecimiento, NBI, déficit) sin inventar una fuente
     // geográfica nueva: la geometría oficial ya está, lo único que faltaba era el dato.
     if (c && c.calculada === 'distrital_inec') {

@@ -17,7 +17,7 @@ PlanoExactoCR: visor de remates judiciales de fincas en Costa Rica, ubicados por
   y 494 distritos de los dos archivos de arriba, simplificados con mapshaper (topología
   compartida, mismos códigos y nombres). Los usa OBSERVA para la carga inicial del mapa
   de país completo (85% más livianos), trayendo la versión precisa del IGN solo al hacer
-  zoom a una zona puntual — ver `observa/app.js`. El resto de apps (remates, muni, pulso)
+  zoom a una zona puntual — ver `observa/app.js`. El resto de apps (remates, atlas, pulso)
   sigue usando la precisa, que no cambia.
 - `scripts/` — extractor de edictos y armado de datos (base del robot diario).
 

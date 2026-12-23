@@ -19,9 +19,9 @@ from matplotlib.patches import Patch, Rectangle
 
 CRS_METRICO = "EPSG:5367"
 
-# La simbología (color, trazo, grosor, relleno) sale de muni/simbologia.json, el mismo
+# La simbología (color, trazo, grosor, relleno) sale de atlas/simbologia.json, el mismo
 # archivo que usa el tablero web, para que la pantalla y el PDF salgan idénticos.
-_SIMB_JSON = pathlib.Path(__file__).resolve().parent.parent / "muni" / "simbologia.json"
+_SIMB_JSON = pathlib.Path(__file__).resolve().parent.parent / "atlas" / "simbologia.json"
 _simb = json.loads(_SIMB_JSON.read_text(encoding="utf-8"))
 SIMBOLOGIA = _simb["capas"]
 ESTILO_DEF = {"color": "#1971c2", "trazo": "solido", "peso": 0.7, "relleno": 0.4, "geom": "poligono"}
@@ -29,7 +29,7 @@ ESTILO_DEF = {"color": "#1971c2", "trazo": "solido", "peso": 0.7, "relleno": 0.4
 # cajetín) se multiplica por k, así A3/A2/A1 salen iguales pero con mucho más detalle.
 #
 # OJO: estas planchas de matplotlib siguen siendo verticales y con el cajetín abajo. Las
-# láminas que arma el tablero (muni/app.js) ya usan la disposición nueva —hoja apaisada,
+# láminas que arma el tablero (atlas/app.js) ya usan la disposición nueva —hoja apaisada,
 # cajetín en columna a la derecha, grilla CRTM05 rotulada y relieve sombreado de fondo—, que
 # es la de la cartografía de un Plan Regulador. Pasar esta a esa disposición es trabajo
 # aparte; mientras tanto, el PDF bueno para imprimir es el del tablero y este sirve para

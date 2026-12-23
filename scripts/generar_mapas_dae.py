@@ -3,7 +3,7 @@
 
 El atlas ya produce, por cantón, las láminas que los informes de diagnóstico necesitan
 (red vial, uso del suelo, NBI, asentamientos…). Este script toma el catálogo de mapas del
-atlas (muni/mapas_oficiales.json) y le pega, mapa por mapa, a cuál sub-tema del MAPRIOT
+atlas (atlas/mapas_oficiales.json) y le pega, mapa por mapa, a cuál sub-tema del MAPRIOT
 alimenta, para que el Calibrador pueda mostrar —en cada punto del grid— qué lámina del
 atlas lo ilustra y con qué enlace se abre ya centrada en el cantón.
 
@@ -60,7 +60,7 @@ DAE = {
     'eco_turismo': ['DAE-010.1'],
 }
 
-src = json.loads((RAIZ / 'muni/mapas_oficiales.json').read_text(encoding='utf-8'))
+src = json.loads((RAIZ / 'atlas/mapas_oficiales.json').read_text(encoding='utf-8'))
 mapas, sin_id = [], []
 for inst in src['instituciones']:
     bloque = inst.get('t') or inst.get('nombre') or inst.get('id')

@@ -1,4 +1,4 @@
-/* Prueba del tablero (muni/index.html + app.js) en un navegador simulado (jsdom), con
+/* Prueba del tablero (atlas/index.html + app.js) en un navegador simulado (jsdom), con
    Leaflet y turf sustituidos por dobles de prueba y fetch leyendo los archivos locales.
    Verifica: construcción del panel, ojito exclusivo, casilla de impresión independiente,
    grupos colapsables, leyenda y tamaño de papel. */
@@ -9,10 +9,10 @@ import { JSDOM } from 'jsdom';
 
 // Necesita jsdom:  npm install jsdom
 // Correr desde la raíz del repo:  node scripts/probar_tablero.mjs
-const MUNI = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'muni');
+const MUNI = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'atlas');
 const lee = (f) => fs.readFileSync(path.join(MUNI, f), 'utf8');
 // La estructura del Plan Regulador vive en el mundo público y la comparten atlas y
-// calibrador, así que se lee de data/, no de muni/.
+// calibrador, así que se lee de data/, no de atlas/.
 const leeRaiz = (f) => fs.readFileSync(path.join(MUNI, '..', f), 'utf8');
 
 const fallos = [];

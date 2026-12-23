@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mantiene muni/datos/matriz_pr.json al día con data/estructura_pr.json.
+"""Mantiene atlas/datos/matriz_pr.json al día con data/estructura_pr.json.
 
 Se llama solo, al final de scripts/construir_estructura_pr.py: cada vez que el índice
 maestro cambia (se agrega, quita o mueve un mapa), esta matriz se reconstruye en el mismo
@@ -27,7 +27,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 ESTRUCTURA = RAIZ / "data" / "estructura_pr.json"
-MATRIZ = RAIZ / "muni" / "datos" / "matriz_pr.json"
+MATRIZ = RAIZ / "atlas" / "datos" / "matriz_pr.json"
 
 
 def defecto_estado(mapa):

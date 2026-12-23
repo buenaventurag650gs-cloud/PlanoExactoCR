@@ -8,7 +8,7 @@ Worker distinto, sin cuentas, sin pagos, sin datos de remates.
 - `index.html` + `app.js`: mapa Leaflet con el catálogo de `capas.json`. Las capas
   marcadas `disponible` se leen o bien en vivo de `planoexactocr.com/data/…` (capas
   realmente públicas: límites, red eléctrica, ASADAS), o de una copia propia dentro de
-  `muni/data/` para las que exigen cuenta (ver la sección de abajo). Nada de esto es
+  `atlas/data/` para las que exigen cuenta (ver la sección de abajo). Nada de esto es
   información de remates.
 - Flujo de dos pasos: **(1) elegir cantón → (2) activar capas**. Hasta que no se elige un
   cantón, las capas están deshabilitadas. Al elegir el cantón, el mapa se centra en él y
@@ -76,9 +76,10 @@ directamente, sin esperar a CONAVI/INTA/Museo. Aún no implementado.
 
 ## Despliegue automático
 
-Desde noviembre 2026, el Worker `planoexacto-muni` está conectado a GitHub (rama
-`muni-clon-privado`, carpeta `muni`), igual que PlanoExacto. Cada vez que se sube un
-cambio a esa rama, Cloudflare lo despliega solo — ya no hace falta correr
+El Worker `planoexacto-muni` está conectado a **Workers Builds** (directorio raíz
+`atlas/`, rama `main`), igual que el resto de la familia — la rama `muni-clon-privado`
+que se usó al principio ya se fusionó a `main` (commit `96b6d45`) y quedó obsoleta. Cada
+push a `main` que toque esta carpeta publica solo — ya no hace falta correr
 `npx wrangler deploy` a mano salvo que se quiera probar algo localmente antes de subirlo.
 
 ## Capas de bioaptitud del SINAC
@@ -136,7 +137,7 @@ el atlas. En vez de eso, comparten la misma información por otro lado: una copi
 
 `scripts/sync_cuenta.py` baja esas 5 capas una sola vez (con una cookie que usted pega a
 mano, nunca en el navegador de quien use el atlas) y las guarda como archivos normales
-dentro de `muni/data/`. Desde ahí las lee el visor y `build_atlas.py`, sin pedir cuenta a
+dentro de `atlas/data/`. Desde ahí las lee el visor y `build_atlas.py`, sin pedir cuenta a
 nadie. Para refrescarlas (no hace falta seguido — no cambian a diario):
 
 ```
@@ -147,7 +148,7 @@ Cómo conseguir esa cookie: entre a planoexactocr.com con cualquier cuenta grati
 las herramientas de desarrollador del navegador → Application (o Storage) → Cookies →
 copie el valor de `pecr_u`. El script actualiza `capas.json` solo (le quita la marca
 `requiere_cuenta` y anota la fecha de la copia); después hay que subir los archivos
-nuevos de `muni/data/` y el `capas.json` actualizado con git, y volver a desplegar.
+nuevos de `atlas/data/` y el `capas.json` actualizado con git, y volver a desplegar.
 
 **Nota de tamaño:** `zmt.geojson` pesa cerca de 1.3 MB; las demás son más chicas. Si en
 algún momento esto crece mucho, conviene revisar si conviene comprimir o filtrar antes de
@@ -155,7 +156,7 @@ subirlo al repositorio.
 
 ## Desplegar (ya probado, pasos manuales en Cloudflare)
 
-1. `npx wrangler login` y luego `npx wrangler deploy` desde esta carpeta (`muni/`) crea
+1. `npx wrangler login` y luego `npx wrangler deploy` desde esta carpeta (`atlas/`) crea
    el Worker `planoexacto-muni`. Si da el error "Cannot use assets with a binding in an
    assets-only Worker", es que `wrangler.toml` quedó con un `binding` en `[assets]` —
    este Worker no tiene script propio, así que no debe llevar ninguno.

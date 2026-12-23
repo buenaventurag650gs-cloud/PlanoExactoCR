@@ -2,7 +2,7 @@
 
 Plataforma de conteo vehicular (TPD — tránsito promedio diario) a partir de video de
 dron, procesado con YOLO. Worker aparte del público (`planoexactocr`) y del municipal
-(`muni`): mismo repositorio, mismo dominio `planoexactocr.com`, sin cuentas ni pagos
+(`atlas`): mismo repositorio, mismo dominio `planoexactocr.com`, sin cuentas ni pagos
 todavía.
 
 ## Estructura (puntos + mediciones)

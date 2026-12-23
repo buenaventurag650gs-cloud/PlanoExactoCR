@@ -6,7 +6,7 @@ publica con geometría distrital." Esa capa cualitativo ya existente usa una fue
 reciente (Estimaciones INEC 2022); esta es más vieja (Censo 2011) porque es la única
 con el cuantitativo desagregado a distrito.
 
-Salida: muni/datos/deficit_cuantitativo_distrital.geojson
+Salida: atlas/datos/deficit_cuantitativo_distrital.geojson
 """
 import json
 from pathlib import Path
@@ -14,7 +14,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 CSV_DISTRITAL = RAIZ / "observa" / "datos" / "fuentes" / "deficit_mivah_distrital.csv"
 DISTRITOS_GEOJSON = RAIZ / "data" / "distritos.geojson"
-SALIDA = RAIZ / "muni" / "datos" / "deficit_cuantitativo_distrital.geojson"
+SALIDA = RAIZ / "atlas" / "datos" / "deficit_cuantitativo_distrital.geojson"
 
 
 def main():

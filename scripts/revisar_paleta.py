@@ -1,4 +1,4 @@
-"""Revisa que los colores de muni/simbologia.json no se parezcan entre capas que se pueden
+"""Revisa que los colores de atlas/simbologia.json no se parezcan entre capas que se pueden
 ver juntas en un mismo mapa.
 
 Para cada mapa del catálogo arma el conjunto de capas que pueden estar visibles a la vez
@@ -19,7 +19,7 @@ import sys
 
 UMBRAL = 22.0        # CIE76: por debajo de ~22 dos colores se confunden en un mapa impreso
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-MUNI = RAIZ / "muni"
+ATLAS = RAIZ / "atlas"
 
 
 def hex_a_rgb(h: str) -> tuple[float, float, float]:
@@ -50,9 +50,9 @@ def distancia(c1: str, c2: str) -> float:
 
 
 def main() -> int:
-    simb = json.loads((MUNI / "simbologia.json").read_text(encoding="utf-8"))
-    catalogo = json.loads((MUNI / "mapas_oficiales.json").read_text(encoding="utf-8"))
-    capas_doc = json.loads((MUNI / "capas.json").read_text(encoding="utf-8"))
+    simb = json.loads((ATLAS / "simbologia.json").read_text(encoding="utf-8"))
+    catalogo = json.loads((ATLAS / "mapas_oficiales.json").read_text(encoding="utf-8"))
+    capas_doc = json.loads((ATLAS / "capas.json").read_text(encoding="utf-8"))
 
     estilos = simb["capas"]
     base = simb["base_visible_siempre"]

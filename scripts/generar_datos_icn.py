@@ -5,7 +5,7 @@ indicadores, agrupados en 29 dimensiones y 6 pilares (Instituciones, Infraestruc
 Acceso a TICS, Salud, Habilidades y Competencias, Dinamismo de Mercados). El sitio del
 ICN (icn.cr) publica, sin necesidad de sesión, los puntajes de cada cantón como JSON
 estático: icn.cr/data/2026/ranking/X00.json es el puntaje general y X01..X06 son los
-6 pilares -- ver muni/datos/icn_2026.json, obtenido en vivo el 2026-12-14, que junta
+6 pilares -- ver atlas/datos/icn_2026.json, obtenido en vivo el 2026-12-14, que junta
 esos 7 archivos tal cual los sirve icn.cr.
 
 El código de cantón que usa icn.cr ("pc") ya viene en el mismo formato de 3 dígitos
@@ -16,7 +16,7 @@ Arma data/base/d-icn.json con un puntaje general + 6 puntajes por pilar por cant
 import json, pathlib
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-crudo = json.loads((RAIZ / 'muni/datos/icn_2026.json').read_text(encoding='utf-8'))
+crudo = json.loads((RAIZ / 'atlas/datos/icn_2026.json').read_text(encoding='utf-8'))
 
 PILARES = [
     ('X01', 'Instituciones'),
