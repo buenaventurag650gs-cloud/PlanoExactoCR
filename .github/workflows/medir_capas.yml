@@ -2,7 +2,15 @@ name: Medir capas pesadas del SNIT
 
 # Diagnóstico manual, no corre solo. Mide a escala nacional las 6 capas IGN 1:5.000 que hoy
 # el Atlas pide en vivo por cantón, para decidir si conviene tenerlas como archivo nacional
-# propio. El sandbox de Claude no tiene salida a los dominios .go.cr; este runner sí.
+# propio.
+#
+# OJO: geos.snitcr.go.cr (donde viven estas 6 capas) corta la conexión sin responder a
+# cualquier pedido que venga de una nube — confirmado tanto desde el sandbox de Claude como
+# desde este mismo runner de Actions (ni el GetCapabilities más liviano pasa). Solo contesta
+# a tráfico de navegador real, que es como ya lo usa el Atlas. Por eso esta medición de estas
+# 6 capas en particular se hizo con scripts/medir_capas_pesadas.html, corrida una vez desde
+# el navegador — este workflow queda por si hace falta medir más adelante alguna capa en un
+# servidor que sí deje pasar tráfico de nube (no es el caso de geos.snitcr.go.cr).
 
 on:
   workflow_dispatch:
@@ -18,22 +26,6 @@ jobs:
           python-version: '3.12'
       - name: Instalar dependencias
         run: pip install --quiet requests
-      - name: Diagnóstico de conectividad (temporal)
-        run: |
-          python3 -c "
-          import requests
-          UA = {'user-agent': 'PlanoExactoCR/1.0 (prueba de conectividad)'}
-          urls = [
-              'https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&request=GetCapabilities',
-              'https://geos.snitcr.go.cr/',
-          ]
-          for u in urls:
-              try:
-                  r = requests.get(u, headers=UA, timeout=20)
-                  print(u, '->', r.status_code, len(r.content), 'bytes')
-              except Exception as e:
-                  print(u, '-> ERROR', repr(e))
-          "
       - name: Medir
         run: python3 scripts/medir_capas_pesadas.py
       - uses: actions/upload-artifact@v4
