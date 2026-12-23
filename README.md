@@ -19,9 +19,7 @@ PlanoExactoCR: visor de remates judiciales de fincas en Costa Rica, ubicados por
   de país completo (85% más livianos), trayendo la versión precisa del IGN solo al hacer
   zoom a una zona puntual — ver `observa/app.js`. El resto de apps (remates, muni, pulso)
   sigue usando la precisa, que no cambia.
-- `netlify/edge-functions/api.ts` — puente a servicios públicos: `/api/plano`, `/api/finca` (catastro SNIT) y `/api/cobertura` (MINAE).
-- `netlify/edge-functions/auth.ts` — contraseña de la etapa de prueba (variable `SITE_PASSWORD` en Netlify).
-- `scripts/` — extractor de edictos y armado de datos (base del robot diario, fase siguiente).
+- `scripts/` — extractor de edictos y armado de datos (base del robot diario).
 
 ## Fuentes
 Boletín Judicial (Nexus, Poder Judicial) · Catastro y vías públicas, Registro Inmobiliario (SNIT) · Límites, hidrografía, curvas, vías y nomenclátor, IGN (SNIT) · Planes reguladores, INVU · Cobertura 2020, zonas de vida y cuencas, MINAE-CENIGA · PSA, FONAFIFO · Sedes de salud, CCSS · Tipo de cambio, BCCR.
@@ -34,6 +32,5 @@ Información orientativa: no es certificado de uso de suelo, certificación regi
 ## Publicación en Cloudflare (Workers con archivos estáticos)
 
 - `wrangler.toml`: Worker `planoexactocr`; publica la raíz del repositorio como archivos estáticos (lo listado en `.assetsignore` no se publica).
-- `worker.js`: contraseña de la etapa de prueba (secreto `SITE_PASSWORD` del Worker), puente `/api` al SNIT y al MINAE, y cabeceras (no indexar, caché de `/data`).
+- `worker.js`: contraseña de administración (secreto `SITE_PASSWORD` del Worker), puente `/api` al SNIT y al MINAE, y cabeceras (no indexar, caché de `/data`).
 - Cloudflare publica solo con cada envío a `main` (Workers Builds, comando `npx wrangler deploy`).
-- `netlify/` y `netlify.toml` quedan mientras se completa la mudanza.
