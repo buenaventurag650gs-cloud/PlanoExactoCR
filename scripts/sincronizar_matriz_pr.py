@@ -28,6 +28,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 ESTRUCTURA = RAIZ / "data" / "estructura_pr.json"
 MATRIZ = RAIZ / "atlas" / "datos" / "matriz_pr.json"
+CAPAS = RAIZ / "atlas" / "capas.json"
 
 
 def defecto_estado(mapa):
@@ -120,6 +121,54 @@ def sincronizar():
         print(f"  salieron del índice maestro y se quitaron de la matriz ({len(idos)}):")
         for cod, nombre in idos:
             print(f"    - {cod} {nombre}")
+
+    revisar_insumos(salida)
+
+
+def revisar_insumos(matriz):
+    """Avisa cuando la matriz se contradice con el catálogo real de capas del atlas.
+
+    El problema que esto ataja: el `estado` de cada insumo se llena A MANO y no se deriva de
+    nada, así que cuando alguien conecta una capa y no se acuerda de actualizar la matriz,
+    la matriz sigue diciendo "no está en el sistema" durante meses. Pasó de verdad: en
+    diciembre de 2026 la matriz daba por desconectados los valores de suelo del ONT y los
+    registros de GBIF, que llevaban tiempo funcionando, y eso desvió la planificación.
+
+    Cada insumo puede declarar en "capas" los nombres EXACTOS de las capas de capas.json que
+    lo satisfacen. Con eso se revisan dos cosas:
+      - que esas capas sigan existiendo (si alguien renombra una capa, la referencia muere);
+      - que un insumo con capas disponibles no siga marcado como si no tuviera nada.
+    Es un aviso, no un bloqueo: el estado lo decide una persona, porque "tener la capa" y
+    "tener el insumo a la escala que pide el IFA" no son lo mismo.
+    """
+    if not CAPAS.exists():
+        return
+    catalogo = json.loads(CAPAS.read_text(encoding="utf-8"))
+    estado_capa = {c["nombre"]: c.get("estado")
+                   for g in catalogo.get("grupos", []) for c in g.get("capas", [])}
+
+    rotas, contradicciones = [], []
+    for ins in matriz.get("insumos", []):
+        declaradas = ins.get("capas") or []
+        for nombre in declaradas:
+            if nombre not in estado_capa:
+                rotas.append((ins["cod"], nombre))
+        disponibles = [n for n in declaradas if estado_capa.get(n) == "disponible"]
+        if disponibles and ins.get("estado") in ("conectar", "oficio", "campo"):
+            contradicciones.append((ins["cod"], ins.get("estado"), disponibles))
+
+    if rotas:
+        print(f"  AVISO — insumos que citan capas que ya no existen en capas.json ({len(rotas)}):")
+        for cod, nombre in rotas:
+            print(f"    - {cod} cita «{nombre}»")
+    if contradicciones:
+        print(f"  AVISO — insumos marcados como no conectados pero con capas disponibles ({len(contradicciones)}):")
+        for cod, estado, caps in contradicciones:
+            print(f"    - {cod} está en «{estado}» y sin embargo ya tiene: {', '.join(caps)}")
+    sin_declarar = [i["cod"] for i in matriz.get("insumos", []) if not i.get("capas")]
+    if sin_declarar:
+        print(f"  ({len(sin_declarar)} insumos todavía no declaran qué capas los satisfacen: "
+              f"{', '.join(sin_declarar)})")
 
 
 if __name__ == "__main__":
