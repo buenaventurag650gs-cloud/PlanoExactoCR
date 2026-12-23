@@ -288,9 +288,31 @@ async function apiEscudos(url, request, env) {
   });
 }
 
+// La Matriz PR (bloques/componentes/mapas, insumos I01-I32, geoservicios revisados) ya no
+// se ve dentro del Atlas: vive como pestaña de información en el admin de toda la familia
+// (planoexactocr.com/admin.html), en otro dominio. Como no inicia sesión de atlas, necesita
+// esta ruta pública — igual que /api/escudos — para que el admin la pueda leer con fetch().
+async function apiMatriz(url, request, env) {
+  const cors = corsPara(request);
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (request.method !== "GET") return new Response("Solo GET", { status: 405, headers: cors });
+
+  const base = new URL("/datos/matriz_pr.json", url.origin);
+  const datos = await env.ASSETS.fetch(new Request(base)).then((r) => r.json()).catch(() => null);
+  if (!datos) {
+    return new Response(JSON.stringify({ error: "No se pudo leer la Matriz PR" }), {
+      status: 500, headers: { ...cors, "content-type": "application/json" },
+    });
+  }
+
+  return new Response(JSON.stringify(datos), {
+    headers: { ...cors, "content-type": "application/json", "cache-control": "public, max-age=3600" },
+  });
+}
+
 // ---------- Acceso por correo (sin contraseña), con activación manual ----------
-// /geoproxy y /api/escudos quedan públicos a propósito: los usan otras apps de la familia.
-// Todo lo demás del Atlas pasa por el candado. La lógica y las pantallas viven en
+// /geoproxy, /api/escudos y /api/matriz quedan públicos a propósito: los usan otras apps de
+// la familia. Todo lo demás del Atlas pasa por el candado. La lógica y las pantallas viven en
 // ../app-acceso.js, compartidas con OBSERVA, PULSO y Calibrador.
 import { initDB, manejarAcceso, exigirCuenta } from "../app-acceso.js";
 
@@ -311,6 +333,7 @@ export default {
     if (url.pathname === "/geoproxy") return geoproxy(url, request);
     if (url.pathname === "/capas/snapshot") return capasSnapshot(url, request, env);
     if (url.pathname === "/api/escudos") return apiEscudos(url, request, env);
+    if (url.pathname === "/api/matriz") return apiMatriz(url, request, env);
 
     if (!env.DB) return new Response("Falta la base de datos (D1).", { status: 503 });
     await initDB(env, CFG.app);
