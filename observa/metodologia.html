@@ -13,11 +13,12 @@
 <main class="texto">
 <p><a href="index.html">← Mapa</a></p>
 <h1>Metodología</h1>
-<p>OBSERVA es un observatorio de <strong>actividad y costo de construcción por cantón</strong>,
-no un tasador de propiedades. No usa precios de remate ni de venta como insumo de
-ningún indicador: esos datos no son confiables o no existen en Costa Rica a ese nivel.
-Cada indicador se calcula solo con fuentes públicas y oficiales, listadas abajo con su
-fecha de captura.</p>
+<p>OBSERVA es un observatorio de <strong>actividad de construcción, valor de suelo y
+contexto sociodemográfico por cantón y por distrito</strong>, no un tasador de
+propiedades. No usa precios de remate ni de venta como insumo de ningún indicador: esos
+datos no son confiables o no existen en Costa Rica a ese nivel. Cada indicador se
+calcula solo con fuentes públicas y oficiales, listadas abajo con su fecha de
+captura.</p>
 
 <h2>Intención de construcción <span class="pill">(preliminar)</span></h2>
 <p>Los metros cuadrados que los profesionales registran ante el CFIA como <em>intención
@@ -40,19 +41,92 @@ que este indicador son las muestras individuales que sí traen año. Solo existe
 tramos: 2007-2009 y 2015-2022 — no hay dato para 2010-2014, 2019 ni 2023 en adelante,
 y esos huecos se muestran como "sin dato", nunca se interpolan.</p>
 
+<h2>Composición de la obra registrada</h2>
+<p>Del mismo registro del CFIA se desprenden seis indicadores más, todos porcentajes o
+promedios sobre la misma área: <strong>peso de la vivienda</strong> (qué porción del área
+registrada es vivienda, el resto es comercio, industria, bodegas u obra pública),
+<strong>vivienda de interés social</strong> (m² identificados por la subobra declarada, no
+por la exoneración fiscal, que también cubre escuelas y carreteras), <strong>obra
+nueva</strong> (lo que falta para 100% es remodelación, ampliación y obra temporal),
+<strong>densificación</strong> (pisos promedio por proyecto, solo donde al menos 5
+proyectos traen el dato), <strong>apartamento vs. casa</strong> (del área habitacional,
+cuánto es apartamento o condominio) y la <strong>composición por tipo de obra</strong>
+(comercial, industrial, institucional/salud, y el resto de usos: turístico,
+agroindustrial, deportivo, religioso, sanitario, urbanístico y obras complementarias).</p>
+
 <h2>Fuga constructiva</h2>
 <p>Resta, por cantón y por periodo, los metros cuadrados que los profesionales
 registran ante el CFIA como <em>intención de construcción</em> (antes del permiso
-municipal) menos los metros cuadrados que el INEC reporta como obras ya
-<em>aprobadas</em> (con licencia municipal). Un valor positivo indica metros que
-entraron al sistema profesional pero no aparecen con licencia — el mismo fenómeno que
-el propio CFIA documenta en su informe anual de obras sin permiso.</p>
+municipal) menos los metros cuadrados de vivienda nueva que el Compendio Estadístico de
+Vivienda del MIVAH (fuente INEC) reporta ya <em>construidos</em> ese año. Un valor
+positivo indica metros que entraron al sistema profesional pero no aparecen construidos
+— el mismo fenómeno que el propio CFIA documenta en su informe anual de obras sin
+permiso. Solo existe en los años con esa edición del Compendio (2016-2018 y 2023-2024;
+no hay edición 2019-2022).</p>
 
 <h2>Costo de construcción por m²</h2>
-<p>Divide el valor de construcción declarado entre el área edificada, ambos publicados
-por el INEC en sus Estadísticas de la Construcción, por cantón. Se complementa con el
-Índice de Precios de Insumos para la Construcción (IPi-CTR) del Banco Central, que
-explica las variaciones trimestrales por tipo de obra.</p>
+<p>Divide el valor de construcción declarado entre el área edificada de vivienda nueva,
+ambos publicados por el MIVAH (fuente INEC) en su Compendio Estadístico de Vivienda, por
+cantón, en los mismos años que Fuga constructiva. Se complementa con el Índice de
+Precios de Insumos para la Construcción (IPi-CTR) del Banco Central, que explica las
+variaciones trimestrales por tipo de obra, y con el Índice de Precios de la
+Construcción (IPCONS) del INEC — ver "Índices de precios" abajo.</p>
+
+<h2>Valor de terreno (ONT, vigente) <span class="pill">(propio, creciendo)</span></h2>
+<p>Hacienda publica una sola foto <em>vigente</em> de las 8 942 zonas homogéneas con las
+que calcula el impuesto de bienes inmuebles: cuando actualiza el valor de un cantón,
+redibuja esa zona encima de la anterior sin dejar rastro de cuánto valía antes ni cuándo
+cambió — no hay calendario nacional, cada cantón se actualiza por separado, publicado
+vía La Gaceta en fechas distintas. Por eso OBSERVA corre su propio robot una vez al mes:
+compara la foto de hoy contra la de la corrida anterior y guarda una fila nueva
+<strong>solo</strong> en los cantones o distritos donde la mediana de ₡/m² realmente
+cambió, nunca por rutina. Este indicador arrancó en diciembre de 2026 con un solo
+periodo y se va a ir densificando con los meses — no se rellena ni se completa hacia
+atrás. Es la mediana vigente en colones, distinto del indicador anterior (muestras
+históricas en dólares, congeladas en 2022).</p>
+
+<h2>Plusvalía <span class="pill">(histórico discontinuo)</span></h2>
+<p>Responde una pregunta distinta a "Valor de terreno (mercado)": no dónde vale más el
+suelo, sino <strong>dónde está subiendo</strong>. Usa las mismas muestras del ONT, mirando
+cada zona en dos tiempos — un levantamiento viejo (2007-2009) y uno nuevo
+(2015-2022) — y calcula cuánto subió <em>por año</em>, porque el ONT no levanta el país
+entero a la vez: lo hace cantón por cantón, así que cada zona tiene su propio par de
+años y los porcentajes totales no son comparables entre sí sin anualizar. Tres cuidados
+al leerlo: (1) es cambio <strong>nominal en dólares</strong> — parte de ese porcentaje es
+la propia inflación del dólar, no plusvalía; (2) el punto de partida importa — las
+zonas que más suben en porcentaje casi siempre son las que arrancaron más baratas, por
+eso el indicador "Valor de terreno al inicio" acompaña siempre al de plusvalía; y (3)
+son valores de referencia fiscal del ONT, no precios de venta observados. La
+"Plusvalía relativa al país" va un paso más allá: cuántos puntos porcentuales por año
+por encima o por debajo de la mediana nacional, para separar la zona que subió porque
+todo el país subió de la que de verdad se valorizó. Cobertura: 81 de 84 cantones y 456
+de 494 distritos (mínimo 10 muestras en cada punta del periodo; lo que no llega queda
+fuera, no se rellena).</p>
+
+<h2>Población adscrita</h2>
+<p>Población adscrita a EBAIS (el área de cobertura de cada ATAP), según el Dashboard de
+Población Adscrita de la CCSS. Es una proyección 2019-2050, no un conteo censal: los
+años antes de hoy también son estimaciones del modelo, no un dato observado. A nivel de
+cantón es la suma de sus distritos.</p>
+
+<h2>Índices de precios <span class="pill">(dato nacional)</span></h2>
+<p>El Índice de Precios de Edificios y el Índice de Precios de Viviendas de Interés
+Social, ambos del boletín mensual IPCONS del INEC, son datos <strong>nacionales
+únicos</strong> — el INEC no los desglosa por cantón ni distrito — por eso el mapa se
+pinta de un solo color: lo que varía aquí es el tiempo, no el territorio. Sirven para
+ver la tendencia del costo de construir en el historial de cualquier zona, junto a
+Costo de construcción por m².</p>
+
+<h2>Déficit habitacional <span class="pill">(foto única, Censo 2011)</span></h2>
+<p>Siete indicadores del MIVAH/INEC, todos de la misma fuente: el Censo 2011, única
+edición con este desglose por distrito (no hay censo posterior con el mismo detalle).
+El déficit habitacional total se divide en <strong>cuantitativo</strong> (faltan
+viviendas: hogares sin una vivienda propia o en viviendas no recuperables) y
+<strong>cualitativo</strong> (viviendas que existen pero no cumplen condiciones mínimas:
+mal estado físico o hacinamiento), y este último en sus tres componentes (mal estado,
+regular con hacinamiento, buen estado con hacinamiento). También se publica el peso del
+déficit sobre el total de hogares, y los totales de viviendas ocupadas y hogares de la
+zona.</p>
 
 <h2>Cobertura</h2>
 <p>Cada valor publicado trae su propio campo de cobertura: con cuántos registros se
@@ -60,20 +134,24 @@ calculó. Un cantón con cobertura baja se muestra igual, nunca se oculta, pero 
 debe leerse como una señal, no como un dato sólido. Un cantón sin ningún dato todavía
 muestra "sin dato", nunca un cero.</p>
 
-<p>Hoy, Fuga constructiva y Costo de construcción están pendientes en los 84 cantones:
-el INEC solo publica área y valor de construcción por provincia, no por cantón. Ya se
-le pidió directamente al INEC el corte cantonal; en cuanto llegue, estos dos
-indicadores se calculan y dejan de estar en "pendiente", sin tocar nada más de esta
-página.</p>
+<p>Fuga constructiva y Costo de construcción solo existen en los años con edición del
+Compendio Estadístico de Vivienda del MIVAH (2016-2018 y 2023-2024): el INEC publica
+área y valor de construcción por provincia para su serie regular, no por cantón, pero
+el Compendio del MIVAH sí trae ese corte cantonal para vivienda nueva. Los años sin
+Compendio (2019-2022 y 2025-2026) quedan "sin dato", no se interpolan.</p>
 
 <h2>Fuentes</h2>
 <table class="tabla fuente-tabla">
   <tr><th>Fuente</th><th>Qué aporta</th></tr>
-  <tr><td>CFIA — Estadísticas APC (permisos)</td><td>m² de intención de construcción por cantón y año, 2014-2026</td></tr>
+  <tr><td>CFIA — Estadísticas APC (permisos)</td><td>m² de intención de construcción y su composición (uso, obra nueva, densificación, tipo), por cantón/distrito y año, 2014-2026</td></tr>
   <tr><td>CFIA — Informe de obras sin permiso municipal</td><td>confirma el fenómeno de fuga que mide el indicador</td></tr>
-  <tr><td>INEC — Estadísticas de la Construcción</td><td>m² de obras aprobadas; valor y área de construcción declarados, por cantón</td></tr>
+  <tr><td>MIVAH — Compendio Estadístico de Vivienda (fuente INEC)</td><td>m² y valor de vivienda nueva construida por cantón, años 2016-2018 y 2023-2024 (fuga constructiva, costo de construcción)</td></tr>
   <tr><td>BCCR — Índice de Precios de Insumos para la Construcción (IPi-CTR)</td><td>contexto trimestral del costo, por tipo de obra</td></tr>
-  <tr><td>ONT, Ministerio de Hacienda — referencias de valor de terreno</td><td>mediana de US$/m² de terreno por cantón y año, 2007-2009 y 2015-2022</td></tr>
+  <tr><td>INEC — boletín mensual IPCONS</td><td>índices de precios de edificios y de vivienda de interés social; dato nacional único</td></tr>
+  <tr><td>ONT, Ministerio de Hacienda — referencias de valor de terreno</td><td>mediana de US$/m² de terreno por cantón/distrito y año, 2007-2009 y 2015-2022; y la capa de plusvalía (cambio anualizado)</td></tr>
+  <tr><td>ONT, Ministerio de Hacienda — zonas homogéneas (vigente)</td><td>mediana de ₡/m² vigente; OBSERVA guarda su propio histórico mes a mes, solo cuando hay cambio real</td></tr>
+  <tr><td>CCSS — Dashboard de Población Adscrita</td><td>población adscrita a EBAIS por cantón/distrito, proyección 2019-2050</td></tr>
+  <tr><td>MIVAH / INEC — Censo 2011</td><td>déficit habitacional (total, cuantitativo, cualitativo y componentes) por cantón/distrito; foto única</td></tr>
 </table>
 
 <p class="pie-nota">OBSERVA es un proyecto de
