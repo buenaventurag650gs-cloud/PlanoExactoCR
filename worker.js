@@ -2385,8 +2385,8 @@ const FAMILIA_SITIOS = [
   { nombre: "PULSO VIAL", url: "https://pulso.planoexactocr.com/" },
   { nombre: "ESCUCHA", url: "https://escucha.planoexactocr.com/" },
   { nombre: "CALIBRADOR PR", url: "https://calibra.planoexactocr.com/" },
-  { nombre: "CELESTE", url: "https://celesteapp.buenaventurag650gs.workers.dev/" },
-  { nombre: "MESOAMÉRICA", url: "https://mesoameri-ca.buenaventurag650gs.workers.dev/" },
+  { nombre: "CELESTE", url: "https://celeste.planoexactocr.com/" },
+  { nombre: "MESOAMÉRICA", url: "https://mesoamerica.planoexactocr.com/" },
 ];
 
 // Formateo propio en vez de toLocaleString: los Workers no siempre traen los datos de idioma
