@@ -48,6 +48,7 @@
         <ul class="nav nav-tabs" id="pestañas" role="tablist">
           <li class="nav-item"><a href="#" class="nav-link active" data-pestaña="resumen"><svg class="ic-app" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>RESUMEN</a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="salud"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>SALUD <span class="badge bg-red-lt ms-1" id="navPendSalud" style="display:none"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="matriz"><svg class="ic-app" viewBox="0 0 24 24"><path d="M9 3v18M3 9h18M3 15h18"/></svg>MATRIZ PR</a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="remates"><svg class="ic-app" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg>REMATES <span class="badge bg-yellow-lt ms-1" id="navPendRemates"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="observa"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg>OBSERVA <span class="badge bg-yellow-lt ms-1" id="navPendObserva"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="pulso"><svg class="ic-app" viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>PULSO VIAL <span class="badge bg-yellow-lt ms-1" id="navPendPulso"></span></a></li>
@@ -102,6 +103,29 @@
             <tbody id="tbSalud"></tbody>
           </table></div>
         </div>
+      </div>
+
+      <!-- MATRIZ PR: inventario normativo del plan regulador (qué mapas pide la ley, qué
+           insumos los alimentan, qué geoservicios ya se revisaron). Antes vivía dentro del
+           Atlas; se movió acá porque no es una pestaña de trabajo por cantón, sino una base
+           de información que le sirve a todo el equipo. Se lee de atlas.planoexactocr.com/api/matriz
+           (pública, sin cuenta) y se regenera sola junto con el índice maestro — ver
+           scripts/sincronizar_matriz_pr.py en el repo. -->
+      <div class="pestaña-panel" data-panel="matriz" hidden>
+        <div class="card mb-3"><div class="card-body d-flex align-items-center gap-3 flex-wrap">
+          <div class="flex-fill">
+            <div class="fw-bold">Matriz de información del Plan Regulador</div>
+            <div class="text-secondary small">Los mapas que pide la normativa y los insumos que los alimentan, con el estado real de cada uno. Fuentes: Ley 4240, MAPRIOT 2025 (INVU) y DE 44710-MINAE.</div>
+          </div>
+          <div id="mprResumen" class="d-flex flex-wrap gap-1"></div>
+          <button class="btn btn-outline-secondary btn-sm" id="btnMatrizRevisar"><i class="ti ti-refresh me-1"></i>Actualizar</button>
+        </div></div>
+        <div class="btn-group mb-3" id="mprTabs" role="group">
+          <button type="button" class="btn btn-outline-secondary active" data-mpr="mapas"><i class="ti ti-map-2 me-1"></i>Mapas por eje</button>
+          <button type="button" class="btn btn-outline-secondary" data-mpr="insumos"><i class="ti ti-database me-1"></i>Insumos</button>
+          <button type="button" class="btn btn-outline-secondary" data-mpr="visores"><i class="ti ti-world me-1"></i>Geoservicios</button>
+        </div>
+        <div id="mprCuerpo"><div class="text-secondary">Cargando…</div></div>
       </div>
 
       <div class="pestaña-panel" data-panel="remates" hidden>
@@ -836,6 +860,141 @@
     revisarTodo(); cargar(); APPS_SATELITE.forEach(cargarApp); cargarMesoamerica();
   };
 
+  // ---------- MATRIZ PR: inventario normativo del plan regulador ----------
+  // Vive en el Atlas (muni/datos/matriz_pr.json), que se regenera solo junto con el índice
+  // maestro (scripts/sincronizar_matriz_pr.py). Acá solo se lee, por la ruta pública
+  // /api/matriz — no hace falta cuenta del Atlas para verla.
+  let datosMatriz = null;
+  let mprVista = 'mapas';
+
+  async function cargarMatriz() {
+    $('mprCuerpo').innerHTML = '<div class="text-secondary">Cargando…</div>';
+    try {
+      const r = await fetch('https://atlas.planoexactocr.com/api/matriz', { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      datosMatriz = await r.json();
+      pintarResumenMatriz();
+      pintarMatriz();
+    } catch (e) {
+      $('mprCuerpo').innerHTML = '<div class="text-secondary">No se pudo cargar la matriz (' + esc(e.message) + ').</div>';
+    }
+  }
+
+  // Pastilla de estado: mismos seis niveles y colores que define la matriz misma
+  // (listo/parcial/conectar/oficio/campo/proyecto), para no duplicar esa leyenda acá.
+  function mprPill(clave) {
+    const def = datosMatriz.estados[clave];
+    if (!def) return '';
+    return `<span class="badge" style="color:${def.color};border:1px solid currentColor;background:transparent">${def.icono} ${esc(def.label)}</span>`;
+  }
+
+  function pintarResumenMatriz() {
+    const cuenta = {};
+    let total = 0;
+    for (const b of datosMatriz.bloques)
+      for (const c of b.componentes)
+        for (const m of c.mapas) { cuenta[m.estado] = (cuenta[m.estado] || 0) + 1; total++; }
+    const ordenados = Object.entries(datosMatriz.estados).sort((a, b) => a[1].orden - b[1].orden);
+    let h = `<span class="badge bg-secondary-lt">${total} mapas</span>`;
+    for (const [clave, def] of ordenados) {
+      if (!cuenta[clave]) continue;
+      h += `<span class="badge" style="color:${def.color};border:1px solid currentColor;background:transparent">${def.icono} ${cuenta[clave]} ${esc(def.label)}</span>`;
+    }
+    $('mprResumen').innerHTML = h;
+  }
+
+  // Vista 1 — los mapas agrupados por bloque (etapa) y componente (eje).
+  function vistaMatrizMapas() {
+    const criticos = new Set(datosMatriz.insumos.filter(i => i.critico).map(i => i.cod));
+    const nombreIns = {};
+    datosMatriz.insumos.forEach(i => { nombreIns[i.cod] = i.nombre; });
+    let h = '';
+    for (const b of datosMatriz.bloques) {
+      if (!b.componentes.length) continue; // bloques reservados a una etapa futura, sin mapas todavía
+      h += `<div class="card mb-3">
+        <div class="card-header"><h3 class="card-title">${b.icono} Bloque ${esc(b.cod)} · ${esc(b.nombre)} <span class="badge bg-secondary-lt ms-2">${esc(b.etapa)}</span></h3></div>
+        <div class="card-body py-2"><p class="text-secondary small mb-2">${esc(b.desc)}</p>`;
+      for (const c of b.componentes) {
+        h += `<div class="mb-2"><div class="text-uppercase text-secondary small fw-bold mt-2">${esc(c.nombre)}</div>
+          <div class="table-responsive"><table class="table table-sm table-vcenter mb-0"><tbody>`;
+        for (const m of c.mapas) {
+          const ins = (m.insumos || []).map(cod =>
+            `<span class="badge ${criticos.has(cod) ? 'bg-red-lt' : 'bg-secondary-lt'} me-1" title="${esc(nombreIns[cod] || '')}">${esc(cod)}</span>`).join('');
+          h += `<tr>
+            <td class="text-secondary" style="width:90px"><code>${esc(m.cod)}</code></td>
+            <td>${esc(m.nombre)}${m.guia_invu ? ' <span class="badge bg-purple-lt">Guía INVU</span>' : ''}
+              ${m.nota ? `<div class="text-secondary small">${esc(m.nota)}</div>` : ''}
+              ${ins ? `<div class="mt-1">${ins}</div>` : ''}
+            </td>
+            <td class="text-end" style="width:190px">${mprPill(m.estado)}</td>
+          </tr>`;
+        }
+        h += `</tbody></table></div></div>`;
+      }
+      h += `</div></div>`;
+    }
+    return h || '<div class="text-secondary">Sin mapas todavía.</div>';
+  }
+
+  // Vista 2 — los insumos: qué tenemos de cada uno y cómo conseguir el resto.
+  function vistaMatrizInsumos() {
+    const usos = {};
+    for (const b of datosMatriz.bloques)
+      for (const c of b.componentes)
+        for (const m of c.mapas)
+          for (const cod of (m.insumos || [])) usos[cod] = (usos[cod] || 0) + 1;
+    let h = `<p class="text-secondary small">Los insumos marcados <span class="badge bg-red-lt">crítico</span> son cuello de botella: no existen a escala de plan regulador o están repartidos entre instituciones.</p>
+      <div class="row row-cards">`;
+    for (const i of datosMatriz.insumos) {
+      h += `<div class="col-md-6 col-xl-4 mb-3"><div class="card h-100${i.critico ? ' border-danger' : ''}"><div class="card-body">
+        <h4 class="card-title"><code>${esc(i.cod)}</code> ${esc(i.nombre)} ${i.critico ? '<span class="badge bg-red-lt">crítico</span>' : ''}</h4>
+        <div class="mb-1">${mprPill(i.estado)} ${usos[i.cod] ? `<span class="badge bg-secondary-lt">alimenta ${usos[i.cod]} mapa${usos[i.cod] > 1 ? 's' : ''}</span>` : ''}</div>
+        <div class="text-secondary small mb-2">${esc(i.fuente)} · vía ${esc(i.via)} · dificultad ${esc(i.dificultad)}</div>
+        <div class="small mb-1"><b>Qué tenemos:</b> ${esc(i.tenemos)}</div>
+        <div class="small mb-1"><b>Cómo obtenerlo:</b> ${esc(i.como)}</div>
+        ${i.endpoint ? `<div class="small text-truncate"><a href="${esc(i.endpoint)}" target="_blank" rel="noopener">${esc(i.endpoint)}</a></div>` : ''}
+      </div></div></div>`;
+    }
+    return h + '</div>';
+  }
+
+  // Vista 3 — los visores y geoservicios revisados, ordenados por lo que destraban.
+  function vistaMatrizVisores() {
+    const nombreIns = {};
+    datosMatriz.insumos.forEach(i => { nombreIns[i.cod] = i.nombre; });
+    let h = `<p class="text-secondary small">Geoservicios ya revisados, en orden de lo que resuelven.</p><div class="row row-cards">`;
+    for (const v of datosMatriz.visores) {
+      const aporta = (v.aporta || []).map(cod => `<span class="badge bg-secondary-lt me-1" title="${esc(nombreIns[cod] || '')}">${esc(cod)}</span>`).join('');
+      h += `<div class="col-md-6 mb-3"><div class="card h-100"><div class="card-body">
+        <h4 class="card-title">${esc(v.nombre)} <span class="badge bg-secondary-lt">${esc(v.tipo)}</span></h4>
+        <div class="small mb-1">${esc(v.detalle)}</div>
+        ${aporta ? `<div class="small mb-1"><b>Insumos que aporta:</b> ${aporta}</div>` : ''}
+        <div class="small text-secondary mb-1">${esc(v.nota)}</div>
+        ${(v.endpoints || []).map(e => {
+          // Los endpoints vienen como "WMS: http://…"; se muestra completo pero el enlace
+          // apunta solo a la url, sin la etiqueta inicial.
+          const url = e.replace(/^[A-Za-z]+:[ \t]+/, '');
+          return `<div class="small text-truncate"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(e)}</a></div>`;
+        }).join('')}
+      </div></div></div>`;
+    }
+    return h + '</div>';
+  }
+
+  function pintarMatriz() {
+    if (!datosMatriz) return;
+    $('mprCuerpo').innerHTML = mprVista === 'mapas' ? vistaMatrizMapas()
+      : mprVista === 'insumos' ? vistaMatrizInsumos() : vistaMatrizVisores();
+  }
+  document.querySelectorAll('#mprTabs [data-mpr]').forEach(b => {
+    b.addEventListener('click', () => {
+      mprVista = b.dataset.mpr;
+      document.querySelectorAll('#mprTabs [data-mpr]').forEach(o => o.classList.toggle('active', o === b));
+      pintarMatriz();
+    });
+  });
+  $('btnMatrizRevisar').onclick = cargarMatriz;
+
   // MESOAMERICA (mesoameri.ca): solo lectura. Su base es de esa app; acá se mira, no se edita.
   async function cargarMesoamerica() {
     const tb = $('tbMesoamerica'), tot = $('nMesoamerica');
@@ -918,6 +1077,7 @@
   $('btnVerResumen').onclick = () => pedirResumen(false);
   $('btnEnviarResumen').onclick = () => pedirResumen(true);
   revisarTodo();
+  cargarMatriz();
 })();
 </script>
 </body></html>
