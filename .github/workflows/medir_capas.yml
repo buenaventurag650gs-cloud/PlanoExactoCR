@@ -1,0 +1,24 @@
+name: Medir capas pesadas del SNIT
+
+# Diagnóstico manual, no corre solo. Mide a escala nacional las 6 capas IGN 1:5.000 que hoy
+# el Atlas pide en vivo por cantón, para decidir si conviene tenerlas como archivo nacional
+# propio. El sandbox de Claude no tiene salida a los dominios .go.cr; este runner sí.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Medir
+        run: python3 scripts/medir_capas_pesadas.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: medidas-capas-pesadas
+          path: medidas_capas_pesadas.json
