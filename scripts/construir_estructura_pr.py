@@ -1767,6 +1767,15 @@ def main() -> None:
         print(f"    {quien:<11} {por_quien.get(quien, 0)}")
     print(f"  {con_atlas} ya tienen lámina en el atlas")
 
+    # La Matriz PR (muni/datos/matriz_pr.json) es una vista distinta de estos mismos mapas,
+    # con un estado más fino e insumos propios — se reconstruye siempre acá, en el mismo
+    # paso, para que nunca quede desactualizada por un paso manual que alguien olvidó correr.
+    print()
+    import sys
+    sys.path.insert(0, str(RAIZ / "scripts"))  # -I no agrega esto solo
+    import sincronizar_matriz_pr
+    sincronizar_matriz_pr.sincronizar()
+
 
 if __name__ == "__main__":
     main()
