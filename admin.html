@@ -27,7 +27,26 @@
 .tile .tile-salud.ok { background: var(--tblr-green); }
 .tile .tile-salud.error { background: var(--tblr-red); }
 .dot-salud { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--tblr-secondary); }
-.dot-salud.ok { background: var(--tblr-green); } .dot-salud.error { background: var(--tblr-red); }</style>
+.dot-salud.ok { background: var(--tblr-green); } .dot-salud.error { background: var(--tblr-red); }
+/* Diagrama del Cerebro de datos (pestaña CEREBRO): mismos colores que el whiteboard de
+   donde salió (gris=fuente oficial, azul=script propio, verde=donde viven los datos,
+   morado=apps), con su propia versión para modo oscuro. */
+.diag-cerebro { width: 100%; height: auto; font-family: inherit; }
+.diag-box { stroke-width: 1.5; }
+.diag-gray { fill: #e9ecef; stroke: #ced4da; }
+.diag-blue { fill: #cfe2ff; stroke: #9ec5fe; }
+.diag-green { fill: #d1e7dd; stroke: #a3cfbb; }
+.diag-purple { fill: #e2d9f3; stroke: #c5b3e6; }
+.diag-title { font-weight: 700; font-size: 15px; fill: #1a1d21; text-anchor: middle; }
+.diag-item { font-size: 12.5px; fill: #495057; text-anchor: middle; }
+.diag-arrow { stroke: #868e96; fill: #868e96; }
+[data-bs-theme="dark"] .diag-gray { fill: #2b3035; stroke: #495057; }
+[data-bs-theme="dark"] .diag-blue { fill: #15293f; stroke: #2b5a8c; }
+[data-bs-theme="dark"] .diag-green { fill: #16342a; stroke: #2f6e55; }
+[data-bs-theme="dark"] .diag-purple { fill: #2c2240; stroke: #5b4a8a; }
+[data-bs-theme="dark"] .diag-title { fill: #e9ecef; }
+[data-bs-theme="dark"] .diag-item { fill: #ced4da; }
+[data-bs-theme="dark"] .diag-arrow { stroke: #868e96; fill: #868e96; }</style>
 </head>
 <body>
 <div class="page">
@@ -288,13 +307,80 @@
             la guarda con fecha para siempre, y se la sirve ya cocinada a todas las apps. Regla de oro:
             <strong>ninguna app depende de él</strong> — si el servidor que lo procesa se cae, todas
             siguen funcionando con los datos del último mes.
-            <div class="mt-3"><a class="btn btn-outline-primary btn-sm" href="https://claude.ai/artifact/7Q96pPpVpKpP3bCFb7LeYY" target="_blank" rel="noopener"><i class="ti ti-affiliate me-1"></i>Ver el diagrama completo</a></div>
+
+            <div class="mt-4" style="overflow-x:auto">
+              <svg class="diag-cerebro" viewBox="0 0 1420 380" xmlns="http://www.w3.org/2000/svg" style="min-width:1100px">
+                <defs>
+                  <marker id="diagArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0 0L10 5L0 10z" class="diag-arrow"/>
+                  </marker>
+                </defs>
+                <line x1="220" y1="190" x2="296" y2="190" class="diag-arrow" stroke-width="2" marker-end="url(#diagArrow)"/>
+                <line x1="520" y1="190" x2="596" y2="190" class="diag-arrow" stroke-width="2" marker-end="url(#diagArrow)"/>
+                <line x1="820" y1="190" x2="896" y2="190" class="diag-arrow" stroke-width="2" marker-end="url(#diagArrow)"/>
+                <line x1="1120" y1="190" x2="1196" y2="190" class="diag-arrow" stroke-width="2" marker-end="url(#diagArrow)"/>
+
+                <g>
+                  <rect x="0" y="20" width="220" height="340" rx="14" class="diag-box diag-gray"/>
+                  <text x="110" y="50" class="diag-title">1 · Fuentes externas</text>
+                  <text x="110" y="78" class="diag-item">SNIT / IGN</text>
+                  <text x="110" y="98" class="diag-item">Hacienda</text>
+                  <text x="110" y="118" class="diag-item">MOPT · ARESEP · LANAMME</text>
+                  <text x="110" y="138" class="diag-item">INEC · CCSS</text>
+                  <text x="110" y="158" class="diag-item">Copernicus · Landsat</text>
+                  <text x="110" y="178" class="diag-item">La Gaceta · SICOP</text>
+                </g>
+
+                <g>
+                  <rect x="300" y="20" width="220" height="340" rx="14" class="diag-box diag-blue"/>
+                  <text x="410" y="50" class="diag-title">2 · La cocina</text>
+                  <text x="410" y="78" class="diag-item">cron mensual</text>
+                  <text x="410" y="98" class="diag-item">descargar.py</text>
+                  <text x="410" y="118" class="diag-item">procesar.py</text>
+                  <text x="410" y="138" class="diag-item">publicar.py</text>
+                  <text x="410" y="158" class="diag-item">PostGIS</text>
+                </g>
+
+                <g>
+                  <rect x="600" y="20" width="220" height="340" rx="14" class="diag-box diag-green"/>
+                  <text x="710" y="50" class="diag-title">3 · La bodega</text>
+                  <text x="710" y="78" class="diag-item">R2, con fecha (AAAA-MM)</text>
+                  <text x="710" y="98" class="diag-item">nunca se sobrescribe</text>
+                  <text x="710" y="118" class="diag-item">manifiesto (D1)</text>
+                </g>
+
+                <g>
+                  <rect x="900" y="20" width="220" height="340" rx="14" class="diag-box diag-green"/>
+                  <text x="1010" y="50" class="diag-title">4 · El mostrador</text>
+                  <text x="1010" y="78" class="diag-item">PMTiles</text>
+                  <text x="1010" y="98" class="diag-item">GeoParquet</text>
+                  <text x="1010" y="118" class="diag-item">COG</text>
+                  <text x="1010" y="138" class="diag-item">D1 datos</text>
+                </g>
+
+                <g>
+                  <rect x="1200" y="20" width="220" height="340" rx="14" class="diag-box diag-purple"/>
+                  <text x="1310" y="50" class="diag-title">5 · Las apps</text>
+                  <text x="1310" y="78" class="diag-item">ATLAS</text>
+                  <text x="1310" y="98" class="diag-item">CALIBRA</text>
+                  <text x="1310" y="118" class="diag-item">OBSERVA</text>
+                  <text x="1310" y="138" class="diag-item">REMATES</text>
+                  <text x="1310" y="158" class="diag-item">PULSO VIAL</text>
+                  <text x="1310" y="178" class="diag-item">ESCUCHA</text>
+                  <text x="1310" y="198" class="diag-item">MESOAMERICA</text>
+                  <text x="1310" y="218" class="diag-item">CELESTE</text>
+                  <text x="1310" y="238" class="diag-item">SATELITE (idea)</text>
+                </g>
+              </svg>
+            </div>
+            <div class="text-secondary small mt-2">Gris = fuentes oficiales que no controlamos · Azul = scripts propios · Verde = dónde viven los datos · Morado = las apps.</div>
+            <div class="mt-2"><a class="btn btn-outline-secondary btn-sm" href="https://claude.ai/artifact/7Q96pPpVpKpP3bCFb7LeYY" target="_blank" rel="noopener"><i class="ti ti-affiliate me-1"></i>Editar este diagrama en el whiteboard</a></div>
           </div>
         </div>
 
         <div class="row row-cards mb-3">
           <div class="col-md-4">
-            <div class="card h-100"><div class="card-header"><h3 class="card-title">1 · La cocina</h3></div>
+            <div class="card h-100"><div class="card-header"><h3 class="card-title">2 · La cocina</h3></div>
               <div class="card-body text-secondary small">
                 El servidor prestado. Baja cada fuente, la convierte a formatos livianos (PMTiles,
                 GeoParquet, COG) y la recorta por cantón en PostGIS. Corre una vez al mes; el resto
@@ -302,7 +388,7 @@
               </div></div>
           </div>
           <div class="col-md-4">
-            <div class="card h-100"><div class="card-header"><h3 class="card-title">2 · La bodega</h3></div>
+            <div class="card h-100"><div class="card-header"><h3 class="card-title">3 · La bodega</h3></div>
               <div class="card-body text-secondary small">
                 Cloudflare R2. Cada descarga mensual queda guardada con fecha y nunca se sobrescribe
                 — es el histórico (incluidas las zonas homogéneas de Hacienda que el sitio oficial
@@ -310,7 +396,7 @@
               </div></div>
           </div>
           <div class="col-md-4">
-            <div class="card h-100"><div class="card-header"><h3 class="card-title">3 · El mostrador</h3></div>
+            <div class="card h-100"><div class="card-header"><h3 class="card-title">4 · El mostrador</h3></div>
               <div class="card-body text-secondary small">
                 Lo que las apps realmente leen: R2 + D1, conectados por binding en el
                 <code>wrangler.toml</code> de cada una. Sin llamada en vivo al servidor prestado, sin
