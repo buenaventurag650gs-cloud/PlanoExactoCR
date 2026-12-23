@@ -14,7 +14,13 @@ Para cada capa:
 """
 import json
 import time
-import urllib.request
+
+import requests
+
+# Mismo user-agent que ya usa scripts/actualizar.py contra el catastro del SNIT todos los
+# días: sin él, geos.snitcr.go.cr corta la conexión sin responder (confirmado: la primera
+# corrida de este script, con urllib y sin user-agent, falló así en las 6 capas).
+UA = {"user-agent": "PlanoExactoCR/1.0 (medicion puntual de capas)"}
 
 BASE = "https://geos.snitcr.go.cr/be/IGN_5/wfs"
 
@@ -29,8 +35,9 @@ CAPAS = {
 
 
 def pedir(url, timeout=120):
-    with urllib.request.urlopen(url, timeout=timeout) as r:
-        return r.read()
+    r = requests.get(url, headers=UA, timeout=timeout)
+    r.raise_for_status()
+    return r.content
 
 
 def contar(typename):
