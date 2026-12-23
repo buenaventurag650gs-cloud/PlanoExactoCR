@@ -499,7 +499,8 @@ async function cargar() {
   // Gráfico de barras en SVG, sin librerías: una barra por periodo, con línea base en
   // cero (hay indicadores como fuga_constructiva que pueden ser negativos), la barra
   // del periodo activo resaltada en el color de acento de la familia, y una barra gris
-  // chata para los periodos sin dato (nunca se dibujan como si fueran cero).
+  // chata para los periodos sin dato (nunca se dibujan como si fueran cero). Cada
+  // columna es clicable: ver irAPeriodo más abajo.
   function graficoHistorial(serie, indicador) {
     if (serie.length < 2) return "";
     const unidad = ETIQUETAS[indicador]?.unidad ?? "";
@@ -512,41 +513,66 @@ async function cargar() {
     const y0 = esc(0);
     const paso = W / serie.length;
     const anchoBarra = Math.max(paso * 0.55, 3);
-    const barras = serie.map((d, i) => {
-      const x = i * paso + (paso - anchoBarra) / 2;
-      const activa = d.periodo === periodoActivo;
-      if (typeof d.valor !== "number") {
-        // sin dato: barra chata gris apoyada en la base, no un valor inventado
-        const altoVacio = 4;
-        return `<rect x="${x.toFixed(1)}" y="${(y0 - altoVacio).toFixed(1)}" width="${anchoBarra.toFixed(1)}" height="${altoVacio}" rx="2"`
-          + ` fill="var(--sin-datos)" opacity="${activa ? 1 : 0.7}"><title>${d.periodo}: sin dato</title></rect>`;
-      }
-      const yVal = esc(d.valor);
-      const y = Math.min(yVal, y0);
-      const alto = Math.max(Math.abs(yVal - y0), 1.5);
-      const color = activa ? "var(--accent)" : "var(--line)";
-      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${anchoBarra.toFixed(1)}" height="${alto.toFixed(1)}" rx="2" fill="${color}">`
-        + `<title>${d.periodo}: ${d.valor.toLocaleString("es-CR")} ${unidad}</title></rect>`;
-    }).join("");
     // Con series largas (p. ej. 2019-2050, 32 periodos) una etiqueta por barra se
     // encima con la vecina; se muestra solo 1 de cada `salto`, más el periodo activo
     // aunque no le toque turno, para que siempre se vea cuál año está seleccionado.
     const salto = Math.max(1, Math.ceil(serie.length / 10));
-    const etiquetas = serie.map((d, i) => {
+    // Cada periodo es una <g> con su barra, su etiqueta y, encima de ambas, un rect
+    // invisible que cubre toda la columna (no solo la barra angosta): es lo que de
+    // verdad recibe el clic, para poder saltar a ese año desde el historial sin tener
+    // que acertarle a una franja de pocos píxeles.
+    const columnas = serie.map((d, i) => {
+      const xCol = i * paso;
+      const x = xCol + (paso - anchoBarra) / 2;
       const activa = d.periodo === periodoActivo;
-      if (i % salto !== 0 && !activa) return "";
-      const x = i * paso + paso / 2;
+      let barra;
+      if (typeof d.valor !== "number") {
+        // sin dato: barra chata gris apoyada en la base, no un valor inventado
+        const altoVacio = 4;
+        barra = `<rect x="${x.toFixed(1)}" y="${(y0 - altoVacio).toFixed(1)}" width="${anchoBarra.toFixed(1)}" height="${altoVacio}" rx="2"`
+          + ` fill="var(--sin-datos)" opacity="${activa ? 1 : 0.7}"/>`;
+      } else {
+        const yVal = esc(d.valor);
+        const y = Math.min(yVal, y0);
+        const alto = Math.max(Math.abs(yVal - y0), 1.5);
+        const color = activa ? "var(--accent)" : "var(--line)";
+        barra = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${anchoBarra.toFixed(1)}" height="${alto.toFixed(1)}" rx="2" fill="${color}"/>`;
+      }
+      const mostrarEtiqueta = i % salto === 0 || activa;
       // Etiqueta corta: solo el primer "token" (el año), para que periodos largos como
       // "2026 (parcial, ene-oct)" no se encimen con el vecino. El periodo completo va
-      // en el <title> de la barra y arriba, en el valor grande de la ficha.
+      // en el título de la columna (abajo) y arriba, en el valor grande de la ficha.
       const corta = String(d.periodo).split(" ")[0];
-      return `<text x="${x.toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="9"`
-        + ` fill="${activa ? "var(--ink)" : "var(--muted)"}" font-weight="${activa ? 700 : 400}">${corta}</text>`;
+      const etiqueta = mostrarEtiqueta
+        ? `<text x="${(xCol + paso / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="9"`
+          + ` fill="${activa ? "var(--ink)" : "var(--muted)"}" font-weight="${activa ? 700 : 400}">${corta}</text>`
+        : "";
+      const titulo = typeof d.valor === "number"
+        ? `${d.periodo}: ${d.valor.toLocaleString("es-CR")} ${unidad}`
+        : `${d.periodo}: sin dato`;
+      const hit = `<rect class="fhist-hit" data-periodo="${d.periodo}" x="${xCol.toFixed(1)}" y="0"`
+        + ` width="${paso.toFixed(1)}" height="${H}" fill="transparent"><title>Ver ${titulo}</title></rect>`;
+      return `<g class="fhist-col${activa ? " activa" : ""}">${barra}${etiqueta}${hit}</g>`;
     }).join("");
     const linea0 = min < 0 && max > 0
       ? `<line x1="0" y1="${y0.toFixed(1)}" x2="${W}" y2="${y0.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`
       : "";
-    return `<svg class="fhist-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${linea0}${barras}${etiquetas}</svg>`;
+    return `<svg class="fhist-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${linea0}${columnas}</svg>`;
+  }
+
+  // Clic en una columna del historial (ficha o comparador): salta el mapa — y el resto
+  // de fichas abiertas — a ese periodo, en vez de obligar a ir hasta el selector de
+  // arriba. "periodoActivo" es una sola variable global, así que un clic en cualquiera
+  // de los historiales (ficha, columna A o B del comparador) mueve a todos por igual.
+  function irAPeriodo(periodo) {
+    const ps = actual.periodos[indicadorActivo] ?? [];
+    if (!ps.includes(periodo) || periodo === periodoActivo) return;
+    detenerReproduccion(); // el usuario tomó el control manualmente
+    periodoActivo = periodo;
+    document.getElementById("periodo").value = periodoActivo;
+    dibujar();
+    if (codigoAbierto != null) pintarFicha();
+    if (compararAbierto) pintarComparar();
   }
 
   // Contenido compartido (valor del periodo activo + historial) entre la ficha de una
@@ -591,7 +617,9 @@ async function cargar() {
   }
 
   panel.addEventListener("click", (e) => {
-    if (e.target.closest("#fx")) cerrarFicha();
+    if (e.target.closest("#fx")) { cerrarFicha(); return; }
+    const hit = e.target.closest(".fhist-hit");
+    if (hit) irAPeriodo(hit.dataset.periodo);
   });
 
   // ---------- comparar dos zonas ----------
@@ -644,7 +672,9 @@ async function cargar() {
     if (compararAbierto) cerrarComparar(); else abrirComparar();
   });
   panelComparar.addEventListener("click", (e) => {
-    if (e.target.closest("#cx")) cerrarComparar();
+    if (e.target.closest("#cx")) { cerrarComparar(); return; }
+    const hit = e.target.closest(".fhist-hit");
+    if (hit) irAPeriodo(hit.dataset.periodo);
   });
   selA.addEventListener("change", () => { zonaA = selA.value || null; pintarComparar(); });
   selB.addEventListener("change", () => { zonaB = selB.value || null; pintarComparar(); });
