@@ -322,6 +322,7 @@ const CFG = {
   marca: "ATLAS",
   etiqueta: "ATLAS",
   acento: "ocre",
+  icono: "correo-icono-atlas.png",
   sub: "Atlas municipal de PlanoExacto.",
 };
 

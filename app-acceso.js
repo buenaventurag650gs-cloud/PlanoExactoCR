@@ -105,6 +105,22 @@ export async function usuarioActual(env, app, cookieName, request) {
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+// Mismo valor --a-l de cada acento en assets/familia.css. Si familia.css cambia de
+// tono algún día, hay que actualizar también esta copia (los correos no pueden leer
+// el CSS de la web).
+const ACENTOS = {
+  guayaba: "#C06376", ocre: "#BA7031", oliva: "#8E881F", musgo: "#71913A",
+  helecho: "#4D9858", mineral: "#159B75", pacifico: "#08988F", laguna: "#0F95A4",
+  caribe: "#0691BB", cielo: "#4189C9", anil: "#6580CD", jacaranda: "#8177C9",
+  guaria: "#996FBC", orquidea: "#AB68A9", pitahaya: "#B96491",
+};
+// cfg → { color, icono } para encabezar los correos con la identidad de la app.
+// icono es el nombre del PNG en https://planoexactocr.com/assets/img/ (correo-icono-*.png).
+export function marcaDe(cfg) {
+  if (!cfg) return null;
+  return { color: ACENTOS[cfg.acento] || "#1d6f4f", icono: cfg.icono || null, etiqueta: cfg.etiqueta || cfg.marca || "" };
+}
+
 async function enviarCorreo(env, para, asunto, texto, html) {
   if (!env.RESEND_API_KEY) return false;
   const de = env.CORREO_DE || "PlanoExactoCR <hola@planoexactocr.com>";
@@ -116,32 +132,39 @@ async function enviarCorreo(env, para, asunto, texto, html) {
   return !!(r && r.ok);
 }
 
-function correoHTML(titulo, parrafos, textoBoton, enlace) {
+function correoHTML(titulo, parrafos, textoBoton, enlace, marca) {
+  const color = (marca && marca.color) || "#1d6f4f";
   const ps = parrafos.filter(Boolean).map((p) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#333">${esc(p)}</p>`).join("");
   const boton = enlace
-    ? `<p style="margin:24px 0"><a href="${esc(enlace)}" style="display:inline-block;padding:12px 22px;background:#1d6f4f;color:#fff;border-radius:8px;text-decoration:none;font-size:15px">${esc(textoBoton)}</a></p>
+    ? `<p style="margin:24px 0"><a href="${esc(enlace)}" style="display:inline-block;padding:12px 22px;background:${color};color:#fff;border-radius:8px;text-decoration:none;font-size:15px">${esc(textoBoton)}</a></p>
        <p style="margin:0;font-size:13px;line-height:1.6;color:#777">Si el botón no funciona, copiá y pegá esta dirección en tu navegador:<br>${esc(enlace)}</p>`
     : "";
-  return `<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px;margin:0 auto;padding:28px 24px">
-    <h1 style="margin:0 0 18px;font-size:19px;font-weight:600;color:#111">${esc(titulo)}</h1>${ps}${boton}
+  const encabezado = marca && marca.icono
+    ? `<table role="presentation" style="margin:0 0 20px"><tr>
+         <td style="vertical-align:middle;padding-right:12px"><img src="https://planoexactocr.com/assets/img/${esc(marca.icono)}" width="40" height="40" alt="" style="display:block;border-radius:10px"></td>
+         <td style="vertical-align:middle;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:${color};font-weight:700">${esc(marca.etiqueta || "")}</td>
+       </tr></table>`
+    : "";
+  return `<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px;margin:0 auto;padding:28px 24px;border-top:4px solid ${color}">
+    ${encabezado}<h1 style="margin:0 0 18px;font-size:19px;font-weight:600;color:#111">${esc(titulo)}</h1>${ps}${boton}
     <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid #e5e5e5;font-size:12px;color:#999">PlanoExactoCR</p></div>`;
 }
 
 // Aviso al admin cuando alguien nuevo pide entrar. No bloquea el flujo si falla.
-async function avisarAdmin(env, etiqueta, correo, nombre) {
+async function avisarAdmin(env, etiqueta, correo, nombre, marca) {
   if (!env.AVISOS_A) return;
   const panel = "https://" + (env.DOMINIO || "planoexactocr.com") + "/admin";
   await enviarCorreo(env, env.AVISOS_A, `[${etiqueta}] ${correo} pidió entrar`,
     `${nombre ? nombre + " (" + correo + ")" : correo} pidió entrar a ${etiqueta}.\n\nQuedó pendiente de activación. Actívalo en: ${panel}`,
     correoHTML("Alguien pidió entrar a " + etiqueta,
       [(nombre ? nombre + " — " : "") + correo, "La cuenta quedó pendiente hasta que la actives."],
-      "Abrir el panel", panel)).catch(() => {});
+      "Abrir el panel", panel, marca)).catch(() => {});
 }
 
 // ---------- pedir el enlace ----------
 
 // Siempre responde lo mismo exista o no la cuenta, para no revelar quién está registrado.
-export async function pedirEnlace(env, app, { correo, nombre }, base, etiqueta) {
+export async function pedirEnlace(env, app, { correo, nombre }, base, etiqueta, marca) {
   correo = String(correo || "").trim().toLowerCase().slice(0, 120);
   nombre = String(nombre || "").trim().slice(0, 80);
   if (NOMBRE_BASURA.test(nombre)) nombre = "";
@@ -183,10 +206,10 @@ export async function pedirEnlace(env, app, { correo, nombre }, base, etiqueta) 
     correoHTML("Tu enlace para entrar",
       ["Hacé clic en el botón para entrar a " + etiqueta + ". El enlace vale 20 minutos y sirve una sola vez.",
        "Si es tu primera vez, con este paso queda registrada tu solicitud."],
-      "Entrar a " + etiqueta, enlace));
+      "Entrar a " + etiqueta, enlace, marca));
   if (!ok) return { error: "No pudimos enviar el correo. Intentá de nuevo en un momento." };
 
-  if (nueva) await avisarAdmin(env, etiqueta, correo, nombre).catch(() => {});
+  if (nueva) await avisarAdmin(env, etiqueta, correo, nombre, marca).catch(() => {});
   return { ok: true };
 }
 
@@ -270,7 +293,7 @@ export async function manejarAcceso(request, env, cfg) {
 
   if (p === "/api/cuenta/enlace" && request.method === "POST") {
     const b = await leerForm(request);
-    const r = await pedirEnlace(env, cfg.app, b, u.origin, cfg.etiqueta);
+    const r = await pedirEnlace(env, cfg.app, b, u.origin, cfg.etiqueta, marcaDe(cfg));
     if (r.error) return htmlResp(paginaAcceso(cfg, { error: r.error }), 400);
     return htmlResp(paginaAcceso(cfg, { enviado: String(b.correo || "").trim().toLowerCase() }));
   }

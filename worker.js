@@ -223,11 +223,14 @@ async function enviarCorreoDbg(env, para, asunto, texto, html) {
     return { ok: false, error: `Resend respondió ${r.status}: ${t.slice(0, 200)}` };
   } catch (e) { return { ok: false, error: "Error de red: " + String((e && e.message) || e) }; }
 }
-const correoHTML = (titulo, parrafos, boton, enlace) => `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#073B32">
-<p style="font-size:18px;font-weight:bold;margin:0 0 4px">PlanoExactoCR</p><p style="color:#4C5953;margin:0 0 20px;font-size:13px">Remates judiciales de Costa Rica en un mapa</p>
+const correoHTML = (titulo, parrafos, boton, enlace, env) => { const dom = (env && env.DOMINIO) || "planoexactocr.com"; return `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#073B32;border-top:4px solid #159B75">
+<table role="presentation" style="margin:0 0 16px"><tr>
+<td style="vertical-align:middle;padding-right:10px"><img src="https://${dom}/assets/img/correo-icono-remates.png" width="36" height="36" alt="" style="display:block;border-radius:9px"></td>
+<td style="vertical-align:middle"><p style="font-size:18px;font-weight:bold;margin:0">PlanoExactoCR</p><p style="color:#4C5953;margin:0;font-size:13px">Remates judiciales de Costa Rica en un mapa</p></td>
+</tr></table>
 <h1 style="font-size:20px;margin:0 0 12px">${titulo}</h1>${parrafos.map((t) => `<p style="font-size:15px;line-height:1.5;margin:0 0 12px">${t}</p>`).join("")}
 ${boton ? `<p style="margin:20px 0"><a href="${enlace}" style="background:#159B75;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:bold;display:inline-block">${boton}</a></p><p style="font-size:12px;color:#4C5953">Si el botón no funciona, copia este enlace: ${enlace}</p>` : ""}
-<p style="font-size:12px;color:#4C5953;margin-top:24px">Si no solicitaste este correo, ignóralo.</p></div>`;
+<p style="font-size:12px;color:#4C5953;margin-top:24px">Si no solicitaste este correo, ignóralo.</p></div>`; };
 
 // ---------- Campañas de correo a usuarios existentes ----------
 // Mensajes para disparar a mano desde /admin a quienes ya tienen cuenta y todavía
@@ -729,7 +732,7 @@ async function cuentaPorCorreo(env, request, correo, extra) {
     "Llegó por: " + (fuente || "directo"), "País: " + (us.pais || "—"), "Cupón: " + cp, referidoPor ? "Referido por: " + referidoPor : "", "", "Panel: https://" + (env.DOMINIO || "planoexactocr.com") + "/admin"].filter(Boolean));
   const domRemates = env.DOMINIO_REMATES || "remates.planoexactocr.com";
   await enviarCorreo(env, correo, "Bienvenido a PlanoExactoCR: tu cupón " + cp, `Tu cuenta en PlanoExactoCR está lista.\n\nTu cupón especial: ${cp} — ${pct} % de descuento en la primera mensualidad de cualquier plan. Escribí el código al pagar para que se aplique.\n\nEntra al mapa: https://${domRemates}/`,
-    correoHTML("Tu cuenta está lista", ["Ya puedes ver la información base de cada remate, guardar listas y generar un expediente PDF completo por semana.", `Tu cupón especial es <b style="font-size:18px;letter-spacing:1px">${cp}</b>: ${pct}&nbsp;% de descuento en la primera mensualidad de cualquier plan. Escribí el código al pagar para aplicarlo.`], "Ir al mapa", `https://${domRemates}/`));
+    correoHTML("Tu cuenta está lista", ["Ya puedes ver la información base de cada remate, guardar listas y generar un expediente PDF completo por semana.", `Tu cupón especial es <b style="font-size:18px;letter-spacing:1px">${cp}</b>: ${pct}&nbsp;% de descuento en la primera mensualidad de cualquier plan. Escribí el código al pagar para aplicarlo.`], "Ir al mapa", `https://${domRemates}/`, env));
   return { us, nuevo: true };
 }
 // "/" ya no es el mapa (esRemates aparte): en planoexactocr.com es el landing de toda la
@@ -855,7 +858,7 @@ async function cuenta(request, env, u, pw) {
     await env.DB.prepare("INSERT INTO enlaces (t, correo, vence, datos) VALUES (?, ?, ?, ?)").bind(t, correo, Date.now() + 20 * 60 * 1000, JSON.stringify(datos)).run();
     const enlace = base + "/auth/correo?t=" + t;
     const ok = await enviarCorreo(env, correo, "Tu enlace para entrar a REMATES", `Para entrar a REMATES abre este enlace (vale 20 minutos):\n${enlace}\n\nSi no lo pediste, ignora este correo.`,
-      correoHTML("Tu enlace para entrar", ["Haz clic en el botón para entrar a REMATES. El enlace vale 20 minutos y sirve una sola vez.", "Si es tu primera vez, con este paso queda creada tu cuenta gratis."], "Entrar a REMATES", enlace));
+      correoHTML("Tu enlace para entrar", ["Haz clic en el botón para entrar a REMATES. El enlace vale 20 minutos y sirve una sola vez.", "Si es tu primera vez, con este paso queda creada tu cuenta gratis."], "Entrar a REMATES", enlace, env));
     if (!ok) return json({ error: "No pudimos enviar el correo. Intenta de nuevo en un momento." }, 502, 0);
     return json({ ok: true }, 200, 0);
   }

@@ -12,6 +12,7 @@ const CFG = {
   marca: "OBSERVA",
   etiqueta: "OBSERVA",
   acento: "jacaranda",
+  icono: "correo-icono-observa.png",
   sub: "Observatorio de actividad y costo de construcción por cantón.",
 };
 

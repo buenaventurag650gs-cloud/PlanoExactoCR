@@ -12,6 +12,7 @@ const CFG = {
   marca: "PULSO",
   etiqueta: "PULSO VIAL",
   acento: "guayaba",
+  icono: "correo-icono-pulso.png",
   sub: "Conteo vehicular y tránsito promedio diario a partir de video de dron.",
 };
 
