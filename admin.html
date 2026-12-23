@@ -66,6 +66,19 @@
            bloque ocho veces, y cada una lleva a la pestaña de esa app. -->
       <div class="pestaña-panel" data-panel="resumen">
         <div class="row row-deck row-cards" id="resumen"></div>
+        <div class="card mt-3">
+          <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-mail-fast me-2"></i>Resumen semanal por correo</h3>
+            <div class="card-actions">
+              <button class="btn btn-sm" id="btnVerResumen"><i class="ti ti-eye me-1"></i>Ver cómo quedaría</button>
+              <button class="btn btn-sm btn-primary ms-2" id="btnEnviarResumen"><i class="ti ti-send me-1"></i>Enviármelo ahora</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="text-secondary small mb-2">Sale solo los lunes a las 7:00 a. m. con cuentas por activar, pagos de la semana, alertas de ESCUCHA y apps que no respondieron.</p>
+            <pre id="resumenTexto" class="mb-0" style="display:none;white-space:pre-wrap;font-size:13px"></pre>
+          </div>
+        </div>
         <p class="text-secondary small mt-3 mb-0">
           Cada tarjeta lleva a la pestaña de su app. El número es lo que haya que mirar ahí:
           cuentas, suscriptores o nada, si esa app es de entrada abierta. El punto de color
@@ -883,6 +896,27 @@
   APPS_SATELITE.forEach(cargarApp);
   cargarMesoamerica();
   cargarAlertasEscucha();
+
+  // Resumen semanal: verlo sin mandarlo, o mandarlo ya. Es el mismo texto que arma el cron.
+  const txtResumen = $('resumenTexto');
+  const pedirResumen = async (enviar) => {
+    const btn = enviar ? $('btnEnviarResumen') : $('btnVerResumen');
+    const antes = btn.innerHTML;
+    btn.disabled = true; btn.textContent = enviar ? 'Enviando…' : 'Armando…';
+    try {
+      const r = await fetch('/api/admin/resumen-semanal', { method: enviar ? 'POST' : 'GET' });
+      const d = await r.json();
+      txtResumen.style.display = 'block';
+      txtResumen.textContent = d.error ? 'No se pudo: ' + d.error
+        : (enviar ? 'Enviado a tu correo.\n\n' : '') + (d.texto || '');
+    } catch (e) {
+      txtResumen.style.display = 'block';
+      txtResumen.textContent = 'No se pudo: ' + e.message;
+    }
+    btn.disabled = false; btn.innerHTML = antes;
+  };
+  $('btnVerResumen').onclick = () => pedirResumen(false);
+  $('btnEnviarResumen').onclick = () => pedirResumen(true);
   revisarTodo();
 })();
 </script>

@@ -1139,6 +1139,16 @@ async function admin(request, env, u) {
     }
   }
 
+  // ---------- /api/admin/resumen-semanal : el correo de los lunes, a pedido ----------
+  // GET devuelve el texto sin mandar nada (para verlo antes); POST lo envía de verdad.
+  // Es el mismo código que corre el cron, así que lo que ves acá es lo que va a llegar.
+  if (ruta === "resumen-semanal") {
+    if (request.method === "POST") return json(await enviarResumenSemanal(env), 200, 0);
+    if (!env.DB) return json({ error: "Falta la base de datos (D1)." }, 503, 0);
+    const d = await datosResumen(env);
+    return json({ texto: textoResumen(d) }, 200, 0);
+  }
+
   // ---------- /api/admin/apps/<app>/... : usuarios de las apps satélite (aprobación manual) ----------
   // Va antes del "if (request.method !== 'POST')" de abajo: esa regla es para las rutas
   // de más adelante (usuario, pago, enlace), que nunca necesitan GET, pero esta sí.
@@ -2360,6 +2370,146 @@ const SOLO_ADMIN = new Set(["/assets/ubicar.js", "/admin", "/admin.html", "/cata
 const INDEXABLES = new Set(["/", "/mapa", "/privacidad", "/robots.txt", "/sitemap.xml"]);
 const esIndexable = (p) => INDEXABLES.has(p) || p === "/remates" || p.startsWith("/remates/") || p.startsWith("/remate/");
 
+// ---------- Resumen semanal de la plataforma ----------
+// Un correo los lunes con lo que hay que atender, para no tener que entrar al panel a
+// revisar. Junta cuatro cosas: cuentas esperando activación, pagos de la semana, alertas
+// que mandó ESCUCHA y apps que no respondieron.
+//
+// La misma función la usa el cron y la prueba manual (/api/admin/resumen-semanal), para que
+// lo que ves al probar sea exactamente lo que va a llegar el lunes.
+
+const FAMILIA_SITIOS = [
+  { nombre: "REMATES", url: "https://remates.planoexactocr.com/" },
+  { nombre: "ATLAS", url: "https://atlas.planoexactocr.com/" },
+  { nombre: "OBSERVA", url: "https://observa.planoexactocr.com/" },
+  { nombre: "PULSO VIAL", url: "https://pulso.planoexactocr.com/" },
+  { nombre: "ESCUCHA", url: "https://escucha.planoexactocr.com/" },
+  { nombre: "CALIBRADOR PR", url: "https://calibra.planoexactocr.com/" },
+  { nombre: "CELESTE", url: "https://celesteapp.buenaventurag650gs.workers.dev/" },
+  { nombre: "MESOAMÉRICA", url: "https://mesoameri-ca.buenaventurag650gs.workers.dev/" },
+];
+
+// Formateo propio en vez de toLocaleString: los Workers no siempre traen los datos de idioma
+// completos, y según dónde corra el mismo número salía "40.000" o "40 000".
+const colones = (n) => "₡" + Math.round(Number(n || 0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const plural = (n, singular, plural_) => `${n} ${n === 1 ? singular : plural_}`;
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "setiembre", "octubre", "noviembre", "diciembre"];
+
+// Las apps piden cuenta, así que un 302 al login o un 401 significan "viva": lo que importa
+// es que el servidor conteste. Solo cuentan como caída un error del servidor o no contestar.
+async function sitioResponde(sitio) {
+  try {
+    const r = await conLimite(fetch(sitio.url, { redirect: "manual" }), 8000, "tardó demasiado");
+    return r.status >= 500 ? { ...sitio, falla: "respondió " + r.status } : { ...sitio, ok: true };
+  } catch (e) {
+    return { ...sitio, falla: String(e.message || e).slice(0, 60) };
+  }
+}
+
+async function datosResumen(env) {
+  const desde = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+  const uno = async (sql, ...args) => {
+    try { return (await env.DB.prepare(sql).bind(...args).first()) || {}; } catch { return {}; }
+  };
+
+  // 1) Cuentas por activar, app por app.
+  const porActivar = [];
+  for (const app of APPS_SATELITE) {
+    if (app === "mesoamerica") continue;              // no usa el candado de cuentas
+    const t = tablaApp(app);
+    const p = await uno(`SELECT COUNT(*) AS n FROM ${t} WHERE activo = 0`);
+    const nuevas = await uno(`SELECT COUNT(*) AS n FROM ${t} WHERE creado > ?`, desde);
+    if (p.n || nuevas.n) porActivar.push({ app, pendientes: p.n || 0, nuevas: nuevas.n || 0 });
+  }
+  const remNuevos = await uno("SELECT COUNT(*) AS n FROM usuarios WHERE creado > ?", desde);
+  const remPro = await uno("SELECT COUNT(*) AS n FROM usuarios WHERE solicita_pro IS NOT NULL AND solicita_pro <> ''");
+
+  // 2) Pagos de la semana.
+  let pagos = [];
+  try {
+    const r = await env.DB.prepare("SELECT estado, COUNT(*) AS n, SUM(monto) AS total FROM pagos WHERE creado > ? GROUP BY estado").bind(desde).all();
+    pagos = (r && r.results) || [];
+  } catch { pagos = []; }
+
+  // 3) Alertas de ESCUCHA. El contador que guarda ESCUCHA es acumulado desde siempre, así
+  //    que para saber cuántas salieron ESTA semana guardamos el valor anterior en config y
+  //    restamos. La primera vez no hay con qué comparar y solo se reporta el total.
+  let alertas = null;
+  if (env.ALERTAS_CLAVE) {
+    try {
+      const r = await conLimite(fetch(`https://${env.DOMINIO_ESCUCHA || "escucha.planoexactocr.com"}/alertas/resumen`,
+        { headers: { authorization: `Bearer ${env.ALERTAS_CLAVE}` } }), 8000, "ESCUCHA tardó demasiado");
+      if (r.ok) {
+        const d = await r.json();
+        const prev = await uno("SELECT v FROM config WHERE k = 'resumen_correos_escucha'");
+        const antes = prev.v != null ? Number(prev.v) : null;
+        alertas = { ...d, enviadosSemana: antes == null ? null : Math.max(0, (d.correosEnviados || 0) - antes) };
+        await env.DB.prepare("INSERT INTO config (k, v) VALUES ('resumen_correos_escucha', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v")
+          .bind(String(d.correosEnviados || 0)).run().catch(() => {});
+      }
+    } catch { /* si ESCUCHA no contesta, el resumen sale sin esa parte */ }
+  }
+
+  // 4) Apps que no respondieron.
+  const sitios = await Promise.all(FAMILIA_SITIOS.map(sitioResponde));
+
+  return { desde, porActivar, remNuevos: remNuevos.n || 0, remPro: remPro.n || 0, pagos, alertas, sitios };
+}
+
+function textoResumen(d) {
+  const L = [];
+  const dia = (iso) => { const f = new Date(iso); return `${f.getUTCDate()} de ${MESES[f.getUTCMonth()]}`; };
+  L.push(`Resumen de la plataforma, del ${dia(d.desde)} a hoy.`, "");
+
+  L.push("CUENTAS POR ACTIVAR");
+  const totalPend = d.porActivar.reduce((s, x) => s + x.pendientes, 0);
+  if (!totalPend) L.push("  Nada pendiente de activar.");
+  for (const x of d.porActivar) {
+    if (x.pendientes) L.push(`  ${x.app.toUpperCase()}: ${x.pendientes} esperando${x.nuevas ? ` (${plural(x.nuevas, "nueva", "nuevas")} esta semana)` : ""}`);
+  }
+  if (d.remNuevos) L.push(`  REMATES: ${plural(d.remNuevos, "cuenta nueva", "cuentas nuevas")} esta semana`);
+  if (d.remPro) L.push(`  REMATES: ${plural(d.remPro, "solicitud", "solicitudes")} de plan PRO sin atender`);
+  L.push("");
+
+  L.push("PAGOS DE LA SEMANA");
+  if (!d.pagos.length) L.push("  Ninguno.");
+  for (const p of d.pagos) L.push(`  ${p.estado}: ${p.n} · ${colones(p.total)}`);
+  L.push("");
+
+  L.push("ALERTAS DE ESCUCHA");
+  if (!d.alertas) L.push("  No se pudo consultar (revisá el secreto ALERTAS_CLAVE).");
+  else {
+    L.push(`  ${plural(d.alertas.activas || 0, "alerta activa", "alertas activas")}`);
+    L.push(d.alertas.enviadosSemana == null
+      ? `  ${d.alertas.correosEnviados || 0} correos enviados en total (la próxima semana ya se puede comparar)`
+      : `  ${d.alertas.enviadosSemana} correos enviados esta semana · ${d.alertas.correosEnviados || 0} en total`);
+  }
+  L.push("");
+
+  L.push("APPS QUE NO RESPONDIERON");
+  const caidas = d.sitios.filter((s) => !s.ok);
+  if (!caidas.length) L.push("  Ninguna: las ocho respondieron bien.");
+  for (const s of caidas) L.push(`  ${s.nombre}: ${s.falla}`);
+  L.push("", "Panel: https://planoexactocr.com/admin");
+  return L.join("\n");
+}
+
+async function enviarResumenSemanal(env) {
+  if (!env.DB) return { ok: false, error: "Falta la base de datos (D1)." };
+  const d = await datosResumen(env);
+  const texto = textoResumen(d);
+  const caidas = d.sitios.filter((s) => !s.ok).length;
+  const pend = d.porActivar.reduce((s, x) => s + x.pendientes, 0);
+  // El asunto lleva lo que hay que atender, para verlo sin abrir el correo.
+  const asunto = "PlanoExactoCR · " + [pend ? `${pend} por activar` : "", caidas ? `${caidas} app${caidas > 1 ? "s" : ""} caída${caidas > 1 ? "s" : ""}` : ""]
+    .filter(Boolean).join(" · ") || "PlanoExactoCR · todo en orden";
+  if (!env.AVISOS_A) return { ok: false, error: "Falta configurar AVISOS_A.", texto };
+  // Resend primero (es el que ya manda los correos de usuarios); si falla, Email Routing.
+  const r = await enviarCorreoDbg(env, env.AVISOS_A, asunto, texto);
+  if (!r.ok) await avisar(env, asunto, texto.split("\n"));
+  return { ok: true, via: r.ok ? "resend" : "email-routing", asunto, texto };
+}
+
 // Red de seguridad: cualquier excepción no prevista en el manejo de la petición responde rápido
 // con un error claro, en vez de dejar al navegador esperando. Antes, una falla sin capturar en
 // cualquier punto de la ruta (por ejemplo una migración de la base de datos) podía dejar colgada
@@ -2371,7 +2521,12 @@ export default {
     } catch (e) {
       return json({ error: "Error del servidor. Intenta de nuevo en un momento." }, 500, 0);
     }
-  }
+  },
+  // Lo dispara el cron de wrangler.toml (lunes 7:00 a.m. de Costa Rica). waitUntil deja que
+  // el envío termine aunque el disparo ya haya devuelto.
+  async scheduled(evento, env, ctx) {
+    ctx.waitUntil(enviarResumenSemanal(env).catch(() => {}));
+  },
 };
 async function manejarPeticion(request, env) {
     const pw = env.SITE_PASSWORD;

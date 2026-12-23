@@ -27,6 +27,12 @@ AVISOS_A = "planoexactocr@gmail.com"
 SINPE_NUMERO = ""
 SINPE_NOMBRE = ""
 
+# Resumen semanal por correo: lunes a las 7:00 a.m. de Costa Rica (13:00 UTC).
+# Manda cuentas por activar, pagos de la semana, alertas de ESCUCHA y apps que no
+# respondieron. Para probarlo sin esperar al lunes: botón en el panel de administración.
+[triggers]
+crons = ["0 13 * * 1"]
+
 # Identificador de cada publicación (se usa para renovar scripts y estilos en el navegador)
 [version_metadata]
 binding = "VER"
