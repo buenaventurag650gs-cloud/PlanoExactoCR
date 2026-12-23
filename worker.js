@@ -40,6 +40,45 @@ async function esAdmin(request, pw) {
   try { const d = new TextDecoder().decode(b64uDec(h.slice(6).trim())); return igual(d.slice(d.indexOf(":") + 1), pw); } catch (_) { return false; }
 }
 
+// ---------- Freno de intentos en el panel de administración ----------
+// Mismo mecanismo que ya tienen los usuarios (tabla intentos), pero contando por dirección
+// IP, porque acá no hay un correo que contar. Es por IP a propósito: un freno global
+// dejaría que cualquiera, fallando adrede, te deje por fuera de tu propio panel.
+// Si la base no responde, el freno se abre en vez de cerrarse: quedarte sin panel por una
+// caída de D1 sería peor que el riesgo que esto cubre, y sin D1 el panel no sirve igual.
+const ADMIN_MAX_FALLOS = 5;              // por IP, dentro de la ventana
+const ADMIN_AVISA_EN = 3;                // al tercer fallo sale el correo
+const ADMIN_VENTANA = 15 * 60 * 1000;    // 15 minutos
+const ipDe = (request) => request.headers.get("CF-Connecting-IP") || "desconocida";
+const claveFallo = (request) => "admin:" + ipDe(request);
+
+async function fallosAdmin(env, request) {
+  if (!env.DB) return 0;
+  await env.DB.prepare("DELETE FROM intentos WHERE ts < ?").bind(Date.now() - ADMIN_VENTANA).run().catch(() => {});
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM intentos WHERE correo = ?").bind(claveFallo(request)).first().catch(() => null);
+  return (n && n.n) || 0;
+}
+
+async function anotarFalloAdmin(env, request, u) {
+  if (!env.DB) return;
+  await env.DB.prepare("INSERT INTO intentos (correo, ts) VALUES (?, ?)").bind(claveFallo(request), Date.now()).run().catch(() => {});
+  const n = await fallosAdmin(env, request);
+  // El aviso sale UNA sola vez, justo al tercer fallo. Si saliera en cada uno, un ataque
+  // te llenaría el buzón y el correo que importa se perdería entre los demás.
+  if (n === ADMIN_AVISA_EN && env.AVISOS_A) {
+    const cuando = new Date().toLocaleString("es-CR", { timeZone: "America/Costa_Rica" });
+    await enviarCorreo(env, env.AVISOS_A, "Intentos fallidos en el panel de PlanoExactoCR",
+      `Hubo ${n} intentos fallidos de entrar al panel de administración.\n\n`
+      + `Dirección IP: ${ipDe(request)}\nHora de Costa Rica: ${cuando}\nPanel: ${u.origin}/admin\n\n`
+      + `Si fuiste vos, ignorá este correo. Si no, conviene cambiar el secreto SITE_PASSWORD `
+      + `desde el panel de Cloudflare (Workers → planoexactocr → Settings → Variables and Secrets).`,
+    ).catch(() => {});
+  }
+}
+
+const limpiarFallosAdmin = (env, request) =>
+  env.DB ? env.DB.prepare("DELETE FROM intentos WHERE correo = ?").bind(claveFallo(request)).run().catch(() => {}) : null;
+
 // Si una promesa no se resuelve en `ms`, la rechaza igual: evita que una llamada atascada
 // (por ejemplo a D1) deje una petición esperando para siempre en vez de fallar rápido.
 const conLimite = (p, ms, msj) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msj)), ms))]);
@@ -1218,9 +1257,12 @@ const pagina = (titulo, cuerpo, status = 200) => new Response(`<!doctype html><h
 <title>PlanoExactoCR · ${titulo}</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg"><link rel="icon" href="/assets/img/favicon.png"><style>${ESTILO}</style></head><body>${cuerpo}</body></html>`,
   { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
 const LOGO = '<a href="/" style="justify-self:center"><picture><source srcset="/assets/img/logo-oscuro.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="/assets/img/logo.svg" alt="PlanoExactoCR · Ubica, comprende, decide" width="793" height="367"></picture></a>';
+// error: true muestra el aviso de contraseña incorrecta; un texto muestra ese texto (lo usa
+// el freno de intentos); nada no muestra aviso.
 function paginaAdmin(error, sig) {
+  const aviso = error === true ? "La contraseña no es correcta. Intenta de nuevo." : error || "";
   return pagina("Administración", `<form class="card" method="post" action="/__acceso">${LOGO}
-<h1>Administración</h1><p>Ingresa la contraseña del sitio.</p>${error ? '<div class="err" role="alert">La contraseña no es correcta. Intenta de nuevo.</div>' : ""}
+<h1>Administración</h1><p>Ingresa la contraseña del sitio.</p>${aviso ? `<div class="err" role="alert">${esc(aviso)}</div>` : ""}
 <input type="hidden" name="sig" value="${String(sig || "/admin").replace(/[^\w\/.?=&#-]/g, "")}">
 <label>Contraseña<input type="password" name="clave" autocomplete="current-password" required autofocus></label><button type="submit">Entrar</button>
 <p><a href="/mapa">Volver al mapa</a></p></form>`, 401);
@@ -2389,7 +2431,17 @@ async function manejarPeticion(request, env) {
     if (p.startsWith("/api/catastro/")) {
       const h = cors(request);
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
-      if (!(await esAdmin(request, pw))) return new Response(JSON.stringify({ error: "Contraseña incorrecta" }), { status: 401, headers: Object.assign({ "content-type": "application/json" }, h) });
+      // El mismo freno que /__acceso: acá la contraseña también entra por cabecera Basic,
+      // así que sin esto quedaba un portillo para probarla sin límite.
+      if (await fallosAdmin(env, request) >= ADMIN_MAX_FALLOS) {
+        return new Response(JSON.stringify({ error: "Demasiados intentos. Esperá 15 minutos." }), { status: 429, headers: Object.assign({ "content-type": "application/json" }, h) });
+      }
+      if (!(await esAdmin(request, pw))) {
+        // Solo cuenta como intento si de verdad mandaron credenciales: una visita sin
+        // cabecera no es un ataque, y contarla gastaría una escritura en cada pedido.
+        if (request.headers.get("authorization")) await anotarFalloAdmin(env, request, u);
+        return new Response(JSON.stringify({ error: "Contraseña incorrecta" }), { status: 401, headers: Object.assign({ "content-type": "application/json" }, h) });
+      }
       if (p === "/api/catastro/pendientes") {
         const r = await env.ASSETS.fetch(new Request(new URL("/data/pendientes.json", u), request));
         return new Response(r.body, { status: r.status, headers: Object.assign({ "content-type": "application/json", "cache-control": "no-store" }, h) });
@@ -2400,7 +2452,14 @@ async function manejarPeticion(request, env) {
     if (p === "/__acceso" && request.method === "POST") {
       const f = await request.formData().catch(() => null);
       const sig = f ? String(f.get("sig") || "/admin") : "/admin";
-      if (!f || !igual(String(f.get("clave") || ""), pw)) return paginaAdmin(true, sig);
+      if (await fallosAdmin(env, request) >= ADMIN_MAX_FALLOS) {
+        return paginaAdmin("Demasiados intentos fallidos. Esperá 15 minutos y volvé a probar.", sig);
+      }
+      if (!f || !igual(String(f.get("clave") || ""), pw)) {
+        await anotarFalloAdmin(env, request, u);
+        return paginaAdmin(true, sig);
+      }
+      await limpiarFallosAdmin(env, request);
       return new Response(null, { status: 303, headers: { "Location": sig.startsWith("/") && !sig.startsWith("//") ? sig : "/admin", "Set-Cookie": galleta(COOKIE_ADMIN, await firmaAdmin(pw), 86400) } });   // 1 día (antes 30); Cloudflare Access va delante
     }
     if (p === "/__salir") {
