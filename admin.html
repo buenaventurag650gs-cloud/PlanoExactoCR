@@ -294,6 +294,21 @@
           <div class="card-header"><h3 class="card-title"><i class="ti ti-bell-ringing me-2"></i>Alertas por correo</h3></div>
           <div class="card-body" id="escuchaAlertas"><span class="text-secondary">Cargando…</span></div>
         </div>
+
+        <!-- COBERTURA POR CANTÓN: lo mismo que se ve en Escucha → Acerca → "Cobertura y
+             vacíos", pero resumido y sin pedir cuenta. Lo expone público /api/cobertura/resumen
+             en el propio Worker de ESCUCHA (igual patrón que Matriz PR y Diagnóstico PR). -->
+        <h3 class="mb-2">Cobertura por cantón</h3>
+        <div class="card mb-3"><div class="card-body d-flex align-items-center gap-3 flex-wrap">
+          <div class="flex-fill">
+            <div class="fw-bold">Estado de la información por cantón</div>
+            <div class="text-secondary small" id="cobResumenTxt">Qué tan completa está cada cantón: fuente conectada, actas al día, OCR e IA.</div>
+          </div>
+          <a class="btn btn-outline-secondary btn-sm" href="https://escucha.planoexactocr.com/#acerca" target="_blank" rel="noopener"><i class="ti ti-external-link me-1"></i>Ver detalle en ESCUCHA</a>
+          <button class="btn btn-outline-secondary btn-sm" id="btnCobRevisar"><i class="ti ti-refresh me-1"></i>Actualizar</button>
+        </div></div>
+        <div id="cobCuerpo" class="mb-3"><div class="text-secondary">Cargando…</div></div>
+
         <div class="card">
           <div class="card-header"><h3 class="card-title">ESCUCHA — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendEscucha"></div></div>
           <div class="table-responsive"><table class="table table-vcenter card-table">
@@ -1240,6 +1255,43 @@
   }
   $('btnDiagPrRevisar').onclick = cargarDiagPr;
 
+  // ---------- COBERTURA POR CANTÓN (ESCUCHA): mismo dato que Escucha → Acerca, resumido ----------
+  const TONO_BADGE = { verde: 'green', ambar: 'yellow', neutro: 'secondary', rojo: 'red' };
+  async function cargarCobertura() {
+    $('cobCuerpo').innerHTML = '<div class="text-secondary">Cargando…</div>';
+    try {
+      const r = await fetch('https://escucha.planoexactocr.com/api/cobertura/resumen', { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'respuesta sin ok');
+      pintarCobertura(d);
+    } catch (e) {
+      $('cobCuerpo').innerHTML = '<div class="text-secondary">No se pudo cargar la cobertura (' + esc(e.message) + ').</div>';
+    }
+  }
+  function pintarCobertura(d) {
+    const pe = d.porEstado || {};
+    const cuando = d.generado ? new Date(d.generado).toLocaleString('es-CR', { timeZone: 'America/Costa_Rica', dateStyle: 'medium', timeStyle: 'short' }) : '—';
+    $('cobResumenTxt').innerHTML = `${d.totalCantones} cantones · <span class="text-green">${pe.verde || 0} al día</span> ·
+      <span class="text-yellow">${pe.ambar || 0} en proceso</span> · <span class="text-secondary">${pe.neutro || 0} sin fuente o sin IA</span> ·
+      <span class="text-red">${pe.rojo || 0} con falla</span> — actualizado ${esc(cuando)}`;
+    // Pendientes primero (todo lo que no esté "Al día"), agrupado por provincia, para que el
+    // admin vea de un vistazo dónde hace falta conectar fuente o revisar una falla.
+    const orden = { rojo: 0, ambar: 1, neutro: 2, verde: 3 };
+    const filas = (d.provincias || []).map(p => {
+      const cantones = p.cantones.slice().sort((a, b) => orden[a.tono] - orden[b.tono]);
+      const trs = cantones.map(c => `<tr>
+          <td>${esc(c.canton)}</td><td>${c.actas}</td><td>${c.hasta ? esc(c.hasta) : '—'}</td>
+          <td><span class="badge bg-${TONO_BADGE[c.tono] || 'secondary'}-lt" ${c.motivo ? 'title="' + esc(c.motivo) + '"' : ''}>${esc(c.estado)}</span></td>
+        </tr>`).join('');
+      return `<tr class="table-light"><td colspan="4" class="fw-bold small">${esc(p.provincia)}</td></tr>${trs}`;
+    }).join('');
+    $('cobCuerpo').innerHTML = `<div class="card"><div class="table-responsive"><table class="table table-vcenter card-table table-sm">
+      <thead><tr><th>Cantón</th><th>Actas</th><th>Hasta</th><th>Estado</th></tr></thead>
+      <tbody>${filas}</tbody></table></div></div>`;
+  }
+  $('btnCobRevisar').onclick = cargarCobertura;
+
   // MESOAMERICA (mesoameri.ca): solo lectura. Su base es de esa app; acá se mira, no se edita.
   async function cargarMesoamerica() {
     const tb = $('tbMesoamerica'), tot = $('nMesoamerica');
@@ -1324,6 +1376,7 @@
   revisarTodo();
   cargarMatriz();
   cargarDiagPr();
+  cargarCobertura();
 })();
 </script>
 </body></html>
