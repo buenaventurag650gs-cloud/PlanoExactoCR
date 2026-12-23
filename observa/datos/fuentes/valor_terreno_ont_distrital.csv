@@ -1,0 +1,493 @@
+codigo_distrito,distrito,periodo,valor_crc_m2,muestras
+10101,"Carmen, San José",2026-12,400000.0,21
+10102,"Merced, San José",2026-12,215000.0,31
+10103,"Hospital, San José",2026-12,320000.0,26
+10104,"Catedral, San José",2026-12,247500.0,26
+10105,"Zapote, San José",2026-12,150000.0,19
+10106,"San Francisco de Dos Ríos, San José",2026-12,130000.0,18
+10107,"Uruca, San José",2026-12,120000.0,35
+10108,"Mata Redonda, San José",2026-12,330000.0,55
+10109,"Pavas, San José",2026-12,195000.0,46
+10110,"Hatillo, San José",2026-12,99000.0,16
+10111,"San Sebastián, San José",2026-12,110000.0,29
+10201,"Escazú, Escazú",2026-12,180000.0,31
+10202,"San Antonio, Escazú",2026-12,117500.0,40
+10203,"San Rafael, Escazú",2026-12,200000.0,179
+10301,"Desamparados, Desamparados",2026-12,136000.0,30
+10302,"San Miguel, Desamparados",2026-12,90000.0,23
+10303,"San Juan de Dios, Desamparados",2026-12,85000.0,15
+10304,"San Rafael Arriba, Desamparados",2026-12,90000.0,15
+10305,"San Antonio, Desamparados",2026-12,130000.0,31
+10306,"Frailes, Desamparados",2026-12,41000.0,4
+10307,"Patarrá, Desamparados",2026-12,50000.0,13
+10308,"San Cristobal, Desamparados",2026-12,25000.0,8
+10309,"Rosario, Desamparados",2026-12,26500.0,8
+10310,"Damas, Desamparados",2026-12,110000.0,15
+10311,"San Rafael Abajo, Desamparados",2026-12,110000.0,19
+10312,"Gravilias, Desamparados",2026-12,142500.0,16
+10313,"Los Guido, Desamparados",2026-12,67000.0,13
+10401,"Santiago, Puriscal",2026-12,58500.0,18
+10402,"Mercedes Sur, Puriscal",2026-12,20000.0,15
+10403,"Barbacoas, Puriscal",2026-12,30000.0,7
+10404,"Grifo Alto, Puriscal",2026-12,19000.0,6
+10405,"San Rafael, Puriscal",2026-12,24500.0,6
+10406,"Candelarita, Puriscal",2026-12,11000.0,6
+10407,"Desamparaditos, Puriscal",2026-12,18500.0,4
+10408,"San Antonio, Puriscal",2026-12,26000.0,10
+10409,"Chires, Puriscal",2026-12,6000.0,9
+10501,"San Marcos, Tarrazú",2026-12,37500.0,14
+10502,"San Lorenzo, Tarrazú",2026-12,6000.0,7
+10503,"San Carlos, Tarrazú",2026-12,12000.0,3
+10601,"Aserrí, Aserrí",2026-12,60000.0,17
+10602,"Tarbaca, Aserrí",2026-12,23000.0,8
+10603,"Vuelta de Jorco, Aserrí",2026-12,23500.0,14
+10604,"San Gabriel, Aserrí",2026-12,23000.0,17
+10605,"Legua, Aserrí",2026-12,5000.0,7
+10606,"Monterrey, Aserrí",2026-12,3450.0,4
+10607,"Salitrillos, Aserrí",2026-12,33000.0,9
+10701,"Colón, Mora",2026-12,102000.0,31
+10702,"Guayabo, Mora",2026-12,12000.0,5
+10703,"Tabarcia, Mora",2026-12,11250.0,4
+10704,"Piedras Negras, Mora",2026-12,8000.0,2
+10705,"Picagres, Mora",2026-12,12750.0,4
+10706,"Jaris, Mora",2026-12,30000.0,3
+10707,"Quitirrisí, Mora",2026-12,26250.0,8
+10801,"Guadalupe, Goicoechea",2026-12,140000.0,33
+10802,"San Francisco, Goicoechea",2026-12,165000.0,12
+10803,"Calle Blancos, Goicoechea",2026-12,135000.0,19
+10804,"Mata de Plátano, Goicoechea",2026-12,85000.0,33
+10805,"Ipís, Goicoechea",2026-12,75000.0,18
+10806,"Rancho Redondo, Goicoechea",2026-12,30000.0,12
+10807,"Purral, Goicoechea",2026-12,65000.0,15
+10901,"Santa Ana, Santa Ana",2026-12,180000.0,64
+10902,"Salitral, Santa Ana",2026-12,35000.0,9
+10903,"Pozos, Santa Ana",2026-12,160000.0,58
+10904,"Uruca, Santa Ana",2026-12,155000.0,27
+10905,"Piedades, Santa Ana",2026-12,137500.0,38
+10906,"Brasil, Santa Ana",2026-12,115000.0,20
+11001,"Alajuelita, Alajuelita",2026-12,90000.0,21
+11002,"San Josecito, Alajuelita",2026-12,50000.0,20
+11003,"San Antonio, Alajuelita",2026-12,32500.0,8
+11004,"Concepción, Alajuelita",2026-12,42500.0,16
+11005,"San Felipe, Alajuelita",2026-12,72500.0,30
+11101,"San Isidro, Vázquez de Coronado",2026-12,115000.0,30
+11102,"San Rafael, Vázquez de Coronado",2026-12,50000.0,17
+11103,"Dulce Nombre de Jesús, Vázquez de Coronado",2026-12,40000.0,15
+11104,"Patalillo, Vázquez de Coronado",2026-12,100000.0,26
+11105,"Cascajal, Vázquez de Coronado",2026-12,30000.0,14
+11201,"San Ignacio, Acosta",2026-12,40000.0,8
+11202,"Guaitil, Acosta",2026-12,7000.0,2
+11203,"Palmichal, Acosta",2026-12,3500.0,5
+11204,"Cangrejal, Acosta",2026-12,3175.0,4
+11205,"Sabanillas, Acosta",2026-12,5500.0,4
+11301,"San Juan, Tibás",2026-12,152500.0,38
+11302,"Cinco Esquinas, Tibás",2026-12,155000.0,9
+11303,"Anselmo Llorente, Tibás",2026-12,185000.0,21
+11304,"León XIII, Tibás",2026-12,100000.0,4
+11305,"Colima, Tibás",2026-12,160000.0,15
+11401,"San Vicente, Moravia",2026-12,117500.0,62
+11402,"San Jerónimo, Moravia",2026-12,32500.0,18
+11403,"La Trinidad, Moravia",2026-12,75000.0,47
+11501,"San Pedro, Montes de Oca",2026-12,135000.0,39
+11502,"Sabanilla, Montes de Oca",2026-12,122500.0,24
+11503,"Mercedes, Montes de Oca",2026-12,130000.0,12
+11504,"San Rafael, Montes de Oca",2026-12,72000.0,25
+11601,"San Pablo, Turrubares",2026-12,20000.0,12
+11602,"San Pedro, Turrubares",2026-12,11000.0,7
+11603,"San Juan de Mata, Turrubares",2026-12,2650.0,6
+11604,"San Luis, Turrubares",2026-12,6000.0,5
+11605,"Carara, Turrubares",2026-12,8250.0,10
+11701,"Santa María, Dota",2026-12,23500.0,12
+11702,"Jardín, Dota",2026-12,15000.0,9
+11703,"Copey, Dota",2026-12,10000.0,9
+11801,"Curridabat, Curridabat",2026-12,120000.0,49
+11802,"Granadilla, Curridabat",2026-12,100000.0,24
+11803,"Sánchez, Curridabat",2026-12,120000.0,23
+11804,"Tirrases, Curridabat",2026-12,65000.0,7
+11901,"San Isidro de El General, Pérez Zeledón",2026-12,43000.0,63
+11902,"El General, Pérez Zeledón",2026-12,15500.0,14
+11903,"Daniel Flores, Pérez Zeledón",2026-12,40000.0,37
+11904,"Rivas, Pérez Zeledón",2026-12,15000.0,14
+11905,"San Pedro, Pérez Zeledón",2026-12,8250.0,12
+11906,"Platanares, Pérez Zeledón",2026-12,10000.0,11
+11907,"Pejibaye, Pérez Zeledón",2026-12,5550.0,12
+11908,"Cajón, Pérez Zeledón",2026-12,9000.0,12
+11909,"Barú, Pérez Zeledón",2026-12,4850.0,16
+11910,"Río Nuevo, Pérez Zeledón",2026-12,4000.0,9
+11911,"Páramo, Pérez Zeledón",2026-12,12000.0,9
+11912,"La  Amistad, Pérez Zeledón",2026-12,9500.0,6
+12001,"San Pablo, León Cortés Castro",2026-12,33500.0,16
+12002,"San Andrés, León Cortés Castro",2026-12,8000.0,7
+12003,"Llano Bonito, León Cortés Castro",2026-12,11000.0,8
+12004,"San Isidro, León Cortés Castro",2026-12,16000.0,5
+12005,"Santa Cruz, León Cortés Castro",2026-12,13500.0,6
+12006,"San Antonio, León Cortés Castro",2026-12,25000.0,5
+20101,"Alajuela, Alajuela",2026-12,127500.0,78
+20102,"San José, Alajuela",2026-12,100000.0,51
+20103,"Carrizal, Alajuela",2026-12,41500.0,14
+20104,"San Antonio, Alajuela",2026-12,91000.0,32
+20105,"Guácima, Alajuela",2026-12,72500.0,50
+20106,"San Isidro, Alajuela",2026-12,70000.0,29
+20107,"Sabanilla, Alajuela",2026-12,45000.0,16
+20108,"San Rafael, Alajuela",2026-12,100000.0,55
+20109,"Río Segundo, Alajuela",2026-12,120000.0,24
+20110,"Desamparados, Alajuela",2026-12,95000.0,35
+20111,"Turrúcares, Alajuela",2026-12,50000.0,25
+20112,"Tambor, Alajuela",2026-12,60000.0,11
+20113,"Garita, Alajuela",2026-12,65000.0,38
+20114,"Sarapiquí, Alajuela",2026-12,9000.0,14
+20201,"San Ramón, San Ramón",2026-12,150000.0,16
+20202,"Santiago, San Ramón",2026-12,22500.0,24
+20203,"San Juan, San Ramón",2026-12,45000.0,17
+20204,"Piedades Norte, San Ramón",2026-12,25000.0,16
+20205,"Piedades Sur, San Ramón",2026-12,18000.0,7
+20206,"San Rafael, San Ramón",2026-12,40000.0,16
+20207,"San Isidro, San Ramón",2026-12,37500.0,22
+20208,"Ángeles, San Ramón",2026-12,23500.0,12
+20209,"Alfaro, San Ramón",2026-12,42500.0,20
+20210,"Volio, San Ramón",2026-12,20000.0,9
+20211,"Concepción, San Ramón",2026-12,16500.0,6
+20212,"Zapotal, San Ramón",2026-12,3750.0,4
+20213,"Peñas Blancas, San Ramón",2026-12,11500.0,26
+20214,"San Lorenzo, San Ramón",2026-12,8500.0,12
+20301,"Grecia, Grecia",2026-12,77500.0,22
+20302,"San Isidro, Grecia",2026-12,43500.0,8
+20303,"San José, Grecia",2026-12,40500.0,6
+20304,"San Roque, Grecia",2026-12,40000.0,13
+20305,"Tacares, Grecia",2026-12,50000.0,18
+20307,"Puente de Piedra, Grecia",2026-12,50000.0,31
+20308,"Bolivar, Grecia",2026-12,45000.0,10
+20401,"San Mateo, San Mateo",2026-12,14000.0,29
+20402,"Desmonte, San Mateo",2026-12,22000.0,9
+20403,"Jesús María, San Mateo",2026-12,14000.0,17
+20404,"Labrador, San Mateo",2026-12,16500.0,12
+20501,"Atenas, Atenas",2026-12,85000.0,19
+20502,"Jesús, Atenas",2026-12,67500.0,12
+20503,"Mercedes, Atenas",2026-12,42500.0,10
+20504,"San Isidro, Atenas",2026-12,29500.0,6
+20505,"Concepción, Atenas",2026-12,42500.0,14
+20506,"San José, Atenas",2026-12,37500.0,8
+20507,"Santa Eulalia, Atenas",2026-12,35000.0,8
+20508,"Escobal, Atenas",2026-12,35000.0,9
+20601,"Naranjo, Naranjo",2026-12,40000.0,23
+20602,"San Miguel, Naranjo",2026-12,30000.0,12
+20603,"San José, Naranjo",2026-12,24000.0,8
+20604,"Cirrí Sur, Naranjo",2026-12,28000.0,15
+20605,"San Jerónimo, Naranjo",2026-12,20000.0,9
+20606,"San Juan, Naranjo",2026-12,20000.0,7
+20607,"El Rosario, Naranjo",2026-12,22000.0,16
+20608,"Palmitos, Naranjo",2026-12,30000.0,6
+20701,"Palmares, Palmares",2026-12,80000.0,15
+20702,"Zaragoza, Palmares",2026-12,50000.0,24
+20703,"Buenos Aires, Palmares",2026-12,50000.0,15
+20704,"Santiago, Palmares",2026-12,19000.0,10
+20705,"Candelaria, Palmares",2026-12,18000.0,7
+20706,"Esquipulas, Palmares",2026-12,45000.0,9
+20707,"La Granja, Palmares",2026-12,50000.0,16
+20801,"San Pedro, Poás",2026-12,85000.0,7
+20802,"San Juan, Poás",2026-12,40000.0,5
+20803,"San Rafael, Poás",2026-12,60000.0,2
+20804,"Carrillos, Poás",2026-12,52500.0,6
+20805,"Sabana Redonda, Poás",2026-12,30000.0,7
+20901,"Orotina, Orotina",2026-12,45000.0,37
+20902,"El Mastate, Orotina",2026-12,18000.0,11
+20903,"Hacienda Vieja, Orotina",2026-12,27000.0,9
+20904,"Coyolar, Orotina",2026-12,20000.0,28
+20905,"La Ceiba, Orotina",2026-12,14000.0,24
+21001,"Quesada, San Carlos",2026-12,52500.0,38
+21002,"Florencia, San Carlos",2026-12,30000.0,13
+21003,"Buenavista, San Carlos",2026-12,10000.0,1
+21004,"Aguas Zarcas, San Carlos",2026-12,17000.0,13
+21005,"Venecia, San Carlos",2026-12,20000.0,9
+21006,"Pital, San Carlos",2026-12,20000.0,11
+21007,"La Fortuna, San Carlos",2026-12,43000.0,33
+21008,"La Tigra, San Carlos",2026-12,17000.0,5
+21009,"La Palmera, San Carlos",2026-12,17000.0,8
+21010,"Venado, San Carlos",2026-12,12000.0,3
+21011,"Cutris, San Carlos",2026-12,8000.0,10
+21012,"Monterrey, San Carlos",2026-12,13500.0,5
+21013,"Pocosol, San Carlos",2026-12,18000.0,9
+21101,"Zarcero, Zarcero",2026-12,46000.0,18
+21102,"Laguna, Zarcero",2026-12,21750.0,10
+21103,"Tapesco, Zarcero",2026-12,30000.0,9
+21104,"Guadalupe, Zarcero",2026-12,23500.0,8
+21105,"Palmira, Zarcero",2026-12,21750.0,8
+21106,"Zapote, Zarcero",2026-12,15000.0,6
+21107,"Brisas, Zarcero",2026-12,27500.0,8
+21201,"Sarchí Norte, Sarchí",2026-12,32000.0,30
+21202,"Sarchí Sur, Sarchí",2026-12,28000.0,21
+21203,"Toro Amarillo, Sarchí",2026-12,4500.0,11
+21204,"San Pedro, Sarchí",2026-12,17000.0,11
+21205,"Rodríguez, Sarchí",2026-12,22000.0,12
+21301,"Upala, Upala",2026-12,13500.0,18
+21302,"Aguas Claras, Upala",2026-12,4250.0,14
+21303,"San José O Pizote, Upala",2026-12,4000.0,8
+21304,"Bijagua, Upala",2026-12,6000.0,9
+21305,"Delicias, Upala",2026-12,4500.0,7
+21306,"Dos Ríos, Upala",2026-12,3000.0,7
+21307,"Yolillal, Upala",2026-12,4250.0,8
+21308,"Canalete, Upala",2026-12,6000.0,6
+21401,"Los Chiles, Los Chiles",2026-12,4000.0,27
+21402,"Caño Negro, Los Chiles",2026-12,1400.0,9
+21403,"El Amparo, Los Chiles",2026-12,5500.0,16
+21404,"San Jorge, Los Chiles",2026-12,3750.0,10
+21501,"San Rafael, Guatuso",2026-12,8750.0,30
+21502,"Buenavista, Guatuso",2026-12,4750.0,8
+21503,"Cote, Guatuso",2026-12,2550.0,8
+21504,"Katira, Guatuso",2026-12,7000.0,11
+21601,"Río Cuarto, Río Cuarto",2026-12,11000.0,10
+21602,"Santa Rita, Río Cuarto",2026-12,25500.0,4
+21603,"Santa Isabel, Río Cuarto",2026-12,21000.0,5
+30101,"Oriental, Cartago",2026-12,152000.0,22
+30102,"Occidental, Cartago",2026-12,165000.0,31
+30103,"Carmen, Cartago",2026-12,92000.0,25
+30104,"San Nicolás, Cartago",2026-12,62000.0,37
+30105,"Aguacaliente o San Francisco, Cartago",2026-12,100000.0,39
+30106,"Guadalupe o Arenilla, Cartago",2026-12,110000.0,16
+30107,"Corralillo, Cartago",2026-12,27000.0,15
+30108,"Tierra Blanca, Cartago",2026-12,30000.0,9
+30109,"Dulce Nombre, Cartago",2026-12,100000.0,42
+30110,"Llano Grande, Cartago",2026-12,30000.0,14
+30111,"Quebradilla, Cartago",2026-12,35500.0,20
+30201,"Paraíso, Paraíso",2026-12,35000.0,16
+30202,"Santiago, Paraíso",2026-12,20000.0,9
+30203,"Orosi, Paraíso",2026-12,12000.0,11
+30204,"Cachí, Paraíso",2026-12,22500.0,10
+30205,"Llanos de Santa Lucía, Paraíso",2026-12,70000.0,17
+30301,"Tres Ríos, La Unión",2026-12,100000.0,27
+30302,"San Diego, La Unión",2026-12,100000.0,21
+30303,"San Juan, La Unión",2026-12,142500.0,32
+30304,"San Rafael, La Unión",2026-12,60000.0,15
+30305,"Concepción, La Unión",2026-12,125000.0,26
+30306,"Dulce Nombre, La Unión",2026-12,55000.0,12
+30307,"San Ramón, La Unión",2026-12,75000.0,18
+30308,"Río Azul, La Unión",2026-12,70000.0,9
+30401,"Juan Viñas, Jiménez",2026-12,21000.0,15
+30402,"Tucurrique, Jiménez",2026-12,19000.0,18
+30403,"Pejivalle, Jiménez",2026-12,13000.0,17
+30501,"Turrialba, Turrialba",2026-12,29000.0,32
+30502,"La Suiza, Turrialba",2026-12,11500.0,18
+30503,"Peralta, Turrialba",2026-12,8500.0,3
+30504,"Santa Cruz, Turrialba",2026-12,12000.0,14
+30505,"Santa Teresita, Turrialba",2026-12,8000.0,13
+30506,"Pavones, Turrialba",2026-12,12500.0,9
+30507,"Tuis, Turrialba",2026-12,10000.0,7
+30508,"Tayutic, Turrialba",2026-12,10000.0,9
+30509,"Santa Rosa, Turrialba",2026-12,14500.0,4
+30510,"Tres Equis, Turrialba",2026-12,7500.0,4
+30511,"La Isabel, Turrialba",2026-12,11500.0,6
+30512,"Chirripó, Turrialba",2026-12,150.0,13
+30601,"Pacayas, Alvarado",2026-12,22500.0,10
+30602,"Cervantes, Alvarado",2026-12,27500.0,6
+30603,"Capellades, Alvarado",2026-12,20000.0,7
+30701,"San Rafael, Oreamuno",2026-12,80000.0,65
+30702,"Cot, Oreamuno",2026-12,40000.0,18
+30703,"Potrero Cerrado, Oreamuno",2026-12,25000.0,12
+30704,"Cipreses, Oreamuno",2026-12,40000.0,13
+30705,"Santa Rosa, Oreamuno",2026-12,18000.0,12
+30801,"El Tejar, El Guarco",2026-12,90000.0,52
+30802,"San Isidro, El Guarco",2026-12,40000.0,21
+30803,"Tobosi, El Guarco",2026-12,42500.0,12
+30804,"Patio de Agua, El Guarco",2026-12,12000.0,5
+40101,"Heredia, Heredia",2026-12,145000.0,34
+40102,"Mercedes, Heredia",2026-12,150000.0,33
+40103,"San Francisco, Heredia",2026-12,135000.0,42
+40104,"Ulloa, Heredia",2026-12,140000.0,51
+40105,"Vara Blanca, Heredia",2026-12,3000.0,6
+40201,"Barva, Barva",2026-12,160000.0,11
+40202,"San Pedro, Barva",2026-12,104000.0,6
+40203,"San Pablo, Barva",2026-12,82500.0,8
+40204,"San Roque, Barva",2026-12,130000.0,11
+40205,"Santa Lucía, Barva",2026-12,102500.0,8
+40206,"San José de la Montaña, Barva",2026-12,75000.0,13
+40207,"Puente Salas, Barva",2026-12,90000.0,7
+40301,"Santo Domingo, Santo Domingo",2026-12,185000.0,4
+40302,"San Vicente, Santo Domingo",2026-12,150000.0,11
+40303,"San Miguel, Santo Domingo",2026-12,137500.0,10
+40304,"Paracito, Santo Domingo",2026-12,110000.0,3
+40305,"Santo Tomás, Santo Domingo",2026-12,155000.0,13
+40306,"Santa Rosa, Santo Domingo",2026-12,180000.0,9
+40307,"Tures, Santo Domingo",2026-12,85000.0,6
+40308,"Pará, Santo Domingo",2026-12,97500.0,2
+40401,"Santa Bárbara, Santa Bárbara",2026-12,100000.0,5
+40402,"San Pedro, Santa Bárbara",2026-12,85000.0,10
+40403,"San Juan, Santa Bárbara",2026-12,107500.0,10
+40404,"Jesús, Santa Bárbara",2026-12,90000.0,7
+40405,"Santo Domingo, Santa Bárbara",2026-12,30000.0,8
+40406,"Purabá, Santa Bárbara",2026-12,77500.0,6
+40501,"San Rafael, San Rafael",2026-12,157500.0,14
+40502,"San Josecito, San Rafael",2026-12,112500.0,14
+40503,"Santiago, San Rafael",2026-12,135000.0,17
+40504,"Ángeles, San Rafael",2026-12,76000.0,13
+40505,"Concepción, San Rafael",2026-12,70000.0,11
+40601,"San Isidro, San Isidro",2026-12,100000.0,31
+40602,"San José, San Isidro",2026-12,75000.0,23
+40603,"Concepción, San Isidro",2026-12,65200.0,10
+40604,"San Francisco, San Isidro",2026-12,72000.0,17
+40701,"San Antonio, Belén",2026-12,130000.0,25
+40702,"La Ribera, Belén",2026-12,125000.0,19
+40703,"La Asunción, Belén",2026-12,125000.0,17
+40801,"San Joaquín, Flores",2026-12,132500.0,18
+40802,"Barrantes, Flores",2026-12,140000.0,13
+40803,"Llorente, Flores",2026-12,122500.0,10
+40901,"San Pablo, San Pablo",2026-12,145000.0,42
+40902,"Rincón de Sabanilla, San Pablo",2026-12,150000.0,21
+41001,"Puerto Viejo, Sarapiquí",2026-12,7800.0,40
+41002,"La Virgen, Sarapiquí",2026-12,8000.0,31
+41003,"Las Horquetas, Sarapiquí",2026-12,10000.0,43
+41004,"Llanuras del Gaspar, Sarapiquí",2026-12,2500.0,5
+41005,"Cureña, Sarapiquí",2026-12,2500.0,7
+50101,"Liberia, Liberia",2026-12,50000.0,88
+50102,"Cañas Dulces, Liberia",2026-12,7750.0,14
+50103,"Mayorga, Liberia",2026-12,8000.0,9
+50104,"Nacascolo, Liberia",2026-12,15000.0,17
+50105,"Curubandé, Liberia",2026-12,17000.0,17
+50201,"Nicoya, Nicoya",2026-12,28000.0,42
+50202,"La Mansión, Nicoya",2026-12,6400.0,12
+50203,"San Antonio, Nicoya",2026-12,7500.0,21
+50204,"Quebrada Honda, Nicoya",2026-12,2700.0,13
+50205,"Sámara, Nicoya",2026-12,40000.0,39
+50206,"Nosara, Nicoya",2026-12,23000.0,25
+50207,"Belén de Nosarita, Nicoya",2026-12,16350.0,8
+50301,"Santa Cruz, Santa Cruz",2026-12,30500.0,38
+50302,"Bolsón, Santa Cruz",2026-12,4120.0,4
+50303,"Veintisiete de Abril, Santa Cruz",2026-12,35000.0,30
+50304,"Tempate, Santa Cruz",2026-12,30000.0,37
+50305,"Cartagena, Santa Cruz",2026-12,14500.0,14
+50306,"Cuajiniquil, Santa Cruz",2026-12,37500.0,24
+50307,"Diriá, Santa Cruz",2026-12,15750.0,8
+50308,"Cabo Velas, Santa Cruz",2026-12,58000.0,54
+50309,"Tamarindo, Santa Cruz",2026-12,80000.0,75
+50401,"Bagaces, Bagaces",2026-12,12000.0,23
+50402,"La Fortuna, Bagaces",2026-12,13500.0,8
+50403,"Mogote, Bagaces",2026-12,20000.0,7
+50404,"Río Naranjo, Bagaces",2026-12,15000.0,3
+50405,"Pijije, Bagaces",2026-12,9650.0,4
+50501,"Filadelfia, Carrillo",2026-12,31250.0,16
+50502,"Palmira, Carrillo",2026-12,34500.0,15
+50503,"Sardinal, Carrillo",2026-12,73500.0,102
+50504,"Belén, Carrillo",2026-12,22500.0,18
+50601,"Cañas, Cañas",2026-12,47500.0,20
+50602,"Palmira, Cañas",2026-12,10000.0,5
+50603,"San Miguel, Cañas",2026-12,8500.0,5
+50604,"Bebedero, Cañas",2026-12,8500.0,3
+50605,"Porozal, Cañas",2026-12,7500.0,5
+50701,"Las Juntas, Abangares",2026-12,26000.0,16
+50702,"Sierra, Abangares",2026-12,15250.0,8
+50703,"San Juan, Abangares",2026-12,18000.0,5
+50704,"Colorado, Abangares",2026-12,12500.0,9
+50801,"Tilarán, Tilarán",2026-12,35000.0,24
+50802,"Quebrada Grande, Tilarán",2026-12,16000.0,4
+50803,"Tronadora, Tilarán",2026-12,15000.0,11
+50804,"Santa Rosa, Tilarán",2026-12,20000.0,11
+50805,"Líbano, Tilarán",2026-12,9250.0,4
+50806,"Tierras Morenas, Tilarán",2026-12,25000.0,11
+50807,"Arenal, Tilarán",2026-12,22000.0,22
+50808,"Cabeceras, Tilarán",2026-12,17500.0,6
+50901,"Carmona, Nandayure",2026-12,18000.0,12
+50902,"Santa Rita, Nandayure",2026-12,7000.0,9
+50903,"Zapotal, Nandayure",2026-12,8000.0,11
+50904,"San Pablo, Nandayure",2026-12,9000.0,9
+50905,"Porvenir, Nandayure",2026-12,6500.0,6
+50906,"Bejuco, Nandayure",2026-12,18000.0,22
+51001,"La Cruz, La Cruz",2026-12,18000.0,40
+51002,"Santa Cecilia, La Cruz",2026-12,6000.0,9
+51003,"La Garita, La Cruz",2026-12,7000.0,8
+51004,"Santa Elena, La Cruz",2026-12,10000.0,11
+51101,"Hojancha, Hojancha",2026-12,23000.0,17
+51102,"Monte Romo, Hojancha",2026-12,7000.0,5
+51103,"Puerto Carrillo, Hojancha",2026-12,24000.0,18
+51104,"Huacas, Hojancha",2026-12,11000.0,4
+51105,"Matambú, Hojancha",2026-12,7100.0,2
+60101,"Puntarenas, Puntarenas",2026-12,135000.0,27
+60102,"Pitahaya, Puntarenas",2026-12,16000.0,7
+60103,"Chomes, Puntarenas",2026-12,17000.0,12
+60104,"Lepanto, Puntarenas",2026-12,17000.0,44
+60105,"Paquera, Puntarenas",2026-12,18000.0,58
+60106,"Manzanillo, Puntarenas",2026-12,13000.0,9
+60107,"Guacimal, Puntarenas",2026-12,20000.0,4
+60108,"Barranca, Puntarenas",2026-12,26500.0,30
+60110,"Isla del Coco, Puntarenas",2026-12,20.0,1
+60111,"Cóbano, Puntarenas",2026-12,35000.0,73
+60112,"Chacarita, Puntarenas",2026-12,30000.0,19
+60113,"Chira, Puntarenas",2026-12,3300.0,8
+60114,"Acapulco, Puntarenas",2026-12,20000.0,9
+60115,"El Roble, Puntarenas",2026-12,45000.0,31
+60116,"Arancibia, Puntarenas",2026-12,3360.0,2
+60201,"Espíritu Santo, Esparza",2026-12,35000.0,31
+60202,"San Juan Grande, Esparza",2026-12,32150.0,8
+60203,"Macacona, Esparza",2026-12,34000.0,17
+60204,"San Rafael, Esparza",2026-12,21000.0,9
+60205,"San Jerónimo, Esparza",2026-12,13500.0,4
+60206,"Caldera, Esparza",2026-12,14300.0,17
+60301,"Buenos Aires, Buenos Aires",2026-12,36000.0,22
+60302,"Volcán, Buenos Aires",2026-12,13500.0,16
+60303,"Potrero Grande, Buenos Aires",2026-12,5800.0,12
+60304,"Boruca, Buenos Aires",2026-12,5600.0,1
+60305,"Pilas, Buenos Aires",2026-12,5800.0,6
+60306,"Colinas, Buenos Aires",2026-12,4800.0,4
+60307,"Chánguena, Buenos Aires",2026-12,4350.0,6
+60308,"Biolley, Buenos Aires",2026-12,5750.0,6
+60309,"Brunka, Buenos Aires",2026-12,7000.0,10
+60310,"Cabagra, Buenos Aires",2026-12,4400.0,1
+60401,"Miramar, Montes de Oro",2026-12,40000.0,26
+60402,"La Unión, Montes de Oro",2026-12,17000.0,8
+60403,"San Isidro, Montes de Oro",2026-12,30000.0,19
+60501,"Puerto Cortés, Osa",2026-12,25000.0,33
+60502,"Palmar, Osa",2026-12,23000.0,23
+60503,"Sierpe, Osa",2026-12,6500.0,12
+60504,"Bahía Ballena, Osa",2026-12,33000.0,33
+60505,"Piedras Blancas, Osa",2026-12,8000.0,11
+60506,"Bahía Drake, Osa",2026-12,2400.0,13
+60601,"Quepos, Quepos",2026-12,73500.0,78
+60602,"Savegre, Quepos",2026-12,11500.0,24
+60603,"Naranjito, Quepos",2026-12,20000.0,11
+60701,"Golfito, Golfito",2026-12,34000.0,26
+60703,"Guaycara, Golfito",2026-12,13500.0,12
+60704,"Pavón, Golfito",2026-12,8000.0,15
+60801,"San Vito, Coto Brus",2026-12,23000.0,26
+60802,"Sabalito, Coto Brus",2026-12,18000.0,21
+60803,"Aguabuena, Coto Brus",2026-12,19000.0,12
+60804,"Limoncito, Coto Brus",2026-12,7500.0,9
+60805,"Pittier, Coto Brus",2026-12,4050.0,10
+60806,"Gutiérrez Braun, Coto Brus",2026-12,397.5,8
+60901,"Parrita, Parrita",2026-12,22000.0,72
+61001,"Corredor, Corredores",2026-12,20000.0,38
+61002,"La Cuesta, Corredores",2026-12,15000.0,14
+61003,"Canoas, Corredores",2026-12,22000.0,23
+61004,"Laurel, Corredores",2026-12,13000.0,15
+61101,"Jacó, Garabito",2026-12,178000.0,145
+61102,"Tárcoles, Garabito",2026-12,50000.0,47
+61103,"Lagunillas, Garabito",2026-12,15500.0,14
+61201,"Monteverde, Monteverde",2026-12,40000.0,19
+61301,"Puerto Jiménez, Puerto Jiménez",2026-12,12000.0,23
+70101,"Limón, Limón",2026-12,30000.0,43
+70102,"Valle La Estrella, Limón",2026-12,2500.0,19
+70103,"Río Blanco, Limón",2026-12,13000.0,12
+70104,"Matama, Limón",2026-12,5000.0,18
+70201,"Guápiles, Pococí",2026-12,47500.0,58
+70202,"Jiménez, Pococí",2026-12,17000.0,27
+70203,"Rita, Pococí",2026-12,10000.0,15
+70204,"Roxana, Pococí",2026-12,12000.0,17
+70205,"Cariari, Pococí",2026-12,15000.0,34
+70206,"Colorado, Pococí",2026-12,4200.0,15
+70207,"La Colonia, Pococí",2026-12,20000.0,11
+70301,"Siquirres, Siquirres",2026-12,16000.0,33
+70302,"Pacuarito, Siquirres",2026-12,6300.0,19
+70303,"Florida, Siquirres",2026-12,5500.0,9
+70304,"Germania, Siquirres",2026-12,8000.0,10
+70305,"El Cairo, Siquirres",2026-12,7000.0,15
+70306,"Alegría, Siquirres",2026-12,9250.0,14
+70307,"Reventazón, Siquirres",2026-12,3000.0,11
+70401,"Bratsi, Talamanca",2026-12,3350.0,18
+70402,"Sixaola, Talamanca",2026-12,5800.0,15
+70403,"Cahuita, Talamanca",2026-12,28000.0,39
+70404,"Telire, Talamanca",2026-12,1042.5,4
+70501,"Matina, Matina",2026-12,5600.0,33
+70502,"Batán, Matina",2026-12,10000.0,30
+70503,"Carrandi, Matina",2026-12,6250.0,20
+70601,"Guácimo, Guácimo",2026-12,11000.0,19
+70602,"Mercedes, Guácimo",2026-12,4800.0,7
+70603,"Pocora, Guácimo",2026-12,9000.0,11
+70604,"Río Jiménez, Guácimo",2026-12,5000.0,13
+70605,"Duacarí, Guácimo",2026-12,5250.0,6

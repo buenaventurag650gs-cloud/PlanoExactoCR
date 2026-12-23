@@ -92,6 +92,14 @@ ARCHIVO_IPCONS = {
     "distrito": "indice_construccion_distrital.csv",
 }
 
+# Mediana vigente de ₡/m2 por zona homogénea del ONT, un periodo (año-mes) por
+# cada vez que scripts/historizar_zonas_homogeneas.py detectó un cambio real
+# -- no un periodo por cada corrida mensual del robot. Ver ese script.
+ARCHIVO_VALOR_ONT_VIGENTE = {
+    "canton": "valor_terreno_ont_cantonal.csv",
+    "distrito": "valor_terreno_ont_distrital.csv",
+}
+
 ARCHIVO_DEFICIT = {
     "canton": ("deficit_mivah_cantonal.csv", "codigo_canton", "canton"),
     "distrito": ("deficit_mivah_distrital.csv", "codigo_distrito", "distrito"),
@@ -157,6 +165,11 @@ INDICADORES = {
         "descripcion": ("valor del terreno en el levantamiento viejo del ONT, el punto de partida "
                         "con el que se calcula la plusvalía"),
         "unidad": "US$/m²",
+    },
+    "valor_terreno_ont_vigente": {
+        "descripcion": ("mediana de ₡/m2 de terreno, zonas homogéneas vigentes del ONT; un periodo "
+                        "nuevo cada vez que OBSERVA detecta un cambio real (no cada mes)"),
+        "unidad": "₡/m²",
     },
     "fuga_constructiva": {
         "descripcion": "m2 de vivienda nueva en trámite ante el CFIA menos m2 de vivienda nueva reportados por el INEC/MIVAH",
@@ -379,6 +392,23 @@ def main():
                                   "periodo": r["periodo"], "fecha_captura": hoy, "estado": "calculado",
                                   "indicador": r["indicador"], "valor": float(r["valor"]),
                                   "cobertura": 1, "fuente": FUENTE_IPCONS})
+
+        # Valor vigente de zonas homogéneas del ONT (ver
+        # scripts/historizar_zonas_homogeneas.py): tampoco tiene nada que ver con los
+        # periodos del CFIA -- cada periodo es un año-mes en el que ESE robot detectó
+        # un cambio real, no cada vez que corrió.
+        archivo_ont_vigente = FUENTES / ARCHIVO_VALOR_ONT_VIGENTE[nivel]
+        col_codigo_ov = "codigo_canton" if nivel == "canton" else "codigo_distrito"
+        if archivo_ont_vigente.exists():
+            with archivo_ont_vigente.open(encoding="utf-8") as fh:
+                for r in csv.DictReader(fh):
+                    filas.append({"codigo_zona": int(r[col_codigo_ov]),
+                                  "zona": r["canton" if nivel == "canton" else "distrito"],
+                                  "periodo": r["periodo"], "fecha_captura": hoy, "estado": "calculado",
+                                  "indicador": "valor_terreno_ont_vigente",
+                                  "valor": round(float(r["valor_crc_m2"]), 2),
+                                  "cobertura": int(r["muestras"]),
+                                  "fuente": f"{FUENTE_ONT} (zonas homogéneas vigentes; mediana de {r['muestras']} zonas)"})
 
         # Déficit habitacional (MIVAH, Censo 2011): una sola foto, 2011, igual que
         # valor_terreno_mercado y población arriba no tiene periodos del CFIA.

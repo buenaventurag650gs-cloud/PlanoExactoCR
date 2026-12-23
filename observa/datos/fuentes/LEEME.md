@@ -126,6 +126,35 @@
   Columnas: `codigo_*,<zona>,anio_base,anio_final,lapso_anios,valor_base_usd_m2,
   valor_final_usd_m2,muestras_base,muestras_final,cambio_anual_pct,cambio_relativo_pp`.
 
+- `zonas_homogeneas_vigente.csv` / `zonas_homogeneas_historico.csv` /
+  `valor_terreno_ont_cantonal.csv` / `valor_terreno_ont_distrital.csv` —
+  **el seguimiento propio de OBSERVA hacia adelante, en ₡/m².** Los dos bloques
+  de arriba (`valor_terreno_*` y `plusvalia_*`) dependen de que el ONT publique
+  puntos de muestra con año, y esa fuente no se actualiza desde 2022. Para seguir
+  construyendo historia a partir de ahora, `scripts/historizar_zonas_homogeneas.py`
+  se corre una vez al mes (ver `actualizar_observa.yml`) y compara la foto VIGENTE
+  de las 8 942 zonas homogéneas (`Zonas_Homogeneas_ONT`, la plataforma oficial que
+  Hacienda redibuja sin dejar rastro de versiones anteriores) contra la corrida
+  anterior:
+  - `zonas_homogeneas_vigente.csv` — la foto de hoy, se sobrescribe entera cada
+    corrida. Columnas: `concatenado,codigo_distrito,codigo_canton,cod_zonah,
+    nombre_zonah,tipo_de_uso,categorizada,valor_crc_m2`.
+  - `zonas_homogeneas_historico.csv` — bitácora que **solo crece**: una fila por
+    cada zona que cambió de valor respecto a la corrida anterior (nunca se borra
+    ni se reescribe una fila vieja). Columnas: `fecha_deteccion,concatenado,
+    codigo_distrito,codigo_canton,nombre_zonah,tipo_de_uso,categorizada,
+    valor_anterior_crc_m2,valor_nuevo_crc_m2`.
+  - `valor_terreno_ont_cantonal.csv` / `valor_terreno_ont_distrital.csv` — mediana
+    de ₡/m² por cantón/distrito; un periodo (año-mes) nuevo **solo cuando esa
+    mediana cambió** desde la última vez que se guardó, no cada mes. Es lo que
+    entra al mapa como el indicador `valor_terreno_ont_vigente`.
+
+  Cuidado: la fecha guardada es la fecha en que **este robot detectó** el cambio,
+  no la fecha real en que Hacienda lo publicó (esa no viene en el servicio); con
+  corrida mensual el margen de error es de hasta un mes. Y son colones, no
+  dólares — no se mezcla con `valor_terreno_mercado`/`plusvalia_*`, que vienen de
+  una fuente distinta (los puntos de muestra, en US$).
+
 - `deficit_mivah_cantonal.csv` / `deficit_mivah_distrital.csv` — **real, foto única del
   Censo 2011.** Déficit habitacional por cantón y distrito, del MIVAH
   ("Compendio de Indicadores de Vivienda", hoja de déficit habitacional

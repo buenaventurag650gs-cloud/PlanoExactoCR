@@ -109,6 +109,12 @@ const ETIQUETAS = {
     fuente: "Hacienda (ONT)",
     detalle: "El valor con el que arranca el cálculo de plusvalía (levantamiento viejo del ONT, 2007-2009 según el cantón). Sirve para leer bien el porcentaje: un terreno que pasa de $1 a $8/m² sube muchísimo en porcentaje y sigue siendo barato.",
   },
+  valor_terreno_ont_vigente: {
+    nombre: "Valor de terreno (ONT, vigente)",
+    unidad: "₡/m²",
+    fuente: "Hacienda (ONT)",
+    detalle: "Mediana de ₡/m² de las zonas homogéneas vigentes de Hacienda. A diferencia de \"Valor de terreno (mercado)\" (que viene de muestras puntuales históricas en dólares, congeladas en 2022), este indicador lo construye OBSERVA mes a mes: un robot propio revisa la plataforma del ONT y guarda un periodo nuevo solo cuando detecta un cambio real en algún cantón o distrito, nunca cada mes porque sí. Empieza con un solo periodo (el mes en que arrancó este seguimiento) y va densificándose con el tiempo — no se rellena ni se completa hacia atrás.",
+  },
   poblacion_adscrita: {
     nombre: "Población adscrita",
     unidad: "personas",
