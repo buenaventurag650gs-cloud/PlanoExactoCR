@@ -1,10 +1,12 @@
 name: RADAR — SIPP (presupuesto y liquidación)
 
 on:
-  schedule:
-    # El SIPP cambia poco: una vez al mes alcanza para cazar presupuestos extraordinarios
-    # y, en los meses de cierre trimestral, la liquidación.
-    - cron: '10 13 1 * *'    # el 1 de cada mes, 7:10 a. m. hora de Costa Rica
+  # OJO: a diferencia de SICOP, el SIPP (cgrweb.cgr.go.cr) rechaza las conexiones
+  # que no vienen de una IP de Costa Rica — se comprobó que ni este runner de GitHub
+  # Actions ni el espacio de trabajo de Claude llegan (timeout de red, no un bloqueo
+  # de la aplicación). Por eso no hay "schedule" todavía: correrlo aquí fallaría
+  # siempre. Mientras no haya un runner con IP costarricense, se dispara a mano
+  # desde una máquina que sí llegue (ver radar/README.md).
   workflow_dispatch:
     inputs:
       desde_anio:
@@ -32,13 +34,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Diagnóstico de red (temporal)
-        run: |
-          echo "--- curl ---"
-          curl -sS -o /dev/null -w "HTTP %{http_code} en %{time_total}s\n" --max-time 20 "https://cgrweb.cgr.go.cr/apex/f?p=150210:20" || echo "curl falló: $?"
-          echo "--- dig ---"
-          (dig +short cgrweb.cgr.go.cr || nslookup cgrweb.cgr.go.cr) 2>&1
 
       - name: Instalar Playwright y Chromium
         run: |

@@ -128,9 +128,18 @@ python3 scripts/radar_sipp.py --solo-consolidar                  # rearma sipp.j
 ```
 
 Necesita Playwright (`pip install -r scripts/requirements-sipp.txt` y
-`playwright install --with-deps chromium`). En automático lo corre
-`.github/workflows/radar_sipp.yml`, una vez al mes — el SIPP cambia mucho menos seguido
-que el programa de adquisiciones.
+`playwright install --with-deps chromium`).
+
+**Pendiente — solo corre desde una IP de Costa Rica.** A diferencia de SICOP, el SIPP
+(`cgrweb.cgr.go.cr`) rechaza las conexiones que no vienen de una IP costarricense: se
+comprobó con `curl` liso (sin Playwright de por medio) que ni los runners de GitHub
+Actions ni el espacio de trabajo de Claude logran ni siquiera conectarse — el tiempo se
+agota antes de que el servidor responda nada, lo que indica un bloqueo de red, no de la
+aplicación. Por eso `.github/workflows/radar_sipp.yml` no tiene todavía un `schedule`
+(fallaría siempre) y queda solo con disparo manual, a la espera de correrlo desde algo
+con IP de Costa Rica: la propia computadora del usuario, o el servidor que le presta su
+hermano para el repositorio central de datos. El bajador de SICOP
+(`radar_adquisiciones.py`) no tiene este problema.
 
 ```
 radar/datos/sipp/bajadas/<fecha>/<página>_<año>.csv   el CSV tal cual vino — NUNCA se sobrescribe
