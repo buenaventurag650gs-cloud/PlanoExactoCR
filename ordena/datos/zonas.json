@@ -1,0 +1,264 @@
+{
+ "version": 1,
+ "generado": "2026-12-24",
+ "nota": "LA TABLA. Cada fila es una zona de un plan regulador. El código y el nombre originales se conservan siempre y son los que manda la interfaz; la equivalencia en el transecto es una columna más, de interpretación técnica. Una fila pertenece a UNA vigencia (campo plan): si el plan se modifica, se agregan filas nuevas, no se editan las viejas.",
+ "comoSeLlena": "A mano o con scripts/ingesta_ordena.py (shapefile + tabla de equivalencias). Agregar un cantón = agregar su plan en planes.json y sus filas acá.",
+ "advertencia": "equivalencia = capa de análisis, NO de certificación. La respuesta legal sale del texto del plan regulador y del certificado de uso de suelo de la municipalidad.",
+ "revision": {
+  "nota": "revisado:false significa que la equivalencia es un primer pase automático y todavía no la validó una persona. La interfaz tiene que distinguir las dos cosas.",
+  "revisadoPor": null,
+  "fecha": null
+ },
+ "zonas": [
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "Art.15", "nombre": "Ver artículo 15",
+    "transecto": null, "clasificaciones": ["lista_usos"], "revisado": false,
+    "nota": "No regula por intensidad: remite al artículo 15 del reglamento. Se deja SIN equivalencia a propósito.",
+    "parametros": { "coberturaMax": { "v": null, "u": "%", "estado": "remite" }, "alturaMax": { "v": null, "u": "m", "estado": "remite" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZPCE", "nombre": "Zona protectora de los Cerros de Escazú",
+    "transecto": "T0", "clasificaciones": ["proteccion"], "revisado": false,
+    "nota": "Protección absoluta. Tiene además una capa encimada: el Plan de Manejo ZPCE (capa 2 del mismo servicio).",
+    "parametros": { "coberturaMax": { "v": 0, "u": "%", "estado": "no_regula" }, "alturaMax": { "v": 0, "u": "m", "estado": "no_regula" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZNCBA", "nombre": "Zona de no construcción Bajo Anonos",
+    "transecto": "T0", "clasificaciones": ["riesgo"], "revisado": false,
+    "nota": "Prohibición de construir por riesgo. Equivale a T0 por efecto, aunque su origen es de amenaza y no de conservación.",
+    "parametros": { "coberturaMax": { "v": 0, "u": "%", "estado": "no_regula" }, "alturaMax": { "v": 0, "u": "m", "estado": "no_regula" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZAG", "nombre": "Zona Amortiguamiento Agrícola",
+    "transecto": "T2b", "clasificaciones": [], "revisado": false,
+    "nota": "DUDA: se llama de amortiguamiento agrícola pero el plan le da 75% de cobertura, que no corresponde a un rural puro. Por eso T2b (rural mosaico) y no T2a. Hay que revisarlo contra el reglamento.",
+    "parametros": { "coberturaMax": { "v": 75, "u": "%", "estado": "ok" }, "alturaMax": { "v": 7, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZRBD", "nombre": "Zona residencial de baja densidad",
+    "transecto": "T3", "clasificaciones": [], "revisado": false, "nota": null,
+    "parametros": { "coberturaMax": { "v": 50, "u": "%", "estado": "ok" }, "alturaMax": { "v": 7, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZRMD", "nombre": "Zona residencial de media densidad",
+    "transecto": "T4", "clasificaciones": [], "revisado": false, "nota": null,
+    "parametros": { "coberturaMax": { "v": 60, "u": "%", "estado": "ok" }, "alturaMax": { "v": 10.5, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZRMAD", "nombre": "Zona residencial de media alta densidad",
+    "transecto": "T4", "clasificaciones": [], "revisado": false,
+    "nota": "OJO: en Escazú ZRMAD es MEDIA ALTA densidad; en Cartago el mismo código ZRMAD es MUY ALTA densidad. El código no se puede comparar entre cantones, solo la equivalencia.",
+    "parametros": { "coberturaMax": { "v": 70, "u": "%", "estado": "ok" }, "alturaMax": { "v": 10.5, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZRAD", "nombre": "Zona residencial de alta densidad",
+    "transecto": "T4", "clasificaciones": [], "revisado": false,
+    "nota": "Alta densidad pero sin mezcla de usos: por eso T4 y no T5.",
+    "parametros": { "coberturaMax": { "v": 70, "u": "%", "estado": "ok" }, "alturaMax": { "v": 11, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZRAAD", "nombre": "Zona residencial de alta alta densidad",
+    "transecto": "T5", "clasificaciones": [], "revisado": false,
+    "nota": "DUDA: es la residencial más intensa del plan pero altura_1 trae 7 m, menos que ZRAD. Es casi seguro que la altura real está en altura_2/3/4. Revisar antes de comparar alturas.",
+    "parametros": { "coberturaMax": { "v": 75, "u": "%", "estado": "ok" }, "alturaMax": { "v": 7, "u": "m", "estado": "ok", "duda": true } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCL", "nombre": "Zona de comercio lineal",
+    "transecto": "T5", "clasificaciones": [], "revisado": false,
+    "nota": "Corredor comercial sobre vía: encaja en el centro/corredor urbano.",
+    "parametros": { "coberturaMax": { "v": 80, "u": "%", "estado": "ok" }, "alturaMax": { "v": 10.5, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZMLDS", "nombre": "Zona Mixta Lineal para el Desarrollo Sostenible",
+    "transecto": "T5", "clasificaciones": [], "revisado": false, "nota": null,
+    "parametros": { "coberturaMax": { "v": 80, "u": "%", "estado": "ok" }, "alturaMax": { "v": 11, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCEA", "nombre": "Zona de construcción de edificios en altura",
+    "transecto": "T5", "clasificaciones": [], "revisado": false,
+    "nota": "altura_1 viene en 0: la altura de esta zona está en los otros campos de altura. Cobertura baja (35%) con edificio alto = torre con retiro.",
+    "parametros": { "coberturaMax": { "v": 35, "u": "%", "estado": "ok" }, "alturaMax": { "v": null, "u": "m", "estado": "no_determinado" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCPCE", "nombre": "Zona de comercio puntual centro de Escazú",
+    "transecto": "T6", "clasificaciones": [], "revisado": false,
+    "nota": "Centro histórico del cantón: es el núcleo urbano del plan.",
+    "parametros": { "coberturaMax": { "v": 80, "u": "%", "estado": "ok" }, "alturaMax": { "v": 7, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCPSA", "nombre": "Zona de comercio puntual centro de San Antonio",
+    "transecto": "T5", "clasificaciones": [], "revisado": false,
+    "nota": "Centro de distrito, no el núcleo cantonal: T5.",
+    "parametros": { "coberturaMax": { "v": 80, "u": "%", "estado": "ok" }, "alturaMax": { "v": 7, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCPSR", "nombre": "Zona de comercio puntual San Rafael",
+    "transecto": "T5", "clasificaciones": [], "revisado": false, "nota": null,
+    "parametros": { "coberturaMax": { "v": 80, "u": "%", "estado": "ok" }, "alturaMax": { "v": 14, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCPTM", "nombre": "Zona de Comercio puntual Trejos Montealegre",
+    "transecto": "T5", "clasificaciones": [], "revisado": false, "nota": null,
+    "parametros": { "coberturaMax": { "v": 80, "u": "%", "estado": "ok" }, "alturaMax": { "v": 21, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCPM", "nombre": "Zona de comercio puntual Multiplaza",
+    "transecto": "T5", "clasificaciones": [], "revisado": false,
+    "nota": "DUDA: es un centro comercial de un solo propietario, 38 m de altura. Por intensidad es T5; por régimen podría ser ZE. Decidir con criterio del cantón.",
+    "parametros": { "coberturaMax": { "v": 80, "u": "%", "estado": "ok" }, "alturaMax": { "v": 38, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZMPIC", "nombre": "Zona Mixta Pequeña Industria y Comercio",
+    "transecto": "ZE", "clasificaciones": ["industrial"], "revisado": false, "nota": null,
+    "parametros": { "coberturaMax": { "v": 60, "u": "%", "estado": "ok" }, "alturaMax": { "v": 14, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCS", "nombre": "Zona Campo Santo",
+    "transecto": "ZE", "clasificaciones": ["institucional"], "revisado": false,
+    "nota": "Cementerio: uso único, fuera del gradiente.",
+    "parametros": { "coberturaMax": { "v": 0, "u": "%", "estado": "no_regula" }, "alturaMax": { "v": 0, "u": "m", "estado": "no_regula" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCEAC", "nombre": "Zona de control especial Alto Carrizal",
+    "transecto": "ZE", "clasificaciones": [], "revisado": false,
+    "nota": "Zona de control especial: régimen propio por sector. Por intensidad (30% cobertura, 21 m) se parecería a T4, pero el plan la trata como excepción.",
+    "parametros": { "coberturaMax": { "v": 30, "u": "%", "estado": "ok" }, "alturaMax": { "v": 21, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCEBH", "nombre": "Zona de control especial Bello Horizonte",
+    "transecto": "ZE", "clasificaciones": [], "revisado": false,
+    "nota": "Control especial. Por intensidad se parecería a T4.",
+    "parametros": { "coberturaMax": { "v": 50, "u": "%", "estado": "ok" }, "alturaMax": { "v": 14, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCERT", "nombre": "Zona de control especial Río Tiribí",
+    "transecto": "ZE", "clasificaciones": ["proteccion"], "revisado": false,
+    "nota": "Control especial asociado al cauce del Tiribí: lleva además protección encimada.",
+    "parametros": { "coberturaMax": { "v": 50, "u": "%", "estado": "ok" }, "alturaMax": { "v": 14, "u": "m", "estado": "ok" } } },
+
+  { "plan": "escazu-2025", "canton": "Escazú", "cantonCod": "102",
+    "codigo": "ZCECRCC", "nombre": "Zona de Control Especial Costa Rica Country Club",
+    "transecto": "ZE", "clasificaciones": [], "revisado": false,
+    "nota": "DUDA: cobertura 0% con altura 28 m. La combinación no se sostiene sola; casi seguro los parámetros reales están en la ficha urbanística.",
+    "parametros": { "coberturaMax": { "v": 0, "u": "%", "estado": "no_determinado", "duda": true }, "alturaMax": { "v": 28, "u": "m", "estado": "ok" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZP", "nombre": "Zona de Protección",
+    "transecto": "T0", "clasificaciones": ["proteccion"], "revisado": false, "nota": null,
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZPRQ", "nombre": "Zona de Protección de Ríos y Quebradas",
+    "transecto": "T0", "clasificaciones": ["proteccion"], "revisado": false,
+    "nota": "Protección de cauces. Se encima sobre otras zonas: una finca puede estar en ZPRQ y además en la zona de fondo.",
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZPP", "nombre": "Zona de Protección Paisajística",
+    "transecto": "T1", "clasificaciones": ["proteccion"], "revisado": false,
+    "nota": "Protege el paisaje sin prohibir del todo: por eso T1 y no T0.",
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZAG", "nombre": "Zona Agropecuaria",
+    "transecto": "T2a", "clasificaciones": [], "revisado": false,
+    "nota": "Mismo código ZAG que en Escazú, pero acá es agropecuaria plena y allá es de amortiguamiento. Otra prueba de que el código no se compara entre cantones.",
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZR", "nombre": "Zona Rural",
+    "transecto": "T2b", "clasificaciones": [], "revisado": false, "nota": null,
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZRMBD", "nombre": "Zona Residencial Muy Baja Densidad",
+    "transecto": "T3", "clasificaciones": [], "revisado": false, "nota": null,
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZRBD", "nombre": "Zona Residencial Baja Densidad",
+    "transecto": "T3", "clasificaciones": [], "revisado": false, "nota": null,
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZRMD", "nombre": "Zona Residencial Media Densidad",
+    "transecto": "T4", "clasificaciones": [], "revisado": false, "nota": null,
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZRAD", "nombre": "Zona Residencial Alta Densidad",
+    "transecto": "T4", "clasificaciones": [], "revisado": false, "nota": null,
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZRMAD", "nombre": "Zona Residencial Muy Alta Densidad",
+    "transecto": "T5", "clasificaciones": [], "revisado": false,
+    "nota": "OJO: en Cartago ZRMAD es MUY ALTA densidad; en Escazú el mismo código es MEDIA ALTA. Es la zona residencial más intensa del plan, con 33 m de altura.",
+    "parametros": { "alturaMax": { "v": 33, "u": "m", "txt": "33 m", "estado": "ok" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZMV", "nombre": "Zona de Uso Mixto con Vivienda",
+    "transecto": "T5", "clasificaciones": [], "revisado": false,
+    "nota": "Aparece con dos valores de altura en el servicio ('-' y '33 m'): hay polígonos de esta zona con régimen distinto. Hay que separarlos en dos filas cuando se sepa qué los distingue.",
+    "parametros": { "alturaMax": { "v": 33, "u": "m", "txt": "33 m", "estado": "ok", "duda": true } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZRU A", "nombre": "Zona de Regeneración Urbana",
+    "transecto": "T5", "clasificaciones": ["plan_parcial"], "revisado": false,
+    "nota": "El plan no fija altura: pone 'PP', que remite a plan parcial. La equivalencia es tentativa.",
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "PP", "estado": "remite" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZRU B", "nombre": "Zona de Rehabilitación Urbana",
+    "transecto": "T5", "clasificaciones": ["plan_parcial"], "revisado": false,
+    "nota": "Igual que ZRU A: los parámetros se definen en plan parcial.",
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "PP", "estado": "remite" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZMI", "nombre": "Zona de Uso Mixto Industrial Comercial",
+    "transecto": "ZE", "clasificaciones": ["industrial"], "revisado": false,
+    "nota": "En la simbología del visor aparece como ZMI-C.",
+    "parametros": { "alturaMax": { "v": 33, "u": "m", "txt": "33 m", "estado": "ok" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZI(A)", "nombre": "Zona de Uso Industrial tipo A(III)",
+    "transecto": "ZE", "clasificaciones": ["industrial"], "revisado": false,
+    "nota": "Cartago separa la industria en tres tipos (A/B/C, que el plan numera III/II/I). Los tres van a ZE, pero el tipo se conserva en el nombre.",
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZI(B)", "nombre": "Zona de Uso Industrial tipo B(II)",
+    "transecto": "ZE", "clasificaciones": ["industrial"], "revisado": false, "nota": null,
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZI(C)", "nombre": "Zona de Uso Industrial tipo C(I)",
+    "transecto": "ZE", "clasificaciones": ["industrial"], "revisado": false, "nota": null,
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZPI", "nombre": "Zona de Uso Público Institucional",
+    "transecto": "ZE", "clasificaciones": ["institucional"], "revisado": false, "nota": null,
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZRD", "nombre": "Zona de Uso Recreativo-Deportivo-Productivo",
+    "transecto": "ZE", "clasificaciones": [], "revisado": false,
+    "nota": "En la simbología del visor aparece como ZRD-P.",
+    "parametros": { "alturaMax": { "v": 33, "u": "m", "txt": "33 m", "estado": "ok" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZIHA", "nombre": "Zona de Interés Histórico Arquitectónico",
+    "transecto": "ZE", "clasificaciones": ["patrimonio"], "revisado": false,
+    "nota": "El código ZIHA carga DOS clasificaciones en el mismo servicio: esta y ZIHA-Conservación. Es el caso de la zona con más de una clasificación.",
+    "parametros": { "alturaMax": { "v": 33, "u": "m", "txt": "33 m", "estado": "ok" } } },
+
+  { "plan": "cartago-2024", "canton": "Cartago", "cantonCod": "301",
+    "codigo": "ZIHA", "nombre": "ZIHA-Conservación",
+    "transecto": "ZE", "clasificaciones": ["patrimonio"], "revisado": false,
+    "nota": "Segunda clasificación bajo el mismo código ZIHA, con régimen más estricto (conservación). Se guarda como fila aparte porque el nombre original es distinto.",
+    "parametros": { "alturaMax": { "v": null, "u": "m", "txt": "-", "estado": "no_determinado" } } }
+
+ ]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es" data-app="oliva">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORDENA · Estado de los planes reguladores de Costa Rica · PlanoExactoCR</title>
+<meta name="description" content="Mapa nacional del estado de los planes reguladores de Costa Rica: qué cantón tiene plan, de qué año y cuán viejo es, según el listado del INVU y su publicación en La Gaceta.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
+<link rel="stylesheet" href="ordena.css">
+</head>
+<body>
+<div class="franja"></div>
+<header class="top">
+  <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Ordena</span></span></a>
+  <nav>
+    <a href="visor.html">Visor normativo</a>
+    <a href="metodologia.html">Metodología</a>
+    <a href="https://planoexactocr.com">PlanoExactoCR</a>
+  </nav>
+</header>
+
+<main class="wrap portada">
+  <p class="eyebrow">Capa normativa nacional</p>
+  <h1>¿Qué cantones de Costa Rica tienen plan regulador, y de cuándo?</h1>
+  <div class="intro">
+    <p>
+      Esta portada no usa ni un polígono de zonificación: se arma solo con el listado del INVU
+      y la publicación de cada plan en La Gaceta. Muestra, para los 84 cantones, si hay plan
+      regulador vigente, de qué año es, si cubre todo el cantón o solo una parte, y en qué
+      trámite está. Hacé clic en un cantón para ver su ficha.
+    </p>
+  </div>
+
+  <div class="cifras" id="cifras" aria-live="polite"></div>
+
+  <div class="mapa-nacional">
+    <div id="mapa"></div>
+    <aside class="ficha-canton" id="ficha" hidden aria-live="polite">
+      <button type="button" class="cerrar" id="fichaCerrar" aria-label="Cerrar ficha">✕</button>
+      <div id="fichaCuerpo"></div>
+    </aside>
+  </div>
+
+  <div class="leyenda">
+    <h3>Cómo leer el mapa</h3>
+    <ul id="leyenda"></ul>
+    <p class="mut" style="margin:10px 0 0">
+      La antigüedad se cuenta desde el año de la publicación que reporta el INVU. Un plan de
+      hace más de 25 años se redactó con otra ley, otra cartografía y otro país.
+    </p>
+  </div>
+
+  <section class="por-provincia" id="porProvincia" aria-label="Estado por provincia y cantón"></section>
+
+  <section class="fuentes">
+    <h3>De dónde sale esto</h3>
+    <ul>
+      <li>Listado de estado de los planes reguladores por cantón del <b>INVU</b>, con la publicación de cada plan en <b>La Gaceta</b>, tal como lo reporta el listado (los textos del trámite se muestran sin resumir).</li>
+      <li>Límites cantonales del <b>IGN</b> vía SNIT, los mismos que usan las demás apps de PlanoExacto.</li>
+    </ul>
+    <p style="margin-top:12px">
+      Esto describe el <b>estado del trámite</b> de cada plan, no su contenido. Para ver la
+      zonificación traducida a una escala comparable, entrá al <a href="visor.html">visor normativo</a>.
+    </p>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>

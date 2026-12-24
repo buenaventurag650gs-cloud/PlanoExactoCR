@@ -2390,6 +2390,7 @@ const FAMILIA_SITIOS = [
   { nombre: "CALIBRADOR PR", url: "https://calibra.planoexactocr.com/" },
   { nombre: "CELESTE", url: "https://celeste.planoexactocr.com/" },
   { nombre: "MESOAMÉRICA", url: "https://mesoamerica.planoexactocr.com/" },
+  { nombre: "ORDENA", url: "https://ordena.planoexactocr.com/" },
 ];
 
 // Formateo propio en vez de toLocaleString: los Workers no siempre traen los datos de idioma

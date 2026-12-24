@@ -1,0 +1,330 @@
+/* ORDENA — portada pública: mapa nacional de estado de los planes reguladores.
+
+   Qué hace, en corto:
+     1. pide dos archivos al Worker (el estado de los planes por cantón y la cédula de los
+        84 cantones, que es la que dice a qué provincia pertenece cada uno),
+     2. le pone un color a cada cantón según si tiene plan y de qué año es,
+     3. lo dibuja en un mapa y arma la tabla por provincia.
+
+   No necesita cuenta: todo lo que usa es público (listado del INVU + La Gaceta). */
+(function () {
+  "use strict";
+
+  var ANIO = new Date().getFullYear();
+
+  // Los cinco estados con los que se pinta el mapa. El orden es el de la leyenda.
+  var ESTADOS = [
+    { id: "sin",   color: "#CFC9BC", texto: "Sin plan regulador ni trámite en el INVU" },
+    { id: "elab",  color: "#E0C07A", texto: "Sin plan, en elaboración" },
+    { id: "viejo", color: "#C8553D", texto: "Plan vigente de más de 25 años" },
+    { id: "medio", color: "#BA7031", texto: "Plan vigente de 11 a 25 años" },
+    { id: "nuevo", color: "#159B75", texto: "Plan vigente de 10 años o menos" }
+  ];
+  var POR_ID = {};
+  ESTADOS.forEach(function (e) { POR_ID[e.id] = e; });
+
+  // Orden habitual de las provincias de Costa Rica, empezando por San José.
+  var PROVINCIAS = ["San José", "Alajuela", "Cartago", "Heredia", "Guanacaste", "Puntarenas", "Limón"];
+
+  // Compara nombres de cantón sin depender de tildes ni mayúsculas (cada institución los
+  // escribe distinto; es el mismo problema que resuelve cantones.json en las otras apps).
+  function clave(s) {
+    return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
+  }
+
+  // ¿Hay un trámite abierto en el INVU? Se lee del texto del estado, sin resumirlo.
+  // Ojo con "Sin Proceso en el INVU": esa frase contiene la palabra "proceso" pero significa
+  // justo lo contrario, así que se descarta primero.
+  function tramiteAbierto(cat) {
+    var t = clave(cat);
+    if (/SIN PROCESO/.test(t)) return false;
+    return /PROCESO|ACTUALIZACION|REVISION|ACOMPANAMIENTO|SUBSANACION/.test(t);
+  }
+
+  function clasificar(p) {
+    if (!p.si) {
+      return /ELABORACION|APROBADO POR INVU/.test(clave(p.cat)) ? "elab" : "sin";
+    }
+    if (!p.anno) return "medio"; // tiene plan pero el listado no trae año
+    var edad = ANIO - p.anno;
+    if (edad <= 10) return "nuevo";
+    if (edad <= 25) return "medio";
+    return "viejo";
+  }
+
+  function pedir(archivo) {
+    return fetch("/api/publico/" + archivo, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status + " al leer " + archivo);
+      return r.json();
+    });
+  }
+
+  function texto(el, s) { el.textContent = s == null ? "" : String(s); }
+
+  // ---------- Leyenda ----------
+  function pintarLeyenda() {
+    var ul = document.getElementById("leyenda");
+    ul.innerHTML = "";
+    ESTADOS.forEach(function (e) {
+      var li = document.createElement("li");
+      var sw = document.createElement("span");
+      sw.className = "sw";
+      sw.style.background = e.color;
+      li.appendChild(sw);
+      li.appendChild(document.createTextNode(e.texto));
+      ul.appendChild(li);
+    });
+    var li = document.createElement("li");
+    var sw = document.createElement("span");
+    sw.className = "sw rayado";
+    sw.style.background = "var(--panel)";
+    li.appendChild(sw);
+    li.appendChild(document.createTextNode("Rayado: con trámite abierto en el INVU"));
+    ul.appendChild(li);
+  }
+
+  // ---------- Cifras de arriba ----------
+  function pintarCifras(filas) {
+    var cont = document.getElementById("cifras");
+    var conPlan = filas.filter(function (f) { return f.p.si; });
+    var nuevos = filas.filter(function (f) { return f.estado === "nuevo"; }).length;
+    var viejos = filas.filter(function (f) { return f.estado === "viejo"; }).length;
+    var tramite = filas.filter(function (f) { return f.tramite; }).length;
+
+    // Mediana de antigüedad entre los que sí tienen plan y año.
+    var anios = conPlan.map(function (f) { return f.p.anno; }).filter(Boolean).sort(function (a, b) { return a - b; });
+    var mediana = anios.length ? anios[Math.floor(anios.length / 2)] : null;
+
+    var cajas = [
+      { n: conPlan.length + " de " + filas.length, t: "cantones con plan regulador vigente" },
+      { n: nuevos, t: "con plan de 10 años o menos" },
+      { n: viejos, t: "con plan de más de 25 años" },
+      { n: mediana ? String(mediana) : "—", t: "año del plan típico (mediana)" },
+      { n: tramite, t: "con trámite abierto en el INVU" }
+    ];
+    cont.innerHTML = "";
+    cajas.forEach(function (c) {
+      var d = document.createElement("div");
+      d.className = "caja";
+      var n = document.createElement("span"); n.className = "n"; texto(n, c.n);
+      var t = document.createElement("span"); t.className = "t"; texto(t, c.t);
+      d.appendChild(n); d.appendChild(t);
+      cont.appendChild(d);
+    });
+  }
+
+  // ---------- Ficha del cantón ----------
+  var fichaEl = document.getElementById("ficha");
+  var fichaCuerpo = document.getElementById("fichaCuerpo");
+  document.getElementById("fichaCerrar").addEventListener("click", function () { fichaEl.hidden = true; });
+
+  function fila(dl, etiqueta, valor) {
+    var dt = document.createElement("dt"); texto(dt, etiqueta);
+    var dd = document.createElement("dd");
+    if (valor == null || valor === "") { dd.className = "nd"; texto(dd, "no reportado"); }
+    else texto(dd, valor);
+    dl.appendChild(dt); dl.appendChild(dd);
+  }
+
+  function abrirFicha(f) {
+    var p = f.p;
+    fichaCuerpo.innerHTML = "";
+    var h = document.createElement("h3"); texto(h, p.canton);
+    var pr = document.createElement("p"); pr.className = "prov"; texto(pr, f.prov || "");
+    fichaCuerpo.appendChild(h); fichaCuerpo.appendChild(pr);
+
+    var dl = document.createElement("dl");
+    fila(dl, "Plan vigente", p.si ? "Sí" : "No");
+    fila(dl, "Año", p.anno || null);
+    if (p.si && p.anno) fila(dl, "Antigüedad", (ANIO - p.anno) + " años");
+    fila(dl, "Cobertura", p.escala === "NO" ? null : p.escala);
+    fichaCuerpo.appendChild(dl);
+
+    // El texto del estado se muestra completo, sin resumir: es el dato del INVU.
+    var est = document.createElement("p");
+    est.className = "gaceta";
+    est.innerHTML = "<b>Estado según el INVU:</b> ";
+    est.appendChild(document.createTextNode(p.cat || "no reportado"));
+    fichaCuerpo.appendChild(est);
+
+    if (p.pub) {
+      var g = document.createElement("p");
+      g.className = "gaceta";
+      g.innerHTML = "<b>Publicación en La Gaceta:</b> ";
+      g.appendChild(document.createTextNode(p.pub));
+      fichaCuerpo.appendChild(g);
+    }
+
+    if (f.tieneZonificacion) {
+      var a = document.createElement("p");
+      a.style.marginTop = "12px";
+      a.innerHTML = '<a href="visor.html?canton=' + encodeURIComponent(p.canton) + '">Ver su zonificación en el visor normativo →</a>';
+      fichaCuerpo.appendChild(a);
+    }
+
+    fichaEl.hidden = false;
+  }
+
+  // ---------- Tabla por provincia ----------
+  function pintarProvincias(filas) {
+    var cont = document.getElementById("porProvincia");
+    cont.innerHTML = "";
+    var tabla = document.createElement("table");
+    var cap = document.createElement("caption");
+    texto(cap, "Cantón por cantón, agrupado por provincia");
+    tabla.appendChild(cap);
+
+    var thead = document.createElement("thead");
+    var trh = document.createElement("tr");
+    ["Cantón", "Plan", "Año", "Antigüedad", "Cobertura"].forEach(function (t, i) {
+      var th = document.createElement("th");
+      if (i >= 2) th.className = "num";
+      texto(th, t);
+      trh.appendChild(th);
+    });
+    thead.appendChild(trh);
+    tabla.appendChild(thead);
+
+    var tbody = document.createElement("tbody");
+    PROVINCIAS.forEach(function (prov) {
+      var dela = filas.filter(function (f) { return f.prov === prov; })
+        .sort(function (a, b) { return a.p.canton.localeCompare(b.p.canton, "es"); });
+      if (!dela.length) return;
+
+      var conPlan = dela.filter(function (f) { return f.p.si; }).length;
+      var tr = document.createElement("tr");
+      tr.className = "prov-fila";
+      var td = document.createElement("td");
+      td.colSpan = 5;
+      texto(td, prov + " — " + conPlan + " de " + dela.length + " cantones con plan vigente");
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+
+      dela.forEach(function (f) {
+        var p = f.p;
+        var r = document.createElement("tr");
+
+        var c1 = document.createElement("td");
+        var punto = document.createElement("span");
+        punto.className = "punto";
+        punto.style.background = POR_ID[f.estado].color;
+        punto.title = POR_ID[f.estado].texto;
+        c1.appendChild(punto);
+        c1.appendChild(document.createTextNode(p.canton));
+        if (f.tieneZonificacion) {
+          var marca = document.createElement("span");
+          marca.className = "bandera-licencia";
+          texto(marca, "con zonificación");
+          c1.appendChild(marca);
+        }
+        r.appendChild(c1);
+
+        var c2 = document.createElement("td");
+        texto(c2, p.si ? "Vigente" : (f.estado === "elab" ? "En elaboración" : "No"));
+        if (f.tramite) texto(c2, c2.textContent + " · trámite abierto");
+        r.appendChild(c2);
+
+        var c3 = document.createElement("td"); c3.className = "num"; texto(c3, p.anno || "—"); r.appendChild(c3);
+        var c4 = document.createElement("td"); c4.className = "num"; texto(c4, p.si && p.anno ? (ANIO - p.anno) + " años" : "—"); r.appendChild(c4);
+        var c5 = document.createElement("td"); c5.className = "num"; texto(c5, p.escala && p.escala !== "NO" ? p.escala : "—"); r.appendChild(c5);
+
+        // Clic en la fila: abre la ficha y, si el mapa ya está dibujado, centra ese cantón.
+        r.addEventListener("click", function () {
+          abrirFicha(f);
+          if (f.capa && f.capa.getBounds) {
+            try { f.capa._map.fitBounds(f.capa.getBounds(), { padding: [30, 30] }); } catch (e) { /* el mapa todavía no está listo */ }
+          }
+        });
+        tbody.appendChild(r);
+      });
+    });
+    tabla.appendChild(tbody);
+    cont.appendChild(tabla);
+  }
+
+  // ---------- Mapa ----------
+  function pintarMapa(geo, filas, porClave) {
+    var mapa = L.map("mapa", { scrollWheelZoom: false, attributionControl: true });
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Estado de los planes: INVU y La Gaceta',
+      maxZoom: 18
+    }).addTo(mapa);
+
+    var capa = L.geoJSON(geo, {
+      style: function (feat) {
+        var f = porClave[clave(feat.properties.canton)];
+        var e = f ? POR_ID[f.estado] : POR_ID.sin;
+        return {
+          color: "#073B32",
+          weight: f && f.tramite ? 2.2 : 0.8,
+          dashArray: f && f.tramite ? "5 4" : null,
+          fillColor: e.color,
+          fillOpacity: 0.82
+        };
+      },
+      onEachFeature: function (feat, lyr) {
+        var f = porClave[clave(feat.properties.canton)];
+        if (!f) return;
+        f.capa = lyr;
+        lyr.bindTooltip(f.p.canton + " · " + (f.p.si ? (f.p.anno || "año no reportado") : "sin plan"), { sticky: true });
+        lyr.on("click", function () { abrirFicha(f); });
+        lyr.on("mouseover", function () { lyr.setStyle({ fillOpacity: 0.95 }); });
+        lyr.on("mouseout", function () { lyr.setStyle({ fillOpacity: 0.82 }); });
+      }
+    }).addTo(mapa);
+
+    try { mapa.fitBounds(capa.getBounds(), { padding: [12, 12] }); }
+    catch (e) { mapa.setView([9.9, -84.1], 8); }
+  }
+
+  // ---------- Arranque ----------
+  pintarLeyenda();
+
+  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json")])
+    .then(function (res) {
+      var geo = res[0];
+      var cantones = res[1].cantones || [];
+      var cobertura = res[2].cantones || [];
+
+      var provDe = {};
+      cantones.forEach(function (c) {
+        provDe[clave(c.nombre)] = c.prov;
+        (c.alias || []).forEach(function (a) { provDe[clave(a)] = c.prov; });
+      });
+
+      // Cantones de los que ORDENA ya tiene la zonificación traducida. Viene del catálogo
+      // (datos/planes.json) a través de /api/publico/cobertura.json, así que se actualiza solo
+      // cada vez que se agrega un cantón: no hay una lista que mantener a mano acá.
+      var CON_ZONIFICACION = {};
+      cobertura.forEach(function (c) {
+        if (c.conGeometria > 0) CON_ZONIFICACION[clave(c.canton)] = true;
+      });
+
+      var filas = (geo.features || []).map(function (feat) {
+        var p = feat.properties || {};
+        var k = clave(p.canton);
+        return {
+          p: p,
+          prov: provDe[k] || "",
+          estado: clasificar(p),
+          tramite: tramiteAbierto(p.cat),
+          tieneZonificacion: !!CON_ZONIFICACION[k]
+        };
+      });
+
+      var porClave = {};
+      filas.forEach(function (f) { porClave[clave(f.p.canton)] = f; });
+
+      pintarCifras(filas);
+      pintarMapa(geo, filas, porClave);
+      pintarProvincias(filas);
+    })
+    .catch(function (e) {
+      var cont = document.getElementById("cifras");
+      cont.innerHTML = "";
+      var d = document.createElement("div");
+      d.className = "caja";
+      texto(d, "No se pudo cargar el estado de los planes reguladores. " + e.message);
+      cont.appendChild(d);
+    });
+})();

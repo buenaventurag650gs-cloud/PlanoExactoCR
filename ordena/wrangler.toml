@@ -1,0 +1,45 @@
+# ORDENA (by PlanoExacto) — la capa normativa nacional: los planes reguladores de todo Costa Rica
+# traducidos a una sola escala comparable (el transecto de CALIBRA).
+# Worker aparte del público (planoexactocr), del municipal (planoexacto-muni), de OBSERVA y de
+# PULSO: mismo repositorio, mismo dominio planoexactocr.com.
+#
+# ORDENA no es otro visor cartográfico: ATLAS muestra la cartografía de un cantón a su
+# municipalidad; ORDENA muestra la norma de todos los cantones en la misma escala. No se
+# duplican capas entre los dos.
+#
+# Acceso en dos niveles (ver worker.js):
+#   - la portada con el mapa nacional de estado de los planes reguladores es pública;
+#   - el visor normativo pide cuenta propia (correo), aprobada a mano desde el admin.
+# Usa la MISMA base D1 "planoexactocr-usuarios" que el Worker principal, para que el admin de
+# planoexactocr.com pueda activar estas cuentas desde su panel.
+name = "planoexacto-ordena"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+# Subdominio propio bajo la misma zona planoexactocr.com.
+# workers_dev = false: sin la dirección pública *.workers.dev, para que no haya una segunda
+# puerta de entrada al sitio además de ordena.planoexactocr.com.
+workers_dev = false
+routes = [
+  { pattern = "ordena.planoexactocr.com", custom_domain = true }
+]
+
+[vars]
+# Dominio del panel al que apuntan los avisos, y correo que los recibe.
+DOMINIO = "planoexactocr.com"
+AVISOS_A = "planoexactocr@gmail.com"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "none"
+
+# Misma base que planoexactocr (binding DB): guarda la tabla ordena_usuarios.
+[[d1_databases]]
+binding = "DB"
+database_name = "planoexactocr-usuarios"
+
+# Envío de los avisos de cuenta nueva desde avisos@planoexactocr.com (Email Routing de Cloudflare)
+[[send_email]]
+name = "AVISOS"

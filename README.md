@@ -19,6 +19,9 @@ PlanoExactoCR: visor de remates judiciales de fincas en Costa Rica, ubicados por
   de país completo (85% más livianos), trayendo la versión precisa del IGN solo al hacer
   zoom a una zona puntual — ver `observa/app.js`. El resto de apps (remates, atlas, pulso)
   sigue usando la precisa, que no cambia.
+- `ordena/` — ORDENA (`ordena.planoexactocr.com`): los planes reguladores de todo el país
+  traducidos a una sola escala comparable (el transecto de CALIBRA). Portada pública con el
+  mapa nacional de estado de los planes; visor normativo con cuenta. Ver `ordena/README.md`.
 - `scripts/` — extractor de edictos y armado de datos (base del robot diario).
 
 ## Fuentes
