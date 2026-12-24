@@ -162,6 +162,43 @@
       fichaCuerpo.appendChild(a);
     }
 
+    // Mientras no haya zonificación propia en ORDENA, al menos se enlaza el reglamento y la
+    // cartografía tal como se encontraron (ver datos/enlaces.json) — mejor un enlace sin
+    // verificar que ningún enlace.
+    if (f.enlaces && (f.enlaces.reglamento || f.enlaces.cartografia)) {
+      var caja = document.createElement("div");
+      caja.className = "enlaces-doc";
+      if (f.enlaces.confianza === "sin_verificar") {
+        var av = document.createElement("p");
+        av.className = "nota-zona duda";
+        texto(av, "Enlace encontrado en una búsqueda, sin confirmar que sea el texto vigente.");
+        caja.appendChild(av);
+      }
+      if (f.enlaces.reglamento) {
+        var pr2 = document.createElement("p");
+        var lr = document.createElement("a");
+        lr.href = f.enlaces.reglamento.url; lr.target = "_blank"; lr.rel = "noopener";
+        texto(lr, "Reglamento (PDF) →");
+        pr2.appendChild(lr);
+        if (f.enlaces.reglamento.titulo) { var sr = document.createElement("span"); sr.className = "mut"; texto(sr, " — " + f.enlaces.reglamento.titulo); pr2.appendChild(sr); }
+        caja.appendChild(pr2);
+      }
+      if (f.enlaces.cartografia) {
+        var pc = document.createElement("p");
+        var lc = document.createElement("a");
+        lc.href = f.enlaces.cartografia.url; lc.target = "_blank"; lc.rel = "noopener";
+        texto(lc, "Cartografía →");
+        pc.appendChild(lc);
+        if (f.enlaces.cartografia.titulo) { var sc = document.createElement("span"); sc.className = "mut"; texto(sc, " — " + f.enlaces.cartografia.titulo); pc.appendChild(sc); }
+        caja.appendChild(pc);
+      }
+      if (f.enlaces.nota) {
+        var n2 = document.createElement("p"); n2.className = "mut"; texto(n2, f.enlaces.nota);
+        caja.appendChild(n2);
+      }
+      fichaCuerpo.appendChild(caja);
+    }
+
     fichaEl.hidden = false;
   }
 
@@ -281,11 +318,21 @@
   // ---------- Arranque ----------
   pintarLeyenda();
 
-  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json")])
+  // Enlaces a reglamento/cartografía por cantón (datos/enlaces.json): no pasa por el proxy
+  // /api/publico/ porque es un archivo propio de ORDENA, no del sitio principal. Si falla,
+  // la portada sigue funcionando igual, solo sin esos enlaces.
+  function pedirEnlaces() {
+    return fetch("datos/enlaces.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { cantones: {} }; })
+      .catch(function () { return { cantones: {} }; });
+  }
+
+  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces()])
     .then(function (res) {
       var geo = res[0];
       var cantones = res[1].cantones || [];
       var cobertura = res[2].cantones || [];
+      var ENLACES = res[3].cantones || {};
 
       var provDe = {};
       cantones.forEach(function (c) {
@@ -309,7 +356,8 @@
           prov: provDe[k] || "",
           estado: clasificar(p),
           tramite: tramiteAbierto(p.cat),
-          tieneZonificacion: !!CON_ZONIFICACION[k]
+          tieneZonificacion: !!CON_ZONIFICACION[k],
+          enlaces: ENLACES[k] || null
         };
       });
 

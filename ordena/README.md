@@ -25,7 +25,9 @@ prima es la norma.
    cantón tiene plan, de qué año, cuán viejo y en qué trámite está. No usa ni un polígono de
    zonificación: se arma solo con el listado del INVU y La Gaceta, que ya viven en
    `data/planes_reguladores.geojson` del Worker principal. Por eso sirve de portada mientras se
-   consiguen las geometrías.
+   consiguen las geometrías. Para los cantones donde se encontró un reglamento (PDF) o una
+   cartografía publicada, aunque todavía no tengan su zonificación normalizada en ORDENA, la
+   ficha del cantón enlaza esos documentos (ver `datos/enlaces.json`).
 2. **Visor normativo** (`visor.html`) — pide cuenta. Un cantón a la vez, con una barra para
    cambiar entre los que ya tienen geometría, traducido a la misma escala, con su tabla de zonas.
 
@@ -41,6 +43,11 @@ Todo el modelo vive en `datos/`, declarativo, para que **agregar un cantón sea 
 - **`zonas.json`** — **la tabla**. Una fila por zona de un plan: código y nombre originales,
   equivalencia en el transecto, clasificaciones encimadas, parámetros normalizados y nota.
 - **`capas/<plan>.geojson`** — geometría normalizada en WGS84, cuando entra por shapefile.
+- **`enlaces.json`** — por cantón, el enlace al reglamento (PDF) y a la cartografía tal como se
+  encontraron en una revisión, con una bandera `confianza` (`oficial_confirmado` /
+  `sin_verificar`). No implica que ese cantón ya tenga zonificación normalizada: es solo para que
+  la portada muestre algo útil mientras se consigue la geometría. Es público (no pasa por
+  `exigirCuenta`).
 
 ## Las dos reglas que no se negocian
 

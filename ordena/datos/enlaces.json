@@ -1,0 +1,125 @@
+{
+  "_nota": "Enlaces a reglamento (PDF) y cartografía que se encontraron en una revisión del 24/dic/2026, cantón por cantón, fuera del modelo de zonas (zonas.json). No implican que el cantón ya tenga su zonificación normalizada en ORDENA: son solo el documento y/o el mapa tal como la municipalidad (u otra fuente) los publicó. 'confianza' distingue lo verificado en una fuente institucional (oficial_confirmado) de lo que se encontró pero no se abrió a confirmar que sea el texto vigente (sin_verificar). Clave por cantón: mismo formato que data/base/cantones.json (clave, sin tildes, mayúsculas).",
+  "cantones": {
+    "ALAJUELA": {
+      "reglamento": { "url": "https://www.munialajuela.go.cr/cms/api/File/DownloadFile/OtherFiles/2_Reglamento_de_Zonificaci%C3%B3n_17-04-2024_13_15_33.pdf", "titulo": "Reglamento de Zonificación (2024)" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "La municipalidad publica el set completo (zonificación, fraccionamientos, etc.). Hay además un mapa académico (tesis UNA, cantones Alajuela/Grecia/Poás) sin verificar."
+    },
+    "BUENOS AIRES": {
+      "reglamento": { "url": "https://munibuenosaires.go.cr/wp-content/uploads/2024/03/PLAN-REGULADOR2-BA_MAPA.pdf", "titulo": "Plan Regulador — mapa y reglamento" },
+      "cartografia": { "url": "https://munibuenosaires.go.cr/wp-content/uploads/2024/03/PLAN-REGULADOR2-BA_MAPA.pdf", "titulo": "Mismo documento, incluye mapa" },
+      "confianza": "sin_verificar",
+      "nota": "El mismo PDF parece traer mapa y reglamento juntos; falta confirmar si cubre todo el cantón."
+    },
+    "COTO BRUS": {
+      "reglamento": { "url": "https://municotobrus.go.cr/files/folder/", "titulo": "Documentos del Plan Regulador (sin título claro por archivo)" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "Varios PDF con nombres genéricos en el sitio municipal; falta abrir cada uno para identificar cuál es el reglamento vigente."
+    },
+    "CURRIDABAT": {
+      "reglamento": { "url": "https://repositorio.una.ac.cr/", "titulo": "Referencia en repositorio UNA (sin confirmar documento exacto)" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "No se confirmó el reglamento propio de la municipalidad; solo una referencia académica sin verificar."
+    },
+    "DESAMPARADOS": {
+      "reglamento": { "url": "https://auditoria.desamparados.go.cr/sites/default/files/reglamento_plan_de_ordenamiento_territorial_desamparados.pdf", "titulo": "Reglamento del Plan de Ordenamiento Territorial" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Publicado por la propia municipalidad (sitio de auditoría interna)."
+    },
+    "GOICOECHEA": {
+      "reglamento": { "url": "https://transparencia.munigoicoechea.go.cr/", "titulo": "Reglamento General, Zonificación, Fraccionamientos, Vialidad, Construcciones, Renovación, RDS (set completo)" },
+      "cartografia": { "url": "https://transparencia.munigoicoechea.go.cr/", "titulo": "Mapa Oficial 2024 y Zonificación 2024 (PDF)" },
+      "confianza": "oficial_confirmado",
+      "nota": "El mejor caso encontrado después de Escazú y Cartago: reglamento completo y mapas oficiales en el portal de transparencia municipal. Buen candidato para ser el próximo cantón de ORDENA."
+    },
+    "GRECIA": {
+      "reglamento": null,
+      "cartografia": { "url": "https://repositorio.una.ac.cr/", "titulo": "Tesis UNA: Mapa de Zonificación de Alajuela, Grecia y Poás" },
+      "confianza": "sin_verificar",
+      "nota": "Solo cartografía académica; no se encontró el reglamento oficial."
+    },
+    "LA UNION": {
+      "reglamento": { "url": "https://vlex.co.cr/", "titulo": "Reglamento de Renovación Urbana (27-sep-2023)" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "No se halló el reglamento general completo, solo el de renovación urbana. Una nota de prensa confirma que el PR de 2023 es real (\"quinto cantón con plan regulador actualizado\")."
+    },
+    "MONTES DE OCA": {
+      "reglamento": { "url": "https://produs.ucr.ac.cr/", "titulo": "Plan Regulador de Montes de Oca, Vols. 1–8 (PRODUS-UCR)" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "Documento extenso de consultoría UCR/PRODUS; no se confirmó si es la versión vigente publicada en Gaceta. No confundir con el cantón Montes de Oro (Puntarenas), que no está en esta lista."
+    },
+    "NICOYA": {
+      "reglamento": { "url": "https://vozdeguanacaste.com/", "titulo": "Propuesta — Informe Final Comisión Plan Regulador de Nicoya" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "Coberturas de prensa (2020, 2023) describen un proceso incierto o inconcluso; el de 1983 parece no estar digitalizado. Sámara tiene un programa del ICT (Gestión Integral de Destinos), distinto del PRC bajo Ley 6043."
+    },
+    "OSA": {
+      "reglamento": { "url": "https://produs.ucr.ac.cr/", "titulo": "Plan Regulador Cantonal de Osa — Borrador de Reglamentos, Propuestas y Anexos" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "Es un borrador de consultoría (PRODUS-UCR), no la versión publicada en Gaceta."
+    },
+    "POCOCI": {
+      "reglamento": { "url": "https://produs.ucr.ac.cr/", "titulo": "Diagnóstico Plan Regulador de Pococí (tomos)" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "Solo el diagnóstico, no el reglamento final vigente."
+    },
+    "PUNTARENAS": {
+      "reglamento": { "url": "https://www.invu.go.cr/", "titulo": "Plan Proyecto Renovación Urbana Puntarenas (Zona La Punta)" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "Cubre solo el sector La Punta, no el cantón completo. No se encontró el PR cantonal íntegro."
+    },
+    "PEREZ ZELEDON": {
+      "reglamento": { "url": "https://kimuk.conare.ac.cr/", "titulo": "Diagnóstico — Plan Regulador de Pérez Zeledón, Tomo I Físico-Ambiental" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "Solo diagnóstico. La cabecera de este cantón es San Isidro de El General — no confundir con el cantón San Isidro (Heredia), que es otro cantón en esta misma lista."
+    },
+    "SAN CARLOS": {
+      "reglamento": { "url": "https://munisc.go.cr/", "titulo": "Zonificación 2021, Renovación Urbana 2021, Vialidad 2021, Fraccionamiento, Desarrollo Sostenible (set completo)" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Set de reglamentos completo publicado por la municipalidad; no se identificó un mapa aparte."
+    },
+    "SAN JOSE": {
+      "reglamento": { "url": "https://www.msj.go.cr/docu/Reglamentos%20de%20Desarrollo%20Urbano/RDU%202023_Gaceta%20237%20Alcance%20257_21%20de%20diciembre%20del%202023.pdf", "titulo": "Reglamento de Desarrollo Urbano 2023 (Gaceta 237, Alcance 257)" },
+      "cartografia": { "url": "https://www.msj.go.cr/", "titulo": "Carpeta \"Cartografía RDU 2023\" — planos por tema (vialidad, etc.)" },
+      "confianza": "oficial_confirmado",
+      "nota": "Segundo mejor caso encontrado: reglamento y cartografía oficial segmentada por capas."
+    },
+    "SAN PABLO": {
+      "reglamento": { "url": "https://sanpablo.go.cr/", "titulo": "Volumen IV — Informe Parcial Componente Normativo, Tomo II" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "Documentos de un proceso que parece seguir en marcha, no el reglamento final."
+    },
+    "SANTA ANA": {
+      "reglamento": { "url": "https://datosabiertos.santaana.go.cr/dataset/2e3474cc-06b9-40dd-955e-535b1ea48bcb/resource/04e0f1a4-92dc-4343-9ea8-38016c2efddf/download/plan-regulador.pdf", "titulo": "Plan Regulador — portal de Datos Abiertos de Santa Ana" },
+      "cartografia": { "url": "https://datosabiertos.santaana.go.cr/", "titulo": "Portal de Datos Abiertos (falta verificar si incluye shapefile)" },
+      "confianza": "oficial_confirmado",
+      "nota": "Única municipalidad encontrada con portal de datos abiertos propio. Prensa (oct-2026) confirma que puso en vigencia un nuevo plan regulador — candidato fuerte."
+    },
+    "SIQUIRRES": {
+      "reglamento": { "url": "https://siquirres.go.cr/wp-content/uploads/2024/12/DOCUMENTO-PLAN-REGULADOR-DE-SIQUIRRES.pdf", "titulo": "Documento Plan Regulador de Siquirres" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Publicado directo por la municipalidad."
+    },
+    "VAZQUEZ DE CORONADO": {
+      "reglamento": { "url": "https://mail.coromuni.go.cr/media/attachments/2023/02/10/plan-regulador-completo.pdf", "titulo": "Plan Regulador completo" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "Dominio de la Municipalidad de Coronado; falta confirmar que el PDF corresponda al texto vigente."
+    }
+  }
+}

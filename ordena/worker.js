@@ -35,6 +35,7 @@ const LIBRE = new Set([
   "/app.js",
   "/favicon.svg",
   "/datos/transecto.json",
+  "/datos/enlaces.json",
 ]);
 
 const esLibre = (p) => LIBRE.has(p) || p.startsWith("/api/publico/") || p.startsWith("/assets/");
