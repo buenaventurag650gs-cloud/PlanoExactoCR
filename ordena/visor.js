@@ -123,22 +123,46 @@
 
     var barra = document.createElement("div");
     barra.style.padding = "10px 14px 0";
-    var tbar = document.createElement("div"); tbar.className = "transecto";
+    var tbar = document.createElement("div"); tbar.className = "transecto clicable";
     var tnom = document.createElement("div"); tnom.className = "transecto-nombres";
     var tpie = document.createElement("p"); tpie.className = "mut"; tpie.style.margin = "6px 0 0"; tpie.style.fontSize = "12px";
     barra.appendChild(tbar); barra.appendChild(tnom); barra.appendChild(tpie);
     sec.appendChild(barra);
+
+    // Mapa y tabla lado a lado (se apilan en pantallas angostas vía CSS)
+    var cuerpo = document.createElement("div");
+    cuerpo.className = "panel-cuerpo";
+    sec.appendChild(cuerpo);
 
     var mapaWrap = document.createElement("div");
     mapaWrap.className = "mapa-mini";
     var lf = document.createElement("div"); lf.className = "lf";
     var cargando = document.createElement("div"); cargando.className = "cargando"; texto(cargando, "Cargando la zonificación…");
     mapaWrap.appendChild(lf); mapaWrap.appendChild(cargando);
-    sec.appendChild(mapaWrap);
+    cuerpo.appendChild(mapaWrap);
+
+    var col = document.createElement("div");
+
+    var filtros = document.createElement("div");
+    filtros.className = "panel-filtros";
+    var buscar = document.createElement("input");
+    buscar.type = "search";
+    buscar.placeholder = "Buscar por código o nombre de zona…";
+    buscar.setAttribute("aria-label", "Buscar zona por código o nombre");
+    var etqFiltro = document.createElement("span");
+    etqFiltro.className = "activo-filtro";
+    etqFiltro.hidden = true;
+    var limpiar = document.createElement("button");
+    limpiar.type = "button";
+    texto(limpiar, "Quitar filtro");
+    limpiar.hidden = true;
+    filtros.appendChild(buscar); filtros.appendChild(etqFiltro); filtros.appendChild(limpiar);
+    col.appendChild(filtros);
 
     var tablaWrap = document.createElement("div");
     tablaWrap.className = "zonas-tabla-wrap";
-    sec.appendChild(tablaWrap);
+    col.appendChild(tablaWrap);
+    cuerpo.appendChild(col);
 
     var pie = document.createElement("div");
     pie.style.padding = "10px 14px 14px";
@@ -148,11 +172,67 @@
     var p = {
       lado: lado, sel: sel, vig: vig, tbar: tbar, tnom: tnom, tpie: tpie,
       lf: lf, cargando: cargando, tablaWrap: tablaWrap, pie: pie,
-      mapa: null, capa: null, filas: []
+      buscar: buscar, etqFiltro: etqFiltro, limpiar: limpiar,
+      mapa: null, capa: null, filas: [],
+      texto: "", escalon: null,          // filtros activos: texto libre y escalón del transecto
+      orden: { col: null, asc: true }
     };
     paneles[lado] = p;
     sel.addEventListener("change", function () { cargarPlan(p, sel.value); });
+    buscar.addEventListener("input", function () { p.texto = clave(buscar.value); aplicarFiltro(p); });
+    limpiar.addEventListener("click", function () {
+      p.texto = ""; p.escalon = undefined; buscar.value = "";
+      aplicarFiltro(p);
+    });
     return p;
+  }
+
+  // ---------- Filtrar y ordenar la tabla ya pintada ----------
+  function aplicarFiltro(p) {
+    var filasEl = p.tablaWrap.querySelectorAll("tbody tr");
+    var hayTexto = !!p.texto;
+    var hayEscalon = p.escalon !== undefined;
+    filasEl.forEach(function (tr) {
+      var z = tr.__zona;
+      var pasaTexto = !hayTexto || clave(z.codigo).indexOf(p.texto) !== -1 || clave(z.nombre).indexOf(p.texto) !== -1;
+      var pasaEscalon = !hayEscalon || z.transecto === p.escalon;
+      tr.classList.toggle("oculta", !(pasaTexto && pasaEscalon));
+    });
+    resaltarEscalonEnBarra(p);
+
+    // El mismo filtro se refleja en el mapa: lo que no pasa queda tenue, no oculto —
+    // así no se pierde la referencia del contorno del cantón.
+    if (p.capa) {
+      p.capa.eachLayer(function (l) {
+        var z = l.feature && l.feature.__zona;
+        var pasaTexto = !hayTexto || (z && (clave(z.codigo).indexOf(p.texto) !== -1 || clave(z.nombre).indexOf(p.texto) !== -1));
+        var pasaEscalon = !hayEscalon || (z ? z.transecto === p.escalon : p.escalon === null);
+        var pasa = (!hayTexto && !hayEscalon) || (pasaTexto && pasaEscalon);
+        l.setStyle({ fillOpacity: pasa ? 0.7 : 0.08, opacity: pasa ? 1 : 0.25 });
+      });
+    }
+    var partes = [];
+    if (hayEscalon) partes.push("escalón " + (p.escalon == null ? "sin equivalencia" : p.escalon));
+    if (hayTexto) partes.push('texto "' + p.texto + '"');
+    if (partes.length) {
+      texto(p.etqFiltro, "Filtrando por " + partes.join(" y "));
+      p.etqFiltro.hidden = false; p.limpiar.hidden = false;
+    } else {
+      p.etqFiltro.hidden = true; p.limpiar.hidden = true;
+    }
+  }
+
+  function resaltarEscalonEnBarra(p) {
+    var hayEscalon = p.escalon !== undefined;
+    Array.prototype.forEach.call(p.tbar.children, function (d) {
+      d.classList.toggle("filtro-activo", hayEscalon && d.__escalon === p.escalon);
+      d.classList.toggle("filtro-atenuado", hayEscalon && d.__escalon !== p.escalon);
+    });
+  }
+
+  function filtrarPorEscalon(p, escalon) {
+    p.escalon = (p.escalon !== undefined && p.escalon === escalon) ? undefined : escalon;
+    aplicarFiltro(p);
   }
 
   // ---------- Lista de cantones de los que ya hay geometría ----------
@@ -226,30 +306,64 @@
       d.style.background = z.color;
       d.style.flexGrow = a > 0 ? String(Math.max(pct, 2)) : "0.6";
       texto(d, a > 0 ? (z.id || "s/e") : "");
-      d.title = (z.id || "Sin equivalencia") + " — " + z.nombre + (a > 0 ? " · " + pct.toFixed(1) + "% del área (aprox.)" : " · no se usa en este plan");
+      d.title = (z.id || "Sin equivalencia") + " — " + z.nombre + (a > 0 ? " · " + pct.toFixed(1) + "% del área (aprox.) · clic para filtrar la tabla y el mapa" : " · no se usa en este plan");
+      d.__escalon = id;
+      if (a > 0) d.addEventListener("click", function () { filtrarPorEscalon(p, id); });
       p.tbar.appendChild(d);
     });
-    texto(p.tpie, "Este plan ocupa " + usados + " de los " + pasos.length + " escalones de la escala. El ancho de cada tramo es su participación aproximada en el área zonificada.");
+    texto(p.tpie, "Este plan ocupa " + usados + " de los " + pasos.length + " escalones de la escala. El ancho de cada tramo es su participación aproximada en el área zonificada — clic en un escalón para filtrar.");
+    resaltarEscalonEnBarra(p);
   }
 
   // ---------- Tabla de zonas ----------
+  // Columnas ordenables de la tabla y cómo leer el valor de cada una para comparar.
+  var COLUMNAS = [
+    { tit: "Código", key: "codigo", val: function (z) { return clave(z.codigo); } },
+    { tit: "Zona (nombre original)", key: "nombre", val: function (z) { return clave(z.nombre); } },
+    { tit: "Equivale a", key: "transecto", cls: "", val: function (z) { return z.transecto == null ? -1 : D.transecto.zonas.map(function (x) { return x.id; }).indexOf(z.transecto); } },
+    { tit: "Altura máx.", key: "alturaMax", cls: "num", val: function (z) { var p = z.parametros && z.parametros.alturaMax; return p && p.v != null ? p.v : -1; } },
+    { tit: "Cobertura máx.", key: "coberturaMax", cls: "num", val: function (z) { var p = z.parametros && z.parametros.coberturaMax; return p && p.v != null ? p.v : -1; } },
+    { tit: "% área", key: "area", cls: "num", val: null } // depende de areaPorZona, se resuelve al ordenar
+  ];
+
   function pintarTabla(p, filas, areaPorZona, areaTotal) {
+    p._filas = filas; p._areaPorZona = areaPorZona; p._areaTotal = areaTotal;
     p.tablaWrap.innerHTML = "";
     var t = document.createElement("table");
     t.className = "zonas-tabla";
     var thead = document.createElement("thead");
     var trh = document.createElement("tr");
-    [["Código", ""], ["Zona (nombre original)", ""], ["Equivale a", ""], ["Altura máx.", "num"], ["Cobertura máx.", "num"], ["% área", "num"]].forEach(function (c) {
+    COLUMNAS.forEach(function (c) {
       var th = document.createElement("th");
-      if (c[1]) th.className = c[1];
-      texto(th, c[0]);
+      th.className = "ord" + (c.cls ? " " + c.cls : "");
+      th.appendChild(document.createTextNode(c.tit + " "));
+      var fl = document.createElement("span"); fl.className = "fl";
+      texto(fl, p.orden.col === c.key ? (p.orden.asc ? "▲" : "▼") : "⇅");
+      th.appendChild(fl);
+      th.addEventListener("click", function () {
+        p.orden = { col: c.key, asc: p.orden.col === c.key ? !p.orden.asc : true };
+        pintarTabla(p, p._filas, p._areaPorZona, p._areaTotal);
+        aplicarFiltro(p);
+      });
       trh.appendChild(th);
     });
     thead.appendChild(trh);
     t.appendChild(thead);
 
+    var areaDe = function (z) { return areaPorZona[z.codigo + "|" + z.nombre] || 0; };
+    var filasOrdenadas = filas.slice();
+    if (p.orden.col) {
+      var col = COLUMNAS.filter(function (c) { return c.key === p.orden.col; })[0];
+      var valorDe = col.key === "area" ? areaDe : col.val;
+      filasOrdenadas.sort(function (a, b) {
+        var va = valorDe(a), vb = valorDe(b);
+        var r = va < vb ? -1 : va > vb ? 1 : 0;
+        return p.orden.asc ? r : -r;
+      });
+    }
+
     var tbody = document.createElement("tbody");
-    filas.forEach(function (z) {
+    filasOrdenadas.forEach(function (z) {
       var tr = document.createElement("tr");
 
       var c1 = document.createElement("td"); c1.className = "cod"; texto(c1, z.codigo); tr.appendChild(c1);
@@ -284,16 +398,23 @@
       tr.appendChild(c6);
 
       if (z.nota) tr.title = z.nota;
-      tr.addEventListener("click", function () {
-        Array.prototype.forEach.call(tbody.children, function (x) { x.classList.remove("sel"); });
-        tr.classList.add("sel");
-        mostrarNota(p, z);
-        resaltar(p, z);
-      });
+      tr.__zona = z;
+      tr.addEventListener("click", function () { seleccionarZona(p, z); });
       tbody.appendChild(tr);
     });
     t.appendChild(tbody);
     p.tablaWrap.appendChild(t);
+  }
+
+  // Una sola zona, elegida desde la tabla o desde el mapa: marca la fila, resalta el
+  // polígono y escribe la nota — para que ambos lados del panel queden sincronizados.
+  function seleccionarZona(p, z) {
+    var filasEl = p.tablaWrap.querySelectorAll("tbody tr");
+    filasEl.forEach(function (tr) { tr.classList.toggle("sel", tr.__zona === z); });
+    var fila = p.tablaWrap.querySelector("tbody tr.sel");
+    if (fila) fila.scrollIntoView({ block: "nearest" });
+    mostrarNota(p, z);
+    resaltar(p, z);
   }
 
   function mostrarNota(p, z) {
@@ -331,6 +452,9 @@
   function cargarPlan(p, idPlan) {
     var plan = D.planes.planes.filter(function (x) { return x.id === idPlan; })[0];
     if (!plan) return;
+    // Un plan nuevo trae sus propios códigos: se limpia el filtro de la vez anterior.
+    p.texto = ""; p.escalon = undefined; p.buscar.value = "";
+    p.etqFiltro.hidden = true; p.limpiar.hidden = true;
     p.cargando.hidden = false;
     texto(p.cargando, "Consultando el servidor de la Municipalidad de " + plan.canton + "…");
     texto(p.vig, "Vigente desde " + (plan.vigencia.desde || "?") + (plan.vigencia.hasta ? " hasta " + plan.vigencia.hasta : "") + " · " + plan.gaceta);
@@ -404,7 +528,7 @@
         lyr.bindTooltip("<b>" + String(cod).replace(/[<>&]/g, "") + "</b><br>" +
           String(nom).replace(/[<>&]/g, "") + "<br>" +
           (z && z.transecto ? "Equivale a " + z.transecto + " · " + esc.nombre : "Sin equivalencia"), { sticky: true });
-        lyr.on("click", function () { if (z) { mostrarNota(p, z); resaltar(p, z); } });
+        lyr.on("click", function () { if (z) seleccionarZona(p, z); });
       }
     }).addTo(p.mapa);
 
