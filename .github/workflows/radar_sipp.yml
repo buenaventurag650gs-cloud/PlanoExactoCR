@@ -33,6 +33,13 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Diagnóstico de red (temporal)
+        run: |
+          echo "--- curl ---"
+          curl -sS -o /dev/null -w "HTTP %{http_code} en %{time_total}s\n" --max-time 20 "https://cgrweb.cgr.go.cr/apex/f?p=150210:20" || echo "curl falló: $?"
+          echo "--- dig ---"
+          (dig +short cgrweb.cgr.go.cr || nslookup cgrweb.cgr.go.cr) 2>&1
+
       - name: Instalar Playwright y Chromium
         run: |
           pip install -r scripts/requirements-sipp.txt
