@@ -1,0 +1,4 @@
+# Dependencias de scripts/radar_sipp.py (bajador del SIPP de la Contraloría).
+# Instalar con: pip install -r scripts/requirements-sipp.txt
+# Después hace falta además: playwright install --with-deps chromium
+playwright

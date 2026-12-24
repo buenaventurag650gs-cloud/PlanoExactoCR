@@ -8,8 +8,9 @@ sobre todo ver *dónde se rompe la cadena*: presupuestó pero no publicó intenc
 compra; publicó intención pero nunca licitó; licitó pero ejecutó una fracción. Cada
 salto que no ocurre es el dato.
 
-**Estado:** está construido el momento 2 (programa de adquisiciones en SICOP). Los
-momentos 1 y 3 (SIPP de la Contraloría) vienen después.
+**Estado:** está construido el momento 2 (programa de adquisiciones en SICOP) y el
+bajador de los momentos 0, 1 y 3 (SIPP de la Contraloría). Falta todavía cruzar las
+dos fuentes en una sola ficha por municipalidad y publicarlo en la interfaz.
 
 ## De dónde salen los datos
 
@@ -99,3 +100,41 @@ La búsqueda corre a la vez sobre la descripción escrita por la municipalidad, 
 del catálogo y el programa presupuestario, sin tildes, con todas las palabras del
 término. El código contable por sí solo no distingue un plan regulador de cualquier otra
 consultoría: por eso manda el texto.
+
+## El SIPP — momentos 0, 1 y 3
+
+El SIPP (Sistema de Información sobre Planes y Presupuestos) es la consulta pública de
+la Contraloría, en `https://cgrweb.cgr.go.cr/apex/f?p=150210`. Trae lo que SICOP no
+tiene: lo que cada municipalidad **presupuestó** (programa, producto, meta, monto
+previsto) y lo que de verdad **gastó** (la liquidación trimestral) — y de paso lo que
+pidió contra lo que la Contraloría le aprobó (página 11, "momento 0").
+
+A diferencia de SICOP, el SIPP es una aplicación Oracle APEX: el botón de descargar CSV
+arma el archivo dentro de la sesión del navegador, no es un enlace fijo que se pueda
+pedir con un `GET` cualquiera. Por eso `scripts/radar_sipp.py` maneja un navegador de
+verdad (Playwright, con el Chrome que ya trae la máquina) en vez de pedir HTML a mano.
+Antes de bajar, filtra por `SubTipo Institución = GOBIERNOS LOCALES` y por año, uno a la
+vez, para quedar siempre debajo del tope de 10.000 filas que impone el SIPP.
+
+Dos estructuras que el SIPP reporta distinto y que **no se mezclan**: hasta 2023 la
+planificación viene como *objetivo + meta* (página 20); desde 2024, como *producto +
+unidad de medida* (página 32).
+
+```sh
+python3 scripts/radar_sipp.py                                    # últimos 5 años
+python3 scripts/radar_sipp.py --desde-anio 2006 --hasta-anio 2026   # todo el histórico
+python3 scripts/radar_sipp.py --paginas 20,28 --desde-anio 2024
+python3 scripts/radar_sipp.py --solo-consolidar                  # rearma sipp.json sin bajar
+```
+
+Necesita Playwright (`pip install -r scripts/requirements-sipp.txt` y
+`playwright install --with-deps chromium`). En automático lo corre
+`.github/workflows/radar_sipp.yml`, una vez al mes — el SIPP cambia mucho menos seguido
+que el programa de adquisiciones.
+
+```
+radar/datos/sipp/bajadas/<fecha>/<página>_<año>.csv   el CSV tal cual vino — NUNCA se sobrescribe
+radar/datos/sipp/sipp.json                             lo consolidado: planificación,
+                                                        liquidación y aprobaciones, ya
+                                                        clasificado por cantón
+```

@@ -3,3 +3,4 @@ wrangler.toml
 worker.js
 *.md
 datos/bajadas
+datos/sipp/bajadas
