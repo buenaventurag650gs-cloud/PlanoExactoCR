@@ -88,7 +88,7 @@ PAGINAS = {
 }
 
 ESPERA_MS = 700
-TIEMPO_LIMITE_MS = 45_000
+TIEMPO_LIMITE_MS = 90_000
 
 
 # --------------------------------------------------------------- el navegador
@@ -193,7 +193,19 @@ def bajar_pagina_anio(navegador, pagina_id: int, anio: int, carpeta: pathlib.Pat
     contexto = navegador.new_context(accept_downloads=True)
     pagina = contexto.new_page()
     try:
-        pagina.goto(BASE.format(pagina=pagina_id), timeout=TIEMPO_LIMITE_MS, wait_until="load")
+        url = BASE.format(pagina=pagina_id)
+        ultimo_error = None
+        for intento in range(1, 3 + 1):
+            try:
+                pagina.goto(url, timeout=TIEMPO_LIMITE_MS, wait_until="domcontentloaded")
+                pagina.wait_for_load_state("networkidle", timeout=TIEMPO_LIMITE_MS)
+                ultimo_error = None
+                break
+            except Exception as e:
+                ultimo_error = e
+                print(f"    reintento {intento}/3 ({e})", file=sys.stderr)
+        if ultimo_error:
+            raise ultimo_error
         pagina.wait_for_timeout(ESPERA_MS)
         _preparar_filtros(pagina, anio, info["institucion"])
         destino = carpeta / f"{info['slug']}_{anio}.csv"
