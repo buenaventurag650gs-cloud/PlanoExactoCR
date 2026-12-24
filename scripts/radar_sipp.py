@@ -62,6 +62,7 @@ import csv as csvmod
 import datetime as dt
 import io
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -76,16 +77,20 @@ BAJADAS = DATOS / "bajadas"
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from radar_adquisiciones import a_numero, cargar_cantones, clasificar_institucion, sin_tildes  # noqa: E402
 
-BASE = "https://cgrweb.cgr.go.cr/apex/f?p=150210:{pagina}"
 GOBIERNOS_LOCALES = "1.1.1.3"
 
 # Qué página es cada cosa, y qué filtro de institución le corresponde.
 PAGINAS = {
-    11: {"slug": "documentos_aprobaciones", "momento": 0, "institucion": "contiene"},
-    20: {"slug": "historico_planificacion", "momento": 1, "institucion": "subtipo"},
-    32: {"slug": "producto_por_unidad", "momento": 1, "institucion": "subtipo"},
-    28: {"slug": "superavit_deficit", "momento": 3, "institucion": "subtipo"},
+    11: {"slug": "documentos_aprobaciones", "momento": 0, "institucion": "contiene", "menu": "Documentos"},
+    20: {"slug": "historico_planificacion", "momento": 1, "institucion": "subtipo", "menu": "Planificación"},
+    32: {"slug": "producto_por_unidad", "momento": 1, "institucion": "subtipo", "menu": "Reporte Producto por unidad de medida"},
+    28: {"slug": "superavit_deficit", "momento": 3, "institucion": "subtipo", "menu": "Superávit / Déficit"},
 }
+# El SIPP es Oracle APEX: la página no se puede abrir con una URL directa sin
+# una sesión viva (f?p=150210:20 a secas rebota siempre a la página 11). Hay
+# que entrar por la página de inicio y hacer clic en el ítem del menú lateral
+# — exactamente como lo haría una persona — para que arme la sesión correcta.
+URL_INICIO = "https://cgrweb.cgr.go.cr/apex/f?p=150210"
 
 ESPERA_MS = 700
 TIEMPO_LIMITE_MS = 90_000
@@ -108,41 +113,107 @@ def abrir_navegador():
 
     pw = sync_playwright().start()
     ejecutable = _chrome_del_sistema()
-    kwargs = {"headless": True}
+    kwargs = {
+        "headless": True,
+        "args": [
+            "--no-sandbox",
+            "--disable-gpu",
+            "--disable-software-rasterizer",
+            "--disable-dev-shm-usage",
+            "--single-process",
+            "--no-zygote",
+        ],
+    }
     if ejecutable:
         kwargs["executable_path"] = ejecutable
+    proxy = _proxy_del_entorno()
+    if proxy:
+        kwargs["proxy"] = proxy
     navegador = pw.chromium.launch(**kwargs)
     return pw, navegador
+
+
+def _proxy_del_entorno():
+    """Si el entorno trae un proxy HTTP(S) (variables *_proxy, típico en este
+    tipo de máquinas), lo arma para que Playwright lo use al lanzar Chrome —
+    Chrome, a diferencia de curl, no lee esas variables solo."""
+    import urllib.parse
+
+    cruda = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    if not cruda:
+        return None
+    partes = urllib.parse.urlsplit(cruda)
+    if not partes.hostname:
+        return None
+    servidor = f"{partes.scheme}://{partes.hostname}:{partes.port}"
+    proxy = {"server": servidor}
+    if partes.username:
+        proxy["username"] = urllib.parse.unquote(partes.username)
+    if partes.password:
+        proxy["password"] = urllib.parse.unquote(partes.password)
+    return proxy
 
 
 # ------------------------------------------------------- manejar la página APEX
 
 def _seleccionar_por_etiqueta(pagina, etiqueta: str, valor: str | None = None, texto: str | None = None) -> bool:
-    combo = pagina.get_by_label(etiqueta, exact=False)
-    if combo.count() == 0:
+    # get_by_label puede devolver, además del <select>, algún <input> oculto
+    # con una etiqueta parecida (p. ej. un radio "Columna vs Expresión") — hay
+    # que quedarse con el que de verdad es un <select>.
+    candidatos = pagina.get_by_label(etiqueta, exact=False)
+    n = candidatos.count()
+    combo = None
+    combo_oculto = None
+    for i in range(n):
+        el = candidatos.nth(i)
+        try:
+            if el.evaluate("e => e.tagName") != "SELECT":
+                continue
+            if el.is_visible():
+                combo = el
+                break
+            if combo_oculto is None:
+                combo_oculto = el
+        except Exception:
+            continue
+    combo = combo or combo_oculto
+    if combo is None:
         return False
     try:
         if valor is not None:
-            combo.first.select_option(value=valor, timeout=5000)
+            combo.select_option(value=valor, timeout=5000)
         else:
-            combo.first.select_option(label=texto, timeout=5000)
-        pagina.wait_for_timeout(ESPERA_MS)
+            combo.select_option(label=texto, timeout=5000)
+        # Elegir aquí dispara un refresco del grid completo (AJAX); hay que
+        # darle tiempo antes de tocar cualquier otra cosa en la página. Ojo:
+        # "pagina" puede ser en realidad un diálogo (un Locator), que no
+        # tiene wait_for_timeout — por eso se usa combo.page, que sí lo tiene.
+        combo.page.wait_for_timeout(max(ESPERA_MS, 3000))
         return True
     except Exception:
         return False
 
 
 def _abrir_acciones(pagina, item: str):
-    pagina.get_by_role("button", name="Acciones", exact=True).click()
-    pagina.get_by_role("menuitem", name=item, exact=True).click()
-    pagina.wait_for_timeout(300)
+    for intento in range(2):
+        try:
+            pagina.get_by_role("button", name="Acciones", exact=True).first.click(timeout=15_000)
+            pagina.get_by_role("menuitem", name=item, exact=True).click(timeout=15_000)
+            pagina.wait_for_timeout(300)
+            return
+        except Exception:
+            if intento == 1:
+                raise
+            pagina.wait_for_timeout(2500)
 
 
 def _filtrar_por_dialogo(pagina, columna: str, operador: str, expresion: str) -> bool:
     """Acciones → Filtro → Columna/Operador/Expresión → Aplicar."""
     try:
         _abrir_acciones(pagina, "Filtro")
-        dialogo = pagina.get_by_role("dialog", name="Filtro")
+        # Este diálogo no trae aria-label (a diferencia del de Descargar), por
+        # eso se toma el último diálogo abierto en vez de buscarlo por nombre.
+        dialogo = pagina.get_by_role("dialog").last
         if not _seleccionar_por_etiqueta(dialogo, "Columna", texto=columna):
             dialogo.get_by_role("button", name="Cancelar").click()
             return False
@@ -188,17 +259,34 @@ def _descargar_csv(pagina, destino: pathlib.Path) -> bool:
         return False
 
 
+def _ir_a_pagina(pagina, pagina_id: int) -> None:
+    """Entra por la página de inicio del SIPP y hace clic en el ítem del menú
+    lateral que corresponde — igual que una persona —, porque la página no
+    se puede abrir con una URL directa sin sesión (rebota siempre a la 11)."""
+    info = PAGINAS[pagina_id]
+    pagina.goto(URL_INICIO, timeout=TIEMPO_LIMITE_MS, wait_until="domcontentloaded")
+    pagina.get_by_role("treeitem", name="Planificación", exact=True).first.wait_for(
+        state="visible", timeout=TIEMPO_LIMITE_MS
+    )
+    if pagina_id == 32:
+        # está anidado bajo "Planificación": primero hay que abrir ese ítem
+        pagina.get_by_role("treeitem", name="Planificación", exact=True).first.click()
+        pagina.wait_for_timeout(500)
+    pagina.get_by_role("treeitem", name=info["menu"], exact=True).first.click()
+    pagina.get_by_role("button", name="Acciones").first.wait_for(
+        state="visible", timeout=TIEMPO_LIMITE_MS
+    )
+
+
 def bajar_pagina_anio(navegador, pagina_id: int, anio: int, carpeta: pathlib.Path) -> pathlib.Path | None:
     info = PAGINAS[pagina_id]
     contexto = navegador.new_context(accept_downloads=True)
     pagina = contexto.new_page()
     try:
-        url = BASE.format(pagina=pagina_id)
         ultimo_error = None
         for intento in range(1, 3 + 1):
             try:
-                pagina.goto(url, timeout=TIEMPO_LIMITE_MS, wait_until="domcontentloaded")
-                pagina.wait_for_load_state("networkidle", timeout=TIEMPO_LIMITE_MS)
+                _ir_a_pagina(pagina, pagina_id)
                 ultimo_error = None
                 break
             except Exception as e:
