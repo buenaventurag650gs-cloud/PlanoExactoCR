@@ -84,37 +84,44 @@ const limpiarFallosAdmin = (env, request) =>
 const conLimite = (p, ms, msj) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msj)), ms))]);
 
 // ---------- Base de datos (D1) ----------
-let listo = null, SECRETO = null;
-function initDB(env) {
-  if (!listo) {
-    const p = env.DB.batch([
-      env.DB.prepare(`CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY AUTOINCREMENT, correo TEXT UNIQUE NOT NULL, nombre TEXT, perfil TEXT, prov TEXT,
-        hash TEXT NOT NULL, sal TEXT NOT NULL, ver INTEGER NOT NULL DEFAULT 1, plan TEXT NOT NULL DEFAULT 'free', pro_hasta TEXT, cupon TEXT, fuente TEXT, pais TEXT,
-        creado TEXT, ultimo TEXT, solicita_pro TEXT, nota TEXT, datos TEXT)`),
-      env.DB.prepare("CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT)"),
-      env.DB.prepare("CREATE TABLE IF NOT EXISTS tokens (t TEXT PRIMARY KEY, uid INTEGER NOT NULL, vence INTEGER NOT NULL)"),
-      env.DB.prepare("CREATE TABLE IF NOT EXISTS intentos (correo TEXT NOT NULL, ts INTEGER NOT NULL)"),
-      env.DB.prepare(`CREATE TABLE IF NOT EXISTS pagos (id INTEGER PRIMARY KEY AUTOINCREMENT, uid INTEGER NOT NULL, correo TEXT, concepto TEXT NOT NULL, cantidad INTEGER DEFAULT 1,
-        monto INTEGER NOT NULL, descuento INTEGER DEFAULT 0, ref TEXT, telefono TEXT, estado TEXT NOT NULL DEFAULT 'pendiente', nota TEXT, creado TEXT, resuelto TEXT, img TEXT)`)
-    ]).then(async (r) => {
-      // Migraciones secundarias: cada una se aísla con su propio catch, para que si UNA falla
-      // (columna o tabla nueva con algún problema) no arrastre a las demás ni deje `listo` sin
-      // resolver — eso bloquearía /api/cuenta/yo, y con él, el mapa entero, para todo el mundo.
-      for (const c of ["creditos INTEGER NOT NULL DEFAULT 0", "cupon_usado TEXT", "google_sub TEXT", "origen TEXT", "no_correos INTEGER NOT NULL DEFAULT 0",
-        "referido_por TEXT", "dias_regalo INTEGER NOT NULL DEFAULT 0", "referido_premiado INTEGER NOT NULL DEFAULT 0"]) await env.DB.prepare("ALTER TABLE usuarios ADD COLUMN " + c).run().catch(() => {});
-      await env.DB.prepare("CREATE TABLE IF NOT EXISTS enlaces (t TEXT PRIMARY KEY, correo TEXT NOT NULL, vence INTEGER NOT NULL, datos TEXT)").run().catch(() => {});
-      await env.DB.prepare("CREATE TABLE IF NOT EXISTS campanas (campana TEXT NOT NULL, correo TEXT NOT NULL, enviado TEXT NOT NULL, PRIMARY KEY (campana, correo))").run().catch(() => {});
-      await env.DB.prepare(`CREATE TABLE IF NOT EXISTS apoyo_legal (
-        id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT NOT NULL, telefono TEXT, correo TEXT,
-        juzgados TEXT NOT NULL DEFAULT '[]', zona TEXT, especialidad TEXT,
-        activo INTEGER NOT NULL DEFAULT 1, notas TEXT, creado TEXT)`).run().catch(() => {});
-      return r;
-    });
-    // Tiempo límite de 8 s: si D1 no responde, la petición falla rápido y con un error claro
-    // en vez de dejar al navegador esperando sin fin (y a `listo` listo para reintentarlo).
-    listo = conLimite(p, 8000, "La base de datos no respondió a tiempo.").catch((e) => { listo = null; throw e; });
-  }
-  return listo;
+// Se repite fría en cada cold start, pero no en cada petición: una vez que termina, las
+// peticiones siguientes no vuelven a tocar la base. Guardamos solo si YA terminó (true/
+// false) y nunca la promesa en sí — Cloudflare ya no deja que una promesa creada durante
+// una petición se resuelva en otra ("this promise was created by a request that has since
+// ended, so it can never settle"), así que si dos peticiones llegan casi juntas en un cold
+// start (por ejemplo varios archivos de una misma página), puede que las dos corran esto
+// una vez; no pasa nada, porque cada sentencia ya se protege sola (CREATE TABLE IF NOT
+// EXISTS, ALTER con catch).
+let listoDB = false, SECRETO = null;
+async function initDB(env) {
+  if (listoDB) return;
+  const p = env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY AUTOINCREMENT, correo TEXT UNIQUE NOT NULL, nombre TEXT, perfil TEXT, prov TEXT,
+      hash TEXT NOT NULL, sal TEXT NOT NULL, ver INTEGER NOT NULL DEFAULT 1, plan TEXT NOT NULL DEFAULT 'free', pro_hasta TEXT, cupon TEXT, fuente TEXT, pais TEXT,
+      creado TEXT, ultimo TEXT, solicita_pro TEXT, nota TEXT, datos TEXT)`),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS tokens (t TEXT PRIMARY KEY, uid INTEGER NOT NULL, vence INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS intentos (correo TEXT NOT NULL, ts INTEGER NOT NULL)"),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS pagos (id INTEGER PRIMARY KEY AUTOINCREMENT, uid INTEGER NOT NULL, correo TEXT, concepto TEXT NOT NULL, cantidad INTEGER DEFAULT 1,
+      monto INTEGER NOT NULL, descuento INTEGER DEFAULT 0, ref TEXT, telefono TEXT, estado TEXT NOT NULL DEFAULT 'pendiente', nota TEXT, creado TEXT, resuelto TEXT, img TEXT)`)
+  ]).then(async (r) => {
+    // Migraciones secundarias: cada una se aísla con su propio catch, para que si UNA falla
+    // (columna o tabla nueva con algún problema) no arrastre a las demás ni deje la base sin
+    // quedar lista — eso bloquearía /api/cuenta/yo, y con él, el mapa entero, para todo el mundo.
+    for (const c of ["creditos INTEGER NOT NULL DEFAULT 0", "cupon_usado TEXT", "google_sub TEXT", "origen TEXT", "no_correos INTEGER NOT NULL DEFAULT 0",
+      "referido_por TEXT", "dias_regalo INTEGER NOT NULL DEFAULT 0", "referido_premiado INTEGER NOT NULL DEFAULT 0"]) await env.DB.prepare("ALTER TABLE usuarios ADD COLUMN " + c).run().catch(() => {});
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS enlaces (t TEXT PRIMARY KEY, correo TEXT NOT NULL, vence INTEGER NOT NULL, datos TEXT)").run().catch(() => {});
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS campanas (campana TEXT NOT NULL, correo TEXT NOT NULL, enviado TEXT NOT NULL, PRIMARY KEY (campana, correo))").run().catch(() => {});
+    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS apoyo_legal (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT NOT NULL, telefono TEXT, correo TEXT,
+      juzgados TEXT NOT NULL DEFAULT '[]', zona TEXT, especialidad TEXT,
+      activo INTEGER NOT NULL DEFAULT 1, notas TEXT, creado TEXT)`).run().catch(() => {});
+    return r;
+  });
+  // Tiempo límite de 8 s: si D1 no responde, la petición falla rápido y con un error claro
+  // en vez de dejar al navegador esperando sin fin (y a la próxima petición lista para reintentarlo).
+  await conLimite(p, 8000, "La base de datos no respondió a tiempo.");
+  listoDB = true;
 }
 async function secreto(env) {
   if (SECRETO) return SECRETO;
