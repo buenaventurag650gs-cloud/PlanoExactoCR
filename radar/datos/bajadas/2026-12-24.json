@@ -1,0 +1,169 @@
+{
+ "fuente": "SICOP — Gestión del programa de adquisiciones (consulta pública)",
+ "listado": "https://www.sicop.go.cr/portal/ap/PT_ListadoProgramaAdquisicionesView.jsp",
+ "detalle": "https://www.sicop.go.cr/portal/ap/PT_DetalleProgramaAdquisicionesView.jsp",
+ "bajado": "2026-12-24T11:21:21-06:00",
+ "rango": {
+  "desde": "01/12/2026",
+  "hasta": "31/12/2026"
+ },
+ "aviso": "El programa de adquisiciones es una proyección. El artículo 31 de la Ley General de Contratación Pública (9986) dice expresamente que su publicación no implica compromiso de contratar. Léase como señal de intención, no como venta probable.",
+ "cobertura": "Cobertura parcial: quedan fuera de la obligación de publicar las contrataciones directas de escasa cuantía y las de urgencia, así que lo que una municipalidad compra puede ser más de lo que aparece acá.",
+ "documentos": [
+  {
+   "program_id": "69326",
+   "doc_numero": "1862026036202",
+   "institucion": "MUNICIPALIDAD DE NARANJO",
+   "encargado": "YENCI MARGARITA SOLIS MIRANDA",
+   "asunto": "Detalle del programa de adquisiciones (Modificacion #5)",
+   "elaborado": "2026-12-09T07:58:29-06:00",
+   "publicado": "2026-12-09T07:58:50-06:00",
+   "lineas_declaradas": 11,
+   "lineas": [
+    {
+     "n": 1,
+     "programa": "3-1 Gestion Vial",
+     "codigo": "56101509",
+     "bien": "Cómodas",
+     "monto": 276000,
+     "moneda": "CRC",
+     "objeto": "5.01.04",
+     "fuente": "001-101",
+     "periodo": "12-2026",
+     "detalle": "MOBILIARIO DE OFICINA"
+    },
+    {
+     "n": 2,
+     "programa": "2-12 Mantenimiento de parques y Obras de ornato",
+     "codigo": "90159998",
+     "bien": "Servicios de iluminación para eventos",
+     "monto": 7162000,
+     "moneda": "CRC",
+     "objeto": "1.03.02",
+     "fuente": "001-101",
+     "periodo": "12-2026",
+     "detalle": "MEJORAS EN EL PARQUE PARA ILUMINACION NAVIDEÑA"
+    },
+    {
+     "n": 3,
+     "programa": "2-01 Acueducto e Hidrantes",
+     "codigo": "43211507",
+     "bien": "Computadoras de Escritorio PC",
+     "monto": 1200000,
+     "moneda": "CRC",
+     "objeto": "5.01.05",
+     "fuente": "001-101",
+     "periodo": "12-2026",
+     "detalle": "EQUIPOS DE COMPUTO"
+    },
+    {
+     "n": 4,
+     "programa": "2-16 Seguridad y vigilancia",
+     "codigo": "45121504",
+     "bien": "Cámaras digitales",
+     "monto": 432000,
+     "moneda": "CRC",
+     "objeto": "5.01.03",
+     "fuente": "001-101",
+     "periodo": "12-2026",
+     "detalle": "BODYCAM"
+    },
+    {
+     "n": 5,
+     "programa": "2-16 Seguridad y vigilancia",
+     "codigo": "72103302",
+     "bien": "Soporte y mantenimiento de equipo de telecomunicaciones",
+     "monto": 5000000,
+     "moneda": "CRC",
+     "objeto": "5.01.03",
+     "fuente": "001-101",
+     "periodo": "12-2026",
+     "detalle": "CENTRO DE MONITOREO"
+    },
+    {
+     "n": 6,
+     "programa": "2-12 Mantenimiento de parques y Obras de ornato",
+     "codigo": "72103302",
+     "bien": "Soporte y mantenimiento de equipo de telecomunicaciones",
+     "monto": 11000000,
+     "moneda": "CRC",
+     "objeto": "5.01.03",
+     "fuente": "001-101",
+     "periodo": "12-2026",
+     "detalle": "CENTRO DE MONITOREO"
+    },
+    {
+     "n": 7,
+     "programa": "1-01  Adm. General",
+     "codigo": "81112401",
+     "bien": "Alquiler de hardware de computadoras y servidores",
+     "monto": 6500000,
+     "moneda": "CRC",
+     "objeto": "1.01.03",
+     "fuente": "001-101",
+     "periodo": "12-2026",
+     "detalle": "ALQUILER DE EQUIPO DE COMPUTO"
+    },
+    {
+     "n": 8,
+     "programa": "1-01  Adm. General",
+     "codigo": "93142001",
+     "bien": "Servicios de planificación de desarrollo urbano",
+     "monto": 1500000,
+     "moneda": "CRC",
+     "objeto": "1.04.99",
+     "fuente": "001-101",
+     "periodo": "12-2026",
+     "detalle": "CONSULTORIA PARA PLAN REGULADOR"
+    },
+    {
+     "n": 9,
+     "programa": "1-01  Adm. General",
+     "codigo": "81112001",
+     "bien": "Procesamiento de datos en línea",
+     "monto": 10198000,
+     "moneda": "CRC",
+     "objeto": "1.01.99",
+     "fuente": "001-101",
+     "periodo": "12-2026",
+     "detalle": "LEVANTAMIENTO, DISEÑO, DESARROLLO DE PORTAL WEB"
+    },
+    {
+     "n": 10,
+     "programa": "1-01  Adm. General",
+     "codigo": "83111603",
+     "bien": "Servicios de telefonía móvil",
+     "monto": 47000,
+     "moneda": "CRC",
+     "objeto": "1.02.04",
+     "fuente": "001-101",
+     "periodo": "12-2026",
+     "detalle": "servicio de telecomunicaciones"
+    },
+    {
+     "n": 11,
+     "programa": "1-02 Auditoria",
+     "codigo": "81109903",
+     "bien": "Ingeniería ambiental",
+     "monto": 4700000,
+     "moneda": "CRC",
+     "objeto": "1.04.03",
+     "fuente": "001-101",
+     "periodo": "12-2026",
+     "detalle": "Servicios de ingenieria"
+    }
+   ],
+   "doc": "1862026036202-00",
+   "serie": "1862026036202",
+   "version": "00",
+   "estado": "Publicado",
+   "clase": "municipalidad",
+   "canton": {
+    "cod": "206",
+    "nombre": "Naranjo",
+    "prov": "Alajuela"
+   }
+  }
+ ],
+ "fallos": []
+}
