@@ -78,8 +78,14 @@
 .transecto-nombres span { flex: 1 1 0; min-width: 0; text-align: center; font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- Visor comparado ---------- */
-.comparar-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 18px 0 40px; }
-@media (max-width: 880px) { .comparar-wrap { grid-template-columns: 1fr; } }
+/* Barra para elegir de cuál cantón ver la zonificación — uno a la vez */
+.selector-cantones { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 0 4px; }
+.selector-cantones button { font: 600 14px inherit; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.selector-cantones button:hover { border-color: var(--accent); }
+.selector-cantones button.activo { background: var(--accent); border-color: var(--accent); color: #fff; }
+.selector-cantones button .n { font-weight: 400; opacity: .8; font-size: 12.5px; }
+
+.comparar-wrap { padding: 10px 0 40px; max-width: 920px; }
 .panel-canton { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
 .panel-canton > header { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .panel-canton > header h2 { margin: 0; }

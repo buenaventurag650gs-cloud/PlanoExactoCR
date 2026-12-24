@@ -26,8 +26,8 @@ prima es la norma.
    zonificación: se arma solo con el listado del INVU y La Gaceta, que ya viven en
    `data/planes_reguladores.geojson` del Worker principal. Por eso sirve de portada mientras se
    consiguen las geometrías.
-2. **Visor normativo** (`visor.html`) — pide cuenta. Dos planes lado a lado, traducidos a la misma
-   escala, con su tabla de zonas.
+2. **Visor normativo** (`visor.html`) — pide cuenta. Un cantón a la vez, con una barra para
+   cambiar entre los que ya tienen geometría, traducido a la misma escala, con su tabla de zonas.
 
 ## Los archivos de datos
 

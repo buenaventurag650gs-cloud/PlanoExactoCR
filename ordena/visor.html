@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ORDENA · Visor normativo comparado · PlanoExactoCR</title>
-<meta name="description" content="Dos planes reguladores de Costa Rica, lado a lado, traducidos a la misma escala de transecto.">
+<title>ORDENA · Visor normativo · PlanoExactoCR</title>
+<meta name="description" content="El plan regulador de un cantón de Costa Rica, traducido a la escala común de transecto.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <meta name="theme-color" content="#F1EEE7">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -25,14 +25,15 @@
 
 <main class="wrap">
   <div style="padding:22px 0 0">
-    <p class="eyebrow">Visor normativo comparado</p>
-    <h1>El mismo territorio, la misma escala</h1>
+    <p class="eyebrow">Visor normativo</p>
+    <h1>El plan de su cantón, en la escala común</h1>
     <p class="mut" style="max-width:70ch">
       Cada plan regulador usa sus propios códigos de zona. Acá se muestran tal como los escribió
-      la municipalidad y, al lado, dónde caería cada zona en una escala común, para poder
-      comparar dos cantones que nunca se escribieron pensando el uno en el otro.
+      la municipalidad y, al lado, dónde caería cada zona en la escala común de transecto.
     </p>
   </div>
+
+  <nav class="selector-cantones" id="selectorCantones" aria-label="Elegir cantón"></nav>
 
   <div class="aviso-legal" role="note">
     <span class="ic" aria-hidden="true">⚖</span>
@@ -52,8 +53,7 @@
   </section>
 
   <div class="comparar-wrap">
-    <section class="panel-canton" data-lado="a" aria-label="Cantón A"></section>
-    <section class="panel-canton" data-lado="b" aria-label="Cantón B"></section>
+    <section class="panel-canton" data-lado="unico" aria-label="Zonificación del cantón elegido"></section>
   </div>
 
   <section class="fuentes" id="fuentes"></section>

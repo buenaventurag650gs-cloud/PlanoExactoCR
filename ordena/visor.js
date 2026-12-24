@@ -1,11 +1,12 @@
-/* ORDENA — visor normativo comparado.
+/* ORDENA — visor normativo (un cantón a la vez).
 
    Qué hace:
      1. lee la escala (datos/transecto.json), el catálogo de planes (datos/planes.json) y la
         tabla de zonas con sus equivalencias (datos/zonas.json);
-     2. arma dos paneles, cada uno con un plan regulador: mapa, barra de transecto y tabla;
-     3. pide la geometría de cada plan al Worker (/api/capa), que la consulta del lado del
-        servidor contra el servidor de la municipalidad y la guarda un rato en caché.
+     2. pinta una barra con los cantones de los que ya hay información, y un solo panel con
+        el plan regulador del cantón elegido: mapa, barra de transecto y tabla;
+     3. pide la geometría al Worker (/api/capa), que la consulta del lado del servidor contra
+        el servidor de la municipalidad y la guarda un rato en caché.
 
    Reglas que el visor respeta siempre:
      - el código y el nombre originales se muestran primero y nunca se reemplazan;
@@ -113,14 +114,7 @@
 
     var head = document.createElement("header");
     var sel = document.createElement("select");
-    sel.setAttribute("aria-label", "Elegir el plan regulador del lado " + lado.toUpperCase());
-    D.planes.planes.forEach(function (pl) {
-      if (!pl.geometria) return; // sin geometría no se puede dibujar
-      var o = document.createElement("option");
-      o.value = pl.id;
-      texto(o, pl.canton + " · " + (pl.vigencia.desde || "").slice(0, 4) + (pl.vigencia.hasta ? "–" + pl.vigencia.hasta.slice(0, 4) : " (vigente)"));
-      sel.appendChild(o);
-    });
+    sel.setAttribute("aria-label", "Elegir la vigencia a mostrar");
     var vig = document.createElement("span");
     vig.className = "vig";
     head.appendChild(sel);
@@ -159,6 +153,62 @@
     paneles[lado] = p;
     sel.addEventListener("change", function () { cargarPlan(p, sel.value); });
     return p;
+  }
+
+  // ---------- Lista de cantones de los que ya hay geometría ----------
+  function cantonesConDatos() {
+    var vistos = {}, lista = [];
+    D.planes.planes.forEach(function (pl) {
+      if (!pl.geometria) return;
+      var k = clave(pl.canton);
+      if (vistos[k]) return;
+      vistos[k] = true;
+      lista.push(pl.canton);
+    });
+    lista.sort(function (a, b) { return a.localeCompare(b, "es"); });
+    return lista;
+  }
+
+  // Vigencias con geometría de un cantón, de la más reciente a la más vieja.
+  function vigenciasDe(canton) {
+    return D.planes.planes
+      .filter(function (pl) { return pl.geometria && clave(pl.canton) === clave(canton); })
+      .sort(function (a, b) { return (b.vigencia.desde || "").localeCompare(a.vigencia.desde || ""); });
+  }
+
+  // Llena el selector de vigencias con las de un cantón y carga la más reciente.
+  function elegirCanton(canton) {
+    var vigs = vigenciasDe(canton);
+    var p = paneles.unico;
+    p.sel.innerHTML = "";
+    vigs.forEach(function (pl) {
+      var o = document.createElement("option");
+      o.value = pl.id;
+      texto(o, (pl.vigencia.desde || "").slice(0, 4) + (pl.vigencia.hasta ? "–" + pl.vigencia.hasta.slice(0, 4) : " (vigente)") + " · " + pl.gaceta);
+      p.sel.appendChild(o);
+    });
+    p.sel.style.display = vigs.length > 1 ? "" : "none";
+    if (vigs[0]) cargarPlan(p, vigs[0].id);
+
+    var hist = location.pathname + "?canton=" + encodeURIComponent(canton);
+    if (location.search !== "?canton=" + encodeURIComponent(canton)) history.replaceState(null, "", hist);
+  }
+
+  function pintarSelectorCantones(cantones, activo) {
+    var nav = document.getElementById("selectorCantones");
+    nav.innerHTML = "";
+    cantones.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      texto(b, c);
+      if (clave(c) === clave(activo)) b.className = "activo";
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(nav.children, function (x) { x.classList.remove("activo"); });
+        b.classList.add("activo");
+        elegirCanton(c);
+      });
+      nav.appendChild(b);
+    });
   }
 
   // ---------- Barra de transecto del cantón ----------
@@ -424,18 +474,20 @@
 
       pintarEscala();
       pintarFuentes();
+      crearPanel("unico");
 
-      var a = crearPanel("a");
-      var b = crearPanel("b");
+      var cantones = cantonesConDatos();
+      if (!cantones.length) {
+        document.querySelector(".comparar-wrap").textContent = "Todavía no hay ningún cantón con geometría cargada.";
+        return;
+      }
 
-      // Si vienen de la portada con ?canton=, ese cantón va en el panel izquierdo.
+      // Si vienen de la portada con ?canton=, se abre directo en ese cantón.
       var pedido = clave(new URLSearchParams(location.search).get("canton") || "");
-      var conGeo = D.planes.planes.filter(function (x) { return x.geometria; });
-      var elegidoA = conGeo.filter(function (x) { return clave(x.canton) === pedido; })[0] || conGeo[0];
-      var elegidoB = conGeo.filter(function (x) { return x.id !== (elegidoA && elegidoA.id); })[0] || conGeo[conGeo.length - 1];
+      var inicial = cantones.filter(function (c) { return clave(c) === pedido; })[0] || cantones[0];
 
-      if (elegidoA) { a.sel.value = elegidoA.id; cargarPlan(a, elegidoA.id); }
-      if (elegidoB) { b.sel.value = elegidoB.id; cargarPlan(b, elegidoB.id); }
+      pintarSelectorCantones(cantones, inicial);
+      elegirCanton(inicial);
     })
     .catch(function (e) {
       document.querySelector(".comparar-wrap").textContent = "No se pudieron cargar los datos de ORDENA. " + e.message;
