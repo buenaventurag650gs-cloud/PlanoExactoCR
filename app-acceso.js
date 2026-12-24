@@ -47,23 +47,27 @@ async function hmac(clave, msg) {
 export const APPS = ["observa", "pulso", "atlas", "calibrador", "escucha", "mesoamerica", "ordena", "radar"];
 export const tabla = (app) => app + "_usuarios";
 
-// Una promesa por app y por "instancia" del Worker (se repite fría en cada cold start,
-// pero no en cada petición), igual que el `listo` del worker.js principal.
+// Marca por app y por "instancia" del Worker: una vez creadas las tablas no hace falta
+// repetirlo en cada petición. IMPORTANTE: acá se guarda solo un booleano (ya resuelto),
+// nunca la promesa en sí — una promesa todavía pendiente no se puede guardar de una
+// petición a otra (Cloudflare ya no lo permite: "handle_cross_request_promise_resolution").
+// Si dos peticiones llegan casi juntas antes de que termine la primera, puede que ambas
+// repitan estas sentencias — no pasa nada, son CREATE TABLE IF NOT EXISTS / ALTER con
+// catch, así que repetirlas es inofensivo.
 const listoPorApp = {};
 export async function initDB(env, app) {
-  if (listoPorApp[app]) return listoPorApp[app];
-  return (listoPorApp[app] = (async () => {
-    await env.DB.prepare("CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT)").run().catch(() => {});
-    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS ${tabla(app)} (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, correo TEXT UNIQUE NOT NULL, nombre TEXT,
-      hash TEXT NOT NULL DEFAULT '', sal TEXT NOT NULL DEFAULT '',
-      activo INTEGER NOT NULL DEFAULT 0, probado INTEGER NOT NULL DEFAULT 0,
-      creado TEXT, ultimo TEXT, nota TEXT)`).run().catch(() => {});
-    // Tablas creadas antes de este cambio no traen "probado": se agrega si falta.
-    await env.DB.prepare(`ALTER TABLE ${tabla(app)} ADD COLUMN probado INTEGER NOT NULL DEFAULT 0`).run().catch(() => {});
-    await env.DB.prepare("CREATE TABLE IF NOT EXISTS enlaces_apps (t TEXT PRIMARY KEY, app TEXT NOT NULL, correo TEXT NOT NULL, vence INTEGER NOT NULL)").run().catch(() => {});
-    await env.DB.prepare("CREATE TABLE IF NOT EXISTS intentos_apps (app TEXT NOT NULL, correo TEXT NOT NULL, ts INTEGER NOT NULL)").run().catch(() => {});
-  })().catch((e) => { delete listoPorApp[app]; throw e; }));
+  if (listoPorApp[app]) return;
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT)").run().catch(() => {});
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS ${tabla(app)} (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, correo TEXT UNIQUE NOT NULL, nombre TEXT,
+    hash TEXT NOT NULL DEFAULT '', sal TEXT NOT NULL DEFAULT '',
+    activo INTEGER NOT NULL DEFAULT 0, probado INTEGER NOT NULL DEFAULT 0,
+    creado TEXT, ultimo TEXT, nota TEXT)`).run().catch(() => {});
+  // Tablas creadas antes de este cambio no traen "probado": se agrega si falta.
+  await env.DB.prepare(`ALTER TABLE ${tabla(app)} ADD COLUMN probado INTEGER NOT NULL DEFAULT 0`).run().catch(() => {});
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS enlaces_apps (t TEXT PRIMARY KEY, app TEXT NOT NULL, correo TEXT NOT NULL, vence INTEGER NOT NULL)").run().catch(() => {});
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS intentos_apps (app TEXT NOT NULL, correo TEXT NOT NULL, ts INTEGER NOT NULL)").run().catch(() => {});
+  listoPorApp[app] = true;
 }
 
 async function secretoApp(env, app) {
