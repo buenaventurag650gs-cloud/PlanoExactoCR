@@ -334,9 +334,10 @@
 
     if (p.mapa) { p.mapa.remove(); p.mapa = null; }
     p.mapa = L.map(p.lf, { scrollWheelZoom: false });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; OpenStreetMap &copy; CARTO · Zonificación: Municipalidad de ' + plan.canton,
-      maxZoom: 19
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      attribution: '&copy; Esri · Zonificación: Municipalidad de ' + plan.canton,
+      maxZoom: 16,
+      maxNativeZoom: 16
     }).addTo(p.mapa);
 
     p.capa = L.geoJSON(geo, {
