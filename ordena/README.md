@@ -30,6 +30,14 @@ prima es la norma.
    ficha del cantón enlaza esos documentos (ver `datos/enlaces.json`).
 2. **Visor normativo** (`visor.html`) — pide cuenta. Un cantón a la vez, con una barra para
    cambiar entre los que ya tienen geometría, traducido a la misma escala, con su tabla de zonas.
+   Arriba del mapa trae un panel de indicadores calculado del lado del navegador a partir del
+   área de cada escalón: el **Índice de Intensidad Urbana** (promedio del `orden` de
+   `transecto.json`, ponderado por área, de T0 a T6 con NR como escalón intermedio — Zona
+   Especial y "sin equivalencia" quedan fuera del promedio a propósito, porque no son un punto
+   del eje rural-urbano), el área zonificada total, y el reparto en urbano / rural+natural /
+   periurbano / zona especial. También compara, en el mismo eje, dónde cae el cantón activo
+   frente a los demás cantones que ya tienen geometría (consulta y cachea su `/api/capa` la
+   primera vez que hace falta).
 
 ## Los archivos de datos
 

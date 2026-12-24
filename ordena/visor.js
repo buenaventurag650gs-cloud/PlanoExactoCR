@@ -18,6 +18,7 @@
 
   var D = { transecto: null, planes: null, zonas: null };
   var paneles = {};
+  var CACHE_INDIC = {};     // plan.id -> indicadores ya calculados, para no repetir consultas al comparar cantones
 
   function clave(s) {
     return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
@@ -121,6 +122,11 @@
     head.appendChild(vig);
     sec.appendChild(head);
 
+    // Panel de indicadores: el resumen cuantitativo del cantón, antes del detalle zona por zona.
+    var indic = document.createElement("div");
+    indic.className = "indicadores";
+    sec.appendChild(indic);
+
     var barra = document.createElement("div");
     barra.style.padding = "10px 14px 0";
     var tbar = document.createElement("div"); tbar.className = "transecto clicable";
@@ -171,7 +177,7 @@
 
     var p = {
       lado: lado, sel: sel, vig: vig, tbar: tbar, tnom: tnom, tpie: tpie,
-      lf: lf, cargando: cargando, tablaWrap: tablaWrap, pie: pie,
+      lf: lf, cargando: cargando, tablaWrap: tablaWrap, pie: pie, indic: indic,
       buscar: buscar, etqFiltro: etqFiltro, limpiar: limpiar,
       mapa: null, capa: null, filas: [],
       texto: "", escalon: null,          // filtros activos: texto libre y escalón del transecto
@@ -452,12 +458,15 @@
   function cargarPlan(p, idPlan) {
     var plan = D.planes.planes.filter(function (x) { return x.id === idPlan; })[0];
     if (!plan) return;
+    p.planActual = idPlan;   // para que una comparación que llega tarde no pise un cantón distinto
     // Un plan nuevo trae sus propios códigos: se limpia el filtro de la vez anterior.
     p.texto = ""; p.escalon = undefined; p.buscar.value = "";
     p.etqFiltro.hidden = true; p.limpiar.hidden = true;
     p.cargando.hidden = false;
     texto(p.cargando, "Consultando el servidor de la Municipalidad de " + plan.canton + "…");
     texto(p.vig, "Vigente desde " + (plan.vigencia.desde || "?") + (plan.vigencia.hasta ? " hasta " + plan.vigencia.hasta : "") + " · " + plan.gaceta);
+    p.indic.innerHTML = "";
+    texto(p.indic, "Calculando los indicadores de " + plan.canton + "…");
 
     // Filas de la tabla: solo las de ESTE plan (es decir, de esta vigencia).
     var filas = D.zonas.zonas.filter(function (z) { return z.plan === plan.id; });
@@ -473,17 +482,15 @@
         p.cargando.hidden = false;
         texto(p.cargando, "No se pudo cargar la zonificación de " + plan.canton + ". " + e.message +
           " La tabla de zonas sí está abajo: viene del catálogo de ORDENA, no del servidor de la municipalidad.");
+        p.indic.innerHTML = "";
+        texto(p.indic, "No se pudieron calcular los indicadores: falló la consulta al servidor de la municipalidad.");
         pintarTabla(p, filas, {}, 0);
         pintarBarraCanton(p, {}, 0);
       });
   }
 
-  function dibujar(p, plan, filas, respuesta) {
-    var geo = respuesta.geojson || { features: [] };
-    var campoCod = respuesta.campos.codigo;
-    var campoNom = respuesta.campos.nombre;
-
-    // Índice de la tabla por código+nombre, y por código solo (cuando el nombre no calza).
+  // ---------- Áreas por escalón, reusada tanto para el cantón activo como para comparar otros ----------
+  function calcularAreas(geo, filas, campoCod, campoNom) {
     var porCodNom = {}, porCod = {};
     filas.forEach(function (z) {
       porCodNom[clave(z.codigo) + "|" + clave(z.nombre)] = z;
@@ -505,6 +512,186 @@
       areaPorEscalon[escId] = (areaPorEscalon[escId] || 0) + a;
       if (z) areaPorZona[z.codigo + "|" + z.nombre] = (areaPorZona[z.codigo + "|" + z.nombre] || 0) + a;
     });
+
+    return { areaPorEscalon: areaPorEscalon, areaPorZona: areaPorZona, areaTotal: areaTotal, sinFila: sinFila };
+  }
+
+  // ---------- Índice de Intensidad Urbana (I.I.U.) y desglose por franja ----------
+  // La idea: el área de cada escalón del transecto (T0 a T6, con NR como escalón intermedio)
+  // ya trae su posición "orden" (0..8) en datos/transecto.json. Promediando esa posición,
+  // ponderada por área, se obtiene UN número por cantón que es comparable entre cantones
+  // aunque cada uno use su propia nomenclatura de zonas. Zona Especial (ZE) y "sin
+  // equivalencia" quedan AFUERA del promedio a propósito: no son un punto del eje rural-urbano,
+  // son excepciones (industrial, institucional, patrimonio, protección puntual, sin dato).
+  function calcularIndicadores(areaPorEscalon, areaTotal) {
+    var eje = D.transecto.zonas.filter(function (z) { return z.id !== "ZE"; });
+    var areaClasificada = 0, suma = 0;
+    eje.forEach(function (z) {
+      var a = areaPorEscalon[String(z.id)] || 0;
+      areaClasificada += a;
+      suma += a * z.orden;
+    });
+    var areaEspecial = areaPorEscalon["ZE"] || 0;
+    var areaSinEq = areaPorEscalon["null"] || 0;
+    var iiu = areaClasificada > 0 ? suma / areaClasificada : null;
+    var cercano = null;
+    if (iiu != null) {
+      cercano = eje.reduce(function (mejor, z) {
+        return (mejor == null || Math.abs(z.orden - iiu) < Math.abs(mejor.orden - iiu)) ? z : mejor;
+      }, null);
+    }
+    function pct(ids) {
+      if (!areaTotal) return 0;
+      return ids.reduce(function (s, id) { return s + (areaPorEscalon[String(id)] || 0); }, 0) / areaTotal * 100;
+    }
+    return {
+      iiu: iiu,
+      ejeMax: eje.length ? eje[eje.length - 1].orden : 0,
+      cercano: cercano,
+      areaTotal: areaTotal,
+      areaClasificada: areaClasificada,
+      pctClasificada: areaTotal ? areaClasificada / areaTotal * 100 : 0,
+      pctEspecial: areaTotal ? areaEspecial / areaTotal * 100 : 0,
+      pctSinEquivalencia: areaTotal ? areaSinEq / areaTotal * 100 : 0,
+      pctNatural: pct(["T0", "T1"]),
+      pctRural: pct(["T2a", "T2b"]),
+      pctPeriurbano: pct(["T3", "NR"]),
+      pctUrbano: pct(["T4", "T5", "T6"])
+    };
+  }
+
+  function formatoArea(m2) {
+    var ha = m2 / 10000, km2 = m2 / 1e6;
+    if (km2 >= 10) return km2.toFixed(0) + " km²";
+    if (km2 >= 1) return km2.toFixed(1) + " km²";
+    return ha.toFixed(0) + " ha";
+  }
+
+  function pintarIndicadores(p, plan, ind) {
+    p.indic.innerHTML = "";
+
+    var hero = document.createElement("div");
+    hero.className = "indic-hero";
+    var num = document.createElement("div"); num.className = "n";
+    var gauge = document.createElement("div"); gauge.className = "indic-gauge";
+    var marcador = document.createElement("div"); marcador.className = "marcador";
+    gauge.appendChild(marcador);
+    var sub = document.createElement("div"); sub.className = "sub";
+
+    if (ind.iiu == null) {
+      texto(num, "—");
+      texto(sub, "Sin área clasificada en el eje T0–T6 todavía");
+      marcador.style.display = "none";
+    } else {
+      texto(num, ind.iiu.toFixed(1) + " / " + ind.ejeMax);
+      var baseSub = "Más cercano a " + ind.cercano.id + " (" + ind.cercano.nombre + ")";
+      // Si buena parte del cantón sigue sin equivalencia o es zona especial, el índice solo
+      // describe la porción clasificada: hay que decirlo, no dejar que el número aparente
+      // certeza sobre el cantón entero.
+      if (ind.pctClasificada < 90) {
+        baseSub += " · calculado sobre el " + ind.pctClasificada.toFixed(0) + "% del área (el resto es zona especial o zonas todavía sin equivalencia)";
+      }
+      texto(sub, baseSub);
+      marcador.style.left = (ind.iiu / ind.ejeMax * 100).toFixed(1) + "%";
+      marcador.style.background = ind.cercano.color;
+    }
+    var etq = document.createElement("div"); etq.className = "t"; texto(etq, "Índice de Intensidad Urbana");
+    hero.appendChild(etq); hero.appendChild(num); hero.appendChild(gauge); hero.appendChild(sub);
+    p.indic.appendChild(hero);
+
+    var kpis = document.createElement("div");
+    kpis.className = "indic-kpis";
+    [
+      ["Área zonificada", formatoArea(ind.areaTotal)],
+      ["Urbano (T4–T6)", ind.pctUrbano.toFixed(0) + "%"],
+      ["Rural + natural (T0–T2b)", (ind.pctNatural + ind.pctRural).toFixed(0) + "%"],
+      ["Periurbano + nodo (T3, NR)", ind.pctPeriurbano.toFixed(0) + "%"],
+      ["Zona especial / sin dato", (ind.pctEspecial + ind.pctSinEquivalencia).toFixed(0) + "%"]
+    ].forEach(function (par) {
+      var caja = document.createElement("div"); caja.className = "indic-kpi";
+      var n = document.createElement("div"); n.className = "n"; texto(n, par[1]);
+      var t = document.createElement("div"); t.className = "t"; texto(t, par[0]);
+      caja.appendChild(n); caja.appendChild(t);
+      kpis.appendChild(caja);
+    });
+    p.indic.appendChild(kpis);
+
+    var comp = document.createElement("div");
+    comp.className = "indic-comparacion";
+    texto(comp, "Comparando con los otros cantones de ORDENA…");
+    p.indic.appendChild(comp);
+    p.indicComp = comp;
+
+    actualizarComparacion(p, plan, ind);
+  }
+
+  // ---------- Comparación con los demás cantones ya cargados ----------
+  // Solo pide (y cachea) la geometría de los otros cantones la primera vez que hace falta:
+  // con pocos cantones esto es barato y el Worker ya cachea /api/capa 30 minutos.
+  function actualizarComparacion(p, planActivo, indActivo) {
+    var idEsperado = planActivo.id;
+    var cantones = cantonesConDatos();
+    var otros = cantones
+      .filter(function (c) { return clave(c) !== clave(planActivo.canton); })
+      .map(function (c) { return vigenciasDe(c)[0]; })
+      .filter(Boolean);
+
+    if (!otros.length) {
+      texto(p.indicComp, "Es el único cantón cargado por ahora: todavía no hay con quién comparar.");
+      return;
+    }
+
+    Promise.all(otros.map(function (pl) {
+      if (CACHE_INDIC[pl.id]) return Promise.resolve(CACHE_INDIC[pl.id]);
+      var filasPl = D.zonas.zonas.filter(function (z) { return z.plan === pl.id; });
+      return fetch("/api/capa?plan=" + encodeURIComponent(pl.id), { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.ok) return null;
+          var calc = calcularAreas(j.geojson, filasPl, j.campos.codigo, j.campos.nombre);
+          var ind = calcularIndicadores(calc.areaPorEscalon, calc.areaTotal);
+          var res = { canton: pl.canton, ind: ind };
+          CACHE_INDIC[pl.id] = res;
+          return res;
+        })
+        .catch(function () { return null; });
+    })).then(function (resultados) {
+      // Puede que mientras tanto el usuario ya haya cambiado de cantón: no pisar otro panel.
+      if (p.planActual !== idEsperado || !p.indicComp || !p.indicComp.isConnected) return;
+
+      var lista = resultados.filter(Boolean);
+      lista.push({ canton: planActivo.canton, ind: indActivo, activo: true });
+
+      p.indicComp.innerHTML = "";
+      var tit = document.createElement("div"); tit.className = "t";
+      texto(tit, "Dónde cae " + planActivo.canton + " frente a los demás cantones de ORDENA, en el mismo eje:");
+      p.indicComp.appendChild(tit);
+
+      var eje = document.createElement("div"); eje.className = "indic-eje";
+      lista.forEach(function (r) {
+        if (r.ind.iiu == null) return;
+        var pt = document.createElement("div");
+        pt.className = "punto" + (r.activo ? " activo" : "");
+        pt.style.left = (r.ind.iiu / r.ind.ejeMax * 100).toFixed(1) + "%";
+        pt.title = r.canton + " — I.I.U. " + r.ind.iiu.toFixed(1) +
+          (r.ind.pctClasificada < 90 ? " (solo " + r.ind.pctClasificada.toFixed(0) + "% del área clasificada)" : "");
+        pt.style.background = r.ind.cercano ? r.ind.cercano.color : "#888";
+        var etqp = document.createElement("span"); texto(etqp, r.canton);
+        pt.appendChild(etqp);
+        eje.appendChild(pt);
+      });
+      p.indicComp.appendChild(eje);
+    });
+  }
+
+  function dibujar(p, plan, filas, respuesta) {
+    var geo = respuesta.geojson || { features: [] };
+    var campoCod = respuesta.campos.codigo;
+    var campoNom = respuesta.campos.nombre;
+
+    var calc = calcularAreas(geo, filas, campoCod, campoNom);
+    var areaPorEscalon = calc.areaPorEscalon, areaPorZona = calc.areaPorZona,
+        areaTotal = calc.areaTotal, sinFila = calc.sinFila;
 
     if (p.mapa) { p.mapa.remove(); p.mapa = null; }
     p.mapa = L.map(p.lf, { scrollWheelZoom: false });
@@ -535,6 +722,9 @@
     try { p.mapa.fitBounds(p.capa.getBounds(), { padding: [8, 8] }); }
     catch (e) { p.mapa.setView([9.9, -84.1], 11); }
 
+    var ind = calcularIndicadores(areaPorEscalon, areaTotal);
+    CACHE_INDIC[plan.id] = { canton: plan.canton, ind: ind };
+    pintarIndicadores(p, plan, ind);
     pintarBarraCanton(p, areaPorEscalon, areaTotal);
     pintarTabla(p, filas, areaPorZona, areaTotal);
 
