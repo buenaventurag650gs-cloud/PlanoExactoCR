@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "generado": "2026-12-24",
+ "nota": "Escala de transecto de ORDENA. Es la MISMA escala que usa CALIBRA (calibra.planoexactocr.com) en su arreglo de zonas base, copiada aquí para que las dos apps hablen el mismo idioma: CALIBRA arma planes nuevos sobre esta escala y ORDENA traduce planes existentes a ella. Si CALIBRA cambia su escala, hay que cambiar este archivo también.",
+ "fuenteMetodologica": "Transecto rural-urbano (SmartCode v9.2), adaptado en CALIBRA con T0 de protección absoluta, el desdoble de T2 en agrícola y mosaico, el nodo rural (NR) y la zona especial (ZE).",
+ "advertencia": "La posición en el transecto es INTERPRETACIÓN TÉCNICA, no un acto legal. No sustituye el texto del plan regulador ni el certificado de uso de suelo de la municipalidad.",
+ "zonas": [
+  { "id": "T0",  "nombre": "Protección absoluta",        "estrategia": "Prohibir",               "color": "#1f5e3b", "gradiente": false, "orden": 0 },
+  { "id": "T1",  "nombre": "Natural y recarga",          "estrategia": "Restringir",             "color": "#3d7f4a", "gradiente": true,  "orden": 1 },
+  { "id": "T2a", "nombre": "Rural agrícola",             "estrategia": "Restringir",             "color": "#6f9a43", "gradiente": true,  "orden": 2 },
+  { "id": "T2b", "nombre": "Rural mosaico",              "estrategia": "Restringir / condicionar","color": "#97a03a", "gradiente": true,  "orden": 3 },
+  { "id": "T3",  "nombre": "Borde periurbano",           "estrategia": "Condicionar",            "color": "#c48f2e", "gradiente": true,  "orden": 4 },
+  { "id": "NR",  "nombre": "Nodo rural",                 "estrategia": "Controlar",              "color": "#c97432", "gradiente": true,  "orden": 5 },
+  { "id": "T4",  "nombre": "Urbana general",             "estrategia": "Controlar",              "color": "#c25a33", "gradiente": true,  "orden": 6 },
+  { "id": "T5",  "nombre": "Centro / corredor urbano",   "estrategia": "Fomentar",               "color": "#ad4139", "gradiente": true,  "orden": 7 },
+  { "id": "T6",  "nombre": "Núcleo urbano",              "estrategia": "Fomentar",               "color": "#8e2a31", "gradiente": true,  "orden": 8 },
+  { "id": "ZE",  "nombre": "Zona especial",              "estrategia": "Regulación específica",  "color": "#7b828b", "gradiente": false, "orden": 9 }
+ ],
+ "sinEquivalencia": {
+  "id": null,
+  "nombre": "Sin equivalencia",
+  "color": "#B9B3A6",
+  "nota": "Zona que NO se pudo ubicar en el transecto. Es un resultado válido y se muestra así a propósito: forzar una equivalencia sería inventar. Pasa sobre todo con zonas que no regulan por intensidad (remiten a un artículo, a una lista de usos o a un plan parcial)."
+ },
+ "clasificaciones": [
+  { "id": "proteccion",   "nombre": "Protección",                      "nota": "Protección de recurso hídrico, bosque, paisaje o cerro." },
+  { "id": "zmt",          "nombre": "Zona Marítimo Terrestre",         "nota": "Régimen de la Ley 6043, encima de la zonificación del plan." },
+  { "id": "patrimonio",   "nombre": "Patrimonio",                      "nota": "Interés histórico, arquitectónico o arqueológico." },
+  { "id": "riesgo",       "nombre": "Riesgo",                          "nota": "Restricción por amenaza natural (deslizamiento, inundación, falla)." },
+  { "id": "industrial",   "nombre": "Industrial",                      "nota": "Uso industrial con régimen propio por tipo." },
+  { "id": "institucional","nombre": "Institucional",                   "nota": "Uso público o institucional." },
+  { "id": "plan_parcial", "nombre": "Remite a plan parcial",           "nota": "Los parámetros no están en el plan: se definen en un plan parcial posterior." },
+  { "id": "lista_usos",   "nombre": "Regula por lista de usos",        "nota": "El plan no fija intensidad: fija qué usos se permiten." }
+ ],
+ "estadosParametro": [
+  { "id": "ok",              "nombre": "Dato del plan",      "nota": "El valor viene del plan regulador." },
+  { "id": "no_determinado",  "nombre": "No determinado",     "nota": "El campo existe pero viene vacío o con un guión. NO se convierte en cero." },
+  { "id": "no_regula",       "nombre": "El plan no lo regula","nota": "El plan deliberadamente no fija ese parámetro para esa zona." },
+  { "id": "remite",          "nombre": "Remite a otro texto", "nota": "El valor depende de un artículo, una ficha urbanística o un plan parcial." }
+ ]
+}

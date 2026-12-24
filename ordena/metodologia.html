@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es" data-app="oliva">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORDENA · Metodología · PlanoExactoCR</title>
+<meta name="description" content="Cómo ORDENA traduce los planes reguladores de Costa Rica a una escala comparable, qué conserva sin tocar y qué no puede afirmar.">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
+<link rel="stylesheet" href="ordena.css">
+</head>
+<body>
+<div class="franja"></div>
+<header class="top">
+  <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Ordena</span></span></a>
+  <nav>
+    <a href="index.html">Mapa nacional</a>
+    <a href="visor.html">Visor normativo</a>
+    <a href="https://planoexactocr.com">PlanoExactoCR</a>
+  </nav>
+</header>
+
+<main class="wrap" style="padding:24px 0 56px; max-width:76ch">
+  <p class="eyebrow">Metodología</p>
+  <h1>Cómo ORDENA traduce un plan regulador</h1>
+
+  <div class="aviso-legal" role="note" style="margin-top:18px">
+    <span class="ic" aria-hidden="true">⚖</span>
+    <span><b>Capa de análisis, no de certificación.</b> Nada de lo que muestra ORDENA sustituye
+    el texto de un plan regulador ni el certificado de uso de suelo que emite cada municipalidad.</span>
+  </div>
+
+  <h2 style="margin-top:28px">Qué problema resuelve</h2>
+  <p>
+    Cada municipalidad de Costa Rica escribe su plan regulador con sus propios códigos de zona.
+    Dos cantones vecinos pueden usar la misma sigla para cosas distintas y siglas distintas para
+    lo mismo. Eso hace imposible comparar: no se puede responder «¿dónde se permite más
+    densidad, en este cantón o en el de al lado?» sin leer los dos reglamentos completos.
+  </p>
+  <p>
+    ORDENA lee los planes que <b>ya existen</b> y les agrega una columna: en qué punto de una
+    escala común caería cada zona. Esa escala es el transecto que usa
+    <a href="https://calibra.planoexactocr.com">CALIBRA</a>, la herramienta con la que se arman
+    planes nuevos. Las dos apps son el mismo camino en direcciones opuestas: CALIBRA construye
+    sobre la escala, ORDENA traduce hacia la escala.
+  </p>
+
+  <h2 style="margin-top:28px">Dos reglas que no se negocian</h2>
+  <h3 style="margin-top:16px">1. El código y el nombre originales nunca se descartan</h3>
+  <p>
+    En toda la aplicación, lo primero que se muestra de una zona es su código y su nombre tal
+    como los escribió la municipalidad. La equivalencia en el transecto es una columna más, y se
+    etiqueta siempre como interpretación técnica. Una zona puede quedarse <b>sin equivalencia</b>,
+    y eso se dibuja con un color propio: es un resultado válido, no un dato faltante. Forzar una
+    equivalencia donde el plan no da para decidir sería inventar.
+  </p>
+  <h3 style="margin-top:16px">2. Las vigencias no se sobrescriben</h3>
+  <p>
+    Cuando un plan se modifica no se corrige la fila vieja: se agrega una fila nueva con su
+    fecha y su publicación en La Gaceta. Por eso el catálogo de Escazú tiene varias entradas
+    (2006, 2019, 2020, 2022 y 2025) aunque de la mayoría todavía no tengamos los polígonos: la
+    entrada existe para poder responder qué regía en una fecha dada. Sin eso, la pregunta
+    «¿qué permitía esta zona en 2018?» no tiene dónde apoyarse.
+  </p>
+
+  <h2 style="margin-top:28px">Lo que ORDENA no afirma</h2>
+  <ul>
+    <li><b>No da certeza en los bordes.</b> Los planes viejos se dibujaron sobre cartografía
+      imprecisa. Cada capa declara una franja de tolerancia en metros; dentro de esa franja, al
+      cruzarla con catastro o con otra capa, la respuesta es «no determinado».</li>
+    <li><b>No convierte vacíos en ceros.</b> Si el plan deja un parámetro sin fijar, o lo remite
+      a un artículo, a una ficha urbanística o a un plan parcial, eso es lo que se muestra. Un
+      campo con un guión no es una altura de cero metros.</li>
+    <li><b>No supone que todos los planes regulan por intensidad.</b> Varios regulan por listas
+      de usos permitidos, y algunos tienen capas encimadas (zona marítimo terrestre, protección,
+      patrimonio, riesgo). Por eso una zona puede cargar más de una clasificación a la vez.</li>
+    <li><b>No publica capas cuya licencia no esté verificada.</b> Cada capa lleva su licencia y
+      una bandera de si se puede publicar. Las que no, se consultan en vivo contra el servidor de
+      la municipalidad y se usan internamente, pero ORDENA no guarda ni distribuye copia propia.</li>
+  </ul>
+
+  <h2 style="margin-top:28px">De dónde salen las geometrías</h2>
+  <p>
+    El objetivo no es rastrear municipalidad por municipalidad. El INVU exige el shapefile como
+    requisito para revisar cualquier plan regulador, así que los archivos de todos los planes
+    tramitados por el proceso moderno existen ahí, aunque no estén publicados. La vía es una
+    solicitud de acceso a la información pública al INVU.
+  </p>
+  <p>
+    Por eso ORDENA está armado para <b>recibir shapefiles en lote</b>: una rutina de ingesta toma
+    un shapefile más una tabla de equivalencias llena a mano y produce la capa normalizada.
+    Agregar un cantón es llenar una tabla, no programar.
+  </p>
+
+  <h2 style="margin-top:28px">Revisión</h2>
+  <p>
+    Cada equivalencia tiene una marca de si ya la revisó una persona. Mientras no esté revisada,
+    la interfaz la muestra con borde punteado. Es una diferencia importante: un primer pase
+    automático sirve para explorar, pero no para sostener una decisión.
+  </p>
+
+  <section class="fuentes">
+    <h3>Fuentes</h3>
+    <ul>
+      <li>Listado de estado de los planes reguladores por cantón del <b>INVU</b> y publicación de cada plan en <b>La Gaceta</b>.</li>
+      <li>Servicios de mapas de las municipalidades, cada uno declarado en el catálogo de ORDENA con su licencia y su tolerancia.</li>
+      <li>Escala de transecto: la misma de CALIBRA, adaptada del transecto rural-urbano (SmartCode v9.2).</li>
+      <li>Límites cantonales del <b>IGN</b> vía SNIT.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

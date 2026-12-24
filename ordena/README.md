@@ -1,0 +1,101 @@
+# ORDENA — la capa normativa nacional
+
+Visor que consolida los planes reguladores de todo Costa Rica en **una sola escala comparable**,
+usando la metodología de transectos.
+
+- **Dirección:** https://ordena.planoexactocr.com (Worker `planoexacto-ordena`)
+- **Acento:** `oliva`
+- **Cuentas:** tabla `ordena_usuarios` en el D1 `planoexactocr-usuarios`, aprobadas a mano desde
+  `planoexactocr.com/admin` → pestaña ORDENA.
+
+## Qué es y qué no es
+
+| | |
+|---|---|
+| **CALIBRA** (`calibra.planoexactocr.com`) | Arma planes reguladores **nuevos** sobre el transecto T0–T6 + ZE, con perillas por zona. |
+| **ORDENA** (este) | Hace el camino inverso: lee planes que **ya existen** y los traduce a esa misma escala. |
+| **ATLAS** (`atlas.planoexactocr.com`) | Muestra la cartografía de **un** cantón a su municipalidad. |
+
+ORDENA **no** es otro visor cartográfico general. No duplica capas de ATLAS: su única materia
+prima es la norma.
+
+## Dos puertas
+
+1. **Portada pública** (`index.html`) — el mapa nacional de estado de los planes reguladores: qué
+   cantón tiene plan, de qué año, cuán viejo y en qué trámite está. No usa ni un polígono de
+   zonificación: se arma solo con el listado del INVU y La Gaceta, que ya viven en
+   `data/planes_reguladores.geojson` del Worker principal. Por eso sirve de portada mientras se
+   consiguen las geometrías.
+2. **Visor normativo** (`visor.html`) — pide cuenta. Dos planes lado a lado, traducidos a la misma
+   escala, con su tabla de zonas.
+
+## Los archivos de datos
+
+Todo el modelo vive en `datos/`, declarativo, para que **agregar un cantón sea llenar una tabla**:
+
+- **`transecto.json`** — la escala. Es la misma de CALIBRA, copiada acá para que las dos apps
+  hablen el mismo idioma. Si CALIBRA cambia su escala, hay que cambiar este archivo.
+- **`planes.json`** — un plan regulador con **una** vigencia por entrada: servicio de origen,
+  publicación en La Gaceta, licencia con bandera de `publicable`, tolerancia de borde en metros,
+  y el traductor entre los campos de ese servicio y el modelo de ORDENA.
+- **`zonas.json`** — **la tabla**. Una fila por zona de un plan: código y nombre originales,
+  equivalencia en el transecto, clasificaciones encimadas, parámetros normalizados y nota.
+- **`capas/<plan>.geojson`** — geometría normalizada en WGS84, cuando entra por shapefile.
+
+## Las dos reglas que no se negocian
+
+1. **El código y el nombre originales se conservan y se muestran siempre.** La equivalencia es
+   interpretación técnica, etiquetada en la interfaz como capa de análisis, nunca de
+   certificación. Una zona **puede quedar sin equivalencia** (`transecto: null`) y se dibuja con
+   su propio color: forzarla sería inventar.
+2. **Las vigencias no se sobrescriben.** Si un plan se modifica, se agrega una entrada nueva en
+   `planes.json` con su fecha y filas nuevas en `zonas.json`. Sin eso no se puede responder
+   «¿qué permitía esta zona en 2018?». Por eso Escazú ya tiene cinco entradas aunque de cuatro
+   todavía no haya geometría.
+
+## Agregar un cantón
+
+```bash
+# 1. Sacar del shapefile la tabla vacía (la computadora)
+python3 scripts/ingesta_ordena.py plantilla \
+    --entrada entradas/liberia_2023.shp \
+    --campo-codigo ZONA --campo-nombre NOMBRE \
+    --salida entradas/liberia_2023_equivalencias.csv
+
+# 2. Llenar a mano la columna 'transecto' del CSV (una persona que sepa urbanismo)
+
+# 3. Agregar el plan en ordena/datos/planes.json (vigencia, Gaceta, licencia, tolerancia)
+
+# 4. Ingresar
+python3 scripts/ingesta_ordena.py ingresar \
+    --entrada entradas/liberia_2023.shp \
+    --tabla entradas/liberia_2023_equivalencias.csv \
+    --plan liberia-2023
+```
+
+El script se **niega** a sobrescribir una vigencia que ya existe, rechaza escalones que no están
+en la escala, y nunca convierte un campo vacío en un cero.
+
+## Licencias
+
+Las licencias de estas capas son un desorden: la misma capa aparece en un lado como dominio
+público y en otro como propiedad del INVU, y algunas dicen «para uso de la Municipalidad». Por eso
+cada capa lleva en `planes.json` su texto de licencia, una bandera `publicable` y una bandera
+`verificado`. Mientras `publicable` sea `false`:
+
+- la capa **no** se guarda como copia propia publicada;
+- el visor la consulta en vivo contra el servidor de la municipalidad, a través de `/api/capa`;
+- la interfaz avisa que la licencia no está verificada.
+
+`planes.json` también lleva una sección `candidatos` con fuentes encontradas que **todavía no se
+deben usar**. Hoy hay una importante: un servicio público con 35 capas de unos 13 cantones, varias
+llamadas literalmente «INVU [cantón]», publicado desde una cuenta de respaldos. Si se aclara de
+quién es, ORDENA pasa de 2 cantones a 13 sin esperar la solicitud al INVU.
+
+## Hacia dónde va
+
+El objetivo no es rastrear municipalidad por municipalidad. El INVU exige el shapefile como
+requisito para revisar cualquier plan regulador, así que los archivos de todos los planes
+tramitados por el proceso moderno existen ahí aunque no estén publicados. La vía es una
+**solicitud de acceso a la información pública al INVU**, y por eso la rutina de ingesta en lote
+ya está lista para recibirlos.

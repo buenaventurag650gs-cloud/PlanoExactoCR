@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "generado": "2026-12-24",
+ "nota": "Catálogo declarativo de los planes reguladores que ORDENA conoce. Una entrada = un plan regulador con UNA vigencia. Cuando un plan se modifica NO se edita su entrada: se agrega otra con su propia fecha y su propia publicación en La Gaceta. Mismo principio que data/base/fuentes.json: agregar un cantón es agregar una entrada acá y llenar su tabla de equivalencias en zonas.json, no programar.",
+ "campos": {
+  "id": "Identificador estable: canton-slug + año de vigencia. No se recicla.",
+  "cantonCod": "Código DTA del cantón (data/base/cantones.json).",
+  "vigencia": "desde / hasta en ISO. hasta = null significa vigente hoy. Nunca se sobrescribe una vigencia anterior.",
+  "gaceta": "Publicación en La Gaceta tal como la reporta el listado del INVU, textual.",
+  "geometria": "De dónde salen los polígonos. null = todavía no tenemos la geometría de esa vigencia (la entrada existe igual, para poder responder qué regía en esa fecha).",
+  "licencia": "texto = lo que dice la fuente. publicable = si ORDENA puede mostrar esa capa al público. verificado = si alguien confirmó la licencia, no si se asume.",
+  "campos": "Cómo se llaman en ESE servicio el código de zona, el nombre y cada parámetro. Es el traductor entre el servicio y el modelo de ORDENA.",
+  "toleranciaM": "Franja de tolerancia en metros para cruzar esta capa con cualquier otra. Los planes viejos se dibujaron sobre cartografía imprecisa; dentro de esa franja la respuesta es 'no determinado', no un sí o un no."
+ },
+ "planes": [
+  {
+   "id": "escazu-2025",
+   "canton": "Escazú",
+   "cantonCod": "102",
+   "titulo": "Plan Regulador de Escazú — texto vigente tras la modificación de 2025",
+   "vigencia": { "desde": "2025-11-03", "hasta": null },
+   "gaceta": "Gaceta N°206 Alcance N°140 03/11/2025",
+   "escala": "Cantonal",
+   "geometria": {
+    "tipo": "arcgis",
+    "servicio": "https://gis.escazu.go.cr/server/rest/services/Plan_Regulador_2025/MapServer",
+    "capa": 1,
+    "capaNombre": "Zonificacion2025",
+    "proyeccion": "EPSG:5367 (CRTM05)",
+    "formatos": "JSON, geoJSON, PBF",
+    "topeRegistros": 2000,
+    "capasHermanas": [
+     { "capa": 0, "nombre": "Vialidad2025", "para": "Plan vial, no zonificación." },
+     { "capa": 2, "nombre": "Plan de Manejo ZPCE", "para": "Capa encimada sobre la Zona Protectora de los Cerros de Escazú." }
+    ]
+   },
+   "licencia": {
+    "texto": "El servicio no declara licencia: los campos de descripción y copyright vienen vacíos. Es un servidor institucional público de la Municipalidad de Escazú.",
+    "publicable": false,
+    "verificado": false,
+    "pendiente": "Consultar a la Municipalidad de Escazú si la capa Zonificacion2025 se puede republicar. Mientras tanto ORDENA la usa internamente y en el visor la muestra consultándola en vivo desde el navegador contra el servidor de la Municipalidad, sin guardar copia publicada."
+   },
+   "campos": {
+    "codigo": "code_zona",
+    "nombre": "nombre",
+    "nombreAlterno": "Zona",
+    "alturaMax": { "campo": "altura_1", "unidad": "m", "otros": ["altura_2", "altura_3", "altura_4"], "nota": "El plan fija hasta cuatro alturas por zona según el caso (frente de vía, retiro, incentivo). altura_1 es la base." },
+    "coberturaMax": { "campo": "cobertura", "unidad": "%", "otros": ["cobertura1"] },
+    "areaMinLote": { "campo": "area_min1", "unidad": "m2", "otros": ["area_min2"] },
+    "frenteMin": { "campo": "frente_min", "unidad": "m" },
+    "densidad": { "campo": "viviendas", "unidad": "viv/ha", "nota": "El campo se llama 'viviendas'; hay que confirmar si es viviendas por hectárea o por lote antes de darlo por densidad." },
+    "retiroFrontal": { "campo": "rf_municip", "unidad": "m", "otros": ["rf_mopt"], "nota": "rf_municip es el retiro que pide la Municipalidad; rf_mopt el que pide el MOPT sobre ruta nacional. Se guardan los dos." },
+    "retiroLateral": { "campo": "retiro_lat", "unidad": "m", "tipo": "texto" },
+    "usoPredominante": { "campo": "usos_conex", "tipo": "texto" },
+    "observaciones": { "campo": "observacio", "tipo": "texto" },
+    "ficha": { "campo": "ficha", "tipo": "texto", "nota": "Remite a la ficha urbanística de la zona." }
+   },
+   "toleranciaM": 10,
+   "notaGeometria": "La zonificación de Escazú arrastra el trazo del plan de 2005-2006 en buena parte del cantón. Al cruzarla con catastro o con cualquier otra capa hay que respetar la franja de tolerancia."
+  },
+  {
+   "id": "escazu-2022",
+   "canton": "Escazú",
+   "cantonCod": "102",
+   "titulo": "Plan Regulador de Escazú — modificación de 2022",
+   "vigencia": { "desde": "2022-03-10", "hasta": "2025-11-02" },
+   "gaceta": "Gaceta N°47 Alcance N°51 10/03/2022",
+   "escala": "Cantonal",
+   "geometria": null,
+   "licencia": { "texto": "Sin determinar.", "publicable": false, "verificado": false },
+   "campos": null,
+   "toleranciaM": 10,
+   "notaGeometria": "Entrada sin geometría. Existe para poder responder qué regía entre 2022 y 2025. En el servidor de la Municipalidad hay servicios con nombre de año anterior (PR_Zonificacion_2022, PRE_2022_5_9_22, ZPRE_2023, Plan_Regulador_Escazu_2023) que podrían ser esas vigencias: hay que revisar uno por uno antes de darlos por buenos."
+  },
+  {
+   "id": "escazu-2020",
+   "canton": "Escazú",
+   "cantonCod": "102",
+   "titulo": "Plan Regulador de Escazú — modificación de 2020",
+   "vigencia": { "desde": "2020-10-16", "hasta": "2022-03-09" },
+   "gaceta": "Gaceta N°252 16/10/2020",
+   "escala": "Cantonal",
+   "geometria": null,
+   "licencia": { "texto": "Sin determinar.", "publicable": false, "verificado": false },
+   "campos": null,
+   "toleranciaM": 10
+  },
+  {
+   "id": "escazu-2019",
+   "canton": "Escazú",
+   "cantonCod": "102",
+   "titulo": "Plan Regulador de Escazú — modificación de 2019",
+   "vigencia": { "desde": "2019-06-21", "hasta": "2020-10-15" },
+   "gaceta": "Gaceta Alcance N°140 21/06/2019",
+   "escala": "Cantonal",
+   "geometria": null,
+   "licencia": { "texto": "Sin determinar.", "publicable": false, "verificado": false },
+   "campos": null,
+   "toleranciaM": 10
+  },
+  {
+   "id": "escazu-2006",
+   "canton": "Escazú",
+   "cantonCod": "102",
+   "titulo": "Plan Regulador de Escazú — plan original",
+   "vigencia": { "desde": "2006-05-11", "hasta": "2019-06-20" },
+   "gaceta": "Gaceta N° 90 11/05/06 (antecedente: Gaceta N° 54 17/03/05)",
+   "escala": "Cantonal",
+   "geometria": null,
+   "licencia": { "texto": "Sin determinar.", "publicable": false, "verificado": false },
+   "campos": null,
+   "toleranciaM": 15,
+   "notaGeometria": "Plan dibujado sobre cartografía de su época. Si aparece la geometría, la tolerancia debe ser mayor que la de las vigencias nuevas."
+  },
+  {
+   "id": "cartago-2024",
+   "canton": "Cartago",
+   "cantonCod": "301",
+   "titulo": "Modificación del Plan Regulador Territorial del Cantón de Cartago, 2024",
+   "vigencia": { "desde": "2024-07-02", "hasta": null },
+   "gaceta": "Alcance N° 121 - Gaceta N° 120 - 02/07/2024",
+   "escala": "Parcial",
+   "geometria": {
+    "tipo": "arcgis",
+    "servicio": "https://services6.arcgis.com/tvgYjhuBh7cnoDpQ/arcgis/rest/services/Modificaci%C3%B3n_Plan_Regulador_Territorial_Cant%C3%B3n_Cartago/FeatureServer",
+    "capa": 0,
+    "capaNombre": "Modificación_Plan_Regulador_Territorial_Cantón_Cartago",
+    "proyeccion": "EPSG:3857 (Web Mercator)",
+    "formatos": "JSON, geoJSON, PBF",
+    "topeRegistros": 2000,
+    "visor": "https://experience.arcgis.com/experience/b7351245310646aba9ff4756d686553c",
+    "portal": "https://municartago.maps.arcgis.com",
+    "mapaWeb": "ef63e382e244422389ee2fcb855da41d"
+   },
+   "licencia": {
+    "texto": "El mapa web 'Plan Regulador Cartago 2024' de la Municipalidad de Cartago está marcado como público, pero sus campos de licencia y de información de acceso vienen vacíos. El propio visor advierte que la consulta es sin expectativa de derecho y que la gestión oficial se tramita por certificado de uso de suelo.",
+    "publicable": false,
+    "verificado": false,
+    "pendiente": "Consultar a la Municipalidad de Cartago si la capa se puede republicar."
+   },
+   "campos": {
+    "codigo": "SIMBOLOGIA",
+    "nombre": "Nom_zona",
+    "nombreAlterno": "Leyenda",
+    "cantonCampo": "canton",
+    "distritoCampo": "distrito",
+    "dtaCampo": "codigo_dta",
+    "alturaMax": { "campo": "U_ALT_MAX_", "unidad": "m", "tipo": "texto", "otros": ["U_ALT_MA_1"], "nota": "Viene como texto: '33 m', '-' o 'PP'. '-' es no determinado y 'PP' remite a plan parcial. No convertir a cero." },
+    "niveles": { "campo": "U_NIVELES_", "tipo": "texto", "otros": ["U_NIVELE_1"] },
+    "coberturaMax": { "campo": "U_COBERT_V", "unidad": "%", "tipo": "texto", "otros": ["U_COBERT_H"], "nota": "V y H parecen cobertura de vivienda y de otros usos; confirmar contra el reglamento." },
+    "areaMinLote": { "campo": "U_MIN_LOTE", "unidad": "m2", "tipo": "texto", "otros": ["U_MIN_LO_1"] },
+    "frenteMin": { "campo": "U_FRENTE_M", "unidad": "m", "tipo": "texto", "otros": ["U_FRETE_M_"] },
+    "densidad": { "campo": "U_DENSIDAD", "tipo": "texto", "otros": ["U_DENSID_1"] },
+    "retiroFrontal": { "campo": "U_RETIRO_F", "unidad": "m", "tipo": "texto", "otros": ["U_RETIRO_1"] },
+    "retiroPosterior": { "campo": "U_RETIRO_P", "unidad": "m", "tipo": "texto", "otros": ["U_RETIRO_2"] },
+    "retiroLateral": { "campo": "U_LATERAL", "unidad": "m", "tipo": "texto" }
+   },
+   "toleranciaM": 10,
+   "notaGeometria": "Es una modificación PARCIAL: no cubre todo el cantón. Fuera del área modificada sigue rigiendo el plan anterior, cuya geometría todavía no tenemos."
+  }
+ ],
+ "candidatos": [
+  {
+   "id": "planes-reguladores-2-respaldo",
+   "titulo": "Servicio 'Planes Reguladores 2' (35 capas, ~13 cantones)",
+   "servicio": "https://services.arcgis.com/LjCtRQt1uf8M6LGR/arcgis/rest/services/Planes_Reguladores_2_WFL1/FeatureServer",
+   "proyeccion": "EPSG:3857 (Web Mercator)",
+   "propietarioPortal": "respaldos_geotec",
+   "cantonesQueNombra": ["Liberia", "San Carlos", "Alvarado", "Paraíso", "Oreamuno", "Cartago", "Bagaces", "Escazú", "Grecia", "Mora", "Palmares", "Tibás", "Heredia"],
+   "capasDeInteres": ["INVU Liberia", "INVU SanCarlos", "INVU Alvarado", "INVU Paraiso", "INVU Oreamuno", "INVU Cartago", "ESCAZU Zonificacion", "GRECIA", "MORA PLAN_REGULADOR_VIGENTE_shp", "San Carlos plan_regulador_sc_shp", "Tibas Zonificacion_2018_shp", "BAGACES Cuadrantes", "Heredia ZonasIndustriales"],
+   "licencia": {
+    "texto": "Sin licencia declarada: el campo de copyright del servicio viene vacío. El nombre del propietario del portal sugiere que es un respaldo de trabajo, no un portal oficial de publicación. Varias capas se llaman literalmente 'INVU [cantón]'.",
+    "publicable": false,
+    "verificado": false,
+    "pendiente": "No usar ni mostrar hasta aclarar de quién es y con qué permiso está publicado. Es exactamente el caso de la advertencia: la misma capa puede aparecer como pública en un lado y como propiedad del INVU en otro."
+   },
+   "estado": "no_usar",
+   "porQueImporta": "Si se aclara la licencia, ORDENA pasa de 2 cantones a 13 sin esperar la solicitud al INVU."
+  }
+ ]
+}

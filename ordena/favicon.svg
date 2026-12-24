@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="ORDENA">
+  <rect width="32" height="32" rx="7" fill="#F1EEE7"/>
+  <!-- El transecto: de la protección al núcleo urbano, que es lo que hace ORDENA -->
+  <rect x="5"  y="7" width="4.4" height="18" rx="1.2" fill="#1f5e3b"/>
+  <rect x="10.4" y="10" width="4.4" height="15" rx="1.2" fill="#6f9a43"/>
+  <rect x="15.8" y="13.5" width="4.4" height="11.5" rx="1.2" fill="#c48f2e"/>
+  <rect x="21.2" y="17" width="4.4" height="8" rx="1.2" fill="#ad4139"/>
+</svg>
