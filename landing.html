@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PlanoExactoCR · Plataforma de inteligencia territorial</title>
-<meta name="description" content="PlanoExactoCR reúne remates judiciales, atlas catastral, observatorio inmobiliario, inteligencia municipal y más — toda la información territorial de Costa Rica en un solo lugar.">
+<meta name="description" content="PlanoExactoCR reúne remates judiciales, observatorio inmobiliario, inteligencia municipal, clima y licitaciones — toda la información territorial de Costa Rica en un solo lugar.">
 <meta property="og:title" content="PlanoExactoCR · Plataforma de inteligencia territorial">
-<meta property="og:description" content="Remates, catastro, observatorio inmobiliario, inteligencia municipal y más — toda la información territorial de Costa Rica.">
+<meta property="og:description" content="Remates, observatorio inmobiliario, inteligencia municipal, clima y licitaciones — toda la información territorial de Costa Rica.">
 <meta property="og:image" content="https://planoexactocr.com/assets/img/vista-app.webp">
 <meta property="og:url" content="https://planoexactocr.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="PlanoExactoCR"><meta property="og:locale" content="es_CR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://planoexactocr.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"PlanoExactoCR","url":"https://planoexactocr.com/","inLanguage":"es-CR","description":"Plataforma de inteligencia territorial de Costa Rica: remates judiciales, atlas catastral, observatorio inmobiliario e inteligencia municipal."},{"@type":"Organization","name":"PlanoExactoCR","url":"https://planoexactocr.com/","logo":"https://planoexactocr.com/assets/img/logo-mark-512.png","email":"hola@planoexactocr.com","sameAs":["https://instagram.com/planoexacto"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"PlanoExactoCR","url":"https://planoexactocr.com/","inLanguage":"es-CR","description":"Plataforma de inteligencia territorial de Costa Rica: remates judiciales, observatorio inmobiliario, inteligencia municipal, clima y licitaciones."},{"@type":"Organization","name":"PlanoExactoCR","url":"https://planoexactocr.com/","logo":"https://planoexactocr.com/assets/img/logo-mark-512.png","email":"hola@planoexactocr.com","sameAs":["https://instagram.com/planoexacto"]}]}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg"><link rel="icon" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,27 +60,47 @@ h1 em { font-style: normal; color: var(--terra); }
    (mismo lenguaje visual que los íconos de línea de remates.planoexactocr.com).
    Cada color es el acento que esa app ya declara en familia.css (data-app), para que
    la tarjeta de la portada y la app se vean del mismo color. */
-.app-card { --c: var(--accent); }
+.app-card, .b2g-link { --c: var(--accent); }
 /* Los acentos están repartidos a lo ancho de la paleta, no en un tramo seguido:
    la paleta de familia.css es un degradé pensado para armonizar, así que acentos
    vecinos se parecen demasiado entre sí. Repartidos así, las dos apps más
    parecidas quedan al doble de distancia visual.
    Cada app lleva su pareja de la paleta: --c es el tono sólido de la pastilla, que
    no cambia con el tema (como el favicon), y --c-d es el tono claro que la paleta
-   usa en modo oscuro, para el texto de la etiqueta y el borde al pasar el cursor. */
-.app-card.remates  { --c: #159B75; --c-d: #3DC79C; } /* mineral   — el verde del logo */
-.app-card.atlas    { --c: #BA7031; --c-d: #EB9551; } /* ocre      — tierra, catastro */
-.app-card.calibra  { --c: #71913A; --c-d: #96BC5A; } /* musgo     — territorio */
-.app-card.celeste  { --c: #0F95A4; --c-d: #08C2D5; } /* laguna    — agua y cielo */
-.app-card.mesoamerica { --c: #4189C9; --c-d: #61B3FC; } /* cielo  */
-.app-card.observa  { --c: #8177C9; --c-d: #A89EFB; } /* jacaranda */
-.app-card.escucha  { --c: #AB68A9; --c-d: #D98DD7; } /* orquidea  — la guaria morada */
-.app-card.pulso    { --c: #C06376; --c-d: #F3879C; } /* guayaba   — tránsito */
+   usa en modo oscuro, para el texto de la etiqueta y el borde al pasar el cursor.
+   La tabla vale igual para una tarjeta de la grilla que para un acceso municipal
+   (.b2g-link), así que mover una app de un lado al otro no obliga a tocar colores. */
+:is(.app-card, .b2g-link).remates     { --c: #159B75; --c-d: #3DC79C; } /* mineral   — el verde del logo */
+:is(.app-card, .b2g-link).atlas       { --c: #BA7031; --c-d: #EB9551; } /* ocre      — tierra, catastro */
+:is(.app-card, .b2g-link).calibra     { --c: #71913A; --c-d: #96BC5A; } /* musgo     — territorio */
+:is(.app-card, .b2g-link).celeste     { --c: #0F95A4; --c-d: #08C2D5; } /* laguna    — agua y cielo */
+:is(.app-card, .b2g-link).mesoamerica { --c: #4189C9; --c-d: #61B3FC; } /* cielo     */
+:is(.app-card, .b2g-link).observa     { --c: #8177C9; --c-d: #A89EFB; } /* jacaranda */
+:is(.app-card, .b2g-link).escucha     { --c: #AB68A9; --c-d: #D98DD7; } /* orquidea  — la guaria morada */
+:is(.app-card, .b2g-link).pulso       { --c: #C06376; --c-d: #F3879C; } /* guayaba   — tránsito */
 
 /* En modo oscuro, el texto y el borde pasan al tono claro del acento. */
-.app-card { --c-txt: var(--c); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app-card { --c-txt: var(--c-d); } }
-:root[data-theme="dark"] .app-card { --c-txt: var(--c-d); }
+.app-card, .b2g-link { --c-txt: var(--c); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app-card,
+                                      :root:not([data-theme="light"]) .b2g-link { --c-txt: var(--c-d); } }
+:root[data-theme="dark"] .app-card, :root[data-theme="dark"] .b2g-link { --c-txt: var(--c-d); }
+
+/* Acceso municipal: deliberadamente sobrio — una puerta de servicio, no una vitrina.
+   Solo el nombre y la flecha; quien no sabe qué es, no tiene por qué entrar. */
+section.b2g { padding: 26px 0 30px; border-top: 1px solid var(--line); text-align: center; }
+section.b2g h2 { font: 700 11px/1 var(--f-display); letter-spacing: .18em; text-transform: uppercase;
+                 color: var(--muted); margin: 0 0 15px; }
+.b2g-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.b2g-link { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px 8px 9px;
+            border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+            color: inherit; text-decoration: none; font: 700 13px/1 var(--f-display);
+            letter-spacing: .03em; transition: border-color .15s, transform .15s; }
+.b2g-link:hover { border-color: var(--c-txt); transform: translateY(-1px); }
+.b2g-link .ic { width: 25px; height: 25px; border-radius: 8px; display: grid; place-items: center;
+                background: var(--c); color: #fff; flex: 0 0 auto; }
+.b2g-link .ic svg { width: 14px; height: 14px; }
+.b2g-link .arr { width: 15px; height: 15px; color: var(--muted); transition: color .15s; }
+.b2g-link:hover .arr { color: var(--c-txt); }
 
 section.about { padding: 32px 0 40px; border-top: 1px solid var(--line); max-width: 600px; margin: 0 auto; text-align: center; }
 section.about h2 { font: 700 clamp(22px, 3vw, 28px)/1.15 var(--f-display); margin: 0 0 12px; }
@@ -117,13 +137,6 @@ footer a { color: var(--muted); text-decoration: none; } footer a:hover { color:
       <p class="desc">Todos los remates judiciales de inmuebles de Costa Rica en el mapa, con catastro, plan regulador, valor de Hacienda, agua, señal y entorno.</p>
       <span class="badge live">Activo</span>
     </a>
-    <a class="app-card atlas" href="https://atlas.planoexactocr.com/">
-      <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">atlas.planoexactocr.com</span></span><img src="/assets/img/vista-atlas.webp" alt="Listado de mapas del plan regulador con sus insumos y disponibilidad, por cantón" width="760" height="466" loading="lazy"></span>
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
-      <h2>ATLAS</h2>
-      <p class="desc">Visor catastral público con capas de plan regulador, ortofotos, zonas de riesgo y servicios públicos. Buscá por plano o finca.</p>
-      <span class="badge live">Activo</span>
-    </a>
     <a class="app-card escucha" href="https://escucha.planoexactocr.com/">
       <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">escucha.planoexactocr.com</span></span><img src="/assets/img/vista-escucha.webp" alt="Red de relaciones de votación entre miembros de un concejo municipal" width="760" height="543" loading="lazy"></span>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5a6 6 0 1 1 11 3.3c0 2.3-1.9 2.9-3.3 4.2-1 .9-1.4 1.7-1.4 2.5"/><path d="M13.3 9a3 3 0 0 1 2 4.8c-1 .6-1.4 1.2-1.4 2.2"/></svg></span>
@@ -136,13 +149,6 @@ footer a { color: var(--muted); text-decoration: none; } footer a:hover { color:
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg></span>
       <h2>OBSERVA</h2>
       <p class="desc">Observatorio inmobiliario: tendencias de precio por zona, volúmenes de oferta y datos de mercado de propiedades en Costa Rica.</p>
-      <span class="badge live">Activo</span>
-    </a>
-    <a class="app-card calibra" href="https://calibra.planoexactocr.com/">
-      <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">calibra.planoexactocr.com</span></span><img src="/assets/img/vista-calibra.webp" alt="Glosario del plan regulador con los términos del transecto y las zonas" width="760" height="472" loading="lazy"></span>
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg></span>
-      <h2>CALIBRA</h2>
-      <p class="desc">Herramienta para calibrar planes reguladores territoriales: transectos, coberturas y perfiles de cada zona del cantón.</p>
       <span class="badge live">Activo</span>
     </a>
     <a class="app-card pulso" href="https://pulso.planoexactocr.com/">
@@ -167,6 +173,26 @@ footer a { color: var(--muted); text-decoration: none; } footer a:hover { color:
       <span class="badge live">Activo</span>
     </a>
   </div>
+
+  <!-- Herramientas de trabajo con municipalidades: no son productos de vitrina, así que
+       van agrupadas aparte, sin captura ni descripción — solo la puerta de entrada. Las
+       dos piden correo y el acceso se activa a mano, y su pantalla de ingreso ya va
+       marcada como noindex, así que no llegan por buscador. -->
+  <section class="b2g">
+    <h2>Para equipos municipales</h2>
+    <div class="b2g-row">
+      <a class="b2g-link atlas" href="https://atlas.planoexactocr.com/entrar">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+        ATLAS
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="b2g-link calibra" href="https://calibra.planoexactocr.com/entrar">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg></span>
+        CALIBRA
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
 
   <section class="about">
     <h2>Hecho en Costa Rica, con información real</h2>
