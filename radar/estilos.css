@@ -1,0 +1,90 @@
+/* RADAR — lo propio de esta app. Todo lo demás (colores, tipografía, .card, .btn,
+   .tabla, .chip, modo claro/oscuro) viene de assets/familia.css, que es común a
+   todas las apps de PlanoExacto. Acá solo va lo que esta pantalla necesita. */
+
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  flex-wrap: wrap; padding: 14px max(18px, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid var(--line);
+}
+.top nav { display: flex; align-items: center; gap: 16px; }
+.top nav a { color: var(--muted); font: 600 14px/1 var(--f-body); text-decoration: none; }
+.top nav a:hover { color: var(--accent-text); }
+
+main.wrap { padding-top: 26px; padding-bottom: 60px; }
+
+.intro { max-width: 68ch; margin-bottom: 20px; }
+.lead { color: var(--muted); font-size: 16.5px; margin: 10px 0 0; }
+
+/* ---------- Los dos avisos: siempre visibles, nunca plegables ---------- */
+.avisos { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.aviso { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; background: var(--panel); }
+.aviso h3 { font-size: 15px; margin-bottom: 4px; }
+.aviso p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+.estado { margin: 0 0 14px; }
+.estado.falla { color: var(--terra); }
+
+.tabs { margin-bottom: 18px; }
+
+/* ---------- Filtros ---------- */
+.filtros { margin-bottom: 16px; }
+.f-linea { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.f-linea + .f-linea { margin-top: 12px; }
+.f-campo { display: flex; flex-direction: column; gap: 5px; flex: 0 1 180px; }
+.f-campo.f-ancho { flex: 1 1 280px; }
+.f-campo.f-orden { flex: 0 1 246px; }
+.f-campo > span { font: 600 12.5px/1 var(--f-body); color: var(--muted); }
+.f-campo input, .f-campo select {
+  width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); font: 15px/1.2 var(--f-body);
+}
+.f-campo input:focus, .f-campo select:focus { border-color: var(--accent); }
+.f-chips { align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 999px; padding: 5px 11px; font: 600 13px/1.2 var(--f-body); cursor: pointer;
+}
+.chips button:hover { border-color: var(--accent); color: var(--accent-text); }
+.chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.f-pie { justify-content: flex-end; }
+.f-check { display: flex; align-items: center; gap: 7px; margin-right: auto; font-size: 14px; }
+.f-check input { accent-color: var(--accent); }
+
+.resumen { font: 600 14.5px/1.4 var(--f-body); margin: 0 0 12px; }
+.resumen b { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- Resultados ---------- */
+.resultados { display: flex; flex-direction: column; gap: 10px; }
+.linea { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 13px 15px; }
+.linea-alto { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+.linea-muni { font: 700 15px/1.3 var(--f-display); }
+.linea-muni .prov { font: 400 13px/1 var(--f-body); color: var(--muted); margin-left: 6px; }
+.linea-monto { font: 600 17px/1 var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.linea-qué { margin: 7px 0 0; font-size: 15px; }
+.linea-bien { color: var(--muted); font-size: 13.5px; margin: 3px 0 0; }
+.linea-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.etq { font: 600 12px/1 var(--f-body); color: var(--muted); background: var(--accent-soft); border-radius: 6px; padding: 5px 8px; }
+.etq b { color: var(--ink); font-weight: 700; }
+mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+.mas-wrap { display: flex; justify-content: center; margin-top: 16px; }
+.vacio { border: 1px dashed var(--line); border-radius: 12px; padding: 26px; text-align: center; color: var(--muted); }
+
+/* ---------- Tabla de municipalidades ---------- */
+.cuadro-nota { max-width: 70ch; margin: 0 0 14px; }
+.tabla-wrap { overflow-x: auto; }
+.tabla .num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.tabla td.sin { color: var(--muted); }
+.punto { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; }
+.punto::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+.punto.no::before { background: transparent; border: 1.5px solid var(--muted); }
+
+.pie { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); }
+.pie p { max-width: 80ch; }
+
+@media (max-width: 620px) {
+  .f-campo { flex: 1 1 100%; }
+  .linea-alto { gap: 6px; }
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es" data-app="anil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RADAR · Qué va a comprar cada municipalidad · PlanoExactoCR</title>
+<meta name="description" content="El programa de adquisiciones de las 84 municipalidades de Costa Rica, publicado en SICOP, buscable por palabra clave y por monto.">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" type="image/svg+xml" href="https://planoexactocr.com/assets/img/favicon-radar.svg">
+<script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<script src="tema.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="franja"></div>
+
+<header class="top">
+  <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Radar</span></span></a>
+  <nav>
+    <a href="metodologia.html">Metodología</a>
+    <a href="https://planoexactocr.com">PlanoExactoCR</a>
+    <button type="button" id="bTema" class="icnbtn" title="Cambiar de colores"></button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="intro">
+    <p class="eyebrow">Programa de adquisiciones · SICOP</p>
+    <h1>Lo que cada municipalidad dice que va a comprar</h1>
+    <p class="lead">
+      El artículo 31 de la Ley General de Contratación Pública obliga a cada institución a
+      publicar, en el primer mes de su periodo presupuestario, lo que piensa contratar ese
+      año: qué, por cuánto y en qué mes arrancaría el concurso. Acá está lo de las 84
+      municipalidades, junto y buscable.
+    </p>
+  </section>
+
+  <!-- Este aviso no se cierra ni se esconde: es parte del dato, no un adorno. -->
+  <section class="avisos" aria-label="Qué es y qué no es este dato">
+    <div class="aviso">
+      <h3>Es una intención, no una venta</h3>
+      <p id="aviso-proyeccion">La misma ley dice que publicar el programa no obliga a contratar. Léase como señal de que alguien lo pensó y lo presupuestó, nunca como venta probable.</p>
+    </div>
+    <div class="aviso">
+      <h3>No está todo</h3>
+      <p id="aviso-cobertura">Quedan fuera de la obligación de publicar las contrataciones directas de escasa cuantía y las de urgencia. Lo que una municipalidad compra puede ser más de lo que aparece acá.</p>
+    </div>
+  </section>
+
+  <p class="estado mut" id="estado">Cargando el programa de adquisiciones…</p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-buscar" aria-controls="panel-buscar" aria-selected="true">Buscar</button>
+    <button type="button" role="tab" id="tab-munis" aria-controls="panel-munis" aria-selected="false">Las 84 municipalidades</button>
+  </div>
+
+  <!-- ------------------------------------------------------------ Buscar -->
+  <section id="panel-buscar" role="tabpanel" aria-labelledby="tab-buscar">
+
+    <div class="filtros card">
+      <div class="f-linea">
+        <label class="f-campo f-ancho">
+          <span>Palabra clave</span>
+          <input type="search" id="q" placeholder="plan regulador, acueducto, asfalto…" autocomplete="off">
+        </label>
+        <label class="f-campo">
+          <span>Monto desde (₡)</span>
+          <input type="text" inputmode="numeric" id="min" placeholder="sin mínimo" autocomplete="off">
+        </label>
+        <label class="f-campo">
+          <span>Monto hasta (₡)</span>
+          <input type="text" inputmode="numeric" id="max" placeholder="sin máximo" autocomplete="off">
+        </label>
+        <label class="f-campo f-orden">
+          <span>Ordenar por</span>
+          <select id="orden">
+            <option value="monto">Monto, de mayor a menor</option>
+            <option value="monto-asc">Monto, de menor a mayor</option>
+            <option value="periodo">Mes de arranque, más próximo</option>
+            <option value="canton">Cantón, alfabético</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="f-linea f-chips">
+        <span class="mut">Lo que suele buscarse:</span>
+        <div id="atajos" class="chips"></div>
+      </div>
+
+      <div class="f-linea f-pie">
+        <label class="f-check"><input type="checkbox" id="solo84" checked> Solo las 84 municipalidades <span class="mut">(dejar fuera concejos de distrito y federaciones)</span></label>
+        <button type="button" class="btn" id="limpiar">Limpiar</button>
+        <button type="button" class="btn" id="bajar-csv">Bajar lo filtrado (CSV)</button>
+      </div>
+    </div>
+
+    <p class="resumen" id="resumen"></p>
+    <div id="resultados" class="resultados"></div>
+    <div class="mas-wrap"><button type="button" class="btn" id="mas" hidden>Ver más</button></div>
+  </section>
+
+  <!-- --------------------------------------------- Las 84 municipalidades -->
+  <section id="panel-munis" role="tabpanel" aria-labelledby="tab-munis" hidden>
+    <p class="mut cuadro-nota">
+      Quién publicó y quién no. Un cantón sin programa publicado no es un cantón que no
+      vaya a comprar: es un salto que no ocurrió, y eso también es dato.
+    </p>
+    <p class="resumen" id="conteo-munis"></p>
+    <div class="tabla-wrap">
+      <table class="tabla" id="tabla-munis">
+        <thead><tr>
+          <th>Cantón</th><th>Provincia</th><th>Programa publicado</th>
+          <th class="num">Líneas</th><th class="num">Monto estimado</th><th>Última publicación</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <p class="mut">
+      Fuente: <a href="https://www.sicop.go.cr/portal/ap/PT_ListadoProgramaAdquisicionesView.jsp" rel="noopener">SICOP — Gestión del programa de adquisiciones</a>,
+      consulta pública. Cada bajada se guarda con su fecha y no se sobrescribe, para poder
+      comparar un año contra otro. <span id="pie-bajadas"></span>
+    </p>
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
