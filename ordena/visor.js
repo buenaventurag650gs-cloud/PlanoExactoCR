@@ -162,7 +162,11 @@
     limpiar.type = "button";
     texto(limpiar, "Quitar filtro");
     limpiar.hidden = true;
-    filtros.appendChild(buscar); filtros.appendChild(etqFiltro); filtros.appendChild(limpiar);
+    var exportar = document.createElement("button");
+    exportar.type = "button";
+    exportar.className = "btn-exportar";
+    texto(exportar, "Exportar CSV");
+    filtros.appendChild(buscar); filtros.appendChild(etqFiltro); filtros.appendChild(limpiar); filtros.appendChild(exportar);
     col.appendChild(filtros);
 
     var tablaWrap = document.createElement("div");
@@ -178,7 +182,7 @@
     var p = {
       lado: lado, sel: sel, vig: vig, tbar: tbar, tnom: tnom, tpie: tpie,
       lf: lf, cargando: cargando, tablaWrap: tablaWrap, pie: pie, indic: indic,
-      buscar: buscar, etqFiltro: etqFiltro, limpiar: limpiar,
+      buscar: buscar, etqFiltro: etqFiltro, limpiar: limpiar, exportar: exportar,
       mapa: null, capa: null, filas: [],
       texto: "", escalon: null,          // filtros activos: texto libre y escalón del transecto
       orden: { col: null, asc: true }
@@ -190,7 +194,44 @@
       p.texto = ""; p.escalon = undefined; buscar.value = "";
       aplicarFiltro(p);
     });
+    exportar.addEventListener("click", function () { exportarCSV(p); });
     return p;
+  }
+
+  // ---------- Exportar la tabla de zonas a CSV ----------
+  function celdaCSV(v) {
+    var s = v == null ? "" : String(v);
+    return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  function exportarCSV(p) {
+    if (!p._filas || !p._filas.length) return;
+    var porId = {};
+    (D.transecto.zonas || []).forEach(function (z) { porId[z.id] = z; });
+
+    var cols = ["codigo", "nombre", "transecto", "clasificaciones", "area_ha", "pct_canton", "revisado", "nota"];
+    var filas = [cols];
+    p._filas.forEach(function (z) {
+      var a = (p._areaPorZona[z.codigo + "|" + z.nombre] || 0);
+      var pct = p._areaTotal ? (a / p._areaTotal * 100) : 0;
+      var tz = z.transecto == null ? "sin equivalencia" : (porId[z.transecto] ? porId[z.transecto].nombre : z.transecto);
+      filas.push([
+        z.codigo, z.nombre, tz, (z.clasificaciones || []).join(" / "),
+        (a / 10000).toFixed(2), pct.toFixed(1), z.revisado ? "sí" : "no", z.nota || ""
+      ]);
+    });
+
+    var csv = "\uFEFF" + filas.map(function (fila) { return fila.map(celdaCSV).join(";"); }).join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    var nombreCanton = (p._filas[0] && p._filas[0].canton) || "canton";
+    a.href = url;
+    a.download = "ordena_zonas_" + clave(nombreCanton).toLowerCase().replace(/[^a-z0-9]+/g, "_") + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   }
 
   // ---------- Filtrar y ordenar la tabla ya pintada ----------
@@ -498,6 +539,7 @@
     });
 
     var areaPorEscalon = {}, areaPorZona = {}, areaTotal = 0, sinFila = 0;
+    var puntosUrbanos = [];   // vértices (lon,lat) de las zonas T4/T5/T6 — para la compacidad
 
     (geo.features || []).forEach(function (f) {
       var props = f.properties || {};
@@ -511,9 +553,66 @@
       var escId = z ? String(z.transecto) : "null";
       areaPorEscalon[escId] = (areaPorEscalon[escId] || 0) + a;
       if (z) areaPorZona[z.codigo + "|" + z.nombre] = (areaPorZona[z.codigo + "|" + z.nombre] || 0) + a;
+      if (z && (z.transecto === "T4" || z.transecto === "T5" || z.transecto === "T6")) {
+        recogerVertices(f.geometry, puntosUrbanos);
+      }
     });
 
-    return { areaPorEscalon: areaPorEscalon, areaPorZona: areaPorZona, areaTotal: areaTotal, sinFila: sinFila };
+    return {
+      areaPorEscalon: areaPorEscalon, areaPorZona: areaPorZona, areaTotal: areaTotal, sinFila: sinFila,
+      puntosUrbanos: puntosUrbanos
+    };
+  }
+
+  function recogerVertices(g, destino) {
+    if (!g) return;
+    var polis = g.type === "Polygon" ? [g.coordinates] : (g.type === "MultiPolygon" ? g.coordinates : []);
+    polis.forEach(function (poli) {
+      (poli[0] || []).forEach(function (c) { destino.push(c); });   // solo el anillo exterior
+    });
+  }
+
+  // ---------- Compacidad urbana: área de las zonas T4-T6 / área de su envolvente convexa ----------
+  // Más cerca de 100% = urbanización contigua y compacta; más bajo = dispersa o fragmentada en
+  // varios núcleos separados. Es una medida reconocida de forma urbana (razón respecto al casco
+  // convexo), no una medida exacta de continuidad física: dos núcleos separados por un valle
+  // angosto pueden seguir dando un número relativamente alto si el casco que los envuelve es chico.
+  function envolventeConvexa(puntos) {
+    var pts = puntos.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    var n = pts.length;
+    if (n < 3) return pts;
+    function cruz(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+    var inf = [];
+    for (var i = 0; i < n; i++) {
+      while (inf.length >= 2 && cruz(inf[inf.length - 2], inf[inf.length - 1], pts[i]) <= 0) inf.pop();
+      inf.push(pts[i]);
+    }
+    var sup = [];
+    for (var j = n - 1; j >= 0; j--) {
+      while (sup.length >= 2 && cruz(sup[sup.length - 2], sup[sup.length - 1], pts[j]) <= 0) sup.pop();
+      sup.push(pts[j]);
+    }
+    inf.pop(); sup.pop();
+    return inf.concat(sup);
+  }
+
+  function areaPoligonoPlano(puntos) {
+    var s = 0, n = puntos.length;
+    for (var i = 0, j = n - 1; i < n; j = i++) s += (puntos[j][0] + puntos[i][0]) * (puntos[i][1] - puntos[j][1]);
+    return Math.abs(s / 2);
+  }
+
+  function calcularCompacidad(puntosUrbanos, areaUrbana) {
+    if (!puntosUrbanos.length || !areaUrbana) return null;
+    var lats = puntosUrbanos.map(function (c) { return c[1]; });
+    var latMedia = lats.reduce(function (a, b) { return a + b; }, 0) / lats.length;
+    var kx = 111320 * Math.cos(latMedia * Math.PI / 180), ky = 110540;
+    var planos = puntosUrbanos.map(function (c) { return [c[0] * kx, c[1] * ky]; });
+    var casco = envolventeConvexa(planos);
+    if (casco.length < 3) return null;
+    var areaCasco = areaPoligonoPlano(casco);
+    if (!areaCasco) return null;
+    return Math.min(100, (areaUrbana / areaCasco) * 100);
   }
 
   // ---------- Índice de Intensidad Urbana (I.I.U.) y desglose por franja ----------
@@ -523,7 +622,7 @@
   // aunque cada uno use su propia nomenclatura de zonas. Zona Especial (ZE) y "sin
   // equivalencia" quedan AFUERA del promedio a propósito: no son un punto del eje rural-urbano,
   // son excepciones (industrial, institucional, patrimonio, protección puntual, sin dato).
-  function calcularIndicadores(areaPorEscalon, areaTotal) {
+  function calcularIndicadores(areaPorEscalon, areaTotal, compacidad) {
     var eje = D.transecto.zonas.filter(function (z) { return z.id !== "ZE"; });
     var areaClasificada = 0, suma = 0;
     eje.forEach(function (z) {
@@ -553,6 +652,7 @@
       pctClasificada: areaTotal ? areaClasificada / areaTotal * 100 : 0,
       pctEspecial: areaTotal ? areaEspecial / areaTotal * 100 : 0,
       pctSinEquivalencia: areaTotal ? areaSinEq / areaTotal * 100 : 0,
+      compacidad: compacidad == null ? null : compacidad,
       pctNatural: pct(["T0", "T1"]),
       pctRural: pct(["T2a", "T2b"]),
       pctPeriurbano: pct(["T3", "NR"]),
@@ -606,12 +706,18 @@
       ["Urbano (T4–T6)", ind.pctUrbano.toFixed(0) + "%"],
       ["Rural + natural (T0–T2b)", (ind.pctNatural + ind.pctRural).toFixed(0) + "%"],
       ["Periurbano + nodo (T3, NR)", ind.pctPeriurbano.toFixed(0) + "%"],
-      ["Zona especial / sin dato", (ind.pctEspecial + ind.pctSinEquivalencia).toFixed(0) + "%"]
-    ].forEach(function (par) {
+      ["Zona especial / sin dato", (ind.pctEspecial + ind.pctSinEquivalencia).toFixed(0) + "%"],
+      ["Compacidad urbana (T4–T6)", ind.compacidad == null ? "—" : ind.compacidad.toFixed(0) + "%"]
+    ].forEach(function (par, i) {
       var caja = document.createElement("div"); caja.className = "indic-kpi";
       var n = document.createElement("div"); n.className = "n"; texto(n, par[1]);
       var t = document.createElement("div"); t.className = "t"; texto(t, par[0]);
       caja.appendChild(n); caja.appendChild(t);
+      if (i === 5) {
+        caja.title = "Qué tan concentrada (vs. dispersa en varios núcleos) está el área urbana (T4–T6): " +
+          "área urbana dividida entre el área de su envolvente convexa. Más cerca de 100% = urbanización " +
+          "contigua; más bajo = urbanización repartida en varios núcleos separados.";
+      }
       kpis.appendChild(caja);
     });
     p.indic.appendChild(kpis);
@@ -722,7 +828,9 @@
     try { p.mapa.fitBounds(p.capa.getBounds(), { padding: [8, 8] }); }
     catch (e) { p.mapa.setView([9.9, -84.1], 11); }
 
-    var ind = calcularIndicadores(areaPorEscalon, areaTotal);
+    var areaUrbana = (areaPorEscalon["T4"] || 0) + (areaPorEscalon["T5"] || 0) + (areaPorEscalon["T6"] || 0);
+    var compacidad = calcularCompacidad(calc.puntosUrbanos, areaUrbana);
+    var ind = calcularIndicadores(areaPorEscalon, areaTotal, compacidad);
     CACHE_INDIC[plan.id] = { canton: plan.canton, ind: ind };
     pintarIndicadores(p, plan, ind);
     pintarBarraCanton(p, areaPorEscalon, areaTotal);

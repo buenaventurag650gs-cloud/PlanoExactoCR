@@ -90,6 +90,122 @@ async function traerBase(archivo) {
   return out;
 }
 
+// ---------- área e Índice de Intensidad Urbana, del lado del servidor ----------
+// Mismo cálculo que visor.js (calcularAreas + calcularIndicadores), reescrito acá para que el
+// ranking nacional de la portada pueda ser público: /api/capa pide cuenta, así que la portada
+// no puede consultarlo directamente. Esto SÍ se puede publicar porque no republica la
+// geometría de ninguna municipalidad: solo un número derivado (el índice), igual que
+// cobertura.json ya resume planes.json sin copiar ninguna capa.
+function claveZ(s) {
+  return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
+}
+
+function areaAnillo(anillo, latMedia) {
+  const kx = 111320 * Math.cos((latMedia * Math.PI) / 180);
+  const ky = 110540;
+  let s = 0;
+  for (let i = 0, j = anillo.length - 1; i < anillo.length; j = i++) {
+    const x1 = anillo[i][0] * kx, y1 = anillo[i][1] * ky;
+    const x2 = anillo[j][0] * kx, y2 = anillo[j][1] * ky;
+    s += (x2 + x1) * (y2 - y1);
+  }
+  return Math.abs(s / 2);
+}
+
+function areaGeometria(g) {
+  if (!g) return 0;
+  const polis = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+  let total = 0;
+  for (const poli of polis) {
+    const anillo = poli[0] || [];
+    const lats = anillo.map((c) => c[1]);
+    const latMedia = lats.length ? lats.reduce((a, b) => a + b, 0) / lats.length : 0;
+    let a = areaAnillo(anillo, latMedia);
+    for (let h = 1; h < poli.length; h++) a -= areaAnillo(poli[h], latMedia);
+    total += a;
+  }
+  return total;
+}
+
+async function traerRankingIIU(env, u, ctx) {
+  const cache = caches.default;
+  const llave = new Request(`${u.origin}/api/publico/ranking-iiu.json`, { method: "GET" });
+  const cacheado = await cache.match(llave);
+  if (cacheado) return cacheado;
+
+  const [planes, zonas, transecto] = await Promise.all([
+    env.ASSETS.fetch(new Request(`${u.origin}/datos/planes.json`)).then((r) => r.json()),
+    env.ASSETS.fetch(new Request(`${u.origin}/datos/zonas.json`)).then((r) => r.json()),
+    env.ASSETS.fetch(new Request(`${u.origin}/datos/transecto.json`)).then((r) => r.json()),
+  ]);
+
+  const eje = (transecto.zonas || []).filter((z) => z.id !== "ZE");
+  const ejeMax = eje.length ? eje[eje.length - 1].orden : 0;
+  const ordenPorId = {};
+  eje.forEach((z) => { ordenPorId[z.id] = z.orden; });
+
+  // Un plan por cantón: el de la vigencia más reciente que SÍ tenga geometría.
+  const porCanton = new Map();
+  for (const pl of planes.planes || []) {
+    if (!pl.geometria) continue;
+    const actual = porCanton.get(pl.cantonCod);
+    if (!actual || (pl.vigencia?.desde || "") > (actual.vigencia?.desde || "")) porCanton.set(pl.cantonCod, pl);
+  }
+
+  const resultados = await Promise.all([...porCanton.values()].map(async (plan) => {
+    const g = plan.geometria;
+    if (g.tipo !== "arcgis") return null;
+    const campos = ["codigo", "nombre"].map((k) => plan.campos?.[k]).filter(Boolean);
+    const q = new URLSearchParams({
+      where: "1=1", outFields: campos.join(","), outSR: "4326",
+      returnGeometry: "true", geometryPrecision: "6", f: "geojson",
+    });
+    let geo;
+    try {
+      const resp = await fetch(`${g.servicio}/${g.capa}/query?${q}`, { signal: AbortSignal.timeout(20000) });
+      if (!resp.ok) return null;
+      geo = await resp.json();
+      if (geo.error) return null;
+    } catch (e) { return null; }
+
+    const filasPlan = (zonas.zonas || []).filter((z) => z.plan === plan.id);
+    const porCod = {}, porCodNom = {};
+    filasPlan.forEach((z) => {
+      porCodNom[claveZ(z.codigo) + "|" + claveZ(z.nombre)] = z;
+      if (!porCod[claveZ(z.codigo)]) porCod[claveZ(z.codigo)] = z;
+    });
+
+    let areaTotal = 0, areaClasificada = 0, suma = 0;
+    for (const f of geo.features || []) {
+      const props = f.properties || {};
+      const cod = props[plan.campos.codigo];
+      const nom = plan.campos.nombre ? props[plan.campos.nombre] : "";
+      const z = porCodNom[claveZ(cod) + "|" + claveZ(nom)] || porCod[claveZ(cod)] || null;
+      const a = areaGeometria(f.geometry);
+      areaTotal += a;
+      if (!z || z.transecto == null || z.transecto === "ZE") continue;
+      const orden = ordenPorId[z.transecto];
+      if (orden == null) continue;
+      areaClasificada += a;
+      suma += a * orden;
+    }
+
+    return {
+      canton: plan.canton,
+      cantonCod: plan.cantonCod,
+      plan: plan.id,
+      iiu: areaClasificada > 0 ? suma / areaClasificada : null,
+      ejeMax: ejeMax,
+      pctClasificada: areaTotal ? (areaClasificada / areaTotal) * 100 : 0,
+      areaTotalM2: areaTotal,
+    };
+  }));
+
+  const salida = json({ generado: planes.generado, cantones: resultados.filter(Boolean) }, 200, 1800);
+  ctx.waitUntil(cache.put(llave, salida.clone()));
+  return salida;
+}
+
 // Consulta la zonificación de un plan contra el servidor de su municipalidad.
 // El id del plan tiene que estar en datos/planes.json: no se acepta una URL suelta por
 // parámetro, para que este endpoint no sirva de proxy abierto hacia cualquier servidor.
@@ -174,6 +290,7 @@ export default {
 
     // Datos de la portada: públicos, antes de cualquier candado.
     if (p === "/api/publico/cobertura.json") return traerCobertura(env, u);
+    if (p === "/api/publico/ranking-iiu.json") return traerRankingIIU(env, u, ctx);
     if (p.startsWith("/api/publico/")) return traerPublico(p.slice("/api/publico/".length), ctx);
 
     await initDB(env, CFG.app);

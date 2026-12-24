@@ -22,22 +22,34 @@ prima es la norma.
 ## Dos puertas
 
 1. **Portada pública** (`index.html`) — el mapa nacional de estado de los planes reguladores: qué
-   cantón tiene plan, de qué año, cuán viejo y en qué trámite está. No usa ni un polígono de
-   zonificación: se arma solo con el listado del INVU y La Gaceta, que ya viven en
+   cantón tiene plan, de qué año, cuán viejo y en qué trámite está. El mapa nacional no usa ni un
+   polígono de zonificación: se arma solo con el listado del INVU y La Gaceta, que ya viven en
    `data/planes_reguladores.geojson` del Worker principal. Por eso sirve de portada mientras se
    consiguen las geometrías. Para los cantones donde se encontró un reglamento (PDF) o una
    cartografía publicada, aunque todavía no tengan su zonificación normalizada en ORDENA, la
-   ficha del cantón enlaza esos documentos (ver `datos/enlaces.json`).
+   ficha del cantón enlaza esos documentos (ver `datos/enlaces.json`). Más abajo trae también el
+   **ranking nacional de Índice de Intensidad Urbana** (ver abajo), que sí consulta la
+   zonificación — pero del lado del servidor, nunca republicando la geometría de ninguna
+   municipalidad: `/api/publico/ranking-iiu.json` (en `worker.js`, función `traerRankingIIU`)
+   calcula el índice en vivo y cachea solo el número resultante 30 minutos, igual que
+   `/api/capa`. Por eso el ranking puede ser público aunque `/api/capa` (de donde sale en el
+   visor) pida cuenta.
 2. **Visor normativo** (`visor.html`) — pide cuenta. Un cantón a la vez, con una barra para
    cambiar entre los que ya tienen geometría, traducido a la misma escala, con su tabla de zonas.
    Arriba del mapa trae un panel de indicadores calculado del lado del navegador a partir del
    área de cada escalón: el **Índice de Intensidad Urbana** (promedio del `orden` de
    `transecto.json`, ponderado por área, de T0 a T6 con NR como escalón intermedio — Zona
    Especial y "sin equivalencia" quedan fuera del promedio a propósito, porque no son un punto
-   del eje rural-urbano), el área zonificada total, y el reparto en urbano / rural+natural /
-   periurbano / zona especial. También compara, en el mismo eje, dónde cae el cantón activo
-   frente a los demás cantones que ya tienen geometría (consulta y cachea su `/api/capa` la
-   primera vez que hace falta).
+   del eje rural-urbano), el área zonificada total, el reparto en urbano / rural+natural /
+   periurbano / zona especial, y la **compacidad urbana** (área de las zonas T4-T6 dividida
+   entre el área de su envolvente convexa — más cerca de 100% es una mancha urbana contigua,
+   más bajo es dispersa en varios núcleos separados; se calcula con un casco convexo por
+   `monotone chain` sobre los vértices de esas zonas, no con una unión real de polígonos, que
+   necesitaría una librería de geometría que el proyecto no carga). También compara, en el mismo
+   eje, dónde cae el cantón activo frente a los demás cantones que ya tienen geometría (consulta
+   y cachea su `/api/capa` la primera vez que hace falta). La tabla de zonas se puede exportar a
+   CSV con el botón junto al buscador (usa los mismos datos ya pintados en la tabla, sin volver
+   a consultar nada).
 
 ## Los archivos de datos
 

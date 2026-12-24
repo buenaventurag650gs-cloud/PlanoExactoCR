@@ -63,6 +63,18 @@
 .ficha-canton .enlaces-doc p { margin: 4px 0; font-size: 13.5px; }
 
 /* ---------- Tabla por provincia ---------- */
+/* Ranking nacional de Índice de Intensidad Urbana, en la portada */
+.ranking-iiu { margin-top: 36px; }
+.ranking-iiu h2 { font: 700 20px/1.2 var(--f-display); margin: 0 0 6px; }
+.ranking-iiu table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+.ranking-iiu th, .ranking-iiu td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.ranking-iiu th { font-weight: 600; color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
+.ranking-iiu td.num, .ranking-iiu th.num { text-align: right; }
+.iiu-barra { display: inline-block; width: 140px; height: 8px; border-radius: 999px; background: var(--line); position: relative; vertical-align: middle; margin-right: 10px; overflow: hidden; }
+.iiu-barra .relleno { height: 100%; border-radius: 999px; }
+.iiu-barra, .iiu-barra ~ .cifra { vertical-align: middle; }
+.cifra { font-variant-numeric: tabular-nums; font-weight: 600; }
+
 .por-provincia { margin-top: 36px; }
 .por-provincia table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .por-provincia caption { text-align: left; font: 700 18px/1.2 var(--f-display); margin-bottom: 8px; }
@@ -147,6 +159,7 @@
 .panel-filtros button { font: inherit; font-size: 12.5px; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; white-space: nowrap; }
 .panel-filtros button:hover { border-color: var(--accent); }
 .panel-filtros .activo-filtro { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.panel-filtros .btn-exportar { margin-left: auto; border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); }
 
 /* Tabla de zonas del cantón */
 .zonas-tabla { width: 100%; border-collapse: collapse; font-size: 13.5px; }

@@ -279,6 +279,90 @@
     cont.appendChild(tabla);
   }
 
+  // ---------- Ranking nacional de Índice de Intensidad Urbana ----------
+  // Separado del resto del bootstrap: usa un endpoint propio (/api/publico/ranking-iiu.json)
+  // que calcula el índice del lado del servidor, porque /api/capa (de donde sale en el visor)
+  // pide cuenta y esta portada es pública. No bloquea el resto de la página si tarda o falla.
+  function cargarRankingIIU() {
+    var cont = document.getElementById("rankingIIU");
+    if (!cont) return;
+    Promise.all([pedir("ranking-iiu.json"), fetch("datos/transecto.json", { cache: "no-store" }).then(function (r) { return r.json(); })])
+      .then(function (res) {
+        pintarRankingIIU(cont, res[0].cantones || [], res[1]);
+      })
+      .catch(function () {
+        cont.innerHTML = "";
+      });
+  }
+
+  function pintarRankingIIU(cont, cantones, transecto) {
+    cont.innerHTML = "";
+    var clasificados = cantones.filter(function (c) { return c.iiu != null; })
+      .sort(function (a, b) { return b.iiu - a.iiu; });
+    if (!clasificados.length) return;
+
+    function colorDe(orden) {
+      var zs = transecto.zonas || [];
+      var z = zs.reduce(function (mejor, zz) {
+        return (mejor == null || Math.abs(zz.orden - orden) < Math.abs(mejor.orden - orden)) ? zz : mejor;
+      }, null);
+      return z ? z.color : "#888";
+    }
+
+    var h = document.createElement("h2"); texto(h, "Ranking de Índice de Intensidad Urbana");
+    cont.appendChild(h);
+    var intro = document.createElement("p"); intro.className = "mut";
+    texto(intro, "Solo entre los cantones que ya tienen su zonificación traducida al transecto en el visor normativo (" +
+      clasificados.length + " por ahora). Es el mismo número que ve el visor por cantón, calculado en vivo: el promedio " +
+      "del escalón del transecto (T0 a T6, con NR como escalón intermedio) de cada zona, ponderado por su área. Zona " +
+      "Especial y zonas sin equivalencia quedan fuera del promedio.");
+    cont.appendChild(intro);
+
+    var tabla = document.createElement("table");
+    var thead = document.createElement("thead");
+    var trh = document.createElement("tr");
+    ["Cantón", "Índice de Intensidad Urbana", "Área clasificada"].forEach(function (t, i) {
+      var th = document.createElement("th");
+      if (i > 0) th.className = "num";
+      texto(th, t);
+      trh.appendChild(th);
+    });
+    thead.appendChild(trh);
+    tabla.appendChild(thead);
+
+    var tbody = document.createElement("tbody");
+    clasificados.forEach(function (c) {
+      var tr = document.createElement("tr");
+
+      var c1 = document.createElement("td");
+      texto(c1, c.canton);
+      tr.appendChild(c1);
+
+      var c2 = document.createElement("td"); c2.className = "num";
+      var barra = document.createElement("div"); barra.className = "iiu-barra";
+      var relleno = document.createElement("div"); relleno.className = "relleno";
+      relleno.style.width = (c.iiu / c.ejeMax * 100).toFixed(1) + "%";
+      relleno.style.background = colorDe(c.iiu);
+      barra.appendChild(relleno);
+      var cifra = document.createElement("span"); cifra.className = "cifra"; texto(cifra, c.iiu.toFixed(1) + "/" + c.ejeMax);
+      c2.appendChild(barra); c2.appendChild(cifra);
+      tr.appendChild(c2);
+
+      var c3 = document.createElement("td"); c3.className = "num";
+      texto(c3, c.pctClasificada.toFixed(0) + "% del área" + (c.pctClasificada < 90 ? " (parcial)" : ""));
+      tr.appendChild(c3);
+
+      tbody.appendChild(tr);
+    });
+    tabla.appendChild(tbody);
+    cont.appendChild(tabla);
+
+    var nota = document.createElement("p"); nota.className = "mut"; nota.style.marginTop = "8px"; nota.style.fontSize = "12.5px";
+    texto(nota, "Cuando un cantón marca \"(parcial)\" es porque buena parte de su área todavía no tiene equivalencia " +
+      "asignada: el índice describe solo la porción clasificada, no el cantón entero.");
+    cont.appendChild(nota);
+  }
+
   // ---------- Mapa ----------
   function pintarMapa(geo, filas, porClave) {
     var mapa = L.map("mapa", { scrollWheelZoom: false, attributionControl: true });
@@ -326,6 +410,8 @@
       .then(function (r) { return r.ok ? r.json() : { cantones: {} }; })
       .catch(function () { return { cantones: {} }; });
   }
+
+  cargarRankingIIU();
 
   Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces()])
     .then(function (res) {
