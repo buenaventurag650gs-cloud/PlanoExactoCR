@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es" data-app="anil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodología · RADAR · PlanoExactoCR</title>
+<meta name="description" content="De dónde sale cada dato de RADAR, qué cubre y qué no cubre.">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" type="image/svg+xml" href="https://planoexactocr.com/assets/img/favicon-radar.svg">
+<script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<script src="tema.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="franja"></div>
+
+<header class="top">
+  <a class="marca-familia" href="index.html" title="Volver a RADAR" aria-label="RADAR"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Radar</span></span></a>
+  <nav>
+    <a href="index.html">Volver al buscador</a>
+    <a href="https://planoexactocr.com">PlanoExactoCR</a>
+    <button type="button" id="bTema" class="icnbtn" title="Cambiar de colores"></button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">Metodología</p>
+    <h1>De dónde sale cada dato</h1>
+    <p class="lead">
+      RADAR sigue la misma plata en tres momentos: cuando se presupuesta, cuando se
+      anuncia que se va a comprar y cuando se gasta. Hoy está construido el segundo.
+      Esta página dice exactamente qué hay y qué todavía no.
+    </p>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>1 · Se presupuestó <span class="badge" style="background:var(--muted)">pendiente</span></h2>
+    <p class="mut">
+      Sistema de Información sobre Planes y Presupuestos (SIPP) de la Contraloría General
+      de la República. Cada municipalidad manda su presupuesto ordinario antes del 30 de
+      setiembre y la Contraloría lo aprueba para regir del 1 de enero al 31 de diciembre.
+      De ahí salen los egresos por programa y por objeto del gasto, y sobre todo las metas
+      del Plan Anual Operativo, que vienen escritas con palabras: ahí se lee la intención,
+      porque el código contable es genérico y no distingue un plan regulador de cualquier
+      otra consultoría. Se suman los oficios de aprobación, que dicen si la Contraloría
+      aprobó todo o solo una parte, y por qué.
+    </p>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>2 · Se pensó comprar <span class="badge">en línea</span></h2>
+    <p class="mut">
+      Programa de adquisiciones en SICOP. El artículo 31 de la Ley General de Contratación
+      Pública (9986), titulado «Planificación y alertas tempranas», obliga a publicarlo en
+      el primer mes de cada periodo presupuestario. El artículo 80 del reglamento define
+      los campos, que son los mismos para las 84: tipo de bien, servicio u obra; proyecto o
+      programa dentro del cual se contratará; monto estimado; periodo estimado de inicio
+      del procedimiento; y fuente de financiamiento.
+    </p>
+    <p class="mut">
+      Se baja de la consulta pública de SICOP
+      (<a href="https://www.sicop.go.cr/portal/ap/PT_ListadoProgramaAdquisicionesView.jsp" rel="noopener">Gestión del programa de adquisiciones</a>),
+      que es la fuente oficial. No se usan sitios de terceros que republiquen estos datos.
+      El listado da una fila por documento publicado; de cada uno se abre el detalle y se
+      guardan sus líneas tal como están, sin reinterpretarlas.
+    </p>
+    <p class="mut">
+      Una municipalidad puede modificar su programa durante el año, y cada modificación es
+      un documento nuevo de la misma serie. RADAR guarda todas: que una municipalidad
+      modifique su plan a mitad de año para meter una consultoría es, en sí mismo, la señal.
+    </p>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>3 · Se gastó <span class="badge" style="background:var(--muted)">pendiente</span></h2>
+    <p class="mut">
+      Informes de ejecución trimestral en el SIPP, más la liquidación presupuestaria
+      (superávit o déficit) y el pendiente de cobro de cada municipalidad, que dice cuánta
+      plata le deben. El SIPP es un sistema de consulta, no una interfaz para programas:
+      sacar estos datos pide trabajo de extracción, y por eso va después.
+    </p>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>Lo que este dato no es</h2>
+    <p class="mut">
+      <b>No es una venta probable.</b> La misma ley dice que publicar el programa de
+      adquisiciones no implica compromiso de contratar. Es una proyección. RADAR no calcula
+      puntajes de probabilidad ni los va a calcular: muestra lo que la municipalidad
+      escribió, con su monto y su mes, y deja el juicio a quien lee.
+    </p>
+    <p class="mut">
+      <b>No está completo.</b> Quedan fuera de la obligación de publicar las contrataciones
+      directas de escasa cuantía y las de urgencia. La cobertura es parcial por diseño de la
+      ley, no por un hueco de RADAR.
+    </p>
+    <p class="mut">
+      <b>El catálogo engaña.</b> El código de clasificación de SICOP es genérico: una línea
+      rotulada «Cómodas» puede ser mobiliario de oficina y una rotulada «Servicios de
+      iluminación para eventos» puede ser la iluminación navideña de un parque. Por eso la
+      búsqueda corre sobre la descripción que escribió la municipalidad, sobre el nombre del
+      catálogo y sobre el programa presupuestario a la vez, y no solo sobre el código.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Cada bajada se guarda</h2>
+    <p class="mut">
+      Ninguna bajada se sobrescribe. Cada una queda archivada con su fecha, que es la única
+      forma de poder comparar un año contra otro y de ver qué cambió entre una modificación
+      y la siguiente. Cuando una corrida trae exactamente lo mismo que la anterior, no se
+      guarda una copia idéntica: el archivo histórico sirve para ver cambios.
+    </p>
+  </section>
+
+  <footer class="pie">
+    <p class="mut">RADAR es parte de <a href="https://planoexactocr.com">PlanoExactoCR</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+name: RADAR — programa de adquisiciones
+
+on:
+  schedule:
+    # Enero es el mes: la ley pide publicar el programa en el primer mes del periodo
+    # presupuestario, así que en enero se mira todos los días.
+    - cron: '40 12 * 1 *'    # todos los días de enero, 6:40 a. m. hora de Costa Rica
+    # El resto del año basta una vez por semana, para ir cazando las modificaciones.
+    - cron: '40 12 * * 1'    # los lunes, 6:40 a. m. hora de Costa Rica
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'Desde (DD/MM/AAAA). Vacío = 1 de enero del año en curso.'
+        required: false
+      hasta:
+        description: 'Hasta (DD/MM/AAAA). Vacío = hoy.'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: radar_adquisiciones
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Sin dependencias: el script usa solo la biblioteca estándar.
+      - name: Bajar el programa de adquisiciones de SICOP
+        run: |
+          args=""
+          if [ -n "${{ inputs.desde }}" ]; then args="$args --desde ${{ inputs.desde }}"; fi
+          if [ -n "${{ inputs.hasta }}" ]; then args="$args --hasta ${{ inputs.hasta }}"; fi
+          python3 scripts/radar_adquisiciones.py $args
+
+      - name: Guardar cambios (Cloudflare publica solo)
+        run: |
+          git config user.name "PlanoExactoCR (actualización)"
+          git config user.email "actions@users.noreply.github.com"
+          git add radar/datos/
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "RADAR: programa de adquisiciones $(date -u +%F)"
+          git push

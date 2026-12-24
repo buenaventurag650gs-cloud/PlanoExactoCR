@@ -1,0 +1,36 @@
+# RADAR (by PlanoExacto) — qué va a comprar cada municipalidad, meses antes.
+# Sigue la misma plata en tres momentos: lo que se presupuestó (SIPP de la Contraloría),
+# lo que se pensó comprar (programa de adquisiciones en SICOP) y lo que se gastó
+# (ejecución trimestral). El dato está en los saltos que NO ocurren.
+# Worker aparte, mismo repositorio y mismo dominio planoexactocr.com. Los datos se bajan
+# aparte (scripts/radar_adquisiciones.py, por GitHub Actions) y se publican ya armados.
+# Acceso con cuenta propia (correo + contraseña), aprobada a mano: ver worker.js y
+# ../app-acceso.js. Usa la MISMA base D1 "planoexactocr-usuarios" que el Worker principal,
+# para que el admin de planoexactocr.com pueda activar estas cuentas desde su panel.
+name = "radar"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+# Subdominio propio bajo la misma zona planoexactocr.com.
+# workers_dev = false: sin la dirección pública *.workers.dev, para que no haya una segunda
+# puerta de entrada al sitio además de radar.planoexactocr.com.
+workers_dev = false
+routes = [
+  { pattern = "radar.planoexactocr.com", custom_domain = true }
+]
+
+[vars]
+# Dominio del panel al que apuntan los avisos, y correo que los recibe.
+DOMINIO = "planoexactocr.com"
+AVISOS_A = "planoexactocr@gmail.com"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "none"
+
+# Misma base que planoexactocr (binding DB): guarda la tabla radar_usuarios.
+[[d1_databases]]
+binding = "DB"
+database_name = "planoexactocr-usuarios"

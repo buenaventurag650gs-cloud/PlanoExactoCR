@@ -98,6 +98,7 @@
           <ul class="nav nav-tabs flex-fill" id="pestañas" role="tablist">
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="remates"><svg class="ic-app" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg>REMATES <span class="badge bg-yellow-lt ms-1" id="navPendRemates"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="observa"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg>OBSERVA <span class="badge bg-yellow-lt ms-1" id="navPendObserva"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="radar"><svg class="ic-app" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 17a5 5 0 1 1 5-5"/><path d="m12 12 7-7"/></svg>RADAR <span class="badge bg-yellow-lt ms-1" id="navPendRadar"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="pulso"><svg class="ic-app" viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>PULSO VIAL <span class="badge bg-yellow-lt ms-1" id="navPendPulso"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="escucha"><svg class="ic-app" viewBox="0 0 24 24"><path d="M8 12.5a6 6 0 1 1 11 3.3c0 2.3-1.9 2.9-3.3 4.2-1 .9-1.4 1.7-1.4 2.5"/><path d="M13.3 9a3 3 0 0 1 2 4.8c-1 .6-1.4 1.2-1.4 2.2"/></svg>ESCUCHA <span class="badge bg-yellow-lt ms-1" id="navPendEscucha"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="mesoamerica"><svg class="ic-app" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>MESOAMERICA <span class="badge bg-yellow-lt ms-1" id="navPendMesoamericaCuentas"></span></a></li>
@@ -224,6 +225,16 @@
           <div class="table-responsive"><table class="table table-vcenter card-table">
             <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
             <tbody id="tbObserva"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="pestaña-panel" data-panel="radar" hidden>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">RADAR — usuarios</h3><div class="card-actions badge bg-yellow-lt" id="nPendRadar"></div></div>
+          <div class="table-responsive"><table class="table table-vcenter card-table">
+            <thead><tr><th>Correo</th><th>Nombre</th><th>Pidió acceso</th><th>Último ingreso</th><th>Nota</th><th>Estado</th><th class="w-1"></th></tr></thead>
+            <tbody id="tbRadar"><tr><td colspan="7" class="text-secondary">Cargando…</td></tr></tbody>
           </table></div>
         </div>
       </div>
@@ -883,8 +894,8 @@
 
   // ---------- Usuarios de las apps satélite (aprobación manual) ----------
   const FECHA = (s) => s ? s.slice(0, 10) : '—';
-  const APPS_ID = { observa: 'Observa', pulso: 'Pulso', atlas: 'Atlas', calibrador: 'Calibrador', escucha: 'Escucha', mesoamerica: 'MesoamericaCuentas' };
-  const APPS_NOMBRE = { observa: 'OBSERVA', pulso: 'PULSO', atlas: 'ATLAS', calibrador: 'CALIBRA', escucha: 'ESCUCHA', mesoamerica: 'MESOAMERICA' };
+  const APPS_ID = { radar: 'Radar', observa: 'Observa', pulso: 'Pulso', atlas: 'Atlas', calibrador: 'Calibrador', escucha: 'Escucha', mesoamerica: 'MesoamericaCuentas' };
+  const APPS_NOMBRE = { radar: 'RADAR', observa: 'OBSERVA', pulso: 'PULSO', atlas: 'ATLAS', calibrador: 'CALIBRA', escucha: 'ESCUCHA', mesoamerica: 'MESOAMERICA' };
   async function cargarApp(app) {
     const tb = $('tb' + APPS_ID[app]);
     const r = await fetch('/api/admin/apps/' + app + '/usuarios', { cache: 'no-store' });
@@ -940,7 +951,7 @@
         .then(r => toast(r.ok ? 'Nota guardada' : 'No se pudo guardar', r.ok ? 'success' : 'danger'));
     });
   }
-  const APPS_SATELITE = ['observa', 'pulso', 'atlas', 'calibrador', 'escucha', 'mesoamerica'];
+  const APPS_SATELITE = ['observa', 'radar', 'pulso', 'atlas', 'calibrador', 'escucha', 'mesoamerica'];
   APPS_SATELITE.forEach(cablearApp);
 
   // Pestañas: Remates + una por app satélite. Los datos de todas se cargan de una vez
@@ -970,6 +981,7 @@
     { id: 'pulso',      c: '#C06376', cd: '#F3879C', url: 'https://pulso.planoexactocr.com/',                     que: 'Conteo de tránsito con dron' },
     { id: 'celeste',    c: '#0F95A4', cd: '#08C2D5', url: 'https://celeste.planoexactocr.com/',   que: 'Clima de Costa Rica' },
     { id: 'mesoamerica',c: '#4189C9', cd: '#61B3FC', url: 'https://mesoamerica.planoexactocr.com/', que: 'Licitaciones de la región' },
+    { id: 'radar',      c: '#6580CD', cd: '#89A9FF', url: 'https://radar.planoexactocr.com/',       que: 'Lo que las municipalidades van a comprar' },
     // B2G: no son productos comerciales — se trabajan a mano con equipo municipal — así que
     // van aparte, con su propio rótulo en la portada (igual que en las pestañas de arriba).
     { id: 'atlas',      c: '#BA7031', cd: '#EB9551', url: 'https://atlas.planoexactocr.com/',                     que: 'Visor catastral y planes reguladores', b2g: true },

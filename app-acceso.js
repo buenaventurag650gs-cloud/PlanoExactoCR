@@ -44,7 +44,7 @@ async function hmac(clave, msg) {
 }
 
 // Nombre de tabla por app. Lista fija para no interpolar nombres de tabla desde afuera.
-export const APPS = ["observa", "pulso", "atlas", "calibrador", "escucha", "mesoamerica"];
+export const APPS = ["observa", "pulso", "atlas", "calibrador", "escucha", "mesoamerica", "radar"];
 export const tabla = (app) => app + "_usuarios";
 
 // Una promesa por app y por "instancia" del Worker (se repite fría en cada cold start,
