@@ -43,6 +43,11 @@ h1 em { font-style: normal; color: var(--terra); }
 .app-card .shot-bar .url { margin-left: 4px; font: 500 11px/1 ui-monospace, "SF Mono", Consolas, monospace;
                            color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .app-card .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+/* Para una app que aún no tiene captura propia: mismo marco de ventana, pero con solo
+   su ícono de fondo en vez de la vista real. Se cambia por un <img> apenas haya una. */
+.app-card .shot-ph { display: grid; place-items: center; aspect-ratio: 16 / 10;
+                     background: color-mix(in oklab, var(--c) 9%, var(--panel)); color: var(--c-txt); }
+.app-card .shot-ph svg { width: 34px; height: 34px; opacity: .5; }
 .app-card:hover { border-color: var(--c-txt); transform: translateY(-2px); }
 /* La pastilla va en color sólido, igual que el favicon de esa app: antes era un
    tinte del 13 % sobre el panel y sobre fondo oscuro casi no se veía, así que las
@@ -78,6 +83,8 @@ h1 em { font-style: normal; color: var(--terra); }
 :is(.app-card, .b2g-link).observa     { --c: #8177C9; --c-d: #A89EFB; } /* jacaranda */
 :is(.app-card, .b2g-link).escucha     { --c: #AB68A9; --c-d: #D98DD7; } /* orquidea  — la guaria morada */
 :is(.app-card, .b2g-link).pulso       { --c: #C06376; --c-d: #F3879C; } /* guayaba   — tránsito */
+:is(.app-card, .b2g-link).radar       { --c: #6580CD; --c-d: #89A9FF; } /* añil      — mismo tono que su pestaña en admin */
+:is(.app-card, .b2g-link).ordena      { --c: #8E881F; --c-d: #B7B140; } /* oliva     — mismo tono que su pestaña en admin */
 
 /* En modo oscuro, el texto y el borde pasan al tono claro del acento. */
 .app-card, .b2g-link { --c-txt: var(--c); }
@@ -171,6 +178,23 @@ footer a { color: var(--muted); text-decoration: none; } footer a:hover { color:
       <h2>MESOAMERICA</h2>
       <p class="desc">Licitaciones y compras públicas de Centroamérica, Panamá y República Dominicana, recogidas a diario de las fuentes oficiales. Con aviso por correo de lo nuevo.</p>
       <span class="badge live">Activo</span>
+    </a>
+    <!-- RADAR y ORDENA: todavía sin captura propia (ver nota junto a .shot-ph), por eso
+         llevan un recuadro con solo el ícono en vez de la vista real. Cuando haya capturas,
+         este <span class="shot-ph">...</span> se cambia por el mismo <img> que usan las demás. -->
+    <a class="app-card radar" href="https://radar.planoexactocr.com/">
+      <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">radar.planoexactocr.com</span></span><span class="shot-ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 17a5 5 0 1 1 5-5"/><path d="m12 12 4.5-4.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></span></span>
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 17a5 5 0 1 1 5-5"/><path d="m12 12 4.5-4.5"/><circle cx="12" cy="12" r="1.1" fill="#fff" stroke="none"/></svg></span>
+      <h2>RADAR</h2>
+      <p class="desc">Lo que cada municipalidad va a comprar, meses antes de que lo licite: presupuesto, intención de compra y ejecución, seguidos juntos para ver dónde se rompe la cadena.</p>
+      <span class="badge soon">Próximamente</span>
+    </a>
+    <a class="app-card ordena" href="https://ordena.planoexactocr.com/">
+      <span class="shot"><span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">ordena.planoexactocr.com</span></span><span class="shot-ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8"/><path d="M9 20V12"/><path d="M14 20V15"/><path d="M19 20V5"/><path d="M3 20h18"/></svg></span></span>
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8"/><path d="M9 20V12"/><path d="M14 20V15"/><path d="M19 20V5"/><path d="M3 20h18"/></svg></span>
+      <h2>ORDENA</h2>
+      <p class="desc">Los planes reguladores de Costa Rica, cada uno traducido a la misma escala de transectos, para compararlos cantón por cantón.</p>
+      <span class="badge soon">Próximamente</span>
     </a>
   </div>
 
