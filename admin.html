@@ -93,17 +93,24 @@
         </div>
         <!-- Admin de cada app: cuentas, suscriptores, lo que le pertenece solo a esa app.
              Estas sí son pestañas, pegadas al contenido que abren abajo. -->
-        <div class="barra-apps">
+        <div class="barra-apps mb-2">
           <div class="grupo-etiqueta">Apps</div>
           <ul class="nav nav-tabs flex-fill" id="pestañas" role="tablist">
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="remates"><svg class="ic-app" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg>REMATES <span class="badge bg-yellow-lt ms-1" id="navPendRemates"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="observa"><svg class="ic-app" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg>OBSERVA <span class="badge bg-yellow-lt ms-1" id="navPendObserva"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="pulso"><svg class="ic-app" viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>PULSO VIAL <span class="badge bg-yellow-lt ms-1" id="navPendPulso"></span></a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="atlas"><svg class="ic-app" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>ATLAS <span class="badge bg-yellow-lt ms-1" id="navPendAtlas"></span></a></li>
-          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="calibrador"><svg class="ic-app" viewBox="0 0 24 24"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>CALIBRA <span class="badge bg-yellow-lt ms-1" id="navPendCalibrador"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="escucha"><svg class="ic-app" viewBox="0 0 24 24"><path d="M8 12.5a6 6 0 1 1 11 3.3c0 2.3-1.9 2.9-3.3 4.2-1 .9-1.4 1.7-1.4 2.5"/><path d="M13.3 9a3 3 0 0 1 2 4.8c-1 .6-1.4 1.2-1.4 2.2"/></svg>ESCUCHA <span class="badge bg-yellow-lt ms-1" id="navPendEscucha"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="mesoamerica"><svg class="ic-app" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>MESOAMERICA <span class="badge bg-yellow-lt ms-1" id="navPendMesoamericaCuentas"></span></a></li>
           <li class="nav-item"><a href="#" class="nav-link" data-pestaña="celeste"><svg class="ic-app" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4-1.8A4 4 0 0 0 7 19h10.5z"/></svg>CELESTE</a></li>
+          </ul>
+        </div>
+        <!-- B2G: ATLAS y CALIBRA son herramientas para trabajar con municipalidades, no
+             productos comerciales, así que van en su propia fila de pestañas, aparte. -->
+        <div class="barra-apps">
+          <div class="grupo-etiqueta">B2G</div>
+          <ul class="nav nav-tabs flex-fill" role="tablist">
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="atlas"><svg class="ic-app" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>ATLAS <span class="badge bg-yellow-lt ms-1" id="navPendAtlas"></span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-pestaña="calibrador"><svg class="ic-app" viewBox="0 0 24 24"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>CALIBRA <span class="badge bg-yellow-lt ms-1" id="navPendCalibrador"></span></a></li>
           </ul>
         </div>
       </div></div>
@@ -958,22 +965,28 @@
   // Si mañana nace otra app, se agrega acá (y su pestaña arriba) y el resumen se entera solo.
   const FAMILIA = [
     { id: 'remates',    c: '#159B75', cd: '#3DC79C', url: 'https://remates.planoexactocr.com/',                   que: 'Remates judiciales en el mapa' },
-    { id: 'atlas',      c: '#BA7031', cd: '#EB9551', url: 'https://atlas.planoexactocr.com/',                     que: 'Visor catastral y planes reguladores' },
     { id: 'escucha',    c: '#AB68A9', cd: '#D98DD7', url: 'https://escucha.planoexactocr.com/',                   que: 'Actas y acuerdos de concejos' },
     { id: 'observa',    c: '#8177C9', cd: '#A89EFB', url: 'https://observa.planoexactocr.com/',                   que: 'Observatorio inmobiliario' },
-    { id: 'calibrador', c: '#71913A', cd: '#96BC5A', url: 'https://calibra.planoexactocr.com/',                   que: 'Calibración de planes reguladores' },
     { id: 'pulso',      c: '#C06376', cd: '#F3879C', url: 'https://pulso.planoexactocr.com/',                     que: 'Conteo de tránsito con dron' },
     { id: 'celeste',    c: '#0F95A4', cd: '#08C2D5', url: 'https://celeste.planoexactocr.com/',   que: 'Clima de Costa Rica' },
     { id: 'mesoamerica',c: '#4189C9', cd: '#61B3FC', url: 'https://mesoamerica.planoexactocr.com/', que: 'Licitaciones de la región' },
+    // B2G: no son productos comerciales — se trabajan a mano con equipo municipal — así que
+    // van aparte, con su propio rótulo en la portada (igual que en las pestañas de arriba).
+    { id: 'atlas',      c: '#BA7031', cd: '#EB9551', url: 'https://atlas.planoexactocr.com/',                     que: 'Visor catastral y planes reguladores', b2g: true },
+    { id: 'calibrador', c: '#71913A', cd: '#96BC5A', url: 'https://calibra.planoexactocr.com/',                   que: 'Calibración de planes reguladores', b2g: true },
   ];
   // El glifo y el nombre de cada app ya están dibujados en su pestaña: se copian de ahí en
   // vez de escribirlos otra vez, así nunca se desfasan del resto del panel.
   const pestañaDe = id => document.querySelector(`[data-pestaña="${id}"]`);
-  $('resumen').innerHTML = FAMILIA.map(a => {
+  $('resumen').innerHTML = FAMILIA.map((a, i) => {
     const nav = pestañaDe(a.id);
     const glifo = nav ? nav.querySelector('svg').outerHTML : '';
     const nombre = nav ? nav.textContent.trim() : a.id.toUpperCase();
-    return `<div class="col-sm-6 col-lg-3"><div class="card tile" style="--c:${a.c};--c-d:${a.cd}" data-tile="${a.id}" role="button" tabindex="0">
+    // Al llegar a la primera B2G se cierra la fila comercial y se abre un rótulo propio,
+    // para que se note de una vez que estas dos no son como las demás.
+    const rotulo = a.b2g && !FAMILIA[i - 1].b2g
+      ? `<div class="col-12 mt-1 mb-n1"><div class="grupo-etiqueta" style="flex:none;padding:0">B2G</div></div>` : '';
+    return `${rotulo}<div class="col-sm-6 col-lg-3"><div class="card tile" style="--c:${a.c};--c-d:${a.cd}" data-tile="${a.id}" role="button" tabindex="0">
       <div class="card-body">
         <div class="d-flex align-items-start gap-3 mb-3">
           <span class="tile-ic">${glifo}</span>
