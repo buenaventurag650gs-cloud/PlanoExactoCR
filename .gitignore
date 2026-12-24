@@ -15,3 +15,13 @@ salida/
 # Descargas crudas del WFS del IGN (ver scripts/build_geometria_ign5k.py); se
 # vuelven a bajar del SNIT, no hace falta versionarlas (63 MB + 35 MB).
 scripts/ref/ign_5k/
+
+# Capa normalizada que escribe scripts/ingesta_ordena.py al ingresar un plan. ORDENA no la sirve
+# desde acá: el visor consulta la geometría en vivo contra el servidor de cada municipalidad
+# (ver ordena/datos/planes.json -> geometria.servicio). Este archivo es un subproducto local del
+# script, pesado (decenas de MB por cantón) y no hace falta versionarlo.
+ordena/datos/capas/
+
+# Insumos crudos para la ingesta (shapefiles/geojson bajados de servicios municipales y sus
+# tablas de equivalencias). No son secretos, pero son pesados y se pueden volver a generar.
+entradas/
