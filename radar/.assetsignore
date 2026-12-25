@@ -4,3 +4,4 @@ worker.js
 *.md
 datos/bajadas
 datos/sipp/bajadas
+datos/gaceta/dias
