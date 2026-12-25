@@ -44,10 +44,17 @@ Qué guarda:
 
   radar/datos/sipp/bajadas/<fecha>/<página>_<año>.csv   el CSV tal cual vino,
                                                           que NUNCA se sobrescribe.
-  radar/datos/sipp/sipp.json                             lo consolidado que lee
-                                                          la app, con los tres
-                                                          momentos ya separados y
-                                                          clasificados por cantón.
+  radar/datos/sipp/sipp.json                             manifiesto: metadatos,
+                                                          cantones y el índice de
+                                                          dónde está cada archivo.
+  radar/datos/sipp/planificacion/<año>.json              un archivo por año (el
+                                                          texto libre de objetivo/
+                                                          meta pesa demasiado para
+                                                          ir junto — GitHub rechaza
+                                                          cualquier archivo de más
+                                                          de 100 MB).
+  radar/datos/sipp/liquidacion.json                      momento 3, todo junto.
+  radar/datos/sipp/aprobaciones.json                     momento 0, todo junto.
 
 Uso:
   python3 scripts/radar_sipp.py                      # últimos 5 años
@@ -83,7 +90,11 @@ GOBIERNOS_LOCALES = "1.1.1.3"
 PAGINAS = {
     11: {"slug": "documentos_aprobaciones", "momento": 0, "institucion": "contiene", "menu": "Documentos"},
     20: {"slug": "historico_planificacion", "momento": 1, "institucion": "subtipo", "menu": "Planificación"},
-    32: {"slug": "producto_por_unidad", "momento": 1, "institucion": "subtipo", "menu": "Reporte Producto por unidad de medida"},
+    # La página 32 no tiene columna "Año" en su diálogo de Filtro — la suya se llama
+    # "Año base" (el año de la partida original, no el de esta bajada). Si se filtra
+    # por "Año" a secas, select_option no encuentra esa opción exacta, falla en
+    # silencio, y la bajada sale sin filtrar (se repite igual para cualquier año).
+    32: {"slug": "producto_por_unidad", "momento": 1, "institucion": "subtipo", "menu": "Reporte Producto por unidad de medida", "columna_anio": "Año base"},
     28: {"slug": "superavit_deficit", "momento": 3, "institucion": "subtipo", "menu": "Superávit / Déficit"},
 }
 # El SIPP es Oracle APEX: la página no se puede abrir con una URL directa sin
@@ -231,7 +242,7 @@ def _filtrar_por_dialogo(pagina, columna: str, operador: str, expresion: str) ->
         return False
 
 
-def _preparar_filtros(pagina, anio: int, modo_institucion: str) -> None:
+def _preparar_filtros(pagina, anio: int, modo_institucion: str, columna_anio: str = "Año") -> None:
     # Institución: o bien SubTipo = Gobiernos Locales, o bien "contiene MUNICIP".
     if modo_institucion == "subtipo":
         if not _seleccionar_por_etiqueta(pagina, "SubTipo Institución", valor=GOBIERNOS_LOCALES):
@@ -239,9 +250,10 @@ def _preparar_filtros(pagina, anio: int, modo_institucion: str) -> None:
     else:
         _filtrar_por_dialogo(pagina, "Institución", "contiene", "MUNICIP")
 
-    # Año: selector nativo si existe (página 11); si no, el diálogo de Filtro.
+    # Año: selector nativo si existe (página 11); si no, el diálogo de Filtro, con
+    # el nombre de columna que corresponda a esta página (no siempre es "Año").
     if not _seleccionar_por_etiqueta(pagina, "Año", texto=str(anio)):
-        _filtrar_por_dialogo(pagina, "Año", "=", str(anio))
+        _filtrar_por_dialogo(pagina, columna_anio, "=", str(anio))
 
 
 def _descargar_csv(pagina, destino: pathlib.Path) -> bool:
@@ -295,7 +307,7 @@ def bajar_pagina_anio(navegador, pagina_id: int, anio: int, carpeta: pathlib.Pat
         if ultimo_error:
             raise ultimo_error
         pagina.wait_for_timeout(ESPERA_MS)
-        _preparar_filtros(pagina, anio, info["institucion"])
+        _preparar_filtros(pagina, anio, info["institucion"], info.get("columna_anio", "Año"))
         destino = carpeta / f"{info['slug']}_{anio}.csv"
         ok = _descargar_csv(pagina, destino)
         return destino if ok else None
@@ -342,11 +354,23 @@ def _col(fila: dict, *alias: str) -> str:
 
 # -------------------------------------------------------------- consolidar
 
+_CACHE_INSTITUCION: dict[str, dict] = {}
+
+
 def _fila_institucion_canton(fila: dict, cantones: list[dict]) -> dict | None:
     inst = _col(fila, "Institución", "Institucion")
     if not inst:
         return None
-    return clasificar_institucion(inst, cantones) or {"tipo": "otro", "canton": None, "sin_pareo": True}
+    # clasificar_institucion recorre los 84 cantones (con sin_tildes incluido) por
+    # cada llamada — bien para SICOP (unos cientos de filas), carísimo acá: solo
+    # ~260 instituciones distintas se repiten en cientos de miles de filas de
+    # planificación. Se cachea por nombre crudo de institución (estable dentro de
+    # una misma corrida de consolidar(), que carga los cantones una sola vez).
+    if inst not in _CACHE_INSTITUCION:
+        _CACHE_INSTITUCION[inst] = clasificar_institucion(inst, cantones) or {
+            "tipo": "otro", "canton": None, "sin_pareo": True,
+        }
+    return _CACHE_INSTITUCION[inst]
 
 
 def _consolidar_planificacion(filas_por_pagina: dict[int, list[dict]], cantones: list[dict]) -> list[dict]:
@@ -358,7 +382,7 @@ def _consolidar_planificacion(filas_por_pagina: dict[int, list[dict]], cantones:
                 continue
             salida.append({
                 "fuente_pagina": pagina_id,
-                "anio": _col(fila, "Año", "Ano"),
+                "anio": fila["_anio_bajada"],  # ver nota en consolidar(): el año que puso el CSV no siempre es confiable
                 "institucion": _col(fila, "Institución", "Institucion"),
                 "clase": clase["tipo"],
                 "canton": clase["canton"],
@@ -383,7 +407,7 @@ def _consolidar_liquidacion(filas_por_pagina: dict[int, list[dict]], cantones: l
         if not clase or clase["tipo"] not in ("municipalidad", "concejo_distrito", "federacion", "liga"):
             continue
         salida.append({
-            "anio": _col(fila, "Año", "Ano"),
+            "anio": fila["_anio_bajada"],  # ver nota en consolidar(): el año que puso el CSV no siempre es confiable
             "institucion": _col(fila, "Institución", "Institucion"),
             "clase": clase["tipo"],
             "canton": clase["canton"],
@@ -402,7 +426,7 @@ def _consolidar_aprobaciones(filas_por_pagina: dict[int, list[dict]], cantones: 
         if not clase or clase["tipo"] not in ("municipalidad", "concejo_distrito", "federacion", "liga"):
             continue
         salida.append({
-            "anio": _col(fila, "Año", "Ano"),
+            "anio": fila["_anio_bajada"],  # ver nota en consolidar(): el año que puso el CSV no siempre es confiable
             "institucion": _col(fila, "Institución", "Institucion"),
             "clase": clase["tipo"],
             "canton": clase["canton"],
@@ -432,13 +456,53 @@ def consolidar() -> None:
             pagina_id = next((p for p, info in PAGINAS.items() if info["slug"] == slug), None)
             if pagina_id is None:
                 continue
+            anio_bajada = m.group(2)
             try:
-                filas_por_pagina[pagina_id].extend(leer_csv(csv_path))
+                filas = leer_csv(csv_path)
+                # El año con que de verdad se filtró la descarga (va en el nombre del
+                # archivo) es la única fuente confiable: la página 32 trae "Año base"
+                # (el año original de la partida, no el de esta bajada) y la página 28
+                # no tiene ninguna columna de año en el CSV exportado.
+                for fila in filas:
+                    fila["_anio_bajada"] = anio_bajada
+                filas_por_pagina[pagina_id].extend(filas)
             except Exception as e:
                 print(f"  no se pudo leer {csv_path}: {e}", file=sys.stderr)
         bajadas_vistas.append(carpeta.name)
 
     cantones = [{"cod": c["cod"], "nombre": c["nombre"], "prov": c["prov"]} for c in cantones_crudos]
+
+    planificacion = _consolidar_planificacion(filas_por_pagina, cantones_crudos)
+    liquidacion = _consolidar_liquidacion(filas_por_pagina, cantones_crudos)
+    aprobaciones = _consolidar_aprobaciones(filas_por_pagina, cantones_crudos)
+
+    DATOS.mkdir(parents=True, exist_ok=True)
+
+    # La planificación (17 años de objetivo+meta/producto en texto libre) pasa
+    # los 100 MB que GitHub rechaza de plano en un solo archivo. Se parte por
+    # año: calza con cómo ya se baja (un año a la vez) y deja que la app pida
+    # solo el año que necesita en vez de todo el histórico de una vez.
+    carpeta_plan = DATOS / "planificacion"
+    carpeta_plan.mkdir(parents=True, exist_ok=True)
+    for viejo in carpeta_plan.glob("*.json"):
+        viejo.unlink()
+    por_anio: dict[str, list[dict]] = {}
+    for fila in planificacion:
+        por_anio.setdefault(str(fila.get("anio") or "sin_anio"), []).append(fila)
+    indice_planificacion = []
+    for anio in sorted(por_anio):
+        filas = por_anio[anio]
+        (carpeta_plan / f"{anio}.json").write_text(
+            json.dumps(filas, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+        indice_planificacion.append({"anio": anio, "archivo": f"planificacion/{anio}.json", "filas": len(filas)})
+
+    (DATOS / "liquidacion.json").write_text(
+        json.dumps(liquidacion, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
+    (DATOS / "aprobaciones.json").write_text(
+        json.dumps(aprobaciones, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
 
     salida = {
         "generado": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -452,15 +516,16 @@ def consolidar() -> None:
         ),
         "bajadas": bajadas_vistas,
         "cantones": cantones,
-        "planificacion": _consolidar_planificacion(filas_por_pagina, cantones_crudos),
-        "liquidacion": _consolidar_liquidacion(filas_por_pagina, cantones_crudos),
-        "aprobaciones": _consolidar_aprobaciones(filas_por_pagina, cantones_crudos),
+        "indice": {
+            "planificacion": indice_planificacion,
+            "liquidacion": {"archivo": "liquidacion.json", "filas": len(liquidacion)},
+            "aprobaciones": {"archivo": "aprobaciones.json", "filas": len(aprobaciones)},
+        },
     }
-    DATOS.mkdir(parents=True, exist_ok=True)
     (DATOS / "sipp.json").write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
     print(
-        f"Consolidado: {len(salida['planificacion'])} filas de planificación, "
-        f"{len(salida['liquidacion'])} de liquidación, {len(salida['aprobaciones'])} de aprobaciones.",
+        f"Consolidado: {len(planificacion)} filas de planificación, "
+        f"{len(liquidacion)} de liquidación, {len(aprobaciones)} de aprobaciones.",
         flush=True,
     )
 

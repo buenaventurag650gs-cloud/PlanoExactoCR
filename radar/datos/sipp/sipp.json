@@ -1,0 +1,583 @@
+{
+ "generado": "2026-12-25T15:58:48+00:00",
+ "fuente": "SIPP (Contraloría General de la República) — consulta pública",
+ "base": "https://cgrweb.cgr.go.cr/apex/f?p=150210",
+ "aviso": "El SIPP separa dos estructuras que no son comparables: hasta 2023 la planificación se reporta como objetivo + meta (página 20); desde 2024, como producto + unidad de medida (página 32). No se mezclan en una sola fila.",
+ "bajadas": [
+  "2026-12-24",
+  "2026-12-25",
+  "2026-12-25T135213",
+  "2026-12-25T135257",
+  "2026-12-25T135339",
+  "2026-12-25T135421",
+  "2026-12-25T135512",
+  "2026-12-25T135613",
+  "2026-12-25T135715",
+  "2026-12-25T135824",
+  "2026-12-25T135941",
+  "2026-12-25T140058",
+  "2026-12-25T140222",
+  "2026-12-25T140407",
+  "2026-12-25T140536",
+  "2026-12-25T140735",
+  "2026-12-25T141001",
+  "2026-12-25T141226",
+  "2026-12-25T141453",
+  "2026-12-25T141724",
+  "2026-12-25T141927",
+  "2026-12-25T142131",
+  "2026-12-25T142333",
+  "2026-12-25T142550",
+  "2026-12-25T142853",
+  "2026-12-25T143049",
+  "2026-12-25T143247",
+  "2026-12-25T143443",
+  "2026-12-25T143641",
+  "2026-12-25T143836",
+  "2026-12-25T144032",
+  "2026-12-25T144231",
+  "2026-12-25T144431",
+  "2026-12-25T144628",
+  "2026-12-25T144827",
+  "2026-12-25T145031",
+  "2026-12-25T145231",
+  "2026-12-25T145430",
+  "2026-12-25T145635",
+  "2026-12-25T145838",
+  "2026-12-25T150034",
+  "2026-12-25T150237",
+  "2026-12-25T150446",
+  "2026-12-25T150648",
+  "2026-12-25T150851",
+  "2026-12-25T151059",
+  "2026-12-25T151306",
+  "2026-12-25T151511",
+  "2026-12-25T151715",
+  "2026-12-25T151926",
+  "2026-12-25T152223",
+  "2026-12-25T152521",
+  "2026-12-25T155215",
+  "2026-12-25T155320",
+  "2026-12-25T155438",
+  "2026-12-25T155707"
+ ],
+ "cantones": [
+  {
+   "cod": "101",
+   "nombre": "San José",
+   "prov": "San José"
+  },
+  {
+   "cod": "102",
+   "nombre": "Escazú",
+   "prov": "San José"
+  },
+  {
+   "cod": "103",
+   "nombre": "Desamparados",
+   "prov": "San José"
+  },
+  {
+   "cod": "104",
+   "nombre": "Puriscal",
+   "prov": "San José"
+  },
+  {
+   "cod": "105",
+   "nombre": "Tarrazú",
+   "prov": "San José"
+  },
+  {
+   "cod": "106",
+   "nombre": "Aserrí",
+   "prov": "San José"
+  },
+  {
+   "cod": "107",
+   "nombre": "Mora",
+   "prov": "San José"
+  },
+  {
+   "cod": "108",
+   "nombre": "Goicoechea",
+   "prov": "San José"
+  },
+  {
+   "cod": "109",
+   "nombre": "Santa Ana",
+   "prov": "San José"
+  },
+  {
+   "cod": "110",
+   "nombre": "Alajuelita",
+   "prov": "San José"
+  },
+  {
+   "cod": "111",
+   "nombre": "Vázquez de Coronado",
+   "prov": "San José"
+  },
+  {
+   "cod": "112",
+   "nombre": "Acosta",
+   "prov": "San José"
+  },
+  {
+   "cod": "113",
+   "nombre": "Tibás",
+   "prov": "San José"
+  },
+  {
+   "cod": "114",
+   "nombre": "Moravia",
+   "prov": "San José"
+  },
+  {
+   "cod": "115",
+   "nombre": "Montes de Oca",
+   "prov": "San José"
+  },
+  {
+   "cod": "116",
+   "nombre": "Turrubares",
+   "prov": "San José"
+  },
+  {
+   "cod": "117",
+   "nombre": "Dota",
+   "prov": "San José"
+  },
+  {
+   "cod": "118",
+   "nombre": "Curridabat",
+   "prov": "San José"
+  },
+  {
+   "cod": "119",
+   "nombre": "Pérez Zeledón",
+   "prov": "San José"
+  },
+  {
+   "cod": "120",
+   "nombre": "León Cortés Castro",
+   "prov": "San José"
+  },
+  {
+   "cod": "201",
+   "nombre": "Alajuela",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "202",
+   "nombre": "San Ramón",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "203",
+   "nombre": "Grecia",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "204",
+   "nombre": "San Mateo",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "205",
+   "nombre": "Atenas",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "206",
+   "nombre": "Naranjo",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "207",
+   "nombre": "Palmares",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "208",
+   "nombre": "Poás",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "209",
+   "nombre": "Orotina",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "210",
+   "nombre": "San Carlos",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "211",
+   "nombre": "Zarcero",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "212",
+   "nombre": "Sarchí",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "213",
+   "nombre": "Upala",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "214",
+   "nombre": "Los Chiles",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "215",
+   "nombre": "Guatuso",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "216",
+   "nombre": "Río Cuarto",
+   "prov": "Alajuela"
+  },
+  {
+   "cod": "301",
+   "nombre": "Cartago",
+   "prov": "Cartago"
+  },
+  {
+   "cod": "302",
+   "nombre": "Paraíso",
+   "prov": "Cartago"
+  },
+  {
+   "cod": "303",
+   "nombre": "La Unión",
+   "prov": "Cartago"
+  },
+  {
+   "cod": "304",
+   "nombre": "Jiménez",
+   "prov": "Cartago"
+  },
+  {
+   "cod": "305",
+   "nombre": "Turrialba",
+   "prov": "Cartago"
+  },
+  {
+   "cod": "306",
+   "nombre": "Alvarado",
+   "prov": "Cartago"
+  },
+  {
+   "cod": "307",
+   "nombre": "Oreamuno",
+   "prov": "Cartago"
+  },
+  {
+   "cod": "308",
+   "nombre": "El Guarco",
+   "prov": "Cartago"
+  },
+  {
+   "cod": "401",
+   "nombre": "Heredia",
+   "prov": "Heredia"
+  },
+  {
+   "cod": "402",
+   "nombre": "Barva",
+   "prov": "Heredia"
+  },
+  {
+   "cod": "403",
+   "nombre": "Santo Domingo",
+   "prov": "Heredia"
+  },
+  {
+   "cod": "404",
+   "nombre": "Santa Bárbara",
+   "prov": "Heredia"
+  },
+  {
+   "cod": "405",
+   "nombre": "San Rafael",
+   "prov": "Heredia"
+  },
+  {
+   "cod": "406",
+   "nombre": "San Isidro",
+   "prov": "Heredia"
+  },
+  {
+   "cod": "407",
+   "nombre": "Belén",
+   "prov": "Heredia"
+  },
+  {
+   "cod": "408",
+   "nombre": "Flores",
+   "prov": "Heredia"
+  },
+  {
+   "cod": "409",
+   "nombre": "San Pablo",
+   "prov": "Heredia"
+  },
+  {
+   "cod": "410",
+   "nombre": "Sarapiquí",
+   "prov": "Heredia"
+  },
+  {
+   "cod": "501",
+   "nombre": "Liberia",
+   "prov": "Guanacaste"
+  },
+  {
+   "cod": "502",
+   "nombre": "Nicoya",
+   "prov": "Guanacaste"
+  },
+  {
+   "cod": "503",
+   "nombre": "Santa Cruz",
+   "prov": "Guanacaste"
+  },
+  {
+   "cod": "504",
+   "nombre": "Bagaces",
+   "prov": "Guanacaste"
+  },
+  {
+   "cod": "505",
+   "nombre": "Carrillo",
+   "prov": "Guanacaste"
+  },
+  {
+   "cod": "506",
+   "nombre": "Cañas",
+   "prov": "Guanacaste"
+  },
+  {
+   "cod": "507",
+   "nombre": "Abangares",
+   "prov": "Guanacaste"
+  },
+  {
+   "cod": "508",
+   "nombre": "Tilarán",
+   "prov": "Guanacaste"
+  },
+  {
+   "cod": "509",
+   "nombre": "Nandayure",
+   "prov": "Guanacaste"
+  },
+  {
+   "cod": "510",
+   "nombre": "La Cruz",
+   "prov": "Guanacaste"
+  },
+  {
+   "cod": "511",
+   "nombre": "Hojancha",
+   "prov": "Guanacaste"
+  },
+  {
+   "cod": "601",
+   "nombre": "Puntarenas",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "602",
+   "nombre": "Esparza",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "603",
+   "nombre": "Buenos Aires",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "604",
+   "nombre": "Montes de Oro",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "605",
+   "nombre": "Osa",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "606",
+   "nombre": "Quepos",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "607",
+   "nombre": "Golfito",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "608",
+   "nombre": "Coto Brus",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "609",
+   "nombre": "Parrita",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "610",
+   "nombre": "Corredores",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "611",
+   "nombre": "Garabito",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "612",
+   "nombre": "Monteverde",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "613",
+   "nombre": "Puerto Jiménez",
+   "prov": "Puntarenas"
+  },
+  {
+   "cod": "701",
+   "nombre": "Limón",
+   "prov": "Limón"
+  },
+  {
+   "cod": "702",
+   "nombre": "Pococí",
+   "prov": "Limón"
+  },
+  {
+   "cod": "703",
+   "nombre": "Siquirres",
+   "prov": "Limón"
+  },
+  {
+   "cod": "704",
+   "nombre": "Talamanca",
+   "prov": "Limón"
+  },
+  {
+   "cod": "705",
+   "nombre": "Matina",
+   "prov": "Limón"
+  },
+  {
+   "cod": "706",
+   "nombre": "Guácimo",
+   "prov": "Limón"
+  }
+ ],
+ "indice": {
+  "planificacion": [
+   {
+    "anio": "2010",
+    "archivo": "planificacion/2010.json",
+    "filas": 7697
+   },
+   {
+    "anio": "2011",
+    "archivo": "planificacion/2011.json",
+    "filas": 8923
+   },
+   {
+    "anio": "2012",
+    "archivo": "planificacion/2012.json",
+    "filas": 9460
+   },
+   {
+    "anio": "2013",
+    "archivo": "planificacion/2013.json",
+    "filas": 10809
+   },
+   {
+    "anio": "2014",
+    "archivo": "planificacion/2014.json",
+    "filas": 11933
+   },
+   {
+    "anio": "2015",
+    "archivo": "planificacion/2015.json",
+    "filas": 12240
+   },
+   {
+    "anio": "2016",
+    "archivo": "planificacion/2016.json",
+    "filas": 12910
+   },
+   {
+    "anio": "2017",
+    "archivo": "planificacion/2017.json",
+    "filas": 13752
+   },
+   {
+    "anio": "2018",
+    "archivo": "planificacion/2018.json",
+    "filas": 14802
+   },
+   {
+    "anio": "2019",
+    "archivo": "planificacion/2019.json",
+    "filas": 16043
+   },
+   {
+    "anio": "2020",
+    "archivo": "planificacion/2020.json",
+    "filas": 15139
+   },
+   {
+    "anio": "2021",
+    "archivo": "planificacion/2021.json",
+    "filas": 16163
+   },
+   {
+    "anio": "2022",
+    "archivo": "planificacion/2022.json",
+    "filas": 16089
+   },
+   {
+    "anio": "2023",
+    "archivo": "planificacion/2023.json",
+    "filas": 16247
+   },
+   {
+    "anio": "2024",
+    "archivo": "planificacion/2024.json",
+    "filas": 10076
+   },
+   {
+    "anio": "2025",
+    "archivo": "planificacion/2025.json",
+    "filas": 9875
+   },
+   {
+    "anio": "2026",
+    "archivo": "planificacion/2026.json",
+    "filas": 9311
+   }
+  ],
+  "liquidacion": {
+   "archivo": "liquidacion.json",
+   "filas": 29827
+  },
+  "aprobaciones": {
+   "archivo": "aprobaciones.json",
+   "filas": 37796
+  }
+ }
+}
