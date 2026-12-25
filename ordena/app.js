@@ -90,6 +90,7 @@
     var nuevos = filas.filter(function (f) { return f.estado === "nuevo"; }).length;
     var viejos = filas.filter(function (f) { return f.estado === "viejo"; }).length;
     var tramite = filas.filter(function (f) { return f.tramite; }).length;
+    var licitacion = filas.filter(function (f) { return f.licitacion; }).length;
 
     // Mediana de antigüedad entre los que sí tienen plan y año.
     var anios = conPlan.map(function (f) { return f.p.anno; }).filter(Boolean).sort(function (a, b) { return a - b; });
@@ -100,7 +101,8 @@
       { n: nuevos, t: "con plan de 10 años o menos" },
       { n: viejos, t: "con plan de más de 25 años" },
       { n: mediana ? String(mediana) : "—", t: "año del plan típico (mediana)" },
-      { n: tramite, t: "con trámite abierto en el INVU" }
+      { n: tramite, t: "con trámite abierto en el INVU" },
+      { n: licitacion, t: "con licitación real en SICOP para su plan regulador" }
     ];
     cont.innerHTML = "";
     cajas.forEach(function (c) {
@@ -114,6 +116,7 @@
   }
 
   // ---------- Ficha del cantón ----------
+  var licitacionesActualizado = ""; // se llena al cargar datos/licitaciones.json, abajo
   var fichaEl = document.getElementById("ficha");
   var fichaCuerpo = document.getElementById("fichaCuerpo");
   document.getElementById("fichaCerrar").addEventListener("click", function () { fichaEl.hidden = true; });
@@ -160,6 +163,30 @@
       a.style.marginTop = "12px";
       a.innerHTML = '<a href="visor.html?canton=' + encodeURIComponent(p.canton) + '">Ver su zonificación en el visor normativo →</a>';
       fichaCuerpo.appendChild(a);
+    }
+
+    // Licitación real en SICOP para el plan regulador (datos/licitaciones.json), independiente
+    // del estado que reporta el INVU: a veces el INVU todavía no refleja que ya hay un concurso
+    // o un contrato en curso para hacer o actualizar el plan.
+    if (f.licitacion && f.licitacion.length) {
+      var cajaLic = document.createElement("div");
+      cajaLic.className = "enlaces-doc";
+      var tituloLic = document.createElement("p");
+      tituloLic.innerHTML = "<b>Licitación en SICOP para el plan regulador:</b>";
+      cajaLic.appendChild(tituloLic);
+      f.licitacion.forEach(function (lic) {
+        var pLic = document.createElement("p");
+        pLic.className = "gaceta";
+        var linea = lic.numero + " — " + lic.descripcion + ". Estado: " + lic.estado +
+          ". Publicado " + lic.publicado + (lic.apertura ? ", apertura " + lic.apertura : "") + ".";
+        texto(pLic, linea);
+        cajaLic.appendChild(pLic);
+      });
+      var notaLic = document.createElement("p");
+      notaLic.className = "mut";
+      texto(notaLic, "Revisado a mano en SICOP (sicop.go.cr)" + (licitacionesActualizado ? " el " + licitacionesActualizado : "") + "; no se actualiza solo.");
+      cajaLic.appendChild(notaLic);
+      fichaCuerpo.appendChild(cajaLic);
     }
 
     // Mientras no haya zonificación propia en ORDENA, al menos se enlaza el reglamento y la
@@ -254,11 +281,19 @@
           texto(marca, "con zonificación");
           c1.appendChild(marca);
         }
+        if (f.licitacion) {
+          var marcaLic = document.createElement("span");
+          marcaLic.className = "bandera-licencia";
+          marcaLic.title = "Hay una licitación real en SICOP para el plan regulador de este cantón";
+          texto(marcaLic, "licitación SICOP");
+          c1.appendChild(marcaLic);
+        }
         r.appendChild(c1);
 
         var c2 = document.createElement("td");
         texto(c2, p.si ? "Vigente" : (f.estado === "elab" ? "En elaboración" : "No"));
         if (f.tramite) texto(c2, c2.textContent + " · trámite abierto");
+        if (f.licitacion) texto(c2, c2.textContent + " · licitación en SICOP");
         r.appendChild(c2);
 
         var c3 = document.createElement("td"); c3.className = "num"; texto(c3, p.anno || "—"); r.appendChild(c3);
@@ -411,14 +446,25 @@
       .catch(function () { return { cantones: {} }; });
   }
 
+  // Licitaciones reales en SICOP para "plan regulador" (datos/licitaciones.json): igual que
+  // enlaces.json, es un archivo propio de ORDENA, revisado a mano (SICOP bloquea el acceso
+  // automatizado), no algo que el Worker calcule. Si falla, la portada sigue sin esa señal.
+  function pedirLicitaciones() {
+    return fetch("datos/licitaciones.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { cantones: {} }; })
+      .catch(function () { return { cantones: {} }; });
+  }
+
   cargarRankingIIU();
 
-  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces()])
+  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces(), pedirLicitaciones()])
     .then(function (res) {
       var geo = res[0];
       var cantones = res[1].cantones || [];
       var cobertura = res[2].cantones || [];
       var ENLACES = res[3].cantones || {};
+      var LICITACIONES = res[4].cantones || {};
+      licitacionesActualizado = res[4].actualizado || "";
 
       var provDe = {};
       cantones.forEach(function (c) {
@@ -437,13 +483,15 @@
       var filas = (geo.features || []).map(function (feat) {
         var p = feat.properties || {};
         var k = clave(p.canton);
+        var lic = LICITACIONES[k] || null;
         return {
           p: p,
           prov: provDe[k] || "",
           estado: clasificar(p),
           tramite: tramiteAbierto(p.cat),
           tieneZonificacion: !!CON_ZONIFICACION[k],
-          enlaces: ENLACES[k] || null
+          enlaces: ENLACES[k] || null,
+          licitacion: lic && lic.tieneLicitacion ? lic.licitaciones : null
         };
       });
 

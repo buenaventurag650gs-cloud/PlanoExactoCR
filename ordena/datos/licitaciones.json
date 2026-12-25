@@ -1,0 +1,58 @@
+{
+  "_nota": "Licitaciones reales de SICOP (prod-api.sicop.go.cr) para 'plan regulador', cantón por cantón. SICOP bloquea el acceso automatizado (WAF), así que esto no se puede refrescar con un script: se revisa a mano, en vivo, cuando se pide. Búsqueda usada por cantón: Institución = cédula jurídica exacta de la municipalidad + Descripción del procedimiento = 'regulador' + Estado de concurso = Todos (para no perderse concursos ya cerrados o adjudicados). Rango revisado: 2025 y 2026 para los 7; Nandayure y Hojancha además 2025 completo sin filtro de descripción; Hojancha además 2023. SICOP no permite rangos de fecha de más de 1 año por consulta, así que se revisó año por año.",
+  "actualizado": "2026-12-25",
+  "revisadoDesde": "2025-01-01",
+  "cantones": {
+    "NANDAYURE": {
+      "cedulaJuridica": "3014042107",
+      "tieneLicitacion": true,
+      "licitaciones": [
+        {
+          "numero": "2026LE-000003-0020450009",
+          "descripcion": "Contratación para confeccionar el Plan Regulador Integral Costero de Puerto Coyote, Playa Coyote, Playa San Miguel en la zona marítimo terrestre de Nandayure",
+          "publicado": "2026-06-03",
+          "apertura": "2026-07-03",
+          "estado": "Contrato"
+        }
+      ]
+    },
+    "HOJANCHA": {
+      "cedulaJuridica": "3014042102",
+      "tieneLicitacion": true,
+      "licitaciones": [
+        {
+          "numero": "2026PX-000001-0022900511",
+          "descripcion": "Contratación de servicios profesionales para la elaboración del Plan Regulador Costero de Playa Carrillo de Hojancha",
+          "publicado": "2026-09-23",
+          "apertura": "2026-10-01",
+          "estado": "Contrato"
+        }
+      ]
+    },
+    "ABANGARES": {
+      "cedulaJuridica": "3014042099",
+      "tieneLicitacion": false,
+      "licitaciones": []
+    },
+    "LOS CHILES": {
+      "cedulaJuridica": "3014042068",
+      "tieneLicitacion": false,
+      "licitaciones": []
+    },
+    "GUATUSO": {
+      "cedulaJuridica": "3014042067",
+      "tieneLicitacion": false,
+      "licitaciones": []
+    },
+    "TURRIALBA": {
+      "cedulaJuridica": "3014042088",
+      "tieneLicitacion": false,
+      "licitaciones": []
+    },
+    "JIMENEZ": {
+      "cedulaJuridica": "3014042084",
+      "tieneLicitacion": false,
+      "licitaciones": []
+    }
+  }
+}
