@@ -68,6 +68,19 @@ Todo el modelo vive en `datos/`, declarativo, para que **agregar un cantón sea 
   `sin_verificar`). No implica que ese cantón ya tenga zonificación normalizada: es solo para que
   la portada muestre algo útil mientras se consigue la geometría. Es público (no pasa por
   `exigirCuenta`).
+- **`licitaciones.json`** — por cantón, si hay una licitación **real** (cartel publicado en SICOP,
+  no el programa de adquisiciones ni una intención) para hacer o actualizar su plan regulador. Es
+  una señal independiente del estado que reporta el INVU: a veces el INVU todavía no refleja que
+  ya hay un concurso o un contrato en curso. Se arma buscando en
+  `https://www.sicop.go.cr/app/module/bid/public/tenders` con tres filtros a la vez — Institución
+  = la cédula jurídica exacta de la municipalidad (no el nombre: el buscador de texto libre
+  mezcla "plan" con "planta" o "planilla"), Descripción del procedimiento = `regulador`, Estado de
+  concurso = `Todos` (para no perderse concursos ya cerrados o adjudicados) — y revisando año por
+  año, porque SICOP no deja pedir un rango de fechas de más de un año. **No se puede automatizar**
+  (SICOP bloquea con su WAF cualquier tráfico de navegador automatizado, no solo `curl`; no hay
+  datos abiertos de SICOP como alternativa), así que este archivo se actualiza a mano, en vivo,
+  navegando SICOP, cuando se pide — nunca con un script programado como los de RADAR/SIPP. Es
+  público (no pasa por `exigirCuenta`).
 
 ## Las dos reglas que no se negocian
 
