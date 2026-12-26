@@ -116,6 +116,44 @@
   }
 
   // ---------- Ficha del cantón ----------
+  // ¿La dirección lleva al documento mismo o apenas al sitio donde hay que buscarlo?
+  // Un .pdf (o .doc/.zip) es el documento; una dirección sin ruta real ("https://munisc.go.cr/")
+  // es la portada del sitio. Se decide por la forma de la dirección, no por la bandera de
+  // confianza: una cosa es si el documento es el vigente y otra si el enlace llega a él.
+  function esDocumentoDirecto(url) {
+    try {
+      var ruta = new URL(url).pathname.replace(/\/+$/, "");
+      if (!ruta || ruta === "") return false;
+      if (/\.(pdf|docx?|zip|rar|xlsx?)$/i.test(ruta)) return true;
+      // Rutas con varios segmentos (p. ej. /ResultadosNormativa/Informacion) apuntan a algo
+      // concreto aunque no terminen en .pdf; un solo segmento suele ser una sección.
+      return ruta.split("/").filter(Boolean).length >= 2;
+    } catch (e) { return false; }
+  }
+
+  // Dibuja una línea de enlace diciendo a dónde lleva de verdad.
+  function lineaEnlace(enlace, etiqueta) {
+    var p = document.createElement("p");
+    var a = document.createElement("a");
+    a.href = enlace.url; a.target = "_blank"; a.rel = "noopener";
+    var directo = esDocumentoDirecto(enlace.url);
+    texto(a, directo ? etiqueta + " →" : etiqueta + ": buscar en el sitio →");
+    p.appendChild(a);
+    if (!directo) {
+      var aviso = document.createElement("span");
+      aviso.className = "mut";
+      texto(aviso, " (lleva a la portada del sitio, no al documento)");
+      p.appendChild(aviso);
+    }
+    if (enlace.titulo) {
+      var s = document.createElement("span");
+      s.className = "mut";
+      texto(s, " — " + enlace.titulo);
+      p.appendChild(s);
+    }
+    return p;
+  }
+
   var licitacionesActualizado = ""; // se llena al cargar datos/licitaciones.json, abajo
   var fichaEl = document.getElementById("ficha");
   var fichaCuerpo = document.getElementById("fichaCuerpo");
@@ -219,7 +257,10 @@
 
     // Mientras no haya zonificación propia en ORDENA, al menos se enlaza el reglamento y la
     // cartografía tal como se encontraron (ver datos/enlaces.json) — mejor un enlace sin
-    // verificar que ningún enlace.
+    // verificar que ningún enlace, siempre que diga la verdad de a dónde lleva: varios de
+    // estos enlaces son la portada del sitio municipal, no el documento, y prometer
+    // "Reglamento (PDF)" para dejar al usuario en una página de inicio es peor que no
+    // prometer nada. lineaEnlace() distingue los dos casos.
     if (f.enlaces && (f.enlaces.reglamento || f.enlaces.cartografia)) {
       var caja = document.createElement("div");
       caja.className = "enlaces-doc";
@@ -230,22 +271,10 @@
         caja.appendChild(av);
       }
       if (f.enlaces.reglamento) {
-        var pr2 = document.createElement("p");
-        var lr = document.createElement("a");
-        lr.href = f.enlaces.reglamento.url; lr.target = "_blank"; lr.rel = "noopener";
-        texto(lr, "Reglamento (PDF) →");
-        pr2.appendChild(lr);
-        if (f.enlaces.reglamento.titulo) { var sr = document.createElement("span"); sr.className = "mut"; texto(sr, " — " + f.enlaces.reglamento.titulo); pr2.appendChild(sr); }
-        caja.appendChild(pr2);
+        caja.appendChild(lineaEnlace(f.enlaces.reglamento, "Reglamento"));
       }
       if (f.enlaces.cartografia) {
-        var pc = document.createElement("p");
-        var lc = document.createElement("a");
-        lc.href = f.enlaces.cartografia.url; lc.target = "_blank"; lc.rel = "noopener";
-        texto(lc, "Cartografía →");
-        pc.appendChild(lc);
-        if (f.enlaces.cartografia.titulo) { var sc = document.createElement("span"); sc.className = "mut"; texto(sc, " — " + f.enlaces.cartografia.titulo); pc.appendChild(sc); }
-        caja.appendChild(pc);
+        caja.appendChild(lineaEnlace(f.enlaces.cartografia, "Cartografía"));
       }
       if (f.enlaces.nota) {
         var n2 = document.createElement("p"); n2.className = "mut"; texto(n2, f.enlaces.nota);
