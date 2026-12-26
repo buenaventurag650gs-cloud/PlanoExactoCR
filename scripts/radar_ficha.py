@@ -33,6 +33,7 @@ from collections import defaultdict
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "radar" / "datos"
 FICHA = DATOS / "ficha"
+DETALLE = FICHA / "detalle"
 CANTONES = RAIZ / "data" / "base" / "cantones.json"
 
 # Del momento 0, solo estos documentos son el presupuesto del año. Los demás que
@@ -378,6 +379,8 @@ def main() -> int:
     FICHA.mkdir(parents=True, exist_ok=True)
     for viejo in FICHA.glob("*.json"):
         viejo.unlink()
+    for viejo in DETALLE.glob("*.json"):
+        viejo.unlink()
 
     indice_salida = []
     resúmenes: dict[str, dict] = {}
@@ -389,13 +392,21 @@ def main() -> int:
             continue
         resumen = resumir(momentos)
         resúmenes[cod] = resumen
-        salida = {
-            "canton": {"cod": cod, "nombre": c["nombre"], "prov": c["prov"]},
-            "resumen": resumen,
-            **momentos,
-        }
+        canton = {"cod": cod, "nombre": c["nombre"], "prov": c["prov"]}
+
+        # Dos archivos y no uno: el reporte que se abre de entrada pesa unos 6 KB, y el
+        # registro crudo —que son miles de metas con su texto completo— puede pasar de
+        # 6 MB en los cantones grandes. Separarlos es la diferencia entre abrir la ficha
+        # al instante o bajar seis megas para ver cuatro cifras. El crudo se baja solo si
+        # alguien despliega el detalle del final.
         (FICHA / f"{cod}.json").write_text(
-            json.dumps(salida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+            json.dumps({"canton": canton, "resumen": resumen},
+                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+        DETALLE.mkdir(parents=True, exist_ok=True)
+        (DETALLE / f"{cod}.json").write_text(
+            json.dumps({"canton": canton, **momentos},
+                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
         )
         indice_salida.append({
             "cod": cod, "nombre": c["nombre"], "prov": c["prov"],

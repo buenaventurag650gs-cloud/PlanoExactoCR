@@ -13,7 +13,8 @@
   "use strict";
 
   var INDICE = null;      // datos/ficha/indice.json
-  var CACHE = {};         // cod -> ficha ya bajada
+  var CACHE = {};         // cod -> reporte ya bajado (liviano)
+  var DETALLES = {};      // cod -> registro crudo, solo si alguien lo abrió
   var ACTUAL = null;      // la ficha que se está viendo
   var PALABRA = null;     // palabra clave activa, para el detalle del final
 
@@ -292,7 +293,7 @@
     }).join("");
   }
 
-  function pintarDetalle(ficha) {
+  function cuerpoDetalle(ficha) {
     var m1 = (ficha.momento1 || []).filter(coincide);
     var m2 = (ficha.momento2 || []).filter(coincide);
     var m4 = (ficha.momento4 || []).filter(coincide);
@@ -334,11 +335,40 @@
 
     if (!cuerpo) cuerpo = '<p class="mut">No hay registros con esa palabra clave.</p>';
 
-    return '<details class="bloque crudo card">' +
+    return '<p class="mut nota">El dato tal como viene de cada fuente, sin resumir.</p>' + cuerpo;
+  }
+
+  /* El registro crudo son miles de metas con su texto completo: hasta 6 MB en los
+   * cantones grandes, contra los 6 KB del reporte. Se baja solo si alguien lo abre. */
+  function cargarDetalle(cod) {
+    if (DETALLES[cod]) return Promise.resolve(DETALLES[cod]);
+    return fetch("datos/ficha/detalle/" + cod + ".json")
+      .then(function (r) {
+        if (!r.ok) throw new Error("no se pudo bajar el detalle");
+        return r.json();
+      })
+      .then(function (d) { DETALLES[cod] = d; return d; });
+  }
+
+  function pintarCuerpoDetalle(cod) {
+    var caja = document.getElementById("f-crudo-cuerpo");
+    if (!caja) return;
+    if (DETALLES[cod]) { caja.innerHTML = cuerpoDetalle(DETALLES[cod]); return; }
+    caja.innerHTML = '<p class="mut">Cargando el registro completo…</p>';
+    cargarDetalle(cod).then(function (d) {
+      var c = document.getElementById("f-crudo-cuerpo");
+      if (c) c.innerHTML = cuerpoDetalle(d);
+    }).catch(function () {
+      var c = document.getElementById("f-crudo-cuerpo");
+      if (c) c.innerHTML = '<p class="mut">No se pudo cargar el registro completo.</p>';
+    });
+  }
+
+  function pintarDetalle() {
+    return '<details class="bloque crudo card" id="f-crudo">' +
       "<summary>Ver el registro completo, uno por uno</summary>" +
-      '<div class="crudo-cuerpo">' +
-      '<p class="mut nota">El dato tal como viene de cada fuente, sin resumir.</p>' +
-      cuerpo + "</div></details>";
+      '<div class="crudo-cuerpo" id="f-crudo-cuerpo"></div>' +
+      "</details>";
   }
 
   // ------------------------------------------------------------------ armado
@@ -357,7 +387,14 @@
       pintarCifras(r) +
       pintarTabla(r) +
       pintarTemas(r) +
-      pintarDetalle(ACTUAL);
+      pintarDetalle();
+
+    var det = document.getElementById("f-crudo");
+    if (det) {
+      det.addEventListener("toggle", function () {
+        if (det.open) pintarCuerpoDetalle(ACTUAL.canton.cod);
+      });
+    }
   }
 
   function armarSelector() {
@@ -384,7 +421,9 @@
       });
       if (!activa) { b.setAttribute("aria-pressed", "true"); PALABRA = b.dataset.palabra; }
       else { PALABRA = null; }
-      if (ACTUAL) pintar();
+      // El filtro solo afecta al registro del final; el reporte de arriba no cambia.
+      var det = document.getElementById("f-crudo");
+      if (ACTUAL && det && det.open) pintarCuerpoDetalle(ACTUAL.canton.cod);
     });
   }
 
