@@ -201,6 +201,46 @@ radar/datos/gaceta/dias/<fecha>.json   lo que se encontró ese día — NUNCA se
 radar/datos/gaceta/gaceta.json         lo consolidado que lee la app
 ```
 
+### Tres trampas del SIPP que cuesta ver
+
+Se documentan porque las tres daban cifras creíbles pero falsas, que es lo peor que
+puede pasarle a un dato.
+
+**1. El nombre de la municipalidad trae un sufijo pegado.** El SIPP escribe
+"MUNICIPALIDAD DE CARRILLO GUANACASTE", "SAN RAFAEL DE HEREDIA", "ALVARADO DE PACAYAS"
+(la cabecera, no la provincia), "VASQUEZ DE CORONADO" (con s) y "LEON CORTES" (recortado).
+SICOP no hace nada de eso, así que mientras SICOP fue la única fuente bastó comparar el
+nombre exacto. Con el SIPP eso botaba **10 municipalidades enteras**, unas mil filas por
+año. `parear_canton` prueba ahora tres pasadas —nombre exacto, nombre más sufijo, nombre
+recortado— y las dos últimas solo aceptan el pareo si **un único** cantón calza, para que
+"ALAJUELITA" no termine en Alajuela.
+
+**2. Cada meta viene repetida una vez por periodo, con la plata repetida.** Hasta 2023
+(página 20) la misma meta aparece una vez por semestre o trimestre. Sumar las filas daba
+disparates que igual parecían plausibles de lejos: La Cruz con ₡1,3 billones
+presupuestados en 2016, Alajuela gastando seis veces su presupuesto en 2024. Y las dos
+columnas no se pueden mezclar entre sí: unas municipalidades reportan el acumulado del año
+en cada periodo y otras lo del periodo, sin forma de saber cuál hizo cuál. Tomar el
+presupuesto de una fila y sumar lo gastado de todas le daba a Belén más de 100% de
+ejecución catorce años seguidos. La única lectura que se sostiene es **una sola fila por
+meta, la del periodo más avanzado, con sus dos columnas**: así ambas cifras salen del
+mismo registro y la proporción es la que reportó la propia municipalidad en ese corte.
+Desde 2024 (página 32) no hay periodos y cada meta trae una fila, así que esos años dan
+igual con cualquier regla — por eso sirven de control.
+
+**3. El momento 0 mezcla presupuesto con seguimiento.** De los ~28 documentos que el SIPP
+devuelve por cantón y año, solo el "Presupuesto inicial" y los "Presupuesto
+extraordinario" son el presupuesto; los "Informes de ejecución", las "Modificaciones" y
+las "Evaluaciones" son reportes. Sumarlos todos no significa nada. Y el propio SIPP
+reporta el mismo monto en propuesto y en aprobado: lo que dice si la Contraloría recortó
+no es la diferencia entre columnas, es el **estado** del documento ("Aprobado",
+"Aprobado Parcialmente").
+
+Lo que queda después de los tres arreglos sí es comparable: la mediana nacional de
+ejecución se mueve entre 58% y 75% según el año, sin los saltos absurdos de antes. Los
+años con reportes mal llenados (ejecución imposible, o gasto reportado sin presupuesto)
+van marcados en la interfaz y quedan fuera de esa mediana.
+
 ## La ficha por municipalidad — Fase C
 
 `scripts/radar_ficha.py` junta los cinco momentos ya consolidados (SIPP + SICOP +
@@ -214,6 +254,14 @@ buscador de SICOP: plan regulador, estudio tarifario, catastro, zona marítimo
 terrestre…). Los dos se marcan siempre como *posible correspondencia*, nunca como
 hecho probado: no hay un identificador común entre las tres fuentes.
 
+Además del detalle, el script deja las cuentas hechas para que el navegador no calcule
+plata: una fila por año (presupuestado, gastado, ejecución, lo que quedó sin gastar,
+metas, estado de aprobación, publicaciones) y un hilo por tema (en qué años aparece cada
+palabra clave en cada una de las tres fuentes). En `indice.json` va también la **mediana
+nacional de ejecución de cada año**: sin ella una cifra no se puede leer, porque que una
+municipalidad ejecute el 53% de lo que presupuestó solo dice algo al lado de lo que
+ejecutaron las demás ese mismo año.
+
 ```sh
 python3 scripts/radar_ficha.py
 ```
@@ -221,3 +269,8 @@ python3 scripts/radar_ficha.py
 Se corre automáticamente al final de los tres bajadores (SICOP, SIPP y Gaceta), para
 que la ficha nunca quede desactualizada respecto a lo último que bajó cualquiera de
 las tres.
+
+La interfaz se lee en cuatro niveles, de lo general a lo particular: las cifras del
+cantón, la tabla año por año con la ejecución contra la mediana del país, los hilos por
+tema —donde se ve dónde se corta la cadena entre presupuestar, anunciar la compra y
+publicar el acto— y, cerrado al final, el registro crudo fuente por fuente.
