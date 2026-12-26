@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-26T06:06:16-06:00",
+ "generado": "2026-12-26T06:12:53-06:00",
  "anio_en_curso": "2026",
  "aviso": "El cruce entre fuentes es por nombre de programa presupuestario y por palabra clave: no hay un identificador común entre el SIPP, SICOP y La Gaceta. Lo que se marca como relacionado es una posible correspondencia, nunca un hecho probado.",
  "aviso_cobertura": "Un año sin cifras no quiere decir que la municipalidad no haya presupuestado: quiere decir que el SIPP no devolvió datos suyos ese año. En los años viejos faltan municipalidades, y en los recientes están las 84.",
@@ -39,60 +39,60 @@
  ],
  "pais": {
   "2010": {
-   "ejecucion_mediana": 70.4,
-   "cantones": 45
+   "ejecucion_mediana": 70.2,
+   "cantones": 46
   },
   "2011": {
    "ejecucion_mediana": 58.2,
    "cantones": 42
   },
   "2012": {
-   "ejecucion_mediana": 63.0,
-   "cantones": 48
+   "ejecucion_mediana": 60.6,
+   "cantones": 51
   },
   "2013": {
-   "ejecucion_mediana": 69.0,
-   "cantones": 46
+   "ejecucion_mediana": 68.2,
+   "cantones": 47
   },
   "2014": {
    "ejecucion_mediana": 63.0,
    "cantones": 47
   },
   "2015": {
-   "ejecucion_mediana": 68.9,
-   "cantones": 47
+   "ejecucion_mediana": 66.2,
+   "cantones": 48
   },
   "2016": {
-   "ejecucion_mediana": 68.5,
-   "cantones": 43
+   "ejecucion_mediana": 68.3,
+   "cantones": 44
   },
   "2017": {
-   "ejecucion_mediana": 69.7,
-   "cantones": 46
+   "ejecucion_mediana": 67.5,
+   "cantones": 48
   },
   "2018": {
-   "ejecucion_mediana": 69.1,
-   "cantones": 53
-  },
-  "2019": {
-   "ejecucion_mediana": 69.3,
-   "cantones": 60
-  },
-  "2020": {
-   "ejecucion_mediana": 63.6,
+   "ejecucion_mediana": 68.5,
    "cantones": 54
   },
-  "2021": {
-   "ejecucion_mediana": 64.7,
+  "2019": {
+   "ejecucion_mediana": 68.6,
+   "cantones": 62
+  },
+  "2020": {
+   "ejecucion_mediana": 62.1,
    "cantones": 57
+  },
+  "2021": {
+   "ejecucion_mediana": 63.8,
+   "cantones": 59
   },
   "2022": {
-   "ejecucion_mediana": 59.5,
-   "cantones": 56
+   "ejecucion_mediana": 59.4,
+   "cantones": 57
   },
   "2023": {
-   "ejecucion_mediana": 65.9,
-   "cantones": 57
+   "ejecucion_mediana": 64.8,
+   "cantones": 58
   },
   "2024": {
    "ejecucion_mediana": 68.7,
@@ -103,8 +103,8 @@
    "cantones": 59
   },
   "2026": {
-   "ejecucion_mediana": 21.6,
-   "cantones": 80
+   "ejecucion_mediana": 26.7,
+   "cantones": 56
   }
  },
  "cantones": [

@@ -100,7 +100,15 @@
       return f.anio < INDICE.anio_en_curso && f.sin_ejecutar != null && !f.alerta;
     }).slice(-5);
     var sinEjecutar = cincos.reduce(function (a, f) { return a + f.sin_ejecutar; }, 0);
-    var rango = cincos.length ? cincos[0].anio + "–" + cincos[cincos.length - 1].anio : "";
+    /* Los años con dato pueden no ser seguidos —hay municipalidades que reportan unos
+     * años sí y otros no—, así que se listan en vez de poner un rango que daría a
+     * entender que están todos. */
+    var anios5 = cincos.map(function (f) { return f.anio; });
+    var seguidos = anios5.length > 1 &&
+      Number(anios5[anios5.length - 1]) - Number(anios5[0]) === anios5.length - 1;
+    var rango = !anios5.length ? ""
+      : seguidos ? anios5[0] + "–" + anios5[anios5.length - 1]
+      : anios5.join(", ");
 
     // Publicaciones en La Gaceta del último año con publicaciones.
     var conGaceta = serie.filter(function (f) { return f.gaceta > 0; });
@@ -114,7 +122,15 @@
         " puntos " + signo + " de la mediana del país (" + pct(med) + ")</span>";
     }
 
-    return '<div class="cifras">' +
+    /* Si el último año con ejecución reportada quedó atrás, hay que decirlo: si no,
+     * una cifra de hace seis años se lee como si fuera la de ahora. */
+    var atraso = Number(INDICE.anio_en_curso) - 1 - Number(cerrado.anio);
+    var aviso = atraso >= 1
+      ? '<p class="aviso aviso-atraso mut">El dato más reciente de ejecución es de ' + esc(cerrado.anio) +
+        ": desde entonces esta municipalidad no ha reportado al SIPP cuánto gastó de lo que presupuestó.</p>"
+      : "";
+
+    return aviso + '<div class="cifras">' +
       '<div class="cifra">' +
         '<span class="cifra-rotulo">Ejecutó en ' + esc(cerrado.anio) + '</span>' +
         '<span class="cifra-dato">' + pct(cerrado.ejecucion) + "</span>" +
@@ -162,7 +178,13 @@
 
       var ejecCelda;
       if (f.alerta) {
-        ejecCelda = '<span class="dato-dudoso" title="' + esc(f.alerta) + '">no cuadra</span>';
+        /* No es lo mismo que la municipalidad no reportara a que el reporte no cuadre:
+         * decir "0%" o "no cuadra" de quien simplemente no llenó la columna sería
+         * acusarla de algo que el dato no dice. */
+        var rotulo = f.ejecucion == null ? "no reportó" : "no cuadra";
+        ejecCelda = '<span class="dato-dudoso" title="' + esc(f.alerta) + '">' + rotulo + "</span>";
+      } else if (f.ejecucion == null) {
+        ejecCelda = '<span class="mut">—</span>';
       } else {
         ejecCelda = barra(f.ejecucion, med) + '<span class="barra-num">' + pct(f.ejecucion) + "</span>";
       }
@@ -232,6 +254,12 @@
       if (clase !== "roto") clase = "parcial";
     } else if (planeo && compro && publico) {
       frases.push("Aparece en las tres fuentes: presupuestado, anunciado como compra y publicado.");
+    } else if (!planeo && (compro || publico)) {
+      // Aparece más adelante en la cadena sin estar en el plan operativo. No prueba
+      // nada por sí solo: puede ir dentro de una meta redactada con otras palabras.
+      frases.push("Aparece " + (publico ? "publicado en La Gaceta" : "en el programa de adquisiciones") +
+        ", pero no se encontró una meta del plan operativo que lo mencione.");
+      clase = "parcial";
     }
 
     return frases.length ? { clase: clase, texto: frases.join(" ") } : null;
@@ -267,7 +295,7 @@
           eslabon("Presupuestado", t.plan_metas > 0,
             t.plan_metas > 0
               ? esc(anios) + "<br>" + plataCorta(t.plan_presupuesto) + " asignados, " +
-                plataCorta(t.plan_gastado) + " gastados" +
+                (t.plan_gastado == null ? "sin reporte de gasto" : plataCorta(t.plan_gastado) + " gastados") +
                 (ejecTema != null
                   ? " (" + ejecTema + "%)"
                   : (t.plan_gastado > t.plan_presupuesto

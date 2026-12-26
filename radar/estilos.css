@@ -164,3 +164,5 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
   .cifra-dato { font-size: 23px; }
   .temas { grid-template-columns: 1fr; }
 }
+
+.aviso-atraso { margin: 0 0 14px; font-size: 13.5px; }

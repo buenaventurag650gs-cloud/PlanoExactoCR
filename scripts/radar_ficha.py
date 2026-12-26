@@ -160,7 +160,13 @@ def plata_del_anio(filas: list[dict]) -> tuple[float, float, int]:
         ultima = sorted(fs, key=lambda f: ORDEN_PERIODO.get(f.get("periodo") or "", 9))[-1]
         presupuesto += num(ultima.get("presupuesto"))
         gastado += num(ultima.get("gastado"))
-    return presupuesto, gastado, len(porMeta)
+
+    # Que una municipalidad no llene la columna de lo gastado no es que haya gastado
+    # cero: es que no lo reportó, y son cosas muy distintas. Pasa en el 28% de los
+    # años: Naranjo, por ejemplo, solo reporta gasto en 2020. Decir "ejecutó 0%" de
+    # quien no reportó sería acusarla de algo que el dato no dice.
+    reporto = any(f.get("gastado") for f in filas)
+    return presupuesto, (gastado if reporto else None), len(porMeta)
 
 
 def resumir(momentos: dict[str, list]) -> dict:
@@ -221,22 +227,21 @@ def resumir(momentos: dict[str, list]) -> dict:
     for a in sorted(anios):
         r = anios[a]
         pres, gast = r["presupuesto"], r["gastado"]
-        ejec = round(gast / pres * 100, 1) if pres > 0 else None
+        ejec = round(gast / pres * 100, 1) if (pres > 0 and gast is not None) else None
         # Hay municipalidades que llenaron mal el formulario semestral: reportan gastado
-        # sin presupuesto, o varias veces el presupuesto. Esas cifras se marcan para no
-        # compararlas ni meterlas en la referencia nacional.
+        # varias veces el presupuesto. Esas cifras se marcan para no compararlas ni
+        # meterlas en la referencia nacional.
         alerta = None
         if ejec is not None and ejec > 150:
             alerta = "gastado muy por encima de lo presupuestado: la municipalidad llenó el reporte de forma inconsistente"
-        elif pres > 0 and gast == 0 and a != ANIO_EN_CURSO:
-            # En el año en curso que no haya gasto reportado es lo normal, no un error.
-            alerta = "sin nada gastado reportado"
+        elif pres > 0 and gast is None and a != ANIO_EN_CURSO:
+            alerta = "la municipalidad no reportó cuánto gastó ese año"
         serie.append({
             "anio": a,
             "presupuesto": round(pres) or None,
-            "gastado": round(gast) or None,
+            "gastado": round(gast) if gast is not None else None,
             "ejecucion": ejec,
-            "sin_ejecutar": round(pres - gast) if pres > 0 and not alerta else None,
+            "sin_ejecutar": round(pres - gast) if (pres > 0 and gast is not None and not alerta) else None,
             "metas": r["metas"],
             "pagina": r["pagina"],
             "alerta": alerta,
@@ -261,25 +266,31 @@ def resumir(momentos: dict[str, list]) -> dict:
         # Mismo cuidado que arriba: el presupuesto de una meta no se suma entre periodos.
         pres_tema = gast_tema = 0.0
         metas_tema = 0
+        reporto_tema = False
         plan_por_anio_tema: dict[str, list[dict]] = defaultdict(list)
         for f in plan:
             plan_por_anio_tema[f.get("anio") or ""].append(f)
         for filas_a in plan_por_anio_tema.values():
             p, g, m = plata_del_anio(filas_a)
             pres_tema += p
-            gast_tema += g
+            if g is not None:
+                gast_tema += g
+                reporto_tema = True
             metas_tema += m
+        # Misma distinción que en la serie: sin reporte de gasto no hay porcentaje que
+        # calcular. Decir que gastó el 0% de lo asignado sería inventarle un dato.
+        gastado_tema = gast_tema if reporto_tema else None
         # Igual que en la serie por año: si el reporte de la municipalidad da un gasto
         # muy por encima de lo asignado, la proporción no se publica en vez de publicar
         # un 187% que no significa nada.
-        ejec_tema = round(gast_tema / pres_tema * 100) if pres_tema > 0 else None
+        ejec_tema = round(gastado_tema / pres_tema * 100) if (pres_tema > 0 and gastado_tema is not None) else None
         temas.append({
             "palabra": palabra,
             "etiqueta": ETIQUETAS.get(palabra, palabra),
             "plan_anios": anios_plan,
             "plan_metas": metas_tema,
             "plan_presupuesto": round(pres_tema) or None,
-            "plan_gastado": round(gast_tema) or None,
+            "plan_gastado": round(gastado_tema) if gastado_tema is not None else None,
             "plan_ejecucion": ejec_tema if (ejec_tema is not None and ejec_tema <= 150) else None,
             "compra_anios": sorted({x for f in compra if (x := anio_de_periodo(f.get("periodo")))}),
             "compra_lineas": len(compra),
