@@ -51,6 +51,35 @@ prima es la norma.
    CSV con el botón junto al buscador (usa los mismos datos ya pintados en la tabla, sin volver
    a consultar nada).
 
+### Calibración fina de la equivalencia
+
+Cada fila de la tabla de zonas trae un selector para mover esa zona a otro escalón del
+transecto. Al cambiarlo se recalculan al instante el I.I.U., el reparto urbano/rural, la
+compacidad, la barra del cantón y los colores del mapa.
+
+Esto no es un lujo: la equivalencia es **interpretación técnica, no certificación**, y todos los
+indicadores salen de ella. Dos urbanistas pueden leer distinto el mismo reglamento, sobre todo
+cuando el plan no fija densidad por zona (el caso de San José, que manda la altura a una tabla
+de CAS por área de predio y deja la cobertura a criterio del desarrollador). Poder mover la
+perilla y ver cuánto se mueve el número es la única forma honesta de mostrar de qué tamaño es
+esa incertidumbre.
+
+Reglas de la calibración:
+
+- **No se guarda ni se publica.** Vive en la memoria de la pestaña y se pierde al recargar.
+  `datos/zonas.json` sigue siendo la línea base. Un visor que escribiera en la tabla canónica
+  rompería la regla de que las vigencias no se sobrescriben.
+- **Se avisa.** Mientras haya una zona movida, aparece una barra sobre la tabla que dice cuántas
+  y cuáles, para que nadie lea los indicadores como si fueran el dato publicado. La zona movida
+  se marca distinto de la zona «sin revisar»: no es lo mismo que nadie la haya validado que que
+  alguien la esté moviendo ahora para probar.
+- **Sale del ranking.** Mientras el cantón activo esté recalibrado se saca del caché de
+  comparación, para no mezclar una lectura modificada a mano con las lecturas publicadas de los
+  demás cantones.
+- **Se puede exportar** (botón «Exportar calibración»): baja un JSON con los cambios, pensado
+  para discutirlos o pasarlos a `zonas.json` con una revisión de por medio. Sale con
+  `revisado: false`, porque mover la perilla es proponer una lectura, no haberla validado.
+
 ## Los archivos de datos
 
 Todo el modelo vive en `datos/`, declarativo, para que **agregar un cantón sea llenar una tabla**:

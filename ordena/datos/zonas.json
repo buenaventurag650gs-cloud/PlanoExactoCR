@@ -1009,11 +1009,32 @@
    "cantonCod": "101",
    "codigo": "ZC1",
    "nombre": "COMERCIO Y SERVICIOS",
-   "transecto": null,
+   "transecto": "T5",
    "clasificaciones": [],
-   "revisado": false,
-   "nota": "Comercio y servicios. No se pudo confirmar en el reglamento publicado en línea la diferencia de intensidad entre ZC1/ZC2/ZC3 (si distingue corredor vs. nodo vs. periferia, como en Escazú/Cartago). Sin equivalencia a propósito hasta confirmarlo.",
-   "parametros": {}
+   "revisado": true,
+   "nota": "Comercio y servicios. El art. 8 del Reglamento N°2 (RDU 2023) da ZC1 y ZC2 idénticas en dimensiones (400 m²/15 m de frente) y ZC3 más intensa (250/10): lo que separa ZC1 de ZC2 son las actividades permitidas, no la intensidad, así que las dos quedan en el mismo escalón. Igual que en ZR, el reglamento no fija altura ni cobertura por zona.",
+   "parametros": {
+    "loteMinimo": {
+     "v": 400,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMinimo": {
+     "v": 15,
+     "u": "m",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "remite"
+    },
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_regula"
+    }
+   }
   },
   {
    "plan": "sanjose-2023",
@@ -1021,11 +1042,32 @@
    "cantonCod": "101",
    "codigo": "ZC2",
    "nombre": "COMERCIO Y SERVICIOS",
-   "transecto": null,
+   "transecto": "T5",
    "clasificaciones": [],
-   "revisado": false,
-   "nota": "Comercio y servicios. Mismo caso que ZC1: falta confirmar su posición relativa frente a ZC1 y ZC3.",
-   "parametros": {}
+   "revisado": true,
+   "nota": "Comercio y servicios. El art. 8 del Reglamento N°2 (RDU 2023) da ZC1 y ZC2 idénticas en dimensiones (400 m²/15 m de frente) y ZC3 más intensa (250/10): lo que separa ZC1 de ZC2 son las actividades permitidas, no la intensidad, así que las dos quedan en el mismo escalón. Igual que en ZR, el reglamento no fija altura ni cobertura por zona.",
+   "parametros": {
+    "loteMinimo": {
+     "v": 400,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMinimo": {
+     "v": 15,
+     "u": "m",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "remite"
+    },
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_regula"
+    }
+   }
   },
   {
    "plan": "sanjose-2023",
@@ -1033,11 +1075,32 @@
    "cantonCod": "101",
    "codigo": "ZC3",
    "nombre": "COMERCIO Y SERVICIOS",
-   "transecto": null,
+   "transecto": "T6",
    "clasificaciones": [],
-   "revisado": false,
-   "nota": "Comercio y servicios. Mismo caso que ZC1 y ZC2.",
-   "parametros": {}
+   "revisado": true,
+   "nota": "Comercio y servicios. El art. 8 del Reglamento N°2 (RDU 2023) da ZC1 y ZC2 idénticas en dimensiones (400 m²/15 m de frente) y ZC3 más intensa (250/10): lo que separa ZC1 de ZC2 son las actividades permitidas, no la intensidad, así que las dos quedan en el mismo escalón. Igual que en ZR, el reglamento no fija altura ni cobertura por zona.",
+   "parametros": {
+    "loteMinimo": {
+     "v": 250,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMinimo": {
+     "v": 10,
+     "u": "m",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "remite"
+    },
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_regula"
+    }
+   }
   },
   {
    "plan": "sanjose-2023",
@@ -1071,11 +1134,32 @@
    "cantonCod": "101",
    "codigo": "ZR1",
    "nombre": "VIVIENDA",
-   "transecto": null,
+   "transecto": "T3",
    "clasificaciones": [],
-   "revisado": false,
-   "nota": "Vivienda, uno de 4 niveles de densidad (ZR1-ZR4). No se pudo confirmar en el reglamento publicado en línea cuál código es la densidad más alta y cuál la más baja. Sin equivalencia a propósito: con el orden correcto se completa en un minuto.",
-   "parametros": {}
+   "revisado": true,
+   "nota": "Vivienda. La equivalencia sale del escalonamiento de lote mínimo del art. 6 del Reglamento N°2 (RDU 2023): ZR1 400 m²/15 m de frente, ZR2 250/10, ZR3 150/8, ZR4 100/6 — de menos a más intensa. El reglamento no fija densidad, altura ni cobertura por zona: la altura la manda a la Tabla 2 del Reglamento N°1 (CAS según el área del predio) y la cobertura queda a criterio del desarrollador (arts. 26.1 y 26.2), así que el lote mínimo es el único parámetro que ordena las cuatro zonas.",
+   "parametros": {
+    "loteMinimo": {
+     "v": 400,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMinimo": {
+     "v": 15,
+     "u": "m",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "remite"
+    },
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_regula"
+    }
+   }
   },
   {
    "plan": "sanjose-2023",
@@ -1083,11 +1167,32 @@
    "cantonCod": "101",
    "codigo": "ZR2",
    "nombre": "VIVIENDA",
-   "transecto": null,
+   "transecto": "T4",
    "clasificaciones": [],
-   "revisado": false,
-   "nota": "Vivienda. Mismo caso que ZR1: falta confirmar el orden de densidad entre ZR1/ZR2/ZR3/ZR4.",
-   "parametros": {}
+   "revisado": true,
+   "nota": "Vivienda. La equivalencia sale del escalonamiento de lote mínimo del art. 6 del Reglamento N°2 (RDU 2023): ZR1 400 m²/15 m de frente, ZR2 250/10, ZR3 150/8, ZR4 100/6 — de menos a más intensa. El reglamento no fija densidad, altura ni cobertura por zona: la altura la manda a la Tabla 2 del Reglamento N°1 (CAS según el área del predio) y la cobertura queda a criterio del desarrollador (arts. 26.1 y 26.2), así que el lote mínimo es el único parámetro que ordena las cuatro zonas.",
+   "parametros": {
+    "loteMinimo": {
+     "v": 250,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMinimo": {
+     "v": 10,
+     "u": "m",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "remite"
+    },
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_regula"
+    }
+   }
   },
   {
    "plan": "sanjose-2023",
@@ -1095,11 +1200,32 @@
    "cantonCod": "101",
    "codigo": "ZR3",
    "nombre": "VIVIENDA",
-   "transecto": null,
+   "transecto": "T5",
    "clasificaciones": [],
-   "revisado": false,
-   "nota": "Vivienda. Mismo caso que ZR1 y ZR2.",
-   "parametros": {}
+   "revisado": true,
+   "nota": "Vivienda. La equivalencia sale del escalonamiento de lote mínimo del art. 6 del Reglamento N°2 (RDU 2023): ZR1 400 m²/15 m de frente, ZR2 250/10, ZR3 150/8, ZR4 100/6 — de menos a más intensa. El reglamento no fija densidad, altura ni cobertura por zona: la altura la manda a la Tabla 2 del Reglamento N°1 (CAS según el área del predio) y la cobertura queda a criterio del desarrollador (arts. 26.1 y 26.2), así que el lote mínimo es el único parámetro que ordena las cuatro zonas.",
+   "parametros": {
+    "loteMinimo": {
+     "v": 150,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMinimo": {
+     "v": 8,
+     "u": "m",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "remite"
+    },
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_regula"
+    }
+   }
   },
   {
    "plan": "sanjose-2023",
@@ -1107,11 +1233,32 @@
    "cantonCod": "101",
    "codigo": "ZR4",
    "nombre": "VIVIENDA",
-   "transecto": null,
+   "transecto": "T6",
    "clasificaciones": [],
-   "revisado": false,
-   "nota": "Vivienda. Mismo caso que ZR1, ZR2 y ZR3.",
-   "parametros": {}
+   "revisado": true,
+   "nota": "Vivienda. La equivalencia sale del escalonamiento de lote mínimo del art. 6 del Reglamento N°2 (RDU 2023): ZR1 400 m²/15 m de frente, ZR2 250/10, ZR3 150/8, ZR4 100/6 — de menos a más intensa. El reglamento no fija densidad, altura ni cobertura por zona: la altura la manda a la Tabla 2 del Reglamento N°1 (CAS según el área del predio) y la cobertura queda a criterio del desarrollador (arts. 26.1 y 26.2), así que el lote mínimo es el único parámetro que ordena las cuatro zonas.",
+   "parametros": {
+    "loteMinimo": {
+     "v": 100,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMinimo": {
+     "v": 6,
+     "u": "m",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "remite"
+    },
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_regula"
+    }
+   }
   }
  ]
 }
