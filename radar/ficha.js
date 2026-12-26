@@ -126,9 +126,10 @@
         '<span class="cifra-pie">en ' + cerrado.metas + " metas</span>" +
       "</div>" +
       (cincos.length ? '<div class="cifra">' +
-        '<span class="cifra-rotulo">Se quedó sin gastar</span>' +
+        '<span class="cifra-rotulo">Sin gastar, ' + cincos.length +
+          (cincos.length === 1 ? " año" : " años") + "</span>" +
         '<span class="cifra-dato">' + plataCorta(sinEjecutar) + "</span>" +
-        '<span class="cifra-pie">sumando ' + esc(rango) + "</span>" +
+        '<span class="cifra-pie">acumulado de ' + esc(rango) + "</span>" +
       "</div>" : "") +
       (ultGaceta ? '<div class="cifra">' +
         '<span class="cifra-rotulo">Publicó en La Gaceta</span>' +
@@ -239,16 +240,18 @@
 
     var tarjetas = temas.map(function (t) {
       var dx = diagnostico(t);
-      var ejecTema = (t.plan_presupuesto && t.plan_gastado != null)
-        ? Math.round(t.plan_gastado / t.plan_presupuesto * 100) : null;
+      var ejecTema = t.plan_ejecucion;
 
-      var anios = t.plan_anios.length
-        ? t.plan_anios[0] + (t.plan_anios.length > 1 ? "–" + t.plan_anios[t.plan_anios.length - 1] : "") +
-          " · " + t.plan_anios.length + (t.plan_anios.length === 1 ? " año" : " años")
-        : "no aparece";
+      /* Con pocos años se listan: "2010–2025 · 4 años" se lee como cuatro años
+       * seguidos cuando en realidad están sueltos a lo largo de quince. */
+      var anios;
+      if (!t.plan_anios.length) anios = "no aparece";
+      else if (t.plan_anios.length <= 6) anios = t.plan_anios.join(", ");
+      else anios = t.plan_anios[0] + "–" + t.plan_anios[t.plan_anios.length - 1] +
+        " · " + t.plan_anios.length + " años";
 
       return '<article class="tema card">' +
-        '<h4>' + esc(t.palabra) + "</h4>" +
+        '<h4>' + esc(t.etiqueta || t.palabra) + "</h4>" +
         (dx ? '<p class="dx ' + dx.clase + '">' + esc(dx.texto) + "</p>" : "") +
         '<div class="cadena">' +
           eslabon("Presupuestado", t.plan_metas > 0,
@@ -410,7 +413,10 @@
     var caja = document.getElementById("f-atajos");
     if (!caja) return;
     caja.innerHTML = (INDICE.atajos || []).map(function (a) {
-      return '<button type="button" class="chip" data-palabra="' + esc(a) + '" aria-pressed="false">' + esc(a) + "</button>";
+      var clave = a.clave || a;             // el índice viejo traía solo la palabra
+      var etiqueta = a.etiqueta || clave;
+      return '<button type="button" class="chip" data-palabra="' + esc(clave) +
+        '" aria-pressed="false">' + esc(etiqueta) + "</button>";
     }).join("");
     caja.addEventListener("click", function (ev) {
       var b = ev.target.closest("button[data-palabra]");

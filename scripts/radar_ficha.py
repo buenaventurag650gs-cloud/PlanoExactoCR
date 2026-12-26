@@ -50,6 +50,14 @@ ATAJOS = [
     "catastro", "valoracion", "zona maritimo terrestre", "consultoria territorial",
 ]
 
+# Los atajos van sin tildes porque así se comparan contra el texto; para mostrarlos
+# en pantalla se usa la forma escrita como toca.
+ETIQUETAS = {
+    "valoracion": "valoración",
+    "zona maritimo terrestre": "zona marítimo terrestre",
+    "consultoria territorial": "consultoría territorial",
+}
+
 
 def sin_tildes(s: str) -> str:
     s = unicodedata.normalize("NFD", s or "")
@@ -244,12 +252,18 @@ def resumir(momentos: dict[str, list]) -> dict:
             pres_tema += p
             gast_tema += g
             metas_tema += m
+        # Igual que en la serie por año: si el reporte de la municipalidad da un gasto
+        # muy por encima de lo asignado, la proporción no se publica en vez de publicar
+        # un 187% que no significa nada.
+        ejec_tema = round(gast_tema / pres_tema * 100) if pres_tema > 0 else None
         temas.append({
             "palabra": palabra,
+            "etiqueta": ETIQUETAS.get(palabra, palabra),
             "plan_anios": anios_plan,
             "plan_metas": metas_tema,
             "plan_presupuesto": round(pres_tema) or None,
             "plan_gastado": round(gast_tema) or None,
+            "plan_ejecucion": ejec_tema if (ejec_tema is not None and ejec_tema <= 150) else None,
             "compra_anios": sorted({x for f in compra if (x := anio_de_periodo(f.get("periodo")))}),
             "compra_lineas": len(compra),
             "compra_monto": round(sum(num(f.get("monto")) for f in compra)) or None,
@@ -450,7 +464,7 @@ def main() -> int:
             "anio_en_curso": str(dt.date.today().year),
             "aviso": aviso,
             "aviso_cobertura": aviso_cobertura,
-            "atajos": ATAJOS,
+            "atajos": [{"clave": a, "etiqueta": ETIQUETAS.get(a, a)} for a in ATAJOS],
             "pais": pais,
             "cantones": sorted(indice_salida, key=lambda c: c["nombre"]),
         }, ensure_ascii=False, indent=1),
