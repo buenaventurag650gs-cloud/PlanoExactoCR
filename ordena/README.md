@@ -68,6 +68,15 @@ Todo el modelo vive en `datos/`, declarativo, para que **agregar un cantón sea 
   `sin_verificar`). No implica que ese cantón ya tenga zonificación normalizada: es solo para que
   la portada muestre algo útil mientras se consigue la geometría. Es público (no pasa por
   `exigirCuenta`).
+- **`gacetas.json`** — por cantón, la cronología de publicaciones en La Gaceta, separada
+  publicación por publicación (fecha, N° de Gaceta, N° de Alcance si lo trae). Se genera con
+  `python3 -I scripts/parsear_gacetas_ordena.py` a partir del campo de texto libre `pub` que ya
+  trae `data/planes_reguladores.geojson` (ese campo junta todas las publicaciones de un cantón
+  en un solo string, sin formato fijo, con typos del listado del INVU incluidos). El script
+  nunca inventa: si no queda seguro de haber separado bien un cantón lo marca con
+  `revisar: true` y la ficha, en ese caso, muestra la lista separada igual pero agrega el texto
+  original debajo como aviso. No se edita a mano: se regenera cuando cambie
+  `planes_reguladores.geojson`.
 - **`licitaciones.json`** — por cantón, si hay una licitación **real** (cartel publicado en SICOP,
   no el programa de adquisiciones ni una intención) para hacer o actualizar su plan regulador. Es
   una señal independiente del estado que reporta el INVU: a veces el INVU todavía no refleja que

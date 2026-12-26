@@ -1,17 +1,53 @@
 {
   "_nota": "Enlaces a reglamento (PDF) y cartografía que se encontraron en una revisión del 24/dic/2026, cantón por cantón, fuera del modelo de zonas (zonas.json). No implican que el cantón ya tenga su zonificación normalizada en ORDENA: son solo el documento y/o el mapa tal como la municipalidad (u otra fuente) los publicó. 'confianza' distingue lo verificado en una fuente institucional (oficial_confirmado) de lo que se encontró pero no se abrió a confirmar que sea el texto vigente (sin_verificar). Clave por cantón: mismo formato que data/base/cantones.json (clave, sin tildes, mayúsculas).",
   "cantones": {
+    "ALAJUELITA": {
+      "reglamento": { "url": "https://alajuelitasoy.com/wp-content/uploads/2026/03/PLAN-REGULADOR-GACETA.pdf", "titulo": "Plan Regulador del Cantón de Alajuelita (versión publicada en La Gaceta, dic. 2025)" },
+      "cartografia": null,
+      "confianza": "sin_verificar",
+      "nota": "El PDF trae membrete y logo oficial de la municipalidad y corresponde al texto aprobado en marzo 2026, pero está alojado en un sitio comunitario (alajuelitasoy.com), no en munialajuelita.go.cr, cuya página de reglamentos no lo lista."
+    },
+    "ALVARADO": {
+      "reglamento": { "url": "https://www.munialvarado.go.cr/images/normativalegal/reglamentos/plan_regulador_territorial_cantonalvarado_version_agosto2015.pdf", "titulo": "Plan Regulador Territorial del Cantón de Alvarado (versión agosto 2015)" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Publicado directo por la municipalidad (munialvarado.go.cr)."
+    },
     "ALAJUELA": {
       "reglamento": { "url": "https://www.munialajuela.go.cr/cms/api/File/DownloadFile/OtherFiles/2_Reglamento_de_Zonificaci%C3%B3n_17-04-2024_13_15_33.pdf", "titulo": "Reglamento de Zonificación (2024)" },
       "cartografia": null,
       "confianza": "oficial_confirmado",
       "nota": "La municipalidad publica el set completo (zonificación, fraccionamientos, etc.). Hay además un mapa académico (tesis UNA, cantones Alajuela/Grecia/Poás) sin verificar."
     },
+    "BARVA": {
+      "reglamento": { "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=100945&param2=138709&param3=1&param4=", "titulo": "Reglamento de Zonificación de Barva (SINALEVI, Reglamento municipal, publicado Alcance 241 a La Gaceta 227 del 07/12/2023)" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "No se encontró el PDF en munibarva.go.cr; se usa el texto en SINALEVI (Procuraduría General de la República), marcado como la última versión vigente de la norma."
+    },
+    "BELEN": {
+      "reglamento": { "url": "https://www.belen.go.cr/documents/20181/28404/reglamento+plan+regulador.pdf/6ec033a5-0f62-47ca-b20d-e9b2ec911f35", "titulo": "Plan Regulador para el Cantón de Belén" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Publicado por la propia municipalidad; es la versión de 1996 (aprobada por el INVU). Prensa de 2024 indica que hay una propuesta de actualización en trámite, así que podría no ser la más reciente para cuando se revise de nuevo."
+    },
     "BUENOS AIRES": {
       "reglamento": { "url": "https://munibuenosaires.go.cr/wp-content/uploads/2024/03/PLAN-REGULADOR2-BA_MAPA.pdf", "titulo": "Plan Regulador — mapa y reglamento" },
       "cartografia": { "url": "https://munibuenosaires.go.cr/wp-content/uploads/2024/03/PLAN-REGULADOR2-BA_MAPA.pdf", "titulo": "Mismo documento, incluye mapa" },
       "confianza": "sin_verificar",
       "nota": "El mismo PDF parece traer mapa y reglamento juntos; falta confirmar si cubre todo el cantón."
+    },
+    "CANAS": {
+      "reglamento": { "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=49842&param2=53412&param3=1&param4=", "titulo": "Plan Regulador del Cantón de Cañas, Reglamento de Zonificación del Uso del Suelo (SINALEVI, vigente desde 10/01/2003, Gaceta 7)" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Hay un Plan de Ordenamiento Territorial nuevo todavía en etapa de borrador/audiencias (2026); mientras tanto el reglamento de 2003 sigue siendo el vigente según SINALEVI."
+    },
+    "CARTAGO": {
+      "reglamento": { "url": "https://www.muni-carta.go.cr/wp-content/uploads/2026/09/Plan-Regulador-Territorial-del-Canton-de-Cartago.pdf", "titulo": "Plan Regulador Territorial del Cantón de Cartago" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Publicado directo por la municipalidad (muni-carta.go.cr); aprobado en sesión municipal de marzo 2024, con modificación publicada en La Gaceta en julio 2024."
     },
     "COTO BRUS": {
       "reglamento": { "url": "https://municotobrus.go.cr/files/folder/", "titulo": "Documentos del Plan Regulador (sin título claro por archivo)" },
@@ -31,6 +67,18 @@
       "confianza": "oficial_confirmado",
       "nota": "Publicado por la propia municipalidad (sitio de auditoría interna)."
     },
+    "EL GUARCO": {
+      "reglamento": { "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=77683&param2=97523&param3=1&param4=", "titulo": "Plan Regulador Parcial del Cantón de El Guarco, Reglamento de Zonificación (SINALEVI, Reglamento municipal 294 del 06/03/2014)" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "No se encontró el PDF directo en el sitio municipal; se usa el texto consolidado en SINALEVI."
+    },
+    "ESCAZU": {
+      "reglamento": { "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=54314&param2=148340&param3=1&param4=", "titulo": "Plan Regulador de la Municipalidad de Escazú (SINALEVI, Reglamento municipal 59 del 17/12/2004)" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Texto consolidado en SINALEVI, con versiones anterior y vigente disponibles; no se localizó un PDF propio en el sitio municipal."
+    },
     "GOICOECHEA": {
       "reglamento": { "url": "https://transparencia.munigoicoechea.go.cr/", "titulo": "Reglamento General, Zonificación, Fraccionamientos, Vialidad, Construcciones, Renovación, RDS (set completo)" },
       "cartografia": { "url": "https://transparencia.munigoicoechea.go.cr/", "titulo": "Mapa Oficial 2024 y Zonificación 2024 (PDF)" },
@@ -48,6 +96,12 @@
       "cartografia": null,
       "confianza": "sin_verificar",
       "nota": "No se halló el reglamento general completo, solo el de renovación urbana. Una nota de prensa confirma que el PR de 2023 es real (\"quinto cantón con plan regulador actualizado\")."
+    },
+    "MORAVIA": {
+      "reglamento": { "url": "https://moravia.go.cr/wp-content/uploads/2020/09/Reglamento-plan-regulador-vigente.pdf", "titulo": "Reglamento Plan Regulador de Moravia" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Publicado directo por la municipalidad (moravia.go.cr); aprobado por el Concejo Municipal en 1998-2000 y por el INVU en abril 2000."
     },
     "MONTES DE OCA": {
       "reglamento": { "url": "https://produs.ucr.ac.cr/", "titulo": "Plan Regulador de Montes de Oca, Vols. 1–8 (PRODUS-UCR)" },
@@ -79,6 +133,12 @@
       "confianza": "sin_verificar",
       "nota": "Cubre solo el sector La Punta, no el cantón completo. No se encontró el PR cantonal íntegro."
     },
+    "PARAISO": {
+      "reglamento": { "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=101522&param2=139994&param3=1&param4=", "titulo": "Plan Regulador del Cantón de Paraíso, Reglamento de Zonificación (SINALEVI, Reglamento municipal 294 del 26/12/2023)" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Versión única y vigente según SINALEVI; no se buscó un PDF propio en muniparaiso.go.cr (donde circula también un borrador anterior de 2023, ya superado por este reglamento)."
+    },
     "PEREZ ZELEDON": {
       "reglamento": { "url": "https://kimuk.conare.ac.cr/", "titulo": "Diagnóstico — Plan Regulador de Pérez Zeledón, Tomo I Físico-Ambiental" },
       "cartografia": null,
@@ -90,6 +150,18 @@
       "cartografia": null,
       "confianza": "oficial_confirmado",
       "nota": "Set de reglamentos completo publicado por la municipalidad; no se identificó un mapa aparte."
+    },
+    "QUEPOS": {
+      "reglamento": { "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=48731&param2=51972&param3=1&param4=", "titulo": "Plan Director Urbano del Cantón de Quepos, Reglamento del Plan Regulador del Casco Urbano (SINALEVI, Reglamento municipal 321 del 26/04/2002)" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Cubre el casco urbano de la ciudad de Quepos, no necesariamente todo el cantón (incluye Manuel Antonio). No se buscó un PDF propio en el sitio municipal."
+    },
+    "SAN ISIDRO": {
+      "reglamento": { "url": "https://munisanisidro.go.cr/wp-content/uploads/2026/07/Reglamentos-final-plan-regulador.pdf", "titulo": "Reglamento de Zonificación del Plan Regulador del Cantón de San Isidro de Heredia" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "Se refiere a San Isidro de Heredia, no a San Isidro de El General (cabecera de Pérez Zeledón, otro cantón de esta lista). Publicado directo por la municipalidad; una versión anterior databa de Gaceta 242 del 15/12/2005."
     },
     "SAN JOSE": {
       "reglamento": { "url": "https://www.msj.go.cr/docu/Reglamentos%20de%20Desarrollo%20Urbano/RDU%202023_Gaceta%20237%20Alcance%20257_21%20de%20diciembre%20del%202023.pdf", "titulo": "Reglamento de Desarrollo Urbano 2023 (Gaceta 237, Alcance 257)" },
@@ -108,6 +180,12 @@
       "cartografia": { "url": "https://datosabiertos.santaana.go.cr/", "titulo": "Portal de Datos Abiertos (falta verificar si incluye shapefile)" },
       "confianza": "oficial_confirmado",
       "nota": "Única municipalidad encontrada con portal de datos abiertos propio. Prensa (oct-2026) confirma que puso en vigencia un nuevo plan regulador — candidato fuerte."
+    },
+    "SARCHI": {
+      "reglamento": { "url": "https://www.munisarchi.go.cr/files/documents/56_1053_vv_plan_regulador_zonificacion.actualizado.pdf", "titulo": "Plan Regulador Urbano, Reglamento de Zonificación (Municipalidad de Valverde Vega)" },
+      "cartografia": null,
+      "confianza": "oficial_confirmado",
+      "nota": "El nombre oficial del cantón es Valverde Vega (cabecera Sarchí); publicado directo por la municipalidad."
     },
     "SIQUIRRES": {
       "reglamento": { "url": "https://siquirres.go.cr/wp-content/uploads/2024/12/DOCUMENTO-PLAN-REGULADOR-DE-SIQUIRRES.pdf", "titulo": "Documento Plan Regulador de Siquirres" },
