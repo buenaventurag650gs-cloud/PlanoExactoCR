@@ -46,6 +46,15 @@
 .mapa-nacional { position: relative; height: min(68vh, 620px); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
 #mapa { position: absolute; inset: 0; }
 
+/* Buscador para ir directo a una municipalidad, sin tener que encontrarla en el mapa o la tabla */
+.ir-canton { margin: 0 0 14px; }
+.ir-canton label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.ir-canton-fila { display: flex; gap: 8px; flex-wrap: wrap; }
+.ir-canton-fila input { flex: 1 1 280px; min-width: 0; font: inherit; font-size: 14px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); }
+.ir-canton-fila input:focus { border-color: var(--accent); outline: none; }
+.ir-canton-fila button { font: inherit; font-size: 14px; padding: 9px 16px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; white-space: nowrap; }
+.ir-canton-fila button:hover { opacity: .9; }
+
 .leyenda { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 14px; }
 .leyenda h3 { font-size: 14px; margin-bottom: 8px; }
 .leyenda ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
@@ -53,25 +62,33 @@
 .leyenda .sw { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .18); flex: 0 0 auto; }
 .leyenda .rayado { background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgba(7, 59, 50, .55) 3px 5px); }
 
-/* Ficha del cantón sobre el mapa */
+/* Ficha del cantón: sección de ancho completo debajo del mapa (ya no una tarjeta flotando
+   encima, que apenas tenía 330px de ancho para mostrar historial de Gaceta, licitación,
+   reglamento y cartografía a la vez — con eso "a profundidad" quedaba apretado y con scroll
+   adentro de scroll). */
 .ficha-canton {
-  position: absolute; right: 12px; top: 12px; width: min(330px, calc(100% - 24px));
+  position: relative; width: 100%; margin-top: 16px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-  padding: 14px 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .10); z-index: 500;
-  max-height: calc(100% - 24px); overflow: auto;
+  padding: 20px 24px; scroll-margin-top: 16px;
 }
 .ficha-canton[hidden] { display: none; }
-.ficha-canton h3 { margin-bottom: 2px; }
-.ficha-canton .prov { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
-.ficha-canton dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13.5px; }
+.ficha-canton h3 { margin-bottom: 2px; font-size: 22px; }
+.ficha-canton .prov { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+.ficha-canton dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 14.5px; max-width: 520px; }
 .ficha-canton dt { color: var(--muted); }
 .ficha-canton dd { margin: 0; }
-.ficha-canton .gaceta { font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.45; word-break: break-word; }
-.ficha-canton .gacetas-lista { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-.ficha-canton .gacetas-lista li { margin-bottom: 2px; }
-.ficha-canton .cerrar { position: absolute; right: 8px; top: 8px; background: none; border: 0; font-size: 17px; cursor: pointer; color: var(--muted); line-height: 1; padding: 4px; }
-.ficha-canton .enlaces-doc { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
-.ficha-canton .enlaces-doc p { margin: 4px 0; font-size: 13.5px; }
+.ficha-canton .gaceta { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.5; word-break: break-word; }
+.ficha-canton .gacetas-lista { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.ficha-canton .gacetas-lista li { margin-bottom: 3px; }
+.ficha-canton .cerrar { position: absolute; right: 12px; top: 12px; background: none; border: 0; font-size: 19px; cursor: pointer; color: var(--muted); line-height: 1; padding: 6px; }
+.ficha-canton .enlaces-doc { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ficha-canton .enlaces-doc p { margin: 4px 0; font-size: 14px; }
+.ficha-canton .actualizacion-doc { border-top: 0; margin-top: 12px; padding: 10px 12px; border-radius: 9px; background: var(--accent-soft); }
+.ficha-canton .actualizacion-doc .gacetas-lista { color: var(--ink); }
+.ficha-canton .compartir { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ficha-canton .compartir button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer; }
+.ficha-canton .compartir button:hover { border-color: var(--accent); color: var(--ink); }
+.ficha-canton .compartir .aviso-copiado { font-size: 13px; color: var(--accent); }
 
 /* ---------- Tabla por provincia ---------- */
 /* Ranking nacional de Índice de Intensidad Urbana, en la portada */
@@ -194,6 +211,16 @@
 .pill.sin { background: #B9B3A6; color: #2b2b2b; }
 /* Equivalencia sin revisar por una persona: borde punteado, para que se note a simple vista */
 .pill.sin-revisar { outline: 2px dotted currentColor; outline-offset: 2px; }
+/* Zona movida a mano en esta sesión: se marca distinto de "sin revisar" porque no es lo mismo
+   que nadie la haya validado todavía que que alguien la esté moviendo ahora para probar. */
+.pill.movida { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Calibración fina de la equivalencia (visor) ---------- */
+.sel-transecto { display: block; margin-top: 4px; font: inherit; font-size: 11.5px; padding: 2px 4px; max-width: 170px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--muted); cursor: pointer; }
+.sel-transecto:hover, .sel-transecto:focus { border-color: var(--accent); color: var(--ink); }
+.calib-aviso { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; padding: 8px 10px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: var(--accent-text); font-size: 12.5px; line-height: 1.45; }
+.bt-mini { font: inherit; font-size: 12px; padding: 4px 9px; border-radius: 7px; border: 1px solid var(--accent); background: var(--bg); color: var(--accent-text); cursor: pointer; white-space: nowrap; }
+.bt-mini:hover { background: var(--accent-soft); }
 
 /* Valor que el plan no fija */
 .nd { color: var(--muted); font-style: italic; }

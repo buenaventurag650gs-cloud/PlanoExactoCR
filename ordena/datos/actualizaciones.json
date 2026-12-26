@@ -1,0 +1,5 @@
+{
+  "_nota": "Por cantón, lo que se sabe de un plan regulador EN PROCESO de actualización o modificación que el listado del INVU (data/planes_reguladores.geojson) todavía no refleja con claridad, o refleja solo como una categoría genérica de trámite ('En proceso', 'En revisión', etc. — ver tramiteAbierto() en app.js). No reemplaza ese listado ni la cronología de datos/gacetas.json: los complementa con lo que se sabe por otra vía (trabajo profesional, publicaciones de la consultora a cargo, anuncios municipales, SICOP). Cada cantón puede tener varias entradas en 'actualizaciones', de más antigua a más reciente, porque un proceso pasa por etapas (diagnóstico, propuesta, consulta pública, revisión en el INVU, aprobación) y cada una se agrega, nunca se borra la anterior — mismo principio que las vigencias de datos/zonas.json: el historial importa. Archivo propio de ORDENA (no del Worker principal), público (no pasa por exigirCuenta): es justo la clase de dato que la portada necesita mientras no hay zonificación propia. Se actualiza a mano.",
+  "actualizado": null,
+  "cantones": {}
+}

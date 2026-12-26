@@ -169,6 +169,13 @@
     filtros.appendChild(buscar); filtros.appendChild(etqFiltro); filtros.appendChild(limpiar); filtros.appendChild(exportar);
     col.appendChild(filtros);
 
+    // Aviso de calibración: aparece solo cuando alguna zona fue movida a mano en esta sesión,
+    // para que nadie lea los indicadores de arriba como si fueran el dato publicado.
+    var calibAviso = document.createElement("div");
+    calibAviso.className = "calib-aviso";
+    calibAviso.style.display = "none";
+    col.appendChild(calibAviso);
+
     var tablaWrap = document.createElement("div");
     tablaWrap.className = "zonas-tabla-wrap";
     col.appendChild(tablaWrap);
@@ -182,6 +189,7 @@
     var p = {
       lado: lado, sel: sel, vig: vig, tbar: tbar, tnom: tnom, tpie: tpie,
       lf: lf, cargando: cargando, tablaWrap: tablaWrap, pie: pie, indic: indic,
+      calibAviso: calibAviso,
       buscar: buscar, etqFiltro: etqFiltro, limpiar: limpiar, exportar: exportar,
       mapa: null, capa: null, filas: [],
       texto: "", escalon: null,          // filtros activos: texto libre y escalón del transecto
@@ -375,6 +383,9 @@
 
   function pintarTabla(p, filas, areaPorZona, areaTotal) {
     p._filas = filas; p._areaPorZona = areaPorZona; p._areaTotal = areaTotal;
+    // La tabla también se pinta sin geometría (cantón cuya capa no cargó), un camino que no
+    // pasa por dibujar(): sin esto, __base quedaría indefinido y toda fila se vería "movida".
+    filas.forEach(function (z) { if (!("__base" in z)) z.__base = z.transecto; });
     p.tablaWrap.innerHTML = "";
     var t = document.createElement("table");
     t.className = "zonas-tabla";
@@ -418,13 +429,36 @@
 
       var c3 = document.createElement("td");
       var esc = escalonDe(z.transecto);
+      var movida = z.transecto !== z.__base;
       var pill = document.createElement("span");
-      pill.className = "pill" + (z.transecto == null ? " sin" : "") + (z.revisado ? "" : " sin-revisar");
+      pill.className = "pill" + (z.transecto == null ? " sin" : "") +
+        (z.revisado && !movida ? "" : " sin-revisar") + (movida ? " movida" : "");
       pill.style.background = esc.color;
       if (z.transecto == null) pill.style.color = "#2b2b2b";
       texto(pill, z.transecto == null ? "sin equivalencia" : z.transecto);
-      pill.title = esc.nombre + (z.revisado ? "" : " · equivalencia todavía sin revisar por una persona");
+      pill.title = esc.nombre + (movida
+        ? " · movida a mano en esta sesión; el dato publicado dice " + (z.__base || "sin equivalencia")
+        : (z.revisado ? "" : " · equivalencia todavía sin revisar por una persona"));
       c3.appendChild(pill);
+
+      // El selector es la calibración fina: cambiar acá recalcula índice, reparto y compacidad.
+      var sel3 = document.createElement("select");
+      sel3.className = "sel-transecto";
+      sel3.title = "Mover esta zona a otro escalón del transecto y ver el efecto en los indicadores";
+      var optNull = document.createElement("option");
+      optNull.value = ""; texto(optNull, "sin equivalencia");
+      sel3.appendChild(optNull);
+      (D.transecto.zonas || []).forEach(function (e) {
+        var o = document.createElement("option");
+        o.value = e.id; texto(o, e.id + " · " + e.nombre);
+        sel3.appendChild(o);
+      });
+      sel3.value = z.transecto == null ? "" : z.transecto;
+      sel3.addEventListener("change", function () {
+        z.transecto = sel3.value === "" ? null : sel3.value;
+        recalibrar(p);
+      });
+      c3.appendChild(sel3);
       (z.clasificaciones || []).forEach(function (cl) {
         var c = (D.transecto.clasificaciones || []).filter(function (x) { return x.id === cl; })[0];
         var b = document.createElement("span");
@@ -790,10 +824,124 @@
     });
   }
 
+  // ---------- Calibración fina: cambiar la equivalencia de una zona y ver el efecto ----------
+  // La equivalencia zona -> escalón del transecto es interpretación técnica, no certificación
+  // (ver ordena/README.md). Dos urbanistas pueden leer distinto el mismo reglamento, y lo que
+  // está en juego no es menor: el I.I.U., el reparto urbano/rural y la compacidad salen todos
+  // de esa lectura. Por eso el visor deja moverla acá y ver el número cambiar al instante.
+  //
+  // Lo que se cambia acá NO se guarda ni se publica: vive en la memoria de esta pestaña y se
+  // pierde al recargar. datos/zonas.json sigue siendo la línea base. El botón "Exportar" baja
+  // la calibración hecha, para discutirla o para pasarla a zonas.json con una revisión de por
+  // medio. Esa separación es deliberada: la regla de que las vigencias no se sobrescriben no
+  // sobreviviría a un visor que escribe en la tabla canónica.
+  function hayCalibracion(p) {
+    return (p._filas || []).some(function (z) { return z.transecto !== z.__base; });
+  }
+
+  function recalibrar(p) {
+    // Sin geometría no hay áreas, así que no hay indicadores que recalcular: se repinta la
+    // tabla para que la fila refleje el cambio y nada más.
+    if (!p._geo) {
+      pintarTabla(p, p._filas, p._areaPorZona || {}, p._areaTotal || 0);
+      pintarAvisoCalibracion(p);
+      return;
+    }
+    var calc = calcularAreas(p._geo, p._filas, p._campoCod, p._campoNom);
+    var areaUrbana = (calc.areaPorEscalon["T4"] || 0) + (calc.areaPorEscalon["T5"] || 0) +
+                     (calc.areaPorEscalon["T6"] || 0);
+    var compacidad = calcularCompacidad(calc.puntosUrbanos, areaUrbana);
+    var ind = calcularIndicadores(calc.areaPorEscalon, calc.areaTotal, compacidad);
+
+    // El cantón activo deja de representar su propia línea base mientras esté recalibrado:
+    // sacarlo del caché evita que una comparación contra otros cantones mezcle una lectura
+    // modificada a mano con las lecturas de datos/zonas.json de los demás.
+    if (hayCalibracion(p)) delete CACHE_INDIC[p._plan.id];
+    else CACHE_INDIC[p._plan.id] = { canton: p._plan.canton, ind: ind };
+
+    pintarIndicadores(p, p._plan, ind);
+    pintarBarraCanton(p, calc.areaPorEscalon, calc.areaTotal);
+    pintarTabla(p, p._filas, calc.areaPorZona, calc.areaTotal);
+    aplicarFiltro(p);
+    if (p.capa) {
+      p.capa.setStyle(function (f) {
+        var esc = escalonDe(f.__zona ? f.__zona.transecto : null);
+        return { color: "#ffffff", weight: 0.5, fillColor: esc.color, fillOpacity: 0.7 };
+      });
+    }
+    pintarAvisoCalibracion(p);
+  }
+
+  function pintarAvisoCalibracion(p) {
+    if (!p.calibAviso) return;
+    p.calibAviso.innerHTML = "";
+    var cambiadas = (p._filas || []).filter(function (z) { return z.transecto !== z.__base; });
+    if (!cambiadas.length) { p.calibAviso.style.display = "none"; return; }
+    p.calibAviso.style.display = "";
+    var txt = document.createElement("span");
+    texto(txt, "Calibración modificada: " + cambiadas.length +
+      (cambiadas.length === 1 ? " zona cambiada" : " zonas cambiadas") +
+      " respecto del dato publicado (" + cambiadas.map(function (z) {
+        return z.codigo + " " + (z.__base || "sin eq.") + "→" + (z.transecto || "sin eq.");
+      }).join(", ") + "). Los indicadores de arriba son de esta lectura, no la publicada.");
+    p.calibAviso.appendChild(txt);
+
+    var volver = document.createElement("button");
+    volver.className = "bt-mini";
+    texto(volver, "Volver a la base");
+    volver.addEventListener("click", function () {
+      p._filas.forEach(function (z) { z.transecto = z.__base; });
+      recalibrar(p);
+    });
+    p.calibAviso.appendChild(volver);
+
+    var exportar = document.createElement("button");
+    exportar.className = "bt-mini";
+    texto(exportar, "Exportar calibración");
+    exportar.addEventListener("click", function () { exportarCalibracion(p); });
+    p.calibAviso.appendChild(exportar);
+  }
+
+  // Baja la calibración como JSON con la forma de las filas de datos/zonas.json, para que
+  // pasarla al archivo sea copiar y pegar — pero con revisado:false, porque moverla en el
+  // visor es proponer una lectura, no haberla validado.
+  function exportarCalibracion(p) {
+    var cambiadas = (p._filas || []).filter(function (z) { return z.transecto !== z.__base; });
+    if (!cambiadas.length) return;
+    var salida = {
+      _nota: "Calibración propuesta desde el visor de ORDENA. NO es el dato publicado: para " +
+             "entrar a datos/zonas.json necesita revisión de una persona que sepa urbanismo.",
+      plan: p._plan.id,
+      canton: p._plan.canton,
+      generado: new Date().toISOString().slice(0, 10),
+      cambios: cambiadas.map(function (z) {
+        return {
+          codigo: z.codigo, nombre: z.nombre,
+          transectoPublicado: z.__base, transectoPropuesto: z.transecto, revisado: false
+        };
+      })
+    };
+    var blob = new Blob([JSON.stringify(salida, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "calibracion-" + p._plan.id + ".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
   function dibujar(p, plan, filas, respuesta) {
     var geo = respuesta.geojson || { features: [] };
     var campoCod = respuesta.campos.codigo;
     var campoNom = respuesta.campos.nombre;
+
+    // Contexto que guarda recalibrar(): como calcularAreas() lee la equivalencia desde las
+    // mismas filas que la tabla muestra, cambiar z.transecto y volver a llamarla recalcula
+    // todo (áreas por escalón, compacidad, índice) sin volver a pedir nada al servidor.
+    p._geo = geo; p._campoCod = campoCod; p._campoNom = campoNom; p._plan = plan;
+    filas.forEach(function (z) {
+      if (!("__base" in z)) z.__base = z.transecto;   // equivalencia de datos/zonas.json
+    });
 
     var calc = calcularAreas(geo, filas, campoCod, campoNom);
     var areaPorEscalon = calc.areaPorEscalon, areaPorZona = calc.areaPorZona,
@@ -835,6 +983,7 @@
     pintarIndicadores(p, plan, ind);
     pintarBarraCanton(p, areaPorEscalon, areaTotal);
     pintarTabla(p, filas, areaPorZona, areaTotal);
+    pintarAvisoCalibracion(p);   // al cambiar de cantón, esconde el aviso del anterior
 
     p.pie.innerHTML = "";
     var resumen = document.createElement("div");

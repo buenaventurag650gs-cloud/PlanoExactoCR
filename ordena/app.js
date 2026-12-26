@@ -32,6 +32,14 @@
     return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
   }
 
+  // Versión de clave() para el enlace de la URL: minúsculas, sin tildes, con guiones en vez
+  // de espacios — para que cada cantón tenga una dirección propia que se pueda compartir o
+  // guardar (#canton=san-jose), sin depender de encontrarlo primero en el mapa o la tabla.
+  function slugCanton(s) {
+    return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
   // ¿Hay un trámite abierto en el INVU? Se lee del texto del estado, sin resumirlo.
   // Ojo con "Sin Proceso en el INVU": esa frase contiene la palabra "proceso" pero significa
   // justo lo contrario, así que se descarta primero.
@@ -91,6 +99,7 @@
     var viejos = filas.filter(function (f) { return f.estado === "viejo"; }).length;
     var tramite = filas.filter(function (f) { return f.tramite; }).length;
     var licitacion = filas.filter(function (f) { return f.licitacion; }).length;
+    var actualizando = filas.filter(function (f) { return f.actualizacion; }).length;
 
     // Mediana de antigüedad entre los que sí tienen plan y año.
     var anios = conPlan.map(function (f) { return f.p.anno; }).filter(Boolean).sort(function (a, b) { return a - b; });
@@ -102,7 +111,8 @@
       { n: viejos, t: "con plan de más de 25 años" },
       { n: mediana ? String(mediana) : "—", t: "año del plan típico (mediana)" },
       { n: tramite, t: "con trámite abierto en el INVU" },
-      { n: licitacion, t: "con licitación real en SICOP para su plan regulador" }
+      { n: licitacion, t: "con licitación real en SICOP para su plan regulador" },
+      { n: actualizando, t: "con una actualización de su plan documentada aquí" }
     ];
     cont.innerHTML = "";
     cajas.forEach(function (c) {
@@ -157,7 +167,13 @@
   var licitacionesActualizado = ""; // se llena al cargar datos/licitaciones.json, abajo
   var fichaEl = document.getElementById("ficha");
   var fichaCuerpo = document.getElementById("fichaCuerpo");
-  document.getElementById("fichaCerrar").addEventListener("click", function () { fichaEl.hidden = true; });
+  var cambiandoHashInterno = false; // evita que abrirFicha() y el listener de hashchange se disparen entre sí
+  document.getElementById("fichaCerrar").addEventListener("click", function () {
+    fichaEl.hidden = true;
+    cambiandoHashInterno = true;
+    history.pushState(null, "", location.pathname + location.search);
+    cambiandoHashInterno = false;
+  });
 
   function fila(dl, etiqueta, valor) {
     var dt = document.createElement("dt"); texto(dt, etiqueta);
@@ -187,6 +203,49 @@
     est.innerHTML = "<b>Estado según el INVU:</b> ";
     est.appendChild(document.createTextNode(p.cat || "no reportado"));
     fichaCuerpo.appendChild(est);
+
+    // Actualización en curso que se sabe por otra vía (trabajo profesional, anuncios
+    // municipales, la consultora a cargo), más allá de lo que dice el listado del INVU
+    // arriba — ver datos/actualizaciones.json. Va primero porque es lo más nuevo que se sabe
+    // de este plan, antes de entrar a lo ya publicado (Gacetas) o lo que se investigó por
+    // fuera (licitación, enlaces).
+    if (f.actualizacion && f.actualizacion.actualizaciones && f.actualizacion.actualizaciones.length) {
+      var cajaAct = document.createElement("div");
+      cajaAct.className = "enlaces-doc actualizacion-doc";
+      var tituloAct = document.createElement("p");
+      tituloAct.innerHTML = "<b>Actualización del plan regulador" +
+        (f.actualizacion.actualizaciones.length > 1 ? " (de más antigua a más reciente)" : "") + ":</b>";
+      cajaAct.appendChild(tituloAct);
+      var ulAct = document.createElement("ul");
+      ulAct.className = "gacetas-lista";
+      f.actualizacion.actualizaciones.forEach(function (a) {
+        var liAct = document.createElement("li");
+        var partes = [];
+        partes.push(a.etapa || "Etapa no reportada");
+        if (a.fecha) partes.push(a.fecha);
+        if (a.fuente) partes.push("fuente: " + a.fuente);
+        texto(liAct, partes.join(" — "));
+        if (a.nota) {
+          var notaSpan = document.createElement("span");
+          texto(notaSpan, " " + a.nota);
+          liAct.appendChild(notaSpan);
+        }
+        if (a.enlace) {
+          var aAct = document.createElement("a");
+          aAct.href = a.enlace; aAct.target = "_blank"; aAct.rel = "noopener";
+          texto(aAct, " ver fuente →");
+          liAct.appendChild(document.createTextNode(" "));
+          liAct.appendChild(aAct);
+        }
+        ulAct.appendChild(liAct);
+      });
+      cajaAct.appendChild(ulAct);
+      var avisoAct = document.createElement("p");
+      avisoAct.className = "mut";
+      texto(avisoAct, "Esto es información aparte del trámite que reporta el INVU arriba: puede ir más adelantada (o más atrasada) que esa categoría.");
+      cajaAct.appendChild(avisoAct);
+      fichaCuerpo.appendChild(cajaAct);
+    }
 
     if (p.pub) {
       var gac = GACETAS[p.canton] || null;
@@ -283,7 +342,36 @@
       fichaCuerpo.appendChild(caja);
     }
 
+    // Enlace directo a esta ficha: así cada municipalidad tiene su propia dirección para
+    // compartir o guardar, aunque todavía no tenga visor normativo.
+    var slug = slugCanton(p.canton);
+    var compartir = document.createElement("div");
+    compartir.className = "compartir";
+    var btCopiar = document.createElement("button");
+    btCopiar.type = "button";
+    texto(btCopiar, "Copiar enlace a esta ficha");
+    btCopiar.addEventListener("click", function () {
+      var url = location.origin + location.pathname + "#canton=" + slug;
+      var hecho = function () {
+        texto(btCopiar, "Enlace copiado ✓");
+        setTimeout(function () { texto(btCopiar, "Copiar enlace a esta ficha"); }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(hecho, hecho);
+      } else {
+        hecho();
+      }
+    });
+    compartir.appendChild(btCopiar);
+    fichaCuerpo.appendChild(compartir);
+
     fichaEl.hidden = false;
+    if (!cambiandoHashInterno) {
+      cambiandoHashInterno = true;
+      history.pushState(null, "", "#canton=" + slug);
+      cambiandoHashInterno = false;
+    }
+    fichaEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // ---------- Tabla por provincia ----------
@@ -345,12 +433,20 @@
           texto(marcaLic, "licitación SICOP");
           c1.appendChild(marcaLic);
         }
+        if (f.actualizacion) {
+          var marcaAct = document.createElement("span");
+          marcaAct.className = "bandera-licencia";
+          marcaAct.title = "Hay una actualización de su plan regulador documentada, más allá de lo que reporta el INVU";
+          texto(marcaAct, "actualización docum.");
+          c1.appendChild(marcaAct);
+        }
         r.appendChild(c1);
 
         var c2 = document.createElement("td");
         texto(c2, p.si ? "Vigente" : (f.estado === "elab" ? "En elaboración" : "No"));
         if (f.tramite) texto(c2, c2.textContent + " · trámite abierto");
         if (f.licitacion) texto(c2, c2.textContent + " · licitación en SICOP");
+        if (f.actualizacion) texto(c2, c2.textContent + " · actualización documentada");
         r.appendChild(c2);
 
         var c3 = document.createElement("td"); c3.className = "num"; texto(c3, p.anno || "—"); r.appendChild(c3);
@@ -491,6 +587,52 @@
     catch (e) { mapa.setView([9.9, -84.1], 8); }
   }
 
+  // ---------- Ir directo a una municipalidad (buscador + enlace #canton=…) ----------
+  // Se arma recién cuando filas/porSlug ya existen (después de cargar los datos), pero el
+  // hash de la URL puede venir desde antes (alguien pegó un enlace): por eso se revisa acá,
+  // una vez que ya hay con qué resolverlo, y no en el arranque de la página.
+  function activarNavegacionCantones(filas, porSlug) {
+    var form = document.getElementById("irCantonForm");
+    var input = document.getElementById("irCanton");
+    var datalist = document.getElementById("listaCantones");
+
+    datalist.innerHTML = "";
+    filas.slice().sort(function (a, b) { return a.p.canton.localeCompare(b.p.canton, "es"); })
+      .forEach(function (f) {
+        var op = document.createElement("option");
+        op.value = f.p.canton;
+        datalist.appendChild(op);
+      });
+
+    function irA(nombreOSlug) {
+      var s = slugCanton(nombreOSlug);
+      var f = porSlug[s];
+      if (!f) {
+        // Puede que haya escrito el nombre sin elegirlo del datalist: busca por coincidencia
+        // de clave exacta antes de rendirse.
+        f = filas.filter(function (x) { return clave(x.p.canton) === clave(nombreOSlug); })[0] || null;
+      }
+      if (f) abrirFicha(f);
+      return !!f;
+    }
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var ok = irA(input.value);
+      if (ok) input.value = "";
+    });
+
+    window.addEventListener("hashchange", function () {
+      if (cambiandoHashInterno) return;
+      var m = /^#canton=(.+)$/.exec(location.hash);
+      if (m) irA(decodeURIComponent(m[1]));
+    });
+
+    // Si la página se abrió con un enlace directo a un cantón (#canton=…), abrilo ya.
+    var m0 = /^#canton=(.+)$/.exec(location.hash);
+    if (m0) irA(decodeURIComponent(m0[1]));
+  }
+
   // ---------- Arranque ----------
   pintarLeyenda();
 
@@ -522,11 +664,20 @@
       .catch(function () { return { cantones: {} }; });
   }
 
+  // Actualizaciones en curso que se saben por fuera del listado del INVU (datos/actualizaciones.json):
+  // archivo propio de ORDENA, revisado a mano. Si falla o está vacío, la ficha sigue igual, solo
+  // sin esa sección.
+  function pedirActualizaciones() {
+    return fetch("datos/actualizaciones.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { cantones: {} }; })
+      .catch(function () { return { cantones: {} }; });
+  }
+
   cargarRankingIIU();
 
   var GACETAS = {}; // se llena al cargar datos/gacetas.json, usado en abrirFicha más abajo
 
-  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces(), pedirLicitaciones(), pedirGacetas()])
+  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces(), pedirLicitaciones(), pedirGacetas(), pedirActualizaciones()])
     .then(function (res) {
       var geo = res[0];
       var cantones = res[1].cantones || [];
@@ -535,6 +686,7 @@
       var LICITACIONES = res[4].cantones || {};
       licitacionesActualizado = res[4].actualizado || "";
       GACETAS = res[5].cantones || {};
+      var ACTUALIZACIONES = res[6].cantones || {};
 
       var provDe = {};
       cantones.forEach(function (c) {
@@ -561,16 +713,22 @@
           tramite: tramiteAbierto(p.cat),
           tieneZonificacion: !!CON_ZONIFICACION[k],
           enlaces: ENLACES[k] || null,
-          licitacion: lic && lic.tieneLicitacion ? lic.licitaciones : null
+          licitacion: lic && lic.tieneLicitacion ? lic.licitaciones : null,
+          actualizacion: ACTUALIZACIONES[k] || null
         };
       });
 
       var porClave = {};
-      filas.forEach(function (f) { porClave[clave(f.p.canton)] = f; });
+      var porSlug = {};
+      filas.forEach(function (f) {
+        porClave[clave(f.p.canton)] = f;
+        porSlug[slugCanton(f.p.canton)] = f;
+      });
 
       pintarCifras(filas);
       pintarMapa(geo, filas, porClave);
       pintarProvincias(filas);
+      activarNavegacionCantones(filas, porSlug);
     })
     .catch(function (e) {
       var cont = document.getElementById("cifras");
