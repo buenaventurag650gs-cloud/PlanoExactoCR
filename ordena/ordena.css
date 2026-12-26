@@ -12,6 +12,15 @@
 .top nav a { text-decoration: none; }
 .top nav a:hover { text-decoration: underline; }
 
+/* ---------- Visor normativo: más ancho que el resto de la familia ----------
+   .wrap (familia.css) limita a 1120px en todas las apps; acá se amplía solo para el visor,
+   porque un mapa a un lado y la tabla de zonas al otro necesitan más aire que un artículo de
+   texto. La portada (index.html) y metodologia.html se quedan en los 1120px normales: solo
+   visor.html agrega la clase .visor-ancho a su <main>. */
+@media (min-width: 1100px) {
+  .visor-ancho { max-width: 1560px; }
+}
+
 /* ---------- Aviso de que esto es análisis, no certificación ----------
    Va en todas las pantallas que muestran equivalencias. No es decorativo: es la diferencia
    entre una capa de análisis y un acto legal. */
@@ -151,6 +160,7 @@
 
 .panel-canton .mapa-mini { height: 580px; position: relative; background: var(--bg); border-radius: 10px; overflow: hidden; }
 @media (max-width: 980px) { .panel-canton .mapa-mini { height: 380px; } }
+@media (min-width: 1100px) { .panel-canton .mapa-mini { height: 650px; } }
 .panel-canton .mapa-mini .lf { position: absolute; inset: 0; }
 .panel-canton .cargando { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; color: var(--muted); background: var(--panel); z-index: 400; text-align: center; padding: 20px; }
 .panel-canton .cargando[hidden] { display: none; }
@@ -177,6 +187,7 @@
 .zonas-tabla tbody tr { cursor: pointer; }
 .zonas-tabla-wrap { max-height: 580px; overflow: auto; }
 @media (max-width: 980px) { .zonas-tabla-wrap { max-height: 380px; } }
+@media (min-width: 1100px) { .zonas-tabla-wrap { max-height: 650px; } }
 
 /* Etiqueta del escalón del transecto */
 .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font: 600 11.5px/1.5 var(--f-mono); color: #fff; white-space: nowrap; }
