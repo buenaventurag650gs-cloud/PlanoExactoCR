@@ -1,5 +1,42 @@
 {
   "_nota": "Por cantón, lo que se sabe de un plan regulador EN PROCESO de actualización o modificación que el listado del INVU (data/planes_reguladores.geojson) todavía no refleja con claridad, o refleja solo como una categoría genérica de trámite ('En proceso', 'En revisión', etc. — ver tramiteAbierto() en app.js). No reemplaza ese listado ni la cronología de datos/gacetas.json: los complementa con lo que se sabe por otra vía (trabajo profesional, publicaciones de la consultora a cargo, anuncios municipales, SICOP). Cada cantón puede tener varias entradas en 'actualizaciones', de más antigua a más reciente, porque un proceso pasa por etapas (diagnóstico, propuesta, consulta pública, revisión en el INVU, aprobación) y cada una se agrega, nunca se borra la anterior — mismo principio que las vigencias de datos/zonas.json: el historial importa. Archivo propio de ORDENA (no del Worker principal), público (no pasa por exigirCuenta): es justo la clase de dato que la portada necesita mientras no hay zonificación propia. Se actualiza a mano.",
-  "actualizado": null,
-  "cantones": {}
+  "actualizado": "2026-12-26",
+  "cantones": {
+    "GOICOECHEA": {
+      "actualizaciones": [
+        {
+          "etapa": "Diagnóstico",
+          "fecha": "2020-12",
+          "fuente": "ProDUS-UCR, para la Municipalidad de Goicoechea",
+          "enlace": "https://transparencia.munigoicoechea.go.cr/wp-content/uploads/2025/03/00-ResumenEjecutivo.pdf",
+          "nota": "Diagnóstico cantonal como base para la actualización del plan de 2000."
+        },
+        {
+          "etapa": "Propuesta de reglamento (zonificación, fraccionamientos, construcciones, vialidad, renovación urbana, mapa oficial)",
+          "fecha": "2024",
+          "fuente": "ProDUS-UCR, publicada en el portal de transparencia municipal",
+          "enlace": "https://transparencia.munigoicoechea.go.cr/wp-content/uploads/2025/03/02-Zonificacion-2024.pdf",
+          "nota": "Todavía no vigente: el propio texto habla de \"la entrada en vigor del presente reglamento\" como algo futuro. Incluye un estudio de viabilidad ambiental (abril 2024) para la propuesta."
+        },
+        {
+          "etapa": "Consulta pública (observaciones de vecinos)",
+          "fecha": "2026-01",
+          "fuente": "Municipalidad de Goicoechea, portal de transparencia",
+          "enlace": "https://transparencia.munigoicoechea.go.cr/wp-content/uploads/2026/01/PDF.-PLAN-REGULADOR-CONSULTAS.pdf",
+          "nota": "Recopilación de preguntas y observaciones de vecinos sobre la propuesta: el proceso seguía abierto en enero de 2026."
+        }
+      ]
+    },
+    "NICOYA": {
+      "actualizaciones": [
+        {
+          "etapa": "Propuesta de actualización rechazada por el Concejo Municipal",
+          "fecha": "2012-06",
+          "fuente": "Informe de la Comisión de la Sociedad Civil para el análisis, mejoramiento y seguimiento del plan regulador (recogido por Voz de Guanacaste)",
+          "enlace": "https://www.vozdeguanacaste.com/i/images/06_12/PropuestainformefinalComisionplanreguladordeNicoya.pdf",
+          "nota": "La comisión recomendó rechazar por completo la propuesta presentada, por quejas de las comunidades de Nosara y Sámara. El plan vigente sigue siendo el de 1983. No se encontró evidencia de un intento posterior."
+        }
+      ]
+    }
+  }
 }
