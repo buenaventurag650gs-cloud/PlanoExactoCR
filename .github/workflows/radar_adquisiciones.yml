@@ -40,6 +40,9 @@ jobs:
           if [ -n "${{ inputs.hasta }}" ]; then args="$args --hasta ${{ inputs.hasta }}"; fi
           python3 scripts/radar_adquisiciones.py $args
 
+      - name: Rearmar la ficha por municipalidad
+        run: python3 scripts/radar_ficha.py
+
       - name: Guardar cambios (Cloudflare publica solo)
         run: |
           git config user.name "PlanoExactoCR (actualización)"

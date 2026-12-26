@@ -1,0 +1,51 @@
+name: RADAR — La Gaceta (publicaciones municipales)
+
+on:
+  schedule:
+    # La Gaceta sale todos los días hábiles. Correr temprano en la tarde, hora de
+    # Costa Rica, para dar tiempo a que la edición del día ya esté publicada.
+    - cron: '0 20 * * *'    # 2:00 p. m. hora de Costa Rica
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'Desde (DD/MM/AAAA). Vacío = hoy.'
+        required: false
+      hasta:
+        description: 'Hasta (DD/MM/AAAA). Vacío = hoy.'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: radar_gaceta
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Sin dependencias: el script usa solo la biblioteca estándar.
+      - name: Bajar la edición del día de La Gaceta
+        run: |
+          args=""
+          if [ -n "${{ inputs.desde }}" ]; then args="$args --desde ${{ inputs.desde }}"; fi
+          if [ -n "${{ inputs.hasta }}" ]; then args="$args --hasta ${{ inputs.hasta }}"; fi
+          python3 scripts/radar_gaceta.py $args
+
+      - name: Rearmar la ficha por municipalidad
+        run: python3 scripts/radar_ficha.py
+
+      - name: Guardar cambios (Cloudflare publica solo)
+        run: |
+          git config user.name "PlanoExactoCR (actualización)"
+          git config user.email "actions@users.noreply.github.com"
+          git add radar/datos/gaceta/ radar/datos/ficha/
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "RADAR: La Gaceta $(date -u +%F)"
+          git push

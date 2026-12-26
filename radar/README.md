@@ -8,9 +8,15 @@ sobre todo ver *dónde se rompe la cadena*: presupuestó pero no publicó intenc
 compra; publicó intención pero nunca licitó; licitó pero ejecutó una fracción. Cada
 salto que no ocurre es el dato.
 
-**Estado:** está construido el momento 2 (programa de adquisiciones en SICOP) y el
-bajador de los momentos 0, 1 y 3 (SIPP de la Contraloría). Falta todavía cruzar las
-dos fuentes en una sola ficha por municipalidad y publicarlo en la interfaz.
+La cadena completa son cinco momentos, no tres: **0** lo que pidió vs lo que le
+aprobaron, **1** lo que planificó, **2** lo que pensó comprar, **3** lo que gastó y
+**4** lo que llegó a ser público (La Gaceta). El salto que no ocurre entre cualquiera
+de los cinco es el dato.
+
+**Estado:** construidos los cinco momentos — SICOP (momento 2), SIPP (momentos 0, 1 y
+3) y La Gaceta (momento 4) — y la ficha por municipalidad que los cruza (pestaña
+"Ficha por municipalidad" en la interfaz). Pendiente: Fase D, un buscador único sobre
+las tres fuentes.
 
 ## De dónde salen los datos
 
@@ -86,8 +92,11 @@ sin ellos.
 
 ## La app
 
-- `index.html` · `app.js` · `estilos.css` — buscador por palabra clave y por monto, más
-  la tabla de las 84 municipalidades con quién publicó y quién no.
+- `index.html` · `app.js` · `estilos.css` — buscador por palabra clave y por monto, la
+  tabla de las 84 municipalidades con quién publicó y quién no, y la pestaña de
+  búsqueda.
+- `ficha.js` — la ficha por municipalidad: los cinco momentos de un mismo cantón, uno
+  al lado del otro, con las posibles correspondencias marcadas.
 - `metodologia.html` — de dónde sale cada dato y qué no cubre.
 - `tema.js` — modo claro/oscuro, el mismo de las demás apps de la familia.
 - `worker.js` · `wrangler.toml` — Worker aparte en `radar.planoexactocr.com`, con el
@@ -143,7 +152,72 @@ hermano para el repositorio central de datos. El bajador de SICOP
 
 ```
 radar/datos/sipp/bajadas/<fecha>/<página>_<año>.csv   el CSV tal cual vino — NUNCA se sobrescribe
-radar/datos/sipp/sipp.json                             lo consolidado: planificación,
-                                                        liquidación y aprobaciones, ya
-                                                        clasificado por cantón
+radar/datos/sipp/sipp.json                             manifiesto: metadatos, cantones
+                                                        y el índice de dónde está cada
+                                                        archivo (planificación pesa
+                                                        demasiado para ir en uno solo —
+                                                        va partida por año)
+radar/datos/sipp/planificacion/<año>.json              momento 1 (y el gastado de cada
+                                                        línea, momento 3), un archivo
+                                                        por año
+radar/datos/sipp/liquidacion.json                      superávit/déficit, todo junto
+radar/datos/sipp/aprobaciones.json                     momento 0, todo junto
 ```
+
+## La Gaceta — momento 4
+
+La Gaceta publica el acto oficial: el reglamento, la convocatoria a audiencia pública,
+la tarifa aprobada, la concesión otorgada. Es el único momento que prueba que algo
+llegó a ser público de verdad — que no aparezca acá no prueba que no se hizo, prueba
+que no se publicó ahí.
+
+A diferencia del SIPP, no hace falta sesión ni navegador: la página del día
+(`https://www.imprentanacional.go.cr/gaceta/?date=DD/MM/AAAA`) es HTML público servido
+con un `GET` simple, ya estructurado (encabezados de nivel 1 = sección, de nivel 2 y 3
+= la municipalidad). `scripts/radar_gaceta.py` recorre esos encabezados y reutiliza el
+mismo reconocedor de municipalidades que usa `radar_adquisiciones.py`. Los Alcances
+(las ediciones con los reglamentos completos, de cientos de páginas) se listan por
+número y enlace al PDF, sin minar su texto: su HTML no tiene la misma estructura de
+encabezados.
+
+Dos cuidados que costó encontrar: Word (de donde sale este HTML) a veces envuelve una
+sola letra acentuada en su propio `<span>` pegado a la palabra, y convertirlo a texto
+plano con un espacio de más partía el nombre ("POÁS" → "PO Á S"); y cuando no hay
+edición un día (fin de semana, feriado), el sitio no devuelve una página vacía, repite
+el PDF de la última edición — se detecta comparando la fecha del nombre del PDF contra
+la fecha pedida.
+
+```sh
+python3 scripts/radar_gaceta.py                                   # el día de hoy
+python3 scripts/radar_gaceta.py --fecha 17/12/2026                # un día puntual
+python3 scripts/radar_gaceta.py --desde 01/01/2025 --hasta 31/12/2026   # backfill
+python3 scripts/radar_gaceta.py --solo-consolidar                 # rearma gaceta.json sin bajar
+```
+
+En automático lo corre `.github/workflows/radar_gaceta.yml`, todos los días.
+
+```
+radar/datos/gaceta/dias/<fecha>.json   lo que se encontró ese día — NUNCA se sobrescribe
+radar/datos/gaceta/gaceta.json         lo consolidado que lee la app
+```
+
+## La ficha por municipalidad — Fase C
+
+`scripts/radar_ficha.py` junta los cinco momentos ya consolidados (SIPP + SICOP +
+Gaceta) y los parte en un archivo liviano por cantón
+(`radar/datos/ficha/<cod>.json`), para que la pestaña "Ficha por municipalidad" no
+tenga que bajar los 30+ MB de las tres fuentes solo para mostrar una municipalidad.
+
+El cruce entre fuentes es por **nombre de programa presupuestario** (normalizado, sin
+el número que lo antecede) y por **palabra clave** (la misma lista de atajos del
+buscador de SICOP: plan regulador, estudio tarifario, catastro, zona marítimo
+terrestre…). Los dos se marcan siempre como *posible correspondencia*, nunca como
+hecho probado: no hay un identificador común entre las tres fuentes.
+
+```sh
+python3 scripts/radar_ficha.py
+```
+
+Se corre automáticamente al final de los tres bajadores (SICOP, SIPP y Gaceta), para
+que la ficha nunca quede desactualizada respecto a lo último que bajó cualquiera de
+las tres.
