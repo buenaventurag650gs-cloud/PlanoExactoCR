@@ -204,12 +204,53 @@ def clasificar_institucion(nombre: str, cantones: list[dict]) -> dict | None:
 
     canton = None
     if resto:
-        for c in cantones:
-            claves = [sin_tildes(c["clave"]), sin_tildes(c["nombre"])] + [sin_tildes(a) for a in c.get("alias", [])]
-            if resto in claves:
-                canton = {"cod": c["cod"], "nombre": c["nombre"], "prov": c["prov"]}
-                break
+        canton = parear_canton(resto, cantones)
     return {"tipo": tipo, "canton": canton, "sin_pareo": tipo == "municipalidad" and canton is None}
+
+
+# El SIPP escribe algunos nombres distinto a como están en la división territorial:
+# unos con falta de ortografía, otros con el nombre de la cabecera pegado. Se corrigen
+# a mano y no por parecido, para que el pareo sea predecible y auditable.
+ERRATAS = {
+    "VASQUEZ DE CORONADO": "VAZQUEZ DE CORONADO",
+    "VASQUEZ CORONADO": "VAZQUEZ DE CORONADO",
+}
+
+
+def parear_canton(resto: str, cantones: list[dict]) -> dict | None:
+    """Del nombre de una municipalidad al cantón de los 84, o None.
+
+    Tres pasadas, de la más estricta a la más laxa, y las dos últimas solo aceptan el
+    pareo si **un solo** cantón calza: así "ALAJUELITA" nunca cae en Alajuela.
+
+    El SIPP agrega al nombre la provincia o la cabecera ("CARRILLO GUANACASTE",
+    "SAN RAFAEL DE HEREDIA", "ALVARADO DE PACAYAS") y a veces lo recorta
+    ("LEON CORTES" por León Cortés Castro). SICOP no lo hace, por eso el pareo exacto
+    bastó mientras la única fuente fue SICOP.
+    """
+    resto = ERRATAS.get(resto, resto)
+
+    def claves_de(c: dict) -> list[str]:
+        return [sin_tildes(c["clave"]), sin_tildes(c["nombre"])] + [sin_tildes(a) for a in c.get("alias", [])]
+
+    # 1) El nombre tal cual.
+    for c in cantones:
+        if resto in claves_de(c):
+            return {"cod": c["cod"], "nombre": c["nombre"], "prov": c["prov"]}
+
+    # 2) El nombre del cantón, y detrás algo más: "CARRILLO GUANACASTE".
+    calzan = [c for c in cantones if any(resto.startswith(k + " ") for k in claves_de(c))]
+    if len(calzan) == 1:
+        c = calzan[0]
+        return {"cod": c["cod"], "nombre": c["nombre"], "prov": c["prov"]}
+
+    # 3) El nombre recortado: "LEON CORTES" por "LEON CORTES CASTRO".
+    calzan = [c for c in cantones if any(k.startswith(resto + " ") for k in claves_de(c))]
+    if len(calzan) == 1:
+        c = calzan[0]
+        return {"cod": c["cod"], "nombre": c["nombre"], "prov": c["prov"]}
+
+    return None
 
 
 # ------------------------------------------------------------------ listado

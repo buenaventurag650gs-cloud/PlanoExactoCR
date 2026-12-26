@@ -90,21 +90,77 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 }
 
 /* ---------- Ficha por municipalidad ---------- */
-.m-anio { margin-bottom: 12px; padding: 0; overflow: hidden; }
-.m-anio summary {
-  cursor: pointer; padding: 13px 16px; font: 700 17px/1 var(--f-display);
-  font-family: var(--f-mono); list-style: none;
+.aviso-cobertura { font-size: 13px; }
+.f-titulo { margin: 22px 0 14px; }
+.bloque { margin: 26px 0; }
+.bloque h3 { margin: 0 0 4px; }
+.nota { font-size: 13px; margin: 0 0 12px; }
+
+/* las cuatro cifras de arriba */
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.cifra {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
 }
-.m-anio summary::-webkit-details-marker { display: none; }
-.m-anio summary::before { content: "▾ "; color: var(--muted); font-size: 13px; }
-.m-anio[open] summary { border-bottom: 1px solid var(--line); }
-.m-cuerpo { padding: 14px 16px 6px; display: flex; flex-direction: column; gap: 16px; }
+.cifra-rotulo { font-size: 12.5px; color: var(--muted); }
+.cifra-dato { font: 700 27px/1.1 var(--f-mono, inherit); letter-spacing: -0.01em; }
+.cifra-pie { font-size: 12px; color: var(--muted); }
+.cifra-pie.bien { color: var(--accent-text); }
+.cifra-pie.mal { color: var(--terra, #a2501f); }
+
+/* la tabla año por año */
+.tabla-env { overflow-x: auto; }
+.tabla-anios { width: 100%; font-size: 14px; }
+.tabla-anios th, .tabla-anios td { padding: 7px 10px; }
+.tabla-anios tbody th { text-align: left; font-family: var(--f-mono, inherit); white-space: nowrap; }
+.tabla-anios .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla-anios td { font-variant-numeric: tabular-nums; }
+.tabla-anios tr.en-curso { opacity: 0.72; }
+.tabla-anios tr.con-alerta td { color: var(--muted); }
+.col-ejec { min-width: 150px; white-space: nowrap; }
+.barra {
+  position: relative; display: inline-block; width: 86px; height: 9px;
+  background: var(--accent-soft); border-radius: 5px; overflow: hidden; vertical-align: middle;
+}
+.barra-llena { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 5px; }
+.barra-pais { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); opacity: 0.55; }
+.barra-num { margin-left: 8px; font-variant-numeric: tabular-nums; }
+.dato-dudoso { color: var(--muted); border-bottom: 1px dotted currentColor; cursor: help; }
+
+/* los hilos por tema */
+.temas { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+.tema { padding: 15px 16px; }
+.tema h4 { margin: 0 0 8px; font-size: 15.5px; }
+.dx { margin: 0 0 12px; font-size: 13.5px; padding-left: 10px; border-left: 3px solid var(--line); }
+.dx.roto { border-left-color: var(--terra, #a2501f); }
+.dx.parcial { border-left-color: var(--accent); }
+.dx.completo { border-left-color: var(--accent); opacity: 0.8; }
+.cadena { display: flex; flex-direction: column; gap: 7px; }
+.eslabon {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); opacity: 0.45;
+}
+.eslabon.activo { opacity: 1; }
+.eslabon-rotulo { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.eslabon-dato { font-size: 13.5px; line-height: 1.4; }
+
+/* el registro crudo, hasta el final */
+.crudo { padding: 0; }
+.crudo summary { cursor: pointer; padding: 13px 16px; font-weight: 600; list-style: none; }
+.crudo summary::-webkit-details-marker { display: none; }
+.crudo summary::before { content: "▸ "; color: var(--muted); }
+.crudo[open] summary::before { content: "▾ "; }
+.crudo[open] summary { border-bottom: 1px solid var(--line); }
+.crudo-cuerpo { padding: 14px 16px 6px; display: flex; flex-direction: column; gap: 18px; }
 .m-bloque h4 { font-size: 14px; margin: 0 0 8px; }
 .m-bloque h4 .mut { font-weight: 400; font-size: 12.5px; }
 .m-item { border-top: 1px dashed var(--line); padding: 9px 0; }
 .m-item:first-of-type { border-top: 0; padding-top: 0; }
-.m-texto { margin: 0 0 6px; font-size: 14.5px; }
+.m-texto { margin: 0 0 4px; font-size: 14.5px; }
 .m-etqs { display: flex; flex-wrap: wrap; gap: 6px; }
-.m-suma { margin: 0 0 8px; font-size: 13px; }
-.badge.tema { background: var(--accent-soft); color: var(--accent-text); }
-.badge.puente { background: transparent; border: 1px solid var(--accent); color: var(--accent-text); }
+.badge.tema-etq { background: var(--accent-soft); color: var(--accent-text); }
+
+@media (max-width: 620px) {
+  .cifra-dato { font-size: 23px; }
+  .temas { grid-template-columns: 1fr; }
+}

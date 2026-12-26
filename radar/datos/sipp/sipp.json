@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T15:58:48+00:00",
+ "generado": "2026-12-26T05:39:49-06:00",
  "fuente": "SIPP (Contraloría General de la República) — consulta pública",
  "base": "https://cgrweb.cgr.go.cr/apex/f?p=150210",
  "aviso": "El SIPP separa dos estructuras que no son comparables: hasta 2023 la planificación se reporta como objetivo + meta (página 20); desde 2024, como producto + unidad de medida (página 32). No se mezclan en una sola fila.",
@@ -18,15 +18,11 @@
   "2026-12-25T140058",
   "2026-12-25T140222",
   "2026-12-25T140407",
-  "2026-12-25T140536",
-  "2026-12-25T140735",
-  "2026-12-25T141001",
   "2026-12-25T141226",
   "2026-12-25T141453",
   "2026-12-25T141724",
   "2026-12-25T141927",
   "2026-12-25T142131",
-  "2026-12-25T142333",
   "2026-12-25T142550",
   "2026-12-25T142853",
   "2026-12-25T143049",
@@ -58,7 +54,6 @@
   "2026-12-25T152521",
   "2026-12-25T155215",
   "2026-12-25T155320",
-  "2026-12-25T155438",
   "2026-12-25T155707"
  ],
  "cantones": [

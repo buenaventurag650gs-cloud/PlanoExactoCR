@@ -21,16 +21,26 @@ Uso:
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import pathlib
 import re
+import statistics
 import sys
 import unicodedata
+from collections import defaultdict
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "radar" / "datos"
 FICHA = DATOS / "ficha"
 CANTONES = RAIZ / "data" / "base" / "cantones.json"
+
+# Del momento 0, solo estos documentos son el presupuesto del año. Los demás que
+# devuelve el SIPP ("Informes de ejecución", "Modificaciones", "Evaluación...") son
+# reportes de seguimiento: sumarlos daría un número sin sentido.
+DOC_PRESUPUESTO = "Presupuesto inicial"
+DOC_EXTRAORDINARIO = "Presupuesto extraordinario"
+DOC_LIQUIDACION = "Liquidación Presupuestaria"
 
 # La misma lista de atajos que ya usa el buscador de SICOP (app.js), para que
 # "posible correspondencia" signifique lo mismo en toda la app.
@@ -64,6 +74,189 @@ def programa_norm(txt: str | None) -> str | None:
 def cargar(path: pathlib.Path) -> dict | list:
     with path.open(encoding="utf-8") as f:
         return json.load(f)
+
+
+def num(v) -> float:
+    try:
+        return float(v or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def anio_de_fecha(f: str | None) -> str | None:
+    return f[:4] if f and len(f) >= 4 and f[:4].isdigit() else None
+
+
+def anio_de_periodo(p: str | None) -> str | None:
+    """El periodo de SICOP viene como 'MM-AAAA'."""
+    if not p:
+        return None
+    m = re.search(r"(\d{4})", p)
+    return m.group(1) if m else None
+
+
+def clave_meta(f: dict) -> tuple:
+    """Lo que identifica una misma meta a lo largo del año."""
+    return (f.get("programa"), f.get("producto"), f.get("objetivo"), f.get("meta"), f.get("unidad_medida"))
+
+
+# El orden en que el SIPP reporta los periodos dentro de un año.
+ORDEN_PERIODO = {
+    "1- Trimestre": 1, "2- Trimestre": 2, "3- Trimestre": 3, "4- Trimestre": 4,
+    "1- Semestre": 1, "2- Semestre": 2,
+}
+
+
+def plata_del_anio(filas: list[dict]) -> tuple[float, float, int]:
+    """(presupuesto, gastado, metas) de un año de planificación, sin duplicar.
+
+    Hasta 2023 (página 20 del SIPP) cada meta viene repetida una vez por semestre o
+    trimestre, y sumar las filas multiplica la plata: La Cruz llegaba a aparecer con
+    ₡1,3 billones presupuestados en 2016, y a varias municipalidades les salía un
+    gasto de seis veces su presupuesto.
+
+    Las dos columnas no se pueden mezclar entre sí. Unas municipalidades reportan el
+    acumulado del año en cada periodo y otras lo del periodo, y no se puede saber cuál
+    hizo cuál. Así que se toma **una sola fila por meta, la del periodo más avanzado**,
+    con sus dos columnas: así el presupuesto y lo gastado salen del mismo registro, y
+    la proporción entre ambos es la que reportó la propia municipalidad en ese corte.
+    Cualquier combinación que tome el presupuesto de una fila y lo gastado de varias
+    da proporciones imposibles (a Belén le daba más de 100% de ejecución los catorce
+    años seguidos).
+
+    Desde 2024 (página 32) no hay periodos y cada meta trae una sola fila, así que
+    agrupar no cambia nada: por eso esos años dan igual con cualquier regla.
+    """
+    porMeta: dict[tuple, list[dict]] = defaultdict(list)
+    for f in filas:
+        porMeta[clave_meta(f)].append(f)
+    presupuesto = gastado = 0.0
+    for fs in porMeta.values():
+        ultima = sorted(fs, key=lambda f: ORDEN_PERIODO.get(f.get("periodo") or "", 9))[-1]
+        presupuesto += num(ultima.get("presupuesto"))
+        gastado += num(ultima.get("gastado"))
+    return presupuesto, gastado, len(porMeta)
+
+
+def resumir(momentos: dict[str, list]) -> dict:
+    """De los cinco montones de registros a una serie por año y un hilo por tema.
+
+    Esto es lo que vuelve legible la ficha: en vez de miles de registros sueltos, una
+    fila por año con las cifras que se pueden comparar entre años y entre cantones.
+
+    Del momento 0 NO se suma todo: solo el presupuesto inicial y los extraordinarios,
+    que son el presupuesto del año. Los "Informes de ejecución" y las "Modificaciones"
+    que también devuelve el SIPP son reportes de seguimiento.
+    """
+    anios: dict[str, dict] = defaultdict(lambda: {
+        "presupuesto": 0.0, "gastado": 0.0, "metas": 0, "pagina": None,
+        "inicial": 0.0, "extraordinario": 0.0, "liquidacion": 0.0,
+        "aprobacion": None, "gaceta": 0, "sicop": 0, "sicop_monto": 0.0,
+    })
+
+    plan_por_anio: dict[str, list[dict]] = defaultdict(list)
+    for f in momentos["momento1"]:
+        if f.get("anio"):
+            plan_por_anio[f["anio"]].append(f)
+    for a, filas in plan_por_anio.items():
+        pres, gast, metas = plata_del_anio(filas)
+        r = anios[a]
+        r["presupuesto"], r["gastado"], r["metas"] = pres, gast, metas
+        r["pagina"] = filas[0].get("pagina")
+
+    for f in momentos["momento0"]:
+        a = f.get("anio")
+        if not a:
+            continue
+        r = anios[a]
+        doc = (f.get("documento") or "").strip()
+        if doc == DOC_PRESUPUESTO:
+            r["inicial"] += num(f.get("egreso_aprobado"))
+            # El SIPP reporta el mismo monto en propuesto y aprobado; lo que dice si la
+            # Contraloría recortó es el estado del documento, no la diferencia.
+            if f.get("estado"):
+                r["aprobacion"] = f.get("estado")
+        elif doc == DOC_EXTRAORDINARIO:
+            r["extraordinario"] += num(f.get("egreso_aprobado"))
+        elif doc == DOC_LIQUIDACION:
+            r["liquidacion"] = max(r["liquidacion"], num(f.get("egreso_aprobado")))
+
+    for f in momentos["momento4"]:
+        a = anio_de_fecha(f.get("fecha"))
+        if a:
+            anios[a]["gaceta"] += 1
+
+    for f in momentos["momento2"]:
+        a = anio_de_periodo(f.get("periodo")) or anio_de_fecha(f.get("publicado"))
+        if a:
+            anios[a]["sicop"] += 1
+            anios[a]["sicop_monto"] += num(f.get("monto"))
+
+    serie = []
+    for a in sorted(anios):
+        r = anios[a]
+        pres, gast = r["presupuesto"], r["gastado"]
+        ejec = round(gast / pres * 100, 1) if pres > 0 else None
+        # Hay municipalidades que llenaron mal el formulario semestral: reportan gastado
+        # sin presupuesto, o varias veces el presupuesto. Esas cifras se marcan para no
+        # compararlas ni meterlas en la referencia nacional.
+        alerta = None
+        if ejec is not None and ejec > 150:
+            alerta = "gastado muy por encima de lo presupuestado: la municipalidad llenó el reporte de forma inconsistente"
+        elif pres > 0 and gast == 0:
+            alerta = "sin nada gastado reportado"
+        serie.append({
+            "anio": a,
+            "presupuesto": round(pres) or None,
+            "gastado": round(gast) or None,
+            "ejecucion": ejec,
+            "sin_ejecutar": round(pres - gast) if pres > 0 and not alerta else None,
+            "metas": r["metas"],
+            "pagina": r["pagina"],
+            "alerta": alerta,
+            "inicial": round(r["inicial"]) or None,
+            "extraordinario": round(r["extraordinario"]) or None,
+            "liquidacion": round(r["liquidacion"]) or None,
+            "aprobacion": r["aprobacion"],
+            "gaceta": r["gaceta"],
+            "sicop": r["sicop"],
+            "sicop_monto": round(r["sicop_monto"]) or None,
+        })
+
+    # ---- el hilo por tema: dónde aparece cada palabra clave, fuente por fuente
+    temas = []
+    for palabra in ATAJOS:
+        plan = [f for f in momentos["momento1"] if palabra in (f.get("palabras") or [])]
+        compra = [f for f in momentos["momento2"] if palabra in (f.get("palabras") or [])]
+        publi = [f for f in momentos["momento4"] if palabra in (f.get("palabras") or [])]
+        if not (plan or compra or publi):
+            continue
+        anios_plan = sorted({f["anio"] for f in plan if f.get("anio")})
+        # Mismo cuidado que arriba: el presupuesto de una meta no se suma entre periodos.
+        pres_tema = gast_tema = 0.0
+        metas_tema = 0
+        plan_por_anio_tema: dict[str, list[dict]] = defaultdict(list)
+        for f in plan:
+            plan_por_anio_tema[f.get("anio") or ""].append(f)
+        for filas_a in plan_por_anio_tema.values():
+            p, g, m = plata_del_anio(filas_a)
+            pres_tema += p
+            gast_tema += g
+            metas_tema += m
+        temas.append({
+            "palabra": palabra,
+            "plan_anios": anios_plan,
+            "plan_metas": metas_tema,
+            "plan_presupuesto": round(pres_tema) or None,
+            "plan_gastado": round(gast_tema) or None,
+            "compra_anios": sorted({x for f in compra if (x := anio_de_periodo(f.get("periodo")))}),
+            "compra_lineas": len(compra),
+            "compra_monto": round(sum(num(f.get("monto")) for f in compra)) or None,
+            "gaceta_anios": sorted({x for f in publi if (x := anio_de_fecha(f.get("fecha")))}),
+            "gaceta_publicaciones": len(publi),
+        })
+
+    return {"anios": serie, "temas": temas}
 
 
 def main() -> int:
@@ -105,6 +298,8 @@ def main() -> int:
                 palabras = palabras_detectadas(fila.get("objetivo"), fila.get("meta"), fila.get("producto"))
                 por_cantón[cod]["momento1"].append({
                     "anio": fila.get("anio"),
+                    "pagina": fila.get("fuente_pagina"),
+                    "periodo": fila.get("periodo"),
                     "programa": fila.get("programa"),
                     "programa_norm": programa_norm(fila.get("programa")),
                     "producto": fila.get("producto"),
@@ -185,14 +380,18 @@ def main() -> int:
         viejo.unlink()
 
     indice_salida = []
+    resúmenes: dict[str, dict] = {}
     for c in cantones_crudos:
         cod = c["cod"]
         momentos = por_cantón[cod]
         total = sum(len(v) for v in momentos.values())
         if total == 0:
             continue
+        resumen = resumir(momentos)
+        resúmenes[cod] = resumen
         salida = {
             "canton": {"cod": cod, "nombre": c["nombre"], "prov": c["prov"]},
+            "resumen": resumen,
             **momentos,
         }
         (FICHA / f"{cod}.json").write_text(
@@ -205,21 +404,49 @@ def main() -> int:
             "n4": len(momentos["momento4"]),
         })
 
+    # ----------------------------------------- la referencia nacional, año por año
+    # Sin esto una cifra no se puede leer: que una municipalidad ejecute el 53% de lo
+    # que presupuestó solo dice algo al lado de lo que ejecutaron las demás ese año.
+    # Los años marcados con alerta quedan fuera: son reportes mal llenados y moverían
+    # la mediana. Tampoco se publica un presupuesto nacional sumado, porque arrastraría
+    # esos mismos errores de quienes sí reportaron de más.
+    por_anio: dict[str, list[float]] = defaultdict(list)
+    for r in resúmenes.values():
+        for fila in r["anios"]:
+            if fila["ejecucion"] is not None and not fila["alerta"]:
+                por_anio[fila["anio"]].append(fila["ejecucion"])
+    pais = {
+        a: {
+            "ejecucion_mediana": round(statistics.median(vals), 1),
+            "cantones": len(vals),
+        }
+        for a, vals in sorted(por_anio.items())
+    }
+
     aviso = (
         "El cruce entre fuentes es por nombre de programa presupuestario y por palabra "
         "clave: no hay un identificador común entre el SIPP, SICOP y La Gaceta. Lo que "
         "se marca como relacionado es una posible correspondencia, nunca un hecho probado."
     )
+    aviso_cobertura = (
+        "Un año sin cifras no quiere decir que la municipalidad no haya presupuestado: "
+        "quiere decir que el SIPP no devolvió datos suyos ese año. En los años viejos "
+        "faltan municipalidades, y en los recientes están las 84."
+    )
     (FICHA / "indice.json").write_text(
         json.dumps({
-            "generado": __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds"),
+            "generado": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+            "anio_en_curso": str(dt.date.today().year),
             "aviso": aviso,
+            "aviso_cobertura": aviso_cobertura,
             "atajos": ATAJOS,
+            "pais": pais,
             "cantones": sorted(indice_salida, key=lambda c: c["nombre"]),
         }, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
     print(f"Ficha armada para {len(indice_salida)} cantones con algún dato, de {len(cantones_crudos)}.", flush=True)
+    print(f"Referencia nacional calculada para {len(pais)} años.", flush=True)
     return 0
 
 

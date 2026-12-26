@@ -1,6 +1,8 @@
 {
- "generado": "2026-12-26T05:10:15-06:00",
+ "generado": "2026-12-26T05:46:19-06:00",
+ "anio_en_curso": "2026",
  "aviso": "El cruce entre fuentes es por nombre de programa presupuestario y por palabra clave: no hay un identificador común entre el SIPP, SICOP y La Gaceta. Lo que se marca como relacionado es una posible correspondencia, nunca un hecho probado.",
+ "aviso_cobertura": "Un año sin cifras no quiere decir que la municipalidad no haya presupuestado: quiere decir que el SIPP no devolvió datos suyos ese año. En los años viejos faltan municipalidades, y en los recientes están las 84.",
  "atajos": [
   "plan regulador",
   "estudio tarifario",
@@ -11,6 +13,76 @@
   "zona maritimo terrestre",
   "consultoria territorial"
  ],
+ "pais": {
+  "2010": {
+   "ejecucion_mediana": 70.4,
+   "cantones": 45
+  },
+  "2011": {
+   "ejecucion_mediana": 58.2,
+   "cantones": 42
+  },
+  "2012": {
+   "ejecucion_mediana": 63.0,
+   "cantones": 48
+  },
+  "2013": {
+   "ejecucion_mediana": 69.0,
+   "cantones": 46
+  },
+  "2014": {
+   "ejecucion_mediana": 63.0,
+   "cantones": 47
+  },
+  "2015": {
+   "ejecucion_mediana": 68.9,
+   "cantones": 47
+  },
+  "2016": {
+   "ejecucion_mediana": 68.5,
+   "cantones": 43
+  },
+  "2017": {
+   "ejecucion_mediana": 69.7,
+   "cantones": 46
+  },
+  "2018": {
+   "ejecucion_mediana": 69.1,
+   "cantones": 53
+  },
+  "2019": {
+   "ejecucion_mediana": 69.3,
+   "cantones": 60
+  },
+  "2020": {
+   "ejecucion_mediana": 63.6,
+   "cantones": 54
+  },
+  "2021": {
+   "ejecucion_mediana": 64.7,
+   "cantones": 57
+  },
+  "2022": {
+   "ejecucion_mediana": 59.5,
+   "cantones": 56
+  },
+  "2023": {
+   "ejecucion_mediana": 65.9,
+   "cantones": 57
+  },
+  "2024": {
+   "ejecucion_mediana": 68.7,
+   "cantones": 65
+  },
+  "2025": {
+   "ejecucion_mediana": 74.7,
+   "cantones": 59
+  },
+  "2026": {
+   "ejecucion_mediana": 26.7,
+   "cantones": 56
+  }
+ },
  "cantones": [
   {
    "cod": "507",
@@ -56,10 +128,10 @@
    "cod": "306",
    "nombre": "Alvarado",
    "prov": "Cartago",
-   "n0": 0,
-   "n1": 0,
+   "n0": 392,
+   "n1": 1884,
    "n2": 0,
-   "n3": 0,
+   "n3": 392,
    "n4": 11
   },
   {
@@ -126,10 +198,10 @@
    "cod": "505",
    "nombre": "Carrillo",
    "prov": "Guanacaste",
-   "n0": 0,
-   "n1": 0,
+   "n0": 412,
+   "n1": 2583,
    "n2": 0,
-   "n3": 0,
+   "n3": 420,
    "n4": 36
   },
   {
@@ -336,10 +408,10 @@
    "cod": "510",
    "nombre": "La Cruz",
    "prov": "Guanacaste",
-   "n0": 0,
-   "n1": 0,
+   "n0": 420,
+   "n1": 2254,
    "n2": 0,
-   "n3": 0,
+   "n3": 357,
    "n4": 21
   },
   {
@@ -351,6 +423,16 @@
    "n2": 0,
    "n3": 378,
    "n4": 32
+  },
+  {
+   "cod": "120",
+   "nombre": "León Cortés Castro",
+   "prov": "San José",
+   "n0": 255,
+   "n1": 865,
+   "n2": 0,
+   "n3": 224,
+   "n4": 0
   },
   {
    "cod": "501",
@@ -416,8 +498,8 @@
    "cod": "612",
    "nombre": "Monteverde",
    "prov": "Puntarenas",
-   "n0": 62,
-   "n1": 191,
+   "n0": 141,
+   "n1": 304,
    "n2": 0,
    "n3": 112,
    "n4": 16
@@ -626,10 +708,10 @@
    "cod": "406",
    "nombre": "San Isidro",
    "prov": "Heredia",
-   "n0": 0,
-   "n1": 0,
+   "n0": 467,
+   "n1": 1669,
    "n2": 0,
-   "n3": 0,
+   "n3": 476,
    "n4": 15
   },
   {
@@ -656,20 +738,20 @@
    "cod": "409",
    "nombre": "San Pablo",
    "prov": "Heredia",
-   "n0": 0,
-   "n1": 0,
+   "n0": 337,
+   "n1": 1960,
    "n2": 0,
-   "n3": 0,
+   "n3": 406,
    "n4": 11
   },
   {
    "cod": "405",
    "nombre": "San Rafael",
    "prov": "Heredia",
-   "n0": 0,
-   "n1": 0,
+   "n0": 333,
+   "n1": 3050,
    "n2": 0,
-   "n3": 0,
+   "n3": 315,
    "n4": 29
   },
   {
@@ -696,10 +778,10 @@
    "cod": "404",
    "nombre": "Santa Bárbara",
    "prov": "Heredia",
-   "n0": 0,
-   "n1": 0,
+   "n0": 604,
+   "n1": 3349,
    "n2": 0,
-   "n3": 0,
+   "n3": 196,
    "n4": 14
   },
   {
@@ -716,10 +798,10 @@
    "cod": "403",
    "nombre": "Santo Domingo",
    "prov": "Heredia",
-   "n0": 0,
-   "n1": 0,
+   "n0": 655,
+   "n1": 2381,
    "n2": 0,
-   "n3": 0,
+   "n3": 378,
    "n4": 13
   },
   {
@@ -826,10 +908,10 @@
    "cod": "111",
    "nombre": "Vázquez de Coronado",
    "prov": "San José",
-   "n0": 0,
-   "n1": 0,
+   "n0": 432,
+   "n1": 1438,
    "n2": 0,
-   "n3": 0,
+   "n3": 336,
    "n4": 3
   },
   {

@@ -1,274 +1,436 @@
-/* RADAR — ficha por municipalidad: junta los cinco momentos (SIPP momentos 0/1/3,
-   SICOP momento 2, La Gaceta momento 4) que ya vienen consolidados y partidos por
-   cantón en datos/ficha/<cod>.json. Acá tampoco se calcula nada que no esté en la
-   fuente, salvo sumas simples (presupuesto, gastado) y la bandera de "posible
-   correspondencia" por palabra clave o por nombre de programa — que son del lado
-   del servidor (scripts/radar_ficha.py), no inventadas acá. */
+/* RADAR — ficha por municipalidad.
+ *
+ * Lee radar/datos/ficha/<cod>.json, que el script scripts/radar_ficha.py ya dejó
+ * armado y con las cuentas hechas: una fila por año y un hilo por tema. Acá no se
+ * calcula nada de plata, solo se pinta — así la cifra que se ve es exactamente la
+ * misma que se puede auditar en el JSON.
+ *
+ * Se lee en cuatro niveles, de lo general a lo particular: las cifras del cantón,
+ * la tabla año por año, los hilos por tema (dónde se rompe la cadena) y, hasta el
+ * final y cerrado, el registro crudo.
+ */
 (function () {
   "use strict";
 
-  var INDICE = null;
-  var CACHE = {};          // cod -> ficha ya bajada
-  var ACTUAL = null;       // ficha del cantón que se está viendo
-  var PALABRA = null;      // palabra clave activa, o null
+  var INDICE = null;      // datos/ficha/indice.json
+  var CACHE = {};         // cod -> ficha ya bajada
+  var ACTUAL = null;      // la ficha que se está viendo
+  var PALABRA = null;     // palabra clave activa, para el detalle del final
 
-  var $ = function (id) { return document.getElementById(id); };
+  // ------------------------------------------------------------------ utilidades
 
   function pelar(s) {
     return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   }
+
   function esc(s) {
-    return String(s === null || s === undefined ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
   }
+
   function miles(n) {
-    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return Math.round(n).toLocaleString("es-CR").replace(/,/g, ".");
   }
+
   function colones(n) {
-    if (n === null || n === undefined || isNaN(n)) return "—";
+    if (n == null) return "—";
     return "₡" + miles(n);
   }
-  function fechaLegible(iso) {
-    if (!iso) return "—";
-    var d = new Date(iso);
-    if (isNaN(d)) return iso.slice(0, 10);
-    return d.toLocaleDateString("es-CR", { day: "numeric", month: "long", year: "numeric" });
+
+  /* Los montos municipales son de miles de millones: en una tabla se leen mejor
+   * redondeados que con todos sus dígitos. */
+  function plataCorta(n) {
+    if (n == null) return "—";
+    if (Math.abs(n) >= 1e9) return "₡" + (n / 1e9).toFixed(1).replace(".", ",") + " mil M";
+    if (Math.abs(n) >= 1e6) return "₡" + Math.round(n / 1e6).toLocaleString("es-CR").replace(/,/g, ".") + " M";
+    return colones(n);
   }
-  function anioDePeriodo(p) {
-    var m = /^(\d{2})-(\d{4})$/.exec(p || "");
-    return m ? m[2] : null;
+
+  function pct(n) {
+    return n == null ? "—" : String(n).replace(".", ",") + "%";
   }
+
+  function fechaLegible(f) {
+    if (!f) return "";
+    var p = String(f).split("-");
+    if (p.length < 3) return f;
+    var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+      "agosto", "setiembre", "octubre", "noviembre", "diciembre"];
+    return Number(p[2]) + " de " + meses[Number(p[1]) - 1] + " de " + p[0];
+  }
+
   function anioDeFecha(f) {
-    var m = /^(\d{4})-/.exec(f || "");
+    return f && String(f).length >= 4 ? String(f).slice(0, 4) : null;
+  }
+
+  function anioDePeriodo(p) {
+    var m = p && String(p).match(/(\d{4})/);
     return m ? m[1] : null;
   }
 
-  // ----------------------------------------------------------- índice / selector
-
-  function cargarIndice() {
-    return fetch("datos/ficha/indice.json", { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) { INDICE = d; return d; });
+  function medianaPais(anio) {
+    var p = INDICE && INDICE.pais && INDICE.pais[anio];
+    return p ? p.ejecucion_mediana : null;
   }
 
-  function armarSelector() {
-    var sel = $("f-canton");
-    INDICE.cantones.forEach(function (c) {
-      var o = document.createElement("option");
-      o.value = c.cod;
-      var total = c.n0 + c.n1 + c.n2 + c.n3 + c.n4;
-      o.textContent = c.nombre + " (" + c.prov + ") — " + miles(total) + " registros";
-      sel.appendChild(o);
-    });
-  }
+  // ------------------------------------------------------------------ nivel 1: cifras
 
-  function armarAtajos() {
-    var cont = $("f-atajos");
-    cont.innerHTML = "";
-    (INDICE.atajos || []).forEach(function (t) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.textContent = t;
-      b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", function () {
-        var activo = b.getAttribute("aria-pressed") === "true";
-        cont.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
-        b.setAttribute("aria-pressed", activo ? "false" : "true");
-        PALABRA = activo ? null : t;
-        pintar();
-      });
-      cont.appendChild(b);
-    });
-  }
-
-  // ------------------------------------------------------------------ cargar
-
-  function cargarCanton(cod) {
-    if (CACHE[cod]) return Promise.resolve(CACHE[cod]);
-    $("f-estado").textContent = "Cargando…";
-    return fetch("datos/ficha/" + cod + ".json", { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) { CACHE[cod] = d; return d; });
-  }
-
-  // -------------------------------------------------------------- agrupar
-
-  function agruparPorAnio(ficha) {
-    var anios = {};
-    function fila(anio) {
-      if (!anio) anio = "s/f";
-      if (!anios[anio]) anios[anio] = { m0: [], m1: [], m2: [], m3: [], m4: [] };
-      return anios[anio];
+  /* El último año con el dato ya cerrado: el año en curso siempre va a medias, así
+   * que encabezar con él haría ver mal a cualquier municipalidad. */
+  function ultimoCerrado(serie) {
+    var enCurso = INDICE.anio_en_curso;
+    for (var i = serie.length - 1; i >= 0; i--) {
+      if (serie[i].anio < enCurso && serie[i].ejecucion != null && !serie[i].alerta) return serie[i];
     }
-    (ficha.momento0 || []).forEach(function (r) { fila(r.anio).m0.push(r); });
-    (ficha.momento1 || []).forEach(function (r) { fila(r.anio).m1.push(r); });
-    (ficha.momento2 || []).forEach(function (r) { fila(anioDePeriodo(r.periodo)).m2.push(r); });
-    (ficha.momento3 || []).forEach(function (r) { fila(r.anio).m3.push(r); });
-    (ficha.momento4 || []).forEach(function (r) { fila(anioDeFecha(r.fecha)).m4.push(r); });
-    return anios;
+    return null;
   }
+
+  function pintarCifras(resumen) {
+    var serie = resumen.anios || [];
+    var cerrado = ultimoCerrado(serie);
+    if (!cerrado) return "";
+
+    var med = medianaPais(cerrado.anio);
+    var dif = med == null ? null : Math.round((cerrado.ejecucion - med) * 10) / 10;
+
+    // Lo que no se ejecutó en los últimos cinco años cerrados: la cifra que más dice.
+    var cincos = serie.filter(function (f) {
+      return f.anio < INDICE.anio_en_curso && f.sin_ejecutar != null && !f.alerta;
+    }).slice(-5);
+    var sinEjecutar = cincos.reduce(function (a, f) { return a + f.sin_ejecutar; }, 0);
+    var rango = cincos.length ? cincos[0].anio + "–" + cincos[cincos.length - 1].anio : "";
+
+    // Publicaciones en La Gaceta del último año con publicaciones.
+    var conGaceta = serie.filter(function (f) { return f.gaceta > 0; });
+    var ultGaceta = conGaceta.length ? conGaceta[conGaceta.length - 1] : null;
+
+    var comparado = "";
+    if (dif != null) {
+      var signo = dif >= 0 ? "arriba" : "abajo";
+      var clase = dif >= 0 ? "bien" : "mal";
+      comparado = '<span class="cifra-pie ' + clase + '">' + Math.abs(dif).toString().replace(".", ",") +
+        " puntos " + signo + " de la mediana del país (" + pct(med) + ")</span>";
+    }
+
+    return '<div class="cifras">' +
+      '<div class="cifra">' +
+        '<span class="cifra-rotulo">Ejecutó en ' + esc(cerrado.anio) + '</span>' +
+        '<span class="cifra-dato">' + pct(cerrado.ejecucion) + "</span>" +
+        comparado +
+      "</div>" +
+      '<div class="cifra">' +
+        '<span class="cifra-rotulo">Presupuestó en ' + esc(cerrado.anio) + '</span>' +
+        '<span class="cifra-dato">' + plataCorta(cerrado.presupuesto) + "</span>" +
+        '<span class="cifra-pie">en ' + cerrado.metas + " metas</span>" +
+      "</div>" +
+      (cincos.length ? '<div class="cifra">' +
+        '<span class="cifra-rotulo">Se quedó sin gastar</span>' +
+        '<span class="cifra-dato">' + plataCorta(sinEjecutar) + "</span>" +
+        '<span class="cifra-pie">sumando ' + esc(rango) + "</span>" +
+      "</div>" : "") +
+      (ultGaceta ? '<div class="cifra">' +
+        '<span class="cifra-rotulo">Publicó en La Gaceta</span>' +
+        '<span class="cifra-dato">' + ultGaceta.gaceta + "</span>" +
+        '<span class="cifra-pie">veces en ' + esc(ultGaceta.anio) + "</span>" +
+      "</div>" : "") +
+      "</div>";
+  }
+
+  // ------------------------------------------------------------------ nivel 2: la tabla
+
+  function barra(ejec, med) {
+    if (ejec == null) return "";
+    var ancho = Math.max(0, Math.min(100, ejec));
+    var marca = med == null ? "" :
+      '<span class="barra-pais" style="left:' + Math.min(100, med) + '%" title="Mediana del país: ' + pct(med) + '"></span>';
+    return '<span class="barra" title="' + pct(ejec) + '"><span class="barra-llena" style="width:' + ancho + '%"></span>' + marca + "</span>";
+  }
+
+  function pintarTabla(resumen) {
+    var serie = (resumen.anios || []).slice().reverse();
+    if (!serie.length) return "";
+
+    var filas = serie.map(function (f) {
+      var med = medianaPais(f.anio);
+      var enCurso = f.anio === INDICE.anio_en_curso;
+      var clases = [];
+      if (enCurso) clases.push("en-curso");
+      if (f.alerta) clases.push("con-alerta");
+
+      var ejecCelda;
+      if (f.alerta) {
+        ejecCelda = '<span class="dato-dudoso" title="' + esc(f.alerta) + '">no cuadra</span>';
+      } else {
+        ejecCelda = barra(f.ejecucion, med) + '<span class="barra-num">' + pct(f.ejecucion) + "</span>";
+      }
+
+      return '<tr class="' + clases.join(" ") + '">' +
+        "<th>" + esc(f.anio) + (enCurso ? ' <span class="etq">en curso</span>' : "") + "</th>" +
+        "<td>" + plataCorta(f.presupuesto) + "</td>" +
+        "<td>" + plataCorta(f.gastado) + "</td>" +
+        '<td class="col-ejec">' + ejecCelda + "</td>" +
+        '<td class="num">' + (f.sin_ejecutar != null ? plataCorta(f.sin_ejecutar) : "—") + "</td>" +
+        '<td class="num">' + f.metas + "</td>" +
+        '<td class="num">' + (f.gaceta || "—") + "</td>" +
+        '<td class="num">' + (f.sicop || "—") + "</td>" +
+        "</tr>";
+    }).join("");
+
+    return '<section class="bloque">' +
+      "<h3>Año por año</h3>" +
+      '<p class="mut nota">La barra llena es lo que gastó de lo que presupuestó; la marca vertical es la ' +
+      "mediana de las demás municipalidades ese mismo año.</p>" +
+      '<div class="tabla-env"><table class="tabla tabla-anios">' +
+      "<thead><tr><th>Año</th><th>Presupuestó</th><th>Gastó</th><th>Ejecución</th>" +
+      "<th>Sin gastar</th><th>Metas</th><th>Gaceta</th><th>SICOP</th></tr></thead>" +
+      "<tbody>" + filas + "</tbody></table></div>" +
+      '<p class="mut nota">Del 2024 en adelante el SIPP pide el dato de otra forma (producto y unidad de ' +
+      "medida, en vez de objetivo y meta), así que la ejecución de antes y la de después no se comparan " +
+      "entre sí de forma directa. Hasta el 2023 la cifra es la del último reporte semestral de cada meta.</p>" +
+      "</section>";
+  }
+
+  // ------------------------------------------------------------------ nivel 3: los hilos
+
+  /* Lo que el plan de RADAR llama "el salto roto": la cadena va de presupuestar a
+   * anunciar la compra a publicar el acto. Donde se corta es donde está el dato. */
+  function diagnostico(t) {
+    var planeo = t.plan_metas > 0;
+    var compro = t.compra_lineas > 0;
+    var publico = t.gaceta_publicaciones > 0;
+    var gastoPoco = t.plan_presupuesto && t.plan_gastado != null &&
+      t.plan_gastado < t.plan_presupuesto * 0.5;
+
+    if (planeo && !compro && !publico) {
+      return { clase: "roto", texto: "Lo presupuestó " + t.plan_anios.length +
+        (t.plan_anios.length === 1 ? " año" : " años") + ", pero no aparece ni en el programa de " +
+        "adquisiciones ni publicado en La Gaceta." };
+    }
+    if (planeo && publico && !compro) {
+      return { clase: "parcial", texto: "Lo presupuestó y llegó a publicarse en La Gaceta, pero no " +
+        "aparece en el programa de adquisiciones de SICOP." };
+    }
+    if (planeo && compro && !publico) {
+      return { clase: "parcial", texto: "Lo presupuestó y anunció que lo iba a comprar, pero todavía no " +
+        "aparece publicado en La Gaceta." };
+    }
+    if (planeo && compro && publico) {
+      return { clase: "completo", texto: "Aparece en las tres fuentes: presupuestado, anunciado como " +
+        "compra y publicado." };
+    }
+    if (gastoPoco) {
+      return { clase: "parcial", texto: "Tiene plata asignada, pero gastó menos de la mitad." };
+    }
+    return null;
+  }
+
+  function eslabon(rotulo, activo, detalle) {
+    return '<div class="eslabon' + (activo ? " activo" : "") + '">' +
+      '<span class="eslabon-rotulo">' + esc(rotulo) + "</span>" +
+      '<span class="eslabon-dato">' + detalle + "</span>" +
+      "</div>";
+  }
+
+  function pintarTemas(resumen) {
+    var temas = resumen.temas || [];
+    if (!temas.length) return "";
+
+    var tarjetas = temas.map(function (t) {
+      var dx = diagnostico(t);
+      var ejecTema = (t.plan_presupuesto && t.plan_gastado != null)
+        ? Math.round(t.plan_gastado / t.plan_presupuesto * 100) : null;
+
+      var anios = t.plan_anios.length
+        ? t.plan_anios[0] + (t.plan_anios.length > 1 ? "–" + t.plan_anios[t.plan_anios.length - 1] : "") +
+          " · " + t.plan_anios.length + (t.plan_anios.length === 1 ? " año" : " años")
+        : "no aparece";
+
+      return '<article class="tema card">' +
+        '<h4>' + esc(t.palabra) + "</h4>" +
+        (dx ? '<p class="dx ' + dx.clase + '">' + esc(dx.texto) + "</p>" : "") +
+        '<div class="cadena">' +
+          eslabon("Presupuestado", t.plan_metas > 0,
+            t.plan_metas > 0
+              ? esc(anios) + "<br>" + plataCorta(t.plan_presupuesto) + " asignados, " +
+                plataCorta(t.plan_gastado) + " gastados" +
+                (ejecTema != null ? " (" + ejecTema + "%)" : "")
+              : "sin rastro") +
+          eslabon("Anunciado en SICOP", t.compra_lineas > 0,
+            t.compra_lineas > 0
+              ? t.compra_lineas + (t.compra_lineas === 1 ? " línea" : " líneas") + "<br>" +
+                plataCorta(t.compra_monto)
+              : "sin rastro") +
+          eslabon("Publicado en La Gaceta", t.gaceta_publicaciones > 0,
+            t.gaceta_publicaciones > 0
+              ? t.gaceta_publicaciones + (t.gaceta_publicaciones === 1 ? " publicación" : " publicaciones") +
+                "<br>" + esc(t.gaceta_anios.join(", "))
+              : "sin rastro") +
+        "</div>" +
+        "</article>";
+    }).join("");
+
+    return '<section class="bloque">' +
+      "<h3>Los temas, fuente por fuente</h3>" +
+      '<p class="mut nota">Dónde aparece cada tema a lo largo de la cadena. El cruce es por palabra clave ' +
+      "en el texto que escribió la propia municipalidad: es una posible correspondencia, no un hecho probado. " +
+      "Que un eslabón esté vacío no prueba que no haya pasado nada, solo que esa fuente no lo registra.</p>" +
+      '<div class="temas">' + tarjetas + "</div>" +
+      "</section>";
+  }
+
+  // ------------------------------------------------------------------ nivel 4: el crudo
 
   function coincide(r) {
     if (!PALABRA) return true;
     return (r.palabras || []).indexOf(PALABRA) !== -1;
   }
 
-  // ----------------------------------------------------------------- pintar
-
-  function badgeTema(palabras) {
-    if (!palabras || !palabras.length) return "";
-    return palabras.map(function (p) {
-      return '<span class="badge tema" title="Posible correspondencia por palabra clave">' + esc(p) + "</span>";
-    }).join(" ");
+  function etqsTema(palabras) {
+    return (palabras || []).map(function (p) {
+      return '<span class="badge tema-etq" title="Posible correspondencia por palabra clave">' + esc(p) + "</span>";
+    }).join("");
   }
 
-  function tieneEnProgramasSicop(ficha, programaNorm) {
-    if (!programaNorm) return false;
-    return (ficha.momento2 || []).some(function (r) { return r.programa_norm === programaNorm; });
-  }
-  function tieneEnPlanificacionSipp(ficha, programaNorm) {
-    if (!programaNorm) return false;
-    return (ficha.momento1 || []).some(function (r) { return r.programa_norm === programaNorm; });
-  }
+  function pintarDetalle(ficha) {
+    var m1 = (ficha.momento1 || []).filter(coincide);
+    var m2 = (ficha.momento2 || []).filter(coincide);
+    var m4 = (ficha.momento4 || []).filter(coincide);
+    var tope = 60;
 
-  function pintarMomento0(filas) {
-    if (!filas.length) return "";
-    return '<div class="m-bloque"><h4>0 · Lo que pidió vs lo que le aprobaron <span class="mut">(SIPP, documentos de presupuesto)</span></h4>' +
-      filas.map(function (r) {
+    function lista(titulo, filas, pinta) {
+      if (!filas.length) return "";
+      var htm = filas.slice(0, tope).map(pinta).join("");
+      var mas = filas.length > tope
+        ? '<p class="mut nota">y ' + (filas.length - tope) + " registros más</p>" : "";
+      return '<div class="m-bloque"><h4>' + esc(titulo) +
+        ' <span class="mut">(' + filas.length + ")</span></h4>" + htm + mas + "</div>";
+    }
+
+    var cuerpo =
+      lista("Metas presupuestadas (SIPP)", m1, function (r) {
         return '<div class="m-item">' +
-          '<span class="etq">' + esc(r.documento || "documento") + "</span>" +
-          '<span class="etq">Estado <b>' + esc(r.estado || "—") + "</b></span>" +
-          '<span class="etq">Egreso propuesto <b>' + colones(r.egreso_propuesto) + "</b></span>" +
-          '<span class="etq">Egreso aprobado <b>' + colones(r.egreso_aprobado) + "</b></span>" +
+          '<p class="m-texto">' + esc(r.meta || r.producto || r.objetivo || "") + "</p>" +
+          '<p class="mut nota">' + esc(r.anio) + " · " + esc(r.programa || "") +
+          " · presupuesto " + colones(r.presupuesto) + " · gastado " + colones(r.gastado) + "</p>" +
+          '<div class="m-etqs">' + etqsTema(r.palabras) + "</div>" +
           "</div>";
-      }).join("") + "</div>";
-  }
-
-  function pintarMomento1(filas, ficha) {
-    var vistas = filas.filter(coincide);
-    if (!vistas.length) return "";
-    var sPres = filas.reduce(function (s, r) { return s + (r.presupuesto || 0); }, 0);
-    var sGast = filas.reduce(function (s, r) { return s + (r.gastado || 0); }, 0);
-    return '<div class="m-bloque"><h4>1 y 3 · Lo que planificó y lo que gastó <span class="mut">(SIPP, plan operativo)</span></h4>' +
-      '<p class="m-suma mut">Total presupuestado y gastado del año, todas las partidas: <b>' + colones(sPres) + '</b> presupuesto · <b>' + colones(sGast) + "</b> gastado</p>" +
-      vistas.slice(0, 40).map(function (r) {
-        var puente = tieneEnProgramasSicop(ficha, r.programa_norm)
-          ? '<span class="badge puente" title="Mismo nombre de programa presupuestario aparece en el programa de adquisiciones de SICOP — posible correspondencia, no un hecho probado">↳ también en SICOP (posible)</span>'
-          : "";
-        var texto = r.meta || r.objetivo || r.producto || "";
+      }) +
+      lista("Programa de adquisiciones (SICOP)", m2, function (r) {
         return '<div class="m-item">' +
-          '<p class="m-texto">' + esc(texto) + "</p>" +
-          '<div class="m-etqs">' +
-          (r.programa ? '<span class="etq">Programa <b>' + esc(r.programa) + "</b></span>" : "") +
-          '<span class="etq">Presupuesto <b>' + colones(r.presupuesto) + "</b></span>" +
-          '<span class="etq">Gastado <b>' + colones(r.gastado) + "</b></span>" +
-          (r.previsto !== null && r.previsto !== undefined ? '<span class="etq">Previsto <b>' + esc(r.previsto) + "</b> · Resultado <b>" + esc(r.resultado) + "</b></span>" : "") +
-          badgeTema(r.palabras) + puente +
-          "</div></div>";
-      }).join("") +
-      (vistas.length > 40 ? '<p class="mut">y ' + miles(vistas.length - 40) + " más…</p>" : "") + "</div>";
-  }
-
-  function pintarMomento2(filas, ficha) {
-    var vistas = filas.filter(coincide);
-    if (!vistas.length) return "";
-    return '<div class="m-bloque"><h4>2 · Lo que pensó comprar <span class="mut">(SICOP, programa de adquisiciones)</span></h4>' +
-      vistas.map(function (r) {
-        var puente = tieneEnPlanificacionSipp(ficha, r.programa_norm)
-          ? '<span class="badge puente" title="Mismo nombre de programa presupuestario aparece en el plan operativo del SIPP — posible correspondencia, no un hecho probado">↳ también en el plan operativo (posible)</span>'
-          : "";
-        return '<div class="m-item">' +
-          '<p class="m-texto">' + esc(r.detalle || r.bien || "sin descripción propia") + "</p>" +
-          '<div class="m-etqs">' +
-          (r.programa ? '<span class="etq">Programa <b>' + esc(r.programa) + "</b></span>" : "") +
-          '<span class="etq">Monto estimado <b>' + colones(r.monto) + "</b></span>" +
-          (r.periodo ? '<span class="etq">Arranca <b>' + esc(r.periodo) + "</b></span>" : "") +
-          badgeTema(r.palabras) + puente +
-          "</div></div>";
-      }).join("") + "</div>";
-  }
-
-  function pintarMomento3(filas) {
-    if (!filas.length) return "";
-    return '<div class="m-bloque"><h4>Superávit / Déficit <span class="mut">(SIPP, liquidación)</span></h4>' +
-      filas.map(function (r) {
-        return '<div class="m-item">' +
-          '<span class="etq">' + esc(r.tipo_superavit || "—") + "</span>" +
-          '<span class="etq">Monto <b>' + colones(r.monto) + "</b></span>" +
-          '<span class="etq">Estado <b>' + esc(r.estado || "—") + "</b></span>" +
+          '<p class="m-texto">' + esc(r.detalle || r.bien || "") + "</p>" +
+          '<p class="mut nota">' + esc(r.periodo || "") + " · " + esc(r.programa || "") +
+          " · " + colones(r.monto) + "</p>" +
+          '<div class="m-etqs">' + etqsTema(r.palabras) + "</div>" +
           "</div>";
-      }).join("") + "</div>";
+      }) +
+      lista("Publicaciones en La Gaceta", m4, function (r) {
+        return '<div class="m-item">' +
+          '<p class="mut nota">' + esc(fechaLegible(r.fecha)) + " · " + esc(r.seccion || "") + "</p>" +
+          '<p class="m-texto">' + esc((r.texto || "").slice(0, 300)) + ((r.texto || "").length > 300 ? "…" : "") + "</p>" +
+          '<div class="m-etqs">' + etqsTema(r.palabras) + "</div>" +
+          "</div>";
+      });
+
+    if (!cuerpo) cuerpo = '<p class="mut">No hay registros con esa palabra clave.</p>';
+
+    return '<details class="bloque crudo card">' +
+      "<summary>Ver el registro completo, uno por uno</summary>" +
+      '<div class="crudo-cuerpo">' +
+      '<p class="mut nota">El dato tal como viene de cada fuente, sin resumir.</p>' +
+      cuerpo + "</div></details>";
   }
 
-  function pintarMomento4(filas) {
-    var vistas = filas.filter(coincide);
-    if (!vistas.length) return "";
-    return '<div class="m-bloque"><h4>4 · Lo que llegó a ser público <span class="mut">(La Gaceta)</span></h4>' +
-      vistas.map(function (r) {
-        return '<div class="m-item">' +
-          '<div class="m-etqs">' +
-          '<span class="etq">' + esc(fechaLegible(r.fecha)) + "</span>" +
-          '<span class="etq">' + esc(r.seccion || "") + "</span>" +
-          badgeTema(r.palabras) +
-          "</div>" +
-          '<p class="m-texto">' + esc((r.texto || "").slice(0, 320)) + ((r.texto || "").length > 320 ? "…" : "") + "</p>" +
-          "</div>";
-      }).join("") + "</div>";
-  }
+  // ------------------------------------------------------------------ armado
 
   function pintar() {
-    if (!ACTUAL) return;
-    var anios = agruparPorAnio(ACTUAL);
-    var claves = Object.keys(anios).sort(function (a, b) { return b.localeCompare(a); });
+    var destino = document.getElementById("f-cuerpo");
+    if (!ACTUAL) { destino.innerHTML = ""; return; }
 
-    var cuerpo = claves.map(function (anio) {
-      var g = anios[anio];
-      var hayAlgo = g.m0.length || g.m1.length || g.m2.length || g.m3.length || g.m4.length;
-      if (!hayAlgo) return "";
-      var htm1 = pintarMomento1(g.m1, ACTUAL);
-      var htm2 = pintarMomento2(g.m2, ACTUAL);
-      var htm4 = pintarMomento4(g.m4);
-      // Si hay palabra clave activa y ningún momento con texto libre la tiene este
-      // año, no vale la pena mostrar el año completo solo por los momentos 0 y 3.
-      if (PALABRA && !htm1 && !htm2 && !htm4) return "";
-      return '<details class="m-anio card" open>' +
-        "<summary>" + anio + "</summary>" +
-        '<div class="m-cuerpo">' +
-        pintarMomento0(g.m0) + htm1 + htm2 + pintarMomento3(g.m3) + htm4 +
-        "</div></details>";
-    }).join("");
+    var r = ACTUAL.resumen || { anios: [], temas: [] };
+    var sinPlata = !r.anios.length;
 
-    $("f-cuerpo").innerHTML = cuerpo || '<div class="vacio">' +
-      (PALABRA ? "Esa palabra clave no aparece en los datos de esta municipalidad." : "No hay datos para esta municipalidad todavía.") +
-      "</div>";
+    destino.innerHTML =
+      '<h2 class="f-titulo">' + esc(ACTUAL.canton.nombre) +
+        ' <span class="mut">· ' + esc(ACTUAL.canton.prov) + "</span></h2>" +
+      (sinPlata ? '<p class="aviso">El SIPP no devolvió datos presupuestarios de esta municipalidad.</p>' : "") +
+      pintarCifras(r) +
+      pintarTabla(r) +
+      pintarTemas(r) +
+      pintarDetalle(ACTUAL);
   }
 
-  function alElegirCanton() {
-    var cod = $("f-canton").value;
-    if (!cod) { ACTUAL = null; $("f-cuerpo").innerHTML = ""; $("f-estado").textContent = ""; return; }
-    cargarCanton(cod).then(function (ficha) {
-      ACTUAL = ficha;
-      $("f-estado").textContent = "";
+  function armarSelector() {
+    var sel = document.getElementById("f-canton");
+    var htm = '<option value="">— elegir cantón —</option>';
+    INDICE.cantones.forEach(function (c) {
+      htm += '<option value="' + esc(c.cod) + '">' + esc(c.nombre) + " (" + esc(c.prov) + ")</option>";
+    });
+    sel.innerHTML = htm;
+  }
+
+  function armarAtajos() {
+    var caja = document.getElementById("f-atajos");
+    if (!caja) return;
+    caja.innerHTML = (INDICE.atajos || []).map(function (a) {
+      return '<button type="button" class="chip" data-palabra="' + esc(a) + '" aria-pressed="false">' + esc(a) + "</button>";
+    }).join("");
+    caja.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-palabra]");
+      if (!b) return;
+      var activa = b.getAttribute("aria-pressed") === "true";
+      caja.querySelectorAll("button[data-palabra]").forEach(function (x) {
+        x.setAttribute("aria-pressed", "false");
+      });
+      if (!activa) { b.setAttribute("aria-pressed", "true"); PALABRA = b.dataset.palabra; }
+      else { PALABRA = null; }
+      if (ACTUAL) pintar();
+    });
+  }
+
+  function cargarCanton(cod) {
+    if (CACHE[cod]) return Promise.resolve(CACHE[cod]);
+    return fetch("datos/ficha/" + cod + ".json")
+      .then(function (r) {
+        if (!r.ok) throw new Error("no se pudo bajar la ficha");
+        return r.json();
+      })
+      .then(function (d) { CACHE[cod] = d; return d; });
+  }
+
+  function alElegir(ev) {
+    var cod = ev.target.value;
+    var estado = document.getElementById("f-estado");
+    if (!cod) { ACTUAL = null; estado.textContent = ""; pintar(); return; }
+    estado.textContent = "Cargando…";
+    cargarCanton(cod).then(function (d) {
+      ACTUAL = d;
+      estado.textContent = "";
       pintar();
-    }).catch(function (e) {
-      $("f-estado").textContent = "No se pudo cargar la ficha (" + e.message + ").";
+    }).catch(function () {
+      estado.textContent = "No se pudo cargar esa municipalidad.";
     });
   }
 
   function arrancar() {
-    cargarIndice().then(function () {
-      armarSelector();
-      armarAtajos();
-      $("f-aviso").textContent = INDICE.aviso || "";
-      $("f-canton").addEventListener("change", alElegirCanton);
-    }).catch(function (e) {
-      $("f-estado").textContent = "No se pudo cargar el índice de la ficha (" + e.message + ").";
-    });
+    fetch("datos/ficha/indice.json")
+      .then(function (r) { return r.json(); })
+      .then(function (ix) {
+        INDICE = ix;
+        armarSelector();
+        armarAtajos();
+        var av = document.getElementById("f-aviso");
+        if (av) av.textContent = ix.aviso;
+        var cob = document.getElementById("f-cobertura");
+        if (cob && ix.aviso_cobertura) cob.textContent = ix.aviso_cobertura;
+        document.getElementById("f-canton").addEventListener("change", alElegir);
+      })
+      .catch(function () {
+        var e = document.getElementById("f-estado");
+        if (e) e.textContent = "No se pudo cargar el índice de municipalidades.";
+      });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", arrancar);
-  } else {
-    arrancar();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar);
+  else arrancar();
 })();
