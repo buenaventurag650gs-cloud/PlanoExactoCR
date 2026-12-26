@@ -156,8 +156,10 @@ def plata_del_anio(filas: list[dict]) -> tuple[float, float, int]:
     for f in filas:
         porMeta[clave_meta(f)].append(f)
     presupuesto = gastado = 0.0
+    usadas = []
     for fs in porMeta.values():
         ultima = sorted(fs, key=lambda f: ORDEN_PERIODO.get(f.get("periodo") or "", 9))[-1]
+        usadas.append(ultima)
         presupuesto += num(ultima.get("presupuesto"))
         gastado += num(ultima.get("gastado"))
 
@@ -165,7 +167,9 @@ def plata_del_anio(filas: list[dict]) -> tuple[float, float, int]:
     # cero: es que no lo reportó, y son cosas muy distintas. Pasa en el 28% de los
     # años: Naranjo, por ejemplo, solo reporta gasto en 2020. Decir "ejecutó 0%" de
     # quien no reportó sería acusarla de algo que el dato no dice.
-    reporto = any(f.get("gastado") for f in filas)
+    # Se mira en las mismas filas que se suman, no en todas: si una meta reportó gasto a
+    # mitad de año y su último corte viene vacío, el año no tiene cifra de cierre.
+    reporto = any(f.get("gastado") for f in usadas)
     return presupuesto, (gastado if reporto else None), len(porMeta)
 
 
@@ -226,7 +230,13 @@ def resumir(momentos: dict[str, list]) -> dict:
     serie = []
     for a in sorted(anios):
         r = anios[a]
+        # Años que solo aparecen por un documento de presupuesto o una liquidación, sin
+        # una sola meta ni publicación: en la tabla serían una fila de guiones.
+        if not r["metas"] and not r["gaceta"] and not r["sicop"]:
+            continue
         pres, gast = r["presupuesto"], r["gastado"]
+        if not r["metas"]:
+            pres, gast = 0.0, None
         ejec = round(gast / pres * 100, 1) if (pres > 0 and gast is not None) else None
         # Hay municipalidades que llenaron mal el formulario semestral: reportan gastado
         # varias veces el presupuesto. Esas cifras se marcan para no compararlas ni
