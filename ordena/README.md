@@ -119,6 +119,14 @@ Todo el modelo vive en `datos/`, declarativo, para que **agregar un cantón sea 
   datos abiertos de SICOP como alternativa), así que este archivo se actualiza a mano, en vivo,
   navegando SICOP, cuando se pide — nunca con un script programado como los de RADAR/SIPP. Es
   público (no pasa por `exigirCuenta`).
+- **`actualizaciones.json`** — por cantón, lo que se sabe de un plan regulador **en proceso** de
+  actualización o modificación que el listado del INVU todavía no refleja con claridad (o
+  refleja solo como una categoría genérica de trámite). No sale de ningún scraper: se llena a
+  mano con lo que se sabe por trabajo profesional, publicaciones de la consultora a cargo,
+  anuncios municipales. Cada cantón puede acumular varias entradas en `actualizaciones`, de más
+  antigua a más reciente — un proceso pasa por etapas (diagnóstico, propuesta, consulta pública,
+  revisión en el INVU, aprobación) y cada una se agrega, nunca se borra la anterior; mismo
+  principio que las vigencias de `zonas.json`. Público (no pasa por `exigirCuenta`).
 
 ## Las dos reglas que no se negocian
 

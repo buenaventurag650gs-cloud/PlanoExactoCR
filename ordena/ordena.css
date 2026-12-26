@@ -83,6 +83,8 @@
 .ficha-canton .cerrar { position: absolute; right: 12px; top: 12px; background: none; border: 0; font-size: 19px; cursor: pointer; color: var(--muted); line-height: 1; padding: 6px; }
 .ficha-canton .enlaces-doc { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .ficha-canton .enlaces-doc p { margin: 4px 0; font-size: 14px; }
+.ficha-canton .actualizacion-doc { border-top: 0; margin-top: 12px; padding: 10px 12px; border-radius: 9px; background: var(--accent-soft); }
+.ficha-canton .actualizacion-doc .gacetas-lista { color: var(--ink); }
 .ficha-canton .compartir { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .ficha-canton .compartir button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer; }
 .ficha-canton .compartir button:hover { border-color: var(--accent); color: var(--ink); }

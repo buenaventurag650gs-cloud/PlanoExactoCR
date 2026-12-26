@@ -99,6 +99,7 @@
     var viejos = filas.filter(function (f) { return f.estado === "viejo"; }).length;
     var tramite = filas.filter(function (f) { return f.tramite; }).length;
     var licitacion = filas.filter(function (f) { return f.licitacion; }).length;
+    var actualizando = filas.filter(function (f) { return f.actualizacion; }).length;
 
     // Mediana de antigüedad entre los que sí tienen plan y año.
     var anios = conPlan.map(function (f) { return f.p.anno; }).filter(Boolean).sort(function (a, b) { return a - b; });
@@ -110,7 +111,8 @@
       { n: viejos, t: "con plan de más de 25 años" },
       { n: mediana ? String(mediana) : "—", t: "año del plan típico (mediana)" },
       { n: tramite, t: "con trámite abierto en el INVU" },
-      { n: licitacion, t: "con licitación real en SICOP para su plan regulador" }
+      { n: licitacion, t: "con licitación real en SICOP para su plan regulador" },
+      { n: actualizando, t: "con una actualización de su plan documentada aquí" }
     ];
     cont.innerHTML = "";
     cajas.forEach(function (c) {
@@ -201,6 +203,49 @@
     est.innerHTML = "<b>Estado según el INVU:</b> ";
     est.appendChild(document.createTextNode(p.cat || "no reportado"));
     fichaCuerpo.appendChild(est);
+
+    // Actualización en curso que se sabe por otra vía (trabajo profesional, anuncios
+    // municipales, la consultora a cargo), más allá de lo que dice el listado del INVU
+    // arriba — ver datos/actualizaciones.json. Va primero porque es lo más nuevo que se sabe
+    // de este plan, antes de entrar a lo ya publicado (Gacetas) o lo que se investigó por
+    // fuera (licitación, enlaces).
+    if (f.actualizacion && f.actualizacion.actualizaciones && f.actualizacion.actualizaciones.length) {
+      var cajaAct = document.createElement("div");
+      cajaAct.className = "enlaces-doc actualizacion-doc";
+      var tituloAct = document.createElement("p");
+      tituloAct.innerHTML = "<b>Actualización del plan regulador" +
+        (f.actualizacion.actualizaciones.length > 1 ? " (de más antigua a más reciente)" : "") + ":</b>";
+      cajaAct.appendChild(tituloAct);
+      var ulAct = document.createElement("ul");
+      ulAct.className = "gacetas-lista";
+      f.actualizacion.actualizaciones.forEach(function (a) {
+        var liAct = document.createElement("li");
+        var partes = [];
+        partes.push(a.etapa || "Etapa no reportada");
+        if (a.fecha) partes.push(a.fecha);
+        if (a.fuente) partes.push("fuente: " + a.fuente);
+        texto(liAct, partes.join(" — "));
+        if (a.nota) {
+          var notaSpan = document.createElement("span");
+          texto(notaSpan, " " + a.nota);
+          liAct.appendChild(notaSpan);
+        }
+        if (a.enlace) {
+          var aAct = document.createElement("a");
+          aAct.href = a.enlace; aAct.target = "_blank"; aAct.rel = "noopener";
+          texto(aAct, " ver fuente →");
+          liAct.appendChild(document.createTextNode(" "));
+          liAct.appendChild(aAct);
+        }
+        ulAct.appendChild(liAct);
+      });
+      cajaAct.appendChild(ulAct);
+      var avisoAct = document.createElement("p");
+      avisoAct.className = "mut";
+      texto(avisoAct, "Esto es información aparte del trámite que reporta el INVU arriba: puede ir más adelantada (o más atrasada) que esa categoría.");
+      cajaAct.appendChild(avisoAct);
+      fichaCuerpo.appendChild(cajaAct);
+    }
 
     if (p.pub) {
       var gac = GACETAS[p.canton] || null;
@@ -388,12 +433,20 @@
           texto(marcaLic, "licitación SICOP");
           c1.appendChild(marcaLic);
         }
+        if (f.actualizacion) {
+          var marcaAct = document.createElement("span");
+          marcaAct.className = "bandera-licencia";
+          marcaAct.title = "Hay una actualización de su plan regulador documentada, más allá de lo que reporta el INVU";
+          texto(marcaAct, "actualización docum.");
+          c1.appendChild(marcaAct);
+        }
         r.appendChild(c1);
 
         var c2 = document.createElement("td");
         texto(c2, p.si ? "Vigente" : (f.estado === "elab" ? "En elaboración" : "No"));
         if (f.tramite) texto(c2, c2.textContent + " · trámite abierto");
         if (f.licitacion) texto(c2, c2.textContent + " · licitación en SICOP");
+        if (f.actualizacion) texto(c2, c2.textContent + " · actualización documentada");
         r.appendChild(c2);
 
         var c3 = document.createElement("td"); c3.className = "num"; texto(c3, p.anno || "—"); r.appendChild(c3);
@@ -611,11 +664,20 @@
       .catch(function () { return { cantones: {} }; });
   }
 
+  // Actualizaciones en curso que se saben por fuera del listado del INVU (datos/actualizaciones.json):
+  // archivo propio de ORDENA, revisado a mano. Si falla o está vacío, la ficha sigue igual, solo
+  // sin esa sección.
+  function pedirActualizaciones() {
+    return fetch("datos/actualizaciones.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { cantones: {} }; })
+      .catch(function () { return { cantones: {} }; });
+  }
+
   cargarRankingIIU();
 
   var GACETAS = {}; // se llena al cargar datos/gacetas.json, usado en abrirFicha más abajo
 
-  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces(), pedirLicitaciones(), pedirGacetas()])
+  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces(), pedirLicitaciones(), pedirGacetas(), pedirActualizaciones()])
     .then(function (res) {
       var geo = res[0];
       var cantones = res[1].cantones || [];
@@ -624,6 +686,7 @@
       var LICITACIONES = res[4].cantones || {};
       licitacionesActualizado = res[4].actualizado || "";
       GACETAS = res[5].cantones || {};
+      var ACTUALIZACIONES = res[6].cantones || {};
 
       var provDe = {};
       cantones.forEach(function (c) {
@@ -650,7 +713,8 @@
           tramite: tramiteAbierto(p.cat),
           tieneZonificacion: !!CON_ZONIFICACION[k],
           enlaces: ENLACES[k] || null,
-          licitacion: lic && lic.tieneLicitacion ? lic.licitaciones : null
+          licitacion: lic && lic.tieneLicitacion ? lic.licitaciones : null,
+          actualizacion: ACTUALIZACIONES[k] || null
         };
       });
 
