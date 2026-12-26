@@ -338,7 +338,13 @@
 
     if (!cuerpo) cuerpo = '<p class="mut">No hay registros con esa palabra clave.</p>';
 
-    return '<p class="mut nota">El dato tal como viene de cada fuente, sin resumir.</p>' + cuerpo;
+    var recorte = ficha.momento1_recortado
+      ? " De las metas presupuestadas se muestran las que tocan alguna palabra clave y las del " +
+        "año en curso; quedan fuera " + miles(ficha.momento1_recortado) + " metas de años anteriores, " +
+        "que están en los datos del SIPP."
+      : "";
+
+    return '<p class="mut nota">El dato tal como viene de cada fuente, sin resumir.' + recorte + "</p>" + cuerpo;
   }
 
   /* El registro crudo son miles de metas con su texto completo: hasta 6 MB en los

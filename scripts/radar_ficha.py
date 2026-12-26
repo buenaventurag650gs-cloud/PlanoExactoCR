@@ -34,6 +34,7 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "radar" / "datos"
 FICHA = DATOS / "ficha"
 DETALLE = FICHA / "detalle"
+ANIO_EN_CURSO = str(dt.date.today().year)
 CANTONES = RAIZ / "data" / "base" / "cantones.json"
 
 # Del momento 0, solo estos documentos son el presupuesto del año. Los demás que
@@ -83,6 +84,21 @@ def programa_norm(txt: str | None) -> str | None:
 def cargar(path: pathlib.Path) -> dict | list:
     with path.open(encoding="utf-8") as f:
         return json.load(f)
+
+
+def escribir_si_cambio(path: pathlib.Path, texto: str) -> bool:
+    """Escribe solo si el contenido es distinto. Devuelve si hubo cambio.
+
+    Importa para el tamaño del repositorio: los bajadores corren todos los días y
+    vuelven a armar la ficha de los 84 cantones. Como el JSON va minificado en una
+    sola línea, cualquier reescritura le cambia el archivo entero a git, aunque el
+    contenido sea idéntico. Comparando antes, un día normal solo cambian los pocos
+    cantones que publicaron algo en La Gaceta.
+    """
+    if path.exists() and path.read_text(encoding="utf-8") == texto:
+        return False
+    path.write_text(texto, encoding="utf-8")
+    return True
 
 
 def num(v) -> float:
@@ -391,10 +407,9 @@ def main() -> int:
     # ---------------------------------------------------------- escribir
 
     FICHA.mkdir(parents=True, exist_ok=True)
-    for viejo in FICHA.glob("*.json"):
-        viejo.unlink()
-    for viejo in DETALLE.glob("*.json"):
-        viejo.unlink()
+    DETALLE.mkdir(parents=True, exist_ok=True)
+    escritos: set[pathlib.Path] = set()
+    cambiados = 0
 
     indice_salida = []
     resúmenes: dict[str, dict] = {}
@@ -413,15 +428,30 @@ def main() -> int:
         # 6 MB en los cantones grandes. Separarlos es la diferencia entre abrir la ficha
         # al instante o bajar seis megas para ver cuatro cifras. El crudo se baja solo si
         # alguien despliega el detalle del final.
-        (FICHA / f"{cod}.json").write_text(
-            json.dumps({"canton": canton, "resumen": resumen},
-                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-        )
-        DETALLE.mkdir(parents=True, exist_ok=True)
-        (DETALLE / f"{cod}.json").write_text(
-            json.dumps({"canton": canton, **momentos},
-                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-        )
+        p_resumen = FICHA / f"{cod}.json"
+        escritos.add(p_resumen)
+        cambiados += escribir_si_cambio(p_resumen, json.dumps(
+            {"canton": canton, "resumen": resumen}, ensure_ascii=False, separators=(",", ":")))
+
+        # Del crudo no va todo: de las metas de planificación solo las que tocan alguna
+        # palabra clave (para poder seguir un tema hasta su texto original, que es lo que
+        # de verdad se consulta) y las del año en curso. Con las 211.000 metas completas
+        # el detalle pesaba 152 MB, que los bajadores volverían a comitear a diario.
+        # El histórico completo sigue en radar/datos/sipp/planificacion/ para auditarlo.
+        m1_crudo = [f for f in momentos["momento1"]
+                    if (f.get("palabras") or []) or f.get("anio") == ANIO_EN_CURSO]
+        p_detalle = DETALLE / f"{cod}.json"
+        escritos.add(p_detalle)
+        cambiados += escribir_si_cambio(p_detalle, json.dumps({
+            "canton": canton,
+            "momento0": momentos["momento0"],
+            "momento1": m1_crudo,
+            "momento1_recortado": len(momentos["momento1"]) - len(m1_crudo),
+            "momento2": momentos["momento2"],
+            "momento3": momentos["momento3"],
+            "momento4": momentos["momento4"],
+        }, ensure_ascii=False, separators=(",", ":")))
+
         indice_salida.append({
             "cod": cod, "nombre": c["nombre"], "prov": c["prov"],
             "n0": len(momentos["momento0"]), "n1": len(momentos["momento1"]),
@@ -458,7 +488,9 @@ def main() -> int:
         "quiere decir que el SIPP no devolvió datos suyos ese año. En los años viejos "
         "faltan municipalidades, y en los recientes están las 84."
     )
-    (FICHA / "indice.json").write_text(
+    p_indice = FICHA / "indice.json"
+    escritos.add(p_indice)
+    cambiados += escribir_si_cambio(p_indice,
         json.dumps({
             "generado": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
             "anio_en_curso": str(dt.date.today().year),
@@ -467,10 +499,16 @@ def main() -> int:
             "atajos": [{"clave": a, "etiqueta": ETIQUETAS.get(a, a)} for a in ATAJOS],
             "pais": pais,
             "cantones": sorted(indice_salida, key=lambda c: c["nombre"]),
-        }, ensure_ascii=False, indent=1),
-        encoding="utf-8",
-    )
+        }, ensure_ascii=False, indent=1))
+
+    # Cantones que salieron del todo (dejaron de tener datos): su archivo ya no vale.
+    for carpeta in (FICHA, DETALLE):
+        for viejo in carpeta.glob("*.json"):
+            if viejo not in escritos:
+                viejo.unlink()
+
     print(f"Ficha armada para {len(indice_salida)} cantones con algún dato, de {len(cantones_crudos)}.", flush=True)
+    print(f"Archivos reescritos: {cambiados} (los demás quedaron igual).", flush=True)
     print(f"Referencia nacional calculada para {len(pais)} años.", flush=True)
     return 0
 
