@@ -148,3 +148,9 @@ requisito para revisar cualquier plan regulador, así que los archivos de todos 
 tramitados por el proceso moderno existen ahí aunque no estén publicados. La vía es una
 **solicitud de acceso a la información pública al INVU**, y por eso la rutina de ingesta en lote
 ya está lista para recibirlos.
+
+Esa solicitud ya está redactada en [`docs/solicitud-invu.md`](../docs/solicitud-invu.md), con el
+fundamento legal, el vocabulario del propio Manual del INVU (para que no se pueda contestar «eso
+no existe») y la respuesta anticipada a las dos negativas previsibles. **Falta llenar los datos
+personales y enviarla**: es el paso de mayor rendimiento que queda pendiente, y no depende de
+escribir una línea de código.
