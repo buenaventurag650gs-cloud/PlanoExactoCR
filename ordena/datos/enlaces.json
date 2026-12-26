@@ -83,7 +83,7 @@
       "reglamento": { "url": "https://munigoicoechea.go.cr/inicio/wp-content/uploads/2024/11/Reglamento-de-zonificacion-MIRS-PRUSG.pdf", "titulo": "Reglamento I — Reglamento de Zonificación (enero de 2000)" },
       "cartografia": null,
       "confianza": "oficial_confirmado",
-      "nota": "PDF directo de munigoicoechea.go.cr. OJO: el reglamento es de enero de 2000, no de 2024 — una revisión anterior anotó acá un 'Mapa Oficial 2024 y Zonificación 2024' que no se pudo confirmar y se quitó. El cantón está actualizando su plan: ProDUS-UCR publicó la etapa de diagnóstico en el portal de transparencia municipal."
+      "nota": "PDF directo de munigoicoechea.go.cr. OJO: el reglamento vigente es de enero de 2000; hay una actualización completa en trámite desde 2024 — ver su ficha en la portada, sección 'Actualización del plan regulador'."
     },
     "GRECIA": {
       "reglamento": null,
@@ -92,10 +92,10 @@
       "nota": "Solo cartografía académica; no se encontró el reglamento oficial."
     },
     "LA UNION": {
-      "reglamento": { "url": "https://vlex.co.cr/", "titulo": "Reglamento de Renovación Urbana (27-sep-2023)" },
+      "reglamento": { "url": "https://vlex.co.cr/vid/reglamento-renovacion-urbana-municipalidad-946131106", "titulo": "Reglamento de Renovación Urbana (27-sep-2023)" },
       "cartografia": null,
       "confianza": "sin_verificar",
-      "nota": "No se halló el reglamento general completo, solo el de renovación urbana. Una nota de prensa confirma que el PR de 2023 es real (\"quinto cantón con plan regulador actualizado\")."
+      "nota": "Página específica de vLex con el texto (no un PDF propio de la municipalidad: no se encontró uno). No se halló el reglamento general completo, solo el de renovación urbana. Una nota de prensa confirma que el PR de 2023 es real (\"quinto cantón con plan regulador actualizado\")."
     },
     "MORAVIA": {
       "reglamento": { "url": "https://moravia.go.cr/wp-content/uploads/2020/09/Reglamento-plan-regulador-vigente.pdf", "titulo": "Reglamento Plan Regulador de Moravia" },
@@ -104,34 +104,34 @@
       "nota": "Publicado directo por la municipalidad (moravia.go.cr); aprobado por el Concejo Municipal en 1998-2000 y por el INVU en abril 2000."
     },
     "MONTES DE OCA": {
-      "reglamento": { "url": "https://produs.ucr.ac.cr/", "titulo": "Plan Regulador de Montes de Oca, Vols. 1–8 (PRODUS-UCR)" },
+      "reglamento": { "url": "https://produs.ucr.ac.cr/wp-content/uploads/2019/12/Plan-Regulador-de-Montes-de-Oca.-Vols.-1-8.pdf", "titulo": "Plan Regulador de Montes de Oca, Vols. 1–8 (PRODUS-UCR)" },
       "cartografia": null,
       "confianza": "sin_verificar",
-      "nota": "Documento extenso de consultoría UCR/PRODUS; no se confirmó si es la versión vigente publicada en Gaceta. No confundir con el cantón Montes de Oro (Puntarenas), que no está en esta lista."
+      "nota": "PDF directo de produs.ucr.ac.cr (2001); no se confirmó si es la versión vigente publicada en Gaceta. OJO: la Municipalidad impulsa desde 2026 una actualización de este plan, en discusión pública (Delfino.cr, set. y dic. 2026) — este documento es el que estaría vigente, no la propuesta nueva. No confundir con el cantón Montes de Oro (Puntarenas), que no está en esta lista."
     },
     "NICOYA": {
-      "reglamento": { "url": "https://vozdeguanacaste.com/", "titulo": "Propuesta — Informe Final Comisión Plan Regulador de Nicoya" },
+      "reglamento": { "url": "https://www.vozdeguanacaste.com/i/images/06_12/PropuestainformefinalComisionplanreguladordeNicoya.pdf", "titulo": "Propuesta — Informe Final Comisión Plan Regulador de Nicoya" },
       "cartografia": null,
       "confianza": "sin_verificar",
-      "nota": "Coberturas de prensa (2020, 2023) describen un proceso incierto o inconcluso; el de 1983 parece no estar digitalizado. Sámara tiene un programa del ICT (Gestión Integral de Destinos), distinto del PRC bajo Ley 6043."
+      "nota": "PDF directo de vozdeguanacaste.com. OJO: no es el reglamento — es el informe de una comisión de la sociedad civil que recomendó rechazar la propuesta de 2012. El plan vigente de Nicoya es de 1983 (Gaceta N°18) y el propio INVU lo marca \"en proceso de actualización\" — ver su ficha en la portada, sección \"Actualización del plan regulador\". Sámara tiene un programa del ICT (Gestión Integral de Destinos), distinto del PRC bajo Ley 6043."
     },
     "OSA": {
-      "reglamento": { "url": "https://produs.ucr.ac.cr/", "titulo": "Plan Regulador Cantonal de Osa — Borrador de Reglamentos, Propuestas y Anexos" },
+      "reglamento": { "url": "https://produs.ucr.ac.cr/wp-content/uploads/2019/12/Plan-Regulador-cantonal-de-Osa-Borrador-de-Reglamentos-Propuestas-y-Anexos.pdf", "titulo": "Plan Regulador Cantonal de Osa — Borrador de Reglamentos, Propuestas y Anexos" },
       "cartografia": null,
       "confianza": "sin_verificar",
-      "nota": "Es un borrador de consultoría (PRODUS-UCR), no la versión publicada en Gaceta."
+      "nota": "PDF directo de produs.ucr.ac.cr. Es un borrador de consultoría (PRODUS-UCR), no la versión publicada en Gaceta."
     },
     "POCOCI": {
-      "reglamento": { "url": "https://produs.ucr.ac.cr/", "titulo": "Diagnóstico Plan Regulador de Pococí (tomos)" },
+      "reglamento": { "url": "https://produs.ucr.ac.cr/wp-content/uploads/2019/12/Diagn%C3%B3stico-Plan-Regulador-de-Poc%C3%B3c%C3%AD.pdf", "titulo": "Diagnóstico Plan Regulador de Pococí (tomos)" },
       "cartografia": null,
       "confianza": "sin_verificar",
-      "nota": "Solo el diagnóstico, no el reglamento final vigente."
+      "nota": "PDF directo de produs.ucr.ac.cr (2006). Solo el diagnóstico, no el reglamento final vigente."
     },
     "PUNTARENAS": {
-      "reglamento": { "url": "https://www.invu.go.cr/", "titulo": "Plan Proyecto Renovación Urbana Puntarenas (Zona La Punta)" },
+      "reglamento": { "url": "https://invu.go.cr/documents/20181/26743/Plan+Proyecto+Renovaci%C3%B3n+Urbana+Puntarenas+%28Zona+La+Punta%29/76dd76ef-00dd-4873-b77e-6a5b732fa42d", "titulo": "Plan Proyecto Renovación Urbana Puntarenas (Zona La Punta)" },
       "cartografia": null,
       "confianza": "sin_verificar",
-      "nota": "Cubre solo el sector La Punta, no el cantón completo. No se encontró el PR cantonal íntegro."
+      "nota": "PDF directo de invu.go.cr. Cubre solo el sector La Punta, no el cantón completo (vigente desde 2006, Gaceta N°93). No se encontró el reglamento cantonal íntegro."
     },
     "PARAISO": {
       "reglamento": { "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=101522&param2=139994&param3=1&param4=", "titulo": "Plan Regulador del Cantón de Paraíso, Reglamento de Zonificación (SINALEVI, Reglamento municipal 294 del 26/12/2023)" },
@@ -140,10 +140,10 @@
       "nota": "Versión única y vigente según SINALEVI; no se buscó un PDF propio en muniparaiso.go.cr (donde circula también un borrador anterior de 2023, ya superado por este reglamento)."
     },
     "PEREZ ZELEDON": {
-      "reglamento": { "url": "https://kimuk.conare.ac.cr/", "titulo": "Diagnóstico — Plan Regulador de Pérez Zeledón, Tomo I Físico-Ambiental" },
+      "reglamento": { "url": "https://produs.ucr.ac.cr/wp-content/uploads/2019/12/Diagn%C3%B3stico-del-Plan-Regulador-de-P%C3%A9rez-Zeled%C3%B3n.pdf", "titulo": "Diagnóstico — Plan Regulador de Pérez Zeledón, Tomo I Físico-Ambiental" },
       "cartografia": null,
       "confianza": "sin_verificar",
-      "nota": "Solo diagnóstico. La cabecera de este cantón es San Isidro de El General — no confundir con el cantón San Isidro (Heredia), que es otro cantón en esta misma lista."
+      "nota": "PDF directo de produs.ucr.ac.cr (2007). Solo diagnóstico. La cabecera de este cantón es San Isidro de El General — no confundir con el cantón San Isidro (Heredia), que es otro cantón en esta misma lista."
     },
     "SAN CARLOS": {
       "reglamento": { "url": "https://munisc.go.cr/", "titulo": "Portal municipal — Zonificación 2021, Renovación Urbana 2021, Vialidad 2021, Fraccionamiento, Desarrollo Sostenible (set completo)" },
