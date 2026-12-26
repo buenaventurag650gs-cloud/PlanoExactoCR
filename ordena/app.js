@@ -32,6 +32,14 @@
     return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
   }
 
+  // Versión de clave() para el enlace de la URL: minúsculas, sin tildes, con guiones en vez
+  // de espacios — para que cada cantón tenga una dirección propia que se pueda compartir o
+  // guardar (#canton=san-jose), sin depender de encontrarlo primero en el mapa o la tabla.
+  function slugCanton(s) {
+    return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
   // ¿Hay un trámite abierto en el INVU? Se lee del texto del estado, sin resumirlo.
   // Ojo con "Sin Proceso en el INVU": esa frase contiene la palabra "proceso" pero significa
   // justo lo contrario, así que se descarta primero.
@@ -157,7 +165,13 @@
   var licitacionesActualizado = ""; // se llena al cargar datos/licitaciones.json, abajo
   var fichaEl = document.getElementById("ficha");
   var fichaCuerpo = document.getElementById("fichaCuerpo");
-  document.getElementById("fichaCerrar").addEventListener("click", function () { fichaEl.hidden = true; });
+  var cambiandoHashInterno = false; // evita que abrirFicha() y el listener de hashchange se disparen entre sí
+  document.getElementById("fichaCerrar").addEventListener("click", function () {
+    fichaEl.hidden = true;
+    cambiandoHashInterno = true;
+    history.pushState(null, "", location.pathname + location.search);
+    cambiandoHashInterno = false;
+  });
 
   function fila(dl, etiqueta, valor) {
     var dt = document.createElement("dt"); texto(dt, etiqueta);
@@ -283,7 +297,36 @@
       fichaCuerpo.appendChild(caja);
     }
 
+    // Enlace directo a esta ficha: así cada municipalidad tiene su propia dirección para
+    // compartir o guardar, aunque todavía no tenga visor normativo.
+    var slug = slugCanton(p.canton);
+    var compartir = document.createElement("div");
+    compartir.className = "compartir";
+    var btCopiar = document.createElement("button");
+    btCopiar.type = "button";
+    texto(btCopiar, "Copiar enlace a esta ficha");
+    btCopiar.addEventListener("click", function () {
+      var url = location.origin + location.pathname + "#canton=" + slug;
+      var hecho = function () {
+        texto(btCopiar, "Enlace copiado ✓");
+        setTimeout(function () { texto(btCopiar, "Copiar enlace a esta ficha"); }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(hecho, hecho);
+      } else {
+        hecho();
+      }
+    });
+    compartir.appendChild(btCopiar);
+    fichaCuerpo.appendChild(compartir);
+
     fichaEl.hidden = false;
+    if (!cambiandoHashInterno) {
+      cambiandoHashInterno = true;
+      history.pushState(null, "", "#canton=" + slug);
+      cambiandoHashInterno = false;
+    }
+    fichaEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // ---------- Tabla por provincia ----------
@@ -491,6 +534,52 @@
     catch (e) { mapa.setView([9.9, -84.1], 8); }
   }
 
+  // ---------- Ir directo a una municipalidad (buscador + enlace #canton=…) ----------
+  // Se arma recién cuando filas/porSlug ya existen (después de cargar los datos), pero el
+  // hash de la URL puede venir desde antes (alguien pegó un enlace): por eso se revisa acá,
+  // una vez que ya hay con qué resolverlo, y no en el arranque de la página.
+  function activarNavegacionCantones(filas, porSlug) {
+    var form = document.getElementById("irCantonForm");
+    var input = document.getElementById("irCanton");
+    var datalist = document.getElementById("listaCantones");
+
+    datalist.innerHTML = "";
+    filas.slice().sort(function (a, b) { return a.p.canton.localeCompare(b.p.canton, "es"); })
+      .forEach(function (f) {
+        var op = document.createElement("option");
+        op.value = f.p.canton;
+        datalist.appendChild(op);
+      });
+
+    function irA(nombreOSlug) {
+      var s = slugCanton(nombreOSlug);
+      var f = porSlug[s];
+      if (!f) {
+        // Puede que haya escrito el nombre sin elegirlo del datalist: busca por coincidencia
+        // de clave exacta antes de rendirse.
+        f = filas.filter(function (x) { return clave(x.p.canton) === clave(nombreOSlug); })[0] || null;
+      }
+      if (f) abrirFicha(f);
+      return !!f;
+    }
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var ok = irA(input.value);
+      if (ok) input.value = "";
+    });
+
+    window.addEventListener("hashchange", function () {
+      if (cambiandoHashInterno) return;
+      var m = /^#canton=(.+)$/.exec(location.hash);
+      if (m) irA(decodeURIComponent(m[1]));
+    });
+
+    // Si la página se abrió con un enlace directo a un cantón (#canton=…), abrilo ya.
+    var m0 = /^#canton=(.+)$/.exec(location.hash);
+    if (m0) irA(decodeURIComponent(m0[1]));
+  }
+
   // ---------- Arranque ----------
   pintarLeyenda();
 
@@ -566,11 +655,16 @@
       });
 
       var porClave = {};
-      filas.forEach(function (f) { porClave[clave(f.p.canton)] = f; });
+      var porSlug = {};
+      filas.forEach(function (f) {
+        porClave[clave(f.p.canton)] = f;
+        porSlug[slugCanton(f.p.canton)] = f;
+      });
 
       pintarCifras(filas);
       pintarMapa(geo, filas, porClave);
       pintarProvincias(filas);
+      activarNavegacionCantones(filas, porSlug);
     })
     .catch(function (e) {
       var cont = document.getElementById("cifras");

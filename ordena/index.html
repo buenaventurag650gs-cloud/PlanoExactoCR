@@ -31,21 +31,32 @@
       El mapa nacional de abajo no usa ni un polígono de zonificación: se arma solo con el
       listado del INVU y la publicación de cada plan en La Gaceta. Muestra, para los 84
       cantones, si hay plan regulador vigente, de qué año es, si cubre todo el cantón o solo
-      una parte, y en qué trámite está. Hacé clic en un cantón para ver su ficha. Más abajo,
-      el ranking de intensidad urbana sí consulta en vivo la zonificación de los cantones que
-      ya tienen su equivalencia al transecto (ver el visor normativo).
+      una parte, y en qué trámite está. Hacé clic en un cantón del mapa o de la tabla, o
+      buscalo acá abajo, para ver su ficha completa con historial. Más abajo, el ranking de
+      intensidad urbana sí consulta en vivo la zonificación de los cantones que ya tienen su
+      equivalencia al transecto (ver el visor normativo).
     </p>
   </div>
 
   <div class="cifras" id="cifras" aria-live="polite"></div>
 
+  <form class="ir-canton" id="irCantonForm" role="search">
+    <label for="irCanton">Ir directo a una municipalidad</label>
+    <div class="ir-canton-fila">
+      <input type="text" id="irCanton" name="irCanton" list="listaCantones" placeholder="Escribí el nombre de un cantón… (ej. Escazú, Pococí, San Carlos)" autocomplete="off">
+      <datalist id="listaCantones"></datalist>
+      <button type="submit">Ver ficha →</button>
+    </div>
+  </form>
+
   <div class="mapa-nacional">
     <div id="mapa"></div>
-    <aside class="ficha-canton" id="ficha" hidden aria-live="polite">
-      <button type="button" class="cerrar" id="fichaCerrar" aria-label="Cerrar ficha">✕</button>
-      <div id="fichaCuerpo"></div>
-    </aside>
   </div>
+
+  <section class="ficha-canton" id="ficha" hidden aria-live="polite" tabindex="-1">
+    <button type="button" class="cerrar" id="fichaCerrar" aria-label="Cerrar ficha">✕</button>
+    <div id="fichaCuerpo"></div>
+  </section>
 
   <div class="leyenda">
     <h3>Cómo leer el mapa</h3>
