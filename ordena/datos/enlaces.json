@@ -80,10 +80,10 @@
       "nota": "Texto consolidado en SINALEVI, con versiones anterior y vigente disponibles; no se localizó un PDF propio en el sitio municipal."
     },
     "GOICOECHEA": {
-      "reglamento": { "url": "https://transparencia.munigoicoechea.go.cr/", "titulo": "Reglamento General, Zonificación, Fraccionamientos, Vialidad, Construcciones, Renovación, RDS (set completo)" },
-      "cartografia": { "url": "https://transparencia.munigoicoechea.go.cr/", "titulo": "Mapa Oficial 2024 y Zonificación 2024 (PDF)" },
+      "reglamento": { "url": "https://munigoicoechea.go.cr/inicio/wp-content/uploads/2024/11/Reglamento-de-zonificacion-MIRS-PRUSG.pdf", "titulo": "Reglamento I — Reglamento de Zonificación (enero de 2000)" },
+      "cartografia": null,
       "confianza": "oficial_confirmado",
-      "nota": "El mejor caso encontrado después de Escazú y Cartago: reglamento completo y mapas oficiales en el portal de transparencia municipal. Buen candidato para ser el próximo cantón de ORDENA."
+      "nota": "PDF directo de munigoicoechea.go.cr. OJO: el reglamento es de enero de 2000, no de 2024 — una revisión anterior anotó acá un 'Mapa Oficial 2024 y Zonificación 2024' que no se pudo confirmar y se quitó. El cantón está actualizando su plan: ProDUS-UCR publicó la etapa de diagnóstico en el portal de transparencia municipal."
     },
     "GRECIA": {
       "reglamento": null,
@@ -146,10 +146,10 @@
       "nota": "Solo diagnóstico. La cabecera de este cantón es San Isidro de El General — no confundir con el cantón San Isidro (Heredia), que es otro cantón en esta misma lista."
     },
     "SAN CARLOS": {
-      "reglamento": { "url": "https://munisc.go.cr/", "titulo": "Zonificación 2021, Renovación Urbana 2021, Vialidad 2021, Fraccionamiento, Desarrollo Sostenible (set completo)" },
+      "reglamento": { "url": "https://munisc.go.cr/", "titulo": "Portal municipal — Zonificación 2021, Renovación Urbana 2021, Vialidad 2021, Fraccionamiento, Desarrollo Sostenible (set completo)" },
       "cartografia": null,
-      "confianza": "oficial_confirmado",
-      "nota": "Set de reglamentos completo publicado por la municipalidad; no se identificó un mapa aparte."
+      "confianza": "sin_verificar",
+      "nota": "El enlace es la raíz del sitio municipal, no el PDF: hay que navegar hasta la sección de reglamentos. Baja a sin_verificar hasta que se consiga la dirección directa del documento."
     },
     "QUEPOS": {
       "reglamento": { "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=48731&param2=51972&param3=1&param4=", "titulo": "Plan Director Urbano del Cantón de Quepos, Reglamento del Plan Regulador del Casco Urbano (SINALEVI, Reglamento municipal 321 del 26/04/2002)" },
