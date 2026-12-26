@@ -228,7 +228,8 @@ def resumir(momentos: dict[str, list]) -> dict:
         alerta = None
         if ejec is not None and ejec > 150:
             alerta = "gastado muy por encima de lo presupuestado: la municipalidad llenó el reporte de forma inconsistente"
-        elif pres > 0 and gast == 0:
+        elif pres > 0 and gast == 0 and a != ANIO_EN_CURSO:
+            # En el año en curso que no haya gasto reportado es lo normal, no un error.
             alerta = "sin nada gastado reportado"
         serie.append({
             "anio": a,

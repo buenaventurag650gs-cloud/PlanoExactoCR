@@ -169,8 +169,8 @@
 
       return '<tr class="' + clases.join(" ") + '">' +
         "<th>" + esc(f.anio) + (enCurso ? ' <span class="etq">en curso</span>' : "") + "</th>" +
-        "<td>" + plataCorta(f.presupuesto) + "</td>" +
-        "<td>" + plataCorta(f.gastado) + "</td>" +
+        '<td class="num">' + plataCorta(f.presupuesto) + "</td>" +
+        '<td class="num">' + plataCorta(f.gastado) + "</td>" +
         '<td class="col-ejec">' + ejecCelda + "</td>" +
         '<td class="num">' + (f.sin_ejecutar != null ? plataCorta(f.sin_ejecutar) : "—") + "</td>" +
         '<td class="num">' + f.metas + "</td>" +
@@ -201,30 +201,40 @@
     var planeo = t.plan_metas > 0;
     var compro = t.compra_lineas > 0;
     var publico = t.gaceta_publicaciones > 0;
-    var gastoPoco = t.plan_presupuesto && t.plan_gastado != null &&
-      t.plan_gastado < t.plan_presupuesto * 0.5;
+    var anios = t.plan_anios.length;
+
+    /* Dos cosas distintas pueden estar rotas, y conviene decir las dos: que la plata
+     * asignada no se gastara, y que la cadena entre fuentes se corte. Lo primero suele
+     * ser lo más llamativo —presupuestar algo catorce años y gastar un tercio— y antes
+     * quedaba tapado por lo segundo. */
+    var frases = [];
+    var clase = "completo";
+
+    if (planeo && t.plan_ejecucion != null && t.plan_ejecucion < 60) {
+      frases.push("Lo presupuestó " + anios + (anios === 1 ? " año" : " años") +
+        " y gastó el " + t.plan_ejecucion + "% de lo que le asignó.");
+      clase = "roto";
+    } else if (planeo && anios >= 5) {
+      frases.push("Lo presupuestó " + anios + " años distintos.");
+    }
 
     if (planeo && !compro && !publico) {
-      return { clase: "roto", texto: "Lo presupuestó " + t.plan_anios.length +
-        (t.plan_anios.length === 1 ? " año" : " años") + ", pero no aparece ni en el programa de " +
-        "adquisiciones ni publicado en La Gaceta." };
+      frases.push(frases.length
+        ? "No aparece ni en el programa de adquisiciones ni publicado en La Gaceta."
+        : "Lo presupuestó " + anios + (anios === 1 ? " año" : " años") + ", pero no aparece ni en el " +
+          "programa de adquisiciones ni publicado en La Gaceta.");
+      clase = "roto";
+    } else if (planeo && publico && !compro) {
+      frases.push("Llegó a publicarse en La Gaceta, pero no aparece en el programa de adquisiciones de SICOP.");
+      if (clase !== "roto") clase = "parcial";
+    } else if (planeo && compro && !publico) {
+      frases.push("Anunció que lo iba a comprar, pero todavía no aparece publicado en La Gaceta.");
+      if (clase !== "roto") clase = "parcial";
+    } else if (planeo && compro && publico) {
+      frases.push("Aparece en las tres fuentes: presupuestado, anunciado como compra y publicado.");
     }
-    if (planeo && publico && !compro) {
-      return { clase: "parcial", texto: "Lo presupuestó y llegó a publicarse en La Gaceta, pero no " +
-        "aparece en el programa de adquisiciones de SICOP." };
-    }
-    if (planeo && compro && !publico) {
-      return { clase: "parcial", texto: "Lo presupuestó y anunció que lo iba a comprar, pero todavía no " +
-        "aparece publicado en La Gaceta." };
-    }
-    if (planeo && compro && publico) {
-      return { clase: "completo", texto: "Aparece en las tres fuentes: presupuestado, anunciado como " +
-        "compra y publicado." };
-    }
-    if (gastoPoco) {
-      return { clase: "parcial", texto: "Tiene plata asignada, pero gastó menos de la mitad." };
-    }
-    return null;
+
+    return frases.length ? { clase: clase, texto: frases.join(" ") } : null;
   }
 
   function eslabon(rotulo, activo, detalle) {
@@ -258,7 +268,12 @@
             t.plan_metas > 0
               ? esc(anios) + "<br>" + plataCorta(t.plan_presupuesto) + " asignados, " +
                 plataCorta(t.plan_gastado) + " gastados" +
-                (ejecTema != null ? " (" + ejecTema + "%)" : "")
+                (ejecTema != null
+                  ? " (" + ejecTema + "%)"
+                  : (t.plan_gastado > t.plan_presupuesto
+                      ? '<br><span class="mut">el reporte de la municipalidad no cuadra: ' +
+                        "da más gastado que asignado</span>"
+                      : ""))
               : "sin rastro") +
           eslabon("Anunciado en SICOP", t.compra_lineas > 0,
             t.compra_lineas > 0
