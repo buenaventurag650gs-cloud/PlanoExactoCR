@@ -58,6 +58,8 @@
 .ficha-canton dt { color: var(--muted); }
 .ficha-canton dd { margin: 0; }
 .ficha-canton .gaceta { font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.45; word-break: break-word; }
+.ficha-canton .gacetas-lista { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.ficha-canton .gacetas-lista li { margin-bottom: 2px; }
 .ficha-canton .cerrar { position: absolute; right: 8px; top: 8px; background: none; border: 0; font-size: 17px; cursor: pointer; color: var(--muted); line-height: 1; padding: 4px; }
 .ficha-canton .enlaces-doc { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .ficha-canton .enlaces-doc p { margin: 4px 0; font-size: 13.5px; }

@@ -151,11 +151,39 @@
     fichaCuerpo.appendChild(est);
 
     if (p.pub) {
-      var g = document.createElement("p");
-      g.className = "gaceta";
-      g.innerHTML = "<b>Publicación en La Gaceta:</b> ";
-      g.appendChild(document.createTextNode(p.pub));
-      fichaCuerpo.appendChild(g);
+      var gac = GACETAS[p.canton] || null;
+      if (gac && gac.publicaciones && gac.publicaciones.length) {
+        var gTit = document.createElement("p");
+        gTit.className = "gaceta";
+        gTit.innerHTML = "<b>Publicaciones en La Gaceta" + (gac.publicaciones.length > 1 ? " (de más antigua a más reciente)" : "") + ":</b>";
+        fichaCuerpo.appendChild(gTit);
+        var ulGac = document.createElement("ul");
+        ulGac.className = "gacetas-lista";
+        gac.publicaciones.forEach(function (pu) {
+          var liGac = document.createElement("li");
+          var partes = [];
+          if (pu.alcance) partes.push("Alcance N°" + pu.alcance);
+          partes.push(pu.gaceta ? "Gaceta N°" + pu.gaceta : "Gaceta sin número reportado");
+          partes.push(pu.fecha);
+          var linea = partes.join(" — ");
+          if (pu.nota) linea += " (" + pu.nota + ")";
+          texto(liGac, linea);
+          ulGac.appendChild(liGac);
+        });
+        fichaCuerpo.appendChild(ulGac);
+        if (gac.revisar) {
+          var avisoGac = document.createElement("p");
+          avisoGac.className = "mut";
+          texto(avisoGac, "El separado automático de esta lista no quedó seguro del todo; texto original del INVU: " + gac.original);
+          fichaCuerpo.appendChild(avisoGac);
+        }
+      } else {
+        var g = document.createElement("p");
+        g.className = "gaceta";
+        g.innerHTML = "<b>Publicación en La Gaceta:</b> ";
+        g.appendChild(document.createTextNode(p.pub));
+        fichaCuerpo.appendChild(g);
+      }
     }
 
     if (f.tieneZonificacion) {
@@ -455,9 +483,21 @@
       .catch(function () { return { cantones: {} }; });
   }
 
+  // Cronología de publicaciones en La Gaceta (datos/gacetas.json), parseada del mismo texto
+  // libre que ya trae planes_reguladores.geojson en p.pub — ver scripts/parsear_gacetas_ordena.py.
+  // Archivo propio de ORDENA (no del Worker principal): si falla, la ficha sigue mostrando el
+  // texto crudo de p.pub como hacía antes.
+  function pedirGacetas() {
+    return fetch("datos/gacetas.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { cantones: {} }; })
+      .catch(function () { return { cantones: {} }; });
+  }
+
   cargarRankingIIU();
 
-  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces(), pedirLicitaciones()])
+  var GACETAS = {}; // se llena al cargar datos/gacetas.json, usado en abrirFicha más abajo
+
+  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces(), pedirLicitaciones(), pedirGacetas()])
     .then(function (res) {
       var geo = res[0];
       var cantones = res[1].cantones || [];
@@ -465,6 +505,7 @@
       var ENLACES = res[3].cantones || {};
       var LICITACIONES = res[4].cantones || {};
       licitacionesActualizado = res[4].actualizado || "";
+      GACETAS = res[5].cantones || {};
 
       var provDe = {};
       cantones.forEach(function (c) {

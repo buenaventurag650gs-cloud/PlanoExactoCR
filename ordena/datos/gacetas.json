@@ -1,0 +1,716 @@
+{
+  "_nota": "Cronología de publicaciones en La Gaceta por cantón, parseada del campo de texto libre 'pub' del listado del INVU (data/planes_reguladores.geojson). 'revisar: true' significa que el parseo automático no quedó seguro de haber separado bien las menciones de ese cantón: el texto original siempre va en 'original', sin tocar, para que la interfaz nunca pierda el dato fuente. Generado por scripts/parsear_gacetas_ordena.py — no editar a mano, corregir el script o el dato de origen.",
+  "generado": "2026-12-25",
+  "cantones": {
+    "Cartago": {
+      "original": "Alcance N° 121 - Gaceta N° 120 - 02/07/2024",
+      "publicaciones": [
+        {
+          "fecha": "2024-07-02",
+          "gaceta": "120",
+          "alcance": "121"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Desamparados": {
+      "original": "Gaceta N° 243 18/12/07",
+      "publicaciones": [
+        {
+          "fecha": "2007-12-18",
+          "gaceta": "243",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Alajuela": {
+      "original": "Gaceta N° 182 17/09/2004",
+      "publicaciones": [
+        {
+          "fecha": "2004-09-17",
+          "gaceta": "182",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Alajuelita": {
+      "original": "Alcance N° 26  Gaceta N° 49 12/03/2026",
+      "publicaciones": [
+        {
+          "fecha": "2026-03-12",
+          "gaceta": "49",
+          "alcance": "26"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Alvarado": {
+      "original": "Alcance N° 94 Gaceta N°111  9/06/2016",
+      "publicaciones": [
+        {
+          "fecha": "2016-06-09",
+          "gaceta": "111",
+          "alcance": "94"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Barva": {
+      "original": "Alcance N°241 de Gaceta N°227 07/12/2023",
+      "publicaciones": [
+        {
+          "fecha": "2023-12-07",
+          "gaceta": "227",
+          "alcance": "241"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Belén": {
+      "original": "Alcance N° 4 Gaceta N° 19 28/01/1997 - Gaceta N° 59 23/03/2007",
+      "publicaciones": [
+        {
+          "fecha": "1997-01-28",
+          "gaceta": "19",
+          "alcance": "4"
+        },
+        {
+          "fecha": "2007-03-23",
+          "gaceta": "59",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Buenos Aires": {
+      "original": "Gaceta N° 70 09/04/1984 - Gaceta N°46 05/03/2004 - Gaceta N° 241 11/12/1998 - Gaceta N° 200 19/10/2006",
+      "publicaciones": [
+        {
+          "fecha": "1984-04-09",
+          "gaceta": "70",
+          "alcance": null
+        },
+        {
+          "fecha": "2004-03-05",
+          "gaceta": "46",
+          "alcance": null
+        },
+        {
+          "fecha": "1998-12-11",
+          "gaceta": "241",
+          "alcance": null
+        },
+        {
+          "fecha": "2006-10-19",
+          "gaceta": "200",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Cañas": {
+      "original": "Gaceta N° 137 18/07/1980 - Gaceta N° 07 10/01/2003 - Gaceta N° 201 20/10/2006 - Gaceta N° 236 08/12/2006",
+      "publicaciones": [
+        {
+          "fecha": "1980-07-18",
+          "gaceta": "137",
+          "alcance": null
+        },
+        {
+          "fecha": "2003-01-10",
+          "gaceta": "07",
+          "alcance": null
+        },
+        {
+          "fecha": "2006-10-20",
+          "gaceta": "201",
+          "alcance": null
+        },
+        {
+          "fecha": "2006-12-08",
+          "gaceta": "236",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Corredores": {
+      "original": "Gaceta N° 226 24/11/1982",
+      "publicaciones": [
+        {
+          "fecha": "1982-11-24",
+          "gaceta": "226",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Coto Brus": {
+      "original": "Gaceta N° 231 02/12/1981",
+      "publicaciones": [
+        {
+          "fecha": "1981-12-02",
+          "gaceta": "231",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Curridabat": {
+      "original": "\tGaceta N° 215 13/11/1990 - Gaceta N° 197 15/10/1993 Alcance: 129, Gaceta N° 225 21/11/2013",
+      "publicaciones": [
+        {
+          "fecha": "1990-11-13",
+          "gaceta": "215",
+          "alcance": null
+        },
+        {
+          "fecha": "1993-10-15",
+          "gaceta": "197",
+          "alcance": null
+        },
+        {
+          "fecha": "2013-11-21",
+          "gaceta": "225",
+          "alcance": "129"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "El Guarco": {
+      "original": "Alcance N° 192 Gaceta N° 224 28/11/2024",
+      "publicaciones": [
+        {
+          "fecha": "2024-11-28",
+          "gaceta": "224",
+          "alcance": "192"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Escazú": {
+      "original": "Gaceta N° 54 17/03/05 Gaceta N° 90 11/05/06 Gaceta Alcance N°140 21/06/19 Gaceta N°252 16/10/20 Gaceta N°47 Alcance N°51 10/03/2022 Gaceta N°206 Alcance N°140 03/11/2025",
+      "publicaciones": [
+        {
+          "fecha": "2005-03-17",
+          "gaceta": "54",
+          "alcance": null
+        },
+        {
+          "fecha": "2006-05-11",
+          "gaceta": "90",
+          "alcance": null
+        },
+        {
+          "fecha": "2019-06-21",
+          "gaceta": null,
+          "alcance": "140"
+        },
+        {
+          "fecha": "2020-10-16",
+          "gaceta": "252",
+          "alcance": null
+        },
+        {
+          "fecha": "2022-03-10",
+          "gaceta": "47",
+          "alcance": "51"
+        },
+        {
+          "fecha": "2025-11-03",
+          "gaceta": "206",
+          "alcance": "140"
+        }
+      ],
+      "revisar": true,
+      "razon": "sin número de Gaceta reconocible cerca de 21/06/19; 5 mención(es) de Gaceta vs 6 fecha(s)"
+    },
+    "Esparza": {
+      "original": "Gaceta N° 32 14/02/2008",
+      "publicaciones": [
+        {
+          "fecha": "2008-02-14",
+          "gaceta": "32",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Flores": {
+      "original": "Gaceta N° 47 06/03/2008 -Alcance N°52 Gaceta N° 83 07/05/2026",
+      "publicaciones": [
+        {
+          "fecha": "2008-03-06",
+          "gaceta": "47",
+          "alcance": null
+        },
+        {
+          "fecha": "2026-05-07",
+          "gaceta": "83",
+          "alcance": "52"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Goicoechea": {
+      "original": "Alcance N° 23 Gaceta N° 65 31/03/2000",
+      "publicaciones": [
+        {
+          "fecha": "2000-03-31",
+          "gaceta": "65",
+          "alcance": "23"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Golfito": {
+      "original": "Gaceta N° 237 10/12/1992",
+      "publicaciones": [
+        {
+          "fecha": "1992-12-10",
+          "gaceta": "237",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Grecia": {
+      "original": "Alcance N° 37 Gaceta N° 116 16/06/06 Gaceta N° 121 23/06/06",
+      "publicaciones": [
+        {
+          "fecha": "2006-06-16",
+          "gaceta": "116",
+          "alcance": "37"
+        },
+        {
+          "fecha": "2006-06-23",
+          "gaceta": "121",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "La Unión": {
+      "original": "Alcance N°186 - Gaceta N°177 - 27/09/2023",
+      "publicaciones": [
+        {
+          "fecha": "2023-09-27",
+          "gaceta": "177",
+          "alcance": "186"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Liberia": {
+      "original": "Gaceta N° 202 21/11/1983 -Gaceta N° 200  17/10/02  -Gaceta N° 194 08/10/08",
+      "publicaciones": [
+        {
+          "fecha": "1983-11-21",
+          "gaceta": "202",
+          "alcance": null
+        },
+        {
+          "fecha": "2002-10-17",
+          "gaceta": "200",
+          "alcance": null
+        },
+        {
+          "fecha": "2008-10-08",
+          "gaceta": "194",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Limón": {
+      "original": "Alcance N°191 - Gaceta N°182 - 04/10/2023",
+      "publicaciones": [
+        {
+          "fecha": "2023-10-04",
+          "gaceta": "182",
+          "alcance": "191"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Montes de Oca": {
+      "original": "Alcance N°51 Gaceta N° 165 29/08/2006 - Gaceta N° 89 10/05/2007",
+      "publicaciones": [
+        {
+          "fecha": "2006-08-29",
+          "gaceta": "165",
+          "alcance": "51"
+        },
+        {
+          "fecha": "2007-05-10",
+          "gaceta": "89",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Mora": {
+      "original": "Gaceta N° 205 27/10/1993 - Gaceta N° 182 22/09/2008",
+      "publicaciones": [
+        {
+          "fecha": "1993-10-27",
+          "gaceta": "205",
+          "alcance": null
+        },
+        {
+          "fecha": "2008-09-22",
+          "gaceta": "182",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Moravia": {
+      "original": "Gaceta N° 162 24/08/2000 - Gaceta N° 112 11/06/2008 (Adición al Artículo 14)",
+      "publicaciones": [
+        {
+          "fecha": "2000-08-24",
+          "gaceta": "162",
+          "alcance": null
+        },
+        {
+          "fecha": "2008-06-11",
+          "gaceta": "112",
+          "alcance": null,
+          "nota": "Adición al Artículo 14"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Nicoya": {
+      "original": "Gaceta N° 18 26/01/1983",
+      "publicaciones": [
+        {
+          "fecha": "1983-01-26",
+          "gaceta": "18",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Oreamuno": {
+      "original": "Gaceta N° 202 23/10/1991 - Gacceta N° 178 13/09/1999 - Alcance N° 10 Gaceta N° 65 02/04/2014 - Alcance N°160 Gaceta N°234 12/12/2025",
+      "publicaciones": [
+        {
+          "fecha": "1991-10-23",
+          "gaceta": "202",
+          "alcance": null
+        },
+        {
+          "fecha": "1999-09-13",
+          "gaceta": "178",
+          "alcance": null
+        },
+        {
+          "fecha": "2014-04-02",
+          "gaceta": "65",
+          "alcance": "10"
+        },
+        {
+          "fecha": "2025-12-12",
+          "gaceta": "234",
+          "alcance": "160"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Osa": {
+      "original": "Alcance N°25- Gaceta N°90 13/05/1997",
+      "publicaciones": [
+        {
+          "fecha": "1997-05-13",
+          "gaceta": "90",
+          "alcance": "25"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Paraíso": {
+      "original": "Alcance N° 47 - Gaceta N°43 - 06/03/2024",
+      "publicaciones": [
+        {
+          "fecha": "2024-03-06",
+          "gaceta": "43",
+          "alcance": "47"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Parrita": {
+      "original": "Alcance N° 24 Gaceta N° 89 12/05/1997 - Gaceta N° 117 17/06/2005 - Alcance N° 27 Gaceta N° 136 15/07/2008",
+      "publicaciones": [
+        {
+          "fecha": "1997-05-12",
+          "gaceta": "89",
+          "alcance": "24"
+        },
+        {
+          "fecha": "2005-06-17",
+          "gaceta": "117",
+          "alcance": null
+        },
+        {
+          "fecha": "2008-07-15",
+          "gaceta": "136",
+          "alcance": "27"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Pérez Zeledón": {
+      "original": "Gaceta N° 242 22/12/1984 - Alcance N°9 Gaceta N° 81 28/04/1998",
+      "publicaciones": [
+        {
+          "fecha": "1984-12-22",
+          "gaceta": "242",
+          "alcance": null
+        },
+        {
+          "fecha": "1998-04-28",
+          "gaceta": "81",
+          "alcance": "9"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Pococí": {
+      "original": "Gaceta N° 130 08/07/1982 - Gaceta N° 109 07/06/1999",
+      "publicaciones": [
+        {
+          "fecha": "1982-07-08",
+          "gaceta": "130",
+          "alcance": null
+        },
+        {
+          "fecha": "1999-06-07",
+          "gaceta": "109",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Puntarenas": {
+      "original": "Gaceta N° 93 16/05/2006 - Gaceta N° 240 15/12/1981",
+      "publicaciones": [
+        {
+          "fecha": "2006-05-16",
+          "gaceta": "93",
+          "alcance": null
+        },
+        {
+          "fecha": "1981-12-15",
+          "gaceta": "240",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Quepos": {
+      "original": "Gaceta N° 116 18/06/2002",
+      "publicaciones": [
+        {
+          "fecha": "2002-06-18",
+          "gaceta": "116",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "San Carlos": {
+      "original": "Gaceta N° 81 29/04/1982 - Gaceta N° 18 25/01/2002 Alcance N° 15 Gaceta N° 107 05/06/2007 (Anulado por Sala Constitucional 01/06/10)",
+      "publicaciones": [
+        {
+          "fecha": "1982-04-29",
+          "gaceta": "81",
+          "alcance": null
+        },
+        {
+          "fecha": "2002-01-25",
+          "gaceta": "18",
+          "alcance": null
+        },
+        {
+          "fecha": "2007-06-05",
+          "gaceta": "107",
+          "alcance": "15",
+          "nota": "Anulado por Sala Constitucional 01/06/10"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "San Isidro": {
+      "original": "Gaceta N° 242 15/12/2005",
+      "publicaciones": [
+        {
+          "fecha": "2005-12-15",
+          "gaceta": "242",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "San José": {
+      "original": "\tAlcance N° 257 Gaceta N° 237 del 21/12/2023",
+      "publicaciones": [
+        {
+          "fecha": "2023-12-21",
+          "gaceta": "237",
+          "alcance": "257"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "San Pablo": {
+      "original": "Alcance N°34 Gaceta N°32 20/02/2024",
+      "publicaciones": [
+        {
+          "fecha": "2024-02-20",
+          "gaceta": "32",
+          "alcance": "34"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Santa Ana": {
+      "original": "Gaceta N° 74 19/4/91 - Gaceta N° 86 07/05/03 - Gaceta N° 189 01/10/08",
+      "publicaciones": [
+        {
+          "fecha": "1991-04-19",
+          "gaceta": "74",
+          "alcance": null
+        },
+        {
+          "fecha": "2003-05-07",
+          "gaceta": "86",
+          "alcance": null
+        },
+        {
+          "fecha": "2008-10-01",
+          "gaceta": "189",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Santa Cruz": {
+      "original": "Gaceta N° 29 10/02/1983 - Gacetat N° 32 15/02/1994",
+      "publicaciones": [
+        {
+          "fecha": "1983-02-10",
+          "gaceta": "29",
+          "alcance": null
+        },
+        {
+          "fecha": "1994-02-15",
+          "gaceta": "32",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Sarchí": {
+      "original": "Gaceta N°05  08/01/2004 - Gaceta N° 62 28/03/2006",
+      "publicaciones": [
+        {
+          "fecha": "2004-01-08",
+          "gaceta": "05",
+          "alcance": null
+        },
+        {
+          "fecha": "2006-03-28",
+          "gaceta": "62",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Siquirres": {
+      "original": "Alcance N°246 Gaceta N°221 18/11/2022",
+      "publicaciones": [
+        {
+          "fecha": "2022-11-18",
+          "gaceta": "221",
+          "alcance": "246"
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Tilarán": {
+      "original": "Gaceta N° 207 20/10/1985 - Gaceta N° 41 27/02/2006",
+      "publicaciones": [
+        {
+          "fecha": "1985-10-20",
+          "gaceta": "207",
+          "alcance": null
+        },
+        {
+          "fecha": "2006-02-27",
+          "gaceta": "41",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    },
+    "Vázquez de Coronado": {
+      "original": "Gaceta N° 78 23/04/1998",
+      "publicaciones": [
+        {
+          "fecha": "1998-04-23",
+          "gaceta": "78",
+          "alcance": null
+        }
+      ],
+      "revisar": false,
+      "razon": null
+    }
+  }
+}
