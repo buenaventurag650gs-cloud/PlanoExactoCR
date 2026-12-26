@@ -1,0 +1,846 @@
+{
+ "generado": "2026-12-26T05:10:15-06:00",
+ "aviso": "El cruce entre fuentes es por nombre de programa presupuestario y por palabra clave: no hay un identificador común entre el SIPP, SICOP y La Gaceta. Lo que se marca como relacionado es una posible correspondencia, nunca un hecho probado.",
+ "atajos": [
+  "plan regulador",
+  "estudio tarifario",
+  "inventario vial",
+  "plan quinquenal",
+  "catastro",
+  "valoracion",
+  "zona maritimo terrestre",
+  "consultoria territorial"
+ ],
+ "cantones": [
+  {
+   "cod": "507",
+   "nombre": "Abangares",
+   "prov": "Guanacaste",
+   "n0": 568,
+   "n1": 6085,
+   "n2": 0,
+   "n3": 287,
+   "n4": 4
+  },
+  {
+   "cod": "112",
+   "nombre": "Acosta",
+   "prov": "San José",
+   "n0": 462,
+   "n1": 1720,
+   "n2": 0,
+   "n3": 371,
+   "n4": 13
+  },
+  {
+   "cod": "201",
+   "nombre": "Alajuela",
+   "prov": "Alajuela",
+   "n0": 414,
+   "n1": 3801,
+   "n2": 0,
+   "n3": 378,
+   "n4": 22
+  },
+  {
+   "cod": "110",
+   "nombre": "Alajuelita",
+   "prov": "San José",
+   "n0": 397,
+   "n1": 3140,
+   "n2": 0,
+   "n3": 287,
+   "n4": 18
+  },
+  {
+   "cod": "306",
+   "nombre": "Alvarado",
+   "prov": "Cartago",
+   "n0": 0,
+   "n1": 0,
+   "n2": 0,
+   "n3": 0,
+   "n4": 11
+  },
+  {
+   "cod": "106",
+   "nombre": "Aserrí",
+   "prov": "San José",
+   "n0": 374,
+   "n1": 1688,
+   "n2": 0,
+   "n3": 196,
+   "n4": 18
+  },
+  {
+   "cod": "205",
+   "nombre": "Atenas",
+   "prov": "Alajuela",
+   "n0": 327,
+   "n1": 2398,
+   "n2": 0,
+   "n3": 364,
+   "n4": 9
+  },
+  {
+   "cod": "504",
+   "nombre": "Bagaces",
+   "prov": "Guanacaste",
+   "n0": 498,
+   "n1": 1588,
+   "n2": 0,
+   "n3": 364,
+   "n4": 15
+  },
+  {
+   "cod": "402",
+   "nombre": "Barva",
+   "prov": "Heredia",
+   "n0": 453,
+   "n1": 4485,
+   "n2": 0,
+   "n3": 602,
+   "n4": 22
+  },
+  {
+   "cod": "407",
+   "nombre": "Belén",
+   "prov": "Heredia",
+   "n0": 432,
+   "n1": 3385,
+   "n2": 0,
+   "n3": 357,
+   "n4": 53
+  },
+  {
+   "cod": "603",
+   "nombre": "Buenos Aires",
+   "prov": "Puntarenas",
+   "n0": 609,
+   "n1": 2658,
+   "n2": 0,
+   "n3": 511,
+   "n4": 25
+  },
+  {
+   "cod": "505",
+   "nombre": "Carrillo",
+   "prov": "Guanacaste",
+   "n0": 0,
+   "n1": 0,
+   "n2": 0,
+   "n3": 0,
+   "n4": 36
+  },
+  {
+   "cod": "301",
+   "nombre": "Cartago",
+   "prov": "Cartago",
+   "n0": 406,
+   "n1": 8205,
+   "n2": 0,
+   "n3": 259,
+   "n4": 49
+  },
+  {
+   "cod": "506",
+   "nombre": "Cañas",
+   "prov": "Guanacaste",
+   "n0": 436,
+   "n1": 3168,
+   "n2": 0,
+   "n3": 350,
+   "n4": 10
+  },
+  {
+   "cod": "610",
+   "nombre": "Corredores",
+   "prov": "Puntarenas",
+   "n0": 547,
+   "n1": 1778,
+   "n2": 0,
+   "n3": 322,
+   "n4": 19
+  },
+  {
+   "cod": "608",
+   "nombre": "Coto Brus",
+   "prov": "Puntarenas",
+   "n0": 532,
+   "n1": 1177,
+   "n2": 0,
+   "n3": 336,
+   "n4": 18
+  },
+  {
+   "cod": "118",
+   "nombre": "Curridabat",
+   "prov": "San José",
+   "n0": 415,
+   "n1": 1715,
+   "n2": 0,
+   "n3": 420,
+   "n4": 104
+  },
+  {
+   "cod": "103",
+   "nombre": "Desamparados",
+   "prov": "San José",
+   "n0": 374,
+   "n1": 1509,
+   "n2": 0,
+   "n3": 343,
+   "n4": 27
+  },
+  {
+   "cod": "117",
+   "nombre": "Dota",
+   "prov": "San José",
+   "n0": 312,
+   "n1": 1566,
+   "n2": 0,
+   "n3": 364,
+   "n4": 8
+  },
+  {
+   "cod": "308",
+   "nombre": "El Guarco",
+   "prov": "Cartago",
+   "n0": 367,
+   "n1": 2172,
+   "n2": 0,
+   "n3": 434,
+   "n4": 12
+  },
+  {
+   "cod": "102",
+   "nombre": "Escazú",
+   "prov": "San José",
+   "n0": 393,
+   "n1": 3043,
+   "n2": 0,
+   "n3": 364,
+   "n4": 38
+  },
+  {
+   "cod": "602",
+   "nombre": "Esparza",
+   "prov": "Puntarenas",
+   "n0": 401,
+   "n1": 2593,
+   "n2": 0,
+   "n3": 504,
+   "n4": 21
+  },
+  {
+   "cod": "408",
+   "nombre": "Flores",
+   "prov": "Heredia",
+   "n0": 496,
+   "n1": 1149,
+   "n2": 0,
+   "n3": 259,
+   "n4": 26
+  },
+  {
+   "cod": "611",
+   "nombre": "Garabito",
+   "prov": "Puntarenas",
+   "n0": 498,
+   "n1": 1648,
+   "n2": 0,
+   "n3": 364,
+   "n4": 26
+  },
+  {
+   "cod": "108",
+   "nombre": "Goicoechea",
+   "prov": "San José",
+   "n0": 330,
+   "n1": 8072,
+   "n2": 0,
+   "n3": 357,
+   "n4": 39
+  },
+  {
+   "cod": "607",
+   "nombre": "Golfito",
+   "prov": "Puntarenas",
+   "n0": 348,
+   "n1": 1428,
+   "n2": 0,
+   "n3": 350,
+   "n4": 10
+  },
+  {
+   "cod": "203",
+   "nombre": "Grecia",
+   "prov": "Alajuela",
+   "n0": 402,
+   "n1": 1745,
+   "n2": 0,
+   "n3": 329,
+   "n4": 26
+  },
+  {
+   "cod": "215",
+   "nombre": "Guatuso",
+   "prov": "Alajuela",
+   "n0": 384,
+   "n1": 700,
+   "n2": 0,
+   "n3": 224,
+   "n4": 4
+  },
+  {
+   "cod": "706",
+   "nombre": "Guácimo",
+   "prov": "Limón",
+   "n0": 482,
+   "n1": 2967,
+   "n2": 0,
+   "n3": 546,
+   "n4": 16
+  },
+  {
+   "cod": "401",
+   "nombre": "Heredia",
+   "prov": "Heredia",
+   "n0": 335,
+   "n1": 2474,
+   "n2": 0,
+   "n3": 350,
+   "n4": 82
+  },
+  {
+   "cod": "511",
+   "nombre": "Hojancha",
+   "prov": "Guanacaste",
+   "n0": 419,
+   "n1": 2364,
+   "n2": 0,
+   "n3": 189,
+   "n4": 16
+  },
+  {
+   "cod": "304",
+   "nombre": "Jiménez",
+   "prov": "Cartago",
+   "n0": 401,
+   "n1": 2036,
+   "n2": 0,
+   "n3": 371,
+   "n4": 5
+  },
+  {
+   "cod": "510",
+   "nombre": "La Cruz",
+   "prov": "Guanacaste",
+   "n0": 0,
+   "n1": 0,
+   "n2": 0,
+   "n3": 0,
+   "n4": 21
+  },
+  {
+   "cod": "303",
+   "nombre": "La Unión",
+   "prov": "Cartago",
+   "n0": 454,
+   "n1": 2680,
+   "n2": 0,
+   "n3": 378,
+   "n4": 32
+  },
+  {
+   "cod": "501",
+   "nombre": "Liberia",
+   "prov": "Guanacaste",
+   "n0": 507,
+   "n1": 2887,
+   "n2": 0,
+   "n3": 315,
+   "n4": 11
+  },
+  {
+   "cod": "701",
+   "nombre": "Limón",
+   "prov": "Limón",
+   "n0": 323,
+   "n1": 2269,
+   "n2": 0,
+   "n3": 308,
+   "n4": 8
+  },
+  {
+   "cod": "214",
+   "nombre": "Los Chiles",
+   "prov": "Alajuela",
+   "n0": 487,
+   "n1": 592,
+   "n2": 0,
+   "n3": 147,
+   "n4": 8
+  },
+  {
+   "cod": "705",
+   "nombre": "Matina",
+   "prov": "Limón",
+   "n0": 428,
+   "n1": 1416,
+   "n2": 0,
+   "n3": 308,
+   "n4": 18
+  },
+  {
+   "cod": "115",
+   "nombre": "Montes de Oca",
+   "prov": "San José",
+   "n0": 453,
+   "n1": 2705,
+   "n2": 0,
+   "n3": 441,
+   "n4": 40
+  },
+  {
+   "cod": "604",
+   "nombre": "Montes de Oro",
+   "prov": "Puntarenas",
+   "n0": 373,
+   "n1": 1817,
+   "n2": 0,
+   "n3": 287,
+   "n4": 12
+  },
+  {
+   "cod": "612",
+   "nombre": "Monteverde",
+   "prov": "Puntarenas",
+   "n0": 62,
+   "n1": 191,
+   "n2": 0,
+   "n3": 112,
+   "n4": 16
+  },
+  {
+   "cod": "107",
+   "nombre": "Mora",
+   "prov": "San José",
+   "n0": 403,
+   "n1": 3671,
+   "n2": 0,
+   "n3": 420,
+   "n4": 17
+  },
+  {
+   "cod": "114",
+   "nombre": "Moravia",
+   "prov": "San José",
+   "n0": 439,
+   "n1": 5736,
+   "n2": 0,
+   "n3": 364,
+   "n4": 47
+  },
+  {
+   "cod": "509",
+   "nombre": "Nandayure",
+   "prov": "Guanacaste",
+   "n0": 520,
+   "n1": 1638,
+   "n2": 0,
+   "n3": 357,
+   "n4": 51
+  },
+  {
+   "cod": "206",
+   "nombre": "Naranjo",
+   "prov": "Alajuela",
+   "n0": 436,
+   "n1": 1436,
+   "n2": 11,
+   "n3": 350,
+   "n4": 15
+  },
+  {
+   "cod": "502",
+   "nombre": "Nicoya",
+   "prov": "Guanacaste",
+   "n0": 405,
+   "n1": 3483,
+   "n2": 0,
+   "n3": 392,
+   "n4": 39
+  },
+  {
+   "cod": "307",
+   "nombre": "Oreamuno",
+   "prov": "Cartago",
+   "n0": 415,
+   "n1": 1385,
+   "n2": 0,
+   "n3": 329,
+   "n4": 15
+  },
+  {
+   "cod": "209",
+   "nombre": "Orotina",
+   "prov": "Alajuela",
+   "n0": 510,
+   "n1": 2529,
+   "n2": 0,
+   "n3": 399,
+   "n4": 43
+  },
+  {
+   "cod": "605",
+   "nombre": "Osa",
+   "prov": "Puntarenas",
+   "n0": 531,
+   "n1": 1799,
+   "n2": 0,
+   "n3": 308,
+   "n4": 59
+  },
+  {
+   "cod": "207",
+   "nombre": "Palmares",
+   "prov": "Alajuela",
+   "n0": 381,
+   "n1": 2377,
+   "n2": 0,
+   "n3": 406,
+   "n4": 11
+  },
+  {
+   "cod": "302",
+   "nombre": "Paraíso",
+   "prov": "Cartago",
+   "n0": 546,
+   "n1": 2234,
+   "n2": 0,
+   "n3": 392,
+   "n4": 8
+  },
+  {
+   "cod": "609",
+   "nombre": "Parrita",
+   "prov": "Puntarenas",
+   "n0": 635,
+   "n1": 3075,
+   "n2": 0,
+   "n3": 252,
+   "n4": 123
+  },
+  {
+   "cod": "702",
+   "nombre": "Pococí",
+   "prov": "Limón",
+   "n0": 404,
+   "n1": 2085,
+   "n2": 0,
+   "n3": 336,
+   "n4": 33
+  },
+  {
+   "cod": "208",
+   "nombre": "Poás",
+   "prov": "Alajuela",
+   "n0": 354,
+   "n1": 3310,
+   "n2": 0,
+   "n3": 364,
+   "n4": 19
+  },
+  {
+   "cod": "613",
+   "nombre": "Puerto Jiménez",
+   "prov": "Puntarenas",
+   "n0": 71,
+   "n1": 97,
+   "n2": 0,
+   "n3": 112,
+   "n4": 20
+  },
+  {
+   "cod": "601",
+   "nombre": "Puntarenas",
+   "prov": "Puntarenas",
+   "n0": 585,
+   "n1": 5860,
+   "n2": 0,
+   "n3": 287,
+   "n4": 40
+  },
+  {
+   "cod": "104",
+   "nombre": "Puriscal",
+   "prov": "San José",
+   "n0": 369,
+   "n1": 2367,
+   "n2": 0,
+   "n3": 350,
+   "n4": 23
+  },
+  {
+   "cod": "119",
+   "nombre": "Pérez Zeledón",
+   "prov": "San José",
+   "n0": 559,
+   "n1": 3013,
+   "n2": 0,
+   "n3": 448,
+   "n4": 17
+  },
+  {
+   "cod": "606",
+   "nombre": "Quepos",
+   "prov": "Puntarenas",
+   "n0": 390,
+   "n1": 1670,
+   "n2": 0,
+   "n3": 336,
+   "n4": 54
+  },
+  {
+   "cod": "216",
+   "nombre": "Río Cuarto",
+   "prov": "Alajuela",
+   "n0": 168,
+   "n1": 406,
+   "n2": 0,
+   "n3": 294,
+   "n4": 19
+  },
+  {
+   "cod": "210",
+   "nombre": "San Carlos",
+   "prov": "Alajuela",
+   "n0": 348,
+   "n1": 3782,
+   "n2": 0,
+   "n3": 301,
+   "n4": 21
+  },
+  {
+   "cod": "406",
+   "nombre": "San Isidro",
+   "prov": "Heredia",
+   "n0": 0,
+   "n1": 0,
+   "n2": 0,
+   "n3": 0,
+   "n4": 15
+  },
+  {
+   "cod": "101",
+   "nombre": "San José",
+   "prov": "San José",
+   "n0": 452,
+   "n1": 5250,
+   "n2": 0,
+   "n3": 315,
+   "n4": 86
+  },
+  {
+   "cod": "204",
+   "nombre": "San Mateo",
+   "prov": "Alajuela",
+   "n0": 454,
+   "n1": 525,
+   "n2": 0,
+   "n3": 182,
+   "n4": 10
+  },
+  {
+   "cod": "409",
+   "nombre": "San Pablo",
+   "prov": "Heredia",
+   "n0": 0,
+   "n1": 0,
+   "n2": 0,
+   "n3": 0,
+   "n4": 11
+  },
+  {
+   "cod": "405",
+   "nombre": "San Rafael",
+   "prov": "Heredia",
+   "n0": 0,
+   "n1": 0,
+   "n2": 0,
+   "n3": 0,
+   "n4": 29
+  },
+  {
+   "cod": "202",
+   "nombre": "San Ramón",
+   "prov": "Alajuela",
+   "n0": 355,
+   "n1": 6350,
+   "n2": 0,
+   "n3": 392,
+   "n4": 21
+  },
+  {
+   "cod": "109",
+   "nombre": "Santa Ana",
+   "prov": "San José",
+   "n0": 393,
+   "n1": 3728,
+   "n2": 0,
+   "n3": 378,
+   "n4": 47
+  },
+  {
+   "cod": "404",
+   "nombre": "Santa Bárbara",
+   "prov": "Heredia",
+   "n0": 0,
+   "n1": 0,
+   "n2": 0,
+   "n3": 0,
+   "n4": 14
+  },
+  {
+   "cod": "503",
+   "nombre": "Santa Cruz",
+   "prov": "Guanacaste",
+   "n0": 426,
+   "n1": 4210,
+   "n2": 0,
+   "n3": 658,
+   "n4": 8
+  },
+  {
+   "cod": "403",
+   "nombre": "Santo Domingo",
+   "prov": "Heredia",
+   "n0": 0,
+   "n1": 0,
+   "n2": 0,
+   "n3": 0,
+   "n4": 13
+  },
+  {
+   "cod": "410",
+   "nombre": "Sarapiquí",
+   "prov": "Heredia",
+   "n0": 333,
+   "n1": 2798,
+   "n2": 0,
+   "n3": 427,
+   "n4": 18
+  },
+  {
+   "cod": "212",
+   "nombre": "Sarchí",
+   "prov": "Alajuela",
+   "n0": 423,
+   "n1": 596,
+   "n2": 0,
+   "n3": 231,
+   "n4": 17
+  },
+  {
+   "cod": "703",
+   "nombre": "Siquirres",
+   "prov": "Limón",
+   "n0": 474,
+   "n1": 1626,
+   "n2": 0,
+   "n3": 427,
+   "n4": 30
+  },
+  {
+   "cod": "704",
+   "nombre": "Talamanca",
+   "prov": "Limón",
+   "n0": 447,
+   "n1": 784,
+   "n2": 0,
+   "n3": 175,
+   "n4": 31
+  },
+  {
+   "cod": "105",
+   "nombre": "Tarrazú",
+   "prov": "San José",
+   "n0": 374,
+   "n1": 2655,
+   "n2": 0,
+   "n3": 266,
+   "n4": 21
+  },
+  {
+   "cod": "113",
+   "nombre": "Tibás",
+   "prov": "San José",
+   "n0": 290,
+   "n1": 2273,
+   "n2": 0,
+   "n3": 343,
+   "n4": 20
+  },
+  {
+   "cod": "508",
+   "nombre": "Tilarán",
+   "prov": "Guanacaste",
+   "n0": 463,
+   "n1": 2133,
+   "n2": 0,
+   "n3": 427,
+   "n4": 8
+  },
+  {
+   "cod": "305",
+   "nombre": "Turrialba",
+   "prov": "Cartago",
+   "n0": 571,
+   "n1": 3314,
+   "n2": 0,
+   "n3": 413,
+   "n4": 26
+  },
+  {
+   "cod": "116",
+   "nombre": "Turrubares",
+   "prov": "San José",
+   "n0": 373,
+   "n1": 582,
+   "n2": 0,
+   "n3": 182,
+   "n4": 9
+  },
+  {
+   "cod": "213",
+   "nombre": "Upala",
+   "prov": "Alajuela",
+   "n0": 439,
+   "n1": 1547,
+   "n2": 0,
+   "n3": 385,
+   "n4": 20
+  },
+  {
+   "cod": "111",
+   "nombre": "Vázquez de Coronado",
+   "prov": "San José",
+   "n0": 0,
+   "n1": 0,
+   "n2": 0,
+   "n3": 0,
+   "n4": 3
+  },
+  {
+   "cod": "211",
+   "nombre": "Zarcero",
+   "prov": "Alajuela",
+   "n0": 441,
+   "n1": 882,
+   "n2": 0,
+   "n3": 371,
+   "n4": 7
+  }
+ ]
+}

@@ -88,3 +88,23 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
   .f-campo { flex: 1 1 100%; }
   .linea-alto { gap: 6px; }
 }
+
+/* ---------- Ficha por municipalidad ---------- */
+.m-anio { margin-bottom: 12px; padding: 0; overflow: hidden; }
+.m-anio summary {
+  cursor: pointer; padding: 13px 16px; font: 700 17px/1 var(--f-display);
+  font-family: var(--f-mono); list-style: none;
+}
+.m-anio summary::-webkit-details-marker { display: none; }
+.m-anio summary::before { content: "▾ "; color: var(--muted); font-size: 13px; }
+.m-anio[open] summary { border-bottom: 1px solid var(--line); }
+.m-cuerpo { padding: 14px 16px 6px; display: flex; flex-direction: column; gap: 16px; }
+.m-bloque h4 { font-size: 14px; margin: 0 0 8px; }
+.m-bloque h4 .mut { font-weight: 400; font-size: 12.5px; }
+.m-item { border-top: 1px dashed var(--line); padding: 9px 0; }
+.m-item:first-of-type { border-top: 0; padding-top: 0; }
+.m-texto { margin: 0 0 6px; font-size: 14.5px; }
+.m-etqs { display: flex; flex-wrap: wrap; gap: 6px; }
+.m-suma { margin: 0 0 8px; font-size: 13px; }
+.badge.tema { background: var(--accent-soft); color: var(--accent-text); }
+.badge.puente { background: transparent; border: 1px solid var(--accent); color: var(--accent-text); }

@@ -54,6 +54,7 @@
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="tab-buscar" aria-controls="panel-buscar" aria-selected="true">Buscar</button>
     <button type="button" role="tab" id="tab-munis" aria-controls="panel-munis" aria-selected="false">Las 84 municipalidades</button>
+    <button type="button" role="tab" id="tab-ficha" aria-controls="panel-ficha" aria-selected="false">Ficha por municipalidad</button>
   </div>
 
   <!-- ------------------------------------------------------------ Buscar -->
@@ -119,6 +120,31 @@
     </div>
   </section>
 
+  <!-- --------------------------------------------- Ficha por municipalidad -->
+  <section id="panel-ficha" role="tabpanel" aria-labelledby="tab-ficha" hidden>
+    <p class="mut cuadro-nota">
+      Los cinco momentos de una misma municipalidad, uno al lado del otro: lo que pidió,
+      lo que le aprobaron, lo que planificó, lo que gastó y lo que llegó a publicarse en
+      La Gaceta. <span id="f-aviso"></span>
+    </p>
+
+    <div class="filtros card">
+      <div class="f-linea">
+        <label class="f-campo f-ancho">
+          <span>Municipalidad</span>
+          <select id="f-canton"><option value="">— elegir cantón —</option></select>
+        </label>
+      </div>
+      <div class="f-linea f-chips">
+        <span class="mut">Palabra clave (posible correspondencia entre fuentes):</span>
+        <div id="f-atajos" class="chips"></div>
+      </div>
+    </div>
+
+    <p class="estado mut" id="f-estado"></p>
+    <div id="f-cuerpo"></div>
+  </section>
+
   <footer class="pie">
     <p class="mut">
       Fuente: <a href="https://www.sicop.go.cr/portal/ap/PT_ListadoProgramaAdquisicionesView.jsp" rel="noopener">SICOP — Gestión del programa de adquisiciones</a>,
@@ -130,5 +156,6 @@
 </main>
 
 <script src="app.js"></script>
+<script src="ficha.js"></script>
 </body>
 </html>
