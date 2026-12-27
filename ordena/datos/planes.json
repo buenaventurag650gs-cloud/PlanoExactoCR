@@ -5,6 +5,9 @@
  "campos": {
   "id": "Identificador estable: canton-slug + año de vigencia. No se recicla.",
   "cantonCod": "Código DTA del cantón (data/base/cantones.json).",
+  "tipo": "Qué instrumento es. PRT = Plan Regulador Territorial: lo aprueba el INVU bajo la Ley de Planificación Urbana 4240 y cubre (o pretende cubrir) el cantón. PRC = Plan Regulador Costero: lo aprueban ICT e INVU bajo la Ley 6043 y cubre SOLO la zona restringida de la zona marítimo terrestre de un sector costero, normalmente una playa. Nunca se mezclan: un PRC no entra en el índice ni en el ranking cantonal, porque una franja de playa y un cantón entero no son comparables.",
+  "sector": "Solo en PRC: el sector costero que cubre (la playa o el tramo). En PRT va ausente o null.",
+  "integral": "Solo en PRC: true si es un Plan Regulador Integral (PRI), que cubre un tramo de costa con varias playas en vez de una sola.",
   "vigencia": "desde / hasta en ISO. hasta = null significa vigente hoy. Nunca se sobrescribe una vigencia anterior.",
   "gaceta": "Publicación en La Gaceta tal como la reporta el listado del INVU, textual.",
   "geometria": "De dónde salen los polígonos. null = todavía no tenemos la geometría de esa vigencia (la entrada existe igual, para poder responder qué regía en esa fecha).",
@@ -17,6 +20,7 @@
    "id": "escazu-2025",
    "canton": "Escazú",
    "cantonCod": "102",
+   "tipo": "PRT",
    "titulo": "Plan Regulador de Escazú — texto vigente tras la modificación de 2025",
    "vigencia": {
     "desde": "2025-11-03",
@@ -122,6 +126,7 @@
    "id": "escazu-2022",
    "canton": "Escazú",
    "cantonCod": "102",
+   "tipo": "PRT",
    "titulo": "Plan Regulador de Escazú — modificación de 2022",
    "vigencia": {
     "desde": "2022-03-10",
@@ -143,6 +148,7 @@
    "id": "escazu-2020",
    "canton": "Escazú",
    "cantonCod": "102",
+   "tipo": "PRT",
    "titulo": "Plan Regulador de Escazú — modificación de 2020",
    "vigencia": {
     "desde": "2020-10-16",
@@ -163,6 +169,7 @@
    "id": "escazu-2019",
    "canton": "Escazú",
    "cantonCod": "102",
+   "tipo": "PRT",
    "titulo": "Plan Regulador de Escazú — modificación de 2019",
    "vigencia": {
     "desde": "2019-06-21",
@@ -183,6 +190,7 @@
    "id": "escazu-2006",
    "canton": "Escazú",
    "cantonCod": "102",
+   "tipo": "PRT",
    "titulo": "Plan Regulador de Escazú — plan original",
    "vigencia": {
     "desde": "2006-05-11",
@@ -204,6 +212,7 @@
    "id": "cartago-2024",
    "canton": "Cartago",
    "cantonCod": "301",
+   "tipo": "PRT",
    "titulo": "Modificación del Plan Regulador Territorial del Cantón de Cartago, 2024",
    "vigencia": {
     "desde": "2024-07-02",
@@ -313,6 +322,7 @@
    "id": "sanjose-2023",
    "canton": "San José",
    "cantonCod": "101",
+   "tipo": "PRT",
    "titulo": "Reglamentos de Desarrollo Urbano del cantón San José — sétima modificación (RDU 2023)",
    "vigencia": {
     "desde": "2023-12-21",

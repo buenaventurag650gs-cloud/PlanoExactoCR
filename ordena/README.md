@@ -127,6 +127,38 @@ Todo el modelo vive en `datos/`, declarativo, para que **agregar un cantón sea 
   antigua a más reciente — un proceso pasa por etapas (diagnóstico, propuesta, consulta pública,
   revisión en el INVU, aprobación) y cada una se agrega, nunca se borra la anterior; mismo
   principio que las vigencias de `zonas.json`. Público (no pasa por `exigirCuenta`).
+- **`costeros.json`** — inventario de los planes reguladores **costeros** por cantón, armado con
+  lo que el ICT publica en ict.go.cr. Un sector = una playa o un tramo de costa. Se llena a mano;
+  el ICT no publica SHP ni DWG, solo PDF y láminas en imagen. Público.
+
+## PRT y PRC: dos instrumentos, nunca mezclados
+
+Costa Rica planifica la costa con un instrumento distinto del que usa para el territorio, y
+confundirlos da respuestas falsas. ORDENA los marca con `tipo` en `planes.json` y los muestra
+siempre rotulados:
+
+| | **PRT** — Plan Regulador Territorial | **PRC** — Plan Regulador Costero |
+|---|---|---|
+| Ley | Planificación Urbana, N°4240 | Zona Marítimo Terrestre, N°6043 |
+| Lo aprueba | INVU | ICT + INVU |
+| Qué cubre | el cantón (o parte) | solo la zona restringida de la ZMT de un sector |
+| Cuántos por cantón | uno vigente a la vez | varios a la vez, uno por playa |
+| Manual | MAPRIOT (INVU) | Manual para la Elaboración de Planes Reguladores Costeros (ICT) |
+
+Un **PRI** (Plan Regulador Integral) es un PRC que cubre un tramo con varias playas en vez de
+una sola: en `costeros.json` es el campo `integral`.
+
+De ahí sale una regla de cálculo que el código respeta en los dos lados (`traerRankingIIU` en
+`worker.js` y el rótulo en `visor.js`): **un PRC nunca entra en el índice de intensidad urbana
+ni en el ranking cantonal.** Una franja de playa de pocas hectáreas y un cantón entero no son
+magnitudes comparables, y promediarlas produciría un número que parece bueno y no significa
+nada. Si algún día un PRC tiene geometría, su índice se calcula sobre su propia área y se
+compara contra otros PRC, no contra cantones.
+
+Y una advertencia que ya apareció dos veces en los datos: **hay instrumentos turísticos que se
+parecen en el nombre y no son planes reguladores.** El Plan de Gestión Integral de Destino del
+programa GIDT del ICT (El Coco, Sámara) es gestión turística, no zonificación bajo la Ley 6043.
+Tener uno no es tener PRC.
 
 ## Las dos reglas que no se negocian
 
