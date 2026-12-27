@@ -173,6 +173,36 @@ def plata_del_anio(filas: list[dict]) -> tuple[float, float, int]:
     return presupuesto, (gastado if reporto else None), len(porMeta)
 
 
+def cifras_para_comparar(resumen: dict, anio_en_curso: str) -> dict:
+    """Lo mínimo de un cantón para ponerlo al lado de los otros 83, sin abrir su ficha.
+
+    Va en el índice, que pesa unos pocos KB y se baja de entrada: así la tabla que
+    compara las 84 municipalidades no tiene que bajar 84 archivos.
+    """
+    serie = resumen.get("anios") or []
+    cerrados = [f for f in serie
+                if f["anio"] < anio_en_curso and f["ejecucion"] is not None and not f["alerta"]]
+    ultimo = cerrados[-1] if cerrados else None
+    # Todo de un mismo año: en una tabla, al lado de un presupuesto de un año, una
+    # cifra acumulada de cinco se lee como del mismo año y descuadra la fila. El
+    # acumulado sigue en la ficha de cada municipalidad, donde tiene su rótulo.
+    sin_gastar = ultimo["sin_ejecutar"] if ultimo else None
+    return {
+        "anio_ref": ultimo["anio"] if ultimo else None,
+        "ejecucion": ultimo["ejecucion"] if ultimo else None,
+        "presupuesto": ultimo["presupuesto"] if ultimo else None,
+        "sin_ejecutar": sin_gastar if (sin_gastar or 0) > 0 else None,
+        # Años cerrados en los que presupuestó pero no dijo cuánto gastó: una señal de
+        # qué tan al día está con la Contraloría, que por sí sola ya ordena la tabla.
+        "anios_sin_reportar": sum(
+            1 for f in serie
+            if f["anio"] < anio_en_curso and f["presupuesto"] and f["ejecucion"] is None
+        ),
+        "gaceta": sum(f["gaceta"] for f in serie),
+        "sicop": sum(f["sicop"] for f in serie),
+    }
+
+
 def resumir(momentos: dict[str, list]) -> dict:
     """De los cinco montones de registros a una serie por año y un hilo por tema.
 
@@ -241,9 +271,22 @@ def resumir(momentos: dict[str, list]) -> dict:
         # Hay municipalidades que llenaron mal el formulario semestral: reportan gastado
         # varias veces el presupuesto. Esas cifras se marcan para no compararlas ni
         # meterlas en la referencia nacional.
+        # Segundo control, contra una fuente independiente: lo que el plan dice haber
+        # presupuestado frente al presupuesto que la Contraloría le aprobó ese año. Hay
+        # municipalidades que declaran en el plan varias veces su propio presupuesto
+        # —Sarchí puso ₡36.997 millones en 2024 teniendo ₡4.417 aprobados, La Cruz puso
+        # 154 veces el suyo en 2016— y eso hunde la ejecución a un 2% que no es real.
+        # Son 19 casos de 1.290, pero son justo los que salían de primeros en cualquier
+        # orden por ejecución.
+        aprobado = r["inicial"] + r["extraordinario"]
+        veces = pres / aprobado if (aprobado > 0 and pres > 0) else None
+
         alerta = None
         if ejec is not None and ejec > 150:
             alerta = "gastado muy por encima de lo presupuestado: la municipalidad llenó el reporte de forma inconsistente"
+        elif veces is not None and veces > 3:
+            alerta = ("el plan declara " + str(round(veces)) + " veces el presupuesto que le aprobó "
+                      "la Contraloría ese año: la cifra del plan no cuadra con su propio presupuesto")
         elif pres > 0 and gast is None and a != ANIO_EN_CURSO:
             alerta = "la municipalidad no reportó cuánto gastó ese año"
         serie.append({
@@ -479,6 +522,7 @@ def main() -> int:
             "n0": len(momentos["momento0"]), "n1": len(momentos["momento1"]),
             "n2": len(momentos["momento2"]), "n3": len(momentos["momento3"]),
             "n4": len(momentos["momento4"]),
+            **cifras_para_comparar(resumen, ANIO_EN_CURSO),
         })
 
     # ----------------------------------------- la referencia nacional, año por año

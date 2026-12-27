@@ -166,3 +166,65 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 }
 
 .aviso-atraso { margin: 0 0 14px; font-size: 13.5px; }
+
+/* ---------- Gráficos de la ficha ----------
+   Los SVG se dibujan sin color propio: todo sale de acá, para que sigan el modo
+   claro y el oscuro como el resto del sitio. */
+.grafico { margin: 0 0 20px; }
+.grafico figcaption { font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+.g { width: 100%; height: auto; display: block; overflow: visible; }
+.g-guia { stroke: var(--line); stroke-width: 1; }
+.g-eje { fill: var(--muted); font-size: 11px; font-family: var(--f-mono, inherit); }
+.g-pres { fill: var(--accent); opacity: 0.22; }
+.g-gast { fill: var(--accent); }
+.g-sin { fill: var(--muted); font-size: 12px; font-weight: 700; }
+.g-linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.g-linea.canton { stroke: var(--accent); }
+.g-linea.pais { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.g-punto { fill: var(--accent); }
+.g-zona { fill: transparent; }
+.g-zona:hover { fill: var(--accent); opacity: 0.07; }
+.g-franja { fill: var(--ink); opacity: 0.035; }
+.g-tema { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.g-carril { stroke: var(--line); stroke-width: 1; }
+.g-marca.plan { fill: var(--accent); }
+.g-marca.sicop { fill: var(--terra, #a2501f); }
+.g-marca.gaceta { fill: var(--gold, #8A6A00); }
+.g-carril-rot { fill: var(--muted); font-size: 10.5px; }
+.g-carril-rot.vacio { opacity: 0.45; }
+.g-encurso { fill: var(--ink); opacity: 0.05; }
+.g-encurso-rot { fill: var(--muted); font-size: 9.5px; letter-spacing: 0.03em; }
+
+.g-pie { font-size: 12.5px; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.g-llave { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 3px; }
+.g-llave.pres { background: var(--accent); opacity: 0.22; }
+.g-llave.gast { background: var(--accent); }
+.g-llave.nada { width: auto; font-weight: 700; color: var(--muted); }
+.g-llave.linea { height: 3px; border-radius: 2px; width: 16px; vertical-align: 3px; }
+.g-llave.linea.canton { background: var(--accent); }
+.g-llave.linea.pais { background: var(--muted); }
+.g-llave.punto { border-radius: 50%; }
+.g-llave.punto.plan { background: var(--accent); }
+.g-llave.punto.sicop { background: var(--terra, #a2501f); }
+.g-llave.punto.gaceta { background: var(--gold, #8A6A00); }
+
+.tabla-detalle { margin-top: 6px; }
+.tabla-detalle summary { cursor: pointer; font-size: 13.5px; color: var(--muted); list-style: none; padding: 4px 0; }
+.tabla-detalle summary::-webkit-details-marker { display: none; }
+.tabla-detalle summary::before { content: "▸ "; }
+.tabla-detalle[open] summary::before { content: "▾ "; }
+
+/* ---------- Las 84, comparadas ---------- */
+.tabla-comparar { width: 100%; font-size: 14px; }
+.tabla-comparar th, .tabla-comparar td { padding: 7px 10px; }
+.tabla-comparar thead th { cursor: pointer; user-select: none; white-space: nowrap; }
+.tabla-comparar thead th:hover { color: var(--accent-text); }
+.tabla-comparar thead th[aria-sort]::after { content: " ▲"; font-size: 10px; }
+.tabla-comparar thead th[aria-sort="descending"]::after { content: " ▼"; }
+.tabla-comparar tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.tabla-comparar tbody tr { cursor: pointer; }
+.tabla-comparar tbody tr:hover, .tabla-comparar tbody tr:focus {
+  background: var(--accent-soft); outline: none;
+}
+.tabla-comparar .num { text-align: right; font-variant-numeric: tabular-nums; }
+.nota-anio { font-size: 11.5px; }

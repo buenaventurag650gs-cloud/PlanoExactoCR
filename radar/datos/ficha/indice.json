@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-26T23:13:56+00:00",
+ "generado": "2026-12-27T06:08:54-06:00",
  "anio_en_curso": "2026",
  "aviso": "El cruce entre fuentes es por nombre de programa presupuestario y por palabra clave: no hay un identificador común entre el SIPP, SICOP y La Gaceta. Lo que se marca como relacionado es una posible correspondencia, nunca un hecho probado.",
  "aviso_cobertura": "Un año sin cifras no quiere decir que la municipalidad no haya presupuestado: quiere decir que el SIPP no devolvió datos suyos ese año. En los años viejos faltan municipalidades, y en los recientes están las 84.",
@@ -39,32 +39,32 @@
  ],
  "pais": {
   "2010": {
-   "ejecucion_mediana": 70.4,
-   "cantones": 45
+   "ejecucion_mediana": 70.7,
+   "cantones": 43
   },
   "2011": {
    "ejecucion_mediana": 58.2,
    "cantones": 42
   },
   "2012": {
-   "ejecucion_mediana": 63.0,
-   "cantones": 48
+   "ejecucion_mediana": 63.6,
+   "cantones": 45
   },
   "2013": {
-   "ejecucion_mediana": 69.0,
-   "cantones": 46
+   "ejecucion_mediana": 69.7,
+   "cantones": 45
   },
   "2014": {
-   "ejecucion_mediana": 63.0,
-   "cantones": 47
+   "ejecucion_mediana": 64.2,
+   "cantones": 46
   },
   "2015": {
    "ejecucion_mediana": 68.9,
-   "cantones": 47
+   "cantones": 46
   },
   "2016": {
-   "ejecucion_mediana": 68.5,
-   "cantones": 43
+   "ejecucion_mediana": 69.6,
+   "cantones": 41
   },
   "2017": {
    "ejecucion_mediana": 69.7,
@@ -76,7 +76,7 @@
   },
   "2019": {
    "ejecucion_mediana": 69.3,
-   "cantones": 60
+   "cantones": 59
   },
   "2020": {
    "ejecucion_mediana": 63.6,
@@ -91,12 +91,12 @@
    "cantones": 56
   },
   "2023": {
-   "ejecucion_mediana": 65.9,
-   "cantones": 57
+   "ejecucion_mediana": 66.2,
+   "cantones": 56
   },
   "2024": {
-   "ejecucion_mediana": 68.7,
-   "cantones": 65
+   "ejecucion_mediana": 68.8,
+   "cantones": 64
   },
   "2025": {
    "ejecucion_mediana": 74.7,
@@ -116,7 +116,14 @@
    "n1": 6085,
    "n2": 0,
    "n3": 287,
-   "n4": 4
+   "n4": 4,
+   "anio_ref": "2025",
+   "ejecucion": 41.7,
+   "presupuesto": 7526605776,
+   "sin_ejecutar": 4391325603,
+   "anios_sin_reportar": 10,
+   "gaceta": 4,
+   "sicop": 0
   },
   {
    "cod": "112",
@@ -126,7 +133,14 @@
    "n1": 1720,
    "n2": 0,
    "n3": 371,
-   "n4": 13
+   "n4": 13,
+   "anio_ref": "2025",
+   "ejecucion": 82.0,
+   "presupuesto": 3291295254,
+   "sin_ejecutar": 593549183,
+   "anios_sin_reportar": 12,
+   "gaceta": 13,
+   "sicop": 0
   },
   {
    "cod": "201",
@@ -136,7 +150,14 @@
    "n1": 3801,
    "n2": 0,
    "n3": 378,
-   "n4": 22
+   "n4": 22,
+   "anio_ref": "2025",
+   "ejecucion": 13.8,
+   "presupuesto": 95908632602,
+   "sin_ejecutar": 82681711865,
+   "anios_sin_reportar": 0,
+   "gaceta": 22,
+   "sicop": 0
   },
   {
    "cod": "110",
@@ -146,7 +167,14 @@
    "n1": 3140,
    "n2": 0,
    "n3": 287,
-   "n4": 18
+   "n4": 18,
+   "anio_ref": "2018",
+   "ejecucion": 17.4,
+   "presupuesto": 2317139356,
+   "sin_ejecutar": 1913761690,
+   "anios_sin_reportar": 7,
+   "gaceta": 18,
+   "sicop": 0
   },
   {
    "cod": "306",
@@ -156,7 +184,14 @@
    "n1": 1884,
    "n2": 0,
    "n3": 392,
-   "n4": 11
+   "n4": 11,
+   "anio_ref": "2025",
+   "ejecucion": 58.6,
+   "presupuesto": 5322980012,
+   "sin_ejecutar": 2205979331,
+   "anios_sin_reportar": 10,
+   "gaceta": 11,
+   "sicop": 0
   },
   {
    "cod": "106",
@@ -166,7 +201,14 @@
    "n1": 1688,
    "n2": 0,
    "n3": 196,
-   "n4": 18
+   "n4": 18,
+   "anio_ref": "2022",
+   "ejecucion": 104.0,
+   "presupuesto": 1978886245,
+   "sin_ejecutar": null,
+   "anios_sin_reportar": 0,
+   "gaceta": 18,
+   "sicop": 0
   },
   {
    "cod": "205",
@@ -176,7 +218,14 @@
    "n1": 2398,
    "n2": 0,
    "n3": 364,
-   "n4": 9
+   "n4": 9,
+   "anio_ref": "2025",
+   "ejecucion": 87.9,
+   "presupuesto": 3076377027,
+   "sin_ejecutar": 371228450,
+   "anios_sin_reportar": 1,
+   "gaceta": 9,
+   "sicop": 0
   },
   {
    "cod": "504",
@@ -186,7 +235,14 @@
    "n1": 1588,
    "n2": 0,
    "n3": 364,
-   "n4": 15
+   "n4": 15,
+   "anio_ref": null,
+   "ejecucion": null,
+   "presupuesto": null,
+   "sin_ejecutar": null,
+   "anios_sin_reportar": 14,
+   "gaceta": 15,
+   "sicop": 0
   },
   {
    "cod": "402",
@@ -196,7 +252,14 @@
    "n1": 4485,
    "n2": 0,
    "n3": 602,
-   "n4": 22
+   "n4": 22,
+   "anio_ref": "2024",
+   "ejecucion": 2.9,
+   "presupuesto": 7126055166,
+   "sin_ejecutar": 6917332950,
+   "anios_sin_reportar": 9,
+   "gaceta": 22,
+   "sicop": 0
   },
   {
    "cod": "407",
@@ -206,7 +269,14 @@
    "n1": 3385,
    "n2": 0,
    "n3": 357,
-   "n4": 53
+   "n4": 53,
+   "anio_ref": "2025",
+   "ejecucion": 77.2,
+   "presupuesto": 15098808562,
+   "sin_ejecutar": 3448753354,
+   "anios_sin_reportar": 0,
+   "gaceta": 53,
+   "sicop": 0
   },
   {
    "cod": "603",
@@ -216,7 +286,14 @@
    "n1": 2658,
    "n2": 0,
    "n3": 511,
-   "n4": 25
+   "n4": 25,
+   "anio_ref": "2025",
+   "ejecucion": 77.4,
+   "presupuesto": 7425430861,
+   "sin_ejecutar": 1675316308,
+   "anios_sin_reportar": 1,
+   "gaceta": 25,
+   "sicop": 0
   },
   {
    "cod": "505",
@@ -226,7 +303,14 @@
    "n1": 2583,
    "n2": 0,
    "n3": 420,
-   "n4": 36
+   "n4": 36,
+   "anio_ref": "2025",
+   "ejecucion": 38.3,
+   "presupuesto": 20483021567,
+   "sin_ejecutar": 12647519375,
+   "anios_sin_reportar": 2,
+   "gaceta": 36,
+   "sicop": 0
   },
   {
    "cod": "301",
@@ -236,7 +320,14 @@
    "n1": 8205,
    "n2": 0,
    "n3": 259,
-   "n4": 49
+   "n4": 49,
+   "anio_ref": "2025",
+   "ejecucion": 90.1,
+   "presupuesto": 32018102242,
+   "sin_ejecutar": 3174451449,
+   "anios_sin_reportar": 1,
+   "gaceta": 49,
+   "sicop": 0
   },
   {
    "cod": "506",
@@ -246,7 +337,14 @@
    "n1": 3168,
    "n2": 0,
    "n3": 350,
-   "n4": 10
+   "n4": 10,
+   "anio_ref": "2025",
+   "ejecucion": 59.3,
+   "presupuesto": 4961892361,
+   "sin_ejecutar": 2021355964,
+   "anios_sin_reportar": 9,
+   "gaceta": 10,
+   "sicop": 0
   },
   {
    "cod": "610",
@@ -256,7 +354,14 @@
    "n1": 1778,
    "n2": 0,
    "n3": 322,
-   "n4": 19
+   "n4": 19,
+   "anio_ref": "2025",
+   "ejecucion": 58.4,
+   "presupuesto": 9429108719,
+   "sin_ejecutar": 3918699375,
+   "anios_sin_reportar": 7,
+   "gaceta": 19,
+   "sicop": 0
   },
   {
    "cod": "608",
@@ -266,7 +371,14 @@
    "n1": 1177,
    "n2": 0,
    "n3": 336,
-   "n4": 18
+   "n4": 18,
+   "anio_ref": "2023",
+   "ejecucion": 91.6,
+   "presupuesto": 4234734947,
+   "sin_ejecutar": 355498042,
+   "anios_sin_reportar": 7,
+   "gaceta": 18,
+   "sicop": 0
   },
   {
    "cod": "118",
@@ -276,7 +388,14 @@
    "n1": 1715,
    "n2": 0,
    "n3": 420,
-   "n4": 104
+   "n4": 104,
+   "anio_ref": "2025",
+   "ejecucion": 66.2,
+   "presupuesto": 19062406372,
+   "sin_ejecutar": 6446051824,
+   "anios_sin_reportar": 1,
+   "gaceta": 104,
+   "sicop": 0
   },
   {
    "cod": "103",
@@ -286,7 +405,14 @@
    "n1": 1509,
    "n2": 0,
    "n3": 343,
-   "n4": 27
+   "n4": 27,
+   "anio_ref": "2025",
+   "ejecucion": 69.8,
+   "presupuesto": 17416343181,
+   "sin_ejecutar": 5263555409,
+   "anios_sin_reportar": 1,
+   "gaceta": 27,
+   "sicop": 0
   },
   {
    "cod": "117",
@@ -296,7 +422,14 @@
    "n1": 1566,
    "n2": 0,
    "n3": 364,
-   "n4": 8
+   "n4": 8,
+   "anio_ref": "2025",
+   "ejecucion": 84.7,
+   "presupuesto": 2405525734,
+   "sin_ejecutar": 369096952,
+   "anios_sin_reportar": 3,
+   "gaceta": 8,
+   "sicop": 0
   },
   {
    "cod": "308",
@@ -306,7 +439,14 @@
    "n1": 2172,
    "n2": 0,
    "n3": 434,
-   "n4": 12
+   "n4": 12,
+   "anio_ref": "2025",
+   "ejecucion": 89.6,
+   "presupuesto": 5976865206,
+   "sin_ejecutar": 620236731,
+   "anios_sin_reportar": 1,
+   "gaceta": 12,
+   "sicop": 0
   },
   {
    "cod": "102",
@@ -316,7 +456,14 @@
    "n1": 3043,
    "n2": 0,
    "n3": 364,
-   "n4": 38
+   "n4": 38,
+   "anio_ref": "2022",
+   "ejecucion": 50.0,
+   "presupuesto": 28387959104,
+   "sin_ejecutar": 14194370236,
+   "anios_sin_reportar": 0,
+   "gaceta": 38,
+   "sicop": 0
   },
   {
    "cod": "602",
@@ -326,7 +473,14 @@
    "n1": 2593,
    "n2": 0,
    "n3": 504,
-   "n4": 21
+   "n4": 21,
+   "anio_ref": "2025",
+   "ejecucion": 78.2,
+   "presupuesto": 9002858793,
+   "sin_ejecutar": 1966679350,
+   "anios_sin_reportar": 2,
+   "gaceta": 21,
+   "sicop": 0
   },
   {
    "cod": "408",
@@ -336,7 +490,14 @@
    "n1": 1149,
    "n2": 0,
    "n3": 259,
-   "n4": 26
+   "n4": 26,
+   "anio_ref": "2025",
+   "ejecucion": 23.5,
+   "presupuesto": 4581821914,
+   "sin_ejecutar": 3504653342,
+   "anios_sin_reportar": 3,
+   "gaceta": 26,
+   "sicop": 0
   },
   {
    "cod": "611",
@@ -346,7 +507,14 @@
    "n1": 1648,
    "n2": 0,
    "n3": 364,
-   "n4": 26
+   "n4": 26,
+   "anio_ref": "2024",
+   "ejecucion": 86.6,
+   "presupuesto": 7558845263,
+   "sin_ejecutar": 1009557040,
+   "anios_sin_reportar": 1,
+   "gaceta": 26,
+   "sicop": 0
   },
   {
    "cod": "108",
@@ -356,7 +524,14 @@
    "n1": 8072,
    "n2": 0,
    "n3": 357,
-   "n4": 39
+   "n4": 39,
+   "anio_ref": "2025",
+   "ejecucion": 76.6,
+   "presupuesto": 20973861948,
+   "sin_ejecutar": 4902820546,
+   "anios_sin_reportar": 0,
+   "gaceta": 39,
+   "sicop": 0
   },
   {
    "cod": "607",
@@ -366,7 +541,14 @@
    "n1": 1428,
    "n2": 0,
    "n3": 350,
-   "n4": 10
+   "n4": 10,
+   "anio_ref": "2024",
+   "ejecucion": 20.9,
+   "presupuesto": 5376134463,
+   "sin_ejecutar": 4253721168,
+   "anios_sin_reportar": 4,
+   "gaceta": 10,
+   "sicop": 0
   },
   {
    "cod": "203",
@@ -376,7 +558,14 @@
    "n1": 1745,
    "n2": 0,
    "n3": 329,
-   "n4": 26
+   "n4": 26,
+   "anio_ref": "2025",
+   "ejecucion": 74.7,
+   "presupuesto": 11329415026,
+   "sin_ejecutar": 2870833460,
+   "anios_sin_reportar": 0,
+   "gaceta": 26,
+   "sicop": 0
   },
   {
    "cod": "215",
@@ -386,7 +575,14 @@
    "n1": 700,
    "n2": 0,
    "n3": 224,
-   "n4": 4
+   "n4": 4,
+   "anio_ref": null,
+   "ejecucion": null,
+   "presupuesto": null,
+   "sin_ejecutar": null,
+   "anios_sin_reportar": 12,
+   "gaceta": 4,
+   "sicop": 0
   },
   {
    "cod": "706",
@@ -396,7 +592,14 @@
    "n1": 2967,
    "n2": 0,
    "n3": 546,
-   "n4": 16
+   "n4": 16,
+   "anio_ref": "2025",
+   "ejecucion": 56.4,
+   "presupuesto": 11500847138,
+   "sin_ejecutar": 5009012274,
+   "anios_sin_reportar": 6,
+   "gaceta": 16,
+   "sicop": 0
   },
   {
    "cod": "401",
@@ -406,7 +609,14 @@
    "n1": 2474,
    "n2": 0,
    "n3": 350,
-   "n4": 82
+   "n4": 82,
+   "anio_ref": "2025",
+   "ejecucion": 64.5,
+   "presupuesto": 35305934604,
+   "sin_ejecutar": 12545883068,
+   "anios_sin_reportar": 0,
+   "gaceta": 82,
+   "sicop": 0
   },
   {
    "cod": "511",
@@ -416,7 +626,14 @@
    "n1": 2364,
    "n2": 0,
    "n3": 189,
-   "n4": 16
+   "n4": 16,
+   "anio_ref": "2025",
+   "ejecucion": 16.4,
+   "presupuesto": 2375220810,
+   "sin_ejecutar": 1986572492,
+   "anios_sin_reportar": 0,
+   "gaceta": 16,
+   "sicop": 0
   },
   {
    "cod": "304",
@@ -426,7 +643,14 @@
    "n1": 2036,
    "n2": 0,
    "n3": 371,
-   "n4": 5
+   "n4": 5,
+   "anio_ref": "2025",
+   "ejecucion": 12.5,
+   "presupuesto": 2247760989,
+   "sin_ejecutar": 1965957863,
+   "anios_sin_reportar": 8,
+   "gaceta": 5,
+   "sicop": 0
   },
   {
    "cod": "510",
@@ -436,7 +660,14 @@
    "n1": 2254,
    "n2": 0,
    "n3": 357,
-   "n4": 21
+   "n4": 21,
+   "anio_ref": "2025",
+   "ejecucion": 74.4,
+   "presupuesto": 5942498933,
+   "sin_ejecutar": 1522819805,
+   "anios_sin_reportar": 0,
+   "gaceta": 21,
+   "sicop": 0
   },
   {
    "cod": "303",
@@ -446,7 +677,14 @@
    "n1": 2680,
    "n2": 0,
    "n3": 378,
-   "n4": 32
+   "n4": 32,
+   "anio_ref": "2025",
+   "ejecucion": 61.1,
+   "presupuesto": 17774225691,
+   "sin_ejecutar": 6922203756,
+   "anios_sin_reportar": 1,
+   "gaceta": 32,
+   "sicop": 0
   },
   {
    "cod": "120",
@@ -456,7 +694,14 @@
    "n1": 865,
    "n2": 0,
    "n3": 224,
-   "n4": 0
+   "n4": 0,
+   "anio_ref": "2024",
+   "ejecucion": 18.2,
+   "presupuesto": 2819039413,
+   "sin_ejecutar": 2306049774,
+   "anios_sin_reportar": 8,
+   "gaceta": 0,
+   "sicop": 0
   },
   {
    "cod": "501",
@@ -466,7 +711,14 @@
    "n1": 2887,
    "n2": 0,
    "n3": 315,
-   "n4": 11
+   "n4": 11,
+   "anio_ref": "2025",
+   "ejecucion": 77.0,
+   "presupuesto": 12612769427,
+   "sin_ejecutar": 2906687847,
+   "anios_sin_reportar": 9,
+   "gaceta": 11,
+   "sicop": 0
   },
   {
    "cod": "701",
@@ -476,7 +728,14 @@
    "n1": 2269,
    "n2": 0,
    "n3": 308,
-   "n4": 8
+   "n4": 8,
+   "anio_ref": "2025",
+   "ejecucion": 82.1,
+   "presupuesto": 19127960841,
+   "sin_ejecutar": 3424384677,
+   "anios_sin_reportar": 1,
+   "gaceta": 8,
+   "sicop": 0
   },
   {
    "cod": "214",
@@ -486,7 +745,14 @@
    "n1": 592,
    "n2": 0,
    "n3": 147,
-   "n4": 8
+   "n4": 8,
+   "anio_ref": "2020",
+   "ejecucion": 13.9,
+   "presupuesto": 1752549929,
+   "sin_ejecutar": 1509675322,
+   "anios_sin_reportar": 9,
+   "gaceta": 8,
+   "sicop": 0
   },
   {
    "cod": "705",
@@ -496,7 +762,14 @@
    "n1": 1416,
    "n2": 0,
    "n3": 308,
-   "n4": 18
+   "n4": 18,
+   "anio_ref": "2025",
+   "ejecucion": 55.2,
+   "presupuesto": 9880920778,
+   "sin_ejecutar": 4421803318,
+   "anios_sin_reportar": 0,
+   "gaceta": 18,
+   "sicop": 0
   },
   {
    "cod": "115",
@@ -506,7 +779,14 @@
    "n1": 2705,
    "n2": 0,
    "n3": 441,
-   "n4": 40
+   "n4": 40,
+   "anio_ref": "2025",
+   "ejecucion": 75.6,
+   "presupuesto": 14713166398,
+   "sin_ejecutar": 3590755107,
+   "anios_sin_reportar": 0,
+   "gaceta": 40,
+   "sicop": 0
   },
   {
    "cod": "604",
@@ -516,7 +796,14 @@
    "n1": 1817,
    "n2": 0,
    "n3": 287,
-   "n4": 12
+   "n4": 12,
+   "anio_ref": "2021",
+   "ejecucion": 106.2,
+   "presupuesto": 1774374523,
+   "sin_ejecutar": null,
+   "anios_sin_reportar": 12,
+   "gaceta": 12,
+   "sicop": 0
   },
   {
    "cod": "612",
@@ -526,7 +813,14 @@
    "n1": 304,
    "n2": 0,
    "n3": 112,
-   "n4": 16
+   "n4": 16,
+   "anio_ref": "2025",
+   "ejecucion": 8.6,
+   "presupuesto": 2983086712,
+   "sin_ejecutar": 2725895941,
+   "anios_sin_reportar": 1,
+   "gaceta": 16,
+   "sicop": 0
   },
   {
    "cod": "107",
@@ -536,7 +830,14 @@
    "n1": 3671,
    "n2": 0,
    "n3": 420,
-   "n4": 17
+   "n4": 17,
+   "anio_ref": "2025",
+   "ejecucion": 80.6,
+   "presupuesto": 5792114284,
+   "sin_ejecutar": 1121181338,
+   "anios_sin_reportar": 0,
+   "gaceta": 17,
+   "sicop": 0
   },
   {
    "cod": "114",
@@ -546,7 +847,14 @@
    "n1": 5736,
    "n2": 0,
    "n3": 364,
-   "n4": 47
+   "n4": 47,
+   "anio_ref": "2025",
+   "ejecucion": 86.9,
+   "presupuesto": 8033751570,
+   "sin_ejecutar": 1050590421,
+   "anios_sin_reportar": 0,
+   "gaceta": 47,
+   "sicop": 0
   },
   {
    "cod": "509",
@@ -556,7 +864,14 @@
    "n1": 1638,
    "n2": 0,
    "n3": 357,
-   "n4": 51
+   "n4": 51,
+   "anio_ref": "2013",
+   "ejecucion": 51.9,
+   "presupuesto": 992467813,
+   "sin_ejecutar": 477125380,
+   "anios_sin_reportar": 10,
+   "gaceta": 51,
+   "sicop": 0
   },
   {
    "cod": "206",
@@ -566,7 +881,14 @@
    "n1": 1436,
    "n2": 11,
    "n3": 350,
-   "n4": 15
+   "n4": 15,
+   "anio_ref": "2020",
+   "ejecucion": 11.4,
+   "presupuesto": 2628645862,
+   "sin_ejecutar": 2328321941,
+   "anios_sin_reportar": 9,
+   "gaceta": 15,
+   "sicop": 11
   },
   {
    "cod": "502",
@@ -576,7 +898,14 @@
    "n1": 3483,
    "n2": 0,
    "n3": 392,
-   "n4": 39
+   "n4": 39,
+   "anio_ref": "2023",
+   "ejecucion": 69.0,
+   "presupuesto": 7683871948,
+   "sin_ejecutar": 2381475466,
+   "anios_sin_reportar": 6,
+   "gaceta": 39,
+   "sicop": 0
   },
   {
    "cod": "307",
@@ -586,7 +915,14 @@
    "n1": 1385,
    "n2": 0,
    "n3": 329,
-   "n4": 15
+   "n4": 15,
+   "anio_ref": "2025",
+   "ejecucion": 24.7,
+   "presupuesto": 4545521649,
+   "sin_ejecutar": 3423814812,
+   "anios_sin_reportar": 6,
+   "gaceta": 15,
+   "sicop": 0
   },
   {
    "cod": "209",
@@ -596,7 +932,14 @@
    "n1": 2529,
    "n2": 0,
    "n3": 399,
-   "n4": 43
+   "n4": 43,
+   "anio_ref": "2025",
+   "ejecucion": 15.8,
+   "presupuesto": 7479779317,
+   "sin_ejecutar": 6296950303,
+   "anios_sin_reportar": 3,
+   "gaceta": 43,
+   "sicop": 0
   },
   {
    "cod": "605",
@@ -606,7 +949,14 @@
    "n1": 1799,
    "n2": 0,
    "n3": 308,
-   "n4": 59
+   "n4": 59,
+   "anio_ref": "2025",
+   "ejecucion": 65.9,
+   "presupuesto": 10814333062,
+   "sin_ejecutar": 3692865395,
+   "anios_sin_reportar": 0,
+   "gaceta": 59,
+   "sicop": 0
   },
   {
    "cod": "207",
@@ -616,7 +966,14 @@
    "n1": 2377,
    "n2": 0,
    "n3": 406,
-   "n4": 11
+   "n4": 11,
+   "anio_ref": "2025",
+   "ejecucion": 74.9,
+   "presupuesto": 4494633650,
+   "sin_ejecutar": 1127810416,
+   "anios_sin_reportar": 5,
+   "gaceta": 11,
+   "sicop": 0
   },
   {
    "cod": "302",
@@ -626,7 +983,14 @@
    "n1": 2234,
    "n2": 0,
    "n3": 392,
-   "n4": 8
+   "n4": 8,
+   "anio_ref": "2025",
+   "ejecucion": 65.9,
+   "presupuesto": 9874537557,
+   "sin_ejecutar": 3362786023,
+   "anios_sin_reportar": 0,
+   "gaceta": 8,
+   "sicop": 0
   },
   {
    "cod": "609",
@@ -636,7 +1000,14 @@
    "n1": 3075,
    "n2": 0,
    "n3": 252,
-   "n4": 123
+   "n4": 123,
+   "anio_ref": "2023",
+   "ejecucion": 0.0,
+   "presupuesto": 3035153235,
+   "sin_ejecutar": 3033971681,
+   "anios_sin_reportar": 10,
+   "gaceta": 123,
+   "sicop": 0
   },
   {
    "cod": "702",
@@ -646,7 +1017,14 @@
    "n1": 2085,
    "n2": 0,
    "n3": 336,
-   "n4": 33
+   "n4": 33,
+   "anio_ref": "2025",
+   "ejecucion": 71.0,
+   "presupuesto": 23563377097,
+   "sin_ejecutar": 6822656295,
+   "anios_sin_reportar": 6,
+   "gaceta": 33,
+   "sicop": 0
   },
   {
    "cod": "208",
@@ -656,7 +1034,14 @@
    "n1": 3310,
    "n2": 0,
    "n3": 364,
-   "n4": 19
+   "n4": 19,
+   "anio_ref": "2025",
+   "ejecucion": 100.0,
+   "presupuesto": 3455674131,
+   "sin_ejecutar": 1627200,
+   "anios_sin_reportar": 11,
+   "gaceta": 19,
+   "sicop": 0
   },
   {
    "cod": "613",
@@ -666,7 +1051,14 @@
    "n1": 97,
    "n2": 0,
    "n3": 112,
-   "n4": 20
+   "n4": 20,
+   "anio_ref": null,
+   "ejecucion": null,
+   "presupuesto": null,
+   "sin_ejecutar": null,
+   "anios_sin_reportar": 2,
+   "gaceta": 20,
+   "sicop": 0
   },
   {
    "cod": "601",
@@ -676,7 +1068,14 @@
    "n1": 5860,
    "n2": 0,
    "n3": 287,
-   "n4": 40
+   "n4": 40,
+   "anio_ref": "2025",
+   "ejecucion": 64.1,
+   "presupuesto": 16417682045,
+   "sin_ejecutar": 5895489277,
+   "anios_sin_reportar": 0,
+   "gaceta": 40,
+   "sicop": 0
   },
   {
    "cod": "104",
@@ -686,7 +1085,14 @@
    "n1": 2367,
    "n2": 0,
    "n3": 350,
-   "n4": 23
+   "n4": 23,
+   "anio_ref": "2025",
+   "ejecucion": 80.9,
+   "presupuesto": 6093533012,
+   "sin_ejecutar": 1165945226,
+   "anios_sin_reportar": 1,
+   "gaceta": 23,
+   "sicop": 0
   },
   {
    "cod": "119",
@@ -696,7 +1102,14 @@
    "n1": 3013,
    "n2": 0,
    "n3": 448,
-   "n4": 17
+   "n4": 17,
+   "anio_ref": "2025",
+   "ejecucion": 70.6,
+   "presupuesto": 15592563219,
+   "sin_ejecutar": 4577039763,
+   "anios_sin_reportar": 0,
+   "gaceta": 17,
+   "sicop": 0
   },
   {
    "cod": "606",
@@ -706,7 +1119,14 @@
    "n1": 1670,
    "n2": 0,
    "n3": 336,
-   "n4": 54
+   "n4": 54,
+   "anio_ref": "2024",
+   "ejecucion": 77.3,
+   "presupuesto": 7979379244,
+   "sin_ejecutar": 1814086467,
+   "anios_sin_reportar": 10,
+   "gaceta": 54,
+   "sicop": 0
   },
   {
    "cod": "216",
@@ -716,7 +1136,14 @@
    "n1": 406,
    "n2": 0,
    "n3": 294,
-   "n4": 19
+   "n4": 19,
+   "anio_ref": "2025",
+   "ejecucion": 63.0,
+   "presupuesto": 3605185844,
+   "sin_ejecutar": 1335477892,
+   "anios_sin_reportar": 4,
+   "gaceta": 19,
+   "sicop": 0
   },
   {
    "cod": "210",
@@ -726,7 +1153,14 @@
    "n1": 3782,
    "n2": 0,
    "n3": 301,
-   "n4": 21
+   "n4": 21,
+   "anio_ref": "2025",
+   "ejecucion": 96.2,
+   "presupuesto": 24766882567,
+   "sin_ejecutar": 947629424,
+   "anios_sin_reportar": 0,
+   "gaceta": 21,
+   "sicop": 0
   },
   {
    "cod": "406",
@@ -736,7 +1170,14 @@
    "n1": 1669,
    "n2": 0,
    "n3": 476,
-   "n4": 15
+   "n4": 15,
+   "anio_ref": "2025",
+   "ejecucion": 76.0,
+   "presupuesto": 4201083865,
+   "sin_ejecutar": 1009561933,
+   "anios_sin_reportar": 0,
+   "gaceta": 15,
+   "sicop": 0
   },
   {
    "cod": "101",
@@ -746,7 +1187,14 @@
    "n1": 5250,
    "n2": 0,
    "n3": 315,
-   "n4": 86
+   "n4": 86,
+   "anio_ref": "2025",
+   "ejecucion": 54.6,
+   "presupuesto": 119697194359,
+   "sin_ejecutar": 54335502551,
+   "anios_sin_reportar": 0,
+   "gaceta": 86,
+   "sicop": 0
   },
   {
    "cod": "204",
@@ -756,7 +1204,14 @@
    "n1": 525,
    "n2": 0,
    "n3": 182,
-   "n4": 10
+   "n4": 10,
+   "anio_ref": "2025",
+   "ejecucion": 82.8,
+   "presupuesto": 2616577451,
+   "sin_ejecutar": 449946106,
+   "anios_sin_reportar": 9,
+   "gaceta": 10,
+   "sicop": 0
   },
   {
    "cod": "409",
@@ -766,7 +1221,14 @@
    "n1": 1960,
    "n2": 0,
    "n3": 406,
-   "n4": 11
+   "n4": 11,
+   "anio_ref": "2025",
+   "ejecucion": 77.8,
+   "presupuesto": 6551114210,
+   "sin_ejecutar": 1456642921,
+   "anios_sin_reportar": 6,
+   "gaceta": 11,
+   "sicop": 0
   },
   {
    "cod": "405",
@@ -776,7 +1238,14 @@
    "n1": 3050,
    "n2": 0,
    "n3": 315,
-   "n4": 29
+   "n4": 29,
+   "anio_ref": "2025",
+   "ejecucion": 93.6,
+   "presupuesto": 7677147590,
+   "sin_ejecutar": 492179120,
+   "anios_sin_reportar": 3,
+   "gaceta": 29,
+   "sicop": 0
   },
   {
    "cod": "202",
@@ -786,7 +1255,14 @@
    "n1": 6350,
    "n2": 0,
    "n3": 392,
-   "n4": 21
+   "n4": 21,
+   "anio_ref": "2025",
+   "ejecucion": 78.3,
+   "presupuesto": 10930103166,
+   "sin_ejecutar": 2370642990,
+   "anios_sin_reportar": 1,
+   "gaceta": 21,
+   "sicop": 0
   },
   {
    "cod": "109",
@@ -796,7 +1272,14 @@
    "n1": 3728,
    "n2": 0,
    "n3": 378,
-   "n4": 47
+   "n4": 47,
+   "anio_ref": "2024",
+   "ejecucion": 60.9,
+   "presupuesto": 21284805208,
+   "sin_ejecutar": 8320529774,
+   "anios_sin_reportar": 0,
+   "gaceta": 47,
+   "sicop": 0
   },
   {
    "cod": "404",
@@ -806,7 +1289,14 @@
    "n1": 3349,
    "n2": 0,
    "n3": 196,
-   "n4": 14
+   "n4": 14,
+   "anio_ref": "2025",
+   "ejecucion": 50.5,
+   "presupuesto": 9730730511,
+   "sin_ejecutar": 4812577464,
+   "anios_sin_reportar": 0,
+   "gaceta": 14,
+   "sicop": 0
   },
   {
    "cod": "503",
@@ -816,7 +1306,14 @@
    "n1": 4210,
    "n2": 0,
    "n3": 658,
-   "n4": 8
+   "n4": 8,
+   "anio_ref": "2025",
+   "ejecucion": 85.2,
+   "presupuesto": 20262813684,
+   "sin_ejecutar": 2999488176,
+   "anios_sin_reportar": 2,
+   "gaceta": 8,
+   "sicop": 0
   },
   {
    "cod": "403",
@@ -826,7 +1323,14 @@
    "n1": 2381,
    "n2": 0,
    "n3": 378,
-   "n4": 13
+   "n4": 13,
+   "anio_ref": "2025",
+   "ejecucion": 92.1,
+   "presupuesto": 12101988702,
+   "sin_ejecutar": 955303786,
+   "anios_sin_reportar": 11,
+   "gaceta": 13,
+   "sicop": 0
   },
   {
    "cod": "410",
@@ -836,7 +1340,14 @@
    "n1": 2798,
    "n2": 0,
    "n3": 427,
-   "n4": 18
+   "n4": 18,
+   "anio_ref": "2025",
+   "ejecucion": 75.7,
+   "presupuesto": 7801192129,
+   "sin_ejecutar": 1894465006,
+   "anios_sin_reportar": 7,
+   "gaceta": 18,
+   "sicop": 0
   },
   {
    "cod": "212",
@@ -846,7 +1357,14 @@
    "n1": 596,
    "n2": 0,
    "n3": 231,
-   "n4": 17
+   "n4": 17,
+   "anio_ref": "2023",
+   "ejecucion": 19.6,
+   "presupuesto": 4015168635,
+   "sin_ejecutar": 3229753791,
+   "anios_sin_reportar": 7,
+   "gaceta": 17,
+   "sicop": 0
   },
   {
    "cod": "703",
@@ -856,7 +1374,14 @@
    "n1": 1626,
    "n2": 0,
    "n3": 427,
-   "n4": 30
+   "n4": 30,
+   "anio_ref": "2024",
+   "ejecucion": 45.6,
+   "presupuesto": 9836012162,
+   "sin_ejecutar": 5351165184,
+   "anios_sin_reportar": 3,
+   "gaceta": 30,
+   "sicop": 0
   },
   {
    "cod": "704",
@@ -866,7 +1391,14 @@
    "n1": 784,
    "n2": 0,
    "n3": 175,
-   "n4": 31
+   "n4": 31,
+   "anio_ref": "2025",
+   "ejecucion": 84.4,
+   "presupuesto": 7340520081,
+   "sin_ejecutar": 1142261265,
+   "anios_sin_reportar": 4,
+   "gaceta": 31,
+   "sicop": 0
   },
   {
    "cod": "105",
@@ -876,7 +1408,14 @@
    "n1": 2655,
    "n2": 0,
    "n3": 266,
-   "n4": 21
+   "n4": 21,
+   "anio_ref": "2025",
+   "ejecucion": 82.8,
+   "presupuesto": 3823578744,
+   "sin_ejecutar": 656464431,
+   "anios_sin_reportar": 0,
+   "gaceta": 21,
+   "sicop": 0
   },
   {
    "cod": "113",
@@ -886,7 +1425,14 @@
    "n1": 2273,
    "n2": 0,
    "n3": 343,
-   "n4": 20
+   "n4": 20,
+   "anio_ref": "2025",
+   "ejecucion": 62.8,
+   "presupuesto": 10528421255,
+   "sin_ejecutar": 3918111462,
+   "anios_sin_reportar": 0,
+   "gaceta": 20,
+   "sicop": 0
   },
   {
    "cod": "508",
@@ -896,7 +1442,14 @@
    "n1": 2133,
    "n2": 0,
    "n3": 427,
-   "n4": 8
+   "n4": 8,
+   "anio_ref": "2025",
+   "ejecucion": 56.9,
+   "presupuesto": 5296910326,
+   "sin_ejecutar": 2283345942,
+   "anios_sin_reportar": 2,
+   "gaceta": 8,
+   "sicop": 0
   },
   {
    "cod": "305",
@@ -906,7 +1459,14 @@
    "n1": 3314,
    "n2": 0,
    "n3": 413,
-   "n4": 26
+   "n4": 26,
+   "anio_ref": "2025",
+   "ejecucion": 86.9,
+   "presupuesto": 7212013070,
+   "sin_ejecutar": 942758423,
+   "anios_sin_reportar": 0,
+   "gaceta": 26,
+   "sicop": 0
   },
   {
    "cod": "116",
@@ -916,7 +1476,14 @@
    "n1": 582,
    "n2": 0,
    "n3": 182,
-   "n4": 9
+   "n4": 9,
+   "anio_ref": null,
+   "ejecucion": null,
+   "presupuesto": null,
+   "sin_ejecutar": null,
+   "anios_sin_reportar": 11,
+   "gaceta": 9,
+   "sicop": 0
   },
   {
    "cod": "213",
@@ -926,7 +1493,14 @@
    "n1": 1547,
    "n2": 0,
    "n3": 385,
-   "n4": 20
+   "n4": 20,
+   "anio_ref": "2019",
+   "ejecucion": 11.1,
+   "presupuesto": 3532261326,
+   "sin_ejecutar": 3141789735,
+   "anios_sin_reportar": 13,
+   "gaceta": 20,
+   "sicop": 0
   },
   {
    "cod": "111",
@@ -936,7 +1510,14 @@
    "n1": 1438,
    "n2": 0,
    "n3": 336,
-   "n4": 3
+   "n4": 3,
+   "anio_ref": "2024",
+   "ejecucion": 16.5,
+   "presupuesto": 6819489644,
+   "sin_ejecutar": 5694729485,
+   "anios_sin_reportar": 11,
+   "gaceta": 3,
+   "sicop": 0
   },
   {
    "cod": "211",
@@ -946,7 +1527,14 @@
    "n1": 882,
    "n2": 0,
    "n3": 371,
-   "n4": 7
+   "n4": 7,
+   "anio_ref": "2024",
+   "ejecucion": 95.1,
+   "presupuesto": 2999880034,
+   "sin_ejecutar": 146689312,
+   "anios_sin_reportar": 13,
+   "gaceta": 7,
+   "sicop": 0
   }
  ]
 }

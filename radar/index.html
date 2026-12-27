@@ -105,19 +105,27 @@
   <!-- --------------------------------------------- Las 84 municipalidades -->
   <section id="panel-munis" role="tabpanel" aria-labelledby="tab-munis" hidden>
     <p class="mut cuadro-nota">
-      Quién publicó y quién no. Un cantón sin programa publicado no es un cantón que no
-      vaya a comprar: es un salto que no ocurrió, y eso también es dato.
+      Las 84 comparadas entre sí: qué parte de lo que presupuestó llegó a gastar cada una,
+      cuántos años dejó de reportarle a la Contraloría y cuánto ha publicado. Tocando
+      cualquier fila se abre su ficha completa.
     </p>
     <p class="resumen" id="conteo-munis"></p>
-    <div class="tabla-wrap">
-      <table class="tabla" id="tabla-munis">
+    <div class="tabla-env">
+      <table class="tabla tabla-comparar" id="tabla-munis">
         <thead><tr>
-          <th>Cantón</th><th>Provincia</th><th>Programa publicado</th>
-          <th class="num">Líneas</th><th class="num">Monto estimado</th><th>Última publicación</th>
+          <th data-orden="nombre">Cantón</th>
+          <th data-orden="prov">Provincia</th>
+          <th data-orden="ejecucion">Ejecución</th>
+          <th class="num" data-orden="presupuesto">Presupuestó</th>
+          <th class="num" data-orden="sin_ejecutar">Sin gastar</th>
+          <th class="num" data-orden="anios_sin_reportar">Años sin reportar</th>
+          <th class="num" data-orden="gaceta">Gaceta</th>
+          <th class="num" data-orden="sicop">SICOP</th>
         </tr></thead>
         <tbody></tbody>
       </table>
     </div>
+    <p class="mut nota" id="pie-comparar"></p>
   </section>
 
   <!-- --------------------------------------------- Ficha por municipalidad -->

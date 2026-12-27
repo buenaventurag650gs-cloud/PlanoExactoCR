@@ -220,46 +220,10 @@
 
   // --------------------------------------------- las 84 municipalidades
 
-  function pintarMunis() {
-    var cuerpo = document.querySelector("#tabla-munis tbody");
-    var porCanton = {};
-    (DATOS.documentos || []).forEach(function (d) {
-      if (d.clase !== "municipalidad" || !d.canton) return;
-      var c = porCanton[d.canton.cod];
-      var monto = (d.lineas || []).reduce(function (s, l) { return s + (l.monto || 0); }, 0);
-      if (!c || (d.publicado || "") > (c.publicado || "")) {
-        porCanton[d.canton.cod] = {
-          nombre: d.canton.nombre, prov: d.canton.prov, doc: d.doc,
-          publicado: d.publicado, lineas: (d.lineas || []).length, monto: monto,
-        };
-      }
-    });
+  /* La tabla de las 84 la arma ahora ficha.js, con las cifras del índice de la ficha:
+     acá solo se podía mostrar quién había publicado en SICOP, y como lo ha publicado una
+     sola municipalidad eran 83 filas diciendo "sin programa publicado". */
 
-    var filas = (DATOS.cantones || []).map(function (c) {
-      var p = porCanton[c.cod];
-      return "<tr>" +
-        "<td>" + esc(c.nombre) + "</td>" +
-        "<td>" + esc(c.prov) + "</td>" +
-        (p
-          ? '<td><span class="punto">' + esc(p.doc) + "</span></td>" +
-            '<td class="num">' + miles(p.lineas) + "</td>" +
-            '<td class="num">' + colones(p.monto) + "</td>" +
-            "<td>" + esc(fechaLegible(p.publicado)) + "</td>"
-          : '<td class="sin"><span class="punto no">sin programa publicado</span></td>' +
-            '<td class="num sin">—</td><td class="num sin">—</td><td class="sin">—</td>') +
-        "</tr>";
-    }).join("");
-    cuerpo.innerHTML = filas || '<tr><td colspan="6" class="sin">No se pudo leer la lista de cantones.</td></tr>';
-
-    var con = Object.keys(porCanton).length;
-    var total = (DATOS.cantones || []).length;
-    var c = document.getElementById("conteo-munis");
-    if (c) {
-      c.innerHTML = con
-        ? "<b>" + con + "</b> con programa publicado · <b>" + (total - con) + "</b> sin publicar."
-        : "Ninguna de las " + total + " ha publicado todavía.";
-    }
-  }
 
   // ------------------------------------------------------------------ CSV
 
@@ -346,7 +310,6 @@
     pintarEstado();
     armarAtajos();
     armarPestañas();
-    pintarMunis();
 
     var alTeclear = retardado(filtrar, 180);
     ["q", "min", "max"].forEach(function (id) { $(id).addEventListener("input", alTeclear); });

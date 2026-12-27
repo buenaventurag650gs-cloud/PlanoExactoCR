@@ -271,6 +271,17 @@ que la ficha nunca quede desactualizada respecto a lo último que bajó cualquie
 las tres.
 
 La interfaz se lee en cuatro niveles, de lo general a lo particular: las cifras del
-cantón, la tabla año por año con la ejecución contra la mediana del país, los hilos por
-tema —donde se ve dónde se corta la cadena entre presupuestar, anunciar la compra y
-publicar el acto— y, cerrado al final, el registro crudo fuente por fuente.
+cantón; tres gráficos —cuánto presupuestó y cuánto gastó año con año, su ejecución contra
+la mediana del país, y una línea de tiempo de en qué años aparece cada tema en cada una de
+las tres fuentes—; las tarjetas por tema con el diagnóstico de dónde se corta la cadena; y,
+cerrado al final, el registro crudo. La tabla de números queda plegada detrás del gráfico,
+para quien quiera la cifra exacta.
+
+Los gráficos van en SVG escrito a mano, sin librerías ni CDN: los colores salen de las
+mismas variables CSS que el resto del sitio, así siguen el modo claro y el oscuro, y pesan
+lo que pesa el texto que los describe.
+
+La pestaña **Las 84 municipalidades** muestra ahora esas mismas cifras para todas a la
+vez, ordenable por cualquier columna, y tocando una fila se abre su ficha. Antes solo
+decía quién había publicado su programa de adquisiciones en SICOP, y como lo ha publicado
+una sola municipalidad, eran 83 filas repitiendo "sin programa publicado".
