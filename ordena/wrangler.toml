@@ -16,6 +16,14 @@ name = "planoexacto-ordena"
 main = "worker.js"
 compatibility_date = "2026-10-01"
 
+# La sesión de wrangler alcanza DOS cuentas de Cloudflare: "Buenaventurag650gs@gmail.com's
+# Account" (7eb2bfabca735f3800a30e229fc9e81a) y "Planoexactocr@gmail.com's Account"
+# (1fe21e5949493d85c957f47aaae29ed3). Sin esta línea wrangler pregunta cuál usar en cada
+# despliegue, y elegir la equivocada sube el Worker a una cuenta donde nadie lo ve, sin avisar.
+# Acá va fija la cuenta donde vive este Worker, confirmada porque es la que aparece en la URL
+# del error de despliegue y el sitio sí se actualizó con esos despliegues.
+account_id = "1fe21e5949493d85c957f47aaae29ed3"
+
 # Subdominio propio bajo la misma zona planoexactocr.com.
 # workers_dev = false: sin la dirección pública *.workers.dev, para que no haya una segunda
 # puerta de entrada al sitio además de ordena.planoexactocr.com.
