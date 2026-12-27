@@ -148,6 +148,12 @@ siempre rotulados:
 Un **PRI** (Plan Regulador Integral) es un PRC que cubre un tramo con varias playas en vez de
 una sola: en `costeros.json` es el campo `integral`.
 
+**Cuidado con el nombre que usa el INVU.** En sus listados el INVU les dice "planes reguladores
+urbanos", que es un nombre equivocado: el instrumento ordena todo el territorio del cantón, no
+solo lo urbano —de hecho buena parte de lo que zonifica es rural, agrícola y de protección—. Es
+el mismo PRT de esta tabla. ORDENA usa "territorial" y conserva el texto del INVU tal cual
+viene cuando lo muestra como dato de origen, pero no adopta esa palabra como propia.
+
 De ahí sale una regla de cálculo que el código respeta en los dos lados (`traerRankingIIU` en
 `worker.js` y el rótulo en `visor.js`): **un PRC nunca entra en el índice de intensidad urbana
 ni en el ranking cantonal.** Una franja de playa de pocas hectáreas y un cantón entero no son

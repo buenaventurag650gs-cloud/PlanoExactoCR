@@ -38,6 +38,13 @@ const LIBRE = new Set([
   "/datos/enlaces.json",
   "/datos/actualizaciones.json",
   "/datos/costeros.json",
+  // Los pide app.js para armar la ficha de cada cantón en la portada, que es gratuita. Si no
+  // están acá, el Worker manda esas dos peticiones al login, app.js lo lee como "no hay datos"
+  // y la ficha se dibuja sin el historial de Gacetas ni la licitación, sin dar error: con
+  // sesión de administrador se ve bien y para el público no. Las dos salen de fuentes públicas
+  // (el listado del INVU y SICOP), así que no hay nada que proteger.
+  "/datos/gacetas.json",
+  "/datos/licitaciones.json",
 ]);
 
 const esLibre = (p) => LIBRE.has(p) || p.startsWith("/api/publico/") || p.startsWith("/assets/");
