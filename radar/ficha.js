@@ -735,9 +735,11 @@
     }
     var pie = document.getElementById("pie-comparar");
     if (pie) {
-      pie.textContent = "La ejecución es la del último año cerrado del que esa municipalidad " +
-        "reportó cuánto gastó, y el año va anotado al lado: no todas reportaron el mismo. " +
-        "Los años sin reportar son aquellos en que presupuestó pero no dijo cuánto gastó.";
+      pie.textContent = "La barra llena es lo que gastó de lo que presupuestó y la marca vertical " +
+        "es la mediana de las demás ese mismo año. La ejecución es la del último año cerrado del " +
+        "que esa municipalidad reportó cuánto gastó, anotado al lado: no todas reportaron el mismo, " +
+        "así que las filas no siempre hablan del mismo año. Presupuestó y Sin gastar son de ese " +
+        "año. Los años sin reportar son aquellos en que presupuestó pero nunca dijo cuánto gastó.";
     }
   }
 

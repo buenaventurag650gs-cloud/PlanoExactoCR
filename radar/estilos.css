@@ -228,3 +228,15 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 }
 .tabla-comparar .num { text-align: right; font-variant-numeric: tabular-nums; }
 .nota-anio { font-size: 11.5px; }
+
+/* En oscuro, un relleno al 22% sobre fondo negro casi desaparece: la parte no gastada
+   de cada barra dejaba de verse, que es justamente la que hay que ver. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .g-pres,
+  :root:not([data-theme="light"]) .g-llave.pres { opacity: 0.38; }
+  :root:not([data-theme="light"]) .g-encurso { opacity: 0.09; }
+  :root:not([data-theme="light"]) .g-franja { opacity: 0.06; }
+}
+:root[data-theme="dark"] .g-pres, :root[data-theme="dark"] .g-llave.pres { opacity: 0.38; }
+:root[data-theme="dark"] .g-encurso { opacity: 0.09; }
+:root[data-theme="dark"] .g-franja { opacity: 0.06; }
