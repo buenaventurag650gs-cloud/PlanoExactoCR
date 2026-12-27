@@ -16,13 +16,23 @@ name = "planoexacto-ordena"
 main = "worker.js"
 compatibility_date = "2026-10-01"
 
-# La sesión de wrangler alcanza DOS cuentas de Cloudflare: "Buenaventurag650gs@gmail.com's
-# Account" (7eb2bfabca735f3800a30e229fc9e81a) y "Planoexactocr@gmail.com's Account"
-# (1fe21e5949493d85c957f47aaae29ed3). Sin esta línea wrangler pregunta cuál usar en cada
-# despliegue, y elegir la equivocada sube el Worker a una cuenta donde nadie lo ve, sin avisar.
-# Acá va fija la cuenta donde vive este Worker, confirmada porque es la que aparece en la URL
-# del error de despliegue y el sitio sí se actualizó con esos despliegues.
-account_id = "1fe21e5949493d85c957f47aaae29ed3"
+# ESTE WORKER NO SE DESPLIEGA A MANO. Cloudflare está conectado a este repositorio y despliega
+# solo con cada push a main. Hacer "npx wrangler deploy" no hace falta.
+#
+# La sesión de wrangler alcanza DOS cuentas de Cloudflare:
+#   Buenaventurag650gs@gmail.com's Account  7eb2bfabca735f3800a30e229fc9e81a  ← la de verdad
+#   Planoexactocr@gmail.com's Account       1fe21e5949493d85c957f47aaae29ed3  ← vacía
+#
+# La segunda se creó sola al registrar el correo nuevo y no tiene ni el dominio ni los Workers
+# que atienden tráfico. Sin esta línea wrangler pregunta cuál usar, y elegir la vacía sube el
+# Worker a donde nadie lo ve: la terminal igual dice "Success", el sitio se queda viejo y no hay
+# forma de notarlo. Así pasó el 27/dic/2026 — varios despliegues seguidos crearon un Worker
+# fantasma "planoexacto-ordena" en la cuenta vacía, sin rutas y sin una sola petición, mientras
+# el sitio real se actualizaba por el push a GitHub.
+#
+# Queda fija la cuenta buena, por si alguna vez hay que desplegar a mano. OJO si se hace: este
+# Worker lo maneja la conexión con GitHub, y un despliegue manual encima puede desordenarla.
+account_id = "7eb2bfabca735f3800a30e229fc9e81a"
 
 # Subdominio propio bajo la misma zona planoexactocr.com.
 # workers_dev = false: sin la dirección pública *.workers.dev, para que no haya una segunda
