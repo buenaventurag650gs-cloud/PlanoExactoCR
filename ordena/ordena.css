@@ -85,6 +85,14 @@
 .ficha-canton .enlaces-doc p { margin: 4px 0; font-size: 14px; }
 .ficha-canton .actualizacion-doc { border-top: 0; margin-top: 12px; padding: 10px 12px; border-radius: 9px; background: var(--accent-soft); }
 .ficha-canton .actualizacion-doc .gacetas-lista { color: var(--ink); }
+
+/* PRT vs PRC: dos instrumentos distintos, señalados distinto. El costero lleva su propio
+   borde y color de acento para que nadie lea una franja de playa como si fuera el cantón. */
+.ficha-canton .titulo-instrumento { margin: 0 0 8px; font-size: 14px; }
+.ficha-canton .costero-doc { border-top: 0; margin-top: 16px; padding: 12px 14px; border-radius: 9px; border: 1px solid var(--costero, #2f6f8f); background: var(--costero-soft, rgba(47, 111, 143, .07)); }
+.ficha-canton .costero-doc .gacetas-lista { color: var(--ink); }
+.ficha-canton .costero-doc .gacetas-lista li { margin-bottom: 10px; }
+.bandera-costero { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; white-space: nowrap; border: 1px solid var(--costero, #2f6f8f); color: var(--costero, #2f6f8f); }
 .ficha-canton .compartir { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .ficha-canton .compartir button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer; }
 .ficha-canton .compartir button:hover { border-color: var(--accent); color: var(--ink); }

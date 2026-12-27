@@ -304,6 +304,17 @@
     return lista;
   }
 
+  // Rótulo del instrumento. PRT y PRC no son lo mismo y no se leen igual: el territorial
+  // cubre el cantón bajo la Ley de Planificación Urbana; el costero cubre la zona restringida
+  // de la ZMT de una playa, bajo la Ley 6043, aprobado por ICT e INVU. Las entradas viejas no
+  // traen 'tipo' y son todas territoriales.
+  function rotuloInstrumento(pl) {
+    if ((pl.tipo || "PRT") === "PRC") {
+      return "PRC costero" + (pl.integral ? " integral" : "") + (pl.sector ? " · " + pl.sector : "");
+    }
+    return "PRT territorial";
+  }
+
   // Vigencias con geometría de un cantón, de la más reciente a la más vieja.
   function vigenciasDe(canton) {
     return D.planes.planes
@@ -319,7 +330,7 @@
     vigs.forEach(function (pl) {
       var o = document.createElement("option");
       o.value = pl.id;
-      texto(o, (pl.vigencia.desde || "").slice(0, 4) + (pl.vigencia.hasta ? "–" + pl.vigencia.hasta.slice(0, 4) : " (vigente)") + " · " + pl.gaceta);
+      texto(o, rotuloInstrumento(pl) + " · " + (pl.vigencia.desde || "").slice(0, 4) + (pl.vigencia.hasta ? "–" + pl.vigencia.hasta.slice(0, 4) : " (vigente)") + " · " + pl.gaceta);
       p.sel.appendChild(o);
     });
     p.sel.style.display = vigs.length > 1 ? "" : "none";
@@ -539,7 +550,10 @@
     p.etqFiltro.hidden = true; p.limpiar.hidden = true;
     p.cargando.hidden = false;
     texto(p.cargando, "Consultando el servidor de la Municipalidad de " + plan.canton + "…");
-    texto(p.vig, "Vigente desde " + (plan.vigencia.desde || "?") + (plan.vigencia.hasta ? " hasta " + plan.vigencia.hasta : "") + " · " + plan.gaceta);
+    texto(p.vig, rotuloInstrumento(plan) + " · vigente desde " + (plan.vigencia.desde || "?") + (plan.vigencia.hasta ? " hasta " + plan.vigencia.hasta : "") + " · " + plan.gaceta +
+      ((plan.tipo || "PRT") === "PRC"
+        ? " — cubre solo la zona restringida de la zona marítimo terrestre de este sector, no el cantón: sus indicadores no son comparables con los de un plan territorial."
+        : ""));
     p.indic.innerHTML = "";
     texto(p.indic, "Calculando los indicadores de " + plan.canton + "…");
 

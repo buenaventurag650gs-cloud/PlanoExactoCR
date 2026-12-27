@@ -37,6 +37,7 @@ const LIBRE = new Set([
   "/datos/transecto.json",
   "/datos/enlaces.json",
   "/datos/actualizaciones.json",
+  "/datos/costeros.json",
 ]);
 
 const esLibre = (p) => LIBRE.has(p) || p.startsWith("/api/publico/") || p.startsWith("/assets/");
@@ -146,9 +147,13 @@ async function traerRankingIIU(env, u, ctx) {
   eje.forEach((z) => { ordenPorId[z.id] = z.orden; });
 
   // Un plan por cantón: el de la vigencia más reciente que SÍ tenga geometría.
+  // Solo PRT: un plan regulador costero (PRC) cubre una franja de playa dentro de la zona
+  // restringida de la ZMT, no el cantón, así que su índice no es comparable con el de un
+  // cantón entero y no puede entrar en este ranking. Sin tipo = PRT, por las entradas viejas.
   const porCanton = new Map();
   for (const pl of planes.planes || []) {
     if (!pl.geometria) continue;
+    if ((pl.tipo || "PRT") !== "PRT") continue;
     const actual = porCanton.get(pl.cantonCod);
     if (!actual || (pl.vigencia?.desde || "") > (actual.vigencia?.desde || "")) porCanton.set(pl.cantonCod, pl);
   }

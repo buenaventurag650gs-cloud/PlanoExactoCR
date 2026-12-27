@@ -100,6 +100,7 @@
     var tramite = filas.filter(function (f) { return f.tramite; }).length;
     var licitacion = filas.filter(function (f) { return f.licitacion; }).length;
     var actualizando = filas.filter(function (f) { return f.actualizacion; }).length;
+    var conCostero = filas.filter(function (f) { return f.costero; }).length;
 
     // Mediana de antigüedad entre los que sí tienen plan y año.
     var anios = conPlan.map(function (f) { return f.p.anno; }).filter(Boolean).sort(function (a, b) { return a - b; });
@@ -112,7 +113,8 @@
       { n: mediana ? String(mediana) : "—", t: "año del plan típico (mediana)" },
       { n: tramite, t: "con trámite abierto en el INVU" },
       { n: licitacion, t: "con licitación real en SICOP para su plan regulador" },
-      { n: actualizando, t: "con una actualización de su plan documentada aquí" }
+      { n: actualizando, t: "con una actualización de su plan documentada aquí" },
+      { n: conCostero, t: "con plan regulador costero (PRC) en alguna playa — otro instrumento, no el del cantón" }
     ];
     cont.innerHTML = "";
     cajas.forEach(function (c) {
@@ -189,6 +191,18 @@
     var h = document.createElement("h3"); texto(h, p.canton);
     var pr = document.createElement("p"); pr.className = "prov"; texto(pr, f.prov || "");
     fichaCuerpo.appendChild(h); fichaCuerpo.appendChild(pr);
+
+    // Todo este bloque habla del plan regulador TERRITORIAL (PRT): el del cantón, bajo la Ley
+    // de Planificación Urbana. Los planes costeros (PRC) van en su propia sección más abajo,
+    // porque son otro instrumento y no se pueden leer como si fueran lo mismo.
+    var tituloPRT = document.createElement("p");
+    tituloPRT.className = "titulo-instrumento";
+    tituloPRT.innerHTML = "<b>Plan regulador territorial (PRT)</b>";
+    var subPRT = document.createElement("span");
+    subPRT.className = "mut";
+    texto(subPRT, " — del cantón, bajo la Ley de Planificación Urbana");
+    tituloPRT.appendChild(subPRT);
+    fichaCuerpo.appendChild(tituloPRT);
 
     var dl = document.createElement("dl");
     fila(dl, "Plan vigente", p.si ? "Sí" : "No");
@@ -288,6 +302,64 @@
       a.style.marginTop = "12px";
       a.innerHTML = '<a href="visor.html?canton=' + encodeURIComponent(p.canton) + '">Ver su zonificación en el visor normativo →</a>';
       fichaCuerpo.appendChild(a);
+    }
+
+    // Planes reguladores COSTEROS (datos/costeros.json). Sección aparte y rotulada, porque es
+    // otro instrumento: Ley 6043 en vez de Ley 4240, aprobado por ICT + INVU, y cubre solo la
+    // zona restringida de la ZMT de una playa. Tener PRC no es tener el cantón planificado, y
+    // por eso tampoco entra en el índice ni en el ranking.
+    if (f.costero && f.costero.sectores && f.costero.sectores.length) {
+      var secs = f.costero.sectores;
+      var cajaCos = document.createElement("div");
+      cajaCos.className = "enlaces-doc costero-doc";
+
+      var tituloCos = document.createElement("p");
+      tituloCos.innerHTML = "<b>Plan regulador costero (PRC) — " + secs.length +
+        (secs.length === 1 ? " sector" : " sectores") + "</b>";
+      var subCos = document.createElement("span");
+      subCos.className = "mut";
+      texto(subCos, " — zona marítimo terrestre, bajo la Ley 6043, aprobado por ICT e INVU");
+      tituloCos.appendChild(subCos);
+      cajaCos.appendChild(tituloCos);
+
+      var ulCos = document.createElement("ul");
+      ulCos.className = "gacetas-lista";
+      secs.forEach(function (s) {
+        var liCos = document.createElement("li");
+        var fuerte = document.createElement("b");
+        texto(fuerte, s.sector);
+        liCos.appendChild(fuerte);
+        var detalle = [];
+        if (s.integral) detalle.push("plan integral (PRI): cubre varias playas");
+        detalle.push(s.estado === "vigente" ? "vigente"
+          : s.estado === "propuesta" ? "propuesta, no es plan aprobado"
+          : "el ICT publica el documento pero no aclara si está vigente");
+        if (s.gaceta) detalle.push(s.gaceta);
+        var sp = document.createElement("span");
+        texto(sp, " — " + detalle.join(" · "));
+        liCos.appendChild(sp);
+        if (s.nota) {
+          var notaCos = document.createElement("span");
+          notaCos.className = "mut";
+          texto(notaCos, " " + s.nota);
+          liCos.appendChild(notaCos);
+        }
+        (s.documentos || []).forEach(function (doc) {
+          var aDoc = document.createElement("a");
+          aDoc.href = doc.url; aDoc.target = "_blank"; aDoc.rel = "noopener";
+          texto(aDoc, doc.titulo + " →");
+          liCos.appendChild(document.createElement("br"));
+          liCos.appendChild(aDoc);
+        });
+        ulCos.appendChild(liCos);
+      });
+      cajaCos.appendChild(ulCos);
+
+      var avisoCos = document.createElement("p");
+      avisoCos.className = "mut";
+      texto(avisoCos, "Un PRC regula solo la franja de playa, no el cantón: por eso no entra en el índice de intensidad urbana ni en el ranking, que son cantonales. El ICT no publica la cartografía en formato SIG, solo PDF y láminas en imagen.");
+      cajaCos.appendChild(avisoCos);
+      fichaCuerpo.appendChild(cajaCos);
     }
 
     // Licitación real en SICOP para el plan regulador (datos/licitaciones.json), independiente
@@ -440,6 +512,13 @@
           texto(marcaAct, "actualización docum.");
           c1.appendChild(marcaAct);
         }
+        if (f.costero) {
+          var marcaCos = document.createElement("span");
+          marcaCos.className = "bandera-costero";
+          marcaCos.title = "Tiene uno o más planes reguladores costeros (Ley 6043, zona marítimo terrestre), que son otro instrumento distinto del plan del cantón";
+          texto(marcaCos, "PRC costero (" + (f.costero.sectores || []).length + ")");
+          c1.appendChild(marcaCos);
+        }
         r.appendChild(c1);
 
         var c2 = document.createElement("td");
@@ -447,6 +526,7 @@
         if (f.tramite) texto(c2, c2.textContent + " · trámite abierto");
         if (f.licitacion) texto(c2, c2.textContent + " · licitación en SICOP");
         if (f.actualizacion) texto(c2, c2.textContent + " · actualización documentada");
+        if (f.costero) texto(c2, c2.textContent + " · " + (f.costero.sectores || []).length + " PRC costero(s)");
         r.appendChild(c2);
 
         var c3 = document.createElement("td"); c3.className = "num"; texto(c3, p.anno || "—"); r.appendChild(c3);
@@ -673,11 +753,20 @@
       .catch(function () { return { cantones: {} }; });
   }
 
+  // Planes reguladores COSTEROS (datos/costeros.json): otro instrumento, bajo la Ley 6043,
+  // aprobado por ICT + INVU y limitado a la zona restringida de la ZMT de una playa. Se
+  // muestran aparte del plan territorial del cantón, nunca mezclados con él.
+  function pedirCosteros() {
+    return fetch("datos/costeros.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { cantones: {} }; })
+      .catch(function () { return { cantones: {} }; });
+  }
+
   cargarRankingIIU();
 
   var GACETAS = {}; // se llena al cargar datos/gacetas.json, usado en abrirFicha más abajo
 
-  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces(), pedirLicitaciones(), pedirGacetas(), pedirActualizaciones()])
+  Promise.all([pedir("planes_reguladores.geojson"), pedir("cantones.json"), pedir("cobertura.json"), pedirEnlaces(), pedirLicitaciones(), pedirGacetas(), pedirActualizaciones(), pedirCosteros()])
     .then(function (res) {
       var geo = res[0];
       var cantones = res[1].cantones || [];
@@ -687,6 +776,7 @@
       licitacionesActualizado = res[4].actualizado || "";
       GACETAS = res[5].cantones || {};
       var ACTUALIZACIONES = res[6].cantones || {};
+      var COSTEROS = res[7].cantones || {};
 
       var provDe = {};
       cantones.forEach(function (c) {
@@ -714,7 +804,8 @@
           tieneZonificacion: !!CON_ZONIFICACION[k],
           enlaces: ENLACES[k] || null,
           licitacion: lic && lic.tieneLicitacion ? lic.licitaciones : null,
-          actualizacion: ACTUALIZACIONES[k] || null
+          actualizacion: ACTUALIZACIONES[k] || null,
+          costero: COSTEROS[k] || null
         };
       });
 
