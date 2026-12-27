@@ -23,7 +23,7 @@
       detalle: "Las metas del plan operativo, escritas por la propia municipalidad en texto libre.",
     },
     {
-      n: "2", titulo: "Lo que pensó comprar", sub: "su programa de compras",
+      n: "2", titulo: "Lo que anunció", sub: "que iba a comprar",
       fuente: "sicop", rotulo: "SICOP",
       detalle: "Lo que anunció que iba a contratar ese año: qué, por cuánto y en qué mes.",
     },
