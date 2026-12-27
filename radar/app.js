@@ -299,8 +299,11 @@
       ? n + " de 84 municipalidades con programa publicado · " +
         miles(lineas) + " líneas · al " + fechaLegible(DATOS.generado)
       : "Todavía no hay programas de municipalidades. La ley pide publicarlos en el primer mes del periodo presupuestario, así que lo normal es que lleguen en enero.";
-    if (DATOS.aviso) $("aviso-proyeccion").textContent = DATOS.aviso;
-    if (DATOS.cobertura) $("aviso-cobertura").textContent = DATOS.cobertura;
+    // El aviso de la portada se reescribió a mano y ya no lo manda el archivo de datos.
+    var av = $("aviso-proyeccion");
+    if (DATOS.aviso && av) av.textContent = DATOS.aviso;
+    var cob = $("aviso-cobertura");
+    if (DATOS.cobertura && cob) cob.textContent = DATOS.cobertura;
     var b = (DATOS.bajadas || []).length;
     $("pie-bajadas").textContent = b ? "Van " + b + (b === 1 ? " bajada guardada." : " bajadas guardadas.") : "";
   }

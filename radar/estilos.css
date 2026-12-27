@@ -240,3 +240,30 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 :root[data-theme="dark"] .g-pres, :root[data-theme="dark"] .g-llave.pres { opacity: 0.38; }
 :root[data-theme="dark"] .g-encurso { opacity: 0.09; }
 :root[data-theme="dark"] .g-franja { opacity: 0.06; }
+
+/* ---------- El diagrama de la cadena, al entrar ---------- */
+.cadena-mapa { margin: 22px 0 26px; }
+.diagrama { margin: 0; }
+.diagrama svg { width: 100%; height: auto; display: block; }
+.d-encabezado { fill: var(--ink); font-size: 15px; font-weight: 700; }
+.d-caja { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+.d-caja.sipp { stroke: var(--accent); }
+.d-caja.sicop { stroke: var(--terra, #a2501f); }
+.d-caja.gaceta { stroke: var(--gold, #8A6A00); }
+.d-num { fill: var(--muted); font-size: 12px; font-weight: 700; }
+.d-titulo { fill: var(--ink); font-size: 14px; font-weight: 700; }
+.d-sub { fill: var(--muted); font-size: 11.5px; }
+.d-conteo { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.d-fuente { font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+.d-fuente.sipp { fill: var(--accent-text); }
+.d-fuente.sicop { fill: var(--terra, #a2501f); }
+.d-fuente.gaceta { fill: var(--gold, #8A6A00); }
+.d-flecha line { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.d-flecha polygon { fill: var(--muted); }
+.d-pie { fill: var(--muted); font-size: 11px; }
+
+/* En pantalla angosta el diagrama se encoge demasiado para leerse: se desliza. */
+@media (max-width: 760px) {
+  .cadena-mapa { overflow-x: auto; }
+  .diagrama svg { min-width: 700px; }
+}
