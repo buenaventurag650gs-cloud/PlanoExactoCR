@@ -44,6 +44,11 @@ DOC_PRESUPUESTO = "Presupuesto inicial"
 DOC_EXTRAORDINARIO = "Presupuesto extraordinario"
 DOC_LIQUIDACION = "Liquidación Presupuestaria"
 
+# Lo que dice que a una municipalidad no le dejaron gastar lo que pidió. "Archivado sin
+# trámite" entra acá: el documento no llegó a aprobarse, se haya retirado o no.
+RECHAZOS = {"Improbado", "Archivado sin trámite"}
+NO_REQUIERE = {"No requiere aprobación de la Contraloría"}
+
 # La misma lista de atajos que ya usa el buscador de SICOP (app.js), para que
 # "posible correspondencia" signifique lo mismo en toda la app.
 ATAJOS = [
@@ -198,6 +203,11 @@ def cifras_para_comparar(resumen: dict, anio_en_curso: str) -> dict:
             1 for f in serie
             if f["anio"] < anio_en_curso and f["presupuesto"] and f["ejecucion"] is None
         ),
+        # Años en que la Contraloría le improbó algún presupuesto, y de esos, en
+        # cuántos fue el del año entero: una municipalidad a la que le improban el
+        # presupuesto del año arranca rehaciéndolo, y eso le marca el año completo.
+        "anios_improbados": sum(1 for f in serie if f.get("rechazos")) or None,
+        "anios_improbado_anual": sum(1 for f in serie if f.get("rechazo_inicial")) or None,
         "gaceta": sum(f["gaceta"] for f in serie),
         "sicop": sum(f["sicop"] for f in serie),
     }
@@ -216,7 +226,9 @@ def resumir(momentos: dict[str, list]) -> dict:
     anios: dict[str, dict] = defaultdict(lambda: {
         "presupuesto": 0.0, "gastado": 0.0, "metas": 0, "pagina": None,
         "inicial": 0.0, "extraordinario": 0.0, "liquidacion": 0.0,
-        "aprobacion": None, "gaceta": 0, "sicop": 0, "sicop_monto": 0.0,
+        "aprobacion": None, "rechazos": 0, "pedido_rechazado": 0.0, "pedido_inicial": 0.0,
+        "rechazo_inicial": False,
+        "gaceta": 0, "sicop": 0, "sicop_monto": 0.0,
     })
 
     plan_por_anio: dict[str, list[dict]] = defaultdict(list)
@@ -235,14 +247,31 @@ def resumir(momentos: dict[str, list]) -> dict:
             continue
         r = anios[a]
         doc = (f.get("documento") or "").strip()
+        estado = (f.get("estado") or "").strip()
+        rechazado = estado in RECHAZOS
+
         if doc == DOC_PRESUPUESTO:
             r["inicial"] += num(f.get("egreso_aprobado"))
-            # El SIPP reporta el mismo monto en propuesto y aprobado; lo que dice si la
-            # Contraloría recortó es el estado del documento, no la diferencia.
-            if f.get("estado"):
-                r["aprobacion"] = f.get("estado")
+            # El SIPP repite el mismo monto en propuesto y aprobado: lo que dice si la
+            # Contraloría recortó no es la diferencia entre columnas, es el estado del
+            # documento. Un improbado queda en cero y la municipalidad vuelve a
+            # presentar uno más chico, así que lo pedido la primera vez se guarda
+            # aparte para poder mostrar el recorte.
+            if rechazado:
+                r["pedido_rechazado"] += num(f.get("egreso_propuesto"))
+                # Aparte del total: el presupuesto del año improbado es lo único que se
+                # puede comparar contra aquello con lo que la municipalidad terminó
+                # operando. Sumarle los extraordinarios mezclaría documentos distintos.
+                r["pedido_inicial"] += num(f.get("egreso_propuesto"))
+                r["rechazos"] += 1
+                r["rechazo_inicial"] = True
+            elif estado and estado not in NO_REQUIERE:
+                r["aprobacion"] = estado
         elif doc == DOC_EXTRAORDINARIO:
             r["extraordinario"] += num(f.get("egreso_aprobado"))
+            if rechazado:
+                r["pedido_rechazado"] += num(f.get("egreso_propuesto"))
+                r["rechazos"] += 1
         elif doc == DOC_LIQUIDACION:
             r["liquidacion"] = max(r["liquidacion"], num(f.get("egreso_aprobado")))
 
@@ -302,6 +331,10 @@ def resumir(momentos: dict[str, list]) -> dict:
             "extraordinario": round(r["extraordinario"]) or None,
             "liquidacion": round(r["liquidacion"]) or None,
             "aprobacion": r["aprobacion"],
+            "rechazos": r["rechazos"] or None,
+            "pedido_rechazado": round(r["pedido_rechazado"]) or None,
+            "pedido_inicial": round(r["pedido_inicial"]) or None,
+            "rechazo_inicial": r["rechazo_inicial"] or None,
             "gaceta": r["gaceta"],
             "sicop": r["sicop"],
             "sicop_monto": round(r["sicop_monto"]) or None,

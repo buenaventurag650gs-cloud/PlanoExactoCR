@@ -267,3 +267,17 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
   .cadena-mapa { overflow-x: auto; }
   .diagrama svg { min-width: 700px; }
 }
+
+/* ---------- Momento 0: cómo le fue con la Contraloría ---------- */
+.c-caja { stroke: var(--line); stroke-width: 1; }
+.c-caja.aprobado { fill: var(--accent); }
+.c-caja.parcial { fill: var(--accent); opacity: 0.38; }
+.c-caja.rechazo-extra, .c-caja.improbado { fill: var(--terra, #a2501f); }
+.c-caja.rechazo-extra { opacity: 0.55; }
+.c-caja.sindato { fill: transparent; stroke-dasharray: 3 3; }
+.c-marca { fill: var(--panel); font-size: 15px; font-weight: 700; }
+.g-llave.c-aprobado { background: var(--accent); }
+.g-llave.c-parcial { background: var(--accent); opacity: 0.38; }
+.g-llave.c-rechazo { background: var(--terra, #a2501f); }
+.c-resumen { font-size: 13.5px; margin: 8px 0 0; padding-left: 10px;
+  border-left: 3px solid var(--terra, #a2501f); }

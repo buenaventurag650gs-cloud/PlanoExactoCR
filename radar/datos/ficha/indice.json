@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27T06:08:54-06:00",
+ "generado": "2026-12-27T17:44:08-06:00",
  "anio_en_curso": "2026",
  "aviso": "El cruce entre fuentes es por nombre de programa presupuestario y por palabra clave: no hay un identificador común entre el SIPP, SICOP y La Gaceta. Lo que se marca como relacionado es una posible correspondencia, nunca un hecho probado.",
  "aviso_cobertura": "Un año sin cifras no quiere decir que la municipalidad no haya presupuestado: quiere decir que el SIPP no devolvió datos suyos ese año. En los años viejos faltan municipalidades, y en los recientes están las 84.",
@@ -122,6 +122,8 @@
    "presupuesto": 7526605776,
    "sin_ejecutar": 4391325603,
    "anios_sin_reportar": 10,
+   "anios_improbados": 2,
+   "anios_improbado_anual": 1,
    "gaceta": 4,
    "sicop": 0
   },
@@ -139,6 +141,8 @@
    "presupuesto": 3291295254,
    "sin_ejecutar": 593549183,
    "anios_sin_reportar": 12,
+   "anios_improbados": 2,
+   "anios_improbado_anual": 2,
    "gaceta": 13,
    "sicop": 0
   },
@@ -156,6 +160,8 @@
    "presupuesto": 95908632602,
    "sin_ejecutar": 82681711865,
    "anios_sin_reportar": 0,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 1,
    "gaceta": 22,
    "sicop": 0
   },
@@ -173,6 +179,8 @@
    "presupuesto": 2317139356,
    "sin_ejecutar": 1913761690,
    "anios_sin_reportar": 7,
+   "anios_improbados": 7,
+   "anios_improbado_anual": 1,
    "gaceta": 18,
    "sicop": 0
   },
@@ -190,6 +198,8 @@
    "presupuesto": 5322980012,
    "sin_ejecutar": 2205979331,
    "anios_sin_reportar": 10,
+   "anios_improbados": 6,
+   "anios_improbado_anual": 3,
    "gaceta": 11,
    "sicop": 0
   },
@@ -207,6 +217,8 @@
    "presupuesto": 1978886245,
    "sin_ejecutar": null,
    "anios_sin_reportar": 0,
+   "anios_improbados": 7,
+   "anios_improbado_anual": 1,
    "gaceta": 18,
    "sicop": 0
   },
@@ -224,6 +236,8 @@
    "presupuesto": 3076377027,
    "sin_ejecutar": 371228450,
    "anios_sin_reportar": 1,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 2,
    "gaceta": 9,
    "sicop": 0
   },
@@ -241,6 +255,8 @@
    "presupuesto": null,
    "sin_ejecutar": null,
    "anios_sin_reportar": 14,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 1,
    "gaceta": 15,
    "sicop": 0
   },
@@ -258,6 +274,8 @@
    "presupuesto": 7126055166,
    "sin_ejecutar": 6917332950,
    "anios_sin_reportar": 9,
+   "anios_improbados": 2,
+   "anios_improbado_anual": null,
    "gaceta": 22,
    "sicop": 0
   },
@@ -275,6 +293,8 @@
    "presupuesto": 15098808562,
    "sin_ejecutar": 3448753354,
    "anios_sin_reportar": 0,
+   "anios_improbados": 4,
+   "anios_improbado_anual": null,
    "gaceta": 53,
    "sicop": 0
   },
@@ -292,6 +312,8 @@
    "presupuesto": 7425430861,
    "sin_ejecutar": 1675316308,
    "anios_sin_reportar": 1,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 1,
    "gaceta": 25,
    "sicop": 0
   },
@@ -309,6 +331,8 @@
    "presupuesto": 20483021567,
    "sin_ejecutar": 12647519375,
    "anios_sin_reportar": 2,
+   "anios_improbados": 4,
+   "anios_improbado_anual": null,
    "gaceta": 36,
    "sicop": 0
   },
@@ -326,6 +350,8 @@
    "presupuesto": 32018102242,
    "sin_ejecutar": 3174451449,
    "anios_sin_reportar": 1,
+   "anios_improbados": 2,
+   "anios_improbado_anual": 1,
    "gaceta": 49,
    "sicop": 0
   },
@@ -343,6 +369,8 @@
    "presupuesto": 4961892361,
    "sin_ejecutar": 2021355964,
    "anios_sin_reportar": 9,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 1,
    "gaceta": 10,
    "sicop": 0
   },
@@ -360,6 +388,8 @@
    "presupuesto": 9429108719,
    "sin_ejecutar": 3918699375,
    "anios_sin_reportar": 7,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 2,
    "gaceta": 19,
    "sicop": 0
   },
@@ -377,6 +407,8 @@
    "presupuesto": 4234734947,
    "sin_ejecutar": 355498042,
    "anios_sin_reportar": 7,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 3,
    "gaceta": 18,
    "sicop": 0
   },
@@ -394,6 +426,8 @@
    "presupuesto": 19062406372,
    "sin_ejecutar": 6446051824,
    "anios_sin_reportar": 1,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 2,
    "gaceta": 104,
    "sicop": 0
   },
@@ -411,6 +445,8 @@
    "presupuesto": 17416343181,
    "sin_ejecutar": 5263555409,
    "anios_sin_reportar": 1,
+   "anios_improbados": 4,
+   "anios_improbado_anual": 1,
    "gaceta": 27,
    "sicop": 0
   },
@@ -428,6 +464,8 @@
    "presupuesto": 2405525734,
    "sin_ejecutar": 369096952,
    "anios_sin_reportar": 3,
+   "anios_improbados": 5,
+   "anios_improbado_anual": null,
    "gaceta": 8,
    "sicop": 0
   },
@@ -445,6 +483,8 @@
    "presupuesto": 5976865206,
    "sin_ejecutar": 620236731,
    "anios_sin_reportar": 1,
+   "anios_improbados": 2,
+   "anios_improbado_anual": null,
    "gaceta": 12,
    "sicop": 0
   },
@@ -462,6 +502,8 @@
    "presupuesto": 28387959104,
    "sin_ejecutar": 14194370236,
    "anios_sin_reportar": 0,
+   "anios_improbados": 2,
+   "anios_improbado_anual": null,
    "gaceta": 38,
    "sicop": 0
   },
@@ -479,6 +521,8 @@
    "presupuesto": 9002858793,
    "sin_ejecutar": 1966679350,
    "anios_sin_reportar": 2,
+   "anios_improbados": 2,
+   "anios_improbado_anual": null,
    "gaceta": 21,
    "sicop": 0
   },
@@ -496,6 +540,8 @@
    "presupuesto": 4581821914,
    "sin_ejecutar": 3504653342,
    "anios_sin_reportar": 3,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 1,
    "gaceta": 26,
    "sicop": 0
   },
@@ -513,6 +559,8 @@
    "presupuesto": 7558845263,
    "sin_ejecutar": 1009557040,
    "anios_sin_reportar": 1,
+   "anios_improbados": 8,
+   "anios_improbado_anual": 2,
    "gaceta": 26,
    "sicop": 0
   },
@@ -530,6 +578,8 @@
    "presupuesto": 20973861948,
    "sin_ejecutar": 4902820546,
    "anios_sin_reportar": 0,
+   "anios_improbados": 3,
+   "anios_improbado_anual": null,
    "gaceta": 39,
    "sicop": 0
   },
@@ -547,6 +597,8 @@
    "presupuesto": 5376134463,
    "sin_ejecutar": 4253721168,
    "anios_sin_reportar": 4,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 1,
    "gaceta": 10,
    "sicop": 0
   },
@@ -564,6 +616,8 @@
    "presupuesto": 11329415026,
    "sin_ejecutar": 2870833460,
    "anios_sin_reportar": 0,
+   "anios_improbados": 2,
+   "anios_improbado_anual": 1,
    "gaceta": 26,
    "sicop": 0
   },
@@ -581,6 +635,8 @@
    "presupuesto": null,
    "sin_ejecutar": null,
    "anios_sin_reportar": 12,
+   "anios_improbados": 6,
+   "anios_improbado_anual": 1,
    "gaceta": 4,
    "sicop": 0
   },
@@ -598,6 +654,8 @@
    "presupuesto": 11500847138,
    "sin_ejecutar": 5009012274,
    "anios_sin_reportar": 6,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 1,
    "gaceta": 16,
    "sicop": 0
   },
@@ -615,6 +673,8 @@
    "presupuesto": 35305934604,
    "sin_ejecutar": 12545883068,
    "anios_sin_reportar": 0,
+   "anios_improbados": 1,
+   "anios_improbado_anual": null,
    "gaceta": 82,
    "sicop": 0
   },
@@ -632,6 +692,8 @@
    "presupuesto": 2375220810,
    "sin_ejecutar": 1986572492,
    "anios_sin_reportar": 0,
+   "anios_improbados": 1,
+   "anios_improbado_anual": null,
    "gaceta": 16,
    "sicop": 0
   },
@@ -649,6 +711,8 @@
    "presupuesto": 2247760989,
    "sin_ejecutar": 1965957863,
    "anios_sin_reportar": 8,
+   "anios_improbados": 4,
+   "anios_improbado_anual": 2,
    "gaceta": 5,
    "sicop": 0
   },
@@ -666,6 +730,8 @@
    "presupuesto": 5942498933,
    "sin_ejecutar": 1522819805,
    "anios_sin_reportar": 0,
+   "anios_improbados": 2,
+   "anios_improbado_anual": null,
    "gaceta": 21,
    "sicop": 0
   },
@@ -683,6 +749,8 @@
    "presupuesto": 17774225691,
    "sin_ejecutar": 6922203756,
    "anios_sin_reportar": 1,
+   "anios_improbados": 9,
+   "anios_improbado_anual": 1,
    "gaceta": 32,
    "sicop": 0
   },
@@ -700,6 +768,8 @@
    "presupuesto": 2819039413,
    "sin_ejecutar": 2306049774,
    "anios_sin_reportar": 8,
+   "anios_improbados": 5,
+   "anios_improbado_anual": null,
    "gaceta": 0,
    "sicop": 0
   },
@@ -717,6 +787,8 @@
    "presupuesto": 12612769427,
    "sin_ejecutar": 2906687847,
    "anios_sin_reportar": 9,
+   "anios_improbados": 2,
+   "anios_improbado_anual": null,
    "gaceta": 11,
    "sicop": 0
   },
@@ -734,6 +806,8 @@
    "presupuesto": 19127960841,
    "sin_ejecutar": 3424384677,
    "anios_sin_reportar": 1,
+   "anios_improbados": 7,
+   "anios_improbado_anual": null,
    "gaceta": 8,
    "sicop": 0
   },
@@ -751,6 +825,8 @@
    "presupuesto": 1752549929,
    "sin_ejecutar": 1509675322,
    "anios_sin_reportar": 9,
+   "anios_improbados": 6,
+   "anios_improbado_anual": 4,
    "gaceta": 8,
    "sicop": 0
   },
@@ -768,6 +844,8 @@
    "presupuesto": 9880920778,
    "sin_ejecutar": 4421803318,
    "anios_sin_reportar": 0,
+   "anios_improbados": 4,
+   "anios_improbado_anual": 2,
    "gaceta": 18,
    "sicop": 0
   },
@@ -785,6 +863,8 @@
    "presupuesto": 14713166398,
    "sin_ejecutar": 3590755107,
    "anios_sin_reportar": 0,
+   "anios_improbados": null,
+   "anios_improbado_anual": null,
    "gaceta": 40,
    "sicop": 0
   },
@@ -802,6 +882,8 @@
    "presupuesto": 1774374523,
    "sin_ejecutar": null,
    "anios_sin_reportar": 12,
+   "anios_improbados": 2,
+   "anios_improbado_anual": 1,
    "gaceta": 12,
    "sicop": 0
   },
@@ -819,6 +901,8 @@
    "presupuesto": 2983086712,
    "sin_ejecutar": 2725895941,
    "anios_sin_reportar": 1,
+   "anios_improbados": 2,
+   "anios_improbado_anual": 2,
    "gaceta": 16,
    "sicop": 0
   },
@@ -836,6 +920,8 @@
    "presupuesto": 5792114284,
    "sin_ejecutar": 1121181338,
    "anios_sin_reportar": 0,
+   "anios_improbados": 6,
+   "anios_improbado_anual": 2,
    "gaceta": 17,
    "sicop": 0
   },
@@ -853,6 +939,8 @@
    "presupuesto": 8033751570,
    "sin_ejecutar": 1050590421,
    "anios_sin_reportar": 0,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 1,
    "gaceta": 47,
    "sicop": 0
   },
@@ -870,6 +958,8 @@
    "presupuesto": 992467813,
    "sin_ejecutar": 477125380,
    "anios_sin_reportar": 10,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 4,
    "gaceta": 51,
    "sicop": 0
   },
@@ -887,6 +977,8 @@
    "presupuesto": 2628645862,
    "sin_ejecutar": 2328321941,
    "anios_sin_reportar": 9,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 2,
    "gaceta": 15,
    "sicop": 11
   },
@@ -904,6 +996,8 @@
    "presupuesto": 7683871948,
    "sin_ejecutar": 2381475466,
    "anios_sin_reportar": 6,
+   "anios_improbados": 6,
+   "anios_improbado_anual": 1,
    "gaceta": 39,
    "sicop": 0
   },
@@ -921,6 +1015,8 @@
    "presupuesto": 4545521649,
    "sin_ejecutar": 3423814812,
    "anios_sin_reportar": 6,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 1,
    "gaceta": 15,
    "sicop": 0
   },
@@ -938,6 +1034,8 @@
    "presupuesto": 7479779317,
    "sin_ejecutar": 6296950303,
    "anios_sin_reportar": 3,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 1,
    "gaceta": 43,
    "sicop": 0
   },
@@ -955,6 +1053,8 @@
    "presupuesto": 10814333062,
    "sin_ejecutar": 3692865395,
    "anios_sin_reportar": 0,
+   "anios_improbados": 2,
+   "anios_improbado_anual": null,
    "gaceta": 59,
    "sicop": 0
   },
@@ -972,6 +1072,8 @@
    "presupuesto": 4494633650,
    "sin_ejecutar": 1127810416,
    "anios_sin_reportar": 5,
+   "anios_improbados": 1,
+   "anios_improbado_anual": null,
    "gaceta": 11,
    "sicop": 0
   },
@@ -989,6 +1091,8 @@
    "presupuesto": 9874537557,
    "sin_ejecutar": 3362786023,
    "anios_sin_reportar": 0,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 1,
    "gaceta": 8,
    "sicop": 0
   },
@@ -1006,6 +1110,8 @@
    "presupuesto": 3035153235,
    "sin_ejecutar": 3033971681,
    "anios_sin_reportar": 10,
+   "anios_improbados": 5,
+   "anios_improbado_anual": null,
    "gaceta": 123,
    "sicop": 0
   },
@@ -1023,6 +1129,8 @@
    "presupuesto": 23563377097,
    "sin_ejecutar": 6822656295,
    "anios_sin_reportar": 6,
+   "anios_improbados": 5,
+   "anios_improbado_anual": null,
    "gaceta": 33,
    "sicop": 0
   },
@@ -1040,6 +1148,8 @@
    "presupuesto": 3455674131,
    "sin_ejecutar": 1627200,
    "anios_sin_reportar": 11,
+   "anios_improbados": 2,
+   "anios_improbado_anual": 1,
    "gaceta": 19,
    "sicop": 0
   },
@@ -1057,6 +1167,8 @@
    "presupuesto": null,
    "sin_ejecutar": null,
    "anios_sin_reportar": 2,
+   "anios_improbados": 2,
+   "anios_improbado_anual": 1,
    "gaceta": 20,
    "sicop": 0
   },
@@ -1074,6 +1186,8 @@
    "presupuesto": 16417682045,
    "sin_ejecutar": 5895489277,
    "anios_sin_reportar": 0,
+   "anios_improbados": 8,
+   "anios_improbado_anual": 3,
    "gaceta": 40,
    "sicop": 0
   },
@@ -1091,6 +1205,8 @@
    "presupuesto": 6093533012,
    "sin_ejecutar": 1165945226,
    "anios_sin_reportar": 1,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 1,
    "gaceta": 23,
    "sicop": 0
   },
@@ -1108,6 +1224,8 @@
    "presupuesto": 15592563219,
    "sin_ejecutar": 4577039763,
    "anios_sin_reportar": 0,
+   "anios_improbados": 4,
+   "anios_improbado_anual": 1,
    "gaceta": 17,
    "sicop": 0
   },
@@ -1125,6 +1243,8 @@
    "presupuesto": 7979379244,
    "sin_ejecutar": 1814086467,
    "anios_sin_reportar": 10,
+   "anios_improbados": 2,
+   "anios_improbado_anual": 1,
    "gaceta": 54,
    "sicop": 0
   },
@@ -1142,6 +1262,8 @@
    "presupuesto": 3605185844,
    "sin_ejecutar": 1335477892,
    "anios_sin_reportar": 4,
+   "anios_improbados": null,
+   "anios_improbado_anual": null,
    "gaceta": 19,
    "sicop": 0
   },
@@ -1159,6 +1281,8 @@
    "presupuesto": 24766882567,
    "sin_ejecutar": 947629424,
    "anios_sin_reportar": 0,
+   "anios_improbados": 3,
+   "anios_improbado_anual": null,
    "gaceta": 21,
    "sicop": 0
   },
@@ -1176,6 +1300,8 @@
    "presupuesto": 4201083865,
    "sin_ejecutar": 1009561933,
    "anios_sin_reportar": 0,
+   "anios_improbados": 1,
+   "anios_improbado_anual": 1,
    "gaceta": 15,
    "sicop": 0
   },
@@ -1193,6 +1319,8 @@
    "presupuesto": 119697194359,
    "sin_ejecutar": 54335502551,
    "anios_sin_reportar": 0,
+   "anios_improbados": 1,
+   "anios_improbado_anual": null,
    "gaceta": 86,
    "sicop": 0
   },
@@ -1210,6 +1338,8 @@
    "presupuesto": 2616577451,
    "sin_ejecutar": 449946106,
    "anios_sin_reportar": 9,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 1,
    "gaceta": 10,
    "sicop": 0
   },
@@ -1227,6 +1357,8 @@
    "presupuesto": 6551114210,
    "sin_ejecutar": 1456642921,
    "anios_sin_reportar": 6,
+   "anios_improbados": 2,
+   "anios_improbado_anual": null,
    "gaceta": 11,
    "sicop": 0
   },
@@ -1244,6 +1376,8 @@
    "presupuesto": 7677147590,
    "sin_ejecutar": 492179120,
    "anios_sin_reportar": 3,
+   "anios_improbados": 1,
+   "anios_improbado_anual": null,
    "gaceta": 29,
    "sicop": 0
   },
@@ -1261,6 +1395,8 @@
    "presupuesto": 10930103166,
    "sin_ejecutar": 2370642990,
    "anios_sin_reportar": 1,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 1,
    "gaceta": 21,
    "sicop": 0
   },
@@ -1278,6 +1414,8 @@
    "presupuesto": 21284805208,
    "sin_ejecutar": 8320529774,
    "anios_sin_reportar": 0,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 1,
    "gaceta": 47,
    "sicop": 0
   },
@@ -1295,6 +1433,8 @@
    "presupuesto": 9730730511,
    "sin_ejecutar": 4812577464,
    "anios_sin_reportar": 0,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 1,
    "gaceta": 14,
    "sicop": 0
   },
@@ -1312,6 +1452,8 @@
    "presupuesto": 20262813684,
    "sin_ejecutar": 2999488176,
    "anios_sin_reportar": 2,
+   "anios_improbados": 6,
+   "anios_improbado_anual": 2,
    "gaceta": 8,
    "sicop": 0
   },
@@ -1329,6 +1471,8 @@
    "presupuesto": 12101988702,
    "sin_ejecutar": 955303786,
    "anios_sin_reportar": 11,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 1,
    "gaceta": 13,
    "sicop": 0
   },
@@ -1346,6 +1490,8 @@
    "presupuesto": 7801192129,
    "sin_ejecutar": 1894465006,
    "anios_sin_reportar": 7,
+   "anios_improbados": 1,
+   "anios_improbado_anual": null,
    "gaceta": 18,
    "sicop": 0
   },
@@ -1363,6 +1509,8 @@
    "presupuesto": 4015168635,
    "sin_ejecutar": 3229753791,
    "anios_sin_reportar": 7,
+   "anios_improbados": 1,
+   "anios_improbado_anual": null,
    "gaceta": 17,
    "sicop": 0
   },
@@ -1380,6 +1528,8 @@
    "presupuesto": 9836012162,
    "sin_ejecutar": 5351165184,
    "anios_sin_reportar": 3,
+   "anios_improbados": 6,
+   "anios_improbado_anual": null,
    "gaceta": 30,
    "sicop": 0
   },
@@ -1397,6 +1547,8 @@
    "presupuesto": 7340520081,
    "sin_ejecutar": 1142261265,
    "anios_sin_reportar": 4,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 1,
    "gaceta": 31,
    "sicop": 0
   },
@@ -1414,6 +1566,8 @@
    "presupuesto": 3823578744,
    "sin_ejecutar": 656464431,
    "anios_sin_reportar": 0,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 2,
    "gaceta": 21,
    "sicop": 0
   },
@@ -1431,6 +1585,8 @@
    "presupuesto": 10528421255,
    "sin_ejecutar": 3918111462,
    "anios_sin_reportar": 0,
+   "anios_improbados": 4,
+   "anios_improbado_anual": null,
    "gaceta": 20,
    "sicop": 0
   },
@@ -1448,6 +1604,8 @@
    "presupuesto": 5296910326,
    "sin_ejecutar": 2283345942,
    "anios_sin_reportar": 2,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 2,
    "gaceta": 8,
    "sicop": 0
   },
@@ -1465,6 +1623,8 @@
    "presupuesto": 7212013070,
    "sin_ejecutar": 942758423,
    "anios_sin_reportar": 0,
+   "anios_improbados": 5,
+   "anios_improbado_anual": 2,
    "gaceta": 26,
    "sicop": 0
   },
@@ -1482,6 +1642,8 @@
    "presupuesto": null,
    "sin_ejecutar": null,
    "anios_sin_reportar": 11,
+   "anios_improbados": 3,
+   "anios_improbado_anual": 1,
    "gaceta": 9,
    "sicop": 0
   },
@@ -1499,6 +1661,8 @@
    "presupuesto": 3532261326,
    "sin_ejecutar": 3141789735,
    "anios_sin_reportar": 13,
+   "anios_improbados": 7,
+   "anios_improbado_anual": 1,
    "gaceta": 20,
    "sicop": 0
   },
@@ -1516,6 +1680,8 @@
    "presupuesto": 6819489644,
    "sin_ejecutar": 5694729485,
    "anios_sin_reportar": 11,
+   "anios_improbados": 7,
+   "anios_improbado_anual": 1,
    "gaceta": 3,
    "sicop": 0
   },
@@ -1533,6 +1699,8 @@
    "presupuesto": 2999880034,
    "sin_ejecutar": 146689312,
    "anios_sin_reportar": 13,
+   "anios_improbados": 3,
+   "anios_improbado_anual": null,
    "gaceta": 7,
    "sicop": 0
   }

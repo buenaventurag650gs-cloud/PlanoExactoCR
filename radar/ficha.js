@@ -192,6 +192,105 @@
       "</figure>";
   }
 
+  /* 1b — Cómo le fue con la Contraloría, año por año. Es el momento 0 de la cadena y
+   * responde algo que ninguna otra parte de la ficha puede: si una meta no se cumplió
+   * porque la municipalidad no quiso, o porque no la dejaron gastar lo que pidió.
+   *
+   * Que a un presupuesto le pongan "Aprobado Parcialmente" es lo corriente —le pasa a
+   * más de la mitad—, así que eso no se pinta como alarma. Lo que sí destaca es un
+   * improbado: ahí la municipalidad tuvo que rehacer el presupuesto más chico. */
+  function graficoContraloria(serie) {
+    var filas = serie.filter(function (f) { return f.inicial || f.rechazos || f.aprobacion; });
+    if (filas.length < 2) return "";
+
+    var anios = filas.map(function (f) { return f.anio; });
+    var alto = 78, cajaY = 16, cajaH = 30;
+    var ancho = (G.ancho - G.izq - G.der) / anios.length;
+    var bw = Math.min(30, ancho * 0.74);
+
+    function clase(f) {
+      if (f.rechazo_inicial) return "improbado";
+      if (f.rechazos) return "rechazo-extra";
+      if (f.aprobacion === "Aprobado") return "aprobado";
+      if (f.aprobacion) return "parcial";
+      return "sindato";
+    }
+
+    function ayuda(f) {
+      var p = [f.anio + ": presupuesto de " + colones(f.inicial)];
+      if (f.aprobacion) p.push(f.aprobacion.toLowerCase());
+      if (f.rechazo_inicial) {
+        p.push("la Contraloría le improbó el presupuesto del año; tuvo que rehacerlo");
+      } else if (f.rechazos) {
+        p.push("le improbaron " + f.rechazos +
+          (f.rechazos === 1 ? " presupuesto extraordinario" : " presupuestos extraordinarios"));
+      }
+      if (f.pedido_rechazado) p.push("pidió " + colones(f.pedido_rechazado) + " que no le dieron");
+      return p.join(" · ");
+    }
+
+    var cajas = filas.map(function (f, i) {
+      var x = G.izq + ancho * (i + 0.5) - bw / 2;
+      return "<g><title>" + esc(ayuda(f)) + "</title>" +
+        '<rect class="c-caja ' + clase(f) + '" x="' + x.toFixed(1) + '" y="' + cajaY +
+        '" width="' + bw.toFixed(1) + '" height="' + cajaH + '" rx="4"/>' +
+        (f.rechazos
+          ? '<text class="c-marca" x="' + (x + bw / 2).toFixed(1) + '" y="' + (cajaY + 20) +
+            '" text-anchor="middle">' + (f.rechazo_inicial ? "✕" : "!") + "</text>"
+          : "") +
+        "</g>";
+    }).join("");
+
+    var etiquetas = anios.map(function (a, i) {
+      var cada = anios.length > 12 ? 2 : 1;
+      if (i % cada !== 0 && i !== anios.length - 1) return "";
+      return '<text class="g-eje" x="' + (G.izq + ancho * (i + 0.5)).toFixed(1) +
+        '" y="' + (cajaY + cajaH + 16) + '" text-anchor="middle">' + esc(a) + "</text>";
+    }).join("");
+
+    /* El resumen en palabras. Con cuidado al dar montos: que le improben un presupuesto
+     * de ₡4.939 millones no quiere decir que perdiera esa plata, porque vuelve a
+     * presentarlo más chico y ese sí se le aprueba. El único recorte que se puede
+     * afirmar es la diferencia entre lo que pidió primero y aquello con lo que quedó,
+     * y eso solo se sabe cuando lo improbado fue el presupuesto del año. */
+    var conRechazo = filas.filter(function (f) { return f.rechazos; });
+    var resumen = "";
+    if (conRechazo.length) {
+      var aniosR = conRechazo.map(function (f) { return f.anio; });
+      var lista = aniosR.length === 1 ? aniosR[0]
+        : aniosR.slice(0, -1).join(", ") + " y " + aniosR[aniosR.length - 1];
+
+      var deAnio = conRechazo.filter(function (f) {
+        return f.rechazo_inicial && f.pedido_inicial && f.inicial;
+      });
+      var cola;
+      if (deAnio.length) {
+        var caso = deAnio[deAnio.length - 1];
+        var recorte = caso.pedido_inicial - caso.inicial;
+        cola = "En " + caso.anio + " le improbó el presupuesto del año entero: había pedido " +
+          plataCorta(caso.pedido_inicial) + " y terminó operando con " + plataCorta(caso.inicial) +
+          (recorte > 0 ? ", " + plataCorta(recorte) + " menos" : "") + ".";
+      } else {
+        cola = "En todos los casos fueron presupuestos extraordinarios, no el del año.";
+      }
+
+      resumen = '<p class="c-resumen">La Contraloría le improbó presupuestos en ' +
+        (aniosR.length === 1 ? "el año " : "los años ") + esc(lista) + ". " + cola + "</p>";
+    }
+
+    return '<figure class="grafico">' +
+      "<figcaption>Cómo le fue con la Contraloría " +
+      '<span class="mut">· si le aprobaron lo que pidió</span></figcaption>' +
+      '<svg class="g" viewBox="0 0 ' + G.ancho + " " + alto + '" role="img" ' +
+      'aria-label="Estado de aprobación del presupuesto, año por año" preserveAspectRatio="xMidYMid meet">' +
+      cajas + etiquetas + "</svg>" +
+      '<p class="g-pie mut"><span class="g-llave c-aprobado"></span> aprobado ' +
+      '<span class="g-llave c-parcial"></span> aprobado a medias (lo corriente) ' +
+      '<span class="g-llave c-rechazo"></span> le improbaron algo</p>' +
+      resumen +
+      "</figure>";
+  }
+
   /* 2 — La ejecución del cantón contra la mediana del país, año con año. Es la misma
    * cifra de la tabla, pero puesta en serie se ve la tendencia y los bajones. */
   function graficoEjecucion(serie) {
@@ -670,6 +769,7 @@
       pintarCifras(r) +
       '<section class="bloque">' +
         "<h3>Año por año</h3>" +
+        graficoContraloria(r.anios || []) +
         graficoPlata(r.anios || []) +
         graficoEjecucion(r.anios || []) +
         pintarTabla(r) +
@@ -720,6 +820,12 @@
         '<td class="num">' + plataCorta(c.presupuesto) + "</td>" +
         '<td class="num">' + plataCorta(c.sin_ejecutar) + "</td>" +
         '<td class="num">' + (c.anios_sin_reportar || "—") + "</td>" +
+        '<td class="num">' + (c.anios_improbados
+          ? '<span title="' + esc(c.anios_improbado_anual
+              ? "en " + c.anios_improbado_anual + " de esos años le improbaron el presupuesto del año entero"
+              : "siempre fueron presupuestos extraordinarios, no el del año") + '">' +
+            c.anios_improbados + (c.anios_improbado_anual ? " ✕" : "") + "</span>"
+          : "—") + "</td>" +
         '<td class="num">' + (c.gaceta || "—") + "</td>" +
         '<td class="num">' + (c.sicop || "—") + "</td>" +
         "</tr>";
@@ -727,15 +833,19 @@
 
     var conEjec = filas.filter(function (c) { return c.ejecucion != null; }).length;
     var conSicop = filas.filter(function (c) { return c.sicop; }).length;
+    var conImprobado = filas.filter(function (c) { return c.anios_improbados; }).length;
     var cab = document.getElementById("conteo-munis");
     if (cab) {
       cab.innerHTML = "<b>" + filas.length + "</b> municipalidades · <b>" + conEjec +
-        "</b> con ejecución reportada en algún año cerrado · <b>" + conSicop +
+        "</b> con ejecución reportada en algún año cerrado · <b>" + conImprobado +
+        "</b> a las que la Contraloría les improbó algún presupuesto · <b>" + conSicop +
         "</b> con programa de adquisiciones publicado en SICOP.";
     }
     var pie = document.getElementById("pie-comparar");
     if (pie) {
-      pie.textContent = "La barra llena es lo que gastó de lo que presupuestó y la marca vertical " +
+      pie.textContent = "La cruz en los años con improbación marca que al menos una vez le " +
+        "improbaron el presupuesto del año entero, no solo un extraordinario. " +
+        "La barra llena es lo que gastó de lo que presupuestó y la marca vertical " +
         "es la mediana de las demás ese mismo año. La ejecución es la del último año cerrado del " +
         "que esa municipalidad reportó cuánto gastó, anotado al lado: no todas reportaron el mismo, " +
         "así que las filas no siempre hablan del mismo año. Presupuestó y Sin gastar son de ese " +
