@@ -31,6 +31,14 @@ const LIBRE = new Set([
   "/",
   "/index.html",
   "/metodologia.html",
+  // Cloudflare le quita la extensión a las páginas .html antes de servirlas: una visita a
+  // /metodologia.html llega acá, pasa este candado, pero el propio Assets le contesta con una
+  // redirección a /metodologia (sin extensión) — y esa segunda petición vuelve a pasar por este
+  // mismo Worker. Sin esta línea, /metodologia (la que el navegador termina pidiendo) no estaba
+  // en la lista y caía al login: por eso cualquier visitante sin cuenta que entraba a
+  // Metodología veía la pantalla de "Entrar". Pasa lo mismo con "/" e "/index.html": los dos
+  // están arriba porque / es a donde cae index.html después de la misma redirección.
+  "/metodologia",
   "/ordena.css",
   "/app.js",
   "/favicon.svg",

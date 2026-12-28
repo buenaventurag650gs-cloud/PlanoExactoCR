@@ -393,11 +393,21 @@
    "licencia": {
     "texto": "Sin licencia declarada: el campo de copyright del servicio viene vacío. El nombre del propietario del portal sugiere que es un respaldo de trabajo, no un portal oficial de publicación. Varias capas se llaman literalmente 'INVU [cantón]'.",
     "publicable": false,
-    "verificado": false,
+    "verificado": true,
     "pendiente": "No usar ni mostrar hasta aclarar de quién es y con qué permiso está publicado. Es exactamente el caso de la advertencia: la misma capa puede aparecer como pública en un lado y como propiedad del INVU en otro."
    },
+   "verificacion2026-12-27": {
+    "itemId": "ade9311935e1438383df7ae92b3964fb",
+    "titulo": "Planes Reguladores 2_WFL1",
+    "propietario": "respaldos_geotec (sin nombre real asociado, sin organización, sin bio)",
+    "creado": "2021-06-11",
+    "modificado": "2024-06-27 (sigue vivo y se sigue editando)",
+    "licenseInfo": "vacío",
+    "hallazgoCritico": "El servicio tiene allowAnonymousToDelete: true — cualquiera puede borrar o editar sus 35 capas sin autenticarse. No es un portal de publicación oficial: es, literalmente, una cuenta de respaldos mal asegurada. Esto no solo quita valor como fuente 'oficial' — es razón adicional para no depender de ella, porque puede desaparecer o alterarse sin aviso.",
+    "conclusion": "No hay forma de verificar que los datos reflejen el plan regulador vigente y aprobado de cada cantón, ni quién los mantiene. Se mantiene en no_usar. No se consumió ningún dato de las capas."
+   },
    "estado": "no_usar",
-   "porQueImporta": "Si se aclara la licencia, ORDENA pasa de 2 cantones a 13 sin esperar la solicitud al INVU."
+   "porQueImporta": "Si se aclara la licencia, ORDENA pasa de 2 cantones a 13 sin esperar la solicitud al INVU. La verificación de 2026-12-27 no lo aclaró — al contrario, encontró una razón más fuerte para no usarlo."
   }
  ]
 }
