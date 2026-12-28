@@ -408,6 +408,24 @@
    },
    "estado": "no_usar",
    "porQueImporta": "Si se aclara la licencia, ORDENA pasa de 2 cantones a 13 sin esperar la solicitud al INVU. La verificación de 2026-12-27 no lo aclaró — al contrario, encontró una razón más fuerte para no usarlo."
+  },
+  {
+   "id": "mivah-planes-reguladores-canton",
+   "titulo": "Capa 'Planes Reguladores Cantonales' del MIVAH (geoportal GeoExplora+i)",
+   "encontradoEl": "2026-12-28",
+   "propietario": "Ministerio de Vivienda y Asentamientos Humanos (MIVAH), Centro de Inteligencia Territorial — esta sí es una fuente oficial con nombre y cargo (contacto: ccesar_MIVAH, ccesar@mivah.cr)",
+   "descripcion": "Según su propia ficha en el geoportal GeoExplora+i (geoexplora-mivah.opendata.arcgis.com), esta capa muestra el estado de los planes reguladores municipales por cantón, y se actualiza conforme ese estado cambia. Última modificación registrada: 2025-08-20 — sigue viva.",
+   "servicio": "https://sig.mivah.go.cr/server/rest/services/cit/PlanesReguladoresCanton/FeatureServer/0",
+   "wms": "https://sig.mivah.go.cr/server/services/cit/PlanReguladorCanton/MapServer/WMSServer",
+   "wfs": "https://sig.mivah.go.cr/server/services/cit/PlanReguladorCanton/MapServer/WFSServer",
+   "fichaGeoExplora": "https://geoexplora-mivah.opendata.arcgis.com/maps/bc9a5f76e965400fb1073b0ecf8f5002_0",
+   "relacionado": {
+    "visorConvenio": "https://experience.arcgis.com/experience/ee746a39be9746faae34f0f1c37acd8a",
+    "nota": "Es un visor de 'Convenio INVU-MIVAH-SETENA para la Revisión y Análisis de Planes Reguladores Cantonales V2' — probablemente la misma capa, mostrada como aplicación interactiva en vez de servicio consultable."
+   },
+   "pendiente": "El servidor sig.mivah.go.cr no respondió en las pruebas de hoy (típico de servidores .go.cr, ya lo dice el comentario en worker.js sobre /api/capa — hay que probarlo de nuevo, o consultarlo desde el propio Worker, que sí tiene lógica de reintento y caché). No se ha visto todavía el esquema real de campos (si trae año, cobertura, fuente del dato, enlace al reglamento, etc.) ni si la geometría es por cantón entero o algo más fino. No se consumió ningún dato todavía.",
+   "porQueImporta": "A diferencia de todo lo revisado hasta ahora, esta es una fuente con dueño identificado, con cargo oficial y correo de contacto, mantenida por el mismo ministerio que financia la revisión técnica de los planes (el convenio INVU-MIVAH-SETENA). Si el esquema de campos es razonable, podría complementar o hasta reemplazar la lógica propia de ORDENA para calcular el estado de cada cantón a partir del listado del INVU — viniendo directo de quien revisa esos planes.",
+   "estado": "por_verificar"
   }
  ]
 }

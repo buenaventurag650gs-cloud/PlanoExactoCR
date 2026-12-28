@@ -1,6 +1,6 @@
 {
   "_nota": "Por cantón, lo que se sabe de un plan regulador EN PROCESO de actualización o modificación que el listado del INVU (data/planes_reguladores.geojson) todavía no refleja con claridad, o refleja solo como una categoría genérica de trámite ('En proceso', 'En revisión', etc. — ver tramiteAbierto() en app.js). No reemplaza ese listado ni la cronología de datos/gacetas.json: los complementa con lo que se sabe por otra vía (trabajo profesional, publicaciones de la consultora a cargo, anuncios municipales, SICOP). Cada cantón puede tener varias entradas en 'actualizaciones', de más antigua a más reciente, porque un proceso pasa por etapas (diagnóstico, propuesta, consulta pública, revisión en el INVU, aprobación) y cada una se agrega, nunca se borra la anterior — mismo principio que las vigencias de datos/zonas.json: el historial importa. Archivo propio de ORDENA (no del Worker principal), público (no pasa por exigirCuenta): es justo la clase de dato que la portada necesita mientras no hay zonificación propia. Se actualiza a mano.",
-  "actualizado": "2026-12-27",
+  "actualizado": "2026-12-28",
   "cantones": {
     "GOICOECHEA": {
       "actualizaciones": [
@@ -284,6 +284,28 @@
           "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
           "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
           "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+        }
+      ]
+    },
+    "MONTES DE ORO": {
+      "actualizaciones": [
+        {
+          "etapa": "Propuesta de reglamento de zonificación (primer plan regulador del cantón)",
+          "fecha": "2023",
+          "fuente": "Departamento de Urbanismo del INVU, para la Municipalidad de Montes de Oro, con financiamiento del Fondo de Preinversión de MIDEPLAN",
+          "enlace": "https://www.munimontesdeoro.go.cr/wp-content/uploads/2024/04/1.-Reglamento-de-Zonificacion_2023_-1.pdf",
+          "nota": "Montes de Oro no aparece en el listado de vigencia del INVU (data/planes_reguladores.geojson): no es que falte actualizar su plan, es que nunca tuvo uno. Este reglamento, redactado por el propio INVU, se presenta como propuesta ('zonificación propuesta', 'al entrar en vigor el presente Plan Regulador'): no hay en el texto visible una fecha de aprobación o de publicación en La Gaceta, así que se trata como trámite abierto, no como vigente."
+        }
+      ]
+    },
+    "ALAJUELA": {
+      "actualizaciones": [
+        {
+          "etapa": "Diagnóstico territorial (corrección de omisiones del plan vigente de 2004 e integración de los demás reglamentos al mapa de zonificación)",
+          "fecha": "2024-01",
+          "fuente": "Municipalidad de Alajuela, documento propio publicado en su sitio oficial",
+          "enlace": "https://www.munialajuela.go.cr/cms/api/File/DownloadFile/OtherFiles/Capítulo_1_Aspectos_Metodológicos_17-04-2024_12_35_21.pdf",
+          "nota": "Capítulo 1 (Aspectos Metodológicos) de un diagnóstico territorial fechado enero de 2024, alojado directamente en el dominio de la Municipalidad. Confirma una actualización del plan vigente de 2004 en marcha, más allá del 'trámite abierto' genérico que ya reporta el INVU."
         }
       ]
     }
