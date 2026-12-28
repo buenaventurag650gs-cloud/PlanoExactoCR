@@ -1,313 +1,324 @@
 {
-  "_nota": "Por cantón, lo que se sabe de un plan regulador EN PROCESO de actualización o modificación que el listado del INVU (data/planes_reguladores.geojson) todavía no refleja con claridad, o refleja solo como una categoría genérica de trámite ('En proceso', 'En revisión', etc. — ver tramiteAbierto() en app.js). No reemplaza ese listado ni la cronología de datos/gacetas.json: los complementa con lo que se sabe por otra vía (trabajo profesional, publicaciones de la consultora a cargo, anuncios municipales, SICOP). Cada cantón puede tener varias entradas en 'actualizaciones', de más antigua a más reciente, porque un proceso pasa por etapas (diagnóstico, propuesta, consulta pública, revisión en el INVU, aprobación) y cada una se agrega, nunca se borra la anterior — mismo principio que las vigencias de datos/zonas.json: el historial importa. Archivo propio de ORDENA (no del Worker principal), público (no pasa por exigirCuenta): es justo la clase de dato que la portada necesita mientras no hay zonificación propia. Se actualiza a mano.",
-  "actualizado": "2026-12-28",
-  "cantones": {
-    "GOICOECHEA": {
-      "actualizaciones": [
-        {
-          "etapa": "Diagnóstico",
-          "fecha": "2020-12",
-          "fuente": "ProDUS-UCR, para la Municipalidad de Goicoechea",
-          "enlace": "https://transparencia.munigoicoechea.go.cr/wp-content/uploads/2025/03/00-ResumenEjecutivo.pdf",
-          "nota": "Diagnóstico cantonal como base para la actualización del plan de 2000."
-        },
-        {
-          "etapa": "Propuesta de reglamento (zonificación, fraccionamientos, construcciones, vialidad, renovación urbana, mapa oficial)",
-          "fecha": "2024",
-          "fuente": "ProDUS-UCR, publicada en el portal de transparencia municipal",
-          "enlace": "https://transparencia.munigoicoechea.go.cr/wp-content/uploads/2025/03/02-Zonificacion-2024.pdf",
-          "nota": "Todavía no vigente: el propio texto habla de \"la entrada en vigor del presente reglamento\" como algo futuro. Incluye un estudio de viabilidad ambiental (abril 2024) para la propuesta."
-        },
-        {
-          "etapa": "Consulta pública (observaciones de vecinos)",
-          "fecha": "2026-01",
-          "fuente": "Municipalidad de Goicoechea, portal de transparencia",
-          "enlace": "https://transparencia.munigoicoechea.go.cr/wp-content/uploads/2026/01/PDF.-PLAN-REGULADOR-CONSULTAS.pdf",
-          "nota": "Recopilación de preguntas y observaciones de vecinos sobre la propuesta: el proceso seguía abierto en enero de 2026."
-        }
-      ]
+ "_nota": "Por cantón, lo que se sabe de un plan regulador EN PROCESO de actualización o modificación que el listado del INVU (data/planes_reguladores.geojson) todavía no refleja con claridad, o refleja solo como una categoría genérica de trámite ('En proceso', 'En revisión', etc. — ver tramiteAbierto() en app.js). No reemplaza ese listado ni la cronología de datos/gacetas.json: los complementa con lo que se sabe por otra vía (trabajo profesional, publicaciones de la consultora a cargo, anuncios municipales, SICOP). Cada cantón puede tener varias entradas en 'actualizaciones', de más antigua a más reciente, porque un proceso pasa por etapas (diagnóstico, propuesta, consulta pública, revisión en el INVU, aprobación) y cada una se agrega, nunca se borra la anterior — mismo principio que las vigencias de datos/zonas.json: el historial importa. Archivo propio de ORDENA (no del Worker principal), público (no pasa por exigirCuenta): es justo la clase de dato que la portada necesita mientras no hay zonificación propia. Se actualiza a mano.",
+ "actualizado": "2026-12-28",
+ "cantones": {
+  "GOICOECHEA": {
+   "actualizaciones": [
+    {
+     "etapa": "Diagnóstico",
+     "fecha": "2020-12",
+     "fuente": "ProDUS-UCR, para la Municipalidad de Goicoechea",
+     "enlace": "https://transparencia.munigoicoechea.go.cr/wp-content/uploads/2025/03/00-ResumenEjecutivo.pdf",
+     "nota": "Diagnóstico cantonal como base para la actualización del plan de 2000."
     },
-    "NICOYA": {
-      "actualizaciones": [
-        {
-          "etapa": "Propuesta de actualización rechazada por el Concejo Municipal",
-          "fecha": "2012-06",
-          "fuente": "Informe de la Comisión de la Sociedad Civil para el análisis, mejoramiento y seguimiento del plan regulador (recogido por Voz de Guanacaste)",
-          "enlace": "https://www.vozdeguanacaste.com/i/images/06_12/PropuestainformefinalComisionplanreguladordeNicoya.pdf",
-          "nota": "La comisión recomendó rechazar por completo la propuesta presentada, por quejas de las comunidades de Nosara y Sámara. El plan vigente sigue siendo el de 1983. No se encontró evidencia de un intento posterior."
-        },
-        {
-          "etapa": "Financiamiento aprobado para un plan regulador costero (PRC) de todo el litoral pacífico del cantón",
-          "fecha": "2025",
-          "fuente": "MIDEPLAN — Fondo de Preinversión (₡130 millones a la Municipalidad de Nicoya)",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Es un PRC, no el plan territorial del cantón: abarcaría el litoral pacífico completo, no una sola playa, así que sería un plan integral. Hoy Nicoya solo tiene el PRC de Playa Sámara (ver costeros.json) y un plan territorial de 1983."
-        }
-      ]
+    {
+     "etapa": "Propuesta de reglamento (zonificación, fraccionamientos, construcciones, vialidad, renovación urbana, mapa oficial)",
+     "fecha": "2024",
+     "fuente": "ProDUS-UCR, publicada en el portal de transparencia municipal",
+     "enlace": "https://transparencia.munigoicoechea.go.cr/wp-content/uploads/2025/03/02-Zonificacion-2024.pdf",
+     "nota": "Todavía no vigente: el propio texto habla de \"la entrada en vigor del presente reglamento\" como algo futuro. Incluye un estudio de viabilidad ambiental (abril 2024) para la propuesta."
     },
-    "TALAMANCA": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "POCOCI": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "GUACIMO": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "MATINA": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "BUENOS AIRES": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "OSA": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "GOLFITO": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "CORREDORES": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "PUERTO JIMENEZ": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "COTO BRUS": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "ACOSTA": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "TURRUBARES": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "TARRAZU": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "DOTA": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "LEON CORTES CASTRO": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "SAN MATEO": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "LOS CHILES": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "GUATUSO": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "NANDAYURE": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "HOJANCHA": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "ABANGARES": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "MONTEVERDE": {
-      "actualizaciones": [
-        {
-          "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
-          "fecha": "2024-05",
-          "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
-          "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
-          "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
-        }
-      ]
-    },
-    "MONTES DE ORO": {
-      "actualizaciones": [
-        {
-          "etapa": "Propuesta de reglamento de zonificación (primer plan regulador del cantón)",
-          "fecha": "2023",
-          "fuente": "Departamento de Urbanismo del INVU, para la Municipalidad de Montes de Oro, con financiamiento del Fondo de Preinversión de MIDEPLAN",
-          "enlace": "https://www.munimontesdeoro.go.cr/wp-content/uploads/2024/04/1.-Reglamento-de-Zonificacion_2023_-1.pdf",
-          "nota": "Montes de Oro no aparece en el listado de vigencia del INVU (data/planes_reguladores.geojson): no es que falte actualizar su plan, es que nunca tuvo uno. Este reglamento, redactado por el propio INVU, se presenta como propuesta ('zonificación propuesta', 'al entrar en vigor el presente Plan Regulador'): no hay en el texto visible una fecha de aprobación o de publicación en La Gaceta, así que se trata como trámite abierto, no como vigente."
-        }
-      ]
-    },
-    "ALAJUELA": {
-      "actualizaciones": [
-        {
-          "etapa": "Diagnóstico territorial (corrección de omisiones del plan vigente de 2004 e integración de los demás reglamentos al mapa de zonificación)",
-          "fecha": "2024-01",
-          "fuente": "Municipalidad de Alajuela, documento propio publicado en su sitio oficial",
-          "enlace": "https://www.munialajuela.go.cr/cms/api/File/DownloadFile/OtherFiles/Capítulo_1_Aspectos_Metodológicos_17-04-2024_12_35_21.pdf",
-          "nota": "Capítulo 1 (Aspectos Metodológicos) de un diagnóstico territorial fechado enero de 2024, alojado directamente en el dominio de la Municipalidad. Confirma una actualización del plan vigente de 2004 en marcha, más allá del 'trámite abierto' genérico que ya reporta el INVU."
-        }
-      ]
+    {
+     "etapa": "Consulta pública (observaciones de vecinos)",
+     "fecha": "2026-01",
+     "fuente": "Municipalidad de Goicoechea, portal de transparencia",
+     "enlace": "https://transparencia.munigoicoechea.go.cr/wp-content/uploads/2026/01/PDF.-PLAN-REGULADOR-CONSULTAS.pdf",
+     "nota": "Recopilación de preguntas y observaciones de vecinos sobre la propuesta: el proceso seguía abierto en enero de 2026."
     }
+   ]
+  },
+  "NICOYA": {
+   "actualizaciones": [
+    {
+     "etapa": "Propuesta de actualización rechazada por el Concejo Municipal",
+     "fecha": "2012-06",
+     "fuente": "Informe de la Comisión de la Sociedad Civil para el análisis, mejoramiento y seguimiento del plan regulador (recogido por Voz de Guanacaste)",
+     "enlace": "https://www.vozdeguanacaste.com/i/images/06_12/PropuestainformefinalComisionplanreguladordeNicoya.pdf",
+     "nota": "La comisión recomendó rechazar por completo la propuesta presentada, por quejas de las comunidades de Nosara y Sámara. El plan vigente sigue siendo el de 1983. No se encontró evidencia de un intento posterior."
+    },
+    {
+     "etapa": "Financiamiento aprobado para un plan regulador costero (PRC) de todo el litoral pacífico del cantón",
+     "fecha": "2025",
+     "fuente": "MIDEPLAN — Fondo de Preinversión (₡130 millones a la Municipalidad de Nicoya)",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Es un PRC, no el plan territorial del cantón: abarcaría el litoral pacífico completo, no una sola playa, así que sería un plan integral. Hoy Nicoya solo tiene el PRC de Playa Sámara (ver costeros.json) y un plan territorial de 1983."
+    }
+   ]
+  },
+  "TALAMANCA": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "POCOCI": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "GUACIMO": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "MATINA": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "BUENOS AIRES": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "OSA": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "GOLFITO": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "CORREDORES": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "PUERTO JIMENEZ": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "COTO BRUS": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "ACOSTA": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "TURRUBARES": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "TARRAZU": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "DOTA": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "LEON CORTES CASTRO": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "SAN MATEO": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "LOS CHILES": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "GUATUSO": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "NANDAYURE": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "HOJANCHA": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "ABANGARES": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "MONTEVERDE": {
+   "actualizaciones": [
+    {
+     "etapa": "Financiamiento aprobado para formular el plan (Fondo de Preinversión de MIDEPLAN, administrado por el IFAM)",
+     "fecha": "2024-05",
+     "fuente": "MIDEPLAN — Fondo de Preinversión; la lista de los 22 cantones la publicaron El Mundo CR y medios regionales",
+     "enlace": "https://www.mideplan.go.cr/fondo-de-preinversion-de-mideplan-ha-colocado-recientemente-mas-de-cl4463-millones-en-estudios-para",
+     "nota": "Uno de los 22 cantones de escasos recursos a los que el Fondo de Preinversión de MIDEPLAN aprobó ₡3.004.662.300 en conjunto para formular su plan regulador, con el IFAM administrando los fondos y las municipalidades como beneficiarias. Los 22 contratos se firmaron. OJO: Diario Extra reportó después que se trata de una promesa reciclada —el compromiso de 2024 no se cumplió y volvió a anunciarse—, así que financiamiento aprobado NO equivale a plan en marcha: hay que confirmar cantón por cantón si el proceso arrancó de verdad."
+    }
+   ]
+  },
+  "MONTES DE ORO": {
+   "actualizaciones": [
+    {
+     "etapa": "Propuesta de reglamento de zonificación (primer plan regulador del cantón)",
+     "fecha": "2023",
+     "fuente": "Departamento de Urbanismo del INVU, para la Municipalidad de Montes de Oro, con financiamiento del Fondo de Preinversión de MIDEPLAN",
+     "enlace": "https://www.munimontesdeoro.go.cr/wp-content/uploads/2024/04/1.-Reglamento-de-Zonificacion_2023_-1.pdf",
+     "nota": "Montes de Oro no aparece en el listado de vigencia del INVU (data/planes_reguladores.geojson): no es que falte actualizar su plan, es que nunca tuvo uno. Este reglamento, redactado por el propio INVU, se presenta como propuesta ('zonificación propuesta', 'al entrar en vigor el presente Plan Regulador'): no hay en el texto visible una fecha de aprobación o de publicación en La Gaceta, así que se trata como trámite abierto, no como vigente."
+    }
+   ]
+  },
+  "ALAJUELA": {
+   "actualizaciones": [
+    {
+     "etapa": "Diagnóstico territorial (corrección de omisiones del plan vigente de 2004 e integración de los demás reglamentos al mapa de zonificación)",
+     "fecha": "2024-01",
+     "fuente": "Municipalidad de Alajuela, documento propio publicado en su sitio oficial",
+     "enlace": "https://www.munialajuela.go.cr/cms/api/File/DownloadFile/OtherFiles/Capítulo_1_Aspectos_Metodológicos_17-04-2024_12_35_21.pdf",
+     "nota": "Capítulo 1 (Aspectos Metodológicos) de un diagnóstico territorial fechado enero de 2024, alojado directamente en el dominio de la Municipalidad. Confirma una actualización del plan vigente de 2004 en marcha, más allá del 'trámite abierto' genérico que ya reporta el INVU."
+    }
+   ]
+  },
+  "SANTA ANA": {
+   "actualizaciones": [
+    {
+     "etapa": "Aprobado y publicado (deroga el Plan Regulador de 1991)",
+     "fecha": "2026-10-05",
+     "fuente": "La Gaceta N°187, Alcance N°133 (05/10/2026); reseñado por Delfino.cr",
+     "enlace": "https://delfino.cr/2026/10/santa-ana-pone-en-vigencia-nuevo-plan-regulador-y-establece-transicion-para-tramites-en-curso",
+     "nota": "Santa Ana tiene plan nuevo vigente desde el 5 de octubre de 2026, que deroga el de 1991 (Gaceta N°74 de 1991) que todavía aparece como vigente en varios documentos municipales no actualizados (ej. el PDF de zonificación de datosabiertos.santaana.go.cr sigue mostrando el mapa de 1991). El nuevo plan usa nomenclatura propia de zonas (ej. \"ZESS\" = Zona de Expansión Santa Ana Sur, según un anuncio inmobiliario que ya la cita). No se localizó todavía un servicio ArcGIS público con la zonificación nueva — la búsqueda en ide.santaana.go.cr no respondió y el geoportal de datos abiertos (datosabiertos.santaana.go.cr) solo trae el PDF del plan viejo. Pendiente: pedir a la Municipalidad de Santa Ana el shapefile o servicio del plan 2026, o buscar si lo publican más adelante."
+    }
+   ]
   }
+ }
 }

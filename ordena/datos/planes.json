@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-24",
+ "generado": "2026-12-28",
  "nota": "Catálogo declarativo de los planes reguladores que ORDENA conoce. Una entrada = un plan regulador con UNA vigencia. Cuando un plan se modifica NO se edita su entrada: se agrega otra con su propia fecha y su propia publicación en La Gaceta. Mismo principio que data/base/fuentes.json: agregar un cantón es agregar una entrada acá y llenar su tabla de equivalencias en zonas.json, no programar.",
  "campos": {
   "id": "Identificador estable: canton-slug + año de vigencia. No se recicla.",
@@ -351,6 +351,107 @@
    },
    "toleranciaM": 10,
    "notaGeometria": "La capa trae 5407 polígonos (parcelas agrupadas por una de 11 categorías de uso de la tierra), con ID_DISTRITO y OBSERVACIONES adicionales. No trae altura, cobertura, retiros ni densidad por campo: esos parámetros están en el texto del reglamento (RDU 2023), no en la capa GIS, así que quedan sin dato en zonas.json hasta que se transcriban del reglamento."
+  },
+  {
+   "id": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "tipo": "PRT",
+   "titulo": "Plan Regulador de Paraíso, 2023",
+   "vigencia": {
+    "desde": "2023-03-27",
+    "hasta": null
+   },
+   "gaceta": "Pendiente de confirmar número de Gaceta/Alcance — el servicio ArcGIS no lo declara; se tomó la fecha de creación del ítem como referencia provisional.",
+   "escala": "Cantonal",
+   "geometria": {
+    "tipo": "arcgis",
+    "servicio": "https://services8.arcgis.com/2WjQejXF3Jhjk92q/arcgis/rest/services/Plan_Regulador_2023_WFL1/FeatureServer",
+    "capa": 0,
+    "capaNombre": "Zonificacion_paraiso_2022_23",
+    "proyeccion": "Sin confirmar en el servicio (hosted feature layer de ArcGIS Online, normalmente Web Mercator 102100/3857 — verificar antes de cruzar con catastro).",
+    "formatos": "JSON, geoJSON, PBF",
+    "topeRegistros": "Sin confirmar (hosted feature layer, no MapServer tradicional)."
+   },
+   "licencia": {
+    "texto": "El servicio no declara licencia (licenseInfo vacío, copyrightText vacío). Cuenta propia de la Municipalidad de Paraíso: ítem publicado por el usuario 'hguillen_muniparaiso' en ArcGIS Online, orgId 2WjQejXF3Jhjk92q, acceso público.",
+    "publicable": false,
+    "verificado": true,
+    "pendiente": "Consultar a la Municipalidad de Paraíso si se puede republicar. Mientras tanto ORDENA la consulta en vivo contra el servicio de ArcGIS Online, sin guardar copia publicada."
+   },
+   "campos": {
+    "codigo": "ZONA",
+    "nombre": "Z_NOMBRE",
+    "nota": "Catálogo de códigos visto en el renderer: ZRAD, ZRMD, ZRBD (residencial alta/media/baja densidad), ZCS (comercio y servicios), ZMR (mixta residencial-comercial), ZMRT (mixta residencial-turística), ZMI (mixta industrial-comercial), ZIHA (interés histórico-arquitectónico), ZIT A/B (interés turístico), ZAG (agropecuaria), ZP (protección), EC (Embalse de Cachí), ZCE A/B (control especial)."
+   },
+   "equivalencias": {
+    "estado": "pendiente",
+    "nota": "Falta correr scripts/ingesta_ordena.py con la tabla de equivalencias zona→transecto para Paraíso y que una persona revise el primer pase (mismo criterio que las equivalencias sin revisar de Escazú/Cartago)."
+   },
+   "notaGeometria": "Verificado el 2026-12-28: capa única de polígonos (Plan_Regulador_2023_WFL1 / Zonificacion_paraiso_2022_23), campos FID, ZONA, AREA_M2, Z_ID, Z_NOMBRE. Encontrada por indicación directa del usuario (prioridad 2 de su lista de capas ArcGIS)."
+  },
+  {
+   "id": "flores-2026",
+   "canton": "Flores",
+   "cantonCod": "408",
+   "tipo": "PRT",
+   "titulo": "Plan Regulador de Flores, vigente desde el 07/05/2026",
+   "vigencia": {
+    "desde": "2026-05-07",
+    "hasta": null
+   },
+   "gaceta": "Pendiente de confirmar número de Gaceta/Alcance — no declarado en el servicio ni localizado todavía; el propio snippet del ítem dice textualmente 'Plan Regulador vigente desde el 07/05/2026'.",
+   "escala": "Cantonal",
+   "geometria": {
+    "tipo": "arcgis",
+    "servicio": "https://services7.arcgis.com/NqQssg2NxJ77Jfj8/arcgis/rest/services/Zonificaci%C3%B3n/FeatureServer",
+    "capa": 12,
+    "capaNombre": "Zonificación",
+    "proyeccion": "Sin confirmar en el servicio (hosted feature layer de ArcGIS Online — verificar antes de cruzar con catastro).",
+    "formatos": "JSON, geoJSON, PBF",
+    "capasHermanas": [
+     {
+      "servicio": "Alturas_Máximas",
+      "para": "Alturas máximas, capa aparte."
+     },
+     {
+      "servicio": "Propuesta_Vial",
+      "para": "Plan vial, no zonificación."
+     },
+     {
+      "servicio": "Zona_de_protección_de_ríos",
+      "para": "Protección de ríos, capa aparte."
+     },
+     {
+      "servicio": "Zona_renovación_Urbana_por_potencial_recreativo",
+      "para": "Renovación urbana (tipo 1), capa aparte."
+     },
+     {
+      "servicio": "Zona_renovación_Urbana_por_atención_especial",
+      "para": "Renovación urbana (tipo 2), capa aparte."
+     },
+     {
+      "servicio": "Superficie_aproximación_Aeropuerto",
+      "para": "Cono de aproximación aeroportuaria, capa aparte."
+     }
+    ]
+   },
+   "licencia": {
+    "texto": "El servicio no declara licencia (licenseInfo vacío). Cuenta propia de la Municipalidad de Flores: ítem publicado por el usuario 'dzamora_muniflores' en ArcGIS Online, orgId NqQssg2NxJ77Jfj8, acceso público, tag 'Plan Regulador Flores'.",
+    "publicable": false,
+    "verificado": true,
+    "pendiente": "Consultar a la Municipalidad de Flores si se puede republicar. Mientras tanto ORDENA la consulta en vivo contra el servicio de ArcGIS Online, sin guardar copia publicada."
+   },
+   "campos": {
+    "codigo": "Zona",
+    "nombre": "Zona",
+    "nota": "El campo 'Zona' trae el nombre de la zona en texto directo (no hay código corto separado). Valores vistos en el renderer: Comercial, Industrial, Logística, Mixto, Predominantemente residencial, Residencial 1, Residencial 2, San Joaquín Centro, Zona de expansión tipo 1, Zona de expansión tipo 2."
+   },
+   "equivalencias": {
+    "estado": "pendiente",
+    "nota": "Falta correr scripts/ingesta_ordena.py con la tabla de equivalencias zona→transecto para Flores y que una persona revise el primer pase."
+   },
+   "notaGeometria": "Verificado el 2026-12-28: capa de polígonos id 12 dentro de un servicio con 24 capas (incluye catastro, pozos, hidrantes, etc. — solo la capa 'Zonificación' importa para ORDENA). El propio servicio, en su 'serviceDescription', dice 'Plan Regulador vigente desde el 07/05/2026': esto es más reciente que cualquier fecha que ORDENA tuviera registrada para Flores antes de esta verificación — revisar si la vigencia anterior de Flores en el resto de la plataforma (actualizaciones.json, gacetas.json, el geojson del INVU) ya refleja este cambio; si no, hay que actualizarla por separado. Encontrada por indicación directa del usuario (prioridad 2 de su lista)."
   }
  ],
  "candidatos": [
@@ -426,6 +527,109 @@
    "pendiente": "El servidor sig.mivah.go.cr no respondió en las pruebas de hoy (típico de servidores .go.cr, ya lo dice el comentario en worker.js sobre /api/capa — hay que probarlo de nuevo, o consultarlo desde el propio Worker, que sí tiene lógica de reintento y caché). No se ha visto todavía el esquema real de campos (si trae año, cobertura, fuente del dato, enlace al reglamento, etc.) ni si la geometría es por cantón entero o algo más fino. No se consumió ningún dato todavía.",
    "porQueImporta": "A diferencia de todo lo revisado hasta ahora, esta es una fuente con dueño identificado, con cargo oficial y correo de contacto, mantenida por el mismo ministerio que financia la revisión técnica de los planes (el convenio INVU-MIVAH-SETENA). Si el esquema de campos es razonable, podría complementar o hasta reemplazar la lógica propia de ORDENA para calcular el estado de cada cantón a partir del listado del INVU — viniendo directo de quien revisa esos planes.",
    "estado": "por_verificar"
+  },
+  {
+   "id": "liberia-pot-2026-propuesta",
+   "titulo": "Liberia — capas 'transectos_capa_unida_crtm05' y 'Mapa_Oficial_Plan_Regulador_WFL1' (POT en proceso, orgId KXJIq8AdiF19Wu1s)",
+   "encontradoEl": "2026-12-28",
+   "propietario": "Mauricio Molina Jiménez (usuario 'molinajm' en ArcGIS Online) — geógrafo identificado con nombre real, 19 años de experiencia en SIG municipal y ordenamiento territorial, con sede en Costa Rica. No es una cuenta institucional de la Municipalidad de Liberia, es la cuenta personal del profesional a cargo del SIG del proceso.",
+   "descripcion": "Dos capas de la misma cuenta y del mismo proceso: la zonificación propuesta del 'POT 2026' de Liberia (transectos_capa_unida_crtm05, polígonos, con T3-T6, ZE1-ZE4 y, en vez de T1/T2, su propia serie R1 Litoral, R2 Montañoso, R3 Cuenca Baja, R4 Transición) y el mapa oficial de ese mismo proceso (Mapa_Oficial_Plan_Regulador_WFL1, que además trae vialidad y una capa de polígonos de interés municipal).",
+   "servicioTransectos": "https://services3.arcgis.com/KXJIq8AdiF19Wu1s/arcgis/rest/services/transectos_capa_unida_crtm05/FeatureServer/0",
+   "servicioMapaOficial": "https://services3.arcgis.com/KXJIq8AdiF19Wu1s/arcgis/rest/services/Mapa_Oficial_Plan_Regulador_WFL1/FeatureServer",
+   "campos": "TRANSECTO, ETIQUETA, area_lote_min, cobertura_base, cobertura_incentivos, area_verde, Altura_base, Altura_maxima, retiro_frontal, Retiro_lateral.",
+   "proyeccion": "A pesar del nombre ('crtm05'), el servicio declara spatialReference wkid 102100/3857 — Web Mercator. Hay que reproyectar a CRTM05 (EPSG:5367) antes de usarla.",
+   "licencia": "licenseInfo vacío en el ítem; copyrightText vacío en el servicio. Autoría identificada (no es una cuenta anónima/de respaldo), pero sigue siendo la cuenta personal de un profesional, no la cuenta oficial de la Municipalidad de Liberia.",
+   "fechas": "Ítem creado 2025-05-08, modificado 2026-09-23 (transectos); servicio activo y con ediciones recientes (editingInfo.lastEditDate ≈ septiembre 2026).",
+   "porQueNoEntraAhoraComoVigente": "El snippet del propio ítem dice 'Capa que muestra la zonificación propuesta de POT' — es una PROPUESTA del proceso de Plan de Ordenamiento Territorial 2026, todavía no es el plan vigente. El plan vigente de Liberia en el resto de la plataforma sigue siendo el de 1983 (trámite abierto). Meter esta capa como 'planes' vigente violaría la regla de ORDENA de no tocar vigencias sin confirmación formal (Gaceta). Se guarda aquí como seguimiento del proceso, no como dato de producto.",
+   "porQueImporta": "Es, con mucho, la fuente más completa y mejor documentada de las que trajo el usuario: campos de altura, cobertura, retiro y área de lote ya resueltos, y la serie R ya está incorporada al esquema de transecto.json de ORDENA (ver notaPrefijoR). El día que el POT de Liberia se apruebe formalmente, esta es la capa que hay que promover a 'planes'.",
+   "estado": "propuesta_no_vigente_seguimiento"
+  },
+  {
+   "id": "tibas-plan-en-elaboracion-2026",
+   "titulo": "Tibás — 'Mapa_Final_Plan_Regulador_WFL1', capa 'Zonificación' (id 37), orgId 04nLHKOJE1r0j2fm",
+   "encontradoEl": "2026-12-28",
+   "propietario": "Municipalidad de Tibás — cuenta institucional 'aduran_munitibas' en ArcGIS Online.",
+   "descripcion": "Servicio de 55 capas (atlas completo: aptitudes, amenazas, geología, uso actual, IFA, etc.) del que solo la capa 37 'Zonificación' interesa a ORDENA. Trae Nomen (código corto), Zona (6 categorías: residencial, mixto, comercial y servicios, mixto pequeña industria, recreativo deportivo, protección), y los parámetros Lote, Densidad, Altura, Pisos, Cobertura, Frente, Retiro — prácticamente el juego completo que ORDENA necesita.",
+   "servicio": "https://services7.arcgis.com/04nLHKOJE1r0j2fm/arcgis/rest/services/Mapa_Final_Plan_Regulador_WFL1/FeatureServer/37",
+   "licencia": "licenseInfo y copyrightText vacíos. Cuenta institucional identificada de la Municipalidad de Tibás.",
+   "fechas": "Ítem creado y modificado el 2026-12-16 — tiene apenas dos semanas al momento de esta verificación.",
+   "porQueNoEntraAhoraComoVigente": "Tibás hoy no tiene plan regulador vigente (está 'en elaboración' según el resto de la plataforma). Esta capa es casi con certeza el plan que se está preparando, recién subido. No se promueve a 'planes' porque todavía no hay Gaceta ni confirmación de que ya esté adoptado.",
+   "porQueImporta": "Si Tibás publica su plan en los próximos meses, lo más probable es que sea esta misma capa (o una continuación de ella) ya con fecha de Gaceta. Vale la pena revisarla de nuevo dentro de unas semanas.",
+   "estado": "propuesta_no_vigente_seguimiento"
+  },
+  {
+   "id": "montesdeoca-zonificacion-2007-polyline",
+   "titulo": "Montes de Oca — 'Zonificacion_Plan_Regulador_2007' (Zonificacion_MO), orgId oMr5I0WejEjrZflR",
+   "encontradoEl": "2026-12-28",
+   "propietario": "Usuario 'mjimenezb' en ArcGIS Online — sin nombre completo, bio ni organización visibles en el perfil público, pero con acceso público y datos consistentes con una fuente real (no parece una cuenta de respaldo anónima tipo 'Planes Reguladores 2').",
+   "descripcion": "Campos CATEGORIA y DISTRITO sugieren que sí es la zonificación de 2007 de Montes de Oca, pero la geometría es esriGeometryPolyline — líneas de límite de zona, NO polígonos cerrados.",
+   "servicio": "https://services7.arcgis.com/oMr5I0WejEjrZflR/arcgis/rest/services/Zonificacion_Plan_Regulador_2007/FeatureServer/0",
+   "licencia": "licenseInfo, copyrightText, descripción y tags vacíos. Creado y modificado en agosto de 2026 (relativamente reciente a pesar del nombre '2007' — probablemente una redigitalización reciente del plan de 2007).",
+   "porQueNoEntraAhora": "ORDENA necesita polígonos cerrados con un código de zona por polígono, no líneas de límite. Para usar esta capa habría que primero cerrar las líneas en polígonos (un paso de procesamiento SIG adicional, no trivial) y luego asignarles CATEGORIA como código. No se descarta, pero no está lista para ingerir tal cual.",
+   "estado": "requiere_procesamiento_lineas_a_poligonos"
+  },
+  {
+   "id": "upala-rvu-vial-no-zonificacion",
+   "titulo": "Upala — 'RVU_Modificado_PRU' (capa RVC_213_MODIFICADO), orgId bNnsOxIUBqO7aqc8",
+   "encontradoEl": "2026-12-28",
+   "propietario": "No verificado todavía (no se llegó a consultar el ítem/perfil del propietario antes de descartar la capa por tipo de dato).",
+   "descripcion": "A pesar de llamarse 'PRU' (Plan Regulador Urbano) en el nombre del servicio, la única capa (RVC_213_MODIFICADO) es esriGeometryPolyline, y la descripción del servicio habla de una base de datos de gestión vial revisada en 2026 e incorporación de un banco de cinco años — es decir, parece ser el Reglamento Vial / inventario vial, NO la zonificación de usos del suelo.",
+   "servicio": "https://services3.arcgis.com/bNnsOxIUBqO7aqc8/arcgis/rest/services/RVU_Modificado_PRU/FeatureServer",
+   "porQueNoEntraAhora": "No es zonificación: es vialidad. Se deja fuera del modelo de datos de ORDENA (que es de zonificación/transecto), aunque podría interesarle a otra app de la familia si en algún momento se trabaja vialidad.",
+   "estado": "descartada_no_es_zonificacion"
+  },
+  {
+   "id": "cfia-estado-planes-reguladores-nacional",
+   "titulo": "Colegio de Ingenieros Topógrafos — 'Estado_Planes_Reguladores_WFL1' (capa 'PlanesRegulador_PairwiseClip'), orgId j6OiZLnfzdHniNFa",
+   "encontradoEl": "2026-12-28",
+   "propietario": "Usuario 'alejandro.rodriguez_innovatopo' en ArcGIS Online — nombre identificable, tags del ítem incluyen 'MIVAH' e 'INVU', lo que sugiere que esta capa deriva de (o republica) datos de esas dos instituciones, no que sea una elaboración propia sin respaldo oficial.",
+   "descripcion": "Capa nacional por cantón con el campo 'estado_pr' (PR Parcial / PR Total / Sin PR), más provincia, región, proceso, clasificación, versión, fechas de creación/edición y hasta un campo que literalmente se llama 'geodatos_sde_PlanesReguladoresCanton_area' — el mismo nombre de la capa cantonal del MIVAH que ya está en candidatos (mivah-planes-reguladores-canton), lo que confirma que es la misma fuente de fondo.",
+   "servicio": "https://services6.arcgis.com/j6OiZLnfzdHniNFa/arcgis/rest/services/Estado_Planes_Reguladores_WFL1/FeatureServer/0",
+   "licencia": "licenseInfo y copyrightText vacíos. Creado y modificado en agosto de 2026.",
+   "porQueImporta": "Es exactamente la 'Prioridad 3' que pidió el usuario: con esta capa, ORDENA puede pintar el mapa nacional de qué cantón tiene PR (total o parcial) y cuál no, sin depender de que el servidor propio del MIVAH (sig.mivah.go.cr) esté disponible — que hoy no lo está (ver mivah-estado-distrital-inalcanzable). Es un buen respaldo/alternativa a ese servidor mientras tanto.",
+   "pendiente": "Falta decidir dónde se engancha esta capa en el código (la portada pública de ORDENA, que ya tiene su propio mapa de huecos basado en el listado del INVU) y si conviene cruzarla contra ese listado o reemplazarlo. Es una decisión de producto, no solo de datos — queda para la próxima sesión de trabajo en el código.",
+   "estado": "verificada_pendiente_de_enganchar_en_portada"
+  },
+  {
+   "id": "mivah-estado-distrital-inalcanzable",
+   "titulo": "MIVAH — 'EstadoPlanesReguladoresParcialesporDistrito' (MapServer, sig.mivah.go.cr)",
+   "encontradoEl": "2026-12-28",
+   "descripcion": "El usuario ya había advertido que este servidor no responde a scripts. Se confirmó hoy que tampoco responde desde un navegador real (timeout de conexión directamente en el servidor de MIVAH, no un bloqueo por robots.txt ni por user-agent). Es un problema del lado de MIVAH, no de cómo se le consulta.",
+   "servicio": "https://sig.mivah.go.cr/server/rest/services/cit/EstadoPlanesReguladoresParcialesporDistrito/MapServer",
+   "relacionado": "mivah-planes-reguladores-canton (candidato ya existente, mismo servidor sig.mivah.go.cr, mismo problema de alcanzabilidad).",
+   "porQueImporta": "Sería la única fuente a nivel de DISTRITO (no solo cantón) del estado de los planes reguladores — más fino que la capa del CFIA. Vale la pena reintentarlo más adelante, no se descarta por contenido, solo por disponibilidad del servidor.",
+   "estado": "inalcanzable_reintentar_mas_adelante"
+  },
+  {
+   "id": "ucr-planes-reguladores-costeros-puntos",
+   "titulo": "UCR (Escuela de Geografía) — 'Planes_reguladores_costeros' (puntos), orgId 2z4587O7iOEhHA5Y",
+   "encontradoEl": "2026-12-28",
+   "propietario": "Usuario 'GLORIANA.LOPEZROLDAN' en ArcGIS Online — nombre identificable (formato nombre.apellido), dentro de la organización compartida de la Escuela de Geografía de la UCR (el mismo orgId aloja cientos de capas de cursos, encuestas y trabajos prácticos de estudiantes — es una cuenta académica compartida, no un portal institucional de publicación oficial).",
+   "descripcion": "Capa de PUNTOS (no polígonos) marcando dónde hay planes reguladores costeros. Sirve como referencia de ubicación, no trae la zonificación en sí.",
+   "servicio": "https://services5.arcgis.com/2z4587O7iOEhHA5Y/arcgis/rest/services/Planes_reguladores_costeros/FeatureServer/0",
+   "licencia": "licenseInfo no declarado en este ítem puntual (a diferencia de Puntos_costeros_Guana, que sí declara CC-BY-NC). Aun así, al venir de la misma cuenta académica y sin licencia explícita, se trata con la misma cautela.",
+   "porQueNoEntraAhora": "Publicada por la Escuela de Geografía de la UCR, no por el ICT (que es la autoridad competente sobre planes reguladores costeros, Ley 6043). Son puntos de referencia, no la zonificación oficial. Se usa solo como pista interna de qué sectores costeros tienen PRC, no como capa de producto.",
+   "estado": "referencia_interna_no_producto"
+  },
+  {
+   "id": "ucr-costas-puntos",
+   "titulo": "UCR (Escuela de Geografía) — 'costas' (puntos), orgId 2z4587O7iOEhHA5Y",
+   "encontradoEl": "2026-12-28",
+   "descripcion": "Capa de puntos adicional de la misma cuenta académica compartida, sin descripción ni licencia declaradas.",
+   "servicio": "https://services5.arcgis.com/2z4587O7iOEhHA5Y/arcgis/rest/services/costas/FeatureServer/0",
+   "porQueNoEntraAhora": "Mismo caso que Planes_reguladores_costeros: cuenta académica compartida, sin licencia explícita, geometría de puntos. Se trata como referencia interna, no como capa de producto.",
+   "estado": "referencia_interna_no_producto"
+  },
+  {
+   "id": "ucr-puntos-costeros-guana-ccbync",
+   "titulo": "UCR (Escuela de Geografía) — 'Puntos_costeros_Guana', orgId 2z4587O7iOEhHA5Y",
+   "encontradoEl": "2026-12-28",
+   "propietario": "Usuario 'GLORIANA.LOPEZROLDAN' en ArcGIS Online.",
+   "descripcion": "Plan regulador costero de Guanacaste, en puntos. licenseInfo declara explícitamente 'CC-BY-NC'.",
+   "servicio": "https://services5.arcgis.com/2z4587O7iOEhHA5Y/arcgis/rest/services/Puntos_costeros_Guana/FeatureServer/0",
+   "licencia": "CC-BY-NC — CONFIRMADO en el ítem. No se puede usar con fines comerciales.",
+   "alertaLicencia": "BLOQUEADA PARA PRODUCTO. ORDENA es un producto con fines comerciales (suscripción/reportes de la familia PlanoExactoCR); CC-BY-NC lo prohíbe expresamente. No ingerir esta capa ni mostrarla en el visor público o de pago bajo ninguna circunstancia. Se deja anotada aquí solo para saber que existe. El dato oficial de planes reguladores costeros hay que pedirlo directamente al ICT.",
+   "estado": "bloqueada_licencia_cc_by_nc"
   }
  ]
 }
