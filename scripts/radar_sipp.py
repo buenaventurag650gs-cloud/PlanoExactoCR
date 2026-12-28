@@ -304,6 +304,50 @@ def _ir_a_pagina(pagina, pagina_id: int) -> None:
     )
 
 
+# Páginas donde una bajada por año no cabe en el tope de 10.000 filas del SIPP: traen
+# el cruce de cuenta × programa × documento de las 84 municipalidades. Se bajan una
+# municipalidad a la vez, filtrando por su nombre.
+TROCEAR_POR_MUNICIPALIDAD = {17, 18}
+
+
+def bajar_troceado(navegador, pagina_id: int, anio: int, carpeta: pathlib.Path,
+                   cantones: list[dict]) -> list[pathlib.Path]:
+    """Una bajada por municipalidad, para las páginas que no caben enteras.
+
+    Es lento —84 archivos por año— pero es la única forma de no perder filas: con una
+    sola bajada por año, el tope de 10.000 cortaba en la tercera municipalidad.
+
+    Se puede cortar y retomar: un archivo que ya está no se vuelve a pedir. Importa
+    porque la corrida completa son horas y el SIPP cierra la conexión cada tanto.
+    """
+    info = PAGINAS[pagina_id]
+    hechos: list[pathlib.Path] = []
+    for i, c in enumerate(cantones, 1):
+        destino = carpeta / f"{info['slug']}_{anio}_{c['cod']}.csv"
+        if destino.exists() and destino.stat().st_size > 0:
+            hechos.append(destino)
+            continue
+        print(f"  [{i}/{len(cantones)}] {c['nombre']}…", flush=True)
+        contexto = navegador.new_context(accept_downloads=True)
+        pagina = contexto.new_page()
+        try:
+            _ir_a_pagina(pagina, pagina_id)
+            pagina.wait_for_timeout(ESPERA_MS)
+            # El nombre del cantón, no "MUNICIPALIDAD DE X": el SIPP escribe variantes
+            # ("CARRILLO GUANACASTE", "SAN RAFAEL DE HEREDIA") que no calzarían.
+            _filtrar_por_dialogo(pagina, "Institución", "contiene", sin_tildes(c["nombre"]))
+            pagina.wait_for_timeout(ESPERA_MS)
+            if not _seleccionar_por_etiqueta(pagina, "Año", texto=str(anio)):
+                _filtrar_por_dialogo(pagina, info.get("columna_anio", "Año"), "=", str(anio))
+            if _descargar_csv(pagina, destino):
+                hechos.append(destino)
+        except Exception as e:
+            print(f"      falló ({str(e)[:70]}) — se reintenta en la próxima corrida", file=sys.stderr)
+        finally:
+            contexto.close()
+    return hechos
+
+
 def bajar_pagina_anio(navegador, pagina_id: int, anio: int, carpeta: pathlib.Path) -> pathlib.Path | None:
     info = PAGINAS[pagina_id]
     contexto = navegador.new_context(accept_downloads=True)
@@ -481,7 +525,9 @@ def consolidar() -> None:
         if not carpeta.is_dir():
             continue
         for csv_path in sorted(carpeta.glob("*.csv")):
-            m = re.match(r"(.+)_(\d{4})\.csv$", csv_path.name)
+            # Dos formas de nombre: "<slug>_<año>.csv" las páginas que caben enteras,
+            # y "<slug>_<año>_<cod>.csv" las que se bajan municipalidad por municipalidad.
+            m = re.match(r"(.+?)_(\d{4})(?:_(\d+))?\.csv$", csv_path.name)
             if not m:
                 continue
             slug = m.group(1)
@@ -501,6 +547,29 @@ def consolidar() -> None:
             except Exception as e:
                 print(f"  no se pudo leer {csv_path}: {e}", file=sys.stderr)
         bajadas_vistas.append(carpeta.name)
+
+    # Las bajadas troceadas filtran por nombre de cantón, y "Mora" también trae
+    # "Moravia": una misma fila puede venir en dos archivos. Se deduplica por lo que
+    # identifica la fila, no por el archivo del que salió.
+    for pid in TROCEAR_POR_MUNICIPALIDAD:
+        filas = filas_por_pagina.get(pid) or []
+        if not filas:
+            continue
+        # La fila entera como clave: en estas páginas el consecutivo viene vacío y
+        # varias filas legítimas comparten institución, documento, programa y cuenta
+        # (son partidas distintas del mismo documento). Solo es repetida la que calza
+        # en todo, incluidos los montos.
+        vistas, unicas = set(), []
+        for f in filas:
+            clave = tuple(sorted((k, v) for k, v in f.items()))
+            if clave in vistas:
+                continue
+            vistas.add(clave)
+            unicas.append(f)
+        if len(unicas) != len(filas):
+            print(f"  {PAGINAS[pid]['slug']}: {len(filas) - len(unicas)} filas repetidas "
+                  f"entre bajadas, descartadas.", flush=True)
+        filas_por_pagina[pid] = unicas
 
     cantones = [{"cod": c["cod"], "nombre": c["nombre"], "prov": c["prov"]} for c in cantones_crudos]
 
@@ -594,6 +663,14 @@ def main() -> int:
         for pid in paginas:
             for anio in range(args.desde_anio, args.hasta_anio + 1):
                 print(f"[{PAGINAS[pid]['slug']}] año {anio}…", flush=True)
+                if pid in TROCEAR_POR_MUNICIPALIDAD:
+                    # Una bajada por municipalidad: no cabe entera en el tope de filas.
+                    hechos = bajar_troceado(navegador, pid, anio, carpeta, cargar_cantones())
+                    ok_total += len(hechos)
+                    print(f"  {len(hechos)} de 84 municipalidades listas", flush=True)
+                    if len(hechos) < 84:
+                        fallos.append((pid, anio))
+                    continue
                 try:
                     destino = bajar_pagina_anio(navegador, pid, anio, carpeta)
                 except Exception as e:
