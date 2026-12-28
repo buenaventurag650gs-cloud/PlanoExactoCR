@@ -96,6 +96,15 @@ PAGINAS = {
     # silencio, y la bajada sale sin filtrar (se repite igual para cualquier año).
     32: {"slug": "producto_por_unidad", "momento": 1, "institucion": "subtipo", "menu": "Reporte Producto por unidad de medida", "columna_anio": "Año base"},
     28: {"slug": "superavit_deficit", "momento": 3, "institucion": "subtipo", "menu": "Superávit / Déficit"},
+    # En qué se va la plata, por cuenta presupuestaria: remuneraciones, servicios,
+    # materiales, bienes duraderos, transferencias. El programa dice QUÉ servicio paga
+    # la municipalidad; la cuenta dice EN QUÉ se va ese dinero. Trae presupuestado y
+    # ejecutado, así que también sirve de contraste contra lo que reporta en el plan.
+    # PENDIENTE: una bajada por año no alcanza. Esta página devuelve el cruce de
+    # programa × cuenta × documento de las 84 municipalidades, y con 10.000 filas de
+    # tope solo entran 3 cantones. Hay que trocear más fino —por provincia serían 7
+    # bajadas por año, unas 2.400 filas cada una— antes de consolidarla.
+    18: {"slug": "egresos_por_cuenta", "momento": 3, "institucion": "subtipo", "menu": "Egresos"},
 }
 # El SIPP es Oracle APEX: la página no se puede abrir con una URL directa sin
 # una sesión viva (f?p=150210:20 a secas rebota siempre a la página 11). Hay
@@ -549,7 +558,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description="Baja del SIPP de la Contraloría (momentos 0, 1 y 3).")
     p.add_argument("--desde-anio", type=int, default=hoy.year - 4)
     p.add_argument("--hasta-anio", type=int, default=hoy.year)
-    p.add_argument("--paginas", default="11,20,28,32", help="Lista separada por comas (subconjunto de 11,20,28,32).")
+    p.add_argument("--paginas", default="11,20,28,32", help="Lista separada por comas. 11,20,28,32 están listas; 18 (egresos por cuenta) baja pero todavía choca con el tope de 10.000 filas.")
     p.add_argument("--solo-consolidar", action="store_true", help="No bajar nada; solo rearmar sipp.json.")
     args = p.parse_args()
 
