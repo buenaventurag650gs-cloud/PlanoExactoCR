@@ -441,6 +441,11 @@
       : seguidos ? anios5[0] + "–" + anios5[anios5.length - 1]
       : anios5.join(", ");
 
+    // El superávit libre más reciente: es la plata que arrastra sin destino fijo, y
+    // la que de verdad dice si una municipalidad tiene con qué pagar algo.
+    var conSuperavit = serie.filter(function (f) { return f.superavit_libre; });
+    var ultSuperavit = conSuperavit.length ? conSuperavit[conSuperavit.length - 1] : null;
+
     // Publicaciones en La Gaceta del último año con publicaciones.
     var conGaceta = serie.filter(function (f) { return f.gaceta > 0; });
     var ultGaceta = conGaceta.length ? conGaceta[conGaceta.length - 1] : null;
@@ -472,11 +477,15 @@
         '<span class="cifra-dato">' + plataCorta(cerrado.presupuesto) + "</span>" +
         '<span class="cifra-pie">en ' + cerrado.metas + " metas</span>" +
       "</div>" +
-      (cincos.length ? '<div class="cifra">' +
-        '<span class="cifra-rotulo">Sin gastar, ' + cincos.length +
-          (cincos.length === 1 ? " año" : " años") + "</span>" +
-        '<span class="cifra-dato">' + plataCorta(sinEjecutar) + "</span>" +
-        '<span class="cifra-pie">acumulado de ' + esc(rango) + "</span>" +
+      (cerrado.metas_medibles ? '<div class="cifra">' +
+        '<span class="cifra-rotulo">Cumplió en ' + esc(cerrado.anio) + "</span>" +
+        '<span class="cifra-dato">' + cerrado.metas_cumplidas + "/" + cerrado.metas_medibles + "</span>" +
+        '<span class="cifra-pie">metas con avance medible</span>' +
+      "</div>" : "") +
+      (ultSuperavit ? '<div class="cifra">' +
+        '<span class="cifra-rotulo">Superávit libre</span>' +
+        '<span class="cifra-dato">' + plataCorta(ultSuperavit.superavit_libre) + "</span>" +
+        '<span class="cifra-pie">sin gastar y sin destino fijo, ' + esc(ultSuperavit.anio) + "</span>" +
       "</div>" : "") +
       (ultGaceta ? '<div class="cifra">' +
         '<span class="cifra-rotulo">Publicó en La Gaceta</span>' +
@@ -527,6 +536,9 @@
         '<td class="col-ejec">' + ejecCelda + "</td>" +
         '<td class="num">' + (f.sin_ejecutar != null ? plataCorta(f.sin_ejecutar) : "—") + "</td>" +
         '<td class="num">' + f.metas + "</td>" +
+        '<td class="num">' + (f.metas_medibles
+          ? f.metas_cumplidas + "/" + f.metas_medibles : "—") + "</td>" +
+        '<td class="num">' + (f.superavit_libre ? plataCorta(f.superavit_libre) : "—") + "</td>" +
         '<td class="num">' + (f.gaceta || "—") + "</td>" +
         '<td class="num">' + (f.sicop || "—") + "</td>" +
         "</tr>";
@@ -536,8 +548,13 @@
       "<summary>Ver estos mismos años en números</summary>" +
       '<div class="tabla-env"><table class="tabla tabla-anios">' +
       "<thead><tr><th>Año</th><th>Presupuestó</th><th>Gastó</th><th>Ejecución</th>" +
-      "<th>Sin gastar</th><th>Metas</th><th>Gaceta</th><th>SICOP</th></tr></thead>" +
+      "<th>Sin gastar</th><th>Metas</th><th>Cumplidas</th><th>Superávit libre</th>" +
+      "<th>Gaceta</th><th>SICOP</th></tr></thead>" +
       "<tbody>" + filas + "</tbody></table></div>" +
+      '<p class="mut nota">Las metas cumplidas son aquellas donde lo alcanzado llegó a lo ' +
+      "previsto. Hasta 2023 pocas metas traían la cantidad prevista, así que el denominador " +
+      "es chico y no se compara con el de los años siguientes. El superávit libre es la plata " +
+      "que la municipalidad arrastra sin gastar y sin destino fijo por ley.</p>" +
       '<p class="mut nota">Del 2024 en adelante el SIPP pide el dato de otra forma (producto y unidad de ' +
       "medida, en vez de objetivo y meta), así que la ejecución de antes y la de después no se comparan " +
       "entre sí de forma directa. Hasta el 2023 la cifra es la del último reporte semestral de cada meta.</p>" +

@@ -390,10 +390,14 @@ def _consolidar_planificacion(filas_por_pagina: dict[int, list[dict]], cantones:
                 "producto": _col(fila, "Producto"),
                 "objetivo": _col(fila, "Objetivo"),
                 "meta": _col(fila, "Meta"),
-                "unidad_medida": _col(fila, "Unidad Medida", "Unidad"),
+                "unidad_medida": _col(fila, "Unidad Medida", "Unidad medida", "Unidad"),
                 "periodo": _col(fila, "Periodo"),
-                "previsto": a_numero(_col(fila, "Previsto", "Cantidad Prevista")),
-                "resultado": a_numero(_col(fila, "Resultado", "Avance Total")),
+                # La página 32 la llama "Cantidad de unidades previstas". El alias que
+                # había ("Cantidad Prevista") no calzaba —la normalización quita tildes,
+                # no palabras— y la columna se perdía entera: de 2024 en adelante no
+                # había con qué medir si la municipalidad cumplió lo que prometió.
+                "previsto": a_numero(_col(fila, "Previsto", "Cantidad de unidades previstas")),
+                "resultado": a_numero(_col(fila, "Resultado", "Avance total")),
                 "presupuesto": a_numero(_col(fila, "Presupuesto", "* Presupuesto", "Monto Previsto")),
                 "gastado": a_numero(_col(fila, "Gastado", "* Gastado", "Monto Ejecutado Total")),
             })
@@ -411,10 +415,18 @@ def _consolidar_liquidacion(filas_por_pagina: dict[int, list[dict]], cantones: l
             "institucion": _col(fila, "Institución", "Institucion"),
             "clase": clase["tipo"],
             "canton": clase["canton"],
-            "tipo_superavit": _col(fila, "Tipo", "Tipo Superávit"),
+            # Los nombres reales de la página 28. Los alias anteriores no calzaban con
+            # ninguno, así que de las 29.827 filas solo sobrevivía el monto: sin el tipo
+            # no se puede distinguir el superávit libre —la plata que la municipalidad
+            # puede gastar en lo que quiera— del específico, que es la distinción que
+            # dice quién tiene con qué pagar algo y no lo hace.
+            "documento": _col(fila, "Tipo de documento"),
+            "estado": _col(fila, "Estado del documento", "Estado"),
+            "fecha_envio_cgr": _col(fila, "Fecha envió CGR", "Fecha de envío"),
+            "detalle": _col(fila, "Detalle superávit"),
+            "tipo_superavit": _col(fila, "Tipo de superávit", "Tipo Superávit"),
+            "signo": _col(fila, "Superávit / Déficit"),
             "monto": a_numero(_col(fila, "Monto")),
-            "estado": _col(fila, "Estado"),
-            "fecha_envio_cgr": _col(fila, "Fecha de envío", "Fecha Envio"),
         })
     return salida
 

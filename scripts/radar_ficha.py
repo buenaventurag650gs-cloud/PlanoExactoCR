@@ -227,6 +227,7 @@ def resumir(momentos: dict[str, list]) -> dict:
         "presupuesto": 0.0, "gastado": 0.0, "metas": 0, "pagina": None,
         "inicial": 0.0, "extraordinario": 0.0, "liquidacion": 0.0,
         "aprobacion": None, "rechazos": 0, "pedido_rechazado": 0.0, "pedido_inicial": 0.0,
+        "metas_medibles": 0, "metas_cumplidas": 0, "superavit_libre": 0.0,
         "rechazo_inicial": False,
         "gaceta": 0, "sicop": 0, "sicop_monto": 0.0,
     })
@@ -274,6 +275,39 @@ def resumir(momentos: dict[str, list]) -> dict:
                 r["rechazos"] += 1
         elif doc == DOC_LIQUIDACION:
             r["liquidacion"] = max(r["liquidacion"], num(f.get("egreso_aprobado")))
+
+    # Cumplimiento de metas: distinto de gastar la plata. Una municipalidad puede
+    # ejecutar el presupuesto entero y cumplir la mitad de lo que prometió.
+    for a, filas in plan_por_anio.items():
+        porMeta: dict[tuple, dict] = {}
+        for f in filas:
+            # Una fila por meta, la del periodo más avanzado, igual que con la plata.
+            k = clave_meta(f)
+            vieja = porMeta.get(k)
+            if vieja is None or ORDEN_PERIODO.get(f.get("periodo") or "", 9) >= ORDEN_PERIODO.get(vieja.get("periodo") or "", 9):
+                porMeta[k] = f
+        conMeta = [f for f in porMeta.values() if num(f.get("previsto")) > 0]
+        if conMeta:
+            cumplidas = sum(1 for f in conMeta if num(f.get("resultado")) >= num(f.get("previsto")))
+            anios[a]["metas_medibles"] = len(conMeta)
+            anios[a]["metas_cumplidas"] = cumplidas
+
+    # El superávit libre acumulado: la plata que la municipalidad arrastra sin gastar y
+    # puede destinar a lo que quiera. El específico está amarrado a un fin por ley, así
+    # que no dice lo mismo. El campo "detalle" separa lo del período de lo acumulado.
+    for f in momentos["momento3"]:
+        a = f.get("anio")
+        if not a or (f.get("detalle") or "").strip().lower() != "acumulado":
+            continue
+        if "libre" not in (f.get("tipo_superavit") or "").lower():
+            continue
+        monto = num(f.get("monto"))
+        if (f.get("signo") or "").strip().lower().startswith("déficit") or \
+           (f.get("signo") or "").strip().lower().startswith("deficit"):
+            monto = -monto
+        # Hay años con más de una liquidación: se queda la de mayor magnitud.
+        if abs(monto) > abs(anios[a]["superavit_libre"] or 0):
+            anios[a]["superavit_libre"] = monto
 
     for f in momentos["momento4"]:
         a = anio_de_fecha(f.get("fecha"))
@@ -325,6 +359,9 @@ def resumir(momentos: dict[str, list]) -> dict:
             "ejecucion": ejec,
             "sin_ejecutar": round(pres - gast) if (pres > 0 and gast is not None and not alerta) else None,
             "metas": r["metas"],
+            "metas_medibles": r["metas_medibles"] or None,
+            "metas_cumplidas": r["metas_cumplidas"] if r["metas_medibles"] else None,
+            "superavit_libre": round(r["superavit_libre"]) or None,
             "pagina": r["pagina"],
             "alerta": alerta,
             "inicial": round(r["inicial"]) or None,
@@ -450,6 +487,10 @@ def main() -> int:
             por_cantón[cod]["momento3"].append({
                 "anio": fila.get("anio"),
                 "tipo_superavit": fila.get("tipo_superavit"),
+                # "Período" o "Acumulado": sin esto no se sabe si el monto es lo que
+                # sobró ese año o lo que la municipalidad arrastra en total.
+                "detalle": fila.get("detalle"),
+                "signo": fila.get("signo"),
                 "monto": fila.get("monto"),
                 "estado": fila.get("estado"),
                 "fecha_envio_cgr": fila.get("fecha_envio_cgr"),
