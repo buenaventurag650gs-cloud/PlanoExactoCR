@@ -281,3 +281,15 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 .g-llave.c-rechazo { background: var(--terra, #a2501f); }
 .c-resumen { font-size: 13.5px; margin: 8px 0 0; padding-left: 10px;
   border-left: 3px solid var(--terra, #a2501f); }
+
+/* ---------- Audiencias públicas ---------- */
+.audiencias { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+.audiencia { padding: 14px 16px; }
+.audiencia.futura { border-color: var(--accent); }
+.a-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.a-cab h4 { margin: 0; font-size: 15px; }
+.a-pub { font-size: 12px; white-space: nowrap; }
+.a-cuando { margin: 6px 0 8px; font-size: 14px; font-weight: 600; }
+.a-cuando.futura { color: var(--accent-text); }
+.a-cuando.mut { font-weight: 400; font-size: 12.5px; }
+.a-extracto { font-size: 13px; margin: 8px 0 0; line-height: 1.5; }

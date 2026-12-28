@@ -272,7 +272,8 @@
   }
 
   function armarPestañas() {
-    var tabs = [["tab-buscar", "panel-buscar"], ["tab-munis", "panel-munis"], ["tab-ficha", "panel-ficha"]];
+    var tabs = [["tab-buscar", "panel-buscar"], ["tab-munis", "panel-munis"],
+      ["tab-ficha", "panel-ficha"], ["tab-audiencias", "panel-audiencias"]];
     tabs.forEach(function (par) {
       $(par[0]).addEventListener("click", function () {
         tabs.forEach(function (o) {

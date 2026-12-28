@@ -315,6 +315,101 @@ def guardar_dia(resultado: dict) -> pathlib.Path | None:
 
 # -------------------------------------------------------------------- consolidar
 
+# ------------------------------------------------- las convocatorias a audiencia
+
+MESES = {
+    "enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6,
+    "julio": 7, "agosto": 8, "setiembre": 9, "septiembre": 9, "octubre": 10,
+    "noviembre": 11, "diciembre": 12,
+}
+
+# No basta con que el texto diga "audiencia pública": casi todos los acuerdos
+# municipales la nombran al citar el trámite que la ley les exige. Lo que distingue a
+# una convocatoria de verdad es el verbo. De 112 publicaciones que mencionan la frase,
+# 68 convocan: las otras 44 hablan del requisito, del plazo o de una audiencia pasada.
+RE_CONVOCA = re.compile(
+    r"(convoca\w*|convocatoria|invita\w*|se cita a|celebrar[aá]\w*)[^.]{0,80}audiencia[s]? p[úu]blica"
+    r"|audiencia[s]? p[úu]blica[^.]{0,40}(se (?:realizar[aá]|celebrar[aá]|llevar[aá]))",
+    re.I,
+)
+RE_AUDIENCIA = re.compile(r"audiencia[s]? p[úu]blica", re.I)
+RE_FECHA_LARGA = re.compile(r"(\d{1,2})\s+de\s+([a-záéíóúA-ZÁÉÍÓÚ]+)\s+(?:de[l]?\s+)?(\d{4})")
+
+TEMAS = [
+    ("plan regulador", re.compile(r"plan(?:es)? regulador(?:es)?", re.I)),
+    ("zona marítimo terrestre", re.compile(r"zona mar[ií]timo[\s-]?terrestre|concesi[óo]n en playa", re.I)),
+    ("tarifas y tasas", re.compile(r"\btarifa|\btasa[s]?\b|precio[s]? p[úu]blico|estudio tarifario", re.I)),
+    ("reglamento", re.compile(r"reglamento", re.I)),
+    ("presupuesto", re.compile(r"presupuesto", re.I)),
+]
+
+
+def _texto(reg: dict) -> str:
+    return (reg.get("titulo") or "") + " " + (reg.get("texto") or "")
+
+
+def fecha_de_la_audiencia(reg: dict) -> str | None:
+    """La fecha a la que convoca, cuando se puede afirmar cuál es.
+
+    El texto está lleno de fechas —la sesión del concejo que tomó el acuerdo, la ley
+    que se cita, el plazo que venció— y la primera que aparece casi nunca es la de la
+    audiencia. La única regla que se sostiene: la audiencia convocada tiene que ser
+    posterior a la publicación. Sin eso, a Belén le salía "15 de noviembre de 1968",
+    que es la fecha de una ley.
+
+    Se devuelve None cuando ninguna fecha cumple: mejor no decir nada que decir una
+    fecha inventada. Pasa en la mitad de los casos.
+    """
+    texto = _texto(reg)
+    m = RE_AUDIENCIA.search(texto)
+    if not m:
+        return None
+    try:
+        publicada = dt.date.fromisoformat(reg["fecha"])
+    except Exception:
+        return None
+    # Se mira solo lo que viene después de la frase, y no muy lejos.
+    for dia, mes, anio in RE_FECHA_LARGA.findall(texto[m.start():m.start() + 400]):
+        try:
+            cuando = dt.date(int(anio), MESES[mes.lower()], int(dia))
+        except (ValueError, KeyError):
+            continue
+        # Una audiencia se convoca con semanas de antelación, no con años.
+        if publicada <= cuando <= publicada + dt.timedelta(days=180):
+            return cuando.isoformat()
+    return None
+
+
+def temas_de(reg: dict) -> list[str]:
+    texto = _texto(reg)
+    return [nombre for nombre, patron in TEMAS if patron.search(texto)]
+
+
+def armar_audiencias(registros: list[dict]) -> list[dict]:
+    salida = []
+    for reg in registros:
+        if not RE_CONVOCA.search(_texto(reg)):
+            continue
+        texto = (reg.get("texto") or "").strip()
+        m = RE_AUDIENCIA.search(texto)
+        # Un extracto alrededor de la frase: el texto entero son páginas de acuerdo.
+        extracto = ""
+        if m:
+            ini = max(0, m.start() - 220)
+            extracto = ("…" if ini else "") + texto[ini:m.start() + 380].strip() + "…"
+        salida.append({
+            "publicada": reg.get("fecha"),
+            "cuando": fecha_de_la_audiencia(reg),
+            "canton": reg.get("canton"),
+            "institucion": reg.get("institucion"),
+            "seccion": reg.get("seccion"),
+            "temas": temas_de(reg),
+            "extracto": extracto,
+        })
+    salida.sort(key=lambda a: (a["publicada"] or ""), reverse=True)
+    return salida
+
+
 def consolidar() -> None:
     dias_vistos: dict[str, dict] = {}
     for archivo in sorted(DIAS.glob("*.json")):
@@ -350,9 +445,33 @@ def consolidar() -> None:
     (DATOS / "gaceta.json").write_text(
         json.dumps(salida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
+
+    # Las convocatorias a audiencia, en su propio archivo: son 68 de 2.191 registros,
+    # y así la página que las lista no tiene que bajar los 29 MB de La Gaceta entera.
+    audiencias = armar_audiencias(registros)
+    con_fecha = sum(1 for a in audiencias if a["cuando"])
+    (DATOS / "audiencias.json").write_text(
+        json.dumps({
+            "generado": salida["generado"],
+            "aviso": (
+                "Se detectan por el texto de la publicación: se buscan las que convocan a "
+                "una audiencia, no las que solo nombran el trámite. Puede quedar alguna por "
+                "fuera, y la fecha de la audiencia solo se muestra cuando se puede afirmar "
+                "cuál es. Para asistir, confirme siempre contra la publicación original."
+            ),
+            "audiencias": audiencias,
+        }, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
     print(
         f"Consolidado: {len(registros)} publicaciones municipales en "
         f"{len(dias_vistos)} días, {len(alcances)} alcances.",
+        flush=True,
+    )
+    print(
+        f"Convocatorias a audiencia pública: {len(audiencias)} "
+        f"({con_fecha} con fecha de audiencia identificable).",
         flush=True,
     )
 

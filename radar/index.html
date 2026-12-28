@@ -69,6 +69,7 @@
     <button type="button" role="tab" id="tab-munis" aria-controls="panel-munis" aria-selected="true">Las 84 municipalidades</button>
     <button type="button" role="tab" id="tab-ficha" aria-controls="panel-ficha" aria-selected="false">Ficha por municipalidad</button>
     <button type="button" role="tab" id="tab-buscar" aria-controls="panel-buscar" aria-selected="false">Buscar compras</button>
+    <button type="button" role="tab" id="tab-audiencias" aria-controls="panel-audiencias" aria-selected="false">Audiencias públicas</button>
   </div>
 
   <!-- ------------------------------------------------------------ Buscar -->
@@ -178,6 +179,26 @@
     <div id="f-cuerpo"></div>
   </section>
 
+  <!-- --------------------------------------------- Audiencias públicas -->
+  <section id="panel-audiencias" role="tabpanel" aria-labelledby="tab-audiencias" hidden>
+    <p class="mut cuadro-nota">
+      Cuando una municipalidad va a aprobar un plan regulador, una tarifa o un reglamento,
+      la ley la obliga a convocar antes a audiencia pública, y la convocatoria sale en
+      La Gaceta con semanas de antelación. Es el aviso más temprano que da el sistema.
+      <span id="a-aviso"></span>
+    </p>
+
+    <div class="filtros card">
+      <div class="f-linea f-chips">
+        <span class="mut">Filtrar por tema:</span>
+        <div id="a-temas" class="chips"></div>
+      </div>
+    </div>
+
+    <p class="resumen" id="a-resumen"></p>
+    <div id="a-cuerpo"></div>
+  </section>
+
   <footer class="pie">
     <p class="mut">
       Fuente: <a href="https://www.sicop.go.cr/portal/ap/PT_ListadoProgramaAdquisicionesView.jsp" rel="noopener">SICOP — Gestión del programa de adquisiciones</a>,
@@ -189,6 +210,7 @@
 </main>
 
 <script src="diagrama.js"></script>
+<script src="audiencias.js"></script>
 <script src="app.js"></script>
 <script src="ficha.js"></script>
 </body>
