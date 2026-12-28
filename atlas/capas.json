@@ -977,7 +977,7 @@
           "nombre": "Valores de suelo (zonas homogéneas ONT)",
           "id": "valores-de-suelo-zonas-homogeneas-ont",
           "fuente_id": "valores-de-suelo-zonas-homogeneas-ont",
-          "archivo": "https://sig.hacienda.go.cr/server/rest/services/Zonas_Homogeneas_ONT/MapServer/0",
+          "archivo": "https://sig.hacienda.go.cr/server/rest/services/Zonas_Homogeneas_ONT/FeatureServer/0",
           "fuente": "Órgano de Normalización Técnica (ONT), Ministerio de Hacienda — geoservicio ArcGIS",
           "estado": "disponible",
           "filtrar_canton": true,

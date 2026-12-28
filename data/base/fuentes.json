@@ -1034,7 +1034,7 @@
    "estado": "ok",
    "servicio": {
     "tipo": "arcgis",
-    "url": "https://sig.hacienda.go.cr/server/rest/services/Zonas_Homogeneas_ONT/MapServer/0/query",
+    "url": "https://sig.hacienda.go.cr/server/rest/services/Zonas_Homogeneas_ONT/FeatureServer/0/query",
     "filtro": {
      "tipo": "campos",
      "forma": "codTexto",

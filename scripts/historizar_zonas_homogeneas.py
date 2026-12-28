@@ -66,7 +66,7 @@ CANTONES_GEOJSON = RAIZ / "data" / "cantones.geojson"
 DISTRITOS_GEOJSON = RAIZ / "data" / "distritos.geojson"
 FUENTES = RAIZ / "observa" / "datos" / "fuentes"
 
-SERVICIO = "https://sig.hacienda.go.cr/server/rest/services/Zonas_Homogeneas_ONT/MapServer/0"
+SERVICIO = "https://sig.hacienda.go.cr/server/rest/services/Zonas_Homogeneas_ONT/FeatureServer/0"
 PAGINA = 2000
 CAMPOS = ["PROVINCIA", "CANTON", "DISTRITO", "COD_ZONAH", "CONCATENADO",
           "VALOR", "NOMBRE_ZONAH", "TIPO_DE_USO", "CATEGORIZADA"]
