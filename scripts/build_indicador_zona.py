@@ -26,6 +26,8 @@ Indicadores (los cinco primeros salen del CFIA y existen en los dos niveles):
                              complementarias y cualquier categoría rara sin bolsa propia).
   participacion_apartamento  % del área habitacional que es apartamento/condominio
                              (el resto es casa), según la columna "SubObra" del CFIA.
+  siniestros_viales_distrito       accidentes con víctimas por km² (COSEVI). Solo distrito.
+  infracciones_transito_distrito   infracciones de tránsito por año (COSEVI/DGPT). Solo distrito.
 
 Entrada (ver observa/datos/fuentes/LEEME.md; nunca se inventa un número):
   cfia_cantonal.csv / cfia_distrital.csv   los arma scripts/actualizar_cfia_apc.py
@@ -33,6 +35,8 @@ Entrada (ver observa/datos/fuentes/LEEME.md; nunca se inventa un número):
   inec_obras_cantonal.csv                  lo arma scripts/construir_inec_obras.py
                                             (Compendio Estadístico de Vivienda, MIVAH;
                                             años disponibles: 2016-2018 y 2023-2024)
+  siniestros_distrital.csv / infracciones_distrital.csv
+                                            los arma scripts/descargar_siniestralidad.py
 
 Solo se escriben las filas que SÍ tienen dato. Una zona sin fila en un periodo se
 dibuja como "sin dato": nunca como cero, que significaría que no se construyó nada.
@@ -53,6 +57,8 @@ FUENTE_CCSS = "CCSS — Dashboard de Población Adscrita (proyección 2019-2050)
 FUENTE_IPCONS = ("INEC — Unidad de Índices de Precios, boletín mensual IPCONS "
                   "(Índices de Precios de la Construcción)")
 FUENTE_DEFICIT = "MIVAH — Déficit habitacional por cantón y distrito, Censo 2011 (INEC)"
+FUENTE_COSEVI = "COSEVI — accidentes con víctimas georreferenciados (SIG 2014-2018 y WFS 2021-2025)"
+FUENTE_DGPT = "COSEVI/DGPT — cantidad de infracciones de tránsito por año y distrito"
 
 # Pisos promedio: por debajo de este número de proyectos con el dato registrado, el
 # promedio es ruido (un solo edificio alto mueve toda la zona), así que no se publica.
@@ -247,6 +253,20 @@ INDICADORES = {
         "descripcion": "Total de hogares, Censo 2011 (MIVAH/INEC)",
         "unidad": "hogares",
     },
+    "siniestros_viales_distrito": {
+        "descripcion": ("accidentes con víctimas por km², por distrito y año (COSEVI); variable de "
+                        "valor -- un corredor con mucho siniestro tiene castigo de precio y fricción "
+                        "peatonal, no es un indicador de seguridad vial. Solo distrito; huecos "
+                        "2019-2020 sin dato, nunca interpolados. Subrepresenta el total real: solo "
+                        "cuenta lo georreferenciado."),
+        "unidad": "siniestros/km²",
+    },
+    "infracciones_transito_distrito": {
+        "descripcion": ("cantidad de infracciones de tránsito por distrito y año (COSEVI/DGPT). Mide "
+                        "presencia policial además de conducta -- no es un índice de peligrosidad. "
+                        "Solo distrito."),
+        "unidad": "infracciones",
+    },
 }
 
 
@@ -427,6 +447,31 @@ def main():
                     filas.append({**base_def, "indicador": "peso_deficit_habitacional",
                                   "valor": round(float(r["peso_dh"]) * 100, 2),
                                   "cobertura": 1, "fuente": FUENTE_DEFICIT})
+
+        # Siniestralidad vial (COSEVI) y infracciones de tránsito (DGPT): solo a
+        # nivel de distrito (ver scripts/descargar_siniestralidad.py), un periodo
+        # por año con dato -- igual que valor_terreno_mercado, nunca se interpolan
+        # los huecos. No entra como seguridad vial: es variable de valor (un
+        # corredor con mucho siniestro tiene castigo de precio y fricción peatonal).
+        if nivel == "distrito":
+            ruta_sin = FUENTES / "siniestros_distrital.csv"
+            if ruta_sin.exists():
+                with ruta_sin.open(encoding="utf-8") as fh:
+                    for r in csv.DictReader(fh):
+                        filas.append({"codigo_zona": int(r["codigo_distrito"]), "zona": r["distrito"],
+                                      "periodo": r["periodo"], "fecha_captura": hoy, "estado": "calculado",
+                                      "indicador": "siniestros_viales_distrito",
+                                      "valor": round(float(r["siniestros_por_km2"]), 3),
+                                      "cobertura": 1, "fuente": FUENTE_COSEVI})
+            ruta_infra = FUENTES / "infracciones_distrital.csv"
+            if ruta_infra.exists():
+                with ruta_infra.open(encoding="utf-8") as fh:
+                    for r in csv.DictReader(fh):
+                        filas.append({"codigo_zona": int(r["codigo_distrito"]), "zona": r["distrito"],
+                                      "periodo": r["periodo"], "fecha_captura": hoy, "estado": "calculado",
+                                      "indicador": "infracciones_transito_distrito",
+                                      "valor": int(r["infracciones"]),
+                                      "cobertura": 1, "fuente": FUENTE_DGPT})
 
         presentes = {f["indicador"] for f in filas}
 

@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Instalar dependencias
-        run: pip install --quiet openpyxl
+        run: pip install --quiet openpyxl shapely pyproj
       - name: Caché de los Excel del CFIA (los años cerrados no cambian)
         uses: actions/cache@v4
         with:
@@ -39,6 +39,12 @@ jobs:
         run: python3 scripts/actualizar_cfia_apc.py
       - name: Revisar si cambiaron las zonas homogéneas del ONT (guarda copia solo si hay cambio)
         run: python3 scripts/historizar_zonas_homogeneas.py
+      - name: Bajar y agregar siniestralidad vial (COSEVI) e infracciones (DGPT)
+        env:
+          COSEVI_API_KEY: ${{ secrets.COSEVI_API_KEY }}
+          COSEVI_GUID_INFRACCIONES_1: ${{ secrets.COSEVI_GUID_INFRACCIONES_1 }}
+          COSEVI_GUID_INFRACCIONES_2: ${{ secrets.COSEVI_GUID_INFRACCIONES_2 }}
+        run: python3 scripts/descargar_siniestralidad.py
       - name: Reconstruir los indicadores de OBSERVA
         run: python3 scripts/build_indicador_zona.py
       - name: Validar que la reconstrucción no haya roto nada
