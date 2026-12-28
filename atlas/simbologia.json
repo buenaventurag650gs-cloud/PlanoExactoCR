@@ -1349,15 +1349,15 @@
       "geom": "poligono",
       "rangos": {
         "campo": "siniestros_por_km2",
-        "breaks": [0, 0.01, 0.05, 0.15, 0.4, 1, 100000],
+        "breaks": [0, 0.06, 0.2, 0.6, 5, 30, 1000],
         "colores": ["#fee5d9", "#fcbba1", "#fc9272", "#fb6a4a", "#de2d26", "#a50f15"],
         "etiquetas": [
-          "menos de 0,01/km²",
-          "0,01 a 0,05/km²",
-          "0,05 a 0,15/km²",
-          "0,15 a 0,4/km²",
-          "0,4 a 1/km²",
-          "más de 1/km²"
+          "menos de 0,06/km²",
+          "0,06 a 0,2/km²",
+          "0,2 a 0,6/km²",
+          "0,6 a 5/km²",
+          "5 a 30/km²",
+          "más de 30/km²"
         ],
         "otro": "#eeeeee"
       }
