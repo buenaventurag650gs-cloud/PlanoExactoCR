@@ -5,8 +5,8 @@
     "lat": 9.942729,
     "lng": -84.114356,
     "canton": "San José",
-    "distrito": "Mata Redonda",
-    "distrito_estimado": true,
+    "distrito": "Pavas",
+    "distrito_estimado": false,
     "tipo_via": "Secundaria / colectora"
   },
   "mediciones": [
@@ -268,5 +268,23 @@
         "Con una muestra tan pequeña, esta hora pesa menos en la combinación que el primer vuelo — por eso el reloj de precisión combinado sube de 90.2% a solo 93.1%, no de un salto grande."
       ]
     }
-  ]
+  ],
+  "contexto_cosevi": {
+    "distrito": {
+      "nombre": "Pavas",
+      "canton": "San José",
+      "cod_distrito": "10109",
+      "cod_canton": "101"
+    },
+    "accidentes_cercanos": {
+      "cercanos": 0,
+      "con_coordenada_exacta": 0,
+      "sin_coordenada_exacta": 0,
+      "radio_m": 300,
+      "rango_anos": "2021-2025",
+      "datos_disponibles": false
+    },
+    "infracciones_distrito_anual": null,
+    "infracciones_distrito_motivo": "falta COSEVI_API_KEY (registrarse en https://cosevi.portal.vor-tex.io)"
+  }
 }

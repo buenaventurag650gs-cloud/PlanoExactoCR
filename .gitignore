@@ -25,3 +25,7 @@ ordena/datos/capas/
 # Insumos crudos para la ingesta (shapefiles/geojson bajados de servicios municipales y sus
 # tablas de equivalencias). No son secretos, pero son pesados y se pueden volver a generar.
 entradas/
+
+# Cache de respuestas crudas de COSEVI (WFS de accidentes + Junar de infracciones,
+# ver scripts/descargar_cosevi.py); se vuelve a bajar en cada corrida si hace falta.
+scripts/_cache_cosevi/
