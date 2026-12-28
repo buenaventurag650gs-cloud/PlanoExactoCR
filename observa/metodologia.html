@@ -133,6 +133,35 @@ regular con hacinamiento, buen estado con hacinamiento). También se publica el 
 déficit sobre el total de hogares, y los totales de viviendas ocupadas y hogares de la
 zona.</p>
 
+<h2>Siniestralidad vial e infracciones de tránsito <span class="pill">(histórico con hueco 2019-2020)</span></h2>
+<p>No entra como seguridad vial: entra como <strong>variable de valor</strong>. Un corredor
+con alta concentración de accidentes y de infracciones es un corredor con castigo de
+precio y con fricción peatonal, y esta capa se cruza con la de plusvalía para leer ese
+efecto.</p>
+<p><strong>siniestros_viales_distrito</strong> — accidentes con víctimas (al menos un
+lesionado o un muerto; se excluyen los de solo daños materiales) por km² y por año,
+por distrito. Fuente: COSEVI, dos tramos — "Datos SIG de accidentes de tránsito con
+víctimas" 2014-2018 (Excel estático, licencia Open Data Commons Attribution) y el
+histórico 2021-2025 (servicio WFS en vivo, sin llave). Nivel geográfico: distrito.
+Periodicidad: anual, actualización mensual del robot. No hay dato público para
+2019-2020: ese hueco se publica como tal, nunca se interpola.</p>
+<p class="aviso">La capa SIG de COSEVI contiene únicamente los accidentes que fueron
+georreferenciados, por lo que subrepresenta el total de accidentes con víctimas
+registrados en el parte oficial de tránsito.</p>
+<p><strong>infracciones_transito_distrito</strong> — cantidad de infracciones de
+tránsito por año y distrito. Fuente: COSEVI/DGPT, API de datos abiertos (Junar), con
+llave de acceso gratuita. Nivel geográfico: distrito. Periodicidad: anual (la fuente
+dice actualizarse "anualmente"), actualización mensual del robot. Licencia: Open Data
+Commons Public Domain Dedication and License (ODC-PDDL).</p>
+<p class="aviso">La cantidad de infracciones mide presencia policial además de
+conducta; un distrito con muchas infracciones puede indicar más control, no
+necesariamente más riesgo. No debe leerse como índice de peligrosidad.</p>
+<p>El Atlas municipal trae, además, el detalle de cuadra que estos dos indicadores no
+pueden mostrar a nivel de distrito: los mismos accidentes con víctimas, asignados a
+tramos de ~200 m de la Red Vial Nacional (MOPT) — ver capa "Siniestralidad vial por
+segmento" en el eje Siniestralidad del Atlas. Por ahora cubre solo rutas nacionales,
+no la red cantonal completa.</p>
+
 <h2>Cobertura</h2>
 <p>Cada valor publicado trae su propio campo de cobertura: con cuántos registros se
 calculó. Un cantón con cobertura baja se muestra igual, nunca se oculta, pero el valor
@@ -157,6 +186,9 @@ Compendio (2019-2022 y 2025-2026) quedan "sin dato", no se interpolan.</p>
   <tr><td>ONT, Ministerio de Hacienda — zonas homogéneas (vigente)</td><td>mediana de ₡/m² vigente; OBSERVA guarda su propio histórico mes a mes, solo cuando hay cambio real</td></tr>
   <tr><td>CCSS — Dashboard de Población Adscrita</td><td>población adscrita a EBAIS por cantón/distrito, proyección 2019-2050</td></tr>
   <tr><td>MIVAH / INEC — Censo 2011</td><td>déficit habitacional (total, cuantitativo, cualitativo y componentes) por cantón/distrito; foto única</td></tr>
+  <tr><td>COSEVI — Datos SIG de accidentes de tránsito con víctimas</td><td>accidentes con víctimas georreferenciados por distrito, 2014-2018 (Excel estático) y 2021-2025 (WFS en vivo)</td></tr>
+  <tr><td>COSEVI/DGPT — Cantidad de infracciones por año según distrito</td><td>infracciones de tránsito por distrito y año (API Junar, con llave)</td></tr>
+  <tr><td>MOPT — Red Vial Nacional</td><td>geometría de rutas nacionales usada para el detalle de siniestralidad por tramo de 200 m en el Atlas</td></tr>
 </table>
 
 <p class="pie-nota">OBSERVA es un proyecto de

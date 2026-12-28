@@ -184,5 +184,6 @@ header.top nav a:hover { color: var(--accent-text); }
 .texto h2 { font-size: 19px; margin-top: 34px; }
 .texto code { background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; font-size: 13px; }
 .texto .pill { font-weight: 400; color: var(--muted); font-size: 13px; }
+.texto .aviso { border-left: 3px solid var(--muted); padding-left: 10px; font-size: 14px; color: var(--muted); }
 .texto .pie-nota { margin-top: 40px; color: var(--muted); font-size: 13px; }
 .fuente-tabla { margin: 12px 0; }
