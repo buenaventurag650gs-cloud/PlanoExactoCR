@@ -28,6 +28,7 @@ Indicadores (los cinco primeros salen del CFIA y existen en los dos niveles):
                              (el resto es casa), según la columna "SubObra" del CFIA.
   siniestros_viales_distrito       accidentes con víctimas por km² (COSEVI). Solo distrito.
   infracciones_transito_distrito   infracciones de tránsito por año (COSEVI/DGPT). Solo distrito.
+  baldios_densidad_distrito        lotes baldíos por distrito, cantón San José (MSJ). Solo distrito.
 
 Entrada (ver observa/datos/fuentes/LEEME.md; nunca se inventa un número):
   cfia_cantonal.csv / cfia_distrital.csv   los arma scripts/actualizar_cfia_apc.py
@@ -59,6 +60,7 @@ FUENTE_IPCONS = ("INEC — Unidad de Índices de Precios, boletín mensual IPCON
 FUENTE_DEFICIT = "MIVAH — Déficit habitacional por cantón y distrito, Censo 2011 (INEC)"
 FUENTE_COSEVI = "COSEVI — accidentes con víctimas georreferenciados (SIG 2014-2018 y WFS 2021-2025)"
 FUENTE_DGPT = "COSEVI/DGPT — cantidad de infracciones de tránsito por año y distrito"
+FUENTE_BALDIOS = "Municipalidad de San José — lotes baldíos, corte 2024"
 
 # Pisos promedio: por debajo de este número de proyectos con el dato registrado, el
 # promedio es ruido (un solo edificio alto mueve toda la zona), así que no se publica.
@@ -267,6 +269,15 @@ INDICADORES = {
                         "Solo distrito."),
         "unidad": "infracciones",
     },
+    "baldios_densidad_distrito": {
+        "descripcion": ("cantidad de lotes baldíos por distrito, corte 2024 (Municipalidad de San "
+                        "José). Solo los 11 distritos del cantón de San José, no es dato nacional. "
+                        "El detalle real (por barrio, con % de superficie en baldío) vive en el "
+                        "Atlas, no acá: OBSERVA no baja de distrito. Un único corte por ahora -- el "
+                        "valor aparece cuando haya un segundo corte y se pueda medir cuántos baldíos "
+                        "desaparecieron (se activaron)."),
+        "unidad": "lotes",
+    },
 }
 
 
@@ -472,6 +483,20 @@ def main():
                                       "indicador": "infracciones_transito_distrito",
                                       "valor": int(r["infracciones"]),
                                       "cobertura": 1, "fuente": FUENTE_DGPT})
+
+            # Lotes baldíos (Municipalidad de San José): solo los 11 distritos del
+            # cantón de San José, un único corte (2024) por ahora. El detalle real
+            # (por barrio) vive en atlas/datos/baldios_barrio.geojson -- aquí solo
+            # entra el agregado por distrito, que es el nivel mínimo de OBSERVA.
+            ruta_baldios = FUENTES / "baldios_distrital.csv"
+            if ruta_baldios.exists():
+                with ruta_baldios.open(encoding="utf-8") as fh:
+                    for r in csv.DictReader(fh):
+                        filas.append({"codigo_zona": int(r["codigo_distrito"]), "zona": r["distrito"],
+                                      "periodo": r["periodo"], "fecha_captura": hoy, "estado": "calculado",
+                                      "indicador": "baldios_densidad_distrito",
+                                      "valor": int(r["cantidad_baldios"]),
+                                      "cobertura": 1, "fuente": FUENTE_BALDIOS})
 
         presentes = {f["indicador"] for f in filas}
 

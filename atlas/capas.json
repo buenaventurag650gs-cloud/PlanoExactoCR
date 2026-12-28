@@ -1089,6 +1089,29 @@
           "nota": "Alimenta M2.3.00, mapa de apoyo: Valores de suelo (se cruza con la capa de plusvalía). El detalle de cuadra que diferencia a OBSERVA del mapa distrital: la Red Vial Nacional (rutas nacionales del MOPT, no la red cantonal completa) cortada en tramos de ~200 m, cada uno con su conteo ACUMULADO de accidentes con víctimas (2014-2018 + 2021-2025; un segmento es demasiado chico para colorear año por año). Cada accidente se asigna al segmento más cercano dentro de 80 m; más allá de eso se descarta por ser probablemente una calle cantonal fuera de esta red, no un error de GPS. Alcance deliberado: la red cantonal completa (vias_5000) son centenares de miles de tramos sin limpieza topológica -- segmentarla queda como una posible fase futura. Se arma con scripts/build_siniestralidad_segmentos_geojson.py, que requiere haber corrido antes scripts/descargar_siniestralidad.py en la misma sesión."
         }
       ]
+    },
+    {
+      "eje": "Activación urbana (San José)",
+      "capas": [
+        {
+          "nombre": "Lotes baldíos por barrio (Municipalidad de San José)",
+          "archivo": "datos/baldios_barrio.geojson",
+          "fuente": "Municipalidad de San José — lotes baldíos, corte 2024",
+          "estado": "disponible",
+          "campo": "pct_area_baldia",
+          "unidad": "% del área del barrio",
+          "nota": "Solo cantón de San José, un único corte (2024) por ahora -- el valor real de esta capa aparece con el segundo corte: la DESAPARICIÓN de un baldío entre fotos es la señal más limpia de que esa zona se activó (alguien construyó), más limpia que cualquier variable de valor sola. Mientras tanto, esta foto marca dónde está concentrada la reserva de suelo vacante dentro de la trama urbana consolidada. El barrio de cada lote se resuelve por cruce espacial (centroide dentro del polígono de barrio de SIG_SER_Barrios_Estimaciones_Población), no por código: la fuente de baldíos no trae barrio, solo un número de distrito interno de la Municipalidad. Un lote cuyo centroide cae fuera de todos los barrios queda fuera de esta capa, pero sigue contando en el indicador baldios_densidad_distrito de OBSERVA (ese sí viene directo del distrito de la fuente). Se arma con scripts/construir_baldios_sjo.py."
+        },
+        {
+          "nombre": "Población por barrio, San José (RDU 2023)",
+          "archivo": "datos/poblacion_barrio_sjo.geojson",
+          "fuente": "Municipalidad de San José — SIG_SER_Barrios_Estimaciones_Población",
+          "estado": "disponible",
+          "campo": "densidad_2025",
+          "unidad": "habitantes/km²",
+          "nota": "Solo cantón de San José. Cubre, para este cantón, el hueco de población actualizada que el resto de OBSERVA no tiene: su única fuente censal con desglose distrital es el Censo 2011 (ver 'Déficit habitacional' en metodologia.html). Son proyecciones propias de la Municipalidad por barrio (2020 a 2050, con ranquin y clasificación), no un censo del INEC -- no se mezclan con poblacion_adscrita (CCSS, nacional) ni entran a OBSERVA como indicador: quedan como capa aparte del Atlas, de ámbito municipal. Se arma con scripts/construir_baldios_sjo.py (misma descarga que usa la capa de baldíos para resolver el barrio)."
+        }
+      ]
     }
   ]
 }

@@ -1817,6 +1817,96 @@
     }
    ],
    "alcance": "El Patrimonio Natural del Estado (terrenos forestales reintegrados al Estado bajo la Ley Forestal, distinto de las Áreas Silvestres Protegidas con declaratoria) tiene esta capa oficial en el nodo SINAC del SNIT, pero un informe de auditoría de la Contraloría General de la República sobre este tema señala que su consolidación territorial a nivel nacional sigue incompleta: la capa puede no cubrir todo lo que legalmente es Patrimonio Natural del Estado. El servicio tampoco tiene campo de cantón, así que se consulta por el recuadro del cantón, igual que las otras capas de SINAC. Por ahora solo cuenta cuántos polígonos tocan el cantón: no se verificó el nombre de los campos de esta capa, así que no se muestra una tabla con más detalle."
+  },
+  {
+   "id": "msj-baldios-2024",
+   "titulo": "Lotes baldíos, cantón de San José (corte 2024)",
+   "tema": "Suelo y mercado inmobiliario",
+   "institucion": "Municipalidad de San José",
+   "fuenteTexto": "Municipalidad de San José — Baldios_2024_SJO",
+   "forma": "poligonos",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "arcgis",
+    "url": "https://services5.arcgis.com/0ZvuJDanWVJc4vYr/arcgis/rest/services/Baldios_2024_SJO/FeatureServer/53/query"
+   },
+   "alcance": "Solo cantón de San José. 932 lotes al corte 2024, con área y perímetro ya calculados, código de distrito interno de la Municipalidad (1-11, no el código nacional) y tipo de propietario. No trae barrio: se resuelve por cruce espacial contra SIG_SER_Barrios_Estimaciones_Población. Un único corte por ahora; el valor real es comparar contra un corte futuro (ver scripts/construir_baldios_sjo.py)."
+  },
+  {
+   "id": "msj-barrios-poblacion",
+   "titulo": "Barrios y proyecciones de población, cantón de San José (RDU 2023)",
+   "tema": "Dinámica demográfica",
+   "institucion": "Municipalidad de San José",
+   "fuenteTexto": "Municipalidad de San José — SIG_SER_Barrios_Estimaciones_Población",
+   "forma": "poligonos",
+   "acceso": "directo",
+   "estado": "ok",
+   "servicio": {
+    "tipo": "arcgis",
+    "url": "https://services5.arcgis.com/0ZvuJDanWVJc4vYr/arcgis/rest/services/SIG_SER_Barrios_Estimaciones_Poblaci%C3%B3n/FeatureServer/0/query"
+   },
+   "alcance": "Solo cantón de San José. Polígonos de barrio (Rectoría Distrital Urbana 2023) con proyección propia de la Municipalidad de población, densidad y clasificación para 2020-2050. Cubre, solo para este cantón, el hueco de población actualizada con desglose fino que el resto de OBSERVA no tiene (su única fuente censal con desglose distrital es el Censo 2011). No es un censo del INEC: no se mezcla con poblacion_adscrita (CCSS, nacional)."
+  },
+  {
+   "id": "msj-uso-de-la-tierra",
+   "titulo": "Uso de la tierra por zonas, cantón de San José (RDU 2023)",
+   "tema": "Suelo y mercado inmobiliario",
+   "institucion": "Municipalidad de San José",
+   "fuenteTexto": "Municipalidad de San José — SDE.R2_08_00_RDU2023_SJO_Uso_Tierra_PorZonas",
+   "forma": "poligonos",
+   "acceso": "directo",
+   "estado": "candidato",
+   "servicio": {
+    "tipo": "arcgis",
+    "url": "https://services5.arcgis.com/0ZvuJDanWVJc4vYr/arcgis/rest/services/USO_DE_LA_TIERRA/FeatureServer/0/query"
+   },
+   "alcance": "Solo cantón de San José. Esquema de campos aún no revisado a fondo (candidato, no integrado todavía a ninguna capa ni indicador). Potencial insumo de contexto de uso de suelo vigente para cruzar con plusvalía y baldíos dentro del cantón."
+  },
+  {
+   "id": "msj-distritos",
+   "titulo": "Límites distritales, cantón de San José",
+   "tema": "Suelo y mercado inmobiliario",
+   "institucion": "Municipalidad de San José",
+   "fuenteTexto": "Municipalidad de San José — Distritos_MSJ",
+   "forma": "poligonos",
+   "acceso": "directo",
+   "estado": "candidato",
+   "servicio": {
+    "tipo": "arcgis",
+    "url": "https://services5.arcgis.com/0ZvuJDanWVJc4vYr/arcgis/rest/services/Distritos_MSJ/FeatureServer/0/query"
+   },
+   "alcance": "Solo cantón de San José. Límite distrital propio de la Municipalidad; data/distritos.geojson (IGN/INEC) ya cubre esto a nivel nacional y es la geometría que usa todo el repo -- esta capa queda catalogada por si alguna vez hace falta comparar el trazo municipal contra el nacional, no para reemplazarlo."
+  },
+  {
+   "id": "geodatos-limites-nacionales",
+   "titulo": "Límites administrativos nacionales (Catastro y Registro)",
+   "tema": "Suelo y mercado inmobiliario",
+   "institucion": "Programa de Regularización del Catastro y Registro (Geodatos)",
+   "fuenteTexto": "Geodatos — Límite_Cantonal_1_5mil, Límite_Distrital_1_5mil, Cantones_de_Costa_Rica, Distritos_CR",
+   "forma": "poligonos",
+   "acceso": "directo",
+   "estado": "candidato",
+   "servicio": {
+    "tipo": "arcgis",
+    "url": "https://services5.arcgis.com/4u1m1BBDkNDTVWsd/arcgis/rest/services"
+   },
+   "alcance": "Nacional, las 4 capas confirmadas en el mismo servidor ArcGIS: Límite_Cantonal_1_5mil, Límite_Distrital_1_5mil, Cantones_de_Costa_Rica y Distritos_CR. Candidato a convertirse en la capa de límites ÚNICA para toda la familia PlanoExacto (hoy cada app usa su propia copia: data/cantones.geojson, data/distritos.geojson, etc., todas del IGN/INEC). Migrar es un cambio estructural que toca muchos scripts a la vez -- queda catalogado, pendiente de decidir cuándo y con qué validación de que los códigos y geometrías cuadran con lo que ya hay antes de reemplazar nada."
+  },
+  {
+   "id": "geodatos-edificaciones-bing",
+   "titulo": "Huella de edificaciones nacional (Bing, vía Geodatos)",
+   "tema": "Suelo y mercado inmobiliario",
+   "institucion": "Geodatos / Microsoft Bing Maps",
+   "fuenteTexto": "Geodatos — BingMapsEdificacionesVT",
+   "forma": "teselas_vectoriales",
+   "acceso": "limitado",
+   "estado": "pendiente",
+   "servicio": {
+    "tipo": "arcgis-vectortiles",
+    "url": "https://tiles.arcgis.com/tiles/4u1m1BBDkNDTVWsd/arcgis/rest/services/BingMapsEdificacionesVT/VectorTileServer"
+   },
+   "alcance": "Huella de edificaciones de todo el país. QUÉ FALTA: es un VectorTileServer (teselas .pbf, zoom 0-19), no un FeatureServer -- no se consulta con where= como el resto de capas del Atlas, y el Atlas municipal es un generador de láminas SVG (no un mapa deslizante tipo Leaflet/Mapbox), así que no puede consumir una pirámide de teselas vectoriales como fondo sin un decodificador de .pbf y un paso de ensamblado que hoy no existe. Para usarla habría que, o bien decodificar las teselas de la zona de interés con una librería de vector-tiles y convertirlas a GeoJSON (trabajo de ETL nuevo, no trivial), o esperar la versión descargable que menciona el usuario (CR Buildings_gdb, misma cuenta de Geodatos) y tratarla como cualquier otro insumo de huella de construcción."
   }
  ]
 }

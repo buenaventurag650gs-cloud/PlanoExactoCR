@@ -45,6 +45,8 @@ jobs:
           COSEVI_GUID_INFRACCIONES_1: ${{ secrets.COSEVI_GUID_INFRACCIONES_1 }}
           COSEVI_GUID_INFRACCIONES_2: ${{ secrets.COSEVI_GUID_INFRACCIONES_2 }}
         run: python3 scripts/descargar_siniestralidad.py
+      - name: Bajar y cruzar lotes baldíos de San José (MSJ) contra sus barrios
+        run: python3 scripts/construir_baldios_sjo.py
       - name: Reconstruir los indicadores de OBSERVA
         run: python3 scripts/build_indicador_zona.py
       - name: Validar que la reconstrucción no haya roto nada
@@ -55,7 +57,7 @@ jobs:
         run: |
           git config user.name "PlanoExactoCR (actualización)"
           git config user.email "actions@users.noreply.github.com"
-          git add observa/datos/
+          git add observa/datos/ atlas/datos/baldios_barrio.geojson
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git commit -m "OBSERVA: actualización mensual $(date -u +%F)"
           git push

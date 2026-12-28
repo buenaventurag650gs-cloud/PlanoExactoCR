@@ -162,6 +162,28 @@ tramos de ~200 m de la Red Vial Nacional (MOPT) — ver capa "Siniestralidad via
 segmento" en el eje Siniestralidad del Atlas. Por ahora cubre solo rutas nacionales,
 no la red cantonal completa.</p>
 
+<h2>Lotes baldíos <span class="pill">(solo San José, foto 2024)</span></h2>
+<p><strong>baldios_densidad_distrito</strong> — cantidad de lotes que la Municipalidad de
+San José clasificó como baldíos en su corte 2024, por distrito. Fuente: Municipalidad de
+San José (Baldios_2024_SJO). Nivel geográfico: distrito, y <strong>solo</strong> los 11
+distritos del cantón de San José — no es un dato nacional como el resto de OBSERVA.
+Un único corte por ahora: el valor real de este indicador aparece cuando exista un
+segundo corte y se pueda medir cuántos baldíos desaparecieron entre uno y otro, porque
+esa desaparición es la señal más limpia de que una zona se activó (alguien construyó).
+El Atlas municipal trae, además, el detalle que este indicador no puede mostrar a nivel
+de distrito: los mismos lotes agregados por barrio, con el porcentaje de la superficie
+del barrio que está en baldío — ver capa "Lotes baldíos por barrio" en el eje
+Activación urbana (San José) del Atlas. El barrio de cada lote se resuelve por cruce
+espacial (el centroide del lote dentro del polígono del barrio), no por código: la
+fuente municipal no trae barrio, solo un número de distrito interno que no es el código
+nacional.</p>
+<p>La misma descarga deja, de paso, una capa de población por barrio en el Atlas
+("Población por barrio, San José"): proyecciones propias de la Municipalidad
+(2020 a 2050, con densidad y clasificación) que cubren, solo para este cantón, el hueco
+de población actualizada con desglose fino que el resto de OBSERVA no tiene — no son un
+censo del INEC ni entran como indicador de OBSERVA, por eso no tienen ficha propia
+arriba: quedan como capa del Atlas, de ámbito municipal.</p>
+
 <h2>Cobertura</h2>
 <p>Cada valor publicado trae su propio campo de cobertura: con cuántos registros se
 calculó. Un cantón con cobertura baja se muestra igual, nunca se oculta, pero el valor
@@ -189,6 +211,8 @@ Compendio (2019-2022 y 2025-2026) quedan "sin dato", no se interpolan.</p>
   <tr><td>COSEVI — Datos SIG de accidentes de tránsito con víctimas</td><td>accidentes con víctimas georreferenciados por distrito, 2014-2018 (Excel estático) y 2021-2025 (WFS en vivo)</td></tr>
   <tr><td>COSEVI/DGPT — Cantidad de infracciones por año según distrito</td><td>infracciones de tránsito por distrito y año (API Junar, con llave)</td></tr>
   <tr><td>MOPT — Red Vial Nacional</td><td>geometría de rutas nacionales usada para el detalle de siniestralidad por tramo de 200 m en el Atlas</td></tr>
+  <tr><td>Municipalidad de San José — Baldios_2024_SJO</td><td>lotes baldíos del cantón de San José, corte 2024</td></tr>
+  <tr><td>Municipalidad de San José — SIG_SER_Barrios_Estimaciones_Población</td><td>polígonos de barrio, barrio de cada lote baldío (cruce espacial) y proyección de población 2020-2050 (capa aparte del Atlas)</td></tr>
 </table>
 
 <p class="pie-nota">OBSERVA es un proyecto de
