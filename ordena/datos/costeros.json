@@ -1,266 +1,455 @@
 {
-  "_nota": "Inventario de planes reguladores COSTEROS (PRC) por cantón, armado con lo que el ICT publica en ict.go.cr. Un PRC es otro instrumento que un plan regulador territorial (PRT): lo aprueban el ICT y el INVU bajo la Ley 6043 de la Zona Marítimo Terrestre —no el INVU bajo la Ley de Planificación Urbana 4240— y cubre SOLO la zona restringida de la ZMT de un sector costero, casi siempre una playa. Por eso un cantón puede tener muchos PRC a la vez, y tenerlos no significa que su territorio esté planificado: según La Nación, ninguna de las 20 municipalidades con costa tiene un plan que abarque todo el cantón, porque la planificación se fraccionó playa por playa donde creció el turismo. ORDENA nunca mezcla un PRC con un PRT: no entra en el índice de intensidad urbana ni en el ranking cantonal, porque una franja de playa y un cantón entero no son comparables. Se llena a mano; el ICT NO publica SHP ni DWG, solo PDF y láminas en imagen.",
-  "actualizado": "2026-12-27",
-  "campos": {
-    "sector": "El sector costero que cubre el plan, como lo nombra el ICT (la playa o el tramo).",
-    "integral": "true si es un Plan Regulador Integral (PRI): cubre un tramo de costa con varias playas en vez de una sola. Es la figura que el ICT usa para los planes grandes.",
-    "estado": "vigente = se confirmó que rige. propuesta = el ICT lo publica como propuesta, no como plan aprobado. sin_confirmar = el ICT publica el documento pero su página no aclara si está vigente, y no se verificó por otra vía. Por defecto sin_confirmar: no se asume vigencia.",
-    "gaceta": "Publicación en La Gaceta, solo cuando se pudo leer el dato. null = no se conoce, NO que no exista.",
-    "documentos": "Lo que el ICT publica de ese sector: documento, lámina (el mapa de zonificación en imagen), atlas, gaceta.",
-    "nota": "Advertencias y precisiones: sobre todo, no confundir un PRC con otros instrumentos turísticos que se le parecen en el nombre."
-  },
-  "cantones": {
-    "LA CRUZ": {
-      "cantonCod": "510",
-      "sectores": [
-        {
-          "sector": "El Jobo – Manzanillo",
-          "integral": true,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "PRI El Jobo – Manzanillo (documento, lámina y gaceta)", "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/la-cruz/playa-el-jobo/966-pri-el-jobo-manzanillo-documento.html" }
-          ],
-          "nota": "El ICT lo publica como Plan Regulador Integral, con documento, lámina y gaceta, pero su página no dice si está vigente."
-        }
-      ]
+ "_nota": "Inventario de planes reguladores COSTEROS (PRC) por cantón, armado con lo que el ICT publica en ict.go.cr. Un PRC es otro instrumento que un plan regulador territorial (PRT): lo aprueban el ICT y el INVU bajo la Ley 6043 de la Zona Marítimo Terrestre —no el INVU bajo la Ley de Planificación Urbana 4240— y cubre SOLO la zona restringida de la ZMT de un sector costero, casi siempre una playa. Por eso un cantón puede tener muchos PRC a la vez, y tenerlos no significa que su territorio esté planificado: según La Nación, ninguna de las 20 municipalidades con costa tiene un plan que abarque todo el cantón, porque la planificación se fraccionó playa por playa donde creció el turismo. ORDENA nunca mezcla un PRC con un PRT: no entra en el índice de intensidad urbana ni en el ranking cantonal, porque una franja de playa y un cantón entero no son comparables. Se llena a mano; el ICT NO publica SHP ni DWG, solo PDF y láminas en imagen.",
+ "actualizado": "2026-12-28",
+ "campos": {
+  "sector": "El sector costero que cubre el plan, como lo nombra el ICT (la playa o el tramo).",
+  "integral": "true si es un Plan Regulador Integral (PRI): cubre un tramo de costa con varias playas en vez de una sola. Es la figura que el ICT usa para los planes grandes.",
+  "estado": "vigente = se confirmó que rige. propuesta = el ICT lo publica como propuesta, no como plan aprobado. sin_confirmar = el ICT publica el documento pero su página no aclara si está vigente, y no se verificó por otra vía. Por defecto sin_confirmar: no se asume vigencia.",
+  "gaceta": "Publicación en La Gaceta, solo cuando se pudo leer el dato. null = no se conoce, NO que no exista.",
+  "documentos": "Lo que el ICT publica de ese sector: documento, lámina (el mapa de zonificación en imagen), atlas, gaceta.",
+  "nota": "Advertencias y precisiones: sobre todo, no confundir un PRC con otros instrumentos turísticos que se le parecen en el nombre."
+ },
+ "cantones": {
+  "LA CRUZ": {
+   "cantonCod": "510",
+   "sectores": [
+    {
+     "sector": "El Jobo – Manzanillo",
+     "integral": true,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "PRI El Jobo – Manzanillo (documento, lámina y gaceta)",
+       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/la-cruz/playa-el-jobo/966-pri-el-jobo-manzanillo-documento.html"
+      }
+     ],
+     "nota": "El ICT lo publica como Plan Regulador Integral, con documento, lámina y gaceta, pero su página no dice si está vigente."
     },
-    "CARRILLO": {
-      "cantonCod": "505",
-      "sectores": [
-        {
-          "sector": "Cantón de Carrillo (lámina total)",
-          "integral": true,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Plan Regulador Carrillo — lámina total y gaceta", "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/provincia-guanacaste/carrillo/961-plan-regulador-carrillo-total-gaceta.html" }
-          ],
-          "nota": "El ICT publica una lámina 'total' del cantón, que es el caso más parecido a un PRC integral de toda la costa cantonal. Falta abrir la lámina y la gaceta para confirmar qué playas cubre realmente (El Coco, Hermosa, Panamá) y desde cuándo rige."
-        },
-        {
-          "sector": "El Coco — OJO: lo que el ICT publica es un Plan de Gestión Integral de Destino, no un PRC",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Plan de Gestión Integral de Destino Turístico El Coco (ICT, programa GIDT)", "url": "https://www.ict.go.cr/es/documentos-institucionales/gidt/3009-programa-gestion-integral-de-el-coco/file.html" }
-          ],
-          "nota": "No confundir: el Plan de Gestión Integral de Destino es un instrumento del programa GIDT del ICT, de gestión turística, NO un plan regulador costero bajo la Ley 6043 —el mismo caso que Sámara (ver enlaces.json). Dicho eso, en El Coco sí rige un plan regulador: actas de la Junta Directiva del ICT de 2026 deniegan concesiones por no ajustarse a los retiros, densidad y cobertura del 'Plan Regulador vigente' en Playa El Coco. Queda por determinar si ese plan vigente es la lámina total de Carrillo o uno propio de la playa."
-        }
-      ]
-    },
-    "SANTA CRUZ": {
-      "cantonCod": "503",
-      "sectores": [
-        {
-          "sector": "Avellanas – Junquillal",
-          "integral": true,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Plan Regulador Integral Avellanas – Junquillal 2017", "url": "https://ict.go.cr/en/root-documentos-no-apagar/zona-marítimo-terrestre/provincia-guanacaste/santa-cruz/plan-regulador-integral-avellanas-junquillal/1083-plan-regulador-integral-avellanas-junquillal-2017.html" },
-            { "titulo": "Atlas del PRI Avellanas – Junquillal 2017", "url": "https://ict.go.cr/en/root-documentos-no-apagar/zona-marítimo-terrestre/provincia-guanacaste/santa-cruz/plan-regulador-integral-avellanas-junquillal/1080-atlas-pri-avellanas-junquillal-2017.html" },
-            { "titulo": "Propuesta PRI Avellanas – Junquillal (versión 2011-2012, elaborada por el Macroproceso de Planeamiento y Desarrollo del ICT)", "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/cabuya-montezuma/373-plan-regulador-integral-jun-2012/file.html" }
-          ],
-          "nota": "Es el caso mejor documentado de PRI: hay una propuesta de 2011-2012 y una versión 2017 con atlas y lámina, publicada fuera de la carpeta de propuestas (lo que sugiere que sí se aprobó, pero la página del ICT no lo dice). Distrito: Veintisiete de Abril. Tamarindo, Conchal y Brasilito aparecen en el índice del ICT solo como títulos, sin enlace: faltan por inventariar."
-        }
-      ]
-    },
-    "NICOYA": {
-      "cantonCod": "502",
-      "sectores": [
-        {
-          "sector": "Playa Sámara",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Playa Sámara — láminas 1-8 (hay además 9-13, 14-19 y 19-24)", "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/nicoya/playa-samara/270-playa-sámara-lámina-1-8.html" }
-          ],
-          "nota": "El plan se publica en 24 láminas, no en un documento único. En febrero de 2026 la Junta Directiva del ICT discutía la red vial del sector afectado por el Plan Regulador de Playa Sámara, así que está activo. Nicoya aparte tiene un reglamento municipal de permisos de uso en ZMT, pensado justamente para operar MIENTRAS no haya PRC en el resto del cantón."
-        }
-      ]
-    },
-    "HOJANCHA": {
-      "cantonCod": "511",
-      "sectores": [
-        {
-          "sector": "Puerto Carrillo",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Actualización Puerto Carrillo", "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/hojancha/puerto-carrillo/253-actualizacion-puerto-carrillo.html" }
-          ],
-          "nota": "El ICT lo publica como 'actualización', lo que implica que hubo una versión anterior: hay historial que reconstruir. No confundir Puerto Carrillo (playa en Hojancha) con el cantón de Carrillo, que es otro y está en esta misma lista."
-        }
-      ]
-    },
-    "NANDAYURE": {
-      "cantonCod": "509",
-      "sectores": [
-        {
-          "sector": "Playa Corozalito (sector no turístico)",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Playa Corozalito — no turístico", "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/nandayure/playa-corozalito-no-turístico/266-playa-corozalito-no-turístico.html" }
-          ],
-          "nota": "'No turístico' es una categoría de la Ley 6043: el ICT declara el sector como no apto para desarrollo turístico, lo que cambia el régimen de concesiones. Nandayure además tiene una licitación en SICOP para un Plan Regulador Integral Costero de Puerto Coyote, Playa Coyote y Playa San Miguel (ver licitaciones.json): ese sería otro PRC, todavía en proceso."
-        }
-      ]
-    },
-    "ESPARZA": {
-      "cantonCod": "602",
-      "sectores": [
-        {
-          "sector": "Playa Tivives",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": "La Gaceta N°114 (número tomado del título del documento del ICT; falta la fecha)",
-          "documentos": [
-            { "titulo": "Lámina PR Playa Tivives (gaceta)", "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-de-puntarenas/esparza/playa-tivives/1149-lámina-pr-playa-tivives-gaceta.html" }
-          ],
-          "nota": null
-        }
-      ]
-    },
-    "GARABITO": {
-      "cantonCod": "611",
-      "sectores": [
-        {
-          "sector": "Playa Hermosa",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Playa Hermosa — modificación 1993", "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/garabito/playa-hermosa-modificacion-1993/296-playa-hermosa.html" }
-          ],
-          "nota": "Lo que publica el ICT es una modificación de 1993: el plan de base es anterior. No confundir con Playa Hermosa de Guanacaste (Carrillo), que es otra playa del mismo nombre."
-        }
-      ]
-    },
-    "PARRITA": {
-      "cantonCod": "609",
-      "sectores": [
-        {
-          "sector": "Isla Damas",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Isla Damas — ampliación (tres láminas)", "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/parrita/isla-damas/335-isla-damas-ampliación.html" }
-          ],
-          "nota": null
-        },
-        {
-          "sector": "Esterillos – Palo Seco",
-          "integral": true,
-          "estado": "propuesta",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Plan Regulador Integral Esterillos – Palo Seco (propuesta, feb. 2011 / ago. 2012)", "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/esterillos-palo-seco/378-plan-regulador-integral-esterillos-palo-seco-ago-2012/file.html" }
-          ],
-          "nota": "Está en la carpeta de PROPUESTAS del ICT: no es un plan aprobado. Falta averiguar si avanzó desde 2012."
-        }
-      ]
-    },
-    "PUNTARENAS": {
-      "cantonCod": "601",
-      "sectores": [
-        {
-          "sector": "Punta Barrigona (anexo)",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Anexo Punta Barrigona", "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/puntarenas/anexo-punta-barrigona/349-anexo-punta-barrigona.html" }
-          ],
-          "nota": "El ICT también lista Hermosa de Ario en este cantón. Puntarenas aparte tiene un PRT cantonal vigente desde 2006 y un Plan Proyecto de Renovación Urbana de la Zona La Punta (ver enlaces.json): son tres instrumentos distintos sobre el mismo cantón."
-        },
-        {
-          "sector": "Cabuya – Montezuma (distrito de Cóbano)",
-          "integral": true,
-          "estado": "propuesta",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Propuesta Plan Regulador Integral Cabuya – Montezuma (jun. 2012, incluye lámina de vialidad)", "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/cabuya-montezuma/375-cabuya-montezuma-parte-4-junio-2012/file.html" }
-          ],
-          "nota": "Propuesta, no plan aprobado. Cóbano es Concejo Municipal de Distrito, con competencias propias en ZMT. En esa misma costa (Santa Teresa, Mal País) hubo un litigio en la Sala IV sobre planes reguladores tramitados sin variable ambiental y sin audiencia a los vecinos."
-        }
-      ]
-    },
-    "QUEPOS": {
-      "cantonCod": "606",
-      "sectores": [
-        {
-          "sector": "Playa Espadilla",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": "Reglamento de zonificación publicado por la Municipalidad en La Gaceta del 29/08/2000 (dato de prensa, no del ICT)",
-          "documentos": [
-            { "titulo": "Playa Espadilla", "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/aguirre/playa-espadilla/413-playa-espadilla.html" }
-          ],
-          "nota": "El ICT todavía lo archiva bajo el nombre viejo del cantón (Aguirre), hoy Quepos."
-        },
-        {
-          "sector": "Matapalo – Barú",
-          "integral": true,
-          "estado": "propuesta",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Plan Regulador Integral Matapalo – Barú (propuesta con modificaciones del INVU, mayo/oct. 2013)", "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/matapalo-baru-para-audiencia-publica/395-plan-regulador-integral-octubre-2013/file.html" }
-          ],
-          "nota": "Propuesta para audiencia pública, con modificaciones del INVU: muestra el circuito ICT → INVU → audiencia. Distrito: Savegre."
-        }
-      ]
-    },
-    "GOLFITO": {
-      "cantonCod": "607",
-      "sectores": [
-        {
-          "sector": "Bahía Pavón, sector Río Claro",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Bahía Pavón — sector Río Claro", "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/golfito/bahia-pavon-sector-rio-claro/298-bahia-pavon-sector-rio-claro.html" }
-          ],
-          "nota": null
-        }
-      ]
-    },
-    "OSA": {
-      "cantonCod": "605",
-      "sectores": [
-        {
-          "sector": "Boca Coronado (sector no turístico)",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Boca Coronado — no turístico", "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/osa/boca-coronado-no-turístico/313-boca-coronado-no-turístico.html" }
-          ],
-          "nota": "Osa además tiene un borrador de PRT cantonal de PRODUS-UCR (ver enlaces.json), que es otro instrumento."
-        }
-      ]
-    },
-    "POCOCI": {
-      "cantonCod": "702",
-      "sectores": [
-        {
-          "sector": "Tortuguero",
-          "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
-          "documentos": [
-            { "titulo": "Tortuguero", "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-limon/pococi/tortuguero/411-tortuguero.html" }
-          ],
-          "nota": "Único sector del Caribe inventariado hasta ahora. El índice del ICT de julio 2019 lista también la provincia de Limón y el cantón de Talamanca: faltan por abrir."
-        }
-      ]
+    {
+     "sector": "Playa El Jobo y Acantilados Sector Norte Playa El Jobo (antecesores del PRI El Jobo–Manzanillo)",
+     "integral": false,
+     "estado": "revisar_si_fue_derogado",
+     "gaceta": "La Gaceta N°153 del 10 de agosto de 2005",
+     "documentos": [
+      {
+       "titulo": "Reglamento de Zonificación de la Municipalidad del Cantón de La Cruz (SINALEVI)",
+       "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?param1=NRTC&nValor1=1&nValor2=81454&nValor3=103892&strTipM=TC"
+      }
+     ],
+     "nota": "Una nota del propio Sinalevi advierte que La Cruz había emitido antes estos dos planes, publicados en La Gaceta N°153 del 10/08/2005, antes del PRI-JM (que cubre del acantilado norte de El Jobo a Punta Manzanillo). Hay que confirmar si el PRI los derogó. Es justo el tipo de encadenamiento que el historial de vigencias de ORDENA debe conservar."
     }
+   ]
+  },
+  "CARRILLO": {
+   "cantonCod": "505",
+   "sectores": [
+    {
+     "sector": "Cantón de Carrillo (lámina total)",
+     "integral": true,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Plan Regulador Carrillo — lámina total y gaceta",
+       "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/provincia-guanacaste/carrillo/961-plan-regulador-carrillo-total-gaceta.html"
+      }
+     ],
+     "nota": "El ICT publica una lámina 'total' del cantón, que es el caso más parecido a un PRC integral de toda la costa cantonal. Falta abrir la lámina y la gaceta para confirmar qué playas cubre realmente (El Coco, Hermosa, Panamá) y desde cuándo rige."
+    },
+    {
+     "sector": "El Coco — OJO: lo que el ICT publica es un Plan de Gestión Integral de Destino, no un PRC",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Plan de Gestión Integral de Destino Turístico El Coco (ICT, programa GIDT)",
+       "url": "https://www.ict.go.cr/es/documentos-institucionales/gidt/3009-programa-gestion-integral-de-el-coco/file.html"
+      }
+     ],
+     "nota": "No confundir: el Plan de Gestión Integral de Destino es un instrumento del programa GIDT del ICT, de gestión turística, NO un plan regulador costero bajo la Ley 6043 —el mismo caso que Sámara (ver enlaces.json). Dicho eso, en El Coco sí rige un plan regulador: actas de la Junta Directiva del ICT de 2026 deniegan concesiones por no ajustarse a los retiros, densidad y cobertura del 'Plan Regulador vigente' en Playa El Coco. Queda por determinar si ese plan vigente es la lámina total de Carrillo o uno propio de la playa."
+    }
+   ]
+  },
+  "SANTA CRUZ": {
+   "cantonCod": "503",
+   "sectores": [
+    {
+     "sector": "Avellanas – Junquillal",
+     "integral": true,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Plan Regulador Integral Avellanas – Junquillal 2017",
+       "url": "https://ict.go.cr/en/root-documentos-no-apagar/zona-marítimo-terrestre/provincia-guanacaste/santa-cruz/plan-regulador-integral-avellanas-junquillal/1083-plan-regulador-integral-avellanas-junquillal-2017.html"
+      },
+      {
+       "titulo": "Atlas del PRI Avellanas – Junquillal 2017",
+       "url": "https://ict.go.cr/en/root-documentos-no-apagar/zona-marítimo-terrestre/provincia-guanacaste/santa-cruz/plan-regulador-integral-avellanas-junquillal/1080-atlas-pri-avellanas-junquillal-2017.html"
+      },
+      {
+       "titulo": "Propuesta PRI Avellanas – Junquillal (versión 2011-2012, elaborada por el Macroproceso de Planeamiento y Desarrollo del ICT)",
+       "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/cabuya-montezuma/373-plan-regulador-integral-jun-2012/file.html"
+      }
+     ],
+     "nota": "Es el caso mejor documentado de PRI: hay una propuesta de 2011-2012 y una versión 2017 con atlas y lámina, publicada fuera de la carpeta de propuestas (lo que sugiere que sí se aprobó, pero la página del ICT no lo dice). Distrito: Veintisiete de Abril. Tamarindo, Conchal y Brasilito aparecen en el índice del ICT solo como títulos, sin enlace: faltan por inventariar."
+    },
+    {
+     "sector": "Playa Cementerio y extremo sur de Playa Frijolar (distrito Cuajiniquil)",
+     "integral": false,
+     "estado": "vigente",
+     "gaceta": "Adoptado por el Concejo en sesión ordinaria N°40-2005, art. 5 inc. 01, del 04/10/2005, tras aprobación del ICT; publicado como reglamento municipal.",
+     "documentos": [
+      {
+       "titulo": "Reglamento de Uso y Zonificación (texto completo en SINALEVI)",
+       "url": "http://www.pgrweb.go.cr/DOCS/NORMAS/1/VIGENTE/RM/2000-2009/2005-2009/2005/DB65/96D94.HTML"
+      }
+     ],
+     "nota": "NO aparece en el listado del ICT. Encontrado en SINALEVI el 2026-12-28, en la rama /VIGENTE/. Trae el Reglamento de Uso y Zonificación completo en texto."
+    },
+    {
+     "sector": "Playas Honda y Roble",
+     "integral": false,
+     "estado": "vigente",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Reglamento de Zonificación de las playas Honda y Roble (SINALEVI)",
+       "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?nValor1=1&nValor2=48020&nValor3=51055&param1=NRTC&strTipM=TC"
+      }
+     ],
+     "nota": "NO aparece en el listado del ICT. El reglamento divide la ZMT de ambas playas en zonas y remite a las láminas N°19 y N°20. Encontrado en SINALEVI el 2026-12-28."
+    }
+   ]
+  },
+  "NICOYA": {
+   "cantonCod": "502",
+   "sectores": [
+    {
+     "sector": "Playa Sámara",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Playa Sámara — láminas 1-8 (hay además 9-13, 14-19 y 19-24)",
+       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/nicoya/playa-samara/270-playa-sámara-lámina-1-8.html"
+      }
+     ],
+     "nota": "El plan se publica en 24 láminas, no en un documento único. En febrero de 2026 la Junta Directiva del ICT discutía la red vial del sector afectado por el Plan Regulador de Playa Sámara, así que está activo. Nicoya aparte tiene un reglamento municipal de permisos de uso en ZMT, pensado justamente para operar MIENTRAS no haya PRC en el resto del cantón."
+    }
+   ]
+  },
+  "HOJANCHA": {
+   "cantonCod": "511",
+   "sectores": [
+    {
+     "sector": "Puerto Carrillo",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Actualización Puerto Carrillo",
+       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/hojancha/puerto-carrillo/253-actualizacion-puerto-carrillo.html"
+      }
+     ],
+     "nota": "El ICT lo publica como 'actualización', lo que implica que hubo una versión anterior: hay historial que reconstruir. No confundir Puerto Carrillo (playa en Hojancha) con el cantón de Carrillo, que es otro y está en esta misma lista."
+    }
+   ]
+  },
+  "NANDAYURE": {
+   "cantonCod": "509",
+   "sectores": [
+    {
+     "sector": "Playa Corozalito (sector no turístico)",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Playa Corozalito — no turístico",
+       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/nandayure/playa-corozalito-no-turístico/266-playa-corozalito-no-turístico.html"
+      }
+     ],
+     "nota": "'No turístico' es una categoría de la Ley 6043: el ICT declara el sector como no apto para desarrollo turístico, lo que cambia el régimen de concesiones. Nandayure además tiene una licitación en SICOP para un Plan Regulador Integral Costero de Puerto Coyote, Playa Coyote y Playa San Miguel (ver licitaciones.json): ese sería otro PRC, todavía en proceso."
+    }
+   ]
+  },
+  "ESPARZA": {
+   "cantonCod": "602",
+   "sectores": [
+    {
+     "sector": "Playa Tivives",
+     "integral": false,
+     "estado": "vigente",
+     "gaceta": "La Gaceta N°114 (número tomado del título del documento del ICT; falta la fecha)",
+     "documentos": [
+      {
+       "titulo": "Lámina PR Playa Tivives (gaceta)",
+       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-de-puntarenas/esparza/playa-tivives/1149-lámina-pr-playa-tivives-gaceta.html"
+      },
+      {
+       "titulo": "Reforma al Reglamento de zonificación de playa Tivives (SINALEVI)",
+       "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?param1=NRTC&param2=1&nValor1=1&nValor2=89870&nValor3=118086&strTipM=TC&lResultado=3&nValor4=1&strSelect=sel"
+      }
+     ],
+     "nota": "|| ACTUALIZADO el 2026-12-28: hay una reforma posterior. El Concejo de Esparza, en el Acta N°179-2019, art. VII inc. 2, del 30/09/2019, adoptó el Plan Regulador Costero de Playa Tivives con una nueva lámina de zonificación; vigente desde el 17/10/2019 (distrito Caldera)."
+    }
+   ]
+  },
+  "GARABITO": {
+   "cantonCod": "611",
+   "sectores": [
+    {
+     "sector": "Playa Hermosa",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Playa Hermosa — modificación 1993",
+       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/garabito/playa-hermosa-modificacion-1993/296-playa-hermosa.html"
+      }
+     ],
+     "nota": "Lo que publica el ICT es una modificación de 1993: el plan de base es anterior. No confundir con Playa Hermosa de Guanacaste (Carrillo), que es otra playa del mismo nombre."
+    }
+   ]
+  },
+  "PARRITA": {
+   "cantonCod": "609",
+   "sectores": [
+    {
+     "sector": "Isla Damas",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Isla Damas — ampliación (tres láminas)",
+       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/parrita/isla-damas/335-isla-damas-ampliación.html"
+      }
+     ],
+     "nota": null
+    },
+    {
+     "sector": "Esterillos – Palo Seco",
+     "integral": true,
+     "estado": "propuesta",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Plan Regulador Integral Esterillos – Palo Seco (propuesta, feb. 2011 / ago. 2012)",
+       "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/esterillos-palo-seco/378-plan-regulador-integral-esterillos-palo-seco-ago-2012/file.html"
+      }
+     ],
+     "nota": "Está en la carpeta de PROPUESTAS del ICT: no es un plan aprobado. Falta averiguar si avanzó desde 2012."
+    }
+   ]
+  },
+  "PUNTARENAS": {
+   "cantonCod": "601",
+   "sectores": [
+    {
+     "sector": "Punta Barrigona (anexo)",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Anexo Punta Barrigona",
+       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/puntarenas/anexo-punta-barrigona/349-anexo-punta-barrigona.html"
+      }
+     ],
+     "nota": "El ICT también lista Hermosa de Ario en este cantón. Puntarenas aparte tiene un PRT cantonal vigente desde 2006 y un Plan Proyecto de Renovación Urbana de la Zona La Punta (ver enlaces.json): son tres instrumentos distintos sobre el mismo cantón."
+    },
+    {
+     "sector": "Cabuya – Montezuma (distrito de Cóbano)",
+     "integral": true,
+     "estado": "propuesta",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Propuesta Plan Regulador Integral Cabuya – Montezuma (jun. 2012, incluye lámina de vialidad)",
+       "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/cabuya-montezuma/375-cabuya-montezuma-parte-4-junio-2012/file.html"
+      }
+     ],
+     "nota": "Propuesta, no plan aprobado. Cóbano es Concejo Municipal de Distrito, con competencias propias en ZMT. En esa misma costa (Santa Teresa, Mal País) hubo un litigio en la Sala IV sobre planes reguladores tramitados sin variable ambiental y sin audiencia a los vecinos."
+    }
+   ]
+  },
+  "QUEPOS": {
+   "cantonCod": "606",
+   "sectores": [
+    {
+     "sector": "Playa Espadilla",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": "Reglamento de zonificación publicado por la Municipalidad en La Gaceta del 29/08/2000 (dato de prensa, no del ICT)",
+     "documentos": [
+      {
+       "titulo": "Playa Espadilla",
+       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/aguirre/playa-espadilla/413-playa-espadilla.html"
+      }
+     ],
+     "nota": "El ICT todavía lo archiva bajo el nombre viejo del cantón (Aguirre), hoy Quepos."
+    },
+    {
+     "sector": "Matapalo – Barú",
+     "integral": true,
+     "estado": "vigente",
+     "gaceta": "Aprobado en definitiva por ICT e INVU (oficio C-DUV-097-2014 del INVU, 20/10/2014); publicado como reglamento en SINALEVI.",
+     "documentos": [
+      {
+       "titulo": "Plan Regulador Integral Matapalo – Barú (propuesta con modificaciones del INVU, mayo/oct. 2013)",
+       "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/matapalo-baru-para-audiencia-publica/395-plan-regulador-integral-octubre-2013/file.html"
+      },
+      {
+       "titulo": "PRI Playa Matapalo–Barú, reglamento de zonificación (SINALEVI)",
+       "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?param1=NRTC&nValor1=1&nValor2=78483&nValor3=98890&strTipM=TC"
+      }
+     ],
+     "nota": "Propuesta para audiencia pública, con modificaciones del INVU: muestra el circuito ICT → INVU → audiencia. Distrito: Savegre. || CORREGIDO el 2026-12-28: estaba como 'propuesta' y en realidad está VIGENTE. El texto en SINALEVI dice que ICT e INVU lo aprobaron en definitiva (oficio C-DUV-097-2014), que con su entrada en vigencia queda derogado cualquier plan regulador dentro de sus límites, y que la fuente cartográfica es la 'Base Sistema de Información Geográfico, ICT'. Provincia 6 Puntarenas, cantón 6 Aguirre (hoy Quepos), distrito 2 Savegre."
+    }
+   ]
+  },
+  "GOLFITO": {
+   "cantonCod": "607",
+   "sectores": [
+    {
+     "sector": "Bahía Pavón, sector Río Claro",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Bahía Pavón — sector Río Claro",
+       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/golfito/bahia-pavon-sector-rio-claro/298-bahia-pavon-sector-rio-claro.html"
+      }
+     ],
+     "nota": null
+    },
+    {
+     "sector": "Playa Zancudo",
+     "integral": false,
+     "estado": "vigente",
+     "gaceta": "Lámina y reglamento publicados en La Gaceta por acuerdo del Concejo; adoptado definitivamente según oficio DPD-SMT-144/2006 del ICT, del 05/04/2006.",
+     "documentos": [
+      {
+       "titulo": "Reglamento de Zonificación, Municipalidad de Golfito (SINALEVI)",
+       "url": "http://www.pgrweb.go.cr/DOCS/NORMAS/1/VIGENTE/RM/2000-2009/2005-2009/2006/DECD/9A6F2.HTML"
+      }
+     ],
+     "nota": "NO aparece en el listado del ICT, que para Golfito solo publica Bahía Pavón sector Río Claro. Encontrado en SINALEVI el 2026-12-28."
+    }
+   ]
+  },
+  "OSA": {
+   "cantonCod": "605",
+   "sectores": [
+    {
+     "sector": "Boca Coronado (sector no turístico)",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Boca Coronado — no turístico",
+       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/osa/boca-coronado-no-turístico/313-boca-coronado-no-turístico.html"
+      }
+     ],
+     "nota": "Osa además tiene un borrador de PRT cantonal de PRODUS-UCR (ver enlaces.json), que es otro instrumento."
+    }
+   ]
+  },
+  "POCOCI": {
+   "cantonCod": "702",
+   "sectores": [
+    {
+     "sector": "Tortuguero",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Tortuguero",
+       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-limon/pococi/tortuguero/411-tortuguero.html"
+      }
+     ],
+     "nota": "Único sector del Caribe inventariado hasta ahora. El índice del ICT de julio 2019 lista también la provincia de Limón y el cantón de Talamanca: faltan por abrir."
+    }
+   ]
+  },
+  "TALAMANCA": {
+   "cantonCod": "704",
+   "sectores": [
+    {
+     "sector": "Sin detalle de sector todavía",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Índice de PRC del cantón (PDF del ICT)",
+       "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
+      }
+     ],
+     "nota": "El ICT incluye a Talamanca en su 'Listado de Planes Reguladores costeros vigentes por cantón' (16 cantones), pero NO publica documentos de sector: solo el PDF índice del cantón. Falta abrir ese índice y buscar en SINALEVI qué sectores tiene realmente. Detectado el 2026-12-28 al comparar nuestro inventario (14 cantones) contra el listado del ICT (16)."
+    }
+   ]
+  },
+  "LIMON": {
+   "cantonCod": "701",
+   "sectores": [
+    {
+     "sector": "Sin detalle de sector todavía",
+     "integral": false,
+     "estado": "sin_confirmar",
+     "gaceta": null,
+     "documentos": [
+      {
+       "titulo": "Índice de PRC del cantón (PDF del ICT)",
+       "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
+      }
+     ],
+     "nota": "Mismo caso que Talamanca: el ICT lo lista entre los 16 cantones con PRC pero no publica documentos de sector. Detectado el 2026-12-28."
+    }
+   ]
   }
+ },
+ "viasDeDatos": {
+  "_nota": "Rutas verificadas el 2026-12-28 para conseguir planes reguladores costeros. Ordenadas por lo que realmente entregan.",
+  "ict": {
+   "que": "16 cantones con PRC listados en ict.go.cr. Entrega PDF y láminas en imagen escaneada.",
+   "geometria": "NO. La página no ofrece SHP ni servicios OGC.",
+   "peroOjo": "El Manual de Elaboración de Planes Reguladores Costeros (ICT+INVU, versión 2023, Alcance N°139 a la Gaceta N°135; versión 2017 en Alcance del 8/11/2017) EXIGE que la información se procese 'en formato shp o similar' mediante SIG y georreferenciada en CRTM05. O sea: los shapefiles existen por normativa, el ICT los tiene, simplemente no los publica. Además, el reglamento del PRI Matapalo-Barú publicado en el SINALEVI dice textualmente 'Fuente: Base Sistema de Información Geográfico, ICT' — confirma que esa base SIG existe y tiene nombre.",
+   "accion": "Solicitud de información pública al ICT pidiendo los SHP en CRTM05, citando el propio Manual que los exige. Mismo patrón que la solicitud al INVU (docs/solicitud-invu.md)."
+  },
+  "sinalevi": {
+   "que": "El Sistema Costarricense de Información Jurídica de la PGR (pgrweb.go.cr) tiene cada PRC como reglamento municipal, con TEXTO COMPLETO, versionado ('última versión de la norma'), separando VIGENTE de NO VIGENTE en la propia ruta de la URL, y con notas de Sinalevi que trazan qué plan derogó a cuál.",
+   "geometria": "NO, pero sí trae los CÓDIGOS Y NOMBRES DE ZONA en texto (ej. Playa Cocal del Peñón: ZPU, ZPQ, ZP, ZRR), que es justo la columna que ORDENA necesita en zonas.json.",
+   "porQueImporta": "Es MÁS COMPLETO que el listado del ICT: en una sola búsqueda aparecieron PRC que el ICT no lista (Playa Cementerio-Frijolar, Playas Honda y Roble, Playa Zancudo, Playa El Jobo y Acantilados). Es la fuente para cerrar el inventario y confirmar vigencias.",
+   "accion": "Recorrer SINALEVI por cantón costero y extraer cada reglamento de zonificación costero con su Gaceta y su estado."
+  },
+  "snit": {
+   "que": "El SNIT (IGN/Registro Nacional) publica WMS/WFS/WMTS en CRTM05 (EPSG:5367) y WGS84, y tiene documentado un 'Geoservicio Zona Marítimo Terrestre (Costa del Pacífico)', además del nodo IGN Base con la Línea digital de la Costa del Pacífico, los Mojones georreferenciados de Pacífico y Caribe, y 'Zona Pública Líneas Digitales'.",
+   "geometria": "SÍ — pero de la ZMT (los 50 m de zona pública y los 150 m de zona restringida, mojones, línea de costa), NO de la zonificación del plan regulador.",
+   "ventajaTecnica": "Las capas del SNIT permiten CORS, así que el navegador las puede pedir en vivo — el mismo patrón que ORDENA ya usa con Escazú, sin guardar copia.",
+   "estado": "El 2026-12-28 tanto www.snitcr.go.cr como geos.snitcr.go.cr estaban caídos (sin respuesta desde la nube y desde una red en Costa Rica, o sea es el servidor). Reintentar.",
+   "accion": "Cuando vuelva, sacar el GetCapabilities y registrar las capas de ZMT. Sirven de MARCO: dibujan dónde aplica el régimen de la Ley 6043 aunque no haya plan."
+  },
+  "arcgisOnline": {
+   "que": "Búsqueda agotada el 2026-12-28: 'plan regulador costero' da exactamente 4 resultados, todos de la misma cuenta académica de la UCR (GLORIANA.LOPEZROLDAN), y son capas de PUNTOS.",
+   "geometria": "NO sirve: puntos, no polígonos de zonificación. Y Puntos_costeros_Guana está bloqueada por CC-BY-NC.",
+   "conclusion": "Ninguna municipalidad costera ni el ICT publican PRC en ArcGIS Online. Esta vía está cerrada."
+  },
+  "digitalizarLaminas": {
+   "que": "Georreferenciar y digitalizar las láminas del ICT y de las municipalidades.",
+   "geometria": "SÍ, y es la única vía que depende solo de nosotros.",
+   "dificultad": "La mayoría de las láminas del ICT son IMÁGENES escaneadas, no PDF vectorial. Hay que georreferenciar contra la línea de costa y los mojones del SNIT (que sí son dato duro) y digitalizar los polígonos a mano. Las láminas declaran proyección CRTM05, lo que ayuda.",
+   "mejorCandidato": "PRI Avellanas-Junquillal (Santa Cruz, 2017): es el más grande y moderno, y el ICT publica un ATLAS además de la lámina — un atlas suele venir en mejor calidad y con grilla de coordenadas."
+  }
+ }
 }
