@@ -316,7 +316,7 @@ def _wfs_get_feature(capa, start_index, count):
     except json.JSONDecodeError:
         # Diagnóstico: el error típico de JSON vacío no dice si el servidor
         # respondió con HTML (WAF, error 500 del geoservicio) o con otra cosa.
-        adelanto = crudo[:300].decode("utf-8", errors="replace")
+        adelanto = crudo[:1200].decode("utf-8", errors="replace")
         raise RuntimeError(f"respuesta no-JSON del WFS ({len(crudo)} bytes): {adelanto!r}")
     if "features" not in datos:
         raise RuntimeError(f"WFS sin 'features' (posible error del servidor): {str(datos)[:300]}")
@@ -331,7 +331,7 @@ def bajar_wfs_accidentes(nombres_validos):
     out = []
     for anio in WFS_ANIOS:
         capa = f"COSEVI_OBSERVATORIO:cosevi_historico_{anio}"
-        count = 500
+        count = 100
         start = 0
         total_anio = 0
         while True:
