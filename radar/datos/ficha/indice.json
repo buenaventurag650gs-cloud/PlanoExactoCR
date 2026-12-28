@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27T19:45:56-06:00",
+ "generado": "2026-12-28T23:01:00+00:00",
  "anio_en_curso": "2026",
  "aviso": "El cruce entre fuentes es por nombre de programa presupuestario y por palabra clave: no hay un identificador común entre el SIPP, SICOP y La Gaceta. Lo que se marca como relacionado es una posible correspondencia, nunca un hecho probado.",
  "aviso_cobertura": "Un año sin cifras no quiere decir que la municipalidad no haya presupuestado: quiere decir que el SIPP no devolvió datos suyos ese año. En los años viejos faltan municipalidades, y en los recientes están las 84.",
@@ -136,7 +136,7 @@
    "prov": "Guanacaste",
    "n0": 568,
    "n1": 6085,
-   "n2": 0,
+   "n2": 1,
    "n3": 287,
    "n4": 4,
    "anio_ref": "2025",
@@ -166,7 +166,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 4,
-   "sicop": 0
+   "sicop": 1
   },
   {
    "cod": "112",
@@ -174,7 +174,7 @@
    "prov": "San José",
    "n0": 462,
    "n1": 1720,
-   "n2": 0,
+   "n2": 153,
    "n3": 371,
    "n4": 13,
    "anio_ref": "2025",
@@ -204,7 +204,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 13,
-   "sicop": 0
+   "sicop": 153
   },
   {
    "cod": "201",
@@ -212,7 +212,7 @@
    "prov": "Alajuela",
    "n0": 414,
    "n1": 3801,
-   "n2": 0,
+   "n2": 303,
    "n3": 378,
    "n4": 22,
    "anio_ref": "2025",
@@ -242,7 +242,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 22,
-   "sicop": 0
+   "sicop": 303
   },
   {
    "cod": "110",
@@ -284,7 +284,7 @@
    "prov": "Cartago",
    "n0": 392,
    "n1": 1884,
-   "n2": 0,
+   "n2": 83,
    "n3": 392,
    "n4": 11,
    "anio_ref": "2025",
@@ -310,7 +310,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 11,
-   "sicop": 0
+   "sicop": 83
   },
   {
    "cod": "106",
@@ -318,7 +318,7 @@
    "prov": "San José",
    "n0": 374,
    "n1": 1688,
-   "n2": 0,
+   "n2": 246,
    "n3": 196,
    "n4": 18,
    "anio_ref": "2022",
@@ -345,7 +345,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 18,
-   "sicop": 0
+   "sicop": 246
   },
   {
    "cod": "205",
@@ -353,7 +353,7 @@
    "prov": "Alajuela",
    "n0": 327,
    "n1": 2398,
-   "n2": 0,
+   "n2": 98,
    "n3": 364,
    "n4": 9,
    "anio_ref": "2025",
@@ -381,7 +381,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 9,
-   "sicop": 0
+   "sicop": 98
   },
   {
    "cod": "504",
@@ -389,7 +389,7 @@
    "prov": "Guanacaste",
    "n0": 498,
    "n1": 1588,
-   "n2": 0,
+   "n2": 190,
    "n3": 364,
    "n4": 15,
    "anio_ref": null,
@@ -416,7 +416,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 15,
-   "sicop": 0
+   "sicop": 190
   },
   {
    "cod": "402",
@@ -424,7 +424,7 @@
    "prov": "Heredia",
    "n0": 453,
    "n1": 4485,
-   "n2": 0,
+   "n2": 2313,
    "n3": 602,
    "n4": 22,
    "anio_ref": "2024",
@@ -453,7 +453,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 22,
-   "sicop": 0
+   "sicop": 2313
   },
   {
    "cod": "407",
@@ -461,7 +461,7 @@
    "prov": "Heredia",
    "n0": 432,
    "n1": 3385,
-   "n2": 0,
+   "n2": 81,
    "n3": 357,
    "n4": 53,
    "anio_ref": "2025",
@@ -490,7 +490,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 53,
-   "sicop": 0
+   "sicop": 81
   },
   {
    "cod": "603",
@@ -498,7 +498,7 @@
    "prov": "Puntarenas",
    "n0": 609,
    "n1": 2658,
-   "n2": 0,
+   "n2": 947,
    "n3": 511,
    "n4": 25,
    "anio_ref": "2025",
@@ -526,7 +526,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 25,
-   "sicop": 0
+   "sicop": 947
   },
   {
    "cod": "505",
@@ -534,7 +534,7 @@
    "prov": "Guanacaste",
    "n0": 412,
    "n1": 2583,
-   "n2": 0,
+   "n2": 4,
    "n3": 420,
    "n4": 36,
    "anio_ref": "2025",
@@ -564,7 +564,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 36,
-   "sicop": 0
+   "sicop": 4
   },
   {
    "cod": "301",
@@ -572,7 +572,7 @@
    "prov": "Cartago",
    "n0": 406,
    "n1": 8205,
-   "n2": 0,
+   "n2": 279,
    "n3": 259,
    "n4": 49,
    "anio_ref": "2025",
@@ -601,7 +601,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 49,
-   "sicop": 0
+   "sicop": 279
   },
   {
    "cod": "506",
@@ -609,7 +609,7 @@
    "prov": "Guanacaste",
    "n0": 436,
    "n1": 3168,
-   "n2": 0,
+   "n2": 98,
    "n3": 350,
    "n4": 10,
    "anio_ref": "2025",
@@ -639,7 +639,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 10,
-   "sicop": 0
+   "sicop": 98
   },
   {
    "cod": "610",
@@ -647,7 +647,7 @@
    "prov": "Puntarenas",
    "n0": 547,
    "n1": 1778,
-   "n2": 0,
+   "n2": 314,
    "n3": 322,
    "n4": 19,
    "anio_ref": "2025",
@@ -674,7 +674,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 19,
-   "sicop": 0
+   "sicop": 314
   },
   {
    "cod": "608",
@@ -682,7 +682,7 @@
    "prov": "Puntarenas",
    "n0": 532,
    "n1": 1177,
-   "n2": 0,
+   "n2": 692,
    "n3": 336,
    "n4": 18,
    "anio_ref": "2023",
@@ -706,7 +706,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 18,
-   "sicop": 0
+   "sicop": 692
   },
   {
    "cod": "118",
@@ -714,7 +714,7 @@
    "prov": "San José",
    "n0": 415,
    "n1": 1715,
-   "n2": 0,
+   "n2": 1521,
    "n3": 420,
    "n4": 104,
    "anio_ref": "2025",
@@ -739,7 +739,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 104,
-   "sicop": 0
+   "sicop": 1521
   },
   {
    "cod": "103",
@@ -747,7 +747,7 @@
    "prov": "San José",
    "n0": 374,
    "n1": 1509,
-   "n2": 0,
+   "n2": 326,
    "n3": 343,
    "n4": 27,
    "anio_ref": "2025",
@@ -773,7 +773,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 27,
-   "sicop": 0
+   "sicop": 326
   },
   {
    "cod": "117",
@@ -781,7 +781,7 @@
    "prov": "San José",
    "n0": 312,
    "n1": 1566,
-   "n2": 0,
+   "n2": 60,
    "n3": 364,
    "n4": 8,
    "anio_ref": "2025",
@@ -806,7 +806,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 8,
-   "sicop": 0
+   "sicop": 60
   },
   {
    "cod": "308",
@@ -814,7 +814,7 @@
    "prov": "Cartago",
    "n0": 367,
    "n1": 2172,
-   "n2": 0,
+   "n2": 322,
    "n3": 434,
    "n4": 12,
    "anio_ref": "2025",
@@ -841,7 +841,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 12,
-   "sicop": 0
+   "sicop": 322
   },
   {
    "cod": "102",
@@ -957,7 +957,7 @@
    "prov": "Puntarenas",
    "n0": 498,
    "n1": 1648,
-   "n2": 0,
+   "n2": 67,
    "n3": 364,
    "n4": 26,
    "anio_ref": "2024",
@@ -988,7 +988,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 26,
-   "sicop": 0
+   "sicop": 67
   },
   {
    "cod": "108",
@@ -996,7 +996,7 @@
    "prov": "San José",
    "n0": 330,
    "n1": 8072,
-   "n2": 0,
+   "n2": 50,
    "n3": 357,
    "n4": 39,
    "anio_ref": "2025",
@@ -1023,7 +1023,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 39,
-   "sicop": 0
+   "sicop": 50
   },
   {
    "cod": "607",
@@ -1031,7 +1031,7 @@
    "prov": "Puntarenas",
    "n0": 348,
    "n1": 1428,
-   "n2": 0,
+   "n2": 85,
    "n3": 350,
    "n4": 10,
    "anio_ref": "2024",
@@ -1058,7 +1058,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 10,
-   "sicop": 0
+   "sicop": 85
   },
   {
    "cod": "203",
@@ -1131,7 +1131,7 @@
    "prov": "Limón",
    "n0": 482,
    "n1": 2967,
-   "n2": 0,
+   "n2": 236,
    "n3": 546,
    "n4": 16,
    "anio_ref": "2025",
@@ -1160,7 +1160,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 16,
-   "sicop": 0
+   "sicop": 236
   },
   {
    "cod": "401",
@@ -1168,7 +1168,7 @@
    "prov": "Heredia",
    "n0": 335,
    "n1": 2474,
-   "n2": 0,
+   "n2": 1,
    "n3": 350,
    "n4": 82,
    "anio_ref": "2025",
@@ -1197,7 +1197,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 82,
-   "sicop": 0
+   "sicop": 1
   },
   {
    "cod": "511",
@@ -1243,7 +1243,7 @@
    "prov": "Cartago",
    "n0": 401,
    "n1": 2036,
-   "n2": 0,
+   "n2": 62,
    "n3": 371,
    "n4": 5,
    "anio_ref": "2025",
@@ -1272,7 +1272,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 5,
-   "sicop": 0
+   "sicop": 62
   },
   {
    "cod": "510",
@@ -1317,7 +1317,7 @@
    "prov": "Cartago",
    "n0": 454,
    "n1": 2680,
-   "n2": 0,
+   "n2": 249,
    "n3": 378,
    "n4": 32,
    "anio_ref": "2025",
@@ -1346,7 +1346,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 32,
-   "sicop": 0
+   "sicop": 249
   },
   {
    "cod": "120",
@@ -1388,7 +1388,7 @@
    "prov": "Guanacaste",
    "n0": 507,
    "n1": 2887,
-   "n2": 0,
+   "n2": 56,
    "n3": 315,
    "n4": 11,
    "anio_ref": "2025",
@@ -1418,7 +1418,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 11,
-   "sicop": 0
+   "sicop": 56
   },
   {
    "cod": "701",
@@ -1499,7 +1499,7 @@
    "prov": "Limón",
    "n0": 428,
    "n1": 1416,
-   "n2": 0,
+   "n2": 26,
    "n3": 308,
    "n4": 18,
    "anio_ref": "2025",
@@ -1525,7 +1525,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 18,
-   "sicop": 0
+   "sicop": 26
   },
   {
    "cod": "115",
@@ -1533,7 +1533,7 @@
    "prov": "San José",
    "n0": 453,
    "n1": 2705,
-   "n2": 0,
+   "n2": 147,
    "n3": 441,
    "n4": 40,
    "anio_ref": "2025",
@@ -1561,7 +1561,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 40,
-   "sicop": 0
+   "sicop": 147
   },
   {
    "cod": "604",
@@ -1569,7 +1569,7 @@
    "prov": "Puntarenas",
    "n0": 373,
    "n1": 1817,
-   "n2": 0,
+   "n2": 162,
    "n3": 287,
    "n4": 12,
    "anio_ref": "2021",
@@ -1597,7 +1597,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 12,
-   "sicop": 0
+   "sicop": 162
   },
   {
    "cod": "612",
@@ -1605,7 +1605,7 @@
    "prov": "Puntarenas",
    "n0": 141,
    "n1": 304,
-   "n2": 0,
+   "n2": 33,
    "n3": 112,
    "n4": 16,
    "anio_ref": "2025",
@@ -1629,7 +1629,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 16,
-   "sicop": 0
+   "sicop": 33
   },
   {
    "cod": "107",
@@ -1637,7 +1637,7 @@
    "prov": "San José",
    "n0": 403,
    "n1": 3671,
-   "n2": 0,
+   "n2": 273,
    "n3": 420,
    "n4": 17,
    "anio_ref": "2025",
@@ -1663,7 +1663,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 17,
-   "sicop": 0
+   "sicop": 273
   },
   {
    "cod": "114",
@@ -1671,7 +1671,7 @@
    "prov": "San José",
    "n0": 439,
    "n1": 5736,
-   "n2": 0,
+   "n2": 55,
    "n3": 364,
    "n4": 47,
    "anio_ref": "2025",
@@ -1697,7 +1697,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 47,
-   "sicop": 0
+   "sicop": 55
   },
   {
    "cod": "509",
@@ -1705,7 +1705,7 @@
    "prov": "Guanacaste",
    "n0": 520,
    "n1": 1638,
-   "n2": 0,
+   "n2": 64,
    "n3": 357,
    "n4": 51,
    "anio_ref": "2013",
@@ -1734,7 +1734,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 51,
-   "sicop": 0
+   "sicop": 64
   },
   {
    "cod": "206",
@@ -1742,7 +1742,7 @@
    "prov": "Alajuela",
    "n0": 436,
    "n1": 1436,
-   "n2": 11,
+   "n2": 313,
    "n3": 350,
    "n4": 15,
    "anio_ref": "2020",
@@ -1770,7 +1770,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 15,
-   "sicop": 11
+   "sicop": 313
   },
   {
    "cod": "502",
@@ -1778,7 +1778,7 @@
    "prov": "Guanacaste",
    "n0": 405,
    "n1": 3483,
-   "n2": 0,
+   "n2": 27,
    "n3": 392,
    "n4": 39,
    "anio_ref": "2023",
@@ -1805,7 +1805,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 39,
-   "sicop": 0
+   "sicop": 27
   },
   {
    "cod": "307",
@@ -1813,7 +1813,7 @@
    "prov": "Cartago",
    "n0": 415,
    "n1": 1385,
-   "n2": 0,
+   "n2": 249,
    "n3": 329,
    "n4": 15,
    "anio_ref": "2025",
@@ -1841,7 +1841,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 15,
-   "sicop": 0
+   "sicop": 249
   },
   {
    "cod": "209",
@@ -1849,7 +1849,7 @@
    "prov": "Alajuela",
    "n0": 510,
    "n1": 2529,
-   "n2": 0,
+   "n2": 27,
    "n3": 399,
    "n4": 43,
    "anio_ref": "2025",
@@ -1877,7 +1877,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 43,
-   "sicop": 0
+   "sicop": 27
   },
   {
    "cod": "605",
@@ -1885,7 +1885,7 @@
    "prov": "Puntarenas",
    "n0": 531,
    "n1": 1799,
-   "n2": 0,
+   "n2": 5,
    "n3": 308,
    "n4": 59,
    "anio_ref": "2025",
@@ -1911,7 +1911,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 59,
-   "sicop": 0
+   "sicop": 5
   },
   {
    "cod": "207",
@@ -1919,7 +1919,7 @@
    "prov": "Alajuela",
    "n0": 381,
    "n1": 2377,
-   "n2": 0,
+   "n2": 312,
    "n3": 406,
    "n4": 11,
    "anio_ref": "2025",
@@ -1945,7 +1945,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 11,
-   "sicop": 0
+   "sicop": 312
   },
   {
    "cod": "302",
@@ -1989,7 +1989,7 @@
    "prov": "Puntarenas",
    "n0": 635,
    "n1": 3075,
-   "n2": 0,
+   "n2": 284,
    "n3": 252,
    "n4": 123,
    "anio_ref": "2023",
@@ -2015,7 +2015,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 123,
-   "sicop": 0
+   "sicop": 284
   },
   {
    "cod": "702",
@@ -2094,7 +2094,7 @@
    "prov": "Puntarenas",
    "n0": 71,
    "n1": 97,
-   "n2": 0,
+   "n2": 48,
    "n3": 112,
    "n4": 20,
    "anio_ref": null,
@@ -2119,7 +2119,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 20,
-   "sicop": 0
+   "sicop": 48
   },
   {
    "cod": "601",
@@ -2164,7 +2164,7 @@
    "prov": "San José",
    "n0": 369,
    "n1": 2367,
-   "n2": 0,
+   "n2": 313,
    "n3": 350,
    "n4": 23,
    "anio_ref": "2025",
@@ -2192,7 +2192,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 23,
-   "sicop": 0
+   "sicop": 313
   },
   {
    "cod": "119",
@@ -2200,7 +2200,7 @@
    "prov": "San José",
    "n0": 559,
    "n1": 3013,
-   "n2": 0,
+   "n2": 422,
    "n3": 448,
    "n4": 17,
    "anio_ref": "2025",
@@ -2228,7 +2228,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 17,
-   "sicop": 0
+   "sicop": 422
   },
   {
    "cod": "606",
@@ -2236,7 +2236,7 @@
    "prov": "Puntarenas",
    "n0": 390,
    "n1": 1670,
-   "n2": 0,
+   "n2": 45,
    "n3": 336,
    "n4": 54,
    "anio_ref": "2024",
@@ -2264,7 +2264,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 54,
-   "sicop": 0
+   "sicop": 45
   },
   {
    "cod": "216",
@@ -2272,7 +2272,7 @@
    "prov": "Alajuela",
    "n0": 168,
    "n1": 406,
-   "n2": 0,
+   "n2": 94,
    "n3": 294,
    "n4": 19,
    "anio_ref": "2025",
@@ -2294,7 +2294,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 19,
-   "sicop": 0
+   "sicop": 94
   },
   {
    "cod": "210",
@@ -2302,7 +2302,7 @@
    "prov": "Alajuela",
    "n0": 348,
    "n1": 3782,
-   "n2": 0,
+   "n2": 64,
    "n3": 301,
    "n4": 21,
    "anio_ref": "2025",
@@ -2331,7 +2331,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 21,
-   "sicop": 0
+   "sicop": 64
   },
   {
    "cod": "406",
@@ -2339,7 +2339,7 @@
    "prov": "Heredia",
    "n0": 467,
    "n1": 1669,
-   "n2": 0,
+   "n2": 782,
    "n3": 476,
    "n4": 15,
    "anio_ref": "2025",
@@ -2366,7 +2366,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 15,
-   "sicop": 0
+   "sicop": 782
   },
   {
    "cod": "101",
@@ -2410,7 +2410,7 @@
    "prov": "Alajuela",
    "n0": 454,
    "n1": 525,
-   "n2": 0,
+   "n2": 31,
    "n3": 182,
    "n4": 10,
    "anio_ref": "2025",
@@ -2437,7 +2437,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 10,
-   "sicop": 0
+   "sicop": 31
   },
   {
    "cod": "409",
@@ -2445,7 +2445,7 @@
    "prov": "Heredia",
    "n0": 337,
    "n1": 1960,
-   "n2": 0,
+   "n2": 112,
    "n3": 406,
    "n4": 11,
    "anio_ref": "2025",
@@ -2472,7 +2472,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 11,
-   "sicop": 0
+   "sicop": 112
   },
   {
    "cod": "405",
@@ -2480,7 +2480,7 @@
    "prov": "Heredia",
    "n0": 333,
    "n1": 3050,
-   "n2": 0,
+   "n2": 456,
    "n3": 315,
    "n4": 29,
    "anio_ref": "2025",
@@ -2508,7 +2508,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 29,
-   "sicop": 0
+   "sicop": 456
   },
   {
    "cod": "202",
@@ -2516,7 +2516,7 @@
    "prov": "Alajuela",
    "n0": 355,
    "n1": 6350,
-   "n2": 0,
+   "n2": 27,
    "n3": 392,
    "n4": 21,
    "anio_ref": "2025",
@@ -2545,7 +2545,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 21,
-   "sicop": 0
+   "sicop": 27
   },
   {
    "cod": "109",
@@ -2624,7 +2624,7 @@
    "prov": "Guanacaste",
    "n0": 426,
    "n1": 4210,
-   "n2": 0,
+   "n2": 764,
    "n3": 658,
    "n4": 8,
    "anio_ref": "2025",
@@ -2654,7 +2654,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 8,
-   "sicop": 0
+   "sicop": 764
   },
   {
    "cod": "403",
@@ -2662,7 +2662,7 @@
    "prov": "Heredia",
    "n0": 655,
    "n1": 2381,
-   "n2": 0,
+   "n2": 862,
    "n3": 378,
    "n4": 13,
    "anio_ref": "2025",
@@ -2691,7 +2691,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 13,
-   "sicop": 0
+   "sicop": 862
   },
   {
    "cod": "410",
@@ -2699,7 +2699,7 @@
    "prov": "Heredia",
    "n0": 333,
    "n1": 2798,
-   "n2": 0,
+   "n2": 112,
    "n3": 427,
    "n4": 18,
    "anio_ref": "2025",
@@ -2726,7 +2726,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 18,
-   "sicop": 0
+   "sicop": 112
   },
   {
    "cod": "212",
@@ -2734,7 +2734,7 @@
    "prov": "Alajuela",
    "n0": 423,
    "n1": 596,
-   "n2": 0,
+   "n2": 54,
    "n3": 231,
    "n4": 17,
    "anio_ref": "2023",
@@ -2760,7 +2760,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 17,
-   "sicop": 0
+   "sicop": 54
   },
   {
    "cod": "703",
@@ -2768,7 +2768,7 @@
    "prov": "Limón",
    "n0": 474,
    "n1": 1626,
-   "n2": 0,
+   "n2": 363,
    "n3": 427,
    "n4": 30,
    "anio_ref": "2024",
@@ -2795,7 +2795,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 30,
-   "sicop": 0
+   "sicop": 363
   },
   {
    "cod": "704",
@@ -2836,7 +2836,7 @@
    "prov": "San José",
    "n0": 374,
    "n1": 2655,
-   "n2": 0,
+   "n2": 35,
    "n3": 266,
    "n4": 21,
    "anio_ref": "2025",
@@ -2867,7 +2867,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 21,
-   "sicop": 0
+   "sicop": 35
   },
   {
    "cod": "113",
@@ -2875,7 +2875,7 @@
    "prov": "San José",
    "n0": 290,
    "n1": 2273,
-   "n2": 0,
+   "n2": 119,
    "n3": 343,
    "n4": 20,
    "anio_ref": "2025",
@@ -2900,7 +2900,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 20,
-   "sicop": 0
+   "sicop": 119
   },
   {
    "cod": "508",
@@ -2908,7 +2908,7 @@
    "prov": "Guanacaste",
    "n0": 463,
    "n1": 2133,
-   "n2": 0,
+   "n2": 56,
    "n3": 427,
    "n4": 8,
    "anio_ref": "2025",
@@ -2937,7 +2937,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 8,
-   "sicop": 0
+   "sicop": 56
   },
   {
    "cod": "305",
@@ -2945,7 +2945,7 @@
    "prov": "Cartago",
    "n0": 571,
    "n1": 3314,
-   "n2": 0,
+   "n2": 289,
    "n3": 413,
    "n4": 26,
    "anio_ref": "2025",
@@ -2976,7 +2976,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 26,
-   "sicop": 0
+   "sicop": 289
   },
   {
    "cod": "116",
@@ -3016,7 +3016,7 @@
    "prov": "Alajuela",
    "n0": 439,
    "n1": 1547,
-   "n2": 0,
+   "n2": 63,
    "n3": 385,
    "n4": 20,
    "anio_ref": "2019",
@@ -3043,7 +3043,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 20,
-   "sicop": 0
+   "sicop": 63
   },
   {
    "cod": "111",
@@ -3051,7 +3051,7 @@
    "prov": "San José",
    "n0": 432,
    "n1": 1438,
-   "n2": 0,
+   "n2": 129,
    "n3": 336,
    "n4": 3,
    "anio_ref": "2024",
@@ -3078,7 +3078,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 3,
-   "sicop": 0
+   "sicop": 129
   },
   {
    "cod": "211",
@@ -3086,7 +3086,7 @@
    "prov": "Alajuela",
    "n0": 441,
    "n1": 882,
-   "n2": 0,
+   "n2": 308,
    "n3": 371,
    "n4": 7,
    "anio_ref": "2024",
@@ -3113,7 +3113,7 @@
    },
    "servicios_anio": "2026",
    "gaceta": 7,
-   "sicop": 0
+   "sicop": 308
   }
  ]
 }
