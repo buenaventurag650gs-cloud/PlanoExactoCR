@@ -29,12 +29,18 @@ async function probar(nombre, url) {
 
 async function main() {
   document.getElementById('out').innerHTML = '';
-  await probar('Ortofoto1k WMTS GetCapabilities',
-    'https://geos1.snitcr.go.cr/be/Ortofoto1k/wmts?service=WMTS&request=GetCapabilities');
-  await probar('Ortofoto2017 WMTS GetCapabilities',
-    'https://geos1.snitcr.go.cr/be/Ortofoto2017/wmts?service=WMTS&request=GetCapabilities');
-  await probar('Ortofoto1k WMTS GetCapabilities (host sin 1)',
-    'https://geos.snitcr.go.cr/be/Ortofoto1k/wmts?service=WMTS&request=GetCapabilities');
+  const urls = [
+    ['tal cual lo escribió el usuario', 'https://geos1.snitcr.go.cr/Ortofoto1k/wmts'],
+    ['con /be/ y GetCapabilities', 'https://geos1.snitcr.go.cr/be/Ortofoto1k/wmts?service=WMTS&request=GetCapabilities'],
+    ['con /be/, minuscula', 'https://geos1.snitcr.go.cr/be/ortofoto1k/wmts?service=WMTS&request=GetCapabilities'],
+    ['host sin 1, con /be/', 'https://geos.snitcr.go.cr/be/Ortofoto1k/wmts?service=WMTS&request=GetCapabilities'],
+    ['WMS en vez de WMTS', 'https://geos1.snitcr.go.cr/be/Ortofoto1k/wms?service=WMS&request=GetCapabilities'],
+    ['WFS conocido que antes funcionó (control)', 'https://geos.snitcr.go.cr/be/IGN_5/wfs?service=WFS&version=2.0.0&request=GetCapabilities'],
+    ['raiz geos1 sola', 'https://geos1.snitcr.go.cr/'],
+  ];
+  for (const [nombre, url] of urls) {
+    await probar(nombre, url);
+  }
 }
 main();
 </script>
