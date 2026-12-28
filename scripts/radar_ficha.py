@@ -51,6 +51,51 @@ NO_REQUIERE = {"No requiere aprobación de la Contraloría"}
 
 # La misma lista de atajos que ya usa el buscador de SICOP (app.js), para que
 # "posible correspondencia" signifique lo mismo en toda la app.
+# De qué servicio es cada programa presupuestario.
+#
+# Las municipalidades organizan su presupuesto por programas, y el nombre del programa
+# dice qué servicio presta: "RECOLECCIÓN DE BASURA", "ACUEDUCTOS", "CEMENTERIOS". No hay
+# catálogo oficial y cada una lo escribe a su manera —solo para basura hay 79 variantes
+# en un año—, así que se agrupan por lo que el nombre dice. Con esto se puede responder
+# cuánto le cuesta a cada municipalidad un servicio, y compararlo con las demás.
+#
+# El orden importa: gana la primera que calza, así que lo específico va antes que lo
+# general (una obra de la Ley 8114 es vialidad, no "inversiones varias").
+SERVICIOS = [
+    ("Residuos", r"BASURA|RESIDUO|DESECHO|RECICLA|RELLENO SANITARIO|CENTRO DE ACOPIO"),
+    ("Aseo de vías", r"ASEO DE VIAS|ASEO DE SITIOS|LIMPIEZA DE VIAS"),
+    ("Agua potable", r"ACUEDUCTO|AGUA POTABLE|HIDRANTE"),
+    ("Alcantarillado", r"ALCANTARILL|PLUVIAL|AGUAS RESIDUALES|SANEAMIENTO"),
+    ("Vialidad", r"\bVIAL\b|GESTION VIAL|CAMINO|CALLE|ASFALT|PUENTE|ACERA|LEY 8114|OBRA PUBLICA"),
+    ("Zona marítimo terrestre", r"MARITIMO TERRESTRE|\bZMT\b|CONCESION EN PLAYA"),
+    ("Parques y ornato", r"PARQUE|ORNATO|ZONA VERDE|AREAS VERDES"),
+    ("Cementerios", r"CEMENTERIO"),
+    ("Seguridad", r"SEGURIDAD|VIGILANCIA|POLICIA"),
+    ("Mercados y ferias", r"MERCADO|PLAZA|FERIA|MATADERO"),
+    ("Ambiente", r"AMBIENT|ARBOL|CUENCA|FORESTAL"),
+    ("Desarrollo urbano", r"DESARROLLO URBANO|PLAN REGULADOR|CATASTR|TERRITORIAL|URBANIS|CENSAL"),
+    ("Social y comunitario", r"SOCIAL|COMPLEMENTARI|ASISTENCIA|BECA|RED DE CUIDO|GENERO|MUJER|COMUNAL"),
+    ("Educación, cultura y deporte", r"EDUCATIV|CULTURAL|DEPORT|BIBLIOTECA"),
+    ("Emergencias", r"EMERGENCIA|DESASTRE"),
+    ("Estacionamientos", r"ESTACIONAMIENTO|PARQUIMETRO|TERMINAL"),
+    ("Edificios e instalaciones", r"EDIFICIO|INSTALACIONES"),
+    ("Alumbrado", r"ALUMBRADO|ELECTRIFICA"),
+    ("Administración", r"ADMINISTRACION|AUDITORIA|DIRECCION|REGISTRO DE DEUDA|FONDOS Y TRANSFERENCIA|DEUDA"),
+    ("Inversiones varias", r"OTROS FONDOS|INVERSION|PARTIDA[S]? ESPECIFICA|APORTE|TRANSFERENCIA|OTROS PROYECTOS"),
+]
+SERVICIOS_RE = [(n, re.compile(p)) for n, p in SERVICIOS]
+
+
+def servicio_de(programa: str | None) -> str | None:
+    if not programa:
+        return None
+    p = sin_tildes(programa)
+    for nombre, patron in SERVICIOS_RE:
+        if patron.search(p):
+            return nombre
+    return None
+
+
 ATAJOS = [
     "plan regulador", "estudio tarifario", "inventario vial", "plan quinquenal",
     "catastro", "valoracion", "zona maritimo terrestre", "consultoria territorial",
@@ -208,6 +253,11 @@ def cifras_para_comparar(resumen: dict, anio_en_curso: str) -> dict:
         # presupuesto del año arranca rehaciéndolo, y eso le marca el año completo.
         "anios_improbados": sum(1 for f in serie if f.get("rechazos")) or None,
         "anios_improbado_anual": sum(1 for f in serie if f.get("rechazo_inicial")) or None,
+        # El gasto por servicio, para poder comparar entre las 84 sin abrir 84 fichas:
+        # cuánto le cuesta a cada una la recolección de basura, el acueducto, la
+        # vialidad. Son unos pocos KB por cantón.
+        "servicios": {n: v["presupuesto"] for n, v in (resumen.get("servicios") or {}).items()},
+        "servicios_anio": resumen.get("servicios_anio"),
         "gaceta": sum(f["gaceta"] for f in serie),
         "sicop": sum(f["sicop"] for f in serie),
     }
@@ -377,6 +427,29 @@ def resumir(momentos: dict[str, list]) -> dict:
             "sicop_monto": round(r["sicop_monto"]) or None,
         })
 
+    # ---- en qué gasta: el presupuesto repartido por servicio
+    # Se usa la misma regla que para la plata del año (una fila por meta, la del
+    # periodo más avanzado), para que los totales por servicio sumen lo mismo que la
+    # fila del año y no aparezca una cifra distinta según dónde se mire.
+    servicios: dict[str, dict] = {}
+    anios_serv = [a for a in sorted(plan_por_anio) if a <= ANIO_EN_CURSO]
+    if anios_serv:
+        ultimo_con_datos = anios_serv[-1]
+        porServ: dict[str, list[dict]] = defaultdict(list)
+        for f in plan_por_anio[ultimo_con_datos]:
+            nombre = servicio_de(f.get("programa"))
+            if nombre:
+                porServ[nombre].append(f)
+        for nombre, filas_s in porServ.items():
+            pres, gast, metas_s = plata_del_anio(filas_s)
+            if pres <= 0:
+                continue
+            servicios[nombre] = {
+                "presupuesto": round(pres),
+                "gastado": round(gast) if gast is not None else None,
+                "metas": metas_s,
+            }
+
     # ---- el hilo por tema: dónde aparece cada palabra clave, fuente por fuente
     temas = []
     for palabra in ATAJOS:
@@ -422,7 +495,9 @@ def resumir(momentos: dict[str, list]) -> dict:
             "gaceta_publicaciones": len(publi),
         })
 
-    return {"anios": serie, "temas": temas}
+    return {"anios": serie, "temas": temas,
+            "servicios": servicios,
+            "servicios_anio": anios_serv[-1] if anios_serv else None}
 
 
 def main() -> int:
@@ -637,6 +712,7 @@ def main() -> int:
             "aviso": aviso,
             "aviso_cobertura": aviso_cobertura,
             "atajos": [{"clave": a, "etiqueta": ETIQUETAS.get(a, a)} for a in ATAJOS],
+            "servicios": [n for n, _ in SERVICIOS],
             "pais": pais,
             "cantones": sorted(indice_salida, key=lambda c: c["nombre"]),
         }, ensure_ascii=False, indent=1))

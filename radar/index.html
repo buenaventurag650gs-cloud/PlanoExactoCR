@@ -132,6 +132,15 @@
       cuántos años dejó de reportarle a la Contraloría y cuánto ha publicado. Tocando
       cualquier fila se abre su ficha completa.
     </p>
+    <div class="filtros card">
+      <div class="f-linea">
+        <label class="f-campo f-ancho">
+          <span>Ver cuánto gasta cada una en un servicio</span>
+          <select id="c-servicio"><option value="">— ninguno —</option></select>
+        </label>
+      </div>
+    </div>
+
     <p class="resumen" id="conteo-munis"></p>
     <div class="tabla-env">
       <table class="tabla tabla-comparar" id="tabla-munis">
@@ -145,6 +154,7 @@
           <th class="num" data-orden="anios_improbados">Años con improbación</th>
           <th class="num" data-orden="gaceta">Gaceta</th>
           <th class="num" data-orden="sicop">SICOP</th>
+          <th class="num" data-orden="servicio" id="th-servicio" hidden></th>
         </tr></thead>
         <tbody></tbody>
       </table>

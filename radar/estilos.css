@@ -293,3 +293,10 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 .a-cuando.futura { color: var(--accent-text); }
 .a-cuando.mut { font-weight: 400; font-size: 12.5px; }
 .a-extracto { font-size: 13px; margin: 8px 0 0; line-height: 1.5; }
+
+/* En qué gasta: barras horizontales por servicio */
+.s-rotulo { fill: var(--ink); font-size: 12.5px; }
+.s-pres { fill: var(--accent); opacity: 0.3; }
+.s-gast { fill: var(--accent); }
+.s-monto { fill: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+.col-servicio { font-weight: 600; }

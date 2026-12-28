@@ -561,6 +561,55 @@
       "</details>";
   }
 
+  /* En qué gasta: el presupuesto repartido por servicio. Sale del nombre del programa
+   * presupuestario, que es donde la municipalidad dice qué está pagando. */
+  function graficoServicios(resumen) {
+    var serv = resumen.servicios || {};
+    var nombres = Object.keys(serv);
+    if (nombres.length < 2) return "";
+
+    var lista = nombres.map(function (n) {
+      return { nombre: n, pres: serv[n].presupuesto, gast: serv[n].gastado };
+    }).sort(function (a, b) { return b.pres - a.pres; });
+
+    var total = lista.reduce(function (a, s) { return a + s.pres; }, 0);
+    var max = lista[0].pres;
+    var filaH = 26, izq = 192, alto = lista.length * filaH + 16;
+    var anchoBarra = G.ancho - izq - 108;
+    var enCurso = resumen.servicios_anio === INDICE.anio_en_curso;
+
+    var filas = lista.map(function (s, i) {
+      var y = i * filaH + 8;
+      var w = (s.pres / max) * anchoBarra;
+      var wg = s.gast ? (s.gast / max) * anchoBarra : 0;
+      var pctTotal = (s.pres / total * 100).toFixed(1).replace(".", ",");
+      var ayuda = s.nombre + ": presupuestó " + colones(s.pres) +
+        (s.gast ? ", gastó " + colones(s.gast) + " (" + Math.round(s.gast / s.pres * 100) + "%)" : "") +
+        " · " + pctTotal + "% de su presupuesto";
+      return "<g><title>" + esc(ayuda) + "</title>" +
+        '<text class="s-rotulo" x="' + (izq - 8) + '" y="' + (y + 13) + '" text-anchor="end">' +
+          esc(s.nombre) + "</text>" +
+        '<rect class="s-pres" x="' + izq + '" y="' + (y + 3) + '" width="' + w.toFixed(1) +
+          '" height="15" rx="3"/>' +
+        (wg ? '<rect class="s-gast" x="' + izq + '" y="' + (y + 3) + '" width="' + wg.toFixed(1) +
+          '" height="15" rx="3"/>' : "") +
+        '<text class="s-monto" x="' + (izq + Math.max(w, wg) + 7) + '" y="' + (y + 14) + '">' +
+          esc(plataCorta(s.pres)) + '<tspan class="mut"> · ' + pctTotal + "%</tspan></text>" +
+        "</g>";
+    }).join("");
+
+    return '<section class="bloque">' +
+      "<h3>En qué gasta</h3>" +
+      '<p class="mut nota">El presupuesto de ' + esc(resumen.servicios_anio) +
+      (enCurso ? " (año en curso)" : "") + " repartido por servicio. Sale del nombre del programa " +
+      "presupuestario, que es donde la municipalidad dice qué está pagando; la barra llena es " +
+      "lo que lleva gastado.</p>" +
+      '<figure class="grafico"><svg class="g" viewBox="0 0 ' + G.ancho + " " + alto + '" ' +
+      'role="img" aria-label="Presupuesto por servicio" preserveAspectRatio="xMidYMid meet">' +
+      filas + "</svg></figure>" +
+      "</section>";
+  }
+
   // ------------------------------------------------------------------ nivel 3: los hilos
 
   /* Lo que el plan de RADAR llama "el salto roto": la cadena va de presupuestar a
@@ -791,6 +840,7 @@
         graficoEjecucion(r.anios || []) +
         pintarTabla(r) +
       "</section>" +
+      graficoServicios(r) +
       pintarTemas(r) +
       pintarDetalle();
 
@@ -809,13 +859,20 @@
    * ficha: el panorama del que se entra al detalle. */
 
   var ORDEN = { campo: "nombre", desc: false };
+  var SERVICIO = null;   // cuando se elige uno, la tabla muestra lo que gasta cada una en él
 
   function pintarComparar() {
     var cuerpo = document.querySelector("#tabla-munis tbody");
     if (!cuerpo || !INDICE) return;
 
     var filas = INDICE.cantones.slice().sort(function (a, b) {
-      var x = a[ORDEN.campo], y = b[ORDEN.campo];
+      var x, y;
+      if (ORDEN.campo === "servicio") {
+        x = (a.servicios || {})[SERVICIO] || null;
+        y = (b.servicios || {})[SERVICIO] || null;
+      } else {
+        x = a[ORDEN.campo]; y = b[ORDEN.campo];
+      }
       // Las municipalidades sin dato van siempre al final, se ordene como se ordene.
       if (x == null && y == null) return 0;
       if (x == null) return 1;
@@ -824,7 +881,14 @@
       return ORDEN.desc ? -r : r;
     });
 
+    var thServ = document.getElementById("th-servicio");
+    if (thServ) {
+      thServ.hidden = !SERVICIO;
+      thServ.textContent = SERVICIO || "";
+    }
+
     cuerpo.innerHTML = filas.map(function (c) {
+      var enServicio = SERVICIO ? ((c.servicios || {})[SERVICIO] || null) : null;
       var med = medianaPais(c.anio_ref);
       var ejec = c.ejecucion == null
         ? '<span class="mut">sin dato</span>'
@@ -845,6 +909,7 @@
           : "—") + "</td>" +
         '<td class="num">' + (c.gaceta || "—") + "</td>" +
         '<td class="num">' + (c.sicop || "—") + "</td>" +
+        (SERVICIO ? '<td class="num col-servicio">' + plataCorta(enServicio) + "</td>" : "") +
         "</tr>";
     }).join("");
 
@@ -870,9 +935,25 @@
     }
   }
 
+  function armarSelectorServicio() {
+    var sel = document.getElementById("c-servicio");
+    if (!sel || !INDICE.servicios) return;
+    sel.innerHTML = '<option value="">— ninguno —</option>' +
+      INDICE.servicios.map(function (n) {
+        return '<option value="' + esc(n) + '">' + esc(n) + "</option>";
+      }).join("");
+    sel.addEventListener("change", function () {
+      SERVICIO = sel.value || null;
+      // Al elegir un servicio se ordena por él: es lo que se quiere ver.
+      if (SERVICIO) ORDEN = { campo: "servicio", desc: true };
+      pintarComparar();
+    });
+  }
+
   function armarComparar() {
     var tabla = document.getElementById("tabla-munis");
     if (!tabla) return;
+    armarSelectorServicio();
 
     tabla.querySelector("thead").addEventListener("click", function (ev) {
       var th = ev.target.closest("th[data-orden]");
