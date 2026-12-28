@@ -1340,6 +1340,69 @@
         ],
         "otro": "#eeeeee"
       }
+    },
+    "Siniestralidad vial por distrito (COSEVI)": {
+      "color": "#99000d",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.78,
+      "geom": "poligono",
+      "rangos": {
+        "campo": "siniestros_por_km2",
+        "breaks": [0, 0.01, 0.05, 0.15, 0.4, 1, 100000],
+        "colores": ["#fee5d9", "#fcbba1", "#fc9272", "#fb6a4a", "#de2d26", "#a50f15"],
+        "etiquetas": [
+          "menos de 0,01/km²",
+          "0,01 a 0,05/km²",
+          "0,05 a 0,15/km²",
+          "0,15 a 0,4/km²",
+          "0,4 a 1/km²",
+          "más de 1/km²"
+        ],
+        "otro": "#eeeeee"
+      }
+    },
+    "Infracciones de tránsito por distrito (DGPT)": {
+      "color": "#54278f",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.78,
+      "geom": "poligono",
+      "rangos": {
+        "campo": "infracciones",
+        "breaks": [0, 10, 50, 150, 400, 1000, 100000000],
+        "colores": ["#f2f0f7", "#dadaeb", "#bcbddc", "#9e9ac8", "#756bb1", "#54278f"],
+        "etiquetas": [
+          "menos de 10/año",
+          "10 a 50/año",
+          "50 a 150/año",
+          "150 a 400/año",
+          "400 a 1 000/año",
+          "más de 1 000/año"
+        ],
+        "otro": "#eeeeee"
+      }
+    },
+    "Siniestralidad vial por segmento, 200 m (Red Vial Nacional)": {
+      "color": "#a50f15",
+      "trazo": "solido",
+      "peso": 0.5,
+      "relleno": 0,
+      "geom": "linea",
+      "rangos": {
+        "campo": "siniestros_con_victimas",
+        "breaks": [0, 1, 2, 3, 5, 10, 100000],
+        "colores": ["#fee5d9", "#fcbba1", "#fc9272", "#fb6a4a", "#de2d26", "#a50f15"],
+        "etiquetas": [
+          "0 (sin dato)",
+          "1 siniestro",
+          "2 siniestros",
+          "3 a 5 siniestros",
+          "5 a 10 siniestros",
+          "más de 10 siniestros"
+        ],
+        "otro": "#eeeeee"
+      }
     }
   }
 }

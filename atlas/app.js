@@ -1804,6 +1804,7 @@
       const campo = e.rangos.campo;
       const grupos = new Map();
       const gruposPuntos = new Map();
+      const gruposLineas = new Map();
       (fc.features || []).forEach((f) => {
         const p = partesDe(f.geometry);
         const col = colorRango(e.rangos, f.properties ? f.properties[campo] : null);
@@ -1814,6 +1815,10 @@
         if (p.puntos.length) {
           if (!gruposPuntos.has(col)) gruposPuntos.set(col, []);
           gruposPuntos.get(col).push(...p.puntos);
+        }
+        if (p.lineas.length) {
+          if (!gruposLineas.has(col)) gruposLineas.set(col, []);
+          gruposLineas.get(col).push(...p.lineas);
         }
       });
       const borde = Math.max(peso * 0.5, 0.04);
@@ -1835,6 +1840,15 @@
           sc += `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${(vb / 650) * k * escP}" fill="${col}"` +
                 ` stroke="#fff" stroke-width="${0.4 * k * Math.sqrt(escP)}" vector-effect="non-scaling-stroke"/>`;
         });
+      }
+      // Rangos sobre geometría de LÍNEA (p. ej. siniestralidad por segmento de 200 m de
+      // la red vial): un trazo más grueso que la red base, para que el gradiente se note
+      // encima del contexto vial. Mismo color-por-tramo que arriba, geometría distinta (una
+      // capa de rangos trae anillos, puntos O líneas, nunca dos de las tres a la vez).
+      for (const [col, lineasRango] of gruposLineas) {
+        sc += `<path d="${dDe(lineasRango, px, false)}" fill="none" stroke="${col}"` +
+              ` stroke-width="${Math.max(peso * 1.6, 0.3)}" vector-effect="non-scaling-stroke"` +
+              ` stroke-linecap="round" stroke-linejoin="round"/>`;
       }
       return sc;
     }

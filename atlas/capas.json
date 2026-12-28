@@ -1057,6 +1057,38 @@
           "nota": "Calificación oficial playa por playa, con escala de estrellas blancas (1 a 5) y menciones por color, publicada cada año. Es el único indicador oficial de CALIDAD de playa que existe en el país, así que vale para M2.3.00 Turismo y para cualquier cantón costero. QUÉ FALTA: el listado anual del PBAE no está publicado como geoservicio ni como archivo descargable —sale en un comunicado/PDF—, y ni ict.go.cr ni banderaazulecologica.org son alcanzables desde el entorno donde se armó esta capa, así que no se pudo construir el archivo. CÓMO SE ARMA cuando se tenga el listado: nombre de playa + estrellas + cantón, unidos por nombre contra las playas que ya trae la capa Turismo (OSM) (natural=beach con nombre), que es la geometría ancla. Mientras no exista el archivo queda con estado 'pendiente' y el atlas la ignora (misma convención que Cobertura MAF2020)."
         }
       ]
+    },
+    {
+      "eje": "Siniestralidad",
+      "capas": [
+        {
+          "nombre": "Siniestralidad vial por distrito (COSEVI)",
+          "archivo": "datos/siniestralidad_distrital.geojson",
+          "fuente": "COSEVI — accidentes con víctimas georreferenciados (SIG 2014-2018 y WFS 2021-2025)",
+          "estado": "disponible",
+          "campo": "siniestros_por_km2",
+          "unidad": "siniestros/km²",
+          "nota": "Alimenta M2.3.00, mapa de apoyo: Valores de suelo (se cruza con la capa de plusvalía). No es una capa de seguridad vial: es variable de VALOR para OBSERVA — un corredor con alta concentración de accidentes tiene castigo de precio y fricción peatonal. Accidentes con víctimas (al menos un lesionado o un muerto; se excluyen los de solo daños materiales), por km² y por el año más reciente con dato de cada distrito -- no hay dato público para 2019-2020, ese hueco no se interpola. La capa SIG de COSEVI contiene únicamente los accidentes que fueron georreferenciados, por lo que subrepresenta el total de accidentes con víctimas registrados en el parte oficial de tránsito. El dato lo arma scripts/descargar_siniestralidad.py + scripts/build_siniestralidad_distrital_geojson.py; mismo indicador que siniestros_viales_distrito en OBSERVA."
+        },
+        {
+          "nombre": "Infracciones de tránsito por distrito (DGPT)",
+          "archivo": "datos/siniestralidad_distrital.geojson",
+          "fuente": "COSEVI/DGPT — cantidad de infracciones de tránsito por año y distrito",
+          "estado": "disponible",
+          "campo": "infracciones",
+          "unidad": "infracciones/año",
+          "nota": "Alimenta M2.3.00, mapa de apoyo: Valores de suelo (se cruza con la capa de plusvalía). La cantidad de infracciones mide presencia policial además de conducta; un distrito con muchas infracciones puede indicar más control, no necesariamente más riesgo. No debe leerse como índice de peligrosidad. Año más reciente con dato de cada distrito. Mismo archivo que la capa de siniestralidad por distrito; mismo indicador que infracciones_transito_distrito en OBSERVA."
+        },
+        {
+          "nombre": "Siniestralidad vial por segmento, 200 m (Red Vial Nacional)",
+          "archivo": "datos/siniestros_segmentos.geojson",
+          "fuente": "COSEVI (accidentes) + MOPT (Red Vial Nacional, geoservicio WFS)",
+          "estado": "disponible",
+          "campo": "siniestros_con_victimas",
+          "unidad": "siniestros con víctimas (acumulado)",
+          "nota": "Alimenta M2.3.00, mapa de apoyo: Valores de suelo (se cruza con la capa de plusvalía). El detalle de cuadra que diferencia a OBSERVA del mapa distrital: la Red Vial Nacional (rutas nacionales del MOPT, no la red cantonal completa) cortada en tramos de ~200 m, cada uno con su conteo ACUMULADO de accidentes con víctimas (2014-2018 + 2021-2025; un segmento es demasiado chico para colorear año por año). Cada accidente se asigna al segmento más cercano dentro de 80 m; más allá de eso se descarta por ser probablemente una calle cantonal fuera de esta red, no un error de GPS. Alcance deliberado: la red cantonal completa (vias_5000) son centenares de miles de tramos sin limpieza topológica -- segmentarla queda como una posible fase futura. Se arma con scripts/build_siniestralidad_segmentos_geojson.py, que requiere haber corrido antes scripts/descargar_siniestralidad.py en la misma sesión."
+        }
+      ]
     }
   ]
 }
