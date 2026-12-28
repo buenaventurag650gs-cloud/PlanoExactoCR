@@ -195,13 +195,15 @@ def bajar_xlsx_2014_2018():
 # depender de que el Excel use exactamente un rótulo -- mismo espíritu que el
 # resolvedor de alias de scripts/construir_deficit_mivah.py.
 CANDIDATOS_COLUMNA = {
-    "lat": ["latitud", "lat", "y", "ycrtm05", "y_crtm05"],
-    "lon": ["longitud", "long", "lon", "x", "xcrtm05", "x_crtm05"],
+    "lat": ["latitud", "lat", "y", "ycrtm05", "y_crtm05", "y_wgs84", "ywgs84"],
+    "lon": ["longitud", "long", "lon", "x", "xcrtm05", "x_crtm05", "x_wgs84", "xwgs84"],
     "anio": ["ano", "anio", "año", "anno"],
-    "canton": ["codcanton", "codigocanton", "cod_canton", "canton"],
-    "distrito": ["coddistrito", "codigodistrito", "cod_distrito", "distrito"],
-    "provincia": ["codprovincia", "codigoprovincia", "cod_provincia", "provincia"],
-    "gravedad": ["gravedad", "condicion", "resultado", "tipoaccidente"],
+    "canton": ["codcanton", "codigocanton", "cod_canton"],
+    "distrito": ["coddistrito", "codigodistrito", "cod_distrito"],
+    "provincia": ["codprovincia", "codigoprovincia", "cod_provincia"],
+    "canton_nombre": ["canton", "cantón"],
+    "distrito_nombre": ["distrito"],
+    "gravedad": ["gravedad", "condicion", "resultado", "tipoaccidente", "clase de accidente"],
 }
 
 
@@ -210,14 +212,41 @@ def _sin_acentos(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
 
-def leer_xlsx_2014_2018(ruta, nombres_validos):
+def _normalizar_encabezado(s):
+    """minúsculas, sin acentos, sin ':' ni espacios de sobra -- el Excel real de
+    COSEVI trae encabezados como 'Ano:', 'Provincia:', con dos puntos pegados."""
+    s = _sin_acentos(s).strip().lower()
+    return s.rstrip(":").strip()
+
+
+def _normalizar_nombre(s):
+    """Para cruzar nombre de cantón/distrito contra data/distritos.geojson:
+    mismo tratamiento que _normalizar_encabezado, pero para VALORES de celda,
+    no nombres de columna."""
+    return _normalizar_encabezado(str(s or ""))
+
+
+def indice_nombres_distrito():
+    """{(canton_norm, distrito_norm): codigo} -- para cruzar fuentes que solo
+    traen el nombre del cantón/distrito en texto, sin código numérico (como el
+    Excel 2014-2018 de COSEVI). Un mismo nombre de distrito puede repetirse en
+    cantones distintos; por eso se indexa por el par, no por el nombre solo."""
+    datos = json.loads(DISTRITOS_GEOJSON.read_text(encoding="utf-8"))
+    out = {}
+    for f in datos["features"]:
+        p = f["properties"]
+        out[(_normalizar_nombre(p["k"]), _normalizar_nombre(p["d"]))] = int(p["c"])
+    return out
+
+
+def leer_xlsx_2014_2018(ruta, nombres_validos, indice_nombres):
     if ruta is None:
         return []
     import openpyxl
     wb = openpyxl.load_workbook(ruta, read_only=True, data_only=True)
     hoja = wb.worksheets[0]
     filas = hoja.iter_rows(values_only=True)
-    encabezado = [_sin_acentos(str(c or "")).strip().lower() for c in next(filas)]
+    encabezado = [_normalizar_encabezado(str(c or "")) for c in next(filas)]
 
     def resolver(campo):
         for candidato in CANDIDATOS_COLUMNA[campo]:
@@ -229,8 +258,12 @@ def leer_xlsx_2014_2018(ruta, nombres_validos):
     faltan = [c for c in ("lat", "lon", "anio") if col[c] is None]
     if faltan:
         print(f"  AVISO: el Excel 2014-2018 no trae columnas reconocibles para {faltan}; "
-              f"encabezado real: {encabezado[:20]}... -- se descarta esta fuente, revisar a mano")
+              f"encabezado real: {encabezado} -- se descarta esta fuente, revisar a mano")
         return []
+    if col["canton_nombre"] is None or col["distrito_nombre"] is None:
+        print("  AVISO: el Excel 2014-2018 no trae columnas de cantón/distrito reconocibles "
+              f"(encabezado real: {encabezado}) -- los accidentes se leen pero sin distrito, "
+              "no entran al indicador distrital")
 
     from pyproj import Transformer
     transformer = Transformer.from_crs("EPSG:4326", "EPSG:5367", always_xy=True)
@@ -254,6 +287,9 @@ def leer_xlsx_2014_2018(ruta, nombres_validos):
                                                  int(fila[col["distrito"]]), nombres_validos)
             except (TypeError, ValueError):
                 codigo = None
+        if codigo is None and col["canton_nombre"] is not None and col["distrito_nombre"] is not None:
+            clave = (_normalizar_nombre(fila[col["canton_nombre"]]), _normalizar_nombre(fila[col["distrito_nombre"]]))
+            codigo = indice_nombres.get(clave)
         x, y = transformer.transform(lon, lat)
         con_victimas = True  # el dataset ya se llama "con víctimas" en su título
         if col["gravedad"] is not None:
@@ -274,7 +310,14 @@ def _wfs_get_feature(capa, start_index, count):
     url = (f"{WFS_BASE}?service=WFS&version=2.0.0&request=GetFeature&typeName={capa}"
            f"&outputFormat=application/json&srsName=EPSG:4326"
            f"&propertyName={campos}&startIndex={start_index}&count={count}")
-    datos = json.loads(descargar(url, timeout=120))
+    crudo = descargar(url, timeout=120)
+    try:
+        datos = json.loads(crudo)
+    except json.JSONDecodeError:
+        # Diagnóstico: el error típico de JSON vacío no dice si el servidor
+        # respondió con HTML (WAF, error 500 del geoservicio) o con otra cosa.
+        adelanto = crudo[:300].decode("utf-8", errors="replace")
+        raise RuntimeError(f"respuesta no-JSON del WFS ({len(crudo)} bytes): {adelanto!r}")
     if "features" not in datos:
         raise RuntimeError(f"WFS sin 'features' (posible error del servidor): {str(datos)[:300]}")
     return datos["features"]
@@ -353,7 +396,7 @@ def bajar_infracciones():
             print(f"  AVISO: no se pudo bajar el datastream {guid} ({e})")
             continue
         lector = csv.DictReader(crudo.splitlines())
-        encabezado = [_sin_acentos(c or "").strip().lower() for c in (lector.fieldnames or [])]
+        encabezado = [_normalizar_encabezado(c or "") for c in (lector.fieldnames or [])]
         lector.fieldnames = encabezado
         for r in lector:
             filas.append(r)
@@ -385,10 +428,11 @@ def main():
     print("Resolviendo nombres y áreas de distrito...")
     info_distrito = nombres_y_areas_distrito()  # {codigo: (nombre, area_km2)}
     nombres_validos = set(info_distrito)
+    indice_nombres = indice_nombres_distrito()
 
     print("Bajando accidentes 2014-2018 (Excel SIG, se cachea)...")
     ruta_xlsx = bajar_xlsx_2014_2018()
-    crudos = leer_xlsx_2014_2018(ruta_xlsx, nombres_validos)
+    crudos = leer_xlsx_2014_2018(ruta_xlsx, nombres_validos, indice_nombres)
 
     print("Bajando accidentes 2021-2025 (WFS COSEVI, en vivo)...")
     crudos += bajar_wfs_accidentes(nombres_validos)
@@ -460,7 +504,7 @@ def main():
     conteo_infra = defaultdict(int)
     descartadas_infra = 0
     for r in crudo_infracciones:
-        r = {_sin_acentos(k or "").lower(): v for k, v in r.items()}
+        r = {_normalizar_encabezado(k or ""): v for k, v in r.items()}
         try:
             anio = int(next(r[c] for c in CANDIDATOS_COLUMNA["anio"] if c in r))
             cantidad = int(next(v for k, v in r.items() if "cantidad" in k or "total" in k))
@@ -474,6 +518,9 @@ def main():
                                                  int(r["coddistrito"]), nombres_validos)
             except (TypeError, ValueError):
                 codigo = None
+        if codigo is None and all(c in r for c in ("canton", "distrito")):
+            clave = (_normalizar_nombre(r["canton"]), _normalizar_nombre(r["distrito"]))
+            codigo = indice_nombres.get(clave)
         if codigo is None:
             descartadas_infra += 1
             continue
