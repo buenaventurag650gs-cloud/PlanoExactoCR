@@ -139,6 +139,19 @@ python3 scripts/radar_sipp.py --solo-consolidar                  # rearma sipp.j
 Necesita Playwright (`pip install -r scripts/requirements-sipp.txt` y
 `playwright install --with-deps chromium`).
 
+**Solo corre desde una IP de Costa Rica.** Se volvió a comprobar el 28 de diciembre de
+2026, con resultados distintos según desde dónde se pida:
+
+| Desde | Qué pasa |
+|---|---|
+| GitHub Actions | `ERR_CONNECTION_TIMED_OUT`: no responde nada. Es el bloqueo. |
+| El contenedor de trabajo | Entra a ratos. Alcanzó a bajar un CSV entero y después empezó a cortar (`ws_closed_mid_exchange` en el proxy de salida), seis reintentos con esperas crecientes sin lograr otra. |
+| Una máquina en Costa Rica | Es el camino que funciona. |
+
+O sea que no basta con que el sitio conteste una vez: la sesión de APEX son muchas
+peticiones encadenadas, y si el túnel se corta a la mitad la bajada se pierde. Para las
+páginas que faltan hay que correrlo desde Costa Rica.
+
 **Pendiente — solo corre desde una IP de Costa Rica.** A diferencia de SICOP, el SIPP
 (`cgrweb.cgr.go.cr`) rechaza las conexiones que no vienen de una IP costarricense: se
 comprobó con `curl` liso (sin Playwright de por medio) que ni los runners de GitHub
