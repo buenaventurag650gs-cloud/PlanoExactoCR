@@ -105,6 +105,11 @@ PAGINAS = {
     # tope solo entran 3 cantones. Hay que trocear más fino —por provincia serían 7
     # bajadas por año, unas 2.400 filas cada una— antes de consolidarla.
     18: {"slug": "egresos_por_cuenta", "momento": 3, "institucion": "subtipo", "menu": "Egresos"},
+    # De dónde sale la plata, por cuenta del clasificador de ingresos. Acá está la
+    # transferencia de la Ley 8114 y 9329 —el 22,25% del impuesto a los combustibles
+    # para la red vial cantonal—, que llega clasificada como ingreso de capital (2.4)
+    # y que en los cantones chicos es la mitad de todo lo que entra.
+    17: {"slug": "ingresos_por_cuenta", "momento": 0, "institucion": "subtipo", "menu": "Ingresos"},
 }
 # El SIPP es Oracle APEX: la página no se puede abrir con una URL directa sin
 # una sesión viva (f?p=150210:20 a secas rebota siempre a la página 11). Hay
@@ -304,15 +309,21 @@ def bajar_pagina_anio(navegador, pagina_id: int, anio: int, carpeta: pathlib.Pat
     contexto = navegador.new_context(accept_downloads=True)
     pagina = contexto.new_page()
     try:
+        # El SIPP corta conexiones a ratos (ERR_CONNECTION_RESET) y vuelve a responder
+        # al minuto siguiente: no es un bloqueo, es inestabilidad. Con tres intentos
+        # seguidos una bajada se daba por perdida aunque el sitio estuviera por
+        # recuperarse, así que se espera más y se insiste más veces.
         ultimo_error = None
-        for intento in range(1, 3 + 1):
+        for intento in range(1, 6 + 1):
             try:
                 _ir_a_pagina(pagina, pagina_id)
                 ultimo_error = None
                 break
             except Exception as e:
                 ultimo_error = e
-                print(f"    reintento {intento}/3 ({e})", file=sys.stderr)
+                espera = min(5 * intento, 20)
+                print(f"    reintento {intento}/6 en {espera}s ({str(e)[:70]})", file=sys.stderr)
+                pagina.wait_for_timeout(espera * 1000)
         if ultimo_error:
             raise ultimo_error
         pagina.wait_for_timeout(ESPERA_MS)
