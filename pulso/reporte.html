@@ -66,6 +66,52 @@
   const estado = pulsoEstadoPunto(horasCubiertas);
   document.title = `PULSO — ${puntoJson.nombre}`;
 
+  // Contexto COSEVI: capa de seguridad vial que se agrega aparte del flujo de
+  // calibración/YOLO (scripts/descargar_cosevi.py). Si el punto todavía no pasó por
+  // ese script, cx es undefined y la sección completa no se muestra.
+  const cx = puntoJson.contexto_cosevi;
+  let coseviHtml = "";
+  if (cx) {
+    const acc = cx.accidentes_cercanos;
+    const accTexto = !acc.datos_disponibles
+      ? `No se pudo consultar el geoservicio de COSEVI para este cantón al generar el reporte — sin dato de accidentes por ahora.`
+      : `<span class="num" style="font-size:28px">${pulsoFmtNum(acc.cercanos)}</span> accidente${acc.cercanos === 1 ? "" : "s"} con víctima
+         georreferenciado${acc.cercanos === 1 ? "" : "s"} por COSEVI a ${acc.radio_m} m o menos de este punto (${acc.rango_anos}).
+         ${acc.sin_coordenada_exacta > 0
+           ? `De los ${pulsoFmtNum(acc.con_coordenada_exacta + acc.sin_coordenada_exacta)} accidentes registrados en el distrito, ${pulsoFmtNum(acc.con_coordenada_exacta)} traían coordenada exacta y ${pulsoFmtNum(acc.sin_coordenada_exacta)} no (esos no se pudieron ubicar y quedaron fuera del conteo por radio).`
+           : ""}`;
+
+    const inf = cx.infracciones_distrito_anual;
+    const infTexto = inf
+      ? `<table class="data"><thead><tr><th>Año</th><th class="num">Infracciones en ${cx.distrito.nombre}</th></tr></thead><tbody>${
+          inf.map((f) => `<tr><td>${f.ano}</td><td class="num">${pulsoFmtNum(f.infracciones)}</td></tr>`).join("")
+        }</tbody></table>`
+      : `Infracciones de tránsito del distrito: pendiente (${cx.infracciones_distrito_motivo || "sin datos"}).`;
+
+    const indicadorHtml = cx.siniestros_por_mil_vehiculos != null
+      ? `<div class="headline-sub" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
+           <b>Siniestros por cada mil vehículos (aprox.):</b> ${cx.siniestros_por_mil_vehiculos}
+           — accidentes cercanos dividido entre los vehículos estimados que pasaron por el punto durante ${cx.accidentes_cercanos.rango_anos} (TPD medido × días del período), por mil.
+         </div>`
+      : "";
+
+    coseviHtml = `
+    <!-- COSEVI: capa de contexto, no toca el flujo de calibración/YOLO -->
+    <div class="card">
+      <h2>Contexto de seguridad vial (COSEVI) <span class="tag">cruce con datos abiertos</span></h2>
+      <div class="meta-row"><span>Distrito usado para el cruce</span><span>${cx.distrito.nombre}, ${cx.distrito.canton}</span></div>
+      <div class="headline-sub" style="margin-top:10px">${accTexto}</div>
+      <h3 style="margin:18px 0 8px;font-size:14.5px">Infracciones de tránsito por año (distrito)</h3>
+      ${infTexto}
+      ${indicadorHtml}
+      <div class="headline-sub" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
+        <b>Nota metodológica:</b> Los accidentes mostrados son los que COSEVI logró georreferenciar; el total real de accidentes
+        con víctimas en el distrito puede ser mayor. La tasa por volumen vehicular es una aproximación basada en las mediciones
+        de TPD disponibles en PULSO, no en un conteo continuo.
+      </div>
+    </div>`;
+  }
+
   // La lámina inicial (encabezado) resume TODOS los vuelos, no solo el más
   // reciente — el detalle de cada uno vive en el historial y en la escena
   // medida (más abajo, con selector por vuelo).
@@ -246,6 +292,7 @@
       <h2>Supuestos y método ${multiplesVuelos ? '<span class="tag" id="tag-supuestos-vuelo"></span>' : ""}</h2>
       <ul class="assum-list" id="lista-supuestos"></ul>
     </div>
+    ${coseviHtml}
 
     <footer>PULSO by PlanoExacto — reporte generado automáticamente a partir de video de dron. Cada número aquí viene acompañado de su supuesto. <a href="metodologia.html">Cómo se mide (metodología)</a></footer>
   `;
