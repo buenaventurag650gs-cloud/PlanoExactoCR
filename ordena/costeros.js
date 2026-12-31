@@ -16,6 +16,21 @@
   function texto(el, t) { el.appendChild(document.createTextNode(t)); }
 
   // Quita tildes y signos para que "Sámara" encuentre a "Samara" y al revés.
+  // Los cantones vienen en mayúsculas desde el inventario (SANTA CRUZ). Capitalizar solo la
+  // primera letra daba "Santa cruz": hay que hacerlo palabra por palabra, dejando en minúscula
+  // las partículas que van así en los nombres propios ("La Cruz", "Montes de Oca").
+  var MINUSCULAS = ["de", "del", "la", "las", "los", "y"];
+  // Dos cantones están guardados sin tilde en el inventario y no hay forma de reponérsela
+  // por regla: se corrigen a mano.
+  var CON_TILDE = { "POCOCI": "Pococí", "LIMON": "Limón" };
+  function bonito(s) {
+    if (CON_TILDE[s]) return CON_TILDE[s];
+    return String(s || "").toLowerCase().split(/\s+/).map(function (w, i) {
+      if (i > 0 && MINUSCULAS.indexOf(w) !== -1) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(" ");
+  }
+
   function clave(s) {
     return (s || "").toLowerCase()
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -82,7 +97,7 @@
 
     var don = document.createElement("p");
     don.className = "mut cos-donde";
-    texto(don, "Cantón de " + r.canton.charAt(0) + r.canton.slice(1).toLowerCase());
+    texto(don, "Cantón de " + bonito(r.canton));
     li.appendChild(don);
 
     if (r.gaceta) {
@@ -169,7 +184,7 @@
       det.className = "cos-canton";
       var sum = document.createElement("summary");
       var b = document.createElement("b");
-      texto(b, canton.charAt(0) + canton.slice(1).toLowerCase());
+      texto(b, bonito(canton));
       sum.appendChild(b);
       var n = document.createElement("span");
       n.className = "mut";
