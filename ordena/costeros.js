@@ -1,0 +1,233 @@
+/* ORDENA — índice buscable de planes reguladores costeros.
+ *
+ * Los datos salen de datos/costeros.json, que es el inventario leído del sitio del ICT. La
+ * página existe porque esa información hoy está viva pero inservible: para saber si Tamarindo
+ * tiene plan hay que abrir un acordeón por provincia, otro por cantón y una pestaña por sector.
+ *
+ * Igual que en el resto de ORDENA, acá no se afirma vigencia que no se haya confirmado. Un
+ * sector que el ICT publica sin decir desde cuándo rige se muestra como "sin confirmar", no
+ * como vigente.
+ */
+(function () {
+  "use strict";
+
+  var DATOS = null, PLANOS = [];
+
+  function texto(el, t) { el.appendChild(document.createTextNode(t)); }
+
+  // Quita tildes y signos para que "Sámara" encuentre a "Samara" y al revés.
+  function clave(s) {
+    return (s || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  var ESTADOS = {
+    vigente:                  { etq: "Vigente",                  cls: "ok",   ayuda: "Se confirmó que rige, con su publicación." },
+    vigente_segun_ict:        { etq: "Publicado en La Gaceta",    cls: "ok",   ayuda: "El ICT publica su Gaceta, así que está publicado; falta leerla para sacar número y fecha." },
+    propuesta:                { etq: "Propuesta",                 cls: "warn", ayuda: "El ICT lo publica como propuesta: todavía no es un plan aprobado." },
+    revisar_si_fue_derogado:  { etq: "Puede estar sustituido",    cls: "warn", ayuda: "Hay un plan posterior que pudo haberlo reemplazado." },
+    sin_confirmar:            { etq: "Sin confirmar",             cls: "mut",  ayuda: "El ICT publica el documento pero no aclara desde cuándo rige." }
+  };
+
+  function aplanar(d) {
+    var out = [];
+    Object.keys(d.cantones || {}).forEach(function (canton) {
+      var c = d.cantones[canton];
+      (c.sectores || []).forEach(function (s) {
+        out.push({
+          canton: canton,
+          cantonCod: c.cantonCod,
+          sector: s.sector,
+          nombreICT: s.nombreICT || null,
+          integral: !!s.integral,
+          estado: s.estado,
+          gaceta: s.gaceta,
+          docs: s.documentosICT || [],
+          enlaces: s.documentos || [],
+          // la bitácora interna de verificación va después de "||" y no se muestra
+          nota: (s.nota || "").split("||")[0].trim(),
+          k: clave(canton + " " + s.sector + " " + (s.nombreICT || "") + " " + (s.documentosICT || []).join(" "))
+        });
+      });
+    });
+    return out;
+  }
+
+  function tarjeta(r) {
+    var li = document.createElement("li");
+    li.className = "cos-item";
+
+    var cab = document.createElement("div");
+    cab.className = "cos-cab";
+    var b = document.createElement("b");
+    texto(b, r.sector);
+    cab.appendChild(b);
+
+    var est = ESTADOS[r.estado] || ESTADOS.sin_confirmar;
+    var chip = document.createElement("span");
+    chip.className = "cos-chip " + est.cls;
+    chip.title = est.ayuda;
+    texto(chip, est.etq);
+    cab.appendChild(chip);
+
+    if (r.integral) {
+      var pri = document.createElement("span");
+      pri.className = "cos-chip pri";
+      pri.title = "Plan regulador integral: cubre varias playas de un mismo tramo de costa.";
+      texto(pri, "Integral");
+      cab.appendChild(pri);
+    }
+    li.appendChild(cab);
+
+    var don = document.createElement("p");
+    don.className = "mut cos-donde";
+    texto(don, "Cantón de " + r.canton.charAt(0) + r.canton.slice(1).toLowerCase());
+    li.appendChild(don);
+
+    if (r.gaceta) {
+      var g = document.createElement("p");
+      g.className = "cos-gaceta";
+      texto(g, r.gaceta);
+      li.appendChild(g);
+    }
+    if (r.nota) {
+      var n = document.createElement("p");
+      n.className = "mut";
+      texto(n, r.nota);
+      li.appendChild(n);
+    }
+    if (r.docs.length) {
+      var d = document.createElement("p");
+      d.className = "mut cos-docs";
+      texto(d, "El ICT publica: " + r.docs.join("; ") + ".");
+      li.appendChild(d);
+    }
+    r.enlaces.forEach(function (e) {
+      var a = document.createElement("a");
+      a.href = e.url; a.target = "_blank"; a.rel = "noopener";
+      a.className = "cos-enlace";
+      texto(a, e.titulo + " →");
+      li.appendChild(a);
+    });
+    return li;
+  }
+
+  function buscar(q) {
+    var res = document.getElementById("resultados");
+    var todos = document.getElementById("todos");
+    var cont = document.getElementById("contador");
+    res.innerHTML = "";
+
+    var k = clave(q);
+    if (!k) {
+      todos.hidden = false;
+      cont.textContent = PLANOS.length + " sectores con plan regulador costero, en " +
+        Object.keys(DATOS.cantones).length + " cantones.";
+      return;
+    }
+    todos.hidden = true;
+
+    var hits = PLANOS.filter(function (r) { return r.k.indexOf(k) !== -1; });
+    cont.textContent = hits.length === 0 ? "" :
+      hits.length === 1 ? "1 sector encontrado." : hits.length + " sectores encontrados.";
+
+    if (!hits.length) {
+      var vacio = document.createElement("div");
+      vacio.className = "cos-vacio";
+      var p1 = document.createElement("p");
+      texto(p1, "No aparece ningún sector con ese nombre.");
+      vacio.appendChild(p1);
+      var p2 = document.createElement("p");
+      p2.className = "mut";
+      texto(p2, "Que no aparezca puede querer decir dos cosas muy distintas: que esa playa no " +
+        "tiene plan regulador costero, o que lo tiene con otro nombre. El ICT nombra los sectores " +
+        "por tramo de costa y no siempre por la playa más conocida: Cabuya y Montezuma van juntas, " +
+        "y Zancudo aparece como Punta Zancudo. Pruebe con el cantón o con una playa vecina.");
+      vacio.appendChild(p2);
+      res.appendChild(vacio);
+      return;
+    }
+
+    var ul = document.createElement("ul");
+    ul.className = "cos-lista";
+    hits.forEach(function (r) { ul.appendChild(tarjeta(r)); });
+    res.appendChild(ul);
+  }
+
+  function pintarTodos() {
+    var cont = document.getElementById("todos");
+    cont.innerHTML = "";
+    var h2 = document.createElement("h2");
+    texto(h2, "Todos los sectores, por cantón");
+    cont.appendChild(h2);
+
+    Object.keys(DATOS.cantones).sort().forEach(function (canton) {
+      var secs = PLANOS.filter(function (r) { return r.canton === canton; });
+      if (!secs.length) return;
+      var det = document.createElement("details");
+      det.className = "cos-canton";
+      var sum = document.createElement("summary");
+      var b = document.createElement("b");
+      texto(b, canton.charAt(0) + canton.slice(1).toLowerCase());
+      sum.appendChild(b);
+      var n = document.createElement("span");
+      n.className = "mut";
+      texto(n, " — " + secs.length + (secs.length === 1 ? " sector" : " sectores"));
+      sum.appendChild(n);
+      det.appendChild(sum);
+      var ul = document.createElement("ul");
+      ul.className = "cos-lista";
+      secs.forEach(function (r) { ul.appendChild(tarjeta(r)); });
+      det.appendChild(ul);
+      cont.appendChild(det);
+    });
+  }
+
+  function pintarFuentes() {
+    var cont = document.getElementById("fuentes");
+    cont.innerHTML = "";
+    var h2 = document.createElement("h2");
+    texto(h2, "De dónde sale");
+    cont.appendChild(h2);
+    var p = document.createElement("p");
+    p.className = "mut";
+    texto(p, "Inventario leído de la página de Zona Marítimo Terrestre del Instituto Costarricense " +
+      "de Turismo" + (DATOS.actualizado ? ", al " + DATOS.actualizado : "") + ", complementado con los " +
+      "reglamentos municipales publicados en el SINALEVI de la Procuraduría General de la República, " +
+      "que recoge varios planes que el ICT no lista. Los documentos enlazados son del ICT.");
+    cont.appendChild(p);
+    var p2 = document.createElement("p");
+    p2.className = "mut";
+    texto(p2, "El ICT no publica la cartografía en formato SIG: solo PDF y láminas en imagen. Por eso " +
+      "acá se puede decir si una playa tiene plan y dónde está el documento, pero todavía no dibujar " +
+      "sus zonas en un mapa.");
+    cont.appendChild(p2);
+  }
+
+  fetch("datos/costeros.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      DATOS = d;
+      PLANOS = aplanar(d);
+      pintarTodos();
+      pintarFuentes();
+      var caja = document.getElementById("q");
+      var t = null;
+      caja.addEventListener("input", function () {
+        clearTimeout(t);
+        t = setTimeout(function () { buscar(caja.value); }, 120);
+      });
+      // permite llegar con ?q=tamarindo desde fuera
+      var q = new URLSearchParams(location.search).get("q");
+      if (q) { caja.value = q; }
+      buscar(caja.value);
+    })
+    .catch(function (e) {
+      var res = document.getElementById("resultados");
+      var p = document.createElement("p");
+      p.className = "mut";
+      texto(p, "No se pudo cargar el inventario costero: " + e.message);
+      res.appendChild(p);
+    });
+})();

@@ -39,6 +39,13 @@ const LIBRE = new Set([
   // Metodología veía la pantalla de "Entrar". Pasa lo mismo con "/" e "/index.html": los dos
   // están arriba porque / es a donde cae index.html después de la misma redirección.
   "/metodologia",
+  // El índice costero es público a propósito: los datos son del ICT, que ya los publica
+  // abiertos, y sirve de puerta de entrada (alguien busca "plan regulador Tamarindo" y cae
+  // acá). Van las dos rutas, con y sin extensión, por la redirección de Cloudflare explicada
+  // arriba; sin la de abajo, un visitante sin cuenta terminaría en el login.
+  "/costeros.html",
+  "/costeros",
+  "/costeros.js",
   "/ordena.css",
   "/app.js",
   "/favicon.svg",

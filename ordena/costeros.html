@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" data-app="oliva">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Tiene plan regulador esta playa? · Planes reguladores costeros de Costa Rica · ORDENA</title>
+<meta name="description" content="Busque una playa de Costa Rica y vea si tiene plan regulador costero en la zona marítimo terrestre, en qué estado está y qué documentos publica el ICT. 95 sectores en 16 cantones.">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
+<link rel="stylesheet" href="ordena.css">
+</head>
+<body>
+<div class="franja"></div>
+<header class="top">
+  <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Ordena</span></span></a>
+  <nav>
+    <a href="index.html">Mapa nacional</a>
+    <a href="metodologia.html">Metodología</a>
+    <a href="visor.html">Visor normativo</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div style="padding:22px 0 0">
+    <p class="eyebrow">Zona marítimo terrestre</p>
+    <h1>¿Tiene plan regulador esta playa?</h1>
+    <p class="mut" style="max-width:72ch">
+      En la zona marítimo terrestre no se otorgan concesiones donde no hay plan regulador
+      costero aprobado. Saber si una playa lo tiene es el primer paso de cualquier trámite, y
+      hoy esa respuesta está repartida en un acordeón del sitio del ICT que hay que abrir
+      provincia por provincia. Acá está junta y se busca por nombre.
+    </p>
+  </div>
+
+  <div class="buscador-costero">
+    <label for="q" class="sr-only">Buscar una playa, un sector o un cantón</label>
+    <input type="search" id="q" placeholder="Escriba una playa: Tamarindo, Zancudo, Sámara, Dominical…"
+           autocomplete="off" spellcheck="false">
+    <p class="mut" id="contador"></p>
+  </div>
+
+  <section id="resultados" aria-live="polite"></section>
+
+  <section id="todos" aria-label="Todos los sectores por cantón"></section>
+
+  <section class="explica" id="explica">
+    <h2>Qué es, y qué no es</h2>
+    <p>
+      Un <b>plan regulador costero</b> no es el plan regulador de un cantón. Son dos
+      instrumentos distintos y conviene no confundirlos.
+    </p>
+    <ul>
+      <li><b>El plan regulador del cantón</b> se rige por la Ley de Planificación Urbana (Ley
+        4240), lo aprueba el INVU y cubre todo el territorio cantonal.</li>
+      <li><b>El plan regulador costero</b> se rige por la Ley sobre la Zona Marítimo Terrestre
+        (Ley 6043), lo aprueban el ICT y el INVU juntos, y cubre solo la zona restringida de la
+        zona marítimo terrestre de un sector de playa.</li>
+    </ul>
+    <p>
+      Por eso un cantón puede tener muchos planes costeros y aun así no tener planificado su
+      territorio: la planificación de la costa se fue haciendo playa por playa, donde creció el
+      turismo. Tener plan costero tampoco significa que el cantón esté ordenado, y por eso en
+      ORDENA un plan costero nunca entra en el índice de intensidad urbana ni en el ranking
+      cantonal: una franja de playa y un cantón entero no son comparables.
+    </p>
+    <p class="mut">
+      La zona marítimo terrestre es, por el artículo 1 de la Ley 6043, propiedad inalienable del
+      Estado. Los primeros 50 metros desde la pleamar ordinaria son zona pública y no se
+      conceden; los siguientes 150 son la zona restringida, que es donde se otorgan concesiones
+      y donde aplica la zonificación de estos planes.
+    </p>
+  </section>
+
+  <section class="fuentes" id="fuentes"></section>
+</main>
+
+<script src="costeros.js"></script>
+</body>
+</html>
