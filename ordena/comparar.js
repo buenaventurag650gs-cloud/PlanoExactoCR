@@ -279,7 +279,9 @@
       if (d.sinRevisar) {
         var av = document.createElement("span");
         av.className = "mut";
-        texto(av, " " + d.sinRevisar + " de sus equivalencias todavía no las ha revisado una persona.");
+        texto(av, d.sinRevisar === d.total
+          ? " Ninguna de sus " + d.total + " equivalencias la ha revisado todavía una persona."
+          : " " + d.sinRevisar + " de sus " + d.total + " equivalencias todavía no las ha revisado una persona.");
         li.appendChild(av);
       }
       ul.appendChild(li);
