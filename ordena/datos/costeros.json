@@ -1496,5 +1496,12 @@
    "mejorCandidato": "PRI Avellanas-Junquillal (Santa Cruz, 2017): es el más grande y moderno, y el ICT publica un ATLAS además de la lámina — un atlas suele venir en mejor calidad y con grilla de coordenadas."
   }
  },
- "comoSeLeyoElICT": "El inventario de sectores y documentos se leyó del DOM de la página de ZMT del ICT el 2026-12-31. La página arma cada cantón con pares de identificadores: #rlta-<sector> es la pestaña con el nombre y #rlta-panel-<sector> es el contenido con los archivos. Por eso un barrido de texto plano NO logra asociar archivo con sector (los nombres salen primero y los paneles después, y todo queda pegado al último sector): hay que emparejar por esos identificadores. Queda anotado para no repetir el error. Script: scripts/merge_ict_costeros.py"
+ "comoSeLeyoElICT": "El inventario de sectores y documentos se leyó del DOM de la página de ZMT del ICT el 2026-12-31. La página arma cada cantón con pares de identificadores: #rlta-<sector> es la pestaña con el nombre y #rlta-panel-<sector> es el contenido con los archivos. Por eso un barrido de texto plano NO logra asociar archivo con sector (los nombres salen primero y los paneles después, y todo queda pegado al último sector): hay que emparejar por esos identificadores. Queda anotado para no repetir el error. Script: scripts/merge_ict_costeros.py",
+ "solicitudICT": {
+  "documento": "docs/solicitud-ict.md",
+  "estado": "borrador, sin enviar",
+  "queSePide": "Las coberturas vectoriales de zonificación de los 95 sectores, en CRTM05, más el listado completo con sus datos de Gaceta y las capas de delimitación de la ZMT.",
+  "porQuePuedeFuncionar": "El Manual de Elaboración de Planes Reguladores Costeros, que el propio ICT aprobó, exige que la información se procese en formato shp o similar mediante SIG y en CRTM05; y el reglamento del PRI Matapalo-Barú, publicado en La Gaceta, cita como fuente la \"Base Sistema de Información Geográfico, ICT\". Los archivos existen por normativa propia del ICT.",
+  "siDicenQueNo": "La solicitud pide que, de no conservar vectoriales, lo declaren por escrito. Esa respuesta cierra la vía institucional y justifica digitalizar las láminas sobre la línea de costa y los mojones del SNIT."
+ }
 }
