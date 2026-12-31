@@ -322,6 +322,33 @@
       tituloCos.appendChild(subCos);
       cajaCos.appendChild(tituloCos);
 
+      // Resumen por estado antes de la lista. Con cantones como Santa Cruz (19 sectores) o
+      // Puntarenas y Osa (14 cada uno), volcar la lista entera de entrada es un muro de texto:
+      // primero el conteo, y el detalle queda plegado para quien lo quiera.
+      var cuenta = { vigente: 0, publicado: 0, propuesta: 0, sinConfirmar: 0 };
+      secs.forEach(function (s) {
+        if (s.estado === "vigente") cuenta.vigente++;
+        else if (s.estado === "vigente_segun_ict") cuenta.publicado++;
+        else if (s.estado === "propuesta") cuenta.propuesta++;
+        else cuenta.sinConfirmar++;
+      });
+      var resumen = [];
+      if (cuenta.vigente) resumen.push(cuenta.vigente + " con vigencia confirmada");
+      if (cuenta.publicado) resumen.push(cuenta.publicado + " publicados en La Gaceta");
+      if (cuenta.propuesta) resumen.push(cuenta.propuesta + " en propuesta");
+      if (cuenta.sinConfirmar) resumen.push(cuenta.sinConfirmar + " sin vigencia confirmada");
+      if (resumen.length) {
+        var pRes = document.createElement("p");
+        pRes.className = "mut";
+        texto(pRes, resumen.join(" · "));
+        cajaCos.appendChild(pRes);
+      }
+
+      var detCos = document.createElement("details");
+      var sumCos = document.createElement("summary");
+      texto(sumCos, "Ver el detalle sector por sector");
+      detCos.appendChild(sumCos);
+
       var ulCos = document.createElement("ul");
       ulCos.className = "gacetas-lista";
       secs.forEach(function (s) {
@@ -332,17 +359,29 @@
         var detalle = [];
         if (s.integral) detalle.push("plan integral (PRI): cubre varias playas");
         detalle.push(s.estado === "vigente" ? "vigente"
+          : s.estado === "vigente_segun_ict" ? "publicado en La Gaceta según el ICT"
           : s.estado === "propuesta" ? "propuesta, no es plan aprobado"
+          : s.estado === "revisar_si_fue_derogado" ? "puede haber sido sustituido por un plan posterior"
           : "el ICT publica el documento pero no aclara si está vigente");
         if (s.gaceta) detalle.push(s.gaceta);
         var sp = document.createElement("span");
         texto(sp, " — " + detalle.join(" · "));
         liCos.appendChild(sp);
-        if (s.nota) {
+        // Las notas traen, después de "||", la bitácora interna de cuándo y cómo se verificó
+        // el dato. Eso es para nosotros, no para quien visita: acá se muestra solo lo de antes.
+        var notaPublica = (s.nota || "").split("||")[0].trim();
+        if (notaPublica) {
           var notaCos = document.createElement("span");
           notaCos.className = "mut";
-          texto(notaCos, " " + s.nota);
+          texto(notaCos, " " + notaPublica);
           liCos.appendChild(notaCos);
+        }
+        // Títulos de los archivos que el ICT publica para ese sector (datos/costeros.json).
+        if (s.documentosICT && s.documentosICT.length) {
+          var pDocs = document.createElement("span");
+          pDocs.className = "mut";
+          texto(pDocs, " Publica el ICT: " + s.documentosICT.join("; ") + ".");
+          liCos.appendChild(pDocs);
         }
         (s.documentos || []).forEach(function (doc) {
           var aDoc = document.createElement("a");
@@ -353,7 +392,8 @@
         });
         ulCos.appendChild(liCos);
       });
-      cajaCos.appendChild(ulCos);
+      detCos.appendChild(ulCos);
+      cajaCos.appendChild(detCos);
 
       var avisoCos = document.createElement("p");
       avisoCos.className = "mut";

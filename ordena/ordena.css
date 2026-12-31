@@ -92,6 +92,11 @@
 .ficha-canton .costero-doc { border-top: 0; margin-top: 16px; padding: 12px 14px; border-radius: 9px; border: 1px solid var(--costero, #2f6f8f); background: var(--costero-soft, rgba(47, 111, 143, .07)); }
 .ficha-canton .costero-doc .gacetas-lista { color: var(--ink); }
 .ficha-canton .costero-doc .gacetas-lista li { margin-bottom: 10px; }
+/* Cantones como Santa Cruz llegan a 19 sectores costeros: el detalle va plegado para que la
+   ficha no se convierta en un muro, y el conteo por estado queda visible arriba. */
+.ficha-canton .costero-doc summary { cursor: pointer; font-weight: 600; margin: 6px 0; color: var(--costero, #2f6f8f); }
+.ficha-canton .costero-doc summary:hover { text-decoration: underline; }
+.ficha-canton .costero-doc details[open] summary { margin-bottom: 10px; }
 .bandera-costero { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; white-space: nowrap; border: 1px solid var(--costero, #2f6f8f); color: var(--costero, #2f6f8f); }
 .ficha-canton .compartir { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .ficha-canton .compartir button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer; }
