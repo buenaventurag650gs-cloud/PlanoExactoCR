@@ -128,11 +128,33 @@ Ya están conectadas: cobertura REDD 2021, lluvia, temperatura media y evapotran
 anuales del IMN. Probado componiendo M2.2.01 para Montes de Oca: lámina de 4490×1778 px con
 la mancha de cobertura pintada.
 
-Dos límites que conviene tener claros:
+**Leyenda: resuelta el 2026-12-31.** No por el camino obvio. Pedida como imagen
+(`GetLegendGraphic` en PNG), la del Mapa de Cobertura mide 427 × 2443 px —81 clases— y no cabe
+en ninguna lámina; el parámetro de columnas de GeoServer no reordena leyendas de ráster, así
+que tampoco hay cómo achicarla. Se pide entonces **en JSON**, que trae el colormap crudo
+(etiqueta, valor y color de cada clase), y la leyenda se arma en el atlas:
+
+1. Se agrupa por color. Las 81 clases colapsan a **13 colores**, porque las cohortes de edad
+   ("Bmhp primario", "Bmhp 1985", "Bmhp 1986-1991"…) se dibujan todas igual. La etiqueta de
+   cada grupo es el prefijo común de sus clases, que es justo lo que se ve: "Bmhp".
+2. Se muestrea la imagen ya descargada para ver **qué colores salen de verdad en ese cantón**,
+   con tolerancia (el reescalado del servidor inventa colores intermedios en los bordes) y un
+   mínimo de píxeles por clase.
+
+Resultado probado en M2.2.01 para Montes de Oca: de 81 clases quedan **7 filas** — Bmhp, Bh,
+Cultivos anuales, Cultivo permanente, Pastizales, Areas Urbanas y Otras tierras. Es el mismo
+criterio que el atlas ya usaba para las capas vectoriales: una entrada por categoría realmente
+presente, no el catálogo completo de la fuente.
+
+Pendientes conocidos:
 - Una capa ráster **no se puede consultar por clic ni medir**: es una imagen, no polígonos.
   Para calcular áreas por clase hace falta el dato vectorial, que estas fuentes no publican.
-- **Todavía no se dibuja la leyenda.** El servidor la ofrece por `GetLegendGraphic`, pero el
-  atlas no la trae aún. Para un mapa de cobertura con decenas de clases, eso hace falta.
+- Las etiquetas son las de la fuente, sin traducir: "Bmhp", "Bh", "Bs" vienen así del MINAE y
+  no se inventó una expansión. Si se quieren nombres completos, `simbologia.json` ya tiene el
+  mecanismo de "etiquetas" que se usó para los códigos de Geología.
+- Las capas del **Atlas Climático del IMN no publican colormap**: su leyenda JSON solo dice
+  "Raster". Se ve el color pero el servicio no dice qué valor representa. La lámina lo avisa en
+  el pie de fuentes en vez de inventar una escala.
 
 ### Nodos que NO respondieron (probados el 2026-12-31 desde el navegador)
 - `tramites.geologia.go.cr` (DGM, investigación y geoservicios) — respuesta vacía.
