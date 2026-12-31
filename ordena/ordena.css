@@ -313,3 +313,10 @@
 .explica { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--linea, #e6e1d6); max-width: 74ch; }
 .explica ul { padding-left: 18px; }
 .explica li { margin-bottom: 7px; }
+
+/* Seguimiento del proceso (capa del Colegio de Ingenieros Topógrafos, consultada en vivo).
+   Se distingue del bloque del INVU para que quede claro que es otra fuente. */
+.ficha-canton .seguimiento-doc { border-top: 0; margin-top: 14px; padding: 11px 13px; border-radius: 9px;
+  border: 1px solid var(--linea, #d6d0c4); background: rgba(0, 0, 0, .02); }
+.ficha-canton .seguimiento-doc dl { margin: 6px 0; }
+.aviso-discrepa { border-left: 3px solid #9a6a1f; padding-left: 9px; margin-top: 8px; }

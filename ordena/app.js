@@ -218,6 +218,59 @@
     est.appendChild(document.createTextNode(p.cat || "no reportado"));
     fichaCuerpo.appendChild(est);
 
+    // Segunda fuente para lo mismo: el seguimiento por cantón que mantiene el Colegio de
+    // Ingenieros Topógrafos a partir de datos de MIVAH e INVU. Se consulta EN VIVO desde el
+    // navegador de quien visita, sin guardar copia, igual que se hace con la zonificación de
+    // Escazú: así el dato se mantiene solo y no republicamos nada que no sea nuestro.
+    // Vale la pena aunque se solape con el INVU, porque dice cosas que el listado no dice: en
+    // qué fase va el proceso, si la municipalidad tiene acompañamiento del INVU, y una
+    // observación escrita a mano que a veces nombra hasta la consultora a cargo.
+    var cajaSeg = document.createElement("div");
+    cajaSeg.className = "enlaces-doc seguimiento-doc";
+    cajaSeg.hidden = true;
+    fichaCuerpo.appendChild(cajaSeg);
+    pedirSeguimiento(p.canton).then(function (s) {
+      if (!s) return;
+      cajaSeg.hidden = false;
+      var tit = document.createElement("p");
+      tit.innerHTML = "<b>Seguimiento del proceso</b>";
+      var sub = document.createElement("span");
+      sub.className = "mut";
+      texto(sub, " — Colegio de Ingenieros Topógrafos, con datos de MIVAH e INVU" +
+        (s.version ? ", al " + s.version : ""));
+      tit.appendChild(sub);
+      cajaSeg.appendChild(tit);
+
+      var dls = document.createElement("dl");
+      fila(dls, "Cobertura del plan", s.estado_pr);
+      fila(dls, "Situación", s.clasificacion);
+      // El campo trae prefijos de orden como "1-" o "3-" que no aportan nada a quien lee.
+      fila(dls, "Fase del proceso", (s.proceso || "").replace(/^\s*\d+(\.\d+)?\s*-\s*/, "") || null);
+      fila(dls, "Acompañamiento del INVU", s.acompa_invu);
+      cajaSeg.appendChild(dls);
+
+      if (s.observ) {
+        var obs = document.createElement("p");
+        obs.className = "mut";
+        texto(obs, s.observ);
+        cajaSeg.appendChild(obs);
+      }
+
+      // Cuando las dos fuentes oficiales no coinciden, eso es información, no un error que
+      // haya que esconder: se señala y se deja que quien lee saque su conclusión.
+      var invuDice = p.si;
+      var cfiaDice = s.estado_pr === "PR Total" || s.estado_pr === "PR Parcial";
+      if (invuDice !== cfiaDice) {
+        var choca = document.createElement("p");
+        choca.className = "mut aviso-discrepa";
+        texto(choca, "Ojo: las dos fuentes no coinciden. El listado del INVU da este cantón como " +
+          (invuDice ? "CON" : "SIN") + " plan regulador vigente, y este seguimiento lo clasifica como «" +
+          s.estado_pr + "». Puede ser por la fecha de corte de cada uno, o porque miden cosas " +
+          "distintas: el INVU reporta vigencia y este seguimiento reporta cobertura del territorio.");
+        cajaSeg.appendChild(choca);
+      }
+    });
+
     // Actualización en curso que se sabe por otra vía (trabajo profesional, anuncios
     // municipales, la consultora a cargo), más allá de lo que dice el listado del INVU
     // arriba — ver datos/actualizaciones.json. Va primero porque es lo más nuevo que se sabe
@@ -800,6 +853,32 @@
     return fetch("datos/costeros.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : { cantones: {} }; })
       .catch(function () { return { cantones: {} }; });
+  }
+
+  // Seguimiento del proceso de plan regulador por cantón, consultado EN VIVO contra la capa
+  // pública del Colegio de Ingenieros Topógrafos (derivada de MIVAH e INVU, según sus propios
+  // metadatos). No se guarda copia: la capa permite consultas desde otro origen, así que la
+  // pide el navegador de quien visita. Si el servicio está caído o cambia, la ficha se dibuja
+  // igual sin esta sección — por eso todo el bloque va en un catch que devuelve null.
+  var SEGUIMIENTO = null; // se pide una sola vez y se guarda en memoria para toda la sesión
+  function pedirSeguimiento(canton) {
+    if (!SEGUIMIENTO) {
+      var base = "https://services6.arcgis.com/j6OiZLnfzdHniNFa/arcgis/rest/services/" +
+                 "Estado_Planes_Reguladores_WFL1/FeatureServer/0/query";
+      var campos = "canton,cod_canton,estado_pr,proceso,clasificacion,acompa_invu,version,observ";
+      SEGUIMIENTO = fetch(base + "?where=1%3D1&outFields=" + campos +
+                          "&returnGeometry=false&resultRecordCount=200&f=json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          var porCanton = {};
+          ((j && j.features) || []).forEach(function (f) {
+            if (f.attributes && f.attributes.canton) porCanton[clave(f.attributes.canton)] = f.attributes;
+          });
+          return porCanton;
+        })
+        .catch(function () { return {}; });
+    }
+    return SEGUIMIENTO.then(function (m) { return m[clave(canton)] || null; });
   }
 
   cargarRankingIIU();

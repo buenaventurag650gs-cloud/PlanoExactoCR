@@ -618,8 +618,15 @@
    "servicio": "https://services6.arcgis.com/j6OiZLnfzdHniNFa/arcgis/rest/services/Estado_Planes_Reguladores_WFL1/FeatureServer/0",
    "licencia": "licenseInfo y copyrightText vacíos. Creado y modificado en agosto de 2026.",
    "porQueImporta": "Es exactamente la 'Prioridad 3' que pidió el usuario: con esta capa, ORDENA puede pintar el mapa nacional de qué cantón tiene PR (total o parcial) y cuál no, sin depender de que el servidor propio del MIVAH (sig.mivah.go.cr) esté disponible — que hoy no lo está (ver mivah-estado-distrital-inalcanzable). Es un buen respaldo/alternativa a ese servidor mientras tanto.",
-   "pendiente": "Falta decidir dónde se engancha esta capa en el código (la portada pública de ORDENA, que ya tiene su propio mapa de huecos basado en el listado del INVU) y si conviene cruzarla contra ese listado o reemplazarlo. Es una decisión de producto, no solo de datos — queda para la próxima sesión de trabajo en el código.",
-   "estado": "verificada_pendiente_de_enganchar_en_portada"
+   "estado": "en_uso",
+   "enUso": {
+    "desde": "2026-12-31",
+    "donde": "Ficha de cantón de la portada pública, sección \"Seguimiento del proceso\".",
+    "como": "Consultada EN VIVO desde el navegador de quien visita (la capa permite peticiones desde otro origen), sin guardar copia nuestra. Mismo criterio que con la zonificación de Escazú.",
+    "queAporta": "Dice cosas que el listado del INVU no dice: en qué fase va el proceso de cada municipalidad, si tiene acompañamiento del INVU, y una observación escrita a mano que a veces nombra la consultora a cargo y qué ayuda necesita la municipalidad.",
+    "cobertura": "58 cantones de los 84, al 2026-12-31. Reparto: 34 sin PR, 18 con PR parcial, 6 con PR total. Por situación: 21 en proceso de actualización, 18 haciendo su plan por primera vez, 17 sin plan y sin proceso, 2 con plan vigente. Solo 6 de los 58 tienen acompañamiento del INVU.",
+    "siSeCae": "Si el servicio no responde, la ficha se dibuja igual sin esta sección: todo el bloque va dentro de un catch."
+   }
   },
   {
    "id": "mivah-estado-distrital-inalcanzable",
