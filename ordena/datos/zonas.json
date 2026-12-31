@@ -41,7 +41,7 @@
    "cantonCod": "102",
    "codigo": "ZPCE",
    "nombre": "Zona protectora de los Cerros de Escazú",
-   "transecto": "T0",
+   "transecto": "R0",
    "clasificaciones": [
     "proteccion"
    ],
@@ -66,12 +66,12 @@
    "cantonCod": "102",
    "codigo": "ZNCBA",
    "nombre": "Zona de no construcción Bajo Anonos",
-   "transecto": "T0",
+   "transecto": "R0",
    "clasificaciones": [
     "riesgo"
    ],
    "revisado": false,
-   "nota": "Prohibición de construir por riesgo. Equivale a T0 por efecto, aunque su origen es de amenaza y no de conservación.",
+   "nota": "Prohibición de construir por riesgo. Equivale a R0 por efecto, aunque su origen es de amenaza y no de conservación.",
    "parametros": {
     "coberturaMax": {
      "v": 0,
@@ -91,10 +91,10 @@
    "cantonCod": "102",
    "codigo": "ZAG",
    "nombre": "Zona Amortiguamiento Agrícola",
-   "transecto": "T2b",
+   "transecto": "R2b",
    "clasificaciones": [],
    "revisado": false,
-   "nota": "DUDA: se llama de amortiguamiento agrícola pero el plan le da 75% de cobertura, que no corresponde a un rural puro. Por eso T2b (rural mosaico) y no T2a. Hay que revisarlo contra el reglamento.",
+   "nota": "DUDA: se llama de amortiguamiento agrícola pero el plan le da 75% de cobertura, que no corresponde a un rural puro. Por eso R2b (rural mosaico) y no R2a. Hay que revisarlo contra el reglamento.",
    "parametros": {
     "coberturaMax": {
      "v": 75,
@@ -559,7 +559,7 @@
    "cantonCod": "301",
    "codigo": "ZP",
    "nombre": "Zona de Protección",
-   "transecto": "T0",
+   "transecto": "R0",
    "clasificaciones": [
     "proteccion"
    ],
@@ -580,7 +580,7 @@
    "cantonCod": "301",
    "codigo": "ZPRQ",
    "nombre": "Zona de Protección de Ríos y Quebradas",
-   "transecto": "T0",
+   "transecto": "R0",
    "clasificaciones": [
     "proteccion"
    ],
@@ -601,12 +601,12 @@
    "cantonCod": "301",
    "codigo": "ZPP",
    "nombre": "Zona de Protección Paisajística",
-   "transecto": "T1",
+   "transecto": "R1",
    "clasificaciones": [
     "proteccion"
    ],
    "revisado": false,
-   "nota": "Protege el paisaje sin prohibir del todo: por eso T1 y no T0.",
+   "nota": "Protege el paisaje sin prohibir del todo: por eso R1 y no R0.",
    "parametros": {
     "alturaMax": {
      "v": null,
@@ -622,7 +622,7 @@
    "cantonCod": "301",
    "codigo": "ZAG",
    "nombre": "Zona Agropecuaria",
-   "transecto": "T2a",
+   "transecto": "R2a",
    "clasificaciones": [],
    "revisado": false,
    "nota": "Mismo código ZAG que en Escazú, pero acá es agropecuaria plena y allá es de amortiguamiento. Otra prueba de que el código no se compara entre cantones.",
@@ -641,7 +641,7 @@
    "cantonCod": "301",
    "codigo": "ZR",
    "nombre": "Zona Rural",
-   "transecto": "T2b",
+   "transecto": "R2b",
    "clasificaciones": [],
    "revisado": false,
    "nota": null,
@@ -1624,7 +1624,7 @@
    "transecto": "T3",
    "clasificaciones": [],
    "revisado": false,
-   "nota": "DUDOSA, revisar: tiene la misma densidad y lote mínimo que la zona agropecuaria (10 viv/ha, 1000 m2), lo que la empujaría a T2b rural mosaico, pero su cobertura es 70% contra el 25% de ZAG, o sea permite mucha más construcción. Se dejó en T3 por la cobertura; es la equivalencia menos firme de Paraíso.",
+   "nota": "DUDOSA, revisar: tiene la misma densidad y lote mínimo que la zona agropecuaria (10 viv/ha, 1000 m2), lo que la empujaría a R2b rural mosaico, pero su cobertura es 70% contra el 25% de ZAG, o sea permite mucha más construcción. Se dejó en T3 por la cobertura; es la equivalencia menos firme de Paraíso.",
    "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
    "parametros": {
     "coberturaMax": {
@@ -1660,7 +1660,7 @@
    "cantonCod": "302",
    "codigo": "ZAG",
    "nombre": "Zona agropecuaria",
-   "transecto": "T2a",
+   "transecto": "R2a",
    "clasificaciones": [],
    "revisado": false,
    "nota": "Art. 21: vivienda unifamiliar de menos de 300 m2 como uso conforme; condicionales como hoteles topados en 12 habitaciones por hectárea con lote mínimo de 2 ha. Cobertura 25% y altura 7 m / 2 pisos. El Anexo trae dos filas (lote mínimo 1000 y 5000 m2 según subzona); se registró la de 1000.",
@@ -1699,12 +1699,12 @@
    "cantonCod": "302",
    "codigo": "ZP",
    "nombre": "Zona de protección",
-   "transecto": "T1",
+   "transecto": "R1",
    "clasificaciones": [
     "proteccion"
    ],
    "revisado": false,
-   "nota": "NO es T0. El artículo 18 permite vivienda unifamiliar de menos de 300 m2 como uso conforme, y condicionalmente instalaciones turísticas hasta 1000 m2. Con 1 viv/ha, lote mínimo 7000 m2 y 10% de cobertura es una zona de restricción fuerte, no de prohibición: por eso T1 (Natural y recarga, Restringir) y no T0 (Prohibir). Es justo el tipo de matiz que solo aparece leyendo el reglamento y no el nombre de la zona.",
+   "nota": "NO es R0. El artículo 18 permite vivienda unifamiliar de menos de 300 m2 como uso conforme, y condicionalmente instalaciones turísticas hasta 1000 m2. Con 1 viv/ha, lote mínimo 7000 m2 y 10% de cobertura es una zona de restricción fuerte, no de prohibición: por eso R1 (Natural y recarga, Restringir) y no R0 (Prohibir). Es justo el tipo de matiz que solo aparece leyendo el reglamento y no el nombre de la zona.",
    "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
    "parametros": {
     "coberturaMax": {
@@ -1812,12 +1812,12 @@
    "cantonCod": "302",
    "codigo": "EC",
    "nombre": "Embalse de Cachí",
-   "transecto": "T0",
+   "transecto": "R0",
    "clasificaciones": [
     "proteccion"
    ],
    "revisado": false,
-   "nota": "Cuerpo de agua: el embalse del ICE. No aparece en el Anexo No.1 de parámetros urbanos, o sea el plan no le fija intensidad de desarrollo porque no hay nada que construir. Se asigna T0 (Prohibir). Revisar si conviene más ZE por tratarse de infraestructura hidroeléctrica con régimen propio del ICE.",
+   "nota": "Cuerpo de agua: el embalse del ICE. No aparece en el Anexo No.1 de parámetros urbanos, o sea el plan no le fija intensidad de desarrollo porque no hay nada que construir. Se asigna R0 (Prohibir). Revisar si conviene más ZE por tratarse de infraestructura hidroeléctrica con régimen propio del ICE.",
    "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
    "parametros": {
     "coberturaMax": {

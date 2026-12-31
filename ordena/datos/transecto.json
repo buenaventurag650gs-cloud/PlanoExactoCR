@@ -1,25 +1,90 @@
 {
  "version": 1,
- "generado": "2026-12-24",
+ "generado": "2026-12-31",
  "nota": "Escala de transecto de ORDENA. Es la MISMA escala que usa CALIBRA (calibra.planoexactocr.com) en su arreglo de zonas base, copiada aquí para que las dos apps hablen el mismo idioma: CALIBRA arma planes nuevos sobre esta escala y ORDENA traduce planes existentes a ella. Si CALIBRA cambia su escala, hay que cambiar este archivo también.",
- "fuenteMetodologica": "Transecto rural-urbano (SmartCode v9.2), adaptado en CALIBRA con T0 de protección absoluta, el desdoble de T2 en agrícola y mosaico, el nodo rural (NR) y la zona especial (ZE).",
+ "fuenteMetodologica": "Transecto rural-urbano (SmartCode v9.2), adaptado en CALIBRA con R0 de protección absoluta, el desdoble de R2 en agrícola y mosaico, el nodo rural (NR) y la zona especial (ZE).",
  "advertencia": "La posición en el transecto es INTERPRETACIÓN TÉCNICA, no un acto legal. No sustituye el texto del plan regulador ni el certificado de uso de suelo de la municipalidad.",
- "notaPrefijoR": "Algunos planes (ej. Liberia, POT en proceso 2026) NO usan T1/T2 para resolver lo rural: usan su propia serie R1-R4, con su propio criterio de zonificación (litoral, montañoso, cuenca, transición), que no corresponde campo a campo con T1/T2. Para esos planes, ORDENA guarda la zona con su id R tal cual, como categoría propia del transecto — NO se fuerza su equivalencia a T1 o T2. Es una serie paralela, no un sinónimo.",
  "zonas": [
-  { "id": "T0",  "nombre": "Protección absoluta",        "estrategia": "Prohibir",               "color": "#1f5e3b", "gradiente": false, "orden": 0 },
-  { "id": "T1",  "nombre": "Natural y recarga",          "estrategia": "Restringir",             "color": "#3d7f4a", "gradiente": true,  "orden": 1 },
-  { "id": "T2a", "nombre": "Rural agrícola",             "estrategia": "Restringir",             "color": "#6f9a43", "gradiente": true,  "orden": 2 },
-  { "id": "T2b", "nombre": "Rural mosaico",              "estrategia": "Restringir / condicionar","color": "#97a03a", "gradiente": true,  "orden": 3 },
-  { "id": "R1",  "nombre": "Rural litoral (serie R, propia del plan)",    "estrategia": "Restringir / condicionar según el plan", "color": "#5fa0a8", "gradiente": true, "orden": 2.1, "serieParalela": "R", "nota": "No equivalente a T1/T2: franja costera-rural tal como la define el plan de origen (ej. Liberia)." },
-  { "id": "R2",  "nombre": "Rural montañoso (serie R, propia del plan)", "estrategia": "Restringir / condicionar según el plan", "color": "#4f8a7a", "gradiente": true, "orden": 2.2, "serieParalela": "R", "nota": "No equivalente a T1/T2: franja montañosa tal como la define el plan de origen." },
-  { "id": "R3",  "nombre": "Rural de cuenca baja (serie R, propia del plan)", "estrategia": "Restringir / condicionar según el plan", "color": "#7a8a4f", "gradiente": true, "orden": 2.3, "serieParalela": "R", "nota": "No equivalente a T1/T2: cuenca baja tal como la define el plan de origen." },
-  { "id": "R4",  "nombre": "Rural de transición (serie R, propia del plan)", "estrategia": "Condicionar", "color": "#9a8a4f", "gradiente": true, "orden": 3.1, "serieParalela": "R", "nota": "No equivalente a T2b ni T3: transición rural-urbana tal como la define el plan de origen." },
-  { "id": "T3",  "nombre": "Borde periurbano",           "estrategia": "Condicionar",            "color": "#c48f2e", "gradiente": true,  "orden": 4 },
-  { "id": "NR",  "nombre": "Nodo rural",                 "estrategia": "Controlar",              "color": "#c97432", "gradiente": true,  "orden": 5 },
-  { "id": "T4",  "nombre": "Urbana general",             "estrategia": "Controlar",              "color": "#c25a33", "gradiente": true,  "orden": 6 },
-  { "id": "T5",  "nombre": "Centro / corredor urbano",   "estrategia": "Fomentar",               "color": "#ad4139", "gradiente": true,  "orden": 7 },
-  { "id": "T6",  "nombre": "Núcleo urbano",              "estrategia": "Fomentar",               "color": "#8e2a31", "gradiente": true,  "orden": 8 },
-  { "id": "ZE",  "nombre": "Zona especial",              "estrategia": "Regulación específica",  "color": "#7b828b", "gradiente": false, "orden": 9 }
+  {
+   "id": "R0",
+   "nombre": "Protección absoluta",
+   "estrategia": "Prohibir",
+   "color": "#1f5e3b",
+   "gradiente": false,
+   "orden": 0
+  },
+  {
+   "id": "R1",
+   "nombre": "Natural y recarga",
+   "estrategia": "Restringir",
+   "color": "#3d7f4a",
+   "gradiente": true,
+   "orden": 1
+  },
+  {
+   "id": "R2a",
+   "nombre": "Rural agrícola",
+   "estrategia": "Restringir",
+   "color": "#6f9a43",
+   "gradiente": true,
+   "orden": 2
+  },
+  {
+   "id": "R2b",
+   "nombre": "Rural mosaico",
+   "estrategia": "Restringir / condicionar",
+   "color": "#97a03a",
+   "gradiente": true,
+   "orden": 3
+  },
+  {
+   "id": "T3",
+   "nombre": "Borde periurbano",
+   "estrategia": "Condicionar",
+   "color": "#c48f2e",
+   "gradiente": true,
+   "orden": 4
+  },
+  {
+   "id": "NR",
+   "nombre": "Nodo rural",
+   "estrategia": "Controlar",
+   "color": "#c97432",
+   "gradiente": true,
+   "orden": 5
+  },
+  {
+   "id": "T4",
+   "nombre": "Urbana general",
+   "estrategia": "Controlar",
+   "color": "#c25a33",
+   "gradiente": true,
+   "orden": 6
+  },
+  {
+   "id": "T5",
+   "nombre": "Centro / corredor urbano",
+   "estrategia": "Fomentar",
+   "color": "#ad4139",
+   "gradiente": true,
+   "orden": 7
+  },
+  {
+   "id": "T6",
+   "nombre": "Núcleo urbano",
+   "estrategia": "Fomentar",
+   "color": "#8e2a31",
+   "gradiente": true,
+   "orden": 8
+  },
+  {
+   "id": "ZE",
+   "nombre": "Zona especial",
+   "estrategia": "Regulación específica",
+   "color": "#7b828b",
+   "gradiente": false,
+   "orden": 9
+  }
  ],
  "sinEquivalencia": {
   "id": null,
@@ -28,19 +93,69 @@
   "nota": "Zona que NO se pudo ubicar en el transecto. Es un resultado válido y se muestra así a propósito: forzar una equivalencia sería inventar. Pasa sobre todo con zonas que no regulan por intensidad (remiten a un artículo, a una lista de usos o a un plan parcial)."
  },
  "clasificaciones": [
-  { "id": "proteccion",   "nombre": "Protección",                      "nota": "Protección de recurso hídrico, bosque, paisaje o cerro." },
-  { "id": "zmt",          "nombre": "Zona Marítimo Terrestre",         "nota": "Régimen de la Ley 6043, encima de la zonificación del plan." },
-  { "id": "patrimonio",   "nombre": "Patrimonio",                      "nota": "Interés histórico, arquitectónico o arqueológico." },
-  { "id": "riesgo",       "nombre": "Riesgo",                          "nota": "Restricción por amenaza natural (deslizamiento, inundación, falla)." },
-  { "id": "industrial",   "nombre": "Industrial",                      "nota": "Uso industrial con régimen propio por tipo." },
-  { "id": "institucional","nombre": "Institucional",                   "nota": "Uso público o institucional." },
-  { "id": "plan_parcial", "nombre": "Remite a plan parcial",           "nota": "Los parámetros no están en el plan: se definen en un plan parcial posterior." },
-  { "id": "lista_usos",   "nombre": "Regula por lista de usos",        "nota": "El plan no fija intensidad: fija qué usos se permiten." }
+  {
+   "id": "proteccion",
+   "nombre": "Protección",
+   "nota": "Protección de recurso hídrico, bosque, paisaje o cerro."
+  },
+  {
+   "id": "zmt",
+   "nombre": "Zona Marítimo Terrestre",
+   "nota": "Régimen de la Ley 6043, encima de la zonificación del plan."
+  },
+  {
+   "id": "patrimonio",
+   "nombre": "Patrimonio",
+   "nota": "Interés histórico, arquitectónico o arqueológico."
+  },
+  {
+   "id": "riesgo",
+   "nombre": "Riesgo",
+   "nota": "Restricción por amenaza natural (deslizamiento, inundación, falla)."
+  },
+  {
+   "id": "industrial",
+   "nombre": "Industrial",
+   "nota": "Uso industrial con régimen propio por tipo."
+  },
+  {
+   "id": "institucional",
+   "nombre": "Institucional",
+   "nota": "Uso público o institucional."
+  },
+  {
+   "id": "plan_parcial",
+   "nombre": "Remite a plan parcial",
+   "nota": "Los parámetros no están en el plan: se definen en un plan parcial posterior."
+  },
+  {
+   "id": "lista_usos",
+   "nombre": "Regula por lista de usos",
+   "nota": "El plan no fija intensidad: fija qué usos se permiten."
+  }
  ],
  "estadosParametro": [
-  { "id": "ok",              "nombre": "Dato del plan",      "nota": "El valor viene del plan regulador." },
-  { "id": "no_determinado",  "nombre": "No determinado",     "nota": "El campo existe pero viene vacío o con un guión. NO se convierte en cero." },
-  { "id": "no_regula",       "nombre": "El plan no lo regula","nota": "El plan deliberadamente no fija ese parámetro para esa zona." },
-  { "id": "remite",          "nombre": "Remite a otro texto", "nota": "El valor depende de un artículo, una ficha urbanística o un plan parcial." }
- ]
+  {
+   "id": "ok",
+   "nombre": "Dato del plan",
+   "nota": "El valor viene del plan regulador."
+  },
+  {
+   "id": "no_determinado",
+   "nombre": "No determinado",
+   "nota": "El campo existe pero viene vacío o con un guión. NO se convierte en cero."
+  },
+  {
+   "id": "no_regula",
+   "nombre": "El plan no lo regula",
+   "nota": "El plan deliberadamente no fija ese parámetro para esa zona."
+  },
+  {
+   "id": "remite",
+   "nombre": "Remite a otro texto",
+   "nota": "El valor depende de un artículo, una ficha urbanística o un plan parcial."
+  }
+ ],
+ "notaSeries": "REGLA DE LA ESCALA: los escalones RURALES se nombran con R y los URBANOS con T. R0 a R2b cubren lo rural (de protección absoluta a mosaico rural), NR es el nodo rural (poblado dentro de lo rural), y T3 a T6 cubren lo urbano, empezando por el borde periurbano. ZE queda aparte porque no es un punto de la escala sino un régimen propio. Los números se conservaron del esquema anterior (R0 pasó a R0, R1 a R1, R2a a R2a, R2b a R2b) para no romper el orden ni las equivalencias ya hechas.",
+ "notaCodigosDeZona": "OJO, no confundir dos cosas: un plan regulador puede tener zonas cuyo CÓDIGO empieza con R (Liberia, por ejemplo, nombra sus zonas rurales R1 Litoral, R2 Montañoso, R3 Cuenca Baja, R4 Transición). Ese código es el del plan y se conserva tal cual en zonas.json, como se conserva ZRAD en Paraíso. El escalón de esta escala es la TRADUCCIÓN, una columna aparte. Que un código de Liberia se llame R1 no significa que le corresponda el escalón R1: eso se decide por sus parámetros, como con cualquier otra zona."
 }

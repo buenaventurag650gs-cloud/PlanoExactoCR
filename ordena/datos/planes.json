@@ -389,7 +389,7 @@
     "fecha": "2026-12-31",
     "filas": 15,
     "fuente": "Reglamento de Zonificación de Paraíso (muniparaiso.go.cr, v2.3 del 28/04/2023), arts. 17-28 y Anexo No.1.",
-    "nota": "Las 15 zonas de la capa quedaron traducidas al transecto a partir de los parámetros del reglamento (densidad, lote mínimo, altura, cobertura), no de los nombres de zona. Todas con revisado:false — falta el pase de una persona. Las dos a revisar primero son ZIT B (está entre T3 y T2b) y EC (T0 o ZE).",
+    "nota": "Las 15 zonas de la capa quedaron traducidas al transecto a partir de los parámetros del reglamento (densidad, lote mínimo, altura, cobertura), no de los nombres de zona. Todas con revisado:false — falta el pase de una persona. Las dos a revisar primero son ZIT B (está entre T3 y R2b) y EC (R0 o ZE).",
     "pendiente": "Confirmar contra el PDF original las filas del Anexo No.1 que salieron con valores apilados: ZCS, ZMR, ZMI, ZIHA y la altura de ZRMD."
    },
    "notaGeometria": "Verificado el 2026-12-28: capa única de polígonos (Plan_Regulador_2023_WFL1 / Zonificacion_paraiso_2022_23), campos FID, ZONA, AREA_M2, Z_ID, Z_NOMBRE. Encontrada por indicación directa del usuario (prioridad 2 de su lista de capas ArcGIS)."
@@ -537,7 +537,7 @@
    "titulo": "Liberia — capas 'transectos_capa_unida_crtm05' y 'Mapa_Oficial_Plan_Regulador_WFL1' (POT en proceso, orgId KXJIq8AdiF19Wu1s)",
    "encontradoEl": "2026-12-28",
    "propietario": "Mauricio Molina Jiménez (usuario 'molinajm' en ArcGIS Online) — geógrafo identificado con nombre real, 19 años de experiencia en SIG municipal y ordenamiento territorial, con sede en Costa Rica. No es una cuenta institucional de la Municipalidad de Liberia, es la cuenta personal del profesional a cargo del SIG del proceso.",
-   "descripcion": "Dos capas de la misma cuenta y del mismo proceso: la zonificación propuesta del 'POT 2026' de Liberia (transectos_capa_unida_crtm05, polígonos, con T3-T6, ZE1-ZE4 y, en vez de T1/T2, su propia serie R1 Litoral, R2 Montañoso, R3 Cuenca Baja, R4 Transición) y el mapa oficial de ese mismo proceso (Mapa_Oficial_Plan_Regulador_WFL1, que además trae vialidad y una capa de polígonos de interés municipal).",
+   "descripcion": "Dos capas de la misma cuenta y del mismo proceso: la zonificación propuesta del 'POT 2026' de Liberia (transectos_capa_unida_crtm05, polígonos, con T3-T6, ZE1-ZE4 y, en vez de R1/R2, su propia serie R1 Litoral, R2 Montañoso, R3 Cuenca Baja, R4 Transición) y el mapa oficial de ese mismo proceso (Mapa_Oficial_Plan_Regulador_WFL1, que además trae vialidad y una capa de polígonos de interés municipal).",
    "servicioTransectos": "https://services3.arcgis.com/KXJIq8AdiF19Wu1s/arcgis/rest/services/transectos_capa_unida_crtm05/FeatureServer/0",
    "servicioMapaOficial": "https://services3.arcgis.com/KXJIq8AdiF19Wu1s/arcgis/rest/services/Mapa_Oficial_Plan_Regulador_WFL1/FeatureServer",
    "campos": "TRANSECTO, ETIQUETA, area_lote_min, cobertura_base, cobertura_incentivos, area_verde, Altura_base, Altura_maxima, retiro_frontal, Retiro_lateral.",
@@ -546,7 +546,29 @@
    "fechas": "Ítem creado 2025-05-08, modificado 2026-09-23 (transectos); servicio activo y con ediciones recientes (editingInfo.lastEditDate ≈ septiembre 2026).",
    "porQueNoEntraAhoraComoVigente": "El snippet del propio ítem dice 'Capa que muestra la zonificación propuesta de POT' — es una PROPUESTA del proceso de Plan de Ordenamiento Territorial 2026, todavía no es el plan vigente. El plan vigente de Liberia en el resto de la plataforma sigue siendo el de 1983 (trámite abierto). Meter esta capa como 'planes' vigente violaría la regla de ORDENA de no tocar vigencias sin confirmación formal (Gaceta). Se guarda aquí como seguimiento del proceso, no como dato de producto.",
    "porQueImporta": "Es, con mucho, la fuente más completa y mejor documentada de las que trajo el usuario: campos de altura, cobertura, retiro y área de lote ya resueltos, y la serie R ya está incorporada al esquema de transecto.json de ORDENA (ver notaPrefijoR). El día que el POT de Liberia se apruebe formalmente, esta es la capa que hay que promover a 'planes'.",
-   "estado": "propuesta_no_vigente_seguimiento"
+   "estado": "propuesta_no_vigente_seguimiento",
+   "codigosDeZona": {
+    "_nota": "Códigos de zona propios del POT de Liberia, tal como vienen en el campo TRANSECTO de la capa. Son CÓDIGOS DEL PLAN, no escalones de la escala de ORDENA: se conservan tal cual en zonas.json cuando se ingiera Liberia, y su traducción se decide por parámetros, como con cualquier otro plan. Liberia resuelve lo rural por geografía (litoral, montaña, cuenca) en vez de por intensidad, que es como lo hace la escala — por eso la traducción hay que hacerla zona por zona y no por el nombre.",
+    "rurales": [
+     "R1 Litoral",
+     "R2 Montañoso",
+     "R3 Cuenca Baja",
+     "R4 Transición"
+    ],
+    "urbanos": [
+     "T3",
+     "T4",
+     "T5",
+     "T6"
+    ],
+    "especiales": [
+     "ZE1",
+     "ZE2",
+     "ZE3",
+     "ZE4"
+    ],
+    "ojo": "Liberia NO usa R1 ni R2. En la escala de ORDENA esos escalones ahora se llaman R1 y R2a/R2b, así que el hueco de Liberia queda justo en el tramo rural de la escala: sus cuatro categorías R habrá que repartirlas entre R0, R1, R2a y R2b según los parámetros de cada una (área de lote mínimo, cobertura, altura), nunca por la coincidencia de que ambos usen la letra R."
+   }
   },
   {
    "id": "tibas-plan-en-elaboracion-2026",

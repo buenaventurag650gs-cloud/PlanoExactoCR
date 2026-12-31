@@ -582,7 +582,7 @@
     var intro = document.createElement("p"); intro.className = "mut";
     texto(intro, "Solo entre los cantones que ya tienen su zonificación traducida al transecto en el visor normativo (" +
       clasificados.length + " por ahora). Es el mismo número que ve el visor por cantón, calculado en vivo: el promedio " +
-      "del escalón del transecto (T0 a T6, con NR como escalón intermedio) de cada zona, ponderado por su área. Zona " +
+      "del escalón del transecto (R0 a R2b en lo rural, T3 a T6 en lo urbano, con NR como nodo rural intermedio) de cada zona, ponderado por su área. Zona " +
       "Especial y zonas sin equivalencia quedan fuera del promedio.");
     cont.appendChild(intro);
 
