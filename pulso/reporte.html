@@ -66,6 +66,29 @@
   const estado = pulsoEstadoPunto(horasCubiertas);
   document.title = `PULSO — ${puntoJson.nombre}`;
 
+  // Inventario vial municipal: capa de contexto aparte (scripts/descargar_inventario_vial.py),
+  // NO es una fuente oficial (cada municipalidad le paga esto a Soluciones Geotecnologías por su
+  // cuenta) — si existe, se marca como tal en el reporte. No todos los cantones tienen esta capa.
+  const iv = puntoJson.inventario_vial;
+  let inventarioVialHtml = "";
+  if (iv) {
+    inventarioVialHtml = `
+    <!-- Inventario vial: capa de contexto, no toca el flujo de calibración/YOLO -->
+    <div class="card">
+      <h2>Inventario vial municipal <span class="tag">fuente no oficial</span></h2>
+      <div class="meta-row"><span>Tramo identificado</span><span>${iv.nombre_via || "sin nombre"} (a ${iv.distancia_al_punto_m} m de este punto)</span></div>
+      <div class="meta-row"><span>Tipo de superficie</span><span>${iv.tipo_superficie || "sin dato"}</span></div>
+      <div class="meta-row"><span>Estado de la superficie</span><span>${iv.estado_superficie || "sin dato"}</span></div>
+      <div class="meta-row"><span>Ancho de superficie de ruedo</span><span>${iv.ancho_superficie_m != null ? iv.ancho_superficie_m + " m" : "sin dato"}</span></div>
+      <div class="meta-row"><span>Ancho de derecho de vía</span><span>${iv.ancho_derecho_via_m != null ? iv.ancho_derecho_via_m + " m" : "sin dato"}</span></div>
+      <div class="meta-row" style="border-bottom:none"><span>Carriles</span><span>${iv.carriles != null ? iv.carriles : "sin dato"}</span></div>
+      <div class="headline-sub" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
+        <b>Nota:</b> ${iv.fuente} — no es una capa del Estado ni del MOPT, así que su cobertura y actualización dependen de esa municipalidad.
+        El TPD de arriba es lo que pasa por esta vía; esto es cómo es la vía en sí (ancho, superficie, carriles) — juntos arman un diagnóstico vial completo del tramo.
+      </div>
+    </div>`;
+  }
+
   // La lámina inicial (encabezado) resume TODOS los vuelos, no solo el más
   // reciente — el detalle de cada uno vive en el historial y en la escena
   // medida (más abajo, con selector por vuelo).
@@ -246,6 +269,7 @@
       <h2>Supuestos y método ${multiplesVuelos ? '<span class="tag" id="tag-supuestos-vuelo"></span>' : ""}</h2>
       <ul class="assum-list" id="lista-supuestos"></ul>
     </div>
+    ${inventarioVialHtml}
 
     <footer>PULSO by PlanoExacto — reporte generado automáticamente a partir de video de dron. Cada número aquí viene acompañado de su supuesto. <a href="metodologia.html">Cómo se mide (metodología)</a></footer>
   `;
