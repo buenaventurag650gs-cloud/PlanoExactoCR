@@ -573,6 +573,104 @@
      "ZE4"
     ],
     "ojo": "Liberia NO usa R1 ni R2. En la escala de ORDENA esos escalones ahora se llaman R1 y R2a/R2b, así que el hueco de Liberia queda justo en el tramo rural de la escala: sus cuatro categorías R habrá que repartirlas entre R0, R1, R2a y R2b según los parámetros de cada una (área de lote mínimo, cobertura, altura), nunca por la coincidencia de que ambos usen la letra R."
+   },
+   "traduccionPreparada": {
+    "_nota": "Traducción de las 12 categorías del POT de Liberia a la escala de ORDENA, hecha el 2026-12-31 con los parámetros que trae la propia capa (no hizo falta el reglamento: la capa los publica). NO está en datos/zonas.json a propósito: el POT es una propuesta en trámite y no el plan vigente de Liberia, que sigue siendo el de 1983. Meterla en la tabla de zonas la pondría a la par de planes vigentes. Queda acá, lista para promover el día que se publique en La Gaceta.",
+    "hallazgo": "Liberia usa el mismo criterio que ORDENA adoptó: T para lo urbano y R para lo rural, y sus T3 a T6 coinciden en nombre y en parámetros con los escalones T3 a T6 de la escala. La serie R, en cambio, nombra por geografía y no por intensidad, y ahí la letra engaña: su R1 (Litoral) equivale a R2b, y el que corresponde al escalón R1 es su R3 (Cuenca Baja).",
+    "zonas": [
+     {
+      "codigo": "R1 - Litoral",
+      "transecto": "R2b",
+      "clasificaciones": [],
+      "parametros": "500 m2 / cob 20-40% / 2-4 pisos / verde 35%",
+      "nota": "OJO con la letra: el R1 de Liberia NO es el escalón R1 de ORDENA. Liberia nombra por geografía (litoral) y la escala nombra por intensidad. Con lote de 500 m2 y cobertura de 20 a 40% es un rural de transición, no un natural de recarga: por eso R2b."
+     },
+     {
+      "codigo": "R2 - Montañoso",
+      "transecto": "R2a",
+      "clasificaciones": [],
+      "parametros": "2000 m2 / cob 20-30% / 2-4 pisos / verde 30%",
+      "nota": "Lote mínimo de 2000 m2 y cobertura topada en 30%: rural de baja intensidad."
+     },
+     {
+      "codigo": "R3 - Cuenca Baja",
+      "transecto": "R1",
+      "clasificaciones": [
+       "proteccion"
+      ],
+      "parametros": "5000 m2 / cob 10-20% / 2-4 pisos / verde 30%",
+      "nota": "El más restrictivo de la serie rural de Liberia: 5000 m2 de lote y 10% de cobertura base. ESTE sí corresponde al escalón R1 (natural y recarga), aunque Liberia lo llame R3. Es el ejemplo más claro de por qué la traducción se hace por parámetros y no por la coincidencia de la letra."
+     },
+     {
+      "codigo": "R4 - Transición",
+      "transecto": "R2b",
+      "clasificaciones": [],
+      "parametros": "480 m2 / cob 20-40% / 2-4 pisos / verde 40%",
+      "nota": "Parámetros casi calcados a los de su R1 Litoral (480 contra 500 m2, misma cobertura y altura): la diferencia está en el área verde exigida, 40% contra 35%. Los dos caen en el mismo escalón."
+     },
+     {
+      "codigo": "T3 - Suburbano",
+      "transecto": "T3",
+      "clasificaciones": [],
+      "parametros": "400 m2 / cob 40-60% / 2-5 pisos / verde 20%",
+      "nota": "Coincide con el escalón T3 en nombre y en parámetros."
+     },
+     {
+      "codigo": "T4 - Urbano General",
+      "transecto": "T4",
+      "clasificaciones": [],
+      "parametros": "280 m2 / cob 75-80% / 2-5 pisos / verde 15%",
+      "nota": "Coincide con el escalón T4."
+     },
+     {
+      "codigo": "T5 - Centro Urbano",
+      "transecto": "T5",
+      "clasificaciones": [],
+      "parametros": "155 m2 / cob 80-90% / 4-7 pisos / verde 15%",
+      "nota": "Coincide con el escalón T5."
+     },
+     {
+      "codigo": "T6 - Núcleo Urbano",
+      "transecto": "T6",
+      "clasificaciones": [],
+      "parametros": "120 m2 / cob 85-100% / 5-12 pisos / verde 15%",
+      "nota": "Coincide con T6. Cobertura de incentivo del 100%: el plan permite techar el lote entero."
+     },
+     {
+      "codigo": "ZE1 - Distrito Histórico",
+      "transecto": "ZE",
+      "clasificaciones": [
+       "patrimonio"
+      ],
+      "parametros": "120 m2 / cob 65-85% / 1-3 pisos / sin área verde exigida",
+      "nota": "Altura topada en 3 pisos en pleno centro: criterio de casco histórico."
+     },
+     {
+      "codigo": "ZE2 - Institucional",
+      "transecto": "ZE",
+      "clasificaciones": [
+       "institucional"
+      ],
+      "parametros": "280 m2 / cob 75-90% / 4-12 pisos",
+      "nota": ""
+     },
+     {
+      "codigo": "ZE3 - Académico",
+      "transecto": "ZE",
+      "clasificaciones": [
+       "institucional"
+      ],
+      "parametros": "480 m2 / cob 65-70% / 4-12 pisos",
+      "nota": ""
+     },
+     {
+      "codigo": "ZE4 - Aeroportuario",
+      "transecto": "ZE",
+      "clasificaciones": [],
+      "parametros": "280 m2 / cob 75-90% / 2-5 pisos",
+      "nota": "Altura topada en 5 pisos: es el cono de aproximación del aeropuerto Daniel Oduber."
+     }
+    ]
    }
   },
   {
@@ -586,7 +684,66 @@
    "fechas": "Ítem creado y modificado el 2026-12-16 — tiene apenas dos semanas al momento de esta verificación.",
    "porQueNoEntraAhoraComoVigente": "Tibás hoy no tiene plan regulador vigente (está 'en elaboración' según el resto de la plataforma). Esta capa es casi con certeza el plan que se está preparando, recién subido. No se promueve a 'planes' porque todavía no hay Gaceta ni confirmación de que ya esté adoptado.",
    "porQueImporta": "Si Tibás publica su plan en los próximos meses, lo más probable es que sea esta misma capa (o una continuación de ella) ya con fecha de Gaceta. Vale la pena revisarla de nuevo dentro de unas semanas.",
-   "estado": "propuesta_no_vigente_seguimiento"
+   "estado": "propuesta_no_vigente_seguimiento",
+   "traduccionPreparada": {
+    "_nota": "Traducción de las 6 zonas del plan en elaboración de Tibás, hecha el 2026-12-31 con los parámetros de la propia capa. NO está en datos/zonas.json: Tibás hoy no tiene plan vigente y esta capa es el plan que se está preparando. Lista para promover cuando se publique.",
+    "zonas": [
+     {
+      "codigo": "ZCS",
+      "nombre": "Zona de uso comercial y servicios",
+      "transecto": "T6",
+      "clasificaciones": [],
+      "parametros": "150 m2 / 100 viv/ha / 60 m / 20 pisos / cob 70%",
+      "nota": "20 pisos y 60 m de altura: sería la zona más intensa de todos los planes que ORDENA tiene traducidos, por encima del máximo de Escazú. Tibás es un cantón pequeño y muy denso del área metropolitana."
+     },
+     {
+      "codigo": "ZMPI",
+      "nombre": "Zona de uso mixto pequeña industria",
+      "transecto": "T5",
+      "clasificaciones": [
+       "industrial"
+      ],
+      "parametros": "200 m2 / 100 viv/ha / 45 m / 15 pisos / cob 70%",
+      "nota": "Mixto con pequeña industria, hasta 15 pisos."
+     },
+     {
+      "codigo": "ZM",
+      "nombre": "Zona de uso mixto",
+      "transecto": "T5",
+      "clasificaciones": [],
+      "parametros": "120 m2 / 150 viv/ha / 30 m / 10 pisos / cob 70%",
+      "nota": "La densidad más alta del plan: 150 viviendas por hectárea."
+     },
+     {
+      "codigo": "ZR",
+      "nombre": "Zona de uso residencial",
+      "transecto": "T4",
+      "clasificaciones": [],
+      "parametros": "120 m2 / 150 viv/ha / 12 m / 4 pisos / cob 75%",
+      "nota": "Es la zona más extendida del plan (270 de los 500 polígonos consultados)."
+     },
+     {
+      "codigo": "ZRD",
+      "nombre": "Zona de uso recreativo deportivo",
+      "transecto": "ZE",
+      "clasificaciones": [
+       "institucional"
+      ],
+      "parametros": "sin parámetros en la capa",
+      "nota": "El plan no le fija intensidad: la capa trae n/a en todos los campos."
+     },
+     {
+      "codigo": "ZP",
+      "nombre": "Zona de protección",
+      "transecto": "R0",
+      "clasificaciones": [
+       "proteccion"
+      ],
+      "parametros": "sin parámetros en la capa",
+      "nota": "La capa no trae parámetros, así que no se puede saber si prohíbe del todo o solo restringe. Se asigna R0 (prohibir) como lectura preliminar; hay que revisarlo contra el reglamento, porque en Paraíso una zona de protección con el mismo nombre resultó permitir vivienda y terminó en R1, no en R0."
+     }
+    ]
+   }
   },
   {
    "id": "montesdeoca-zonificacion-2007-polyline",
