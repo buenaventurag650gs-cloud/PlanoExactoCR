@@ -2235,8 +2235,97 @@
      Pasa por /geoproxy para que la imagen llegue con cabeceras CORS: sin eso el lienzo queda
      "manchado", toDataURL falla y la capa no se puede exportar al PDF. Si el servicio no
      responde a tiempo devuelve null y la lámina sale sin esa capa, no rota. */
+  /* Leyenda de una capa ráster. El servidor puede devolverla como imagen, pero para el Mapa de
+     Cobertura esa imagen mide 427 x 2443 px (81 clases): no cabe en ninguna lámina, y el
+     parámetro de columnas de GeoServer no reordena las leyendas de ráster. Se pide entonces en
+     JSON, que trae el colormap crudo —etiqueta, valor y color de cada clase— y se arma la
+     leyenda acá.
+
+     Las 81 clases colapsan a 13 colores: las cohortes de edad ("Bmhp primario", "Bmhp 1985",
+     "Bmhp 1986-1991"…) se dibujan todas del mismo color. Se agrupa por color y se usa el
+     prefijo común de sus etiquetas, que es justo la clase visible ("Bmhp"). Se respetan los
+     nombres de la fuente tal cual, sin inventar traducciones.
+
+     Si la capa no publica colormap (las del Atlas Climático del IMN no lo traen: su leyenda
+     JSON solo dice "Raster"), devuelve lista vacía y la lámina lo avisa en el pie de fuentes
+     en vez de inventar una escala. */
+  const leyendaWMSCache = new Map();
+  function leyendaWMSDe(base, capaWMS) {
+    const clave = `${base}|${capaWMS}`;
+    if (leyendaWMSCache.has(clave)) return leyendaWMSCache.get(clave);
+    const tarea = (async () => {
+      const q = new URLSearchParams({
+        service: 'WMS', version: '1.1.1', request: 'GetLegendGraphic',
+        layer: capaWMS, format: 'application/json'
+      });
+      try {
+        const r = await fetch(viaProxy(base + (base.includes('?') ? '&' : '?') + q.toString()));
+        if (!r.ok) return [];
+        const j = await r.json();
+        const entradas = j?.Legend?.[0]?.rules?.[0]?.symbolizers?.[0]?.Raster?.colormap?.entries;
+        if (!Array.isArray(entradas) || !entradas.length) return [];
+        const porColor = new Map();
+        entradas.forEach((e) => {
+          const col = String(e.color || '').toUpperCase();
+          if (!/^#[0-9A-F]{6}$/.test(col)) return;
+          if (!porColor.has(col)) porColor.set(col, []);
+          porColor.get(col).push(String(e.label == null ? '' : e.label).trim());
+        });
+        return [...porColor.entries()].map(([color, etiquetas]) => {
+          let etq = etiquetas[0] || color;
+          if (etiquetas.length > 1) {
+            // Prefijo común de todas las etiquetas del grupo (p. ej. "Bmhp " de "Bmhp 1985").
+            let pref = etiquetas[0];
+            etiquetas.forEach((s) => {
+              let i = 0;
+              while (i < pref.length && i < s.length && pref[i] === s[i]) i++;
+              pref = pref.slice(0, i);
+            });
+            pref = pref.replace(/[\s\-–,:]+$/, '').trim();
+            if (pref.length >= 2) etq = pref;
+          }
+          return { color, etiqueta: etq };
+        });
+      } catch (e) {
+        console.warn(`[wms] ${capaWMS}: no se pudo leer la leyenda`, e);
+        return [];
+      }
+    })();
+    leyendaWMSCache.set(clave, tarea);
+    return tarea;
+  }
+
+  // ¿Qué colores de la paleta aparecen DE VERDAD en la imagen del cantón? Evita una leyenda de
+  // 13 clases cuando el cantón solo tiene 4. Se muestrea con tolerancia porque al reescalar la
+  // imagen el servidor mezcla píxeles en los bordes y crea colores intermedios que no son
+  // ninguna clase; por eso además se exige un mínimo de píxeles para dar una clase por presente.
+  function coloresPresentes(ctx, ancho, alto, paleta) {
+    if (!paleta || !paleta.length) return null;
+    const rgb = paleta.map((p) => [parseInt(p.color.slice(1, 3), 16),
+                                   parseInt(p.color.slice(3, 5), 16),
+                                   parseInt(p.color.slice(5, 7), 16)]);
+    const cuenta = new Array(paleta.length).fill(0);
+    let opacos = 0;
+    const d = ctx.getImageData(0, 0, ancho, alto).data;
+    for (let i = 0; i < d.length; i += 4 * 13) {
+      if (d[i + 3] < 40) continue;
+      opacos++;
+      let mejor = -1, mejorDist = 999;
+      for (let k = 0; k < rgb.length; k++) {
+        const dist = Math.max(Math.abs(d[i] - rgb[k][0]), Math.abs(d[i + 1] - rgb[k][1]),
+                              Math.abs(d[i + 2] - rgb[k][2]));
+        if (dist < mejorDist) { mejorDist = dist; mejor = k; }
+      }
+      if (mejor >= 0 && mejorDist <= 14) cuenta[mejor]++;
+    }
+    const minimo = Math.max(3, Math.round(opacos * 0.002));
+    const set = new Set();
+    cuenta.forEach((n, k) => { if (n >= minimo) set.add(paleta[k].color); });
+    return set;
+  }
+
   const wmsCache = new Map();
-  function wmsDe(bb, base, capaWMS) {
+  function wmsDe(bb, base, capaWMS, paleta) {
     const clave = `${base}|${capaWMS}|` + bb.map((v) => v.toFixed(4)).join(',');
     if (wmsCache.has(clave)) return wmsCache.get(clave);
     const tarea = (async () => {
@@ -2267,7 +2356,10 @@
       const ctx = lienzo.getContext('2d');
       if (!ctx) return null;
       ctx.drawImage(img, 0, 0, anchoPx, altoPx);
-      try { return { url: lienzo.toDataURL('image/png'), caja: bb.slice() }; }
+      let presentes = null;
+      try { presentes = coloresPresentes(ctx, anchoPx, altoPx, paleta); }
+      catch (e) { console.warn(`[wms] ${capaWMS}: no se pudo revisar qué clases salen`, e); }
+      try { return { url: lienzo.toDataURL('image/png'), caja: bb.slice(), presentes }; }
       catch (e) { console.warn(`[wms] ${capaWMS}: lienzo manchado, no se puede exportar`, e); return null; }
     })();
     wmsCache.set(clave, tarea);
@@ -2894,7 +2986,8 @@
       for (const nomWMS of insumosWMSDe(m)) {
         const cw = capaPorNombre[nomWMS];
         if (prog) { prog.paso(`Cargando ${nomWMS}…`, '🖼️'); await new Promise(r => setTimeout(r, 20)); }
-        const imWMS = await wmsDe(bb, cw.archivo, cw.wms_capa);
+        const paletaWMS = await leyendaWMSDe(cw.archivo, cw.wms_capa);
+        const imWMS = await wmsDe(bb, cw.archivo, cw.wms_capa, paletaWMS);
         if (!imWMS) continue;
         const sx = UV / (bb[2] - bb[0]), sy = H / (bb[3] - bb[1]);
         const x = (imWMS.caja[0] - bb[0]) * sx, y = (bb[3] - imWMS.caja[3]) * sy;
@@ -2904,6 +2997,20 @@
                  `y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" ` +
                  `preserveAspectRatio="none" opacity="${opa}"/>`;
         if (cw.fuente) fuentes.add(cw.fuente);
+        // Leyenda: una fila por clase que de verdad sale en el cantón, en el orden del
+        // colormap de la fuente (no alfabético: ese orden agrupa bosques, luego cultivos,
+        // luego urbano, y así se lee mejor).
+        if (paletaWMS && paletaWMS.length) {
+          const salen = imWMS.presentes;
+          paletaWMS.forEach((p) => {
+            if (salen && !salen.has(p.color)) return;
+            leyenda.push([p.etiqueta, { __color: p.color, geom: 'poligono' }]);
+          });
+        } else {
+          // Las capas del Atlas Climático del IMN no publican colormap: se ve el color pero el
+          // servicio no dice qué valor representa. Se avisa en vez de inventar una escala.
+          fuentes.add(`${nomWMS}: la fuente no publica la leyenda de colores`);
+        }
       }
       // Se guardan aparte, para poder rotular distritos (M0.0.02) y ríos (M0.0.04) una vez
       // que el resto de las capas ya se dibujó.
