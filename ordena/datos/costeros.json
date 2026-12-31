@@ -1,13 +1,15 @@
 {
  "_nota": "Inventario de planes reguladores COSTEROS (PRC) por cantón, armado con lo que el ICT publica en ict.go.cr. Un PRC es otro instrumento que un plan regulador territorial (PRT): lo aprueban el ICT y el INVU bajo la Ley 6043 de la Zona Marítimo Terrestre —no el INVU bajo la Ley de Planificación Urbana 4240— y cubre SOLO la zona restringida de la ZMT de un sector costero, casi siempre una playa. Por eso un cantón puede tener muchos PRC a la vez, y tenerlos no significa que su territorio esté planificado: según La Nación, ninguna de las 20 municipalidades con costa tiene un plan que abarque todo el cantón, porque la planificación se fraccionó playa por playa donde creció el turismo. ORDENA nunca mezcla un PRC con un PRT: no entra en el índice de intensidad urbana ni en el ranking cantonal, porque una franja de playa y un cantón entero no son comparables. Se llena a mano; el ICT NO publica SHP ni DWG, solo PDF y láminas en imagen.",
- "actualizado": "2026-12-28",
+ "actualizado": "2026-12-31",
  "campos": {
   "sector": "El sector costero que cubre el plan, como lo nombra el ICT (la playa o el tramo).",
   "integral": "true si es un Plan Regulador Integral (PRI): cubre un tramo de costa con varias playas en vez de una sola. Es la figura que el ICT usa para los planes grandes.",
-  "estado": "vigente = se confirmó que rige. propuesta = el ICT lo publica como propuesta, no como plan aprobado. sin_confirmar = el ICT publica el documento pero su página no aclara si está vigente, y no se verificó por otra vía. Por defecto sin_confirmar: no se asume vigencia.",
+  "estado": "vigente = se confirmó que rige. propuesta = el ICT lo publica como propuesta, no como plan aprobado. sin_confirmar = el ICT publica el documento pero su página no aclara si está vigente, y no se verificó por otra vía. Por defecto sin_confirmar: no se asume vigencia. listado_sin_documento = el ICT reconoce el sector en su página pero no se vio archivo publicado en su pestaña.",
   "gaceta": "Publicación en La Gaceta, solo cuando se pudo leer el dato. null = no se conoce, NO que no exista.",
   "documentos": "Lo que el ICT publica de ese sector: documento, lámina (el mapa de zonificación en imagen), atlas, gaceta.",
-  "nota": "Advertencias y precisiones: sobre todo, no confundir un PRC con otros instrumentos turísticos que se le parecen en el nombre."
+  "nota": "Advertencias y precisiones: sobre todo, no confundir un PRC con otros instrumentos turísticos que se le parecen en el nombre.",
+  "fuente": "De dónde salió el sector: ICT (página de ZMT) o SINALEVI (reglamento municipal en pgrweb.go.cr).",
+  "tambienEnICT": "Si el sector ya lo teníamos por otra vía, con qué nombre lo lista el ICT."
  },
  "cantones": {
   "LA CRUZ": {
@@ -38,6 +40,60 @@
       }
      ],
      "nota": "Una nota del propio Sinalevi advierte que La Cruz había emitido antes estos dos planes, publicados en La Gaceta N°153 del 10/08/2005, antes del PRI-JM (que cubre del acantilado norte de El Jobo a Punta Manzanillo). Hay que confirmar si el PRI los derogó. Es justo el tipo de encadenamiento que el historial de vigencias de ORDENA debe conservar."
+    },
+    {
+     "sector": "Playa Copal y Playa Papaturro (parcial)",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Coyotera",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Cuajiniquil",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Puerto Soley",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Punta Castilla",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Punta y Playa Zacate",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
     }
    ]
   },
@@ -69,6 +125,24 @@
       }
      ],
      "nota": "No confundir: el Plan de Gestión Integral de Destino es un instrumento del programa GIDT del ICT, de gestión turística, NO un plan regulador costero bajo la Ley 6043 —el mismo caso que Sámara (ver enlaces.json). Dicho eso, en El Coco sí rige un plan regulador: actas de la Junta Directiva del ICT de 2026 deniegan concesiones por no ajustarse a los retiros, densidad y cobertura del 'Plan Regulador vigente' en Playa El Coco. Queda por determinar si ese plan vigente es la lámina total de Carrillo o uno propio de la playa."
+    },
+    {
+     "sector": "Playa Hermosa - El Coco - Bahía Azul",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Rueda hasta las Playitas",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
     }
    ]
   },
@@ -121,6 +195,150 @@
       }
      ],
      "nota": "NO aparece en el listado del ICT. El reglamento divide la ZMT de ambas playas en zonas y remite a las láminas N°19 y N°20. Encontrado en SINALEVI el 2026-12-28."
+    },
+    {
+     "sector": "Playa Azul",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Brasilito",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Conchal",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Honda y Roble (modificación)",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Nombre de Jesús y Zapotillal",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Penca",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Pitahaya-Cóncavas",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Pleito",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Potrero",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Prieta",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Real y Roble",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa San Juanillo",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Tamarindo",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Lagarto",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Ampliación Playa Tamarindo",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Cementerio y extremo sur de Frijolar",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
     }
    ]
   },
@@ -139,6 +357,15 @@
       }
      ],
      "nota": "El plan se publica en 24 láminas, no en un documento único. En febrero de 2026 la Junta Directiva del ICT discutía la red vial del sector afectado por el Plan Regulador de Playa Sámara, así que está activo. Nicoya aparte tiene un reglamento municipal de permisos de uso en ZMT, pensado justamente para operar MIENTRAS no haya PRC en el resto del cantón."
+    },
+    {
+     "sector": "Playa Sámara (modificación parcial)",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
     }
    ]
   },
@@ -157,6 +384,24 @@
       }
      ],
      "nota": "El ICT lo publica como 'actualización', lo que implica que hubo una versión anterior: hay historial que reconstruir. No confundir Puerto Carrillo (playa en Hojancha) con el cantón de Carrillo, que es otro y está en esta misma lista."
+    },
+    {
+     "sector": "Punta Islita (acantilado no turístico)",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Punta Roble y Punta Islita",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
     }
    ]
   },
@@ -175,6 +420,42 @@
       }
      ],
      "nota": "'No turístico' es una categoría de la Ley 6043: el ICT declara el sector como no apto para desarrollo turístico, lo que cambia el régimen de concesiones. Nandayure además tiene una licitación en SICOP para un Plan Regulador Integral Costero de Puerto Coyote, Playa Coyote y Playa San Miguel (ver licitaciones.json): ese sería otro PRC, todavía en proceso."
+    },
+    {
+     "sector": "Playa Coyote",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Islita (actualización)",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa San Miguel (actualización)",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Puerto Coyote",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
     }
    ]
   },
@@ -215,6 +496,24 @@
       }
      ],
      "nota": "Lo que publica el ICT es una modificación de 1993: el plan de base es anterior. No confundir con Playa Hermosa de Guanacaste (Carrillo), que es otra playa del mismo nombre."
+    },
+    {
+     "sector": "Playa Herradura",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Punta Conejo",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
     }
    ]
   },
@@ -246,6 +545,42 @@
       }
      ],
      "nota": "Está en la carpeta de PROPUESTAS del ICT: no es un plan aprobado. Falta averiguar si avanzó desde 2012."
+    },
+    {
+     "sector": "Isla Palo Seco (actualización)",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Bejuco",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Esterillos (secciones)",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Palma",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
     }
    ]
   },
@@ -263,7 +598,8 @@
        "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/puntarenas/anexo-punta-barrigona/349-anexo-punta-barrigona.html"
       }
      ],
-     "nota": "El ICT también lista Hermosa de Ario en este cantón. Puntarenas aparte tiene un PRT cantonal vigente desde 2006 y un Plan Proyecto de Renovación Urbana de la Zona La Punta (ver enlaces.json): son tres instrumentos distintos sobre el mismo cantón."
+     "nota": "El ICT también lista Hermosa de Ario en este cantón. Puntarenas aparte tiene un PRT cantonal vigente desde 2006 y un Plan Proyecto de Renovación Urbana de la Zona La Punta (ver enlaces.json): son tres instrumentos distintos sobre el mismo cantón.",
+     "tambienEnICT": "Punta Barrigona"
     },
     {
      "sector": "Cabuya – Montezuma (distrito de Cóbano)",
@@ -276,7 +612,107 @@
        "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/cabuya-montezuma/375-cabuya-montezuma-parte-4-junio-2012/file.html"
       }
      ],
-     "nota": "Propuesta, no plan aprobado. Cóbano es Concejo Municipal de Distrito, con competencias propias en ZMT. En esa misma costa (Santa Teresa, Mal País) hubo un litigio en la Sala IV sobre planes reguladores tramitados sin variable ambiental y sin audiencia a los vecinos."
+     "nota": "Propuesta, no plan aprobado. Cóbano es Concejo Municipal de Distrito, con competencias propias en ZMT. En esa misma costa (Santa Teresa, Mal País) hubo un litigio en la Sala IV sobre planes reguladores tramitados sin variable ambiental y sin audiencia a los vecinos.",
+     "tambienEnICT": "Cabuya Montezuma"
+    },
+    {
+     "sector": "Isla Caballo",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Blanquita",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Mal País",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Carmen",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Cocal del Peñón",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "El Peñón de Ario",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Hermosa Sector Norte",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Manzanillo",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Santa Teresa",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Tambor",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Isla Cedros",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
     }
    ]
   },
@@ -294,7 +730,8 @@
        "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/aguirre/playa-espadilla/413-playa-espadilla.html"
       }
      ],
-     "nota": "El ICT todavía lo archiva bajo el nombre viejo del cantón (Aguirre), hoy Quepos."
+     "nota": "El ICT todavía lo archiva bajo el nombre viejo del cantón (Aguirre), hoy Quepos.",
+     "tambienEnICT": "Playa Espadilla"
     },
     {
      "sector": "Matapalo – Barú",
@@ -311,7 +748,8 @@
        "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?param1=NRTC&nValor1=1&nValor2=78483&nValor3=98890&strTipM=TC"
       }
      ],
-     "nota": "Propuesta para audiencia pública, con modificaciones del INVU: muestra el circuito ICT → INVU → audiencia. Distrito: Savegre. || CORREGIDO el 2026-12-28: estaba como 'propuesta' y en realidad está VIGENTE. El texto en SINALEVI dice que ICT e INVU lo aprobaron en definitiva (oficio C-DUV-097-2014), que con su entrada en vigencia queda derogado cualquier plan regulador dentro de sus límites, y que la fuente cartográfica es la 'Base Sistema de Información Geográfico, ICT'. Provincia 6 Puntarenas, cantón 6 Aguirre (hoy Quepos), distrito 2 Savegre."
+     "nota": "Propuesta para audiencia pública, con modificaciones del INVU: muestra el circuito ICT → INVU → audiencia. Distrito: Savegre. || CORREGIDO el 2026-12-28: estaba como 'propuesta' y en realidad está VIGENTE. El texto en SINALEVI dice que ICT e INVU lo aprobaron en definitiva (oficio C-DUV-097-2014), que con su entrada en vigencia queda derogado cualquier plan regulador dentro de sus límites, y que la fuente cartográfica es la 'Base Sistema de Información Geográfico, ICT'. Provincia 6 Puntarenas, cantón 6 Aguirre (hoy Quepos), distrito 2 Savegre.",
+     "tambienEnICT": "Matapalo - Barú"
     }
    ]
   },
@@ -342,7 +780,80 @@
        "url": "http://www.pgrweb.go.cr/DOCS/NORMAS/1/VIGENTE/RM/2000-2009/2005-2009/2006/DECD/9A6F2.HTML"
       }
      ],
-     "nota": "NO aparece en el listado del ICT, que para Golfito solo publica Bahía Pavón sector Río Claro. Encontrado en SINALEVI el 2026-12-28."
+     "nota": "NO aparece en el listado del ICT, que para Golfito solo publica Bahía Pavón sector Río Claro. Encontrado en SINALEVI el 2026-12-28.",
+     "tambienEnICT": "Punta Zancudo"
+    },
+    {
+     "sector": "Isla Grande",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Pavones",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Delfín Cañaza",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Platanares Puntarenitas",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Sombrero",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Puerto Jiménez",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Punta Banco",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Platanares",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
     }
    ]
   },
@@ -361,6 +872,123 @@
       }
      ],
      "nota": "Osa además tiene un borrador de PRT cantonal de PRODUS-UCR (ver enlaces.json), que es otro instrumento."
+    },
+    {
+     "sector": "Playa Ballena",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Las Caletas y Cocalito",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Colorada",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Dominical",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Dominical",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Playa Piñuela",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Puerto Nuevo",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Punta Agujitas",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Punta San José",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Punta San Josecito",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Punta Ventanas",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "Rocas de Amancio",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
+    },
+    {
+     "sector": "San Martín",
+     "integral": false,
+     "estado": "listado_sin_documento",
+     "gaceta": null,
+     "documentos": [],
+     "fuente": "ICT",
+     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa."
     }
    ]
   },
@@ -396,7 +1024,7 @@
        "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
       }
      ],
-     "nota": "El ICT incluye a Talamanca en su 'Listado de Planes Reguladores costeros vigentes por cantón' (16 cantones), pero NO publica documentos de sector: solo el PDF índice del cantón. Falta abrir ese índice y buscar en SINALEVI qué sectores tiene realmente. Detectado el 2026-12-28 al comparar nuestro inventario (14 cantones) contra el listado del ICT (16)."
+     "nota": "El ICT incluye este cantón en su listado de cantones con plan regulador costero, pero al barrer la página completa el 2026-12-31 NO aparece ningún sector ni ningún archivo bajo su acordeón: solo el PDF índice del cantón. Hay que abrir ese índice y buscar en SINALEVI."
     }
    ]
   },
@@ -414,7 +1042,7 @@
        "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
       }
      ],
-     "nota": "Mismo caso que Talamanca: el ICT lo lista entre los 16 cantones con PRC pero no publica documentos de sector. Detectado el 2026-12-28."
+     "nota": "El ICT incluye este cantón en su listado de cantones con plan regulador costero, pero al barrer la página completa el 2026-12-31 NO aparece ningún sector ni ningún archivo bajo su acordeón: solo el PDF índice del cantón. Hay que abrir ese índice y buscar en SINALEVI."
     }
    ]
   }
@@ -451,5 +1079,6 @@
    "dificultad": "La mayoría de las láminas del ICT son IMÁGENES escaneadas, no PDF vectorial. Hay que georreferenciar contra la línea de costa y los mojones del SNIT (que sí son dato duro) y digitalizar los polígonos a mano. Las láminas declaran proyección CRTM05, lo que ayuda.",
    "mejorCandidato": "PRI Avellanas-Junquillal (Santa Cruz, 2017): es el más grande y moderno, y el ICT publica un ATLAS además de la lámina — un atlas suele venir en mejor calidad y con grilla de coordenadas."
   }
- }
+ },
+ "avisoBarridoICT": "El barrido automático de la página del ICT ve bien los NOMBRES de sector, pero NO ve de forma confiable los archivos de cada pestaña: la página los carga por pestaña y la extracción se pierde algunos. Prueba concreta: en una captura de pantalla de la página, el sector Puerto Coyote (Nandayure) sí muestra un archivo de 4.97 MB, mientras que el barrido lo reportó sin archivos. Conclusión: 'listado_sin_documento' significa 'no lo vimos', NO 'no existe'. Hay que abrir pestaña por pestaña a mano, o con navegador, antes de dar por cerrado ningún cantón."
 }
