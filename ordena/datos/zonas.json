@@ -1014,16 +1014,6 @@
    "revisado": true,
    "nota": "Comercio y servicios. El art. 8 del Reglamento N°2 (RDU 2023) da ZC1 y ZC2 idénticas en dimensiones (400 m²/15 m de frente) y ZC3 más intensa (250/10): lo que separa ZC1 de ZC2 son las actividades permitidas, no la intensidad, así que las dos quedan en el mismo escalón. Igual que en ZR, el reglamento no fija altura ni cobertura por zona.",
    "parametros": {
-    "loteMinimo": {
-     "v": 400,
-     "u": "m2",
-     "estado": "ok"
-    },
-    "frenteMinimo": {
-     "v": 15,
-     "u": "m",
-     "estado": "ok"
-    },
     "alturaMax": {
      "v": null,
      "u": "m",
@@ -1033,6 +1023,16 @@
      "v": null,
      "u": "%",
      "estado": "no_regula"
+    },
+    "areaMinLote": {
+     "v": 400,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 15,
+     "u": "m",
+     "estado": "ok"
     }
    }
   },
@@ -1047,16 +1047,6 @@
    "revisado": true,
    "nota": "Comercio y servicios. El art. 8 del Reglamento N°2 (RDU 2023) da ZC1 y ZC2 idénticas en dimensiones (400 m²/15 m de frente) y ZC3 más intensa (250/10): lo que separa ZC1 de ZC2 son las actividades permitidas, no la intensidad, así que las dos quedan en el mismo escalón. Igual que en ZR, el reglamento no fija altura ni cobertura por zona.",
    "parametros": {
-    "loteMinimo": {
-     "v": 400,
-     "u": "m2",
-     "estado": "ok"
-    },
-    "frenteMinimo": {
-     "v": 15,
-     "u": "m",
-     "estado": "ok"
-    },
     "alturaMax": {
      "v": null,
      "u": "m",
@@ -1066,6 +1056,16 @@
      "v": null,
      "u": "%",
      "estado": "no_regula"
+    },
+    "areaMinLote": {
+     "v": 400,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 15,
+     "u": "m",
+     "estado": "ok"
     }
    }
   },
@@ -1080,16 +1080,6 @@
    "revisado": true,
    "nota": "Comercio y servicios. El art. 8 del Reglamento N°2 (RDU 2023) da ZC1 y ZC2 idénticas en dimensiones (400 m²/15 m de frente) y ZC3 más intensa (250/10): lo que separa ZC1 de ZC2 son las actividades permitidas, no la intensidad, así que las dos quedan en el mismo escalón. Igual que en ZR, el reglamento no fija altura ni cobertura por zona.",
    "parametros": {
-    "loteMinimo": {
-     "v": 250,
-     "u": "m2",
-     "estado": "ok"
-    },
-    "frenteMinimo": {
-     "v": 10,
-     "u": "m",
-     "estado": "ok"
-    },
     "alturaMax": {
      "v": null,
      "u": "m",
@@ -1099,6 +1089,16 @@
      "v": null,
      "u": "%",
      "estado": "no_regula"
+    },
+    "areaMinLote": {
+     "v": 250,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 10,
+     "u": "m",
+     "estado": "ok"
     }
    }
   },
@@ -1139,16 +1139,6 @@
    "revisado": true,
    "nota": "Vivienda. La equivalencia sale del escalonamiento de lote mínimo del art. 6 del Reglamento N°2 (RDU 2023): ZR1 400 m²/15 m de frente, ZR2 250/10, ZR3 150/8, ZR4 100/6 — de menos a más intensa. El reglamento no fija densidad, altura ni cobertura por zona: la altura la manda a la Tabla 2 del Reglamento N°1 (CAS según el área del predio) y la cobertura queda a criterio del desarrollador (arts. 26.1 y 26.2), así que el lote mínimo es el único parámetro que ordena las cuatro zonas.",
    "parametros": {
-    "loteMinimo": {
-     "v": 400,
-     "u": "m2",
-     "estado": "ok"
-    },
-    "frenteMinimo": {
-     "v": 15,
-     "u": "m",
-     "estado": "ok"
-    },
     "alturaMax": {
      "v": null,
      "u": "m",
@@ -1158,6 +1148,16 @@
      "v": null,
      "u": "%",
      "estado": "no_regula"
+    },
+    "areaMinLote": {
+     "v": 400,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 15,
+     "u": "m",
+     "estado": "ok"
     }
    }
   },
@@ -1172,16 +1172,6 @@
    "revisado": true,
    "nota": "Vivienda. La equivalencia sale del escalonamiento de lote mínimo del art. 6 del Reglamento N°2 (RDU 2023): ZR1 400 m²/15 m de frente, ZR2 250/10, ZR3 150/8, ZR4 100/6 — de menos a más intensa. El reglamento no fija densidad, altura ni cobertura por zona: la altura la manda a la Tabla 2 del Reglamento N°1 (CAS según el área del predio) y la cobertura queda a criterio del desarrollador (arts. 26.1 y 26.2), así que el lote mínimo es el único parámetro que ordena las cuatro zonas.",
    "parametros": {
-    "loteMinimo": {
-     "v": 250,
-     "u": "m2",
-     "estado": "ok"
-    },
-    "frenteMinimo": {
-     "v": 10,
-     "u": "m",
-     "estado": "ok"
-    },
     "alturaMax": {
      "v": null,
      "u": "m",
@@ -1191,6 +1181,16 @@
      "v": null,
      "u": "%",
      "estado": "no_regula"
+    },
+    "areaMinLote": {
+     "v": 250,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 10,
+     "u": "m",
+     "estado": "ok"
     }
    }
   },
@@ -1205,16 +1205,6 @@
    "revisado": true,
    "nota": "Vivienda. La equivalencia sale del escalonamiento de lote mínimo del art. 6 del Reglamento N°2 (RDU 2023): ZR1 400 m²/15 m de frente, ZR2 250/10, ZR3 150/8, ZR4 100/6 — de menos a más intensa. El reglamento no fija densidad, altura ni cobertura por zona: la altura la manda a la Tabla 2 del Reglamento N°1 (CAS según el área del predio) y la cobertura queda a criterio del desarrollador (arts. 26.1 y 26.2), así que el lote mínimo es el único parámetro que ordena las cuatro zonas.",
    "parametros": {
-    "loteMinimo": {
-     "v": 150,
-     "u": "m2",
-     "estado": "ok"
-    },
-    "frenteMinimo": {
-     "v": 8,
-     "u": "m",
-     "estado": "ok"
-    },
     "alturaMax": {
      "v": null,
      "u": "m",
@@ -1224,6 +1214,16 @@
      "v": null,
      "u": "%",
      "estado": "no_regula"
+    },
+    "areaMinLote": {
+     "v": 150,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 8,
+     "u": "m",
+     "estado": "ok"
     }
    }
   },
@@ -1238,16 +1238,6 @@
    "revisado": true,
    "nota": "Vivienda. La equivalencia sale del escalonamiento de lote mínimo del art. 6 del Reglamento N°2 (RDU 2023): ZR1 400 m²/15 m de frente, ZR2 250/10, ZR3 150/8, ZR4 100/6 — de menos a más intensa. El reglamento no fija densidad, altura ni cobertura por zona: la altura la manda a la Tabla 2 del Reglamento N°1 (CAS según el área del predio) y la cobertura queda a criterio del desarrollador (arts. 26.1 y 26.2), así que el lote mínimo es el único parámetro que ordena las cuatro zonas.",
    "parametros": {
-    "loteMinimo": {
-     "v": 100,
-     "u": "m2",
-     "estado": "ok"
-    },
-    "frenteMinimo": {
-     "v": 6,
-     "u": "m",
-     "estado": "ok"
-    },
     "alturaMax": {
      "v": null,
      "u": "m",
@@ -1257,6 +1247,16 @@
      "v": null,
      "u": "%",
      "estado": "no_regula"
+    },
+    "areaMinLote": {
+     "v": 100,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 6,
+     "u": "m",
+     "estado": "ok"
     }
    }
   },
@@ -2269,5 +2269,13 @@
     }
    }
   }
- ]
+ ],
+ "campos": {
+  "_nota": "Nombres canónicos de los parámetros urbanos. Se unificaron el 2026-12-31: cada cantón se había ingerido por su lado y habían quedado alias distintos para la misma cosa (loteMinimo y areaMinLote, frenteMinimo y frenteMin), lo que impedía compararlos entre cantones.",
+  "areaMinLote": "Área mínima de lote, en m2.",
+  "frenteMin": "Frente mínimo de lote, en m.",
+  "alturaMax": "Altura máxima, en m (si el plan la fija en pisos, se anota en la nota de la fila).",
+  "coberturaMax": "Cobertura máxima, en %.",
+  "densidad": "Densidad máxima, en viviendas por hectárea."
+ }
 }

@@ -247,3 +247,36 @@
 .fuentes ul { margin: 0; padding-left: 18px; }
 .fuentes li { margin-bottom: 5px; }
 .bandera-licencia { display: inline-block; font: 600 11.5px var(--f-mono); padding: 1px 7px; border-radius: 6px; border: 1px solid var(--gold); color: var(--gold); margin-left: 6px; }
+
+/* ---- Comparador de parámetros (comparar.html) ---------------------------------------
+   La idea de la tabla es que se lea de un vistazo: el escalón a la izquierda con su color
+   del transecto, y una columna por cantón. Las celdas vacías se dejan a propósito y bien
+   marcadas: son el mapa de lo que falta por cargar. */
+.comparar-controles { margin: 18px 0 6px; }
+.cmp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.cmp-tab { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--linea, #d6d0c4); background: transparent; color: var(--ink); }
+.cmp-tab:hover { border-color: var(--acento, #6b7f3a); }
+.cmp-tab.activo { background: var(--acento, #6b7f3a); border-color: var(--acento, #6b7f3a); color: #fff; font-weight: 600; }
+
+.cmp-tabla { width: 100%; border-collapse: collapse; margin: 10px 0 8px; font-size: 14px; }
+.cmp-tabla th, .cmp-tabla td { padding: 9px 10px; border-bottom: 1px solid var(--linea, #e6e1d6); vertical-align: top; }
+.cmp-tabla thead th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut, #7a7467); }
+.cmp-tabla thead th.num, .cmp-tabla td.num { text-align: right; }
+.cmp-tabla tbody tr:hover { background: rgba(0, 0, 0, .02); }
+.cmp-tabla td.vacio { color: var(--mut, #b5afa2); }
+.cmp-det { font-size: 11px; }
+.cmp-chip { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: baseline; }
+
+.cmp-hallazgos { margin: 6px 0 4px; padding-left: 18px; }
+.cmp-hallazgos li { margin-bottom: 5px; }
+
+.cmp-cobertura { list-style: none; padding: 0; margin: 8px 0; }
+.cmp-cobertura li { margin-bottom: 9px; font-size: 14px; }
+.cmp-barra { display: block; height: 6px; border-radius: 3px; background: var(--linea, #e6e1d6); margin-top: 4px; max-width: 320px; overflow: hidden; }
+.cmp-barra > span { display: block; height: 100%; background: var(--acento, #6b7f3a); }
+
+@media (max-width: 640px) {
+  .cmp-tabla { font-size: 13px; }
+  .cmp-tabla th, .cmp-tabla td { padding: 7px 6px; }
+}

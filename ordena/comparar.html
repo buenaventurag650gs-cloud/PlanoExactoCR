@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es" data-app="oliva">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORDENA · Cuánto deja construir cada cantón · PlanoExactoCR</title>
+<meta name="description" content="Comparación de los parámetros urbanos de los planes reguladores de Costa Rica, escalón por escalón de la escala común de transecto.">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
+<link rel="stylesheet" href="ordena.css">
+</head>
+<body>
+<div class="franja"></div>
+<header class="top">
+  <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Ordena</span></span></a>
+  <nav>
+    <a href="index.html">Mapa nacional</a>
+    <a href="visor.html">Visor normativo</a>
+    <a href="metodologia.html">Metodología</a>
+    <a href="/salir">Salir</a>
+  </nav>
+</header>
+
+<main class="wrap visor-ancho">
+  <div style="padding:22px 0 0">
+    <p class="eyebrow">Comparador</p>
+    <h1>¿Cuánto deja construir cada cantón?</h1>
+    <p class="mut" style="max-width:74ch">
+      Comparar dos planes reguladores de frente no sirve de nada: cada municipalidad inventa sus
+      propios códigos de zona, y una «ZRAD» de Paraíso no es lo mismo que una «Residencial 3» de
+      Cartago. Esta tabla los pone en la escala común: para cada escalón del transecto, cuánto
+      deja construir cada cantón que ya está traducido.
+    </p>
+  </div>
+
+  <div class="aviso-legal" role="note">
+    <span class="ic" aria-hidden="true">⚖</span>
+    <span>
+      <b>Capa de análisis, no de certificación.</b> La equivalencia en el transecto es una
+      interpretación técnica de PlanoExacto, no un acto legal. Lo que rige es el texto del plan
+      regulador, y la respuesta oficial sobre una finca es el certificado de uso de suelo de su
+      municipalidad.
+    </span>
+  </div>
+
+  <section aria-label="Elegir parámetro" class="comparar-controles" id="controles"></section>
+
+  <section aria-label="Comparación por escalón" id="tabla"></section>
+
+  <section aria-label="Lo que salta a la vista" id="hallazgos"></section>
+
+  <section aria-label="Qué tan completo está el dato" id="cobertura"></section>
+
+  <section class="fuentes" id="fuentes"></section>
+</main>
+
+<script src="comparar.js"></script>
+</body>
+</html>
