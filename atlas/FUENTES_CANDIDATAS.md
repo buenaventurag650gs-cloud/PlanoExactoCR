@@ -98,6 +98,39 @@ Todas **OFICIALES** salvo donde se indica.
 | `DIRECCION_ENERGIA:estaciones_electricas` | Estaciones eléctricas | Parcial |
 | `PNUD_TEVU:areas_proteccion_no_oficial` | Áreas de protección de ríos — **el propio publicador la marca como NO OFICIAL** | GAM aprox. |
 
+### Y por WMS, en el mismo servidor (no aparecen en el WFS)
+
+El nodo publica 149 capas por WMS contra solo 33 por WFS. Dos bloques importantes que no
+estaban vistos, ambos **OFICIALES**, ambos probados el 2026-12-31 (GetMap devuelve PNG, HTTP 200):
+
+**`REDD:MC13`, `MC15`, `MC17`, `MC19`, `MC21` — Mapa de Cobertura y usos de la tierra de
+Costa Rica**, un corte cada dos años de 2013 a 2021. Nacional. La descripción oficial habla de
+"leyenda amplia y robusta que incluye cohortes de edad, tipos de bosques y coberturas".
+→ Es el **sucesor de la capa MAF2020** que el catálogo tenía marcada como pendiente desde
+noviembre, cuando se descubrió que el workspace había desaparecido.
+→ Además, cinco cortes nacionales de cobertura son la serie histórica que necesita
+[[SATELITE]] para comparar, y son oficiales, no satelitales derivadas.
+
+**`IMN_2:*` — Atlas Climático del IMN, normales 1991–2020.** 73 capas ráster: lluvia,
+temperatura media, temperatura máxima, humedad, radiación solar y evapotranspiración, con un
+mapa por mes más el anual. Ejemplos: `IMN_2:13_anual_atlas_lluvia_1991_2020`,
+`IMN_2:13_anual_temperatura_media_1991-2020`, `IMN_2:13_ANUAL_EVAPOTRANSPIRACION_1991-2020`.
+→ **Cierra el insumo I16 sin pagar.** La matriz lo tenía en "oficio" porque las series de
+estación del IMN se cobran; estas son las normales ya mapeadas, que es lo que pide un
+diagnóstico de plan regulador.
+→ No hay temperatura mínima, y radiación solar solo viene mensual, sin acumulado anual.
+
+**Lo que falta para usarlas:** el atlas solo dibuja GeoJSON desde `capas.json`. Estas vienen
+como imagen WMS. El único WMS que hoy se dibuja es el catastro, y está escrito a mano en
+`app.js`. Hace falta un tipo de capa ráster en el catálogo para engancharlas.
+
+### Nodos que NO respondieron (probados el 2026-12-31 desde el navegador)
+- `tramites.geologia.go.cr` (DGM, investigación y geoservicios) — respuesta vacía.
+- `tramites.setena.go.cr` (viabilidades ambientales) — respuesta vacía.
+- `gms.invu.go.cr` (cuadrantes urbanos, áreas de protección de ríos) — solo publica por `http`,
+  y el navegador bloquea la navegación insegura.
+Estos tres siguen listados en `FUENTES_SNIT.md` como disponibles; a hoy no lo están por esa vía.
+
 Lo que destraban:
 - **TAA por distrito** es un insumo nuevo que no existe en la matriz: conflictividad ambiental
   registrada, con serie de cuatro años. Muestra dónde la gente denuncia daño ambiental.

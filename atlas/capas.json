@@ -216,7 +216,7 @@
           "fuente": "MINAE / SINIA (Mapa Agropecuario y Forestal 2020)",
           "estado": "pendiente",
           "filtrar_canton": true,
-          "nota": "21-nov-2026: el workspace MAF2020 ya no existe en geodatos.sinia.go.cr (GetFeature devuelve 404 'No endpoint'; se revisó el listado completo de workspaces del GeoServer — CENIGA, DIRECCION_ENERGIA, FONAFIFO, IMN, IMN_2, MOCUPPU, PNUD_TEVU, REDD, TAA — y ninguno tiene un sucesor de cobertura de la tierra). Hay que gestionar con MINAE/SINIA una fuente nueva, o usar otra capa de cobertura (p.ej. ESA WorldCover o Dynamic World de Google) mientras tanto."
+          "nota": "21-nov-2026: el workspace MAF2020 ya no existe en geodatos.sinia.go.cr (GetFeature devuelve 404 'No endpoint'). 31-dic-2026: SUCESOR ENCONTRADO. El mismo GeoServer publica, por WMS (no por WFS), el workspace REDD con el «Mapa de Cobertura y usos de la tierra de Costa Rica» en cinco cortes: REDD:MC13 (2013), MC15, MC17, MC19 y MC21 (2021). Leyenda amplia, con cohortes de edad y tipos de bosque. Nacional y oficial. Probado el GetMap: devuelve PNG, HTTP 200. NO se puede enganchar todavía porque el atlas solo dibuja GeoJSON desde capas.json; estas vienen como imagen y harían falta las capas ráster WMS (el único WMS que el atlas dibuja hoy es el catastro, y está escrito a mano en app.js). Base: https://geodatos.sinia.go.cr/geoserver/wms"
         },
         {
           "nombre": "Denuncias ambientales por distrito (TAA 2024)",
