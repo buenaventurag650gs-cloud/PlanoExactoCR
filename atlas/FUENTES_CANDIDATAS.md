@@ -120,9 +120,19 @@ estación del IMN se cobran; estas son las normales ya mapeadas, que es lo que p
 diagnóstico de plan regulador.
 → No hay temperatura mínima, y radiación solar solo viene mensual, sin acumulado anual.
 
-**Lo que falta para usarlas:** el atlas solo dibuja GeoJSON desde `capas.json`. Estas vienen
-como imagen WMS. El único WMS que hoy se dibuja es el catastro, y está escrito a mano en
-`app.js`. Hace falta un tipo de capa ráster en el catálogo para engancharlas.
+**RESUELTO el 2026-12-31.** Se agregó soporte de capas ráster WMS al catálogo: una capa con
+`"formato": "wms"`, `"archivo"` (la base del servicio) y `"wms_capa"` (el nombre en el
+servidor) se dibuja como imagen sobre el relieve y debajo de los vectores. Pasa por
+`/geoproxy` para que llegue con cabeceras CORS, que es lo que permite exportarla al PDF.
+Ya están conectadas: cobertura REDD 2021, lluvia, temperatura media y evapotranspiración
+anuales del IMN. Probado componiendo M2.2.01 para Montes de Oca: lámina de 4490×1778 px con
+la mancha de cobertura pintada.
+
+Dos límites que conviene tener claros:
+- Una capa ráster **no se puede consultar por clic ni medir**: es una imagen, no polígonos.
+  Para calcular áreas por clase hace falta el dato vectorial, que estas fuentes no publican.
+- **Todavía no se dibuja la leyenda.** El servidor la ofrece por `GetLegendGraphic`, pero el
+  atlas no la trae aún. Para un mapa de cobertura con decenas de clases, eso hace falta.
 
 ### Nodos que NO respondieron (probados el 2026-12-31 desde el navegador)
 - `tramites.geologia.go.cr` (DGM, investigación y geoservicios) — respuesta vacía.
