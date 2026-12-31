@@ -1,0 +1,25 @@
+{
+  "_nota": "Registro de inventarios viales municipales (Geotecnologías) confirmados uno por uno antes de agregarlos acá -- NO asumir que un cantón nuevo tiene este servicio solo porque el nombre se parece. Cada cantón vive en su propia organización de ArcGIS Online (cada municipalidad contrata el suyo), por eso el host y el org cambian de fila a fila. NO es una fuente oficial del Estado -- es un relevamiento privado que cada municipalidad encargó; descargar_inventario_vial.py lo marca como tal en cada punto.",
+  "cantones": {
+    "Abangares": {
+      "provincia": "Guanacaste",
+      "host": "services.arcgis.com",
+      "org": "LjCtRQt1uf8M6LGR",
+      "servicio": "IV_ABANGARES",
+      "capa_vias": 6,
+      "capa_puentes": 7,
+      "tabla_conteo": 9,
+      "verificado": "2026-12-29"
+    },
+    "Matina": {
+      "provincia": "Limón",
+      "host": "services3.arcgis.com",
+      "org": "qHXsI1Tp60X9Gfw7",
+      "servicio": "INVENTARIO_VIAL_MATINA_53735",
+      "capa_vias": 0,
+      "capa_puentes": 3,
+      "tabla_conteo": 2,
+      "verificado": "2026-12-29"
+    }
+  }
+}
