@@ -151,10 +151,16 @@
 
     var filtros = document.createElement("div");
     filtros.className = "panel-filtros";
+    var buscarWrap = document.createElement("div");
+    buscarWrap.className = "con-lupa";
+    var lupa = document.createElement("span");
+    lupa.className = "ic"; lupa.setAttribute("aria-hidden", "true");
+    lupa.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
     var buscar = document.createElement("input");
     buscar.type = "search";
     buscar.placeholder = "Buscar por código o nombre de zona…";
     buscar.setAttribute("aria-label", "Buscar zona por código o nombre");
+    buscarWrap.appendChild(lupa); buscarWrap.appendChild(buscar);
     var etqFiltro = document.createElement("span");
     etqFiltro.className = "activo-filtro";
     etqFiltro.hidden = true;
@@ -166,7 +172,7 @@
     exportar.type = "button";
     exportar.className = "btn-exportar";
     texto(exportar, "Exportar CSV");
-    filtros.appendChild(buscar); filtros.appendChild(etqFiltro); filtros.appendChild(limpiar); filtros.appendChild(exportar);
+    filtros.appendChild(buscarWrap); filtros.appendChild(etqFiltro); filtros.appendChild(limpiar); filtros.appendChild(exportar);
     col.appendChild(filtros);
 
     // Aviso de calibración: aparece solo cuando alguna zona fue movida a mano en esta sesión,

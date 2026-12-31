@@ -151,7 +151,10 @@
       var vacio = document.createElement("div");
       vacio.className = "cos-vacio";
       var p1 = document.createElement("p");
-      texto(p1, "No aparece ningún sector con ese nombre.");
+      p1.innerHTML = '<span class="ic" aria-hidden="true" style="margin-right:6px;vertical-align:-3px">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>';
+      p1.appendChild(document.createTextNode("No aparece ningún sector con ese nombre."));
       vacio.appendChild(p1);
       var p2 = document.createElement("p");
       p2.className = "mut";
@@ -174,7 +177,9 @@
     var cont = document.getElementById("todos");
     cont.innerHTML = "";
     var h2 = document.createElement("h2");
-    texto(h2, "Todos los sectores, por cantón");
+    h2.innerHTML = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M2 17c1.5-2 3.5-2 5 0s3.5 2 5 0 3.5-2 5 0 3.5 2 5 0"/><path d="M2 11.5c1.5-2 3.5-2 5 0s3.5 2 5 0 3.5-2 5 0 3.5 2 5 0"/></svg></span>';
+    h2.appendChild(document.createTextNode("Todos los sectores, por cantón"));
     cont.appendChild(h2);
 
     Object.keys(DATOS.cantones).sort().forEach(function (canton) {
@@ -203,7 +208,9 @@
     var cont = document.getElementById("fuentes");
     cont.innerHTML = "";
     var h2 = document.createElement("h2");
-    texto(h2, "De dónde sale");
+    h2.innerHTML = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>';
+    h2.appendChild(document.createTextNode("De dónde sale"));
     cont.appendChild(h2);
     var p = document.createElement("p");
     p.className = "mut";

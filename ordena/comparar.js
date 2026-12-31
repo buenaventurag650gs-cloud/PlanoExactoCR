@@ -23,6 +23,14 @@
   var DATOS = null;
 
   function texto(el, t) { el.appendChild(document.createTextNode(t)); }
+  // Ícono de línea antes del texto de un título, en el mismo lenguaje visual que
+  // planoexactocr.com: un solo trazo (currentColor), sin relleno.
+  function tituloConIcono(h, pathsSvg, txt) {
+    h.innerHTML = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      pathsSvg + '</svg></span>';
+    h.appendChild(document.createTextNode(txt));
+  }
   function pedir(ruta) {
     return fetch(ruta, { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error(ruta + " respondió " + r.status);
@@ -101,7 +109,8 @@
     }
 
     var h2 = document.createElement("h2");
-    texto(h2, param.etq + " (" + param.u + ") por escalón del transecto");
+    tituloConIcono(h2, '<rect x="3.5" y="4" width="7" height="16" rx="1.6"/><rect x="13.5" y="4" width="7" height="16" rx="1.6"/>',
+      param.etq + " (" + param.u + ") por escalón del transecto");
     cont.appendChild(h2);
 
     var tabla = document.createElement("table");
@@ -223,7 +232,8 @@
 
     if (!lineas.length) return;
     var h2 = document.createElement("h2");
-    texto(h2, "Lo que salta a la vista");
+    tituloConIcono(h2, '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+      "Lo que salta a la vista");
     cont.appendChild(h2);
     var ul = document.createElement("ul");
     ul.className = "cmp-hallazgos";
@@ -250,7 +260,7 @@
     });
 
     var h2 = document.createElement("h2");
-    texto(h2, "Qué tan completo está el dato");
+    tituloConIcono(h2, '<path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/>', "Qué tan completo está el dato");
     cont.appendChild(h2);
     var p = document.createElement("p");
     p.className = "mut";
@@ -293,7 +303,8 @@
     var cont = document.getElementById("fuentes");
     cont.innerHTML = "";
     var h2 = document.createElement("h2");
-    texto(h2, "De dónde sale");
+    tituloConIcono(h2, '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+      "De dónde sale");
     cont.appendChild(h2);
     var ul = document.createElement("ul");
     (DATOS.planes.planes || []).forEach(function (pl) {

@@ -68,6 +68,14 @@
   }
 
   function texto(el, s) { el.textContent = s == null ? "" : String(s); }
+  // Ícono de línea antes del texto de un título, en el mismo lenguaje visual que
+  // planoexactocr.com: un solo trazo (currentColor), sin relleno.
+  function tituloConIcono(h, pathsSvg, txt) {
+    h.innerHTML = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      pathsSvg + '</svg></span>';
+    h.appendChild(document.createTextNode(txt));
+  }
 
   // ---------- Leyenda ----------
   function pintarLeyenda() {
@@ -227,10 +235,18 @@
     // observación escrita a mano que a veces nombra hasta la consultora a cargo.
     var cajaSeg = document.createElement("div");
     cajaSeg.className = "enlaces-doc seguimiento-doc";
-    cajaSeg.hidden = true;
+    cajaSeg.hidden = false;
+    var cargandoSeg = document.createElement("p");
+    cargandoSeg.className = "mut";
+    cargandoSeg.innerHTML = '<span class="ic" aria-hidden="true" style="margin-right:5px;vertical-align:-2px">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 21s7-7.6 7-12.5A7 7 0 1 0 5 8.5C5 13.4 12 21 12 21z"/><circle cx="12" cy="8.5" r="2.4"/></svg></span>';
+    cargandoSeg.appendChild(document.createTextNode("Consultando el seguimiento del Colegio de Ingenieros Topógrafos…"));
+    cajaSeg.appendChild(cargandoSeg);
     fichaCuerpo.appendChild(cajaSeg);
     pedirSeguimiento(p.canton).then(function (s) {
-      if (!s) return;
+      cajaSeg.innerHTML = "";
+      if (!s) { cajaSeg.hidden = true; return; }
       cajaSeg.hidden = false;
       var tit = document.createElement("p");
       tit.innerHTML = "<b>Seguimiento del proceso</b>";
@@ -571,7 +587,8 @@
     // oculto a la vista, para que un lector de pantalla siga anunciándola con nombre.
     var titulo = document.createElement("h2");
     titulo.className = "mat-titulo";
-    texto(titulo, "Cantón por cantón, por provincia y en el orden oficial");
+    tituloConIcono(titulo, '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/>',
+      "Cantón por cantón, por provincia y en el orden oficial");
     cont.appendChild(titulo);
 
     // Leyenda de las marcas, antes de la tabla: así la matriz se explica sola y no hay que
@@ -789,7 +806,8 @@
       return z ? z.color : "#888";
     }
 
-    var h = document.createElement("h2"); texto(h, "Ranking de Índice de Intensidad Urbana");
+    var h = document.createElement("h2");
+    tituloConIcono(h, '<path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/>', "Ranking de Índice de Intensidad Urbana");
     cont.appendChild(h);
     var intro = document.createElement("p"); intro.className = "mut";
     texto(intro, "Solo entre los cantones que ya tienen su zonificación traducida al transecto en el visor normativo (" +

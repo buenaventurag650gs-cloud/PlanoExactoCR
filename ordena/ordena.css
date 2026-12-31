@@ -9,8 +9,28 @@
   background: var(--panel); border-bottom: 1px solid var(--line);
 }
 .top nav { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 14px; }
-.top nav a { text-decoration: none; }
-.top nav a:hover { text-decoration: underline; }
+.top nav a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink); }
+.top nav a:hover { text-decoration: underline; color: var(--accent-text); }
+.top nav a:hover .ic { color: var(--accent-text); }
+.top .icnbtn { flex: none; }
+
+/* ---------- Iconografía de línea (mismo lenguaje visual que planoexactocr.com) ----------
+   Un solo trazo de color (currentColor), sin relleno: el ícono toma el color del texto que
+   acompaña, así que basta con un solo sitio para cambiar el acento. El tamaño sigue a la
+   fuente (1em) salvo donde se fija aparte (nav, botones). */
+.ic { display: inline-flex; flex: none; color: var(--muted); }
+.ic svg { width: 1em; height: 1em; display: block; }
+.top nav a .ic, .top nav a.activo .ic { width: 17px; height: 17px; color: var(--muted); }
+h1 .ic, h2 .ic, h3 .ic { width: .82em; height: .82em; margin-right: 2px; color: var(--accent-text); vertical-align: -.08em; }
+.aviso-legal .ic { width: 18px; height: 18px; color: var(--terra); margin-top: 1px; }
+
+/* Lupa dentro de un cuadro de búsqueda: el ícono queda fijo a la izquierda y el texto se
+   corre para no montarse encima. */
+.con-lupa { position: relative; }
+.con-lupa .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+.con-lupa input[type="search"] { padding-left: 36px; }
+.buscador-costero.con-lupa .ic { left: 14px; width: 18px; height: 18px; }
+.buscador-costero.con-lupa input[type="search"] { padding-left: 42px; }
 
 /* ---------- Visor normativo: más ancho que el resto de la familia ----------
    .wrap (familia.css) limita a 1120px en todas las apps; acá se amplía solo para el visor,
@@ -80,7 +100,8 @@
 .ficha-canton .gaceta { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.5; word-break: break-word; }
 .ficha-canton .gacetas-lista { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); line-height: 1.6; }
 .ficha-canton .gacetas-lista li { margin-bottom: 3px; }
-.ficha-canton .cerrar { position: absolute; right: 12px; top: 12px; background: none; border: 0; font-size: 19px; cursor: pointer; color: var(--muted); line-height: 1; padding: 6px; }
+.ficha-canton .cerrar { position: absolute; right: 12px; top: 12px; }
+.ficha-canton .cerrar svg { width: 16px; height: 16px; }
 .ficha-canton .enlaces-doc { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .ficha-canton .enlaces-doc p { margin: 4px 0; font-size: 14px; }
 .ficha-canton .actualizacion-doc { border-top: 0; margin-top: 12px; padding: 10px 12px; border-radius: 9px; background: var(--accent-soft); }
@@ -238,7 +259,8 @@
 
 /* Controles de búsqueda y filtro sobre la tabla */
 .panel-filtros { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
-.panel-filtros input[type="search"] { flex: 1 1 140px; font: inherit; font-size: 13.5px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.panel-filtros .con-lupa { flex: 1 1 140px; min-width: 0; }
+.panel-filtros input[type="search"] { width: 100%; font: inherit; font-size: 13.5px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
 .panel-filtros button { font: inherit; font-size: 12.5px; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; white-space: nowrap; }
 .panel-filtros button:hover { border-color: var(--accent); }
 .panel-filtros .activo-filtro { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }

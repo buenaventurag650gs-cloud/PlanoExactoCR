@@ -10,17 +10,19 @@
 <script src="https://planoexactocr.com/assets/fuentes.js"></script>
 <link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
 <link rel="stylesheet" href="ordena.css">
+<script>try{const t=localStorage.getItem('px-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <div class="franja"></div>
 <header class="top">
   <a class="marca-familia" href="https://planoexactocr.com/" title="Ir a todas las apps de PlanoExacto" aria-label="PlanoExactoCR — ir a todas las apps"><img class="lg-claro" src="https://planoexactocr.com/assets/img/logo-mark.svg" alt="" width="52" height="41"><img class="lg-oscuro" src="https://planoexactocr.com/assets/img/logo-mark-oscuro.svg" alt="" width="52" height="41"><span class="mf-txt"><span class="mf-wm">Plano<b>Exacto</b><i>CR</i></span><span class="mf-app">Ordena</span></span></a>
   <nav>
-    <a href="index.html">Mapa nacional</a>
-    <a href="costeros.html">Playas con plan</a>
-    <a href="visor.html">Visor normativo</a>
-    <a href="comparar.html">Comparar cantones</a>
-    <a href="https://planoexactocr.com">PlanoExactoCR</a>
+    <a href="index.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.6 7-12.5A7 7 0 1 0 5 8.5C5 13.4 12 21 12 21z"/><circle cx="12" cy="8.5" r="2.4"/></svg></span>Mapa nacional</a>
+    <a href="costeros.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17c1.5-2 3.5-2 5 0s3.5 2 5 0 3.5-2 5 0 3.5 2 5 0"/><path d="M2 11.5c1.5-2 3.5-2 5 0s3.5 2 5 0 3.5-2 5 0 3.5 2 5 0"/></svg></span>Playas con plan</a>
+    <a href="visor.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8"/><path d="M9 20V12"/><path d="M14 20V15"/><path d="M19 20V5"/><path d="M3 20h18"/></svg></span>Visor normativo</a>
+    <a href="comparar.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="16" rx="1.6"/><rect x="13.5" y="4" width="7" height="16" rx="1.6"/></svg></span>Comparar cantones</a>
+    <a href="https://planoexactocr.com"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></span>PlanoExactoCR</a>
+    <button class="icnbtn" id="tTheme" type="button" title="Cambiar colores" aria-label="Cambiar colores"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
   </nav>
 </header>
 
@@ -29,12 +31,12 @@
   <h1>Cómo ORDENA traduce un plan regulador</h1>
 
   <div class="aviso-legal" role="note" style="margin-top:18px">
-    <span class="ic" aria-hidden="true">⚖</span>
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></span>
     <span><b>Capa de análisis, no de certificación.</b> Nada de lo que muestra ORDENA sustituye
     el texto de un plan regulador ni el certificado de uso de suelo que emite cada municipalidad.</span>
   </div>
 
-  <h2 style="margin-top:28px">Qué problema resuelve</h2>
+  <h2 style="margin-top:28px"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>Qué problema resuelve</h2>
   <p>
     Cada municipalidad de Costa Rica escribe su plan regulador con sus propios códigos de zona.
     Dos cantones vecinos pueden usar la misma sigla para cosas distintas y siglas distintas para
@@ -49,7 +51,7 @@
     sobre la escala, ORDENA traduce hacia la escala.
   </p>
 
-  <h2 style="margin-top:28px">Dos reglas que no se negocian</h2>
+  <h2 style="margin-top:28px"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v6c0 5-3.4 8.4-8 10.5-4.6-2.1-8-5.5-8-10.5v-6z"/></svg></span>Dos reglas que no se negocian</h2>
   <h3 style="margin-top:16px">1. El código y el nombre originales nunca se descartan</h3>
   <p>
     En toda la aplicación, lo primero que se muestra de una zona es su código y su nombre tal
@@ -67,7 +69,7 @@
     «¿qué permitía esta zona en 2018?» no tiene dónde apoyarse.
   </p>
 
-  <h2 style="margin-top:28px">Lo que ORDENA no afirma</h2>
+  <h2 style="margin-top:28px"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></span>Lo que ORDENA no afirma</h2>
   <ul>
     <li><b>No da certeza en los bordes.</b> Los planes viejos se dibujaron sobre cartografía
       imprecisa. Cada capa declara una franja de tolerancia en metros; dentro de esa franja, al
@@ -83,7 +85,7 @@
       la municipalidad y se usan internamente, pero ORDENA no guarda ni distribuye copia propia.</li>
   </ul>
 
-  <h2 style="margin-top:28px">De dónde salen las geometrías</h2>
+  <h2 style="margin-top:28px"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.6 7-12.5A7 7 0 1 0 5 8.5C5 13.4 12 21 12 21z"/><circle cx="12" cy="8.5" r="2.4"/></svg></span>De dónde salen las geometrías</h2>
   <p>
     El objetivo no es rastrear municipalidad por municipalidad. El INVU exige el shapefile como
     requisito para revisar cualquier plan regulador, así que los archivos de todos los planes
@@ -96,7 +98,7 @@
     Agregar un cantón es llenar una tabla, no programar.
   </p>
 
-  <h2 style="margin-top:28px">Revisión</h2>
+  <h2 style="margin-top:28px"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 6.5 9.5 17.5 4.5 12.5"/></svg></span>Revisión</h2>
   <p>
     Cada equivalencia tiene una marca de si ya la revisó una persona. Mientras no esté revisada,
     la interfaz la muestra con borde punteado. Es una diferencia importante: un primer pase
@@ -104,7 +106,7 @@
   </p>
 
   <section class="fuentes">
-    <h3>Fuentes</h3>
+    <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>Fuentes</h3>
     <ul>
       <li>Listado de estado de los planes reguladores por cantón del <b>INVU</b> y publicación de cada plan en <b>La Gaceta</b>.</li>
       <li>Servicios de mapas de las municipalidades, cada uno declarado en el catálogo de ORDENA con su licencia y su tolerancia.</li>
@@ -113,5 +115,14 @@
     </ul>
   </section>
 </main>
+<script>
+var tBtn = document.getElementById('tTheme');
+if (tBtn) tBtn.onclick = function () {
+  var d = document.documentElement, actual = d.dataset.theme,
+      next = actual === 'dark' ? 'light' : (actual === 'light' ? '' : 'dark');
+  if (next) { d.dataset.theme = next; localStorage.setItem('px-theme', next); }
+  else { delete d.dataset.theme; localStorage.removeItem('px-theme'); }
+};
+</script>
 </body>
 </html>
