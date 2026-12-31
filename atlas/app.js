@@ -566,6 +566,10 @@
   async function obtenerDatos(nombre) {
     if (datosCapa.has(nombre)) return datosCapa.get(nombre);
     const c = capaPorNombre[nombre];
+    // Capas ráster (WMS): son una imagen, no vectores, y no pasan por acá. Se piden con
+    // wmsDe() y se dibujan sobre el relieve en la lámina. Se corta de una para que el camino
+    // vectorial no intente leer la imagen como GeoJSON y deje un error que confunde.
+    if (esCapaWMS(c)) { datosCapa.set(nombre, null); return null; }
     // Capas "distrital_inec": no tienen archivo propio. Su geometría es la de "Límites
     // distritales" (ya se baja para el mapa base) y su valor sale de datos/inec_2022.json
     // (atlas/datos/inec_2022.json), unido por cantón+distrito. Así se arman los mapas
@@ -1030,17 +1034,32 @@
     return siglas && numero ? `${siglas}-${numero}` : (siglas || numero || '');
   }
   // Capas de insumo de un mapa (ya resuelto) que existen de verdad en capas.json y se pueden dibujar.
+  /* Capas ráster servidas por WMS. Algunas fuentes oficiales no publican vectores, solo
+     imágenes: el Mapa de Cobertura y usos de la tierra (REDD:MC13…MC21) y el Atlas Climático
+     del IMN (normales 1991-2020) son así. Se declaran en capas.json con "formato": "wms",
+     "archivo" (la base del servicio) y "wms_capa" (el nombre de la capa en ese servidor).
+     No pasan por el camino vectorial: se dibujan como imagen (ver wmsDe). */
+  function esCapaWMS(c) {
+    return !!(c && c.formato === 'wms' && c.archivo && c.wms_capa);
+  }
   function insumosRealesDe(m) {
     return (m?.insumos || []).filter((n) => {
       const c = capaPorNombre[n];
+      // Las ráster salen por insumosWMSDe; acá solo lo que se dibuja como vectores.
+      if (esCapaWMS(c)) return false;
       // Una capa calculada (pendientes) no tiene archivo, pero sí se puede dibujar.
       const a = c && archivoDeCapa(c);
       return c && (c.calculada || (a && !String(a).startsWith('api:')));
     });
   }
+  // Insumos del mapa que son capas ráster WMS (imagen, no vectores).
+  function insumosWMSDe(m) {
+    return (m?.insumos || []).filter((n) => esCapaWMS(capaPorNombre[n]));
+  }
   // Igual, pero a partir del id de un mapa del catálogo oficial.
   function insumosReales(id) { return insumosRealesDe(defMapa(id)); }
-  const sePuedeVer = (m) => !m.solo_pdf && m.estado !== 'pendiente' && insumosReales(m.id).length > 0;
+  const sePuedeVer = (m) => !m.solo_pdf && m.estado !== 'pendiente'
+    && (insumosReales(m.id).length > 0 || insumosWMSDe(m).length > 0);
   const sePuedeImprimir = (m) => m.estado !== 'pendiente';
 
   // ---------- panel: capas base ----------
@@ -2202,6 +2221,59 @@
     return tarea;
   }
 
+  /* Capas ráster WMS del catálogo (ver esCapaWMS). Misma mecánica que el mosaico catastral:
+     se pide una sola imagen de todo el cantón en EPSG:3857 —la caja de la lámina multiplicada
+     por los metros-por-grado del ecuador— y se coloca sobre el relieve, así calza linealmente
+     sin deformarse. Dos diferencias con el catastro:
+
+       - NO se recolorea. En el catastro el color sobraba (todos los predios iguales); acá el
+         color ES el dato: las clases de cobertura del REDD, los rangos de lluvia del IMN.
+         La paleta la pone el servidor y se respeta tal cual.
+       - La URL sale por viaProxy(), no escrita a mano, para que cualquier servidor de la lista
+         de hosts permitidos sirva sin tocar más código.
+
+     Pasa por /geoproxy para que la imagen llegue con cabeceras CORS: sin eso el lienzo queda
+     "manchado", toDataURL falla y la capa no se puede exportar al PDF. Si el servicio no
+     responde a tiempo devuelve null y la lámina sale sin esa capa, no rota. */
+  const wmsCache = new Map();
+  function wmsDe(bb, base, capaWMS) {
+    const clave = `${base}|${capaWMS}|` + bb.map((v) => v.toFixed(4)).join(',');
+    if (wmsCache.has(clave)) return wmsCache.get(clave);
+    const tarea = (async () => {
+      const bbox = [bb[0] * M_POR_GRADO_EC, bb[1] * M_POR_GRADO_EC,
+                    bb[2] * M_POR_GRADO_EC, bb[3] * M_POR_GRADO_EC];
+      // 2000px: estas capas son de escala nacional (el píxel original ronda los 30 m), así que
+      // pedir más resolución no agrega detalle real, solo peso.
+      const anchoPx = 2000;
+      const altoPx = Math.max(1, Math.round(anchoPx * (bb[3] - bb[1]) / (bb[2] - bb[0])));
+      const q = new URLSearchParams({
+        service: 'WMS', version: '1.1.1', request: 'GetMap',
+        layers: capaWMS, styles: '', srs: 'EPSG:3857',
+        bbox: bbox.join(','), width: String(anchoPx), height: String(altoPx),
+        format: 'image/png', transparent: 'true'
+      });
+      const url = viaProxy(base + (base.includes('?') ? '&' : '?') + q.toString());
+      const img = await new Promise((resolve) => {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        const reloj = setTimeout(() => resolve(null), 45000);
+        im.onload = () => { clearTimeout(reloj); resolve(im); };
+        im.onerror = () => { clearTimeout(reloj); resolve(null); };
+        im.src = url;
+      });
+      if (!img) { console.warn(`[wms] ${capaWMS}: el servicio no devolvió imagen`, url); return null; }
+      const lienzo = document.createElement('canvas');
+      lienzo.width = anchoPx; lienzo.height = altoPx;
+      const ctx = lienzo.getContext('2d');
+      if (!ctx) return null;
+      ctx.drawImage(img, 0, 0, anchoPx, altoPx);
+      try { return { url: lienzo.toDataURL('image/png'), caja: bb.slice() }; }
+      catch (e) { console.warn(`[wms] ${capaWMS}: lienzo manchado, no se puede exportar`, e); return null; }
+    })();
+    wmsCache.set(clave, tarea);
+    return tarea;
+  }
+
   /* ---------- modelo de elevación y pendientes ----------
      El IFA pide el mapa de pendientes (M1.1.03) en cinco clases, y para eso hace falta un
      modelo de elevación. El DEM fino del IGN (5 m) no está publicado como servicio, así que
@@ -2816,6 +2888,23 @@
       insumosRealesDe(m).forEach((n) => { if (!nombres.includes(n)) nombres.push(n); });
       let capasSVG = '';
       const fuentes = new Set();
+      // Capas ráster WMS del mapa (cobertura REDD, Atlas Climático del IMN): son imágenes.
+      // Van sobre el relieve y DEBAJO de las capas vectoriales, que se dibujan más abajo en
+      // `capasSVG`: así el trazo de límites, ríos y vías queda legible encima de la mancha.
+      for (const nomWMS of insumosWMSDe(m)) {
+        const cw = capaPorNombre[nomWMS];
+        if (prog) { prog.paso(`Cargando ${nomWMS}…`, '🖼️'); await new Promise(r => setTimeout(r, 20)); }
+        const imWMS = await wmsDe(bb, cw.archivo, cw.wms_capa);
+        if (!imWMS) continue;
+        const sx = UV / (bb[2] - bb[0]), sy = H / (bb[3] - bb[1]);
+        const x = (imWMS.caja[0] - bb[0]) * sx, y = (bb[3] - imWMS.caja[3]) * sy;
+        const w = (imWMS.caja[2] - imWMS.caja[0]) * sx, h = (imWMS.caja[3] - imWMS.caja[1]) * sy;
+        const opa = cw.wms_opacidad != null ? cw.wms_opacidad : 0.85;
+        fondo += `<image href="${imWMS.url}" xlink:href="${imWMS.url}" x="${x.toFixed(2)}" ` +
+                 `y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" ` +
+                 `preserveAspectRatio="none" opacity="${opa}"/>`;
+        if (cw.fuente) fuentes.add(cw.fuente);
+      }
       // Se guardan aparte, para poder rotular distritos (M0.0.02) y ríos (M0.0.04) una vez
       // que el resto de las capas ya se dibujó.
       let fcDistritos = null, fcHidrica = null, fcAreasProtegidas = null, fcTerritoriosIndigenas = null;

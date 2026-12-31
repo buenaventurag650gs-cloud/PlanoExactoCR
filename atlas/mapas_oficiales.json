@@ -607,12 +607,12 @@
           "numero": "6.12",
           "id": "uso_actual_suelo",
           "nombre": "Uso del suelo unificado",
-          "estado": "parcial",
-          "descripcion": "Todas las capas de uso del suelo juntas: urbano, cultivos y cobertura forestal sobre relieve sombreado.",
+          "estado": "disponible",
+          "descripcion": "Todas las capas de uso del suelo juntas: urbano y cultivos del IGN 1:5mil sobre la mancha de cobertura y usos de la tierra 2021 de la Estrategia REDD+, con relieve sombreado de fondo. Dic 2026: la cobertura venía de MAF2020, cuya fuente el MINAE retiró; se sustituyó por la capa REDD, que es oficial, nacional y más reciente. La cobertura entra como imagen (WMS), así que se ve pero no se puede consultar por clic.",
           "insumos": [
             "Uso urbano 1:5mil",
             "Cultivos 1:5mil",
-            "Cobertura MAF2020"
+            "Cobertura y usos de la tierra 2021 (REDD)"
           ]
         },
         {

@@ -216,7 +216,7 @@
           "fuente": "MINAE / SINIA (Mapa Agropecuario y Forestal 2020)",
           "estado": "pendiente",
           "filtrar_canton": true,
-          "nota": "21-nov-2026: el workspace MAF2020 ya no existe en geodatos.sinia.go.cr (GetFeature devuelve 404 'No endpoint'). 31-dic-2026: SUCESOR ENCONTRADO. El mismo GeoServer publica, por WMS (no por WFS), el workspace REDD con el «Mapa de Cobertura y usos de la tierra de Costa Rica» en cinco cortes: REDD:MC13 (2013), MC15, MC17, MC19 y MC21 (2021). Leyenda amplia, con cohortes de edad y tipos de bosque. Nacional y oficial. Probado el GetMap: devuelve PNG, HTTP 200. NO se puede enganchar todavía porque el atlas solo dibuja GeoJSON desde capas.json; estas vienen como imagen y harían falta las capas ráster WMS (el único WMS que el atlas dibuja hoy es el catastro, y está escrito a mano en app.js). Base: https://geodatos.sinia.go.cr/geoserver/wms"
+          "nota": "21-nov-2026: el workspace MAF2020 ya no existe en geodatos.sinia.go.cr. 31-dic-2026: RESUELTO — el sucesor ya está conectado como capa aparte, «Cobertura y usos de la tierra 2021 (REDD)», que viene por WMS del mismo servidor y cubre 2013-2021 en cinco cortes. Esta entrada se deja como registro de la fuente retirada; usar la capa REDD en su lugar."
         },
         {
           "nombre": "Denuncias ambientales por distrito (TAA 2024)",
@@ -237,6 +237,51 @@
           "estado": "disponible",
           "filtrar_canton": true,
           "nota": "19 polígonos con el campo region (ej. «Región Pacífico Sur»), más área, hectáreas y km². Verificado el 2026-12-31. Es la regionalización climática oficial del IMN y es gratuita: cubre parte del insumo I16 sin pasar por el trámite de pago de series de estación. No trae valores de lluvia ni temperatura, solo la región a la que pertenece cada parte del cantón."
+        },
+        {
+          "nombre": "Cobertura y usos de la tierra 2021 (REDD)",
+          "id": "cobertura-usos-tierra-2021-redd",
+          "fuente_id": "cobertura-usos-tierra-2021-redd",
+          "formato": "wms",
+          "archivo": "https://geodatos.sinia.go.cr/geoserver/wms",
+          "wms_capa": "REDD:MC21",
+          "fuente": "MINAE / Estrategia REDD+ (SINIA, capa oficial)",
+          "estado": "disponible",
+          "nota": "Mapa de Cobertura y usos de la tierra de Costa Rica 2021. Nacional, oficial. Leyenda amplia: incluye cohortes de edad y tipos de bosque además de las coberturas no forestales. Verificado el 2026-12-31 (GetMap devuelve PNG). Es el sucesor de la capa MAF2020, cuyo workspace desapareció del mismo servidor en noviembre 2026. La serie completa son cinco cortes: REDD:MC13 (2013), MC15, MC17, MC19 y MC21; para ver otro año basta cambiar wms_capa. Es imagen, no vectores: se dibuja como mancha de fondo y no se puede consultar por clic ni calcular áreas con ella.",
+          "wms_opacidad": 0.8
+        },
+        {
+          "nombre": "Lluvia media anual 1991–2020 (IMN)",
+          "id": "lluvia-media-anual-imn",
+          "fuente_id": "lluvia-media-anual-imn",
+          "formato": "wms",
+          "archivo": "https://geodatos.sinia.go.cr/geoserver/wms",
+          "wms_capa": "IMN_2:13_anual_atlas_lluvia_1991_2020",
+          "fuente": "Instituto Meteorológico Nacional — Atlas Climático (SINIA, capa oficial)",
+          "estado": "disponible",
+          "nota": "Normal climatológica de precipitación del periodo 1991–2020, del Atlas Climático del IMN. Nacional y gratuita: cubre el insumo I16 sin pasar por el trámite de pago de series de estación. El IMN publica un mapa por mes (01_enero_lluvia_1991_2020 … 12_diciembre_atlas_lluvia_1991_2020) más este anual. Verificado el 2026-12-31."
+        },
+        {
+          "nombre": "Temperatura media anual 1991–2020 (IMN)",
+          "id": "temperatura-media-anual-imn",
+          "fuente_id": "temperatura-media-anual-imn",
+          "formato": "wms",
+          "archivo": "https://geodatos.sinia.go.cr/geoserver/wms",
+          "wms_capa": "IMN_2:13_anual_temperatura_media_1991-2020",
+          "fuente": "Instituto Meteorológico Nacional — Atlas Climático (SINIA, capa oficial)",
+          "estado": "disponible",
+          "nota": "Normal climatológica de temperatura media 1991–2020. Hay serie mensual equivalente, y también temperatura máxima (13_anual_temperatura_maxima_1991-2020). OJO: el servidor NO publica temperatura mínima. Verificado el 2026-12-31."
+        },
+        {
+          "nombre": "Evapotranspiración anual 1991–2020 (IMN)",
+          "id": "evapotranspiracion-anual-imn",
+          "fuente_id": "evapotranspiracion-anual-imn",
+          "formato": "wms",
+          "archivo": "https://geodatos.sinia.go.cr/geoserver/wms",
+          "wms_capa": "IMN_2:13_ANUAL_EVAPOTRANSPIRACION_1991-2020",
+          "fuente": "Instituto Meteorológico Nacional — Atlas Climático (SINIA, capa oficial)",
+          "estado": "disponible",
+          "nota": "Normal de evapotranspiración 1991–2020. Entra directo en el balance hídrico: la capa «Recarga potencial de acuíferos» (M1.1.07) hoy usa un Schosinsky simplificado con supuestos; con esta capa y la de lluvia se puede sustituir parte de esos supuestos por dato medido del IMN. Verificado el 2026-12-31."
         }
       ]
     },
