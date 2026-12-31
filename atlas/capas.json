@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-20",
+  "generado": "2026-12-31",
   "nota": "Catálogo de capas del atlas. Las capas del mundo público de PlanoExactoCR NO se copian acá: se leen desde https://planoexactocr.com/data/, que es la misma infraestructura que usa el visor de remates. Así hay una sola copia de cada dato y lo que se actualice allá llega solo al atlas. Las capas nacionales del SNIT/CNE/MAG se piden en vivo por /geoproxy con el recuadro del cantón (filtrar_canton). El campo 'formato' dice cómo viene el archivo: si falta, es GeoJSON; 'puntos_ll' es una lista de registros con coordenadas en la clave 'll'.",
   "grupos": [
     {
@@ -217,6 +217,26 @@
           "estado": "pendiente",
           "filtrar_canton": true,
           "nota": "21-nov-2026: el workspace MAF2020 ya no existe en geodatos.sinia.go.cr (GetFeature devuelve 404 'No endpoint'; se revisó el listado completo de workspaces del GeoServer — CENIGA, DIRECCION_ENERGIA, FONAFIFO, IMN, IMN_2, MOCUPPU, PNUD_TEVU, REDD, TAA — y ninguno tiene un sucesor de cobertura de la tierra). Hay que gestionar con MINAE/SINIA una fuente nueva, o usar otra capa de cobertura (p.ej. ESA WorldCover o Dynamic World de Google) mientras tanto."
+        },
+        {
+          "nombre": "Denuncias ambientales por distrito (TAA 2024)",
+          "id": "denuncias-ambientales-por-distrito-taa-2024",
+          "fuente_id": "denuncias-ambientales-por-distrito-taa-2024",
+          "archivo": "https://geodatos.sinia.go.cr/geoserver/TAA/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=TAA:denxdist_2024&outputFormat=application/json&srsName=EPSG:4326",
+          "fuente": "Tribunal Ambiental Administrativo (SINIA, capa oficial)",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "492 distritos con el campo N_exp: cantidad de expedientes de denuncia ambiental abiertos ese año. Verificado el 2026-12-31. El TAA publica una capa por año (denxdist_2021…denxdist_2024, y las equivalentes por cantón y provincia, denxcant_ y denxprov_): para cambiar de año basta cambiar el número en typeName. AVISO DE LECTURA: un solo año por distrito es un número bajo y ruidoso (muchos distritos quedan en 0); para un diagnóstico conviene sumar los cuatro años antes de pintar la coropleta, o leerlo como presencia/ausencia de conflicto, no como intensidad."
+        },
+        {
+          "nombre": "Regiones climáticas (IMN)",
+          "id": "regiones-climaticas-imn",
+          "fuente_id": "regiones-climaticas-imn",
+          "archivo": "https://geodatos.sinia.go.cr/geoserver/IMN/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=IMN:reg_climaticas_imn&outputFormat=application/json&srsName=EPSG:4326",
+          "fuente": "Instituto Meteorológico Nacional (SINIA, capa oficial)",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "19 polígonos con el campo region (ej. «Región Pacífico Sur»), más área, hectáreas y km². Verificado el 2026-12-31. Es la regionalización climática oficial del IMN y es gratuita: cubre parte del insumo I16 sin pasar por el trámite de pago de series de estación. No trae valores de lluvia ni temperatura, solo la región a la que pertenece cada parte del cantón."
         }
       ]
     },
@@ -479,6 +499,16 @@
           "estado": "disponible",
           "filtrar_canton": true,
           "nota": "huella de edificaciones; capa nacional pesada, se recorta al cantón"
+        },
+        {
+          "nombre": "Guía de fotos aéreas TERRA 1998",
+          "id": "guia-fotos-aereas-terra-1998",
+          "fuente_id": "guia-fotos-aereas-terra-1998",
+          "archivo": "https://geodatos.sinia.go.cr/geoserver/CENIGA/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=CENIGA:guia_fotosaereas_terra&outputFormat=application/json&srsName=EPSG:4326",
+          "fuente": "CENIGA/SINIA (capa oficial)",
+          "estado": "disponible",
+          "filtrar_canton": true,
+          "nota": "1.843 puntos: el centro de cada fotografía del vuelo aerofotográfico TERRA 1998, con rollo, línea y número de foto (campo codigo, ej. T01L26F001). Verificado el 2026-12-31. NO son las fotos: es el índice de dónde hay foto. Sirve para saber, antes de gastar, si existe cobertura histórica de un cantón y con qué código pedirla al archivo aerofotográfico del IGN (insumo I06, que se compra)."
         }
       ]
     },
