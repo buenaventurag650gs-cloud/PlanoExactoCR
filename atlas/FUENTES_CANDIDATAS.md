@@ -45,16 +45,25 @@ que es lo que pide el IFA para calificar amenaza sísmica.
 
 ### I04 / I09 — Uso del suelo y huella urbana · OFICIAL
 **MOCUPP** (MINAE + PNUD + CeNAT-PRIAS + Escuela de Geografía UCR). Monitoreo del cambio de
-uso y cobertura de la tierra, por año, ligado a parcelas catastrales. Sus capas **ya se
-publican en el geoportal del SNIT**, así que probablemente se alcanzan con los permisos de
-red que el atlas ya tiene.
-- **MOCUPP** clásico: pérdida, ganancia y no cambio de cobertura arbórea alrededor de cultivos
-  (piña, palma, pastos), nacional y por año.
-- **MOCUPP Urbano**: uso y cobertura del paisaje urbano con la leyenda CLC-CR (Corine Land
-  Cover adaptada a Costa Rica). La Municipalidad de La Unión cruzó su zonificación con estas
-  capas en la modificación de su plan regulador de setiembre 2023.
-→ Es la fuente más directamente aplicable de toda esta lista: está hecha para esto, es
-oficial, y ya hay precedente de uso dentro de un plan regulador aprobado.
+uso y cobertura de la tierra ligado a parcelas catastrales.
+
+**Verificado el 2026-12-31** contra el WFS de `geodatos.sinia.go.cr/geoserver/wfs`, leído
+desde el navegador del usuario (este entorno no alcanza ese servidor). Lo que hay ahí es
+**MOCUPP Urbano y NO tiene cobertura nacional**:
+- `PNUD_TEVU:mocupp_urbano_2022` — cubre aproximadamente la GAM (bbox −84,37 a −83,76 lon;
+  9,74 a 10,16 lat). No es el país entero.
+- `MOCUPPU:usostierra_cbima_2019/2021`, `MOCUPPU:tramaverde_cbima_2021`,
+  `MOCUPPU:perdida_ganancia_tramaverde_cbima_2021` — solo el Corredor Biológico Interurbano
+  María Aguilar (CBIMA), un bbox de pocos kilómetros. Cada uno viene en dos versiones,
+  `conDTA` y `sinDTA`.
+
+El **MOCUPP clásico** (pérdida y ganancia de cobertura arbórea alrededor de piña, palma y
+pastos, nacional y por año) **no está en este nodo**. Hay que buscarlo en otro nodo del SNIT
+antes de prometerlo como capa nacional.
+
+→ Sigue siendo valioso y hay precedente: la Municipalidad de La Unión cruzó su zonificación
+con MOCUPP en la modificación de su plan regulador de setiembre 2023. Pero sirve para
+cantones de la GAM, no como capa nacional del atlas.
 
 ### I24 — Patrimonio histórico-arquitectónico · OFICIAL
 **Centro de Investigación y Conservación del Patrimonio Cultural (Ministerio de Cultura).**
@@ -70,6 +79,35 @@ bancario a nombre de MINAE).
 mismo propósito para escala cantonal, marcadas como no oficiales.
 
 ---
+
+## 1-bis. Capas verificadas el 2026-12-31 en `geodatos.sinia.go.cr/geoserver/wfs`
+
+Leídas con el navegador del usuario. El nodo tiene 33 capas; estas son las que no teníamos.
+Todas **OFICIALES** salvo donde se indica.
+
+| Capa (typeName) | Qué es | Cobertura |
+|---|---|---|
+| `TAA:denxdist_2021` … `_2024` | Denuncias ambientales por distrito, Tribunal Ambiental Administrativo, 4 años | Nacional |
+| `TAA:denxcant_2021` … `_2024` | Lo mismo por cantón | Nacional |
+| `TAA:denxprov_2021` … `_2024` | Lo mismo por provincia | Nacional |
+| `IMN:reg_climaticas_imn` | Regiones climáticas del IMN | Nacional |
+| `FONAFIFO:psa2019` … `psa2023` | Pago por Servicios Ambientales, un año por capa | Nacional |
+| `CENIGA:guia_fotosaereas_terra` | Índice del vuelo aerofotográfico TERRA 1998 | Nacional |
+| `CENIGA:guia_hojas_terra` | Índice de hojas cartográficas TERRA | Nacional |
+| `DIRECCION_ENERGIA:concesiones_energia` | Concesiones de energía, MINAE | Parcial (noroeste) |
+| `DIRECCION_ENERGIA:estaciones_electricas` | Estaciones eléctricas | Parcial |
+| `PNUD_TEVU:areas_proteccion_no_oficial` | Áreas de protección de ríos — **el propio publicador la marca como NO OFICIAL** | GAM aprox. |
+
+Lo que destraban:
+- **TAA por distrito** es un insumo nuevo que no existe en la matriz: conflictividad ambiental
+  registrada, con serie de cuatro años. Muestra dónde la gente denuncia daño ambiental.
+- **`IMN:reg_climaticas_imn`** cierra parte de **I16** sin pagarle al IMN.
+- **`CENIGA:guia_fotosaereas_terra`** es el índice del vuelo TERRA 1998, uno de los vuelos
+  históricos que la matriz lista en **I06**. No son las fotos, es el mapa de dónde hay foto —
+  que es justo lo que se necesita para saber si vale la pena comprarlas para un cantón.
+- **FONAFIFO con cinco años** convierte la capa de PSA que ya tenemos en una serie temporal.
+- La capa de áreas de protección viene rotulada como no oficial **por quien la publica**; si se
+  usa, esa etiqueta tiene que llegar hasta la leyenda del mapa.
 
 ## 2. Fuentes nuevas, que no están en la matriz
 
