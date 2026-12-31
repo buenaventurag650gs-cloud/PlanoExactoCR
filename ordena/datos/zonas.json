@@ -1831,6 +1831,443 @@
      "estado": "no_regula"
     }
    }
+  },
+  {
+   "plan": "flores-2026",
+   "canton": "Flores",
+   "cantonCod": "408",
+   "codigo": "Comercial",
+   "nombre": "Comercial",
+   "transecto": "T5",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "La zona de mayor altura del cantón: 20 de sus 21 polígonos caen en franja de 6 pisos. Comercio y servicios en el escalón de centro/corredor.",
+   "avisoAltura": "OJO con la altura en Flores: NO se fija por zona. La capa de alturas máximas tiene solo 10 polígonos para todo el cantón, contra 335 de zonificación, o sea son franjas que cortan transversalmente las zonas. Dentro de una misma zona puede haber sectores de 2, 4 y 6 pisos. Por eso la altura va como 'no determinado' a nivel de zona: para responder por altura en Flores hay que consultar las dos capas juntas, no solo la zonificación. Es un modelo distinto al de Escazú o Paraíso, donde la altura es un atributo de la zona.",
+   "fuenteParametros": "Capa 'Zonificación' (id 12) del servicio de la Municipalidad de Flores en ArcGIS Online, cruzada espacialmente el 2026-12-31 contra su capa hermana 'Alturas Máximas' (id 19) para ver qué altura le toca a cada zona. No se localizó el reglamento del plan de 2026: el SINALEVI solo tiene el de 2007 (Reglamento municipal 116 del 18/12/2007) y el sitio de la Municipalidad no respondió.",
+   "parametros": {
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_determinado"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": null,
+     "u": "viv/ha",
+     "estado": "no_determinado"
+    },
+    "_observado": {
+     "hectareas": 29.2,
+     "alturasEnLaCapa": {
+      "6 pisos": 20,
+      "4 pisos": 1
+     },
+     "nota": "Hectáreas y reparto de alturas medidos sobre la capa publicada, no tomados de un reglamento."
+    }
+   }
+  },
+  {
+   "plan": "flores-2026",
+   "canton": "Flores",
+   "cantonCod": "408",
+   "codigo": "San Joaquín Centro",
+   "nombre": "San Joaquín Centro",
+   "transecto": "T5",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "Es el casco central del cantón y la cabecera (San Joaquín). Dato llamativo: sus 19 polígonos caen SIN EXCEPCIÓN en franja de 3 pisos, o sea el centro es de los sitios con MENOS altura permitida, por debajo de Comercial (6 pisos). Se le asigna el escalón de centro urbano por su rol en la estructura del cantón, no por intensidad construida. Vale revisar si el plan lo trata como casco de valor patrimonial; si así fuera, correspondería agregarle esa clasificación.",
+   "avisoAltura": "OJO con la altura en Flores: NO se fija por zona. La capa de alturas máximas tiene solo 10 polígonos para todo el cantón, contra 335 de zonificación, o sea son franjas que cortan transversalmente las zonas. Dentro de una misma zona puede haber sectores de 2, 4 y 6 pisos. Por eso la altura va como 'no determinado' a nivel de zona: para responder por altura en Flores hay que consultar las dos capas juntas, no solo la zonificación. Es un modelo distinto al de Escazú o Paraíso, donde la altura es un atributo de la zona.",
+   "fuenteParametros": "Capa 'Zonificación' (id 12) del servicio de la Municipalidad de Flores en ArcGIS Online, cruzada espacialmente el 2026-12-31 contra su capa hermana 'Alturas Máximas' (id 19) para ver qué altura le toca a cada zona. No se localizó el reglamento del plan de 2026: el SINALEVI solo tiene el de 2007 (Reglamento municipal 116 del 18/12/2007) y el sitio de la Municipalidad no respondió.",
+   "parametros": {
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_determinado"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": null,
+     "u": "viv/ha",
+     "estado": "no_determinado"
+    },
+    "_observado": {
+     "hectareas": 9.2,
+     "alturasEnLaCapa": {
+      "3 pisos": 19
+     },
+     "nota": "Hectáreas y reparto de alturas medidos sobre la capa publicada, no tomados de un reglamento."
+    }
+   }
+  },
+  {
+   "plan": "flores-2026",
+   "canton": "Flores",
+   "cantonCod": "408",
+   "codigo": "Residencial 1",
+   "nombre": "Residencial 1",
+   "transecto": "T4",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "Es la zona más extensa del cantón, 239 ha de las 623 que cubre la zonificación. Tejido residencial general. DUDA, revisar: no se pudo establecer si 'Residencial 1' es más o menos densa que 'Residencial 2'. Por altura parecería MENOS densa (su franja dominante es de 2 pisos, contra 4 en Residencial 2), lo que va contra lo que sugiere la numeración. Sin el reglamento no se resuelve: las dos quedaron en el mismo escalón.",
+   "avisoAltura": "OJO con la altura en Flores: NO se fija por zona. La capa de alturas máximas tiene solo 10 polígonos para todo el cantón, contra 335 de zonificación, o sea son franjas que cortan transversalmente las zonas. Dentro de una misma zona puede haber sectores de 2, 4 y 6 pisos. Por eso la altura va como 'no determinado' a nivel de zona: para responder por altura en Flores hay que consultar las dos capas juntas, no solo la zonificación. Es un modelo distinto al de Escazú o Paraíso, donde la altura es un atributo de la zona.",
+   "fuenteParametros": "Capa 'Zonificación' (id 12) del servicio de la Municipalidad de Flores en ArcGIS Online, cruzada espacialmente el 2026-12-31 contra su capa hermana 'Alturas Máximas' (id 19) para ver qué altura le toca a cada zona. No se localizó el reglamento del plan de 2026: el SINALEVI solo tiene el de 2007 (Reglamento municipal 116 del 18/12/2007) y el sitio de la Municipalidad no respondió.",
+   "parametros": {
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_determinado"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": null,
+     "u": "viv/ha",
+     "estado": "no_determinado"
+    },
+    "_observado": {
+     "hectareas": 238.7,
+     "alturasEnLaCapa": {
+      "2 pisos": 54,
+      "6 pisos": 49,
+      "4 pisos": 9,
+      "3 pisos": 1,
+      "(fuera de las franjas)": 1
+     },
+     "nota": "Hectáreas y reparto de alturas medidos sobre la capa publicada, no tomados de un reglamento."
+    }
+   }
+  },
+  {
+   "plan": "flores-2026",
+   "canton": "Flores",
+   "cantonCod": "408",
+   "codigo": "Residencial 2",
+   "nombre": "Residencial 2",
+   "transecto": "T4",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "Zona pequeña (9 ha). Su franja dominante es de 4 pisos, más alta que la de Residencial 1. Ver la duda anotada en Residencial 1: el orden entre las dos no se pudo establecer sin el reglamento.",
+   "avisoAltura": "OJO con la altura en Flores: NO se fija por zona. La capa de alturas máximas tiene solo 10 polígonos para todo el cantón, contra 335 de zonificación, o sea son franjas que cortan transversalmente las zonas. Dentro de una misma zona puede haber sectores de 2, 4 y 6 pisos. Por eso la altura va como 'no determinado' a nivel de zona: para responder por altura en Flores hay que consultar las dos capas juntas, no solo la zonificación. Es un modelo distinto al de Escazú o Paraíso, donde la altura es un atributo de la zona.",
+   "fuenteParametros": "Capa 'Zonificación' (id 12) del servicio de la Municipalidad de Flores en ArcGIS Online, cruzada espacialmente el 2026-12-31 contra su capa hermana 'Alturas Máximas' (id 19) para ver qué altura le toca a cada zona. No se localizó el reglamento del plan de 2026: el SINALEVI solo tiene el de 2007 (Reglamento municipal 116 del 18/12/2007) y el sitio de la Municipalidad no respondió.",
+   "parametros": {
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_determinado"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": null,
+     "u": "viv/ha",
+     "estado": "no_determinado"
+    },
+    "_observado": {
+     "hectareas": 9.2,
+     "alturasEnLaCapa": {
+      "4 pisos": 8,
+      "2 pisos": 3
+     },
+     "nota": "Hectáreas y reparto de alturas medidos sobre la capa publicada, no tomados de un reglamento."
+    }
+   }
+  },
+  {
+   "plan": "flores-2026",
+   "canton": "Flores",
+   "cantonCod": "408",
+   "codigo": "Predominantemente residencial",
+   "nombre": "Predominantemente residencial",
+   "transecto": "T4",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "Reparto de alturas casi parejo entre 2, 4 y 6 pisos: la zona atraviesa las tres franjas. Tejido urbano general con uso residencial dominante.",
+   "avisoAltura": "OJO con la altura en Flores: NO se fija por zona. La capa de alturas máximas tiene solo 10 polígonos para todo el cantón, contra 335 de zonificación, o sea son franjas que cortan transversalmente las zonas. Dentro de una misma zona puede haber sectores de 2, 4 y 6 pisos. Por eso la altura va como 'no determinado' a nivel de zona: para responder por altura en Flores hay que consultar las dos capas juntas, no solo la zonificación. Es un modelo distinto al de Escazú o Paraíso, donde la altura es un atributo de la zona.",
+   "fuenteParametros": "Capa 'Zonificación' (id 12) del servicio de la Municipalidad de Flores en ArcGIS Online, cruzada espacialmente el 2026-12-31 contra su capa hermana 'Alturas Máximas' (id 19) para ver qué altura le toca a cada zona. No se localizó el reglamento del plan de 2026: el SINALEVI solo tiene el de 2007 (Reglamento municipal 116 del 18/12/2007) y el sitio de la Municipalidad no respondió.",
+   "parametros": {
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_determinado"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": null,
+     "u": "viv/ha",
+     "estado": "no_determinado"
+    },
+    "_observado": {
+     "hectareas": 54.2,
+     "alturasEnLaCapa": {
+      "2 pisos": 21,
+      "4 pisos": 18,
+      "6 pisos": 17
+     },
+     "nota": "Hectáreas y reparto de alturas medidos sobre la capa publicada, no tomados de un reglamento."
+    }
+   }
+  },
+  {
+   "plan": "flores-2026",
+   "canton": "Flores",
+   "cantonCod": "408",
+   "codigo": "Mixto",
+   "nombre": "Mixto",
+   "transecto": "T4",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "Tejido mixto, franja dominante de 4 pisos. Segundo en número de polígonos (96) después de Residencial 1.",
+   "avisoAltura": "OJO con la altura en Flores: NO se fija por zona. La capa de alturas máximas tiene solo 10 polígonos para todo el cantón, contra 335 de zonificación, o sea son franjas que cortan transversalmente las zonas. Dentro de una misma zona puede haber sectores de 2, 4 y 6 pisos. Por eso la altura va como 'no determinado' a nivel de zona: para responder por altura en Flores hay que consultar las dos capas juntas, no solo la zonificación. Es un modelo distinto al de Escazú o Paraíso, donde la altura es un atributo de la zona.",
+   "fuenteParametros": "Capa 'Zonificación' (id 12) del servicio de la Municipalidad de Flores en ArcGIS Online, cruzada espacialmente el 2026-12-31 contra su capa hermana 'Alturas Máximas' (id 19) para ver qué altura le toca a cada zona. No se localizó el reglamento del plan de 2026: el SINALEVI solo tiene el de 2007 (Reglamento municipal 116 del 18/12/2007) y el sitio de la Municipalidad no respondió.",
+   "parametros": {
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_determinado"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": null,
+     "u": "viv/ha",
+     "estado": "no_determinado"
+    },
+    "_observado": {
+     "hectareas": 78.5,
+     "alturasEnLaCapa": {
+      "4 pisos": 45,
+      "2 pisos": 28,
+      "6 pisos": 23
+     },
+     "nota": "Hectáreas y reparto de alturas medidos sobre la capa publicada, no tomados de un reglamento."
+    }
+   }
+  },
+  {
+   "plan": "flores-2026",
+   "canton": "Flores",
+   "cantonCod": "408",
+   "codigo": "Industrial",
+   "nombre": "Industrial",
+   "transecto": "T4",
+   "clasificaciones": [
+    "industrial"
+   ],
+   "revisado": false,
+   "nota": "56 ha en solo 4 polígonos: son piezas grandes. Franja de 6 pisos. Suelo urbano productivo, por eso T4 con la clasificación industrial encima.",
+   "avisoAltura": "OJO con la altura en Flores: NO se fija por zona. La capa de alturas máximas tiene solo 10 polígonos para todo el cantón, contra 335 de zonificación, o sea son franjas que cortan transversalmente las zonas. Dentro de una misma zona puede haber sectores de 2, 4 y 6 pisos. Por eso la altura va como 'no determinado' a nivel de zona: para responder por altura en Flores hay que consultar las dos capas juntas, no solo la zonificación. Es un modelo distinto al de Escazú o Paraíso, donde la altura es un atributo de la zona.",
+   "fuenteParametros": "Capa 'Zonificación' (id 12) del servicio de la Municipalidad de Flores en ArcGIS Online, cruzada espacialmente el 2026-12-31 contra su capa hermana 'Alturas Máximas' (id 19) para ver qué altura le toca a cada zona. No se localizó el reglamento del plan de 2026: el SINALEVI solo tiene el de 2007 (Reglamento municipal 116 del 18/12/2007) y el sitio de la Municipalidad no respondió.",
+   "parametros": {
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_determinado"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": null,
+     "u": "viv/ha",
+     "estado": "no_determinado"
+    },
+    "_observado": {
+     "hectareas": 56.1,
+     "alturasEnLaCapa": {
+      "6 pisos": 3,
+      "(fuera de las franjas)": 1
+     },
+     "nota": "Hectáreas y reparto de alturas medidos sobre la capa publicada, no tomados de un reglamento."
+    }
+   }
+  },
+  {
+   "plan": "flores-2026",
+   "canton": "Flores",
+   "cantonCod": "408",
+   "codigo": "Logística",
+   "nombre": "Logística",
+   "transecto": "T4",
+   "clasificaciones": [
+    "industrial"
+   ],
+   "revisado": false,
+   "nota": "Zona propia para logística, separada de la industrial: no es común verla como categoría aparte en los planes de Costa Rica, y tiene sentido en un cantón atravesado por la ruta a Heredia y cerca del aeropuerto. Se trata como suelo urbano productivo, igual que Industrial.",
+   "avisoAltura": "OJO con la altura en Flores: NO se fija por zona. La capa de alturas máximas tiene solo 10 polígonos para todo el cantón, contra 335 de zonificación, o sea son franjas que cortan transversalmente las zonas. Dentro de una misma zona puede haber sectores de 2, 4 y 6 pisos. Por eso la altura va como 'no determinado' a nivel de zona: para responder por altura en Flores hay que consultar las dos capas juntas, no solo la zonificación. Es un modelo distinto al de Escazú o Paraíso, donde la altura es un atributo de la zona.",
+   "fuenteParametros": "Capa 'Zonificación' (id 12) del servicio de la Municipalidad de Flores en ArcGIS Online, cruzada espacialmente el 2026-12-31 contra su capa hermana 'Alturas Máximas' (id 19) para ver qué altura le toca a cada zona. No se localizó el reglamento del plan de 2026: el SINALEVI solo tiene el de 2007 (Reglamento municipal 116 del 18/12/2007) y el sitio de la Municipalidad no respondió.",
+   "parametros": {
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_determinado"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": null,
+     "u": "viv/ha",
+     "estado": "no_determinado"
+    },
+    "_observado": {
+     "hectareas": 52.8,
+     "alturasEnLaCapa": {
+      "6 pisos": 4,
+      "4 pisos": 2,
+      "2 pisos": 1
+     },
+     "nota": "Hectáreas y reparto de alturas medidos sobre la capa publicada, no tomados de un reglamento."
+    }
+   }
+  },
+  {
+   "plan": "flores-2026",
+   "canton": "Flores",
+   "cantonCod": "408",
+   "codigo": "Zona de expansión tipo 1",
+   "nombre": "Zona de expansión tipo 1",
+   "transecto": "T3",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "86 ha en 6 polígonos grandes, TODOS en franja de 2 pisos. Es suelo de crecimiento, de baja intensidad: borde periurbano.",
+   "avisoAltura": "OJO con la altura en Flores: NO se fija por zona. La capa de alturas máximas tiene solo 10 polígonos para todo el cantón, contra 335 de zonificación, o sea son franjas que cortan transversalmente las zonas. Dentro de una misma zona puede haber sectores de 2, 4 y 6 pisos. Por eso la altura va como 'no determinado' a nivel de zona: para responder por altura en Flores hay que consultar las dos capas juntas, no solo la zonificación. Es un modelo distinto al de Escazú o Paraíso, donde la altura es un atributo de la zona.",
+   "fuenteParametros": "Capa 'Zonificación' (id 12) del servicio de la Municipalidad de Flores en ArcGIS Online, cruzada espacialmente el 2026-12-31 contra su capa hermana 'Alturas Máximas' (id 19) para ver qué altura le toca a cada zona. No se localizó el reglamento del plan de 2026: el SINALEVI solo tiene el de 2007 (Reglamento municipal 116 del 18/12/2007) y el sitio de la Municipalidad no respondió.",
+   "parametros": {
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_determinado"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": null,
+     "u": "viv/ha",
+     "estado": "no_determinado"
+    },
+    "_observado": {
+     "hectareas": 86.2,
+     "alturasEnLaCapa": {
+      "2 pisos": 6
+     },
+     "nota": "Hectáreas y reparto de alturas medidos sobre la capa publicada, no tomados de un reglamento."
+    }
+   }
+  },
+  {
+   "plan": "flores-2026",
+   "canton": "Flores",
+   "cantonCod": "408",
+   "codigo": "Zona de expansión tipo 2",
+   "nombre": "Zona de expansión tipo 2",
+   "transecto": "T3",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "Un solo polígono de 8.6 ha, en franja de 2 pisos. Mismo escalón que la de tipo 1. No se pudo establecer en qué se diferencian los dos tipos sin el reglamento.",
+   "avisoAltura": "OJO con la altura en Flores: NO se fija por zona. La capa de alturas máximas tiene solo 10 polígonos para todo el cantón, contra 335 de zonificación, o sea son franjas que cortan transversalmente las zonas. Dentro de una misma zona puede haber sectores de 2, 4 y 6 pisos. Por eso la altura va como 'no determinado' a nivel de zona: para responder por altura en Flores hay que consultar las dos capas juntas, no solo la zonificación. Es un modelo distinto al de Escazú o Paraíso, donde la altura es un atributo de la zona.",
+   "fuenteParametros": "Capa 'Zonificación' (id 12) del servicio de la Municipalidad de Flores en ArcGIS Online, cruzada espacialmente el 2026-12-31 contra su capa hermana 'Alturas Máximas' (id 19) para ver qué altura le toca a cada zona. No se localizó el reglamento del plan de 2026: el SINALEVI solo tiene el de 2007 (Reglamento municipal 116 del 18/12/2007) y el sitio de la Municipalidad no respondió.",
+   "parametros": {
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_determinado"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": null,
+     "u": "viv/ha",
+     "estado": "no_determinado"
+    },
+    "_observado": {
+     "hectareas": 8.6,
+     "alturasEnLaCapa": {
+      "2 pisos": 1
+     },
+     "nota": "Hectáreas y reparto de alturas medidos sobre la capa publicada, no tomados de un reglamento."
+    }
+   }
   }
  ]
 }

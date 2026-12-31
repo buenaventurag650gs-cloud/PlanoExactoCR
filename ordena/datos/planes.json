@@ -452,8 +452,13 @@
     "nota": "El campo 'Zona' trae el nombre de la zona en texto directo (no hay código corto separado). Valores vistos en el renderer: Comercial, Industrial, Logística, Mixto, Predominantemente residencial, Residencial 1, Residencial 2, San Joaquín Centro, Zona de expansión tipo 1, Zona de expansión tipo 2."
    },
    "equivalencias": {
-    "estado": "pendiente",
-    "nota": "Falta correr scripts/ingesta_ordena.py con la tabla de equivalencias zona→transecto para Flores y que una persona revise el primer pase."
+    "estado": "primer_pase_sin_revisar",
+    "fecha": "2026-12-31",
+    "filas": 10,
+    "fuente": "Cruce espacial de la capa de zonificación contra la de alturas máximas del mismo servicio municipal. No se localizó el reglamento del plan de 2026.",
+    "nota": "Las 10 zonas quedaron traducidas. Los parámetros (lote mínimo, cobertura, densidad) van en no_determinado porque la capa no los trae y el reglamento no apareció: solo se pudo medir superficie y altura observada.",
+    "hallazgo": "En Flores la altura NO es un atributo de la zona: va en una capa aparte de 10 franjas que cortan los 335 polígonos de zonificación. Dentro de una misma zona hay sectores de 2, 4 y 6 pisos. Para responder por altura en Flores hay que cruzar las dos capas.",
+    "pendiente": "Conseguir el reglamento del plan vigente desde el 07/05/2026 (acuerdo 2975-26, sesión ordinaria 125-2026 del 03/02/2026) para: (a) sacar lote mínimo, cobertura y densidad, (b) resolver si Residencial 1 es más o menos densa que Residencial 2, que por alturas parece al revés de lo que sugiere la numeración, y (c) ver si San Joaquín Centro tiene carácter patrimonial."
    },
    "notaGeometria": "Verificado el 2026-12-28: capa de polígonos id 12 dentro de un servicio con 24 capas (incluye catastro, pozos, hidrantes, etc. — solo la capa 'Zonificación' importa para ORDENA). El propio servicio, en su 'serviceDescription', dice 'Plan Regulador vigente desde el 07/05/2026': esto es más reciente que cualquier fecha que ORDENA tuviera registrada para Flores antes de esta verificación — revisar si la vigencia anterior de Flores en el resto de la plataforma (actualizaciones.json, gacetas.json, el geojson del INVU) ya refleja este cambio; si no, hay que actualizarla por separado. Encontrada por indicación directa del usuario (prioridad 2 de su lista)."
   }
