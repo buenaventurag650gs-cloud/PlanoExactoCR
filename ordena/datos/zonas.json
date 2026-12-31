@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-24",
+ "generado": "2026-12-31",
  "nota": "LA TABLA. Cada fila es una zona de un plan regulador. El código y el nombre originales se conservan siempre y son los que manda la interfaz; la equivalencia en el transecto es una columna más, de interpretación técnica. Una fila pertenece a UNA vigencia (campo plan): si el plan se modifica, se agregan filas nuevas, no se editan las viejas.",
  "comoSeLlena": "A mano o con scripts/ingesta_ordena.py (shapefile + tabla de equivalencias). Agregar un cantón = agregar su plan en planes.json y sus filas acá.",
  "advertencia": "equivalencia = capa de análisis, NO de certificación. La respuesta legal sale del texto del plan regulador y del certificado de uso de suelo de la municipalidad.",
@@ -1256,6 +1256,578 @@
     "coberturaMax": {
      "v": null,
      "u": "%",
+     "estado": "no_regula"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZRAD",
+   "nombre": "Zona residencial de alta densidad",
+   "transecto": "T5",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "Es el escalón residencial más intenso del cantón: 67 viv/ha, lote mínimo 150 m2, hasta 18 m / 5 pisos y 70% de cobertura. El artículo 22 la ubica en los sectores urbanizados del distrito Paraíso y en los centros urbanos de Santiago, Orosi, Cachí, Llanos de Santa Lucía y Birrisito.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 70,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": 18,
+     "u": "m",
+     "estado": "ok"
+    },
+    "areaMinLote": {
+     "v": 150,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "densidad": {
+     "v": 67,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 7,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZCS",
+   "nombre": "Zona de comercio y servicios",
+   "transecto": "T5",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "Misma densidad base que ZRAD (67 viv/ha) pero es la zona que alcanza mayor altura del plan (el Anexo llega a listar hasta 8 pisos). Por eso va al mismo escalón de centro/corredor. OJO: el Anexo No.1 se leyó del PDF y varias filas salen con los valores apilados o confundidos entre subzonas. Los campos dudosos quedan en 'no_determinado' a propósito, NO en cero. Hay que confirmarlos contra el PDF original.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 70,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": 67,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 7,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZIHA",
+   "nombre": "Zona de interés histórico arquitectónico",
+   "transecto": "T5",
+   "clasificaciones": [
+    "patrimonio"
+   ],
+   "revisado": false,
+   "nota": "En el reglamento aparece como ZIHA-RU (Interés Histórico Arquitectónico y Renovación Urbana, art. 19) y cubre los centros históricos de Paraíso y Orosi. El propio artículo dice que la vivienda sigue las reglas de lote, densidad, altura y cobertura de ZRAD: por eso va al mismo escalón que ZRAD, y el carácter patrimonial se marca como clasificación encima, no como escalón aparte. OJO: el Anexo No.1 se leyó del PDF y varias filas salen con los valores apilados o confundidos entre subzonas. Los campos dudosos quedan en 'no_determinado' a propósito, NO en cero. Hay que confirmarlos contra el PDF original.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 70,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": 67,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 7,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZRMD",
+   "nombre": "Zona residencial de media densidad",
+   "transecto": "T4",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "50 viv/ha, lote mínimo 200 m2, 65% de cobertura: un escalón por debajo de ZRAD. La altura quedó dudosa en la extracción del Anexo. OJO: el Anexo No.1 se leyó del PDF y varias filas salen con los valores apilados o confundidos entre subzonas. Los campos dudosos quedan en 'no_determinado' a propósito, NO en cero. Hay que confirmarlos contra el PDF original.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 65,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": 200,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "densidad": {
+     "v": 50,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 10,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZMR",
+   "nombre": "Zona mixta residencial comercial",
+   "transecto": "T4",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "Densidad y cobertura iguales a ZRAD, pero con alturas menores (el Anexo muestra 5 y 3 pisos según subzona) y carácter de tejido mixto, no de centro. OJO: el Anexo No.1 se leyó del PDF y varias filas salen con los valores apilados o confundidos entre subzonas. Los campos dudosos quedan en 'no_determinado' a propósito, NO en cero. Hay que confirmarlos contra el PDF original.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 70,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": 67,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 7,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZMRT",
+   "nombre": "Zona mixta residencial turística",
+   "transecto": "T4",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "67 viv/ha y 70% de cobertura como ZRAD, pero topada en 11 m / 3 pisos. Tejido mixto con componente turístico.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 70,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": 11,
+     "u": "m",
+     "estado": "ok"
+    },
+    "areaMinLote": {
+     "v": 150,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "densidad": {
+     "v": 67,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 7,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZMI",
+   "nombre": "Zona mixta industrial comercial",
+   "transecto": "T4",
+   "clasificaciones": [
+    "industrial"
+   ],
+   "revisado": false,
+   "nota": "Art. 28: los parques industriales son uso conforme si son menores a 5 ha. Densidad baja (14 viv/ha) y cobertura 50%, pero es suelo urbano productivo, por eso T4 con la clasificación industrial encima. OJO: el Anexo No.1 se leyó del PDF y varias filas salen con los valores apilados o confundidos entre subzonas. Los campos dudosos quedan en 'no_determinado' a propósito, NO en cero. Hay que confirmarlos contra el PDF original.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 50,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": 14,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 18,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZRBD",
+   "nombre": "Zona residencial de baja densidad",
+   "transecto": "T3",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "22 viv/ha, lote mínimo 450 m2, 11 m / 3 pisos, 60% de cobertura: densidad de borde.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 60,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": 11,
+     "u": "m",
+     "estado": "ok"
+    },
+    "areaMinLote": {
+     "v": 450,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "densidad": {
+     "v": 22,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 10,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZIT A",
+   "nombre": "Zona de interés turístico tipo A",
+   "transecto": "T3",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "20 viv/ha y lote mínimo 500 m2: prácticamente los mismos números que ZRBD (22 viv/ha, 450 m2), por eso el mismo escalón.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 70,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": 11,
+     "u": "m",
+     "estado": "ok"
+    },
+    "areaMinLote": {
+     "v": 500,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "densidad": {
+     "v": 20,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 10,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZIT B",
+   "nombre": "Zona de interés turístico tipo B",
+   "transecto": "T3",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "DUDOSA, revisar: tiene la misma densidad y lote mínimo que la zona agropecuaria (10 viv/ha, 1000 m2), lo que la empujaría a T2b rural mosaico, pero su cobertura es 70% contra el 25% de ZAG, o sea permite mucha más construcción. Se dejó en T3 por la cobertura; es la equivalencia menos firme de Paraíso.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 70,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": 11,
+     "u": "m",
+     "estado": "ok"
+    },
+    "areaMinLote": {
+     "v": 1000,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "densidad": {
+     "v": 10,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 12,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZAG",
+   "nombre": "Zona agropecuaria",
+   "transecto": "T2a",
+   "clasificaciones": [],
+   "revisado": false,
+   "nota": "Art. 21: vivienda unifamiliar de menos de 300 m2 como uso conforme; condicionales como hoteles topados en 12 habitaciones por hectárea con lote mínimo de 2 ha. Cobertura 25% y altura 7 m / 2 pisos. El Anexo trae dos filas (lote mínimo 1000 y 5000 m2 según subzona); se registró la de 1000.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 25,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": 7,
+     "u": "m",
+     "estado": "ok"
+    },
+    "areaMinLote": {
+     "v": 1000,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "densidad": {
+     "v": 10,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 17,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZP",
+   "nombre": "Zona de protección",
+   "transecto": "T1",
+   "clasificaciones": [
+    "proteccion"
+   ],
+   "revisado": false,
+   "nota": "NO es T0. El artículo 18 permite vivienda unifamiliar de menos de 300 m2 como uso conforme, y condicionalmente instalaciones turísticas hasta 1000 m2. Con 1 viv/ha, lote mínimo 7000 m2 y 10% de cobertura es una zona de restricción fuerte, no de prohibición: por eso T1 (Natural y recarga, Restringir) y no T0 (Prohibir). Es justo el tipo de matiz que solo aparece leyendo el reglamento y no el nombre de la zona.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 10,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": 7,
+     "u": "m",
+     "estado": "ok"
+    },
+    "areaMinLote": {
+     "v": 7000,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "densidad": {
+     "v": 1,
+     "u": "viv/ha",
+     "estado": "ok"
+    },
+    "frenteMin": {
+     "v": 30,
+     "u": "m",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZCE A",
+   "nombre": "Zona de control especial tipo A",
+   "transecto": "ZE",
+   "clasificaciones": [
+    "riesgo"
+   ],
+   "revisado": false,
+   "nota": "Art. 17: zona de amenaza natural (deslizamientos, avalanchas, inundaciones), donde la vivienda y la ocupación permanente quedan condicionadas. Va a ZE porque el Anexo le da DOS juegos de parámetros según subzona: uno igual a ZRBD (22 viv/ha, 450 m2, 11 m, 60%) y otro igual a ZP (1 viv/ha, 7000 m2, 7 m, 10%). Con dos regímenes distintos no se puede asignar un solo escalón sin escoger por el usuario.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": null,
+     "u": "%",
+     "estado": "no_determinado"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": null,
+     "u": "m2",
+     "estado": "no_determinado"
+    },
+    "densidad": {
+     "v": null,
+     "u": "viv/ha",
+     "estado": "no_determinado"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "ZCE B",
+   "nombre": "Zona de control especial tipo B",
+   "transecto": "ZE",
+   "clasificaciones": [
+    "riesgo"
+   ],
+   "revisado": false,
+   "nota": "Art. 17: amenaza antrópica — es el entorno de la subestación eléctrica del ICE en Río Macho, donde la generación, transmisión y distribución eléctrica es uso condicional. Cobertura topada en 15% y retiro frontal de 10 m. Régimen propio, por eso ZE.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 15,
+     "u": "%",
+     "estado": "ok"
+    },
+    "alturaMax": {
+     "v": null,
+     "u": "m",
+     "estado": "no_determinado"
+    },
+    "areaMinLote": {
+     "v": 450,
+     "u": "m2",
+     "estado": "ok"
+    },
+    "densidad": {
+     "v": 22,
+     "u": "viv/ha",
+     "estado": "ok"
+    }
+   }
+  },
+  {
+   "plan": "paraiso-2023",
+   "canton": "Paraíso",
+   "cantonCod": "302",
+   "codigo": "EC",
+   "nombre": "Embalse de Cachí",
+   "transecto": "T0",
+   "clasificaciones": [
+    "proteccion"
+   ],
+   "revisado": false,
+   "nota": "Cuerpo de agua: el embalse del ICE. No aparece en el Anexo No.1 de parámetros urbanos, o sea el plan no le fija intensidad de desarrollo porque no hay nada que construir. Se asigna T0 (Prohibir). Revisar si conviene más ZE por tratarse de infraestructura hidroeléctrica con régimen propio del ICE.",
+   "fuenteParametros": "Reglamento de Zonificación del Plan Regulador de Paraíso (muniparaiso.go.cr, r1reglamentozonificacion v2.3, 28/04/2023), artículos 17 a 28 y Anexo No.1 de parámetros urbanos. Leído el 2026-12-31.",
+   "parametros": {
+    "coberturaMax": {
+     "v": 0,
+     "u": "%",
+     "estado": "no_regula"
+    },
+    "alturaMax": {
+     "v": 0,
+     "u": "m",
      "estado": "no_regula"
     }
    }

@@ -385,8 +385,12 @@
     "nota": "Catálogo de códigos visto en el renderer: ZRAD, ZRMD, ZRBD (residencial alta/media/baja densidad), ZCS (comercio y servicios), ZMR (mixta residencial-comercial), ZMRT (mixta residencial-turística), ZMI (mixta industrial-comercial), ZIHA (interés histórico-arquitectónico), ZIT A/B (interés turístico), ZAG (agropecuaria), ZP (protección), EC (Embalse de Cachí), ZCE A/B (control especial)."
    },
    "equivalencias": {
-    "estado": "pendiente",
-    "nota": "Falta correr scripts/ingesta_ordena.py con la tabla de equivalencias zona→transecto para Paraíso y que una persona revise el primer pase (mismo criterio que las equivalencias sin revisar de Escazú/Cartago)."
+    "estado": "primer_pase_sin_revisar",
+    "fecha": "2026-12-31",
+    "filas": 15,
+    "fuente": "Reglamento de Zonificación de Paraíso (muniparaiso.go.cr, v2.3 del 28/04/2023), arts. 17-28 y Anexo No.1.",
+    "nota": "Las 15 zonas de la capa quedaron traducidas al transecto a partir de los parámetros del reglamento (densidad, lote mínimo, altura, cobertura), no de los nombres de zona. Todas con revisado:false — falta el pase de una persona. Las dos a revisar primero son ZIT B (está entre T3 y T2b) y EC (T0 o ZE).",
+    "pendiente": "Confirmar contra el PDF original las filas del Anexo No.1 que salieron con valores apilados: ZCS, ZMR, ZMI, ZIHA y la altura de ZRMD."
    },
    "notaGeometria": "Verificado el 2026-12-28: capa única de polígonos (Plan_Regulador_2023_WFL1 / Zonificacion_paraiso_2022_23), campos FID, ZONA, AREA_M2, Z_ID, Z_NOMBRE. Encontrada por indicación directa del usuario (prioridad 2 de su lista de capas ArcGIS)."
   },
