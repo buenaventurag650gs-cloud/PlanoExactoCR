@@ -472,6 +472,194 @@ function pulsoExportarExcel(puntoJson) {
   XLSX.writeFile(wb, nombreArchivo);
 }
 
+/* ---------- Export al esquema MOPT (form "Análisis del flujo vehicular y
+   composición del tránsito para la red vial cantonal") ----------
+
+   Este NO es el esquema que PULSO usa para sí mismo (ese es el de
+   pulsoExportarExcel, de arriba) — es el molde que usan las municipalidades al
+   llenar a mano su inventario vial cantonal (el mismo que vimos en el
+   relevamiento de capas de Geotecnologías: el formulario "Análisis del flujo
+   vehicular" en services.arcgis.com/LjCtRQt1uf8M6LGR/.../survey123_402459938b
+   324ca4aa9d528a7a162ea1_results). Los nombres de columna de abajo SON los
+   nombres de campo reales de ese formulario (no una traducción nuestra), para
+   que una muni pueda pegar esta fila directamente en su inventario sin
+   reescribirla.
+
+   Importante: PULSO y el formulario del MOPT NO miden lo mismo con la misma
+   precisión. El formulario del MOPT separa camiones por número de ejes
+   (2/3/4/5 ejes, especiales, tractores) porque un aforo manual en campo SÍ
+   puede verlos y contarlos uno por uno. El modelo de IA de PULSO hoy solo
+   distingue Liviano/Moto/Peatón/Pesado/Bus — "Pesado" es un solo balde que
+   junta todo lo que no es liviano/moto/bus/peatón, SIN poder decir cuántos
+   ejes tiene cada uno. Por eso esta función NO reparte "Pesado" entre los
+   campos de camiones por eje (sería inventar una precisión que no existe):
+   deja esos campos en blanco y pone el conteo total de "Pesado" en la columna
+   de observaciones, para que quien revise el archivo sepa que ese número
+   existe pero falta clasificarlo a mano por eje. Lo mismo con "Liviano": el
+   formulario separa Automóviles de Carga liviana (pickups/paneles), y PULSO
+   hoy no distingue entre esos dos — todo "Liviano" se reporta como
+   Automóviles, y se anota la limitación.
+
+   El formulario tampoco tiene una columna para peatones (es un formulario de
+   flujo VEHICULAR) — el conteo de peatones de PULSO, si lo hay, también se
+   anota en observaciones en vez de perderse. */
+async function pulsoExportarMOPT(puntoJson) {
+  const combinado = pulsoCombinarMediciones(puntoJson);
+  const flujo = pulsoFlujoCombinado(puntoJson);
+  const porNombre = {};
+  combinado.categorias.forEach((c) => (porNombre[c.nombre] = c));
+
+  const horasReales = puntoJson.mediciones.reduce((a, m) => a + (m.duracion_s || 0), 0) / 3600;
+  const vehiculares = ["Liviano", "Moto", "Bus", "Pesado"]; // todas menos Peatón
+  const muestraVehicular = vehiculares.reduce((a, n) => a + (porNombre[n]?.muestra || 0), 0);
+  const tpdVehicular = vehiculares.reduce((a, n) => a + (porNombre[n]?.tpd || 0), 0);
+  const velPromVehicular = muestraVehicular
+    ? vehiculares.reduce((a, n) => a + (porNombre[n]?.velocidad_kmh || 0) * (porNombre[n]?.muestra || 0), 0) / muestraVehicular
+    : 0;
+  const totalHoras = Math.round(horasReales * 100) / 100;
+  const totProm = totalHoras ? Math.round((muestraVehicular / totalHoras) * 10) / 10 : 0;
+  // Factor para ir de "vehículos realmente contados" a TPD combinado -- con la
+  // curva horaria genérica de PULSO, NO el factor de expansión horario oficial
+  // del MOPT/LANAMME (ese se calibra con aforos de 24h reales, PULSO todavía no).
+  const factExpan = muestraVehicular ? Math.round((tpdVehicular / muestraVehicular) * 100) / 100 : 0;
+
+  const fechaUltima = puntoJson.mediciones[puntoJson.mediciones.length - 1].fecha_label;
+
+  // Cantón/provincia: catálogo propio de PULSO (pulso/datos/base/cantones-basico.json),
+  // copiado de data/base/cantones.json porque este Worker solo sirve lo que vive
+  // dentro de pulso/ (ver wrangler.toml, [assets] directory = "."). Si no carga,
+  // seguimos sin esos dos campos en vez de romper el export completo.
+  let provincia = "", numProv = "", numCanton = "";
+  try {
+    const resp = await fetch("datos/base/cantones-basico.json");
+    const cantones = await resp.json();
+    const encontrado = cantones.find(
+      (c) => c.nombre.localeCompare(puntoJson.ubicacion.canton, "es", { sensitivity: "base" }) === 0
+    );
+    if (encontrado) {
+      provincia = encontrado.prov;
+      numProv = encontrado.provCod;
+      numCanton = String(encontrado.cod).slice(-2);
+    }
+  } catch (e) {
+    // Sin catálogo de cantones no pasa nada grave: el export sale sin esos 2 campos.
+  }
+
+  // Inventario vial municipal (PR de contexto vial) si este punto cae en un
+  // cantón con ese inventario -- es la única fuente que PULSO tiene para
+  // ancho/carriles/tipo y estado de superficie; si no existe, esos campos
+  // quedan en blanco con nota de "pendiente de levantamiento físico".
+  const iv = puntoJson.inventario_vial || null;
+
+  const notasObs = [];
+  if (porNombre["Pesado"]?.muestra) {
+    notasObs.push(
+      `PULSO detectó ${Math.round(porNombre["Pesado"].muestra)} vehículo(s) "Pesado" sin clasificar por número de ejes ` +
+      `(TPD combinado aportado: ${pulsoFmtNum(porNombre["Pesado"].tpd)}, velocidad prom. ${porNombre["Pesado"].velocidad_kmh} km/h) -- ` +
+      `falta repartirlo a mano entre camiones de 2/3/4/5 ejes, especiales o tractores.`
+    );
+  }
+  if (porNombre["Peatón"]?.muestra) {
+    notasObs.push(
+      `PULSO detectó ${Math.round(porNombre["Peatón"].muestra)} cruce(s) de peatones en el mismo conteo ` +
+      `(TPD combinado: ${pulsoFmtNum(porNombre["Peatón"].tpd)}) -- este formulario no tiene columna para peatones.`
+    );
+  }
+  notasObs.push(
+    `Automóviles y Carga liviana se reportan juntos bajo "Automóviles": el modelo de PULSO hoy no distingue pickups/furgonetas de carga de autos particulares.`
+  );
+  notasObs.push(
+    `total_horas/fact_expan calculados por PULSO a partir de ${puntoJson.mediciones.length} muestra(s) de dron (${totalHoras} h reales muestreadas) ` +
+    `expandidas con una curva horaria genérica de día -- no son el factor de expansión horario oficial del MOPT/LANAMME, que se calibra con aforos continuos de 24 horas.`
+  );
+  if (!iv) {
+    notasObs.push(`Sin inventario físico de la vía (ancho, carriles, tipo/estado de superficie): pendiente de levantamiento en campo.`);
+  } else {
+    notasObs.push(`Ancho/carriles/superficie tomados del inventario vial municipal (fuente NO oficial, ver ${iv.fuente}), tramo más cercano a ${iv.distancia_al_punto_m} m del punto.`);
+  }
+
+  const fila = {
+    // --- Identificación de la vía (form1) ---
+    nombre_cam: iv?.nombre_via || puntoJson.nombre,
+    provincia, numprov: numProv,
+    canton: puntoJson.ubicacion.canton, numcanton: numCanton,
+    distrito: puntoJson.ubicacion.distrito, numdistr: "",
+    tipo_sup: iv?.tipo_superficie || "", estado_sup: iv?.estado_superficie || "",
+    num_carriles: iv?.carriles ?? "", ancho_sup: iv?.ancho_superficie_m ?? "", ancho_der_via: iv?.ancho_derecho_via_m ?? "",
+    vel_prom: Math.round(velPromVehicular * 10) / 10,
+    trans_prom: Math.round(tpdVehicular),
+    // --- Análisis del flujo vehicular (form4) ---
+    ubic4: `${puntoJson.nombre} (${puntoJson.ubicacion.lat}, ${puntoJson.ubicacion.lng})`,
+    autom_tot: Math.round(porNombre["Liviano"]?.muestra || 0),
+    autom_prom: totalHoras ? Math.round(((porNombre["Liviano"]?.muestra || 0) / totalHoras) * 10) / 10 : 0,
+    buses_tot: Math.round(porNombre["Bus"]?.muestra || 0),
+    buses_prom: totalHoras ? Math.round(((porNombre["Bus"]?.muestra || 0) / totalHoras) * 10) / 10 : 0,
+    motos_tot: Math.round(porNombre["Moto"]?.muestra || 0),
+    motos_prom: totalHoras ? Math.round(((porNombre["Moto"]?.muestra || 0) / totalHoras) * 10) / 10 : 0,
+    carga_liv_tot: "", carga_liv_prom: "",
+    camio_2ej_tot: "", camio_2ej_prom: "",
+    camio_3e_tot: "", camio_3e_prom: "",
+    camio_4ej_tot: "", camio_4ej_prom: "",
+    camio_5ej_tot: "", camio_5ej_prom: "",
+    camio_esp_tot: "", camio_esp_prom: "",
+    tractores_tot: "", tractores_prom: "",
+    tot_prom: totProm,
+    fact_expan: factExpan,
+    total_horas: totalHoras,
+    cond_tiemp: "",
+    obs_an: notasObs.join(" "),
+    fecha4: fechaUltima,
+    levanto: "", cargo: "", cedula: "",
+  };
+
+  const etiquetas = {
+    nombre_cam: "Nombre de la calle o camino", provincia: "Provincia", numprov: "Número de provincia",
+    canton: "Cantón", numcanton: "Número de cantón", distrito: "Distrito", numdistr: "Número de distrito",
+    tipo_sup: "Tipo de superficie de ruedo", estado_sup: "Estado superficie de ruedo",
+    num_carriles: "Número de carriles", ancho_sup: "Ancho de superficie de ruedo (m)", ancho_der_via: "Ancho derecho de vía (m)",
+    vel_prom: "Velocidad promedio en KPH", trans_prom: "Tránsito Promedio Diario (TPD)",
+    ubic4: "Ubicación del sitio de conteo",
+    autom_tot: "Automóviles: Total", autom_prom: "Automóviles: Promedio/hr",
+    buses_tot: "Buses: Total", buses_prom: "Buses: Promedio/hr",
+    motos_tot: "Motos: Total", motos_prom: "Motos: Promedio/hr",
+    carga_liv_tot: "Carga liviana: Total (PULSO no la distingue de Automóviles)", carga_liv_prom: "Carga liviana: Promedio/hr",
+    camio_2ej_tot: "Camiones 2 Ejes: Total", camio_2ej_prom: "Camiones 2 Ejes: Promedio/hr",
+    camio_3e_tot: "Camiones 3 Ejes: Total", camio_3e_prom: "Camiones 3 Ejes: Promedio/hr",
+    camio_4ej_tot: "Camiones 4 Ejes: Total", camio_4ej_prom: "Camiones 4 Ejes: Promedio/hr",
+    camio_5ej_tot: "Camiones 5 Ejes: Total", camio_5ej_prom: "Camiones 5 Ejes: Promedio/hr",
+    camio_esp_tot: "Camiones Especiales: Total", camio_esp_prom: "Camiones Especiales: Promedio/hr",
+    tractores_tot: "Tractores: Total", tractores_prom: "Tractores: Promedio/hr",
+    tot_prom: "Total prom. Vehículo/hr", fact_expan: "Factor de expansión (PULSO, no oficial MOPT)",
+    total_horas: "Total de Horas (muestreadas por dron)", cond_tiemp: "Condición del Tiempo",
+    obs_an: "Observaciones", fecha4: "Fecha", levanto: "Levantó", cargo: "Cargo que desempeña", cedula: "Número de cédula",
+  };
+
+  const wb = XLSX.utils.book_new();
+  const campos = Object.keys(fila);
+  const hoja = [
+    campos, // fila 1: nombres de campo reales del formulario (para pegar/importar)
+    campos.map((c) => etiquetas[c] || c), // fila 2: etiqueta legible
+    campos.map((c) => fila[c]), // fila 3: valores de este punto
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(hoja), "Flujo vehicular (MOPT)");
+
+  const notas = [
+    ["Qué es esta hoja"],
+    [
+      "Fila 1: nombres de campo EXACTOS del formulario 'Análisis del flujo vehicular y composición del tránsito " +
+      "para la red vial cantonal' (Survey123, MOPT) que usan las municipalidades en su inventario vial cantonal. " +
+      "Fila 2: la misma columna en español legible. Fila 3: los valores de este punto de PULSO.",
+    ],
+    [],
+    ["Limitaciones (léase antes de usar este archivo)"],
+    ...notasObs.map((n) => [n]),
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(notas), "Léame");
+
+  const nombreArchivo = `PULSO - ${puntoJson.nombre} - esquema MOPT.xlsx`.replace(/[\\/:*?"<>|]/g, "");
+  XLSX.writeFile(wb, nombreArchivo);
+}
+
 /* ---------- Diagrama isométrico sobre geometría real (Overpass, SVG) ----------
    Esto solo funciona en el sitio publicado: es el navegador de quien visita
    la página el que le pide los datos a Overpass, no este servidor — por eso
