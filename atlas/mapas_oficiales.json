@@ -151,7 +151,8 @@
           "insumos": [
             "Áreas de protección de ríos y quebradas (M1.1.08)",
             "Red hídrica"
-          ]
+          ],
+          "solo_pdf": false
         },
         {
           "numero": "1.13",
@@ -162,7 +163,8 @@
           "insumos": [
             "Áreas de protección de nacientes (M1.1.09)",
             "Radios operativos de pozos (M1.1.10)"
-          ]
+          ],
+          "solo_pdf": false
         },
         {
           "numero": "1.14",
@@ -173,7 +175,8 @@
           "insumos": [
             "Densidad de drenaje (M1.1.03)",
             "Red hídrica"
-          ]
+          ],
+          "solo_pdf": false
         }
       ]
     },
