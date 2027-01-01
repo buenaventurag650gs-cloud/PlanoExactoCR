@@ -1322,14 +1322,42 @@
     el.innerHTML = h;
   }
 
+  // Subtítulos dentro de un componente del índice maestro (hoy solo Geológico: sus 15
+  // factores se leen en 3 grupos, aunque todos comparten el código de componente "1.1").
+  // 2026-12-02: desde que los 15 factores llevan código M propio (M1.1.01 a M1.1.15; ver
+  // el comentario en scripts/construir_estructura_pr.py, Bloque 1 · Geológico), las claves
+  // de este objeto llevan la "M" también. Pendientes (1.1.16) y Deslizamientos (1.1.17) sí
+  // siguen sin "M" — son capas de apoyo puras, no factores propios.
+  // 2027-01-01: se movió esta constante para acá arriba (antes vivía junto a
+  // construirIndiceMaestro, mucho más abajo en el script). El setTimeout de la línea
+  // siguiente solo difiere su callback al próximo tick, no espera a que el script entero
+  // termine de ejecutarse: si para ese momento la ejecución seguía detenida en un `await`
+  // anterior a donde SUBGRUPOS_MAPA se declaraba, construirIndiceMaestro() reventaba con
+  // "Cannot access 'SUBGRUPOS_MAPA' before initialization" a medio camino, y el índice
+  // maestro (con él, varias filas de mapas, no solo una) quedaba a medio construir. Al
+  // declararla antes de este punto deja de depender de esa carrera.
+  const SUBGRUPOS_MAPA = {
+    'M1.1.01': 'Geodinámico externo', 'M1.1.02': 'Geodinámico externo',
+    'M1.1.03': 'Geodinámico externo', 'M1.1.04': 'Geodinámico externo',
+    'M1.1.05': 'Geodinámico externo',
+    'M1.1.06': 'Recurso hídrico', 'M1.1.07': 'Recurso hídrico',
+    'M1.1.08': 'Recurso hídrico', 'M1.1.09': 'Recurso hídrico',
+    'M1.1.10': 'Recurso hídrico',
+    'M1.1.11': 'Amenazas naturales', 'M1.1.12': 'Amenazas naturales',
+    'M1.1.13': 'Amenazas naturales', 'M1.1.14': 'Amenazas naturales',
+    'M1.1.15': 'Amenazas naturales',
+    // Pendientes y Deslizamientos son capas de apoyo adicionales (no son parte de los 15
+    // factores del Excel): comparten un subtítulo propio al final, para no mezclarlas con
+    // "Amenazas naturales" ni duplicar ese encabezado.
+    '1.1.16': 'Capas de apoyo adicionales',
+    '1.1.17': 'Capas de apoyo adicionales',
+  };
+
   // ---------- selector de cantón ----------
   construirCapasBase();
   construirCatalogo();
   // La pestaña de arranque es "Mapas" (índice maestro), no el Visor: es donde se generan
   // las láminas oficiales, que es lo que se usa la mayor parte del tiempo.
-  // Se difiere con setTimeout a que termine de ejecutarse todo este script: construirEstructura()
-  // usa SUBGRUPOS_MAPA, declarada más abajo, y llamarla de una vez caía en la zona muerta
-  // temporal de esa constante (el script se cortaba a medias y la tabla quedaba vacía).
   setTimeout(() => mostrarVista('estructura'), 0);
 
   const baseCantones = await fetch('https://planoexactocr.com/data/cantones.geojson').then((r) => r.json()).catch(() => null);
@@ -3798,29 +3826,6 @@
       `<button data-descargar-png="${id}" title="Compone este mapa y lo descarga como imagen PNG">🖼️ PNG</button>` +
       `</div>`;
   }
-
-  // Subtítulos dentro de un componente del índice maestro (hoy solo Geológico: sus 15
-  // factores se leen en 3 grupos, aunque todos comparten el código de componente "1.1").
-  // 2026-12-02: desde que los 15 factores llevan código M propio (M1.1.01 a M1.1.15; ver
-  // el comentario en scripts/construir_estructura_pr.py, Bloque 1 · Geológico), las claves
-  // de este objeto llevan la "M" también. Pendientes (1.1.16) y Deslizamientos (1.1.17) sí
-  // siguen sin "M" — son capas de apoyo puras, no factores propios.
-  const SUBGRUPOS_MAPA = {
-    'M1.1.01': 'Geodinámico externo', 'M1.1.02': 'Geodinámico externo',
-    'M1.1.03': 'Geodinámico externo', 'M1.1.04': 'Geodinámico externo',
-    'M1.1.05': 'Geodinámico externo',
-    'M1.1.06': 'Recurso hídrico', 'M1.1.07': 'Recurso hídrico',
-    'M1.1.08': 'Recurso hídrico', 'M1.1.09': 'Recurso hídrico',
-    'M1.1.10': 'Recurso hídrico',
-    'M1.1.11': 'Amenazas naturales', 'M1.1.12': 'Amenazas naturales',
-    'M1.1.13': 'Amenazas naturales', 'M1.1.14': 'Amenazas naturales',
-    'M1.1.15': 'Amenazas naturales',
-    // Pendientes y Deslizamientos son capas de apoyo adicionales (no son parte de los 15
-    // factores del Excel): comparten un subtítulo propio al final, para no mezclarlas con
-    // "Amenazas naturales" ni duplicar ese encabezado.
-    '1.1.16': 'Capas de apoyo adicionales',
-    '1.1.17': 'Capas de apoyo adicionales',
-  };
 
   /* Vista principal: el índice maestro del Plan Regulador, con los códigos M que comparten
      el atlas y el calibrador. Cada fila dice quién resuelve ese mapa —el atlas, el
