@@ -554,16 +554,23 @@ MAPAS = [
      "Unidades geomorfológicas y procesos geodinámicos. Hoy esta lámina también trae "
      "pendiente, relieve relativo, densidad de drenaje, erosión y sedimentación "
      "combinados; falta separarlos en sus propias láminas (1.1.03 a 1.1.05)"),
-    ("M1.1.03", "Densidad de drenaje", 3, "atlas", None, False, None,
-     "Densidad de la red de drenaje (km/km²); hoy viene combinada dentro de 1.1.02 "
-     "(Geomorfología), falta separarla en su propia lámina"),
-    ("M1.1.04", "Erosión activa", 3, "atlas", None, False, None,
-     "Erosión laminar, cárcavas, grietas, cicatrices, surcos y otros procesos; hoy "
-     "viene combinada dentro de 1.1.02 (Geomorfología), falta separarla en su propia "
-     "lámina"),
-    ("M1.1.05", "Sedimentación activa", 3, "atlas", None, False, None,
-     "Conos de talus, abanicos aluviales, deltas y barras de sedimentación; hoy viene "
-     "combinada dentro de 1.1.02 (Geomorfología), falta separarla en su propia lámina"),
+    ("M1.1.03", "Densidad de drenaje", 3, "atlas", "geo_densidad_drenaje", False, None,
+     "Kilómetros de cauce por km², en cuadrícula de 1 km². Factor del IFA geológico: donde "
+     "la red es densa el terreno evacúa rápido (más escorrentía y erosión, menos "
+     "infiltración). 2027-01-01: se construyó la lámina; antes venía combinada dentro de "
+     "M1.1.02 Geomorfología y el índice la prometía suelta sin que el atlas la dibujara. "
+     "Hereda lo que el IGN tenga mapeado: las quebradas intermitentes sin levantar no suman"),
+    ("M1.1.04", "Erosión activa", 3, "equipo", None, False, None,
+     "Erosión laminar, cárcavas, grietas, cicatrices y surcos. 2027-01-01: pasa de 'lo "
+     "resuelve el atlas' a 'lo resuelve el equipo', porque no se deriva de ninguna capa "
+     "nacional: son procesos que se identifican uno por uno sobre ortofoto reciente "
+     "(fotointerpretación) y se verifican en campo con el geólogo. El atlas aporta el "
+     "apoyo —pendientes (M1.1.A1), geomorfología (M1.1.02) y densidad de drenaje "
+     "(M1.1.03)— pero el trazo de cada proceso lo levanta el equipo"),
+    ("M1.1.05", "Sedimentación activa", 3, "equipo", None, False, None,
+     "Conos de talus, abanicos aluviales, deltas y barras de sedimentación. 2027-01-01: "
+     "igual que M1.1.04, pasa a 'lo resuelve el equipo'. Son formas que se delimitan por "
+     "fotointerpretación y campo; no hay capa publicada de donde sacarlas"),
     # Recurso hídrico
     ("M1.1.06", "Vulnerabilidad de acuíferos", 3, "atlas", "geo_hidrogeologico", False,
      None, "Susceptibilidad de contaminación de aguas subterráneas. Método GOD; "
@@ -782,10 +789,13 @@ MAPAS = [
     # falta, porque M1.6.02, M1.6.03 y 1.6.20 se redistribuyen hacia el Diagnóstico y la
     # cartografía base. M1.6.01 "Uso actual del suelo" no viene en esta entrega de la
     # matriz, así que se deja como estaba (sin insumo propio todavía).
-    ("M1.6.01", "Uso actual del suelo", 3, "atlas", None, False, None,
-     "Residencial, comercial, industrial, mixto, agrícola, agroindustrial y usos "
-     "especiales. Por definir si se arma de cero o se deriva del IFA de uso antrópico "
-     "(ant_uso_antropico), que hoy mezcla uso + restricciones."),
+    ("M1.6.01", "Uso actual del suelo", 3, "atlas", "ant_uso_antropico", False, None,
+     "Factor de antropoaptitud: grado de intervención del suelo (urbano, cultivos, "
+     "cobertura natural) con áreas protegidas y patrimonio encima como restricción. "
+     "2027-01-01: se le asigna la lámina que ya existía en el atlas (ant_uso_antropico); "
+     "antes el índice lo daba por resuelto por el atlas y no se dibujaba nada. No repite a "
+     "M2.2.01, que es el uso predio a predio del Diagnóstico, ni a M1.3.01, que es la "
+     "cobertura de la tierra para lo edafológico."),
     ("M1.6.02", "Patrimonio arqueológico e histórico", 3, "atlas", "patrimonio_arqueologico",
      False, None,
      "Sitios del MNCR con área de influencia de 500 m. Sitios arqueológicos, "
@@ -813,10 +823,13 @@ MAPAS = [
     # M1.3.01 (Uso actual de la tierra) como M1.5.01 (Sobreuso ambiental actual, pendiente
     # de armar), con la mirada antrópica (uso + restricciones) que esas dos capas no traen
     # todavía. Se mueve de "1.6.20" a este código, cerca de Sobreuso.
-    ("M1.5.A1", "Uso antrópico (capa combinada)", 3, "atlas", "ant_uso_antropico", False, None,
-     "Capa IFA que combina uso del suelo y restricciones antrópicas; insumo de apoyo para "
-     "Uso actual de la tierra (M1.3.01) y Sobreuso ambiental actual (M1.5.01). Capa de "
-     "apoyo"),
+    ("M1.5.A1", "Uso antrópico (capa combinada)", 3, "equipo", None, False, None,
+     "Insumo de apoyo de Sobreuso ambiental actual (M1.5.01): cruza el uso del suelo con "
+     "las restricciones antrópicas. 2027-01-01: deja de tener lámina propia en el atlas. "
+     "La que usaba (ant_uso_antropico) pasó a M1.6.01, que es el mapa OFICIAL de ese mismo "
+     "factor; mantener las dos apuntando a la misma imagen era imprimir la lámina dos veces "
+     "con dos códigos. Acá el trabajo que queda es el cruce contra la capacidad de uso, que "
+     "es lo que convierte 'uso antrópico' en 'sobreuso', y eso lo arma el equipo"),
     # 2026-12-02: según la Matriz de entregables, se retira como lámina independiente — ya
     # no hace falta como síntesis propia de Antropoaptitud, porque sus factores se
     # redistribuyeron (M1.6.02 a condicionantes, M1.6.03 a cartografía base, 1.6.20/M1.5.A1
@@ -1100,16 +1113,16 @@ MAPAS = [
     # jurisprudencia), así que el oficial pasa a ser M2.5.01 "Normativa y zonificación
     # vigentes" (antes era el oficial el de restricciones espaciales — pero las
     # Restricciones legales y ABRE son la parte espacial de apoyo, no el entregable en sí).
-    ("M2.5.01", "Normativa y zonificación vigentes", 4, "atlas", None,
+    ("M2.5.01", "Normativa y zonificación vigentes", 4, "equipo", None,
      True, None,
-     "El atlas ya tiene la capa de planes reguladores vigentes. Corresponde a "
-     "DAE-012 'Análisis Legal del Área a Planificar' (Tabla 11, MAPRIOT): revisión "
-     "de leyes, decretos, reglamentos municipales, jurisprudencia y demás "
-     "regulaciones que afectan el desarrollo y uso del suelo; falta la revisión "
-     "documental propiamente (jurisprudencia, reglamentos conexos), que no tiene "
-     "geometría y se redacta a mano. Renumerado desde M2.5.02 el 2026-12-05: es el "
-     "entregable en sí (revisión normativa), y Restricciones legales y ABRE (mapa "
-     "de apoyo, banda M2.5.A) es su parte espacial de apoyo."),
+     "DAE-012 'Análisis Legal del Área a Planificar' (Tabla 11, MAPRIOT): revisión de "
+     "leyes, decretos, reglamentos municipales y jurisprudencia que rigen el cantón, con "
+     "su expresión en el mapa. 2027-01-01: pasa a 'lo resuelve el equipo'. Su parte "
+     "espacial supramunicipal SÍ está en el atlas (M2.5.A1 Restricciones legales), pero "
+     "el corazón del entregable es la ZONIFICACIÓN VIGENTE del cantón, y ese dato no "
+     "existe digital: el atlas solo sabe si el cantón tiene plan regulador, no qué dice "
+     "su plano. Hay que pedirlo a la Municipalidad (insumo I32) y, como casi siempre "
+     "viene en papel, escanearlo y georreferenciarlo"),
     ("M2.5.A1", "Restricciones legales y ABRE, detalle (apoyo)", 4, "atlas", "jur_restricciones",
      False, None,
      "Dónde rigen las restricciones (ABRE, zonas de protección, retiros). Parte "

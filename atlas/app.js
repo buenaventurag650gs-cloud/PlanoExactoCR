@@ -649,6 +649,12 @@
       datosCapa.set(nombre, fc);
       return fc;
     }
+    // Densidad de drenaje por cuadrícula (M1.1.03), derivada de la red hídrica.
+    if (c && c.calculada === 'densidad_drenaje') {
+      const fc = await densidadDrenajeFC();
+      datosCapa.set(nombre, fc);
+      return fc;
+    }
     const archivo = archivoDeCapa(c);
     let fc = null;
     if (c && archivo && !String(archivo).startsWith('api:')) {
@@ -5224,6 +5230,91 @@
       features.push(banda);
     });
     return { type: 'FeatureCollection', features };
+  }
+
+  /* ---------- densidad de drenaje (M1.1.03) ----------
+     Cuántos kilómetros de cauce hay por kilómetro cuadrado. Es uno de los factores que pide
+     el Anexo 1 del DE 44710 dentro del IFA geológico: donde la red de drenaje es densa el
+     terreno evacúa rápido (más escorrentía, más erosión, menos infiltración) y donde es rala
+     pasa lo contrario. Se calcula por cuadrícula de 1 km², que es la unidad en la que se
+     expresa el índice, y se clasifica en los cinco rangos de uso corriente.
+
+     El cálculo se hace al revés de lo obvio —recorrer cauces y repartirlos en celdas, en vez
+     de recorrer celdas preguntando por cauces— porque lo segundo es el producto de las dos
+     listas (en un cantón grande, miles de celdas por miles de cauces) y cuelga el navegador. */
+  const DRENAJE_MAX_CELDAS = 2500;
+  async function densidadDrenajeFC() {
+    if (!cantonSel) return { type: 'FeatureCollection', features: [] };
+    const red = await obtenerDatos('Red hídrica');
+    const lineas = ((red && red.features) || []).filter((f) => f.geometry
+      && (f.geometry.type === 'LineString' || f.geometry.type === 'MultiLineString'));
+    if (!lineas.length) return { type: 'FeatureCollection', features: [] };
+
+    const [lonMin, latMin, lonMax, latMax] = bboxDe(cantonSel);
+    const latMedia = (latMin + latMax) / 2;
+    const porGradoLat = 110574;                                        // m en 1° de latitud
+    const porGradoLon = 111320 * Math.cos(latMedia * Math.PI / 180);   // m en 1° de longitud
+    // Celda de 1 km de lado; si el cantón es tan grande que se pasa del tope, se agranda la
+    // celda lo justo para caber (y se dice en la propiedad _lado_km de cada celda).
+    let lado = 1000;
+    for (let i = 0; i < 6; i++) {
+      const nx = Math.ceil(((lonMax - lonMin) * porGradoLon) / lado);
+      const ny = Math.ceil(((latMax - latMin) * porGradoLat) / lado);
+      if (nx * ny <= DRENAJE_MAX_CELDAS) break;
+      lado *= 2;
+    }
+    const dLon = lado / porGradoLon, dLat = lado / porGradoLat;
+    const nx = Math.max(1, Math.ceil((lonMax - lonMin) / dLon));
+    const ny = Math.max(1, Math.ceil((latMax - latMin) / dLat));
+
+    const km = new Float64Array(nx * ny);   // km de cauce acumulados por celda
+    const cajaDe = (ix, iy) => [lonMin + ix * dLon, latMin + iy * dLat,
+                                lonMin + (ix + 1) * dLon, latMin + (iy + 1) * dLat];
+    lineas.forEach((f) => {
+      let bb;
+      try { bb = turf.bbox(f); } catch (e) { return; }
+      const ix0 = Math.max(0, Math.floor((bb[0] - lonMin) / dLon));
+      const ix1 = Math.min(nx - 1, Math.floor((bb[2] - lonMin) / dLon));
+      const iy0 = Math.max(0, Math.floor((bb[1] - latMin) / dLat));
+      const iy1 = Math.min(ny - 1, Math.floor((bb[3] - latMin) / dLat));
+      for (let ix = ix0; ix <= ix1; ix++) {
+        for (let iy = iy0; iy <= iy1; iy++) {
+          let trozo;
+          try { trozo = turf.bboxClip(f, cajaDe(ix, iy)); } catch (e) { continue; }
+          if (!trozo || !trozo.geometry || !trozo.geometry.coordinates
+              || !trozo.geometry.coordinates.length) continue;
+          let largo = 0;
+          try { largo = turf.length(trozo, { units: 'kilometers' }); } catch (e) { largo = 0; }
+          if (largo > 0) km[iy * nx + ix] += largo;
+        }
+      }
+    });
+
+    const areaCelda = (lado / 1000) * (lado / 1000);   // km² de una celda
+    const clase = (d) => (d < 1 ? 'Muy baja (< 1 km/km²)'
+      : d < 2 ? 'Baja (1 a 2 km/km²)'
+      : d < 3 ? 'Moderada (2 a 3 km/km²)'
+      : d < 4 ? 'Alta (3 a 4 km/km²)' : 'Muy alta (> 4 km/km²)');
+    const features = [];
+    for (let ix = 0; ix < nx; ix++) {
+      for (let iy = 0; iy < ny; iy++) {
+        const acumulado = km[iy * nx + ix];
+        if (!acumulado) continue;   // una celda sin cauces no aporta nada que dibujar
+        const [x0, y0, x1, y1] = cajaDe(ix, iy);
+        const d = acumulado / areaCelda;
+        features.push({
+          type: 'Feature',
+          geometry: { type: 'Polygon', coordinates: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]] },
+          properties: {
+            _clase: clase(d),
+            _densidad_km_km2: Math.round(d * 100) / 100,
+            _lado_km: lado / 1000,
+          },
+        });
+      }
+    }
+    // La cuadrícula se arma sobre el rectángulo del cantón: soloCanton la recorta al contorno.
+    return soloCanton({ type: 'FeatureCollection', features });
   }
 
   // Permeabilidad relativa por unidad litológica (M1.1.06, factor O del método GOD). La

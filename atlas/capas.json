@@ -511,6 +511,14 @@
           "fuente": "Calculada en el navegador desde teselas de elevación (SRTM ~30 m)",
           "estado": "parcial",
           "nota": "Mapa 1.1.16. Se calcula al vuelo por el método de Horn y se clasifica en los cinco rangos del Anexo 1 del DE 44710 (0-5, 5-15, 15-30, 30-60, más de 60 %). La leyenda muestra qué porcentaje del cantón cae en cada clase. Resolución ~30 m: sirve para la lectura cantonal, no para el detalle urbano, que pide 5 m."
+        },
+        {
+          "nombre": "Densidad de drenaje (M1.1.03)",
+          "archivo": null,
+          "calculada": "densidad_drenaje",
+          "fuente": "Derivada de la Red hídrica del IGN 1:5.000 (SNIT): kilómetros de cauce por kilómetro cuadrado, en cuadrícula de 1 km²",
+          "estado": "parcial",
+          "nota": "Mapa M1.1.03, factor del IFA geológico (Anexo 1 del DE 44710). Se suma la longitud de cauce dentro de cada celda de 1 km² y se divide por su área; en cantones muy grandes la celda crece para no colgar el navegador (queda anotado en cada celda). Hereda la generalización del cauce del IGN 1:5.000: las quebradas intermitentes que no están mapeadas no suman, así que en zonas rurales el valor sale bajo y conviene contrastarlo contra la fotointerpretación."
         }
       ]
     },

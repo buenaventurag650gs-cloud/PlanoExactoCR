@@ -163,6 +163,17 @@
             "Áreas de protección de nacientes (M1.1.09)",
             "Radios operativos de pozos (M1.1.10)"
           ]
+        },
+        {
+          "numero": "1.14",
+          "id": "geo_densidad_drenaje",
+          "nombre": "Densidad de drenaje",
+          "estado": "parcial",
+          "descripcion": "Kilómetros de cauce por kilómetro cuadrado, en cuadrícula de 1 km². Donde la red es densa el terreno evacúa rápido —más escorrentía y erosión, menos infiltración— y donde es rala pasa lo contrario. Es uno de los factores del IFA geológico. Hereda lo que el IGN tenga mapeado: las quebradas intermitentes sin levantar no suman.",
+          "insumos": [
+            "Densidad de drenaje (M1.1.03)",
+            "Red hídrica"
+          ]
         }
       ]
     },
@@ -335,14 +346,14 @@
         {
           "numero": "4.1",
           "id": "ant_uso_antropico",
-          "nombre": "IFA Uso antrópico",
+          "nombre": "Uso actual del suelo (factor de antropoaptitud)",
           "estado": "parcial",
           "faltante": "Cobertura MAF2020: el servidor de SINIA que la publicaba se retiró.",
-          "descripcion": "Uso del suelo según qué tan intervenido está (urbano, cultivos, cobertura MAF), con las áreas protegidas y el patrimonio como restricción encima. 2026-12-02: según la Matriz de entregables, se reclasifica como insumo de Uso actual de la tierra (M1.3.01) y Sobreuso ambiental actual (M1.5.01, pendiente de armar), en vez de capa de apoyo exclusiva de Antropoaptitud.",
+          "descripcion": "Uso del suelo según qué tan intervenido está —urbano, cultivos y cobertura natural— con las áreas protegidas y el patrimonio encima como restricción. Es el factor de antropoaptitud del IFA (M1.6.01): mide grado de intervención, no inventario de usos. No repite a M2.2.01, que dibuja el uso predio a predio para el Diagnóstico. 2027-01-01: la cobertura venía del MAF2020, que el MINAE retiró; se sustituye por la cobertura y usos de la tierra 2021 de la Estrategia REDD+.",
           "insumos": [
             "Uso urbano 1:5mil",
             "Cultivos 1:5mil",
-            "Cobertura MAF2020",
+            "Cobertura y usos de la tierra 2021 (REDD)",
             "Áreas silvestres protegidas",
             "Sitios arqueológicos registrados"
           ]

@@ -1581,6 +1581,24 @@
         },
         "otro": "#969696"
       }
+    },
+    "Densidad de drenaje (M1.1.03)": {
+      "color": "#2b8cbe",
+      "trazo": "solido",
+      "peso": 0.15,
+      "relleno": 0.75,
+      "geom": "poligono",
+      "categorias": {
+        "campo": "_clase",
+        "valores": {
+          "Muy baja (< 1 km/km²)": "#f1eef6",
+          "Baja (1 a 2 km/km²)": "#bdc9e1",
+          "Moderada (2 a 3 km/km²)": "#74a9cf",
+          "Alta (3 a 4 km/km²)": "#2b8cbe",
+          "Muy alta (> 4 km/km²)": "#045a8d"
+        },
+        "otro": "#969696"
+      }
     }
   }
 }
