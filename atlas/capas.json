@@ -145,7 +145,7 @@
           "estado": "disponible",
           "filtrar_canton": true,
           "simplificar": 8e-05,
-          "nota": "Reemplaza a la cobertura MAF2020 (retirada). Clasifica solo tipos de bosque: Bosque maduro, Bosque secundario, Bosque deciduo, Manglar, Yolillal y Plantación Forestal — no cubre pasto, cultivo ni urbano como sí hacía MAF2020. 2026-12-02: en M1.2.02 solo salían los humedales y nada de bosque — mismo síntoma que las curvas de nivel (dato nacional pesado); se simplifica por lo mismo. Si tras esto sigue sin salir nada, revisar si el typeName de verdad necesita el prefijo 'PNE:' (puede que el workspace real del WFS sea otro, o que no haga falta namespace, como con 'registro_nacional_humedales' del mismo servidor)."
+          "nota": "Reemplaza a la cobertura MAF2020 (retirada). Clasifica solo tipos de bosque: Bosque maduro, Bosque secundario, Bosque deciduo, Manglar, Yolillal y Plantación Forestal — no cubre pasto, cultivo ni urbano como sí hacía MAF2020. 2026-12-02: en M1.2.02 solo salían los humedales y nada de bosque — mismo síntoma que las curvas de nivel (dato nacional pesado); se simplifica por lo mismo. Si tras esto sigue sin salir nada, revisar si el typeName de verdad necesita el prefijo 'PNE:' (puede que el workspace real del WFS sea otro, o que no haga falta namespace, como con 'registro_nacional_humedales' del mismo servidor). 2027-01-01: se encontró la causa real de que M1.2.02 saliera vacío en cantones grandes (Talamanca, etc.): el geoproxy del atlas trataba un 200 OK con cuerpo \"ERROR :(\" del propio geoservicio como si fuera la capa de verdad, y hasta lo guardaba en R2 como si fuera buena — eso ya se corrigió (valida que el cuerpo sea JSON antes de cachear o servir, y si el pedido entero falla ahora se reintenta partido en hasta 16 cuadrantes antes de rendirse). Pero en este momento geos1pne.sirefor.go.cr parece estar caído del todo: hasta un GetCapabilities sin bbox redirige a su propia página de error (fe/http/GeoserviciosPNE/public/error.php). Mientras ese servidor no vuelva, los cantones que nunca tuvieron una copia buena guardada en R2 van a seguir saliendo vacíos (camino correcto, no bug): se autorepara solo apenas el gobierno lo levante, sin que haga falta tocar nada acá."
         },
         {
           "nombre": "Áreas silvestres protegidas",
@@ -176,7 +176,8 @@
           "nombre": "Registro Nacional de Humedales",
           "archivo": "https://geos1pne.sirefor.go.cr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=registro_nacional_humedales&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "SINAC (SNIT, capa oficial, uso libre)",
-          "estado": "disponible"
+          "estado": "disponible",
+          "nota": "2027-01-01: mismo geoservicio caído (ver nota de Cobertura forestal 2023) — por eso esta capa también sale vacía ahora mismo; no es una capa distinta con un problema distinto."
         },
         {
           "nombre": "Áreas de Conservación",
