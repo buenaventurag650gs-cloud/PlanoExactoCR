@@ -903,6 +903,13 @@ MAPAS = [
      "Síntesis interna del componente, paso previo a M2.9.01 (Mapa Unificado del "
      "Diagnóstico, que sí es oficial). No es en sí misma un entregable del MAPRIOT: "
      "queda de apoyo (antes M2.1.90)."),
+    ("M2.1.A4", "Vivienda de interés social registrada (apoyo)", 4, "atlas",
+     "soc_vivienda_interes_social", False, None,
+     "Metros cuadrados de vivienda de interés social que entraron a trámite ante el CFIA "
+     "entre 2021 y 2025, por distrito. Se lee junto al déficit de vivienda (M2.1.A2): uno "
+     "dice cuánta falta y el otro cuánta se está tramitando. 2027-01-01: el atlas ya "
+     "dibujaba esta lámina pero no tenía código, así que no se podía citar ni nombrar su "
+     "archivo; se le da el suyo"),
 
     # ---- Bloque 2 · Eje físico-espacial
     # 2026-12-05 (tercera pasada): de los 14 mapas que tenía este componente, solo 7 son
@@ -1022,6 +1029,12 @@ MAPAS = [
      False, None,
      "Síntesis interna del componente, paso previo a M2.9.01. No es en sí misma un "
      "entregable del MAPRIOT: queda de apoyo (antes M2.2.90)."),
+    ("M2.2.A6", "Actividad constructiva registrada (apoyo)", 4, "atlas",
+     "fis_actividad_constructiva", False, None,
+     "Cuánto se construye en cada distrito y de qué altura, según los permisos registrados "
+     "ante el CFIA entre 2021 y 2025. Es el pulso reciente del crecimiento, que la huella "
+     "urbana multitemporal (M2.2.A1) no alcanza a mostrar. 2027-01-01: el atlas ya "
+     "dibujaba esta lámina sin código; se le da el suyo"),
 
     # ---- Bloque 2 · Eje económico
     # 2026-12-05 (tercera pasada): DAE-010 es un solo entregable para todo el eje. Se deja
@@ -1072,6 +1085,12 @@ MAPAS = [
      "M0.0.10, falta cruzarlo por régimen de propiedad) y la relación economía-uso "
      "del suelo, que se redacta a mano cruzando este eje con M2.2.01. No es en sí "
      "misma un entregable del MAPRIOT: queda de apoyo (antes M2.3.90)."),
+    ("M2.3.A4", "Puntos calientes de valor de terreno (apoyo)", 4, "atlas",
+     "eco_valores_zh_calientes", False, None,
+     "Dónde hay clústeres reales de valor alto o bajo, según el análisis Getis-Ord Gi* que "
+     "el propio ONT hizo sobre sus muestras 2015-2022. Complementa los valores por zona "
+     "homogénea (M2.3.A2), que son el dato crudo. 2027-01-01: el atlas ya dibujaba esta "
+     "lámina sin código; se le da el suyo"),
 
     # ---- Bloque 2 · Eje político-institucional
     # 2026-12-05 (tercera pasada): DAE-011 es un solo entregable para todo el eje. Se deja

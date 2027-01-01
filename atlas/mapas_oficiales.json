@@ -209,9 +209,9 @@
         {
           "numero": "2.3",
           "id": "bio_cobertura_vegetal",
-          "nombre": "IFA Cobertura vegetal",
+          "nombre": "IFA Cobertura vegetal (retirado: su fuente ya no existe)",
           "estado": "pendiente",
-          "descripcion": "Según el tipo de cobertura (bosque, charral, pasto, cultivo, urbano) del MAF2020.",
+          "descripcion": "Clasificaba la cobertura (bosque, charral, pasto, cultivo, urbano) a partir del MAF2020, que el MINAE retiró. 2027-01-01: queda retirado y sin código del índice maestro. Lo que hacía vive en M1.2.02 Cobertura vegetal, que usa la cobertura forestal 2023 del SINAC.",
           "insumos": [
             "Cobertura MAF2020"
           ],

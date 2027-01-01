@@ -2322,6 +2322,21 @@
    "apoyo": true
   },
   {
+   "codigo": "M2.1.A4",
+   "nombre": "Vivienda de interés social registrada (apoyo)",
+   "bloque": "2",
+   "componente": "2.1",
+   "correlativo": "A4",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "soc_vivienda_interes_social",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Metros cuadrados de vivienda de interés social que entraron a trámite ante el CFIA entre 2021 y 2025, por distrito. Se lee junto al déficit de vivienda (M2.1.A2): uno dice cuánta falta y el otro cuánta se está tramitando. 2027-01-01: el atlas ya dibujaba esta lámina pero no tenía código, así que no se podía citar ni nombrar su archivo; se le da el suyo",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
    "codigo": "M2.2.01",
    "nombre": "Uso actual del suelo (detalle)",
    "bloque": "2",
@@ -2502,6 +2517,21 @@
    "apoyo": true
   },
   {
+   "codigo": "M2.2.A6",
+   "nombre": "Actividad constructiva registrada (apoyo)",
+   "bloque": "2",
+   "componente": "2.2",
+   "correlativo": "A6",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "fis_actividad_constructiva",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Cuánto se construye en cada distrito y de qué altura, según los permisos registrados ante el CFIA entre 2021 y 2025. Es el pulso reciente del crecimiento, que la huella urbana multitemporal (M2.2.A1) no alcanza a mostrar. 2027-01-01: el atlas ya dibujaba esta lámina sin código; se le da el suyo",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
    "codigo": "M2.3.01",
    "nombre": "Actividades económicas",
    "bloque": "2",
@@ -2558,6 +2588,21 @@
    "guia_invu": false,
    "condicion": null,
    "observacion": "Síntesis interna del componente; cierra DAE-010. De lo que pide ese entregable, falta por armar: tendencia del mercado del suelo (serie histórica, no solo el valor puntual), tenencia de la tierra (catastro ya cargado en M0.0.10, falta cruzarlo por régimen de propiedad) y la relación economía-uso del suelo, que se redacta a mano cruzando este eje con M2.2.01. No es en sí misma un entregable del MAPRIOT: queda de apoyo (antes M2.3.90).",
+   "sintesis": false,
+   "apoyo": true
+  },
+  {
+   "codigo": "M2.3.A4",
+   "nombre": "Puntos calientes de valor de terreno (apoyo)",
+   "bloque": "2",
+   "componente": "2.3",
+   "correlativo": "A4",
+   "etapa": 4,
+   "resuelve": "atlas",
+   "atlas": "eco_valores_zh_calientes",
+   "guia_invu": false,
+   "condicion": null,
+   "observacion": "Dónde hay clústeres reales de valor alto o bajo, según el análisis Getis-Ord Gi* que el propio ONT hizo sobre sus muestras 2015-2022. Complementa los valores por zona homogénea (M2.3.A2), que son el dato crudo. 2027-01-01: el atlas ya dibujaba esta lámina sin código; se le da el suyo",
    "sintesis": false,
    "apoyo": true
   },
