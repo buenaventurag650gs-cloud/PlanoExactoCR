@@ -69,7 +69,6 @@
     <button type="button" role="tab" id="tab-munis" aria-controls="panel-munis" aria-selected="true">Las 84 municipalidades</button>
     <button type="button" role="tab" id="tab-ficha" aria-controls="panel-ficha" aria-selected="false">Ficha por municipalidad</button>
     <button type="button" role="tab" id="tab-buscar" aria-controls="panel-buscar" aria-selected="false">Buscar compras</button>
-    <button type="button" role="tab" id="tab-residuos" aria-controls="panel-residuos" aria-selected="false">Residuos sólidos</button>
     <button type="button" role="tab" id="tab-audiencias" aria-controls="panel-audiencias" aria-selected="false">Audiencias públicas</button>
   </div>
 
@@ -190,50 +189,6 @@
     <div id="f-cuerpo"></div>
   </section>
 
-  <!-- --------------------------------------------- Audiencias públicas -->
-  <section id="panel-residuos" role="tabpanel" aria-labelledby="tab-residuos" hidden>
-    <p class="mut cuadro-nota">
-      La basura es el servicio municipal más caro después de la vialidad, y el único
-      donde se alcanza a ver cómo lo sostiene cada municipalidad: con gente y camiones
-      propios, o pagándole a un tercero. Acá está por las mismas tres fuentes del resto
-      de RADAR, más el desglose por partida donde lo hay.
-    </p>
-
-    <p class="resumen" id="r-resumen"></p>
-
-    <div class="bloque">
-      <h3>Cuánto le pesa la basura a cada una</h3>
-      <p class="nota mut">
-        Las veinte donde más pesa dentro del presupuesto, con la mediana del país
-        marcada. Pesar más no es gastar mal: una municipalidad pequeña con mucho
-        territorio que recorrer gasta una porción mayor de lo suyo en lo mismo.
-      </p>
-      <figure class="grafico" id="r-g-peso"></figure>
-    </div>
-
-    <div class="bloque" id="r-bloque-partidas">
-      <h3>En qué partida se va esa plata</h3>
-      <p class="nota mut">
-        Es la lectura que no se ve en ninguna otra parte. Casi todo en
-        <b>Servicios</b> significa que el servicio está tercerizado; peso en
-        <b>Remuneraciones</b> y <b>Bienes duraderos</b> significa planilla y camiones
-        propios. <span id="r-partidas-aviso"></span>
-      </p>
-      <figure class="grafico" id="r-g-partidas"></figure>
-    </div>
-
-    <div class="bloque">
-      <h3>Las 84, comparadas</h3>
-      <p class="nota mut">
-        Tocando cualquier fila se abre el detalle de esa municipalidad.
-        <span id="r-aviso-sicop"></span>
-      </p>
-      <div id="r-tabla"></div>
-    </div>
-
-    <div id="r-detalle" hidden></div>
-  </section>
-
   <section id="panel-audiencias" role="tabpanel" aria-labelledby="tab-audiencias" hidden>
     <p class="mut cuadro-nota">
       Cuando una municipalidad va a aprobar un plan regulador, una tarifa o un reglamento,
@@ -267,6 +222,5 @@
 <script src="audiencias.js"></script>
 <script src="app.js"></script>
 <script src="ficha.js"></script>
-<script src="residuos.js"></script>
 </body>
 </html>

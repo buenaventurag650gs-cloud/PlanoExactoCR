@@ -16,6 +16,9 @@
   var CACHE = {};         // cod -> reporte ya bajado (liviano)
   var DETALLES = {};      // cod -> registro crudo, solo si alguien lo abrió
   var ACTUAL = null;      // la ficha que se está viendo
+  var RESIDUOS = null;         // datos/residuos.json
+  var RESIDUOS_POR_COD = {};   // cod -> su entrada ahí
+  var MEDIANA_PESO_RESIDUOS = null;
   var PALABRA = null;     // palabra clave activa, para el detalle del final
 
   // ------------------------------------------------------------------ utilidades
@@ -722,6 +725,123 @@
       "</section>";
   }
 
+  // --------------------------------------------- un apartado especial: residuos sólidos
+  /* La basura es el segundo servicio municipal más caro, después de la vialidad, y el
+   * único donde se ve —por el desglose de cuenta del SIPP, página 18— si la municipalidad
+   * lo sostiene con gente y camiones propios o pagándole a un tercero: la decisión que más
+   * plata mueve en el servicio. Es un tema más dentro de "lo que suele buscarse", pero con
+   * tanto detalle propio (partidas, ejemplos de compra, el extracto de cada publicación)
+   * que se gana su propio apartado en vez de una tarjeta más entre los demás.
+   * Los datos los deja armados scripts/radar_residuos.py en datos/residuos.json. */
+
+  var NOMBRE_TIPO_RESIDUOS = {
+    audiencia: "Convocatoria a audiencia",
+    tarifa: "Tarifa o estudio tarifario",
+    reglamento: "Reglamento",
+    plan: "Plan de gestión integral",
+    "contratación": "Contratación",
+    otro: "Otro acto",
+  };
+
+  function mediana(xs) {
+    if (!xs.length) return null;
+    var s = xs.slice().sort(function (a, b) { return a - b; });
+    var m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  function bloqueResiduos(cod) {
+    var c = RESIDUOS_POR_COD[cod];
+    if (!c) return "";
+
+    var peso = c.peso;
+    var cmpMediana = "";
+    if (peso != null && MEDIANA_PESO_RESIDUOS != null) {
+      var dif = peso - MEDIANA_PESO_RESIDUOS;
+      cmpMediana = " — " + Math.abs(dif).toFixed(1).replace(".", ",") + " puntos " +
+        (dif >= 0 ? "arriba" : "abajo") + " de la mediana del país (" +
+        MEDIANA_PESO_RESIDUOS.toFixed(1).replace(".", ",") + "%)";
+    }
+
+    var h = '<section class="bloque residuos-especial card">' +
+      "<h3>Gestión de residuos sólidos</h3>" +
+      '<p class="mut nota">La basura es el servicio municipal más caro después de la vialidad, ' +
+      "y el único donde se alcanza a ver cómo lo sostiene esta municipalidad: con gente y " +
+      "camiones propios, o pagándole a un tercero.</p>";
+
+    h += '<div class="cifras">' +
+      '<div class="cifra"><span class="cifra-rotulo">Presupuestó en basura' +
+      (c.anio ? " (" + c.anio + ")" : "") + '</span><span class="cifra-dato">' +
+      colones(c.residuos) + "</span>" +
+      (peso != null ? '<span class="cifra-pie">' + String(peso).replace(".", ",") +
+        "% de todo su presupuesto" + cmpMediana + "</span>" : "") + "</div>" +
+      '<div class="cifra"><span class="cifra-rotulo">Anunció comprar en SICOP</span>' +
+      '<span class="cifra-dato">' + (c.sicop_monto ? colones(c.sicop_monto) : "—") + "</span>" +
+      '<span class="cifra-pie">' + (c.sicop_lineas || 0) + " líneas" +
+      (c.sicop_fuera ? " · " + c.sicop_fuera + " sin monto confiable" : "") + "</span></div>" +
+      '<div class="cifra"><span class="cifra-rotulo">Publicó en La Gaceta</span>' +
+      '<span class="cifra-dato">' + (c.gaceta.length || "—") + "</span>" +
+      '<span class="cifra-pie">sobre el servicio de basura</span></div>' +
+      "</div>";
+
+    if (c.partidas && Object.keys(c.partidas).length) {
+      var tot = 0, k;
+      for (k in c.partidas) tot += c.partidas[k];
+      h += '<div class="bloque"><h4>En qué partida se va esa plata</h4>' +
+        '<p class="nota mut">Del desglose por cuenta del SIPP. Casi todo en <b>Servicios</b> ' +
+        "significa que el servicio está tercerizado; peso en <b>Remuneraciones</b> y " +
+        "<b>Bienes duraderos</b> significa planilla y camiones propios.</p>" +
+        '<ul class="lista-part">';
+      Object.keys(c.partidas)
+        .sort(function (a, b) { return c.partidas[b] - c.partidas[a]; })
+        .forEach(function (p) {
+          h += "<li><b>" + esc(p) + "</b> " + colones(c.partidas[p]) +
+            ' <span class="mut">(' + Math.round(c.partidas[p] / tot * 100) + "%)</span></li>";
+        });
+      h += "</ul></div>";
+    }
+
+    if (c.sicop_ejemplos && c.sicop_ejemplos.length) {
+      h += '<div class="bloque"><h4>Lo que anunció comprar</h4><ul class="lista-part">';
+      c.sicop_ejemplos.forEach(function (e) {
+        h += "<li>" + esc(e.que) + " — <b>" + colones(e.monto) + "</b></li>";
+      });
+      h += "</ul></div>";
+    }
+
+    if (c.gaceta.length) {
+      h += '<div class="bloque"><h4>Lo que publicó</h4><div class="audiencias">';
+      c.gaceta.slice(0, 8).forEach(function (p) {
+        h += '<article class="audiencia card">' +
+          '<div class="a-cab"><h4>' + esc(NOMBRE_TIPO_RESIDUOS[p.tipo] || "Acto") + "</h4>" +
+          '<span class="a-pub mut">' + esc(fechaLegible(p.fecha)) + "</span></div>" +
+          '<p class="a-extracto mut">' + esc(p.extracto) + "</p></article>";
+      });
+      h += "</div></div>";
+    }
+
+    return h + "</section>";
+  }
+
+  function cargarResiduos() {
+    fetch("datos/residuos.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("no se pudo leer"); return r.json(); })
+      .then(function (d) {
+        RESIDUOS = d;
+        RESIDUOS_POR_COD = {};
+        d.cantones.forEach(function (c) { RESIDUOS_POR_COD[c.cod] = c; });
+        var pesos = d.cantones.filter(function (c) { return c.peso != null; })
+          .map(function (c) { return c.peso; });
+        MEDIANA_PESO_RESIDUOS = mediana(pesos);
+        // Si ya había una municipalidad elegida cuando esto terminó de bajar (es un
+        // archivo aparte, más chico, pero no hay garantía de con cuál de los dos termina
+        // primero), se repinta para que el apartado de residuos aparezca sin que la
+        // persona tenga que volver a elegir.
+        if (ACTUAL) pintar();
+      })
+      .catch(function () { /* sin esto el resto de la ficha sigue funcionando igual */ });
+  }
+
   // ------------------------------------------------------------------ nivel 4: el crudo
 
   function coincide(r) {
@@ -841,6 +961,7 @@
         pintarTabla(r) +
       "</section>" +
       graficoServicios(r) +
+      bloqueResiduos(ACTUAL.canton.cod) +
       pintarTemas(r) +
       pintarDetalle();
 
@@ -1047,6 +1168,7 @@
   }
 
   function arrancar() {
+    cargarResiduos();
     fetch("datos/ficha/indice.json")
       .then(function (r) { return r.json(); })
       .then(function (ix) {
