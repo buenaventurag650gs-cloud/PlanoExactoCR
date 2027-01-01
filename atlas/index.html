@@ -694,9 +694,10 @@
               <label for="selPapel">Tamaño de página</label>
               <select id="selPapel">
                 <option value="A1">A1 — 59,4 × 84,1 cm (lámina de pared)</option>
-                <option value="A2" selected>A2 — 42 × 59,4 cm</option>
+                <option value="A2">A2 — 42 × 59,4 cm</option>
                 <option value="A3">A3 — 29,7 × 42 cm</option>
-                <option value="Carta">Carta — 21,6 × 27,9 cm</option>
+                <option value="Tabloide" selected>Tabloide — 27,9 × 43,2 cm (mínimo que pide el INVU)</option>
+                <option value="Carta">Carta — 21,6 × 27,9 cm (fuera de norma: solo borrador)</option>
               </select>
             </div>
             <div class="campo">
@@ -714,6 +715,10 @@
             <div class="campo">
               <label for="inpProfesional">Profesional responsable</label>
               <input id="inpProfesional" type="text" placeholder="Nombre y número de colegiado">
+            </div>
+            <div class="campo">
+              <label for="inpVersion">Versión de la lámina</label>
+              <input id="inpVersion" type="text" placeholder="v01" maxlength="8">
             </div>
             <label class="campo chk"><input type="checkbox" id="chkRelieve" checked> Relieve sombreado de fondo</label>
             <div class="fila-botones">

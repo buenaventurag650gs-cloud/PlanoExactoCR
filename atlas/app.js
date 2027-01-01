@@ -946,6 +946,37 @@
   function codigoApoyo(m) {
     return (m && CODIGO_APOYO_DE[m.id]) || '';
   }
+
+  /* ---------- nombre de archivo de una lámina ----------
+     La regla de codificación del índice maestro (data/estructura_pr.json → codificacion) pide
+     "M1.1.04_SusceptibilidadDeslizamientos_v01.pdf": código, nombre sin tildes ni espacios y
+     versión. Antes el archivo salía con el nombre tal cual ("M0.0.02 División
+     político-administrativa y localidades.png") y, al descargarlo, el navegador y el sistema
+     operativo cambiaban cada letra acentuada por "_": llegaban archivos llamados
+     "M0.0.02_Divisi_n_pol_tico-administrativa_y_localidades.png", imposibles de ordenar y de
+     citar en el expediente. Se normaliza acá, antes de bajarlo. */
+  function enCamello(texto) {
+    return String(texto || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')   // quita tildes, diéresis y la ~ de la ñ
+      .replace(/[^A-Za-z0-9]+/g, ' ')                      // todo lo demás separa palabras
+      .trim().split(/\s+/).filter(Boolean)
+      .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+      .join('');
+  }
+  // Versión que escribió el usuario ("v02", "2", "V2"...) normalizada a "v02". Por defecto v01.
+  function versionLamina() {
+    const crudo = firmaDe('version');
+    const n = String(crudo || '').replace(/[^0-9]/g, '');
+    if (!n) return 'v01';
+    return 'v' + String(parseInt(n, 10)).padStart(2, '0');
+  }
+  /* Arma el nombre final. `codigo` conserva sus puntos (M0.0.02 es el identificador que se
+     cita en el INVU y sin puntos deja de serlo); el resto va en CamelCase. */
+  function nombreArchivoLamina(codigo, nombre, ...extras) {
+    const cod = String(codigo || '').replace(/[^A-Za-z0-9.]/g, '');
+    return [cod, enCamello(nombre), ...extras.map(enCamello), versionLamina()]
+      .filter(Boolean).join('_');
+  }
   // Bloque del índice maestro (0 Mapa Base, 1 EsIVA, 2 Diagnóstico...) de cada mapa, para
   // agrupar el índice del atlas igual que el índice maestro y no por institución del
   // catálogo interno: un mismo bloque (p. ej. "0 · Mapa Base") reúne mapas que en
@@ -1519,12 +1550,29 @@
   // trae puesto "ajustar a la página", que es lo que se veía como mala resolución—. Por eso
   // ahora se escribe la medida exacta ("size: 594mm 420mm"), que sí respeta en cualquier
   // tamaño, A1 incluido.
+  /* Tamaños de hoja. El MAPRIOT (INVU, 2.9.4 "Atlas Cartográfico del Diagnóstico
+     Territorial") exige para los mapas del atlas "como mínimo el tamaño de hoja Tabloide,
+     correspondiente a medidas de 432 mm de largo por 279 mm de ancho". Por eso:
+     - Tabloide (431,8 × 279,4 = 17 × 11 pulgadas) es el mínimo oficial y el que viene por
+       defecto: es la hoja que el INVU espera recibir.
+     - A3, A2 y A1 están por encima del mínimo y sirven igual (A3 es 12 mm más angosto que
+       Tabloide en el lado largo, pero más alto y de mayor área, así que se acepta).
+     - Carta queda MUY por debajo del mínimo: se mantiene solo para borradores internos y
+       está rotulada como fuera de norma en el selector. No entregar un atlas en Carta.
+     `minimo_invu` marca cuáles cumplen, para poder avisarlo sin volver a hardcodear medidas. */
   const PAPELES = {
-    'A1': { w: 841, h: 594 },
-    'A2': { w: 594, h: 420 },
-    'A3': { w: 420, h: 297 },
-    'Carta': { w: 279.4, h: 215.9 }
+    'A1': { w: 841, h: 594, minimo_invu: true },
+    'A2': { w: 594, h: 420, minimo_invu: true },
+    'A3': { w: 420, h: 297, minimo_invu: true },
+    'Tabloide': { w: 431.8, h: 279.4, minimo_invu: true },
+    'Carta': { w: 279.4, h: 215.9, minimo_invu: false }
   };
+  // Escalas que recomienda el MAPRIOT para el Mapa Base (2.7.2): 1:10.000 en zonas urbanas o
+  // de alta densidad de información y 1:25.000 para cantones completos o zonas rurales. El
+  // Anexo 1 del DE 44710 admite 1:50.000, pero solo en sectores rurales extensos y
+  // justificándolo. Si la lámina sale más gruesa que 1:25.000 se avisa en pantalla (no en la
+  // lámina: el aviso es para quien la arma, no parte del entregable).
+  const ESCALA_MAX_INVU = 25000;
   const ANCHO_BASE = 279.4;   // ancho de una Carta apaisada; es la referencia de --k
 
   // Proporción ancho/alto del cantón elegido. Sirve para acostar o parar la hoja sola.
@@ -1584,7 +1632,11 @@
 
   // ---------- firma de la lámina (quién la elaboró y quién la firma) ----------
   // Se guardan en el navegador para no volver a escribirlas en cada sesión.
-  const FIRMA = { elabora: 'inpElabora', profesional: 'inpProfesional' };
+  // `version` es la versión de la lámina (v01, v02...) que pide la regla de codificación del
+  // índice maestro: "Versiones: sufijo _v01, _v02 en el archivo; versión y fecha en el
+  // cajetín". Antes no existía, así que los archivos salían sin versión y dos entregas al
+  // INVU se distinguían solo por la fecha del sistema operativo.
+  const FIRMA = { elabora: 'inpElabora', profesional: 'inpProfesional', version: 'inpVersion' };
   Object.entries(FIRMA).forEach(([clave, id]) => {
     const campo = $(id);
     if (!campo) return;
@@ -2597,6 +2649,9 @@
     // En el orden del catálogo, no en el orden en que se fueron marcando.
     // `soloEstos` lo usa el botón "Descargar" de la estructura, para una lámina sola.
     const pedidos = soloEstos ? new Set(soloEstos) : seleccion;
+    // Escala más gruesa de la tanda; al terminar se compara con ESCALA_MAX_INVU y, si se pasa,
+    // se avisa en pantalla qué hoja usar para volver al rango que recomienda el MAPRIOT.
+    let escalaMasGruesa = 0;
     const ids = [];
     if (!mapasAdHoc) {
       // Un mismo atlas_id puede aparecer en más de una institución del catálogo interno
@@ -2836,7 +2891,7 @@
       // tiene; si es de apoyo pero con número interno (1.1.07...), ese número; si no, "Apoyo".
       // Más el nombre del mapa. Así cada PNG se identifica con su código/número.
       const codArchivo = codigoOficial(m) || codigoApoyo(m) || 'Apoyo';
-      lam.dataset.archivo = `${codArchivo} ${nombreMapa(m)}`.replace(/[\/\\:*?"<>|]/g, '_');
+      lam.dataset.archivo = nombreArchivoLamina(codArchivo, nombreMapa(m));
       // Encabezado: código M oficial (negro, grande) si lo tiene; si es de apoyo con número
       // interno, ese número marcado "apoyo" (gris, para que no se confunda con un M oficial);
       // si no tiene ningún número, solo "Mapa de apoyo".
@@ -2878,7 +2933,7 @@
               <div class="fuentes" id="fuentes-${i}"><b>Fuentes:</b> Sistema Nacional de
                 Información Territorial (SNIT).</div>
               <div>Fecha de elaboración:<br>${esc(mesAnio)}</div>
-              <div>${esc(muni)}<br>Lámina ${n + 1} / ${total} · ${papel.nombre} ${papel.vertical ? 'vertical' : 'apaisado'} · ${hoy}</div>
+              <div>${esc(muni)}<br>Lámina ${n + 1} / ${total} · ${papel.nombre} ${papel.vertical ? 'vertical' : 'apaisado'} · ${esc(versionLamina())} · ${hoy}</div>
             </div>
             <div class="lam-inset" id="ins-${i}"><div class="lam-inset-tit">Área de estudio</div></div>
           </div>
@@ -2925,6 +2980,9 @@
       const px = proyector(bb, UV, H);
       const escEl = $(`esc-${i}`);
       if (escEl) escEl.innerHTML = `<b>Escala numérica</b><br>1: ${milesCon(escala)}`;
+      // Se guarda la escala más gruesa de toda la tanda para avisarlo una sola vez al final
+      // (ver ESCALA_MAX_INVU). El aviso va en pantalla, nunca impreso en la lámina.
+      if (escala > escalaMasGruesa) escalaMasGruesa = escala;
 
       // Fondo: imagen satelital solo en M0.0.01 (Localización); el resto sigue con el
       // relieve sombreado. En M0.0.03 (Topografía) se pide bastante más presupuesto de
@@ -3672,6 +3730,24 @@
         console.error(`[lámina] ${nombreMapa(m)} (${codigoOficial(m) || codigoApoyo(m) || m.id}): fallo al armar —`, e);
       }
     }
+
+    /* Revisión normativa de la tanda, una sola vez y solo en pantalla: si la hoja elegida
+       está por debajo del mínimo del MAPRIOT, o si la escala salió más gruesa de 1:25.000,
+       el atlas se arma igual (puede ser un borrador a propósito) pero se dice claramente,
+       porque son las dos cosas que el INVU devuelve. */
+    const avisos = [];
+    const pa = papelActual();
+    if (PAPELES[pa.nombre] && PAPELES[pa.nombre].minimo_invu === false) {
+      avisos.push(`La hoja ${pa.nombre} está por debajo del mínimo que pide el MAPRIOT ` +
+        `(Tabloide, 43,2 × 27,9 cm). Sirve de borrador, no para entregar al INVU.`);
+    }
+    if (escalaMasGruesa > ESCALA_MAX_INVU) {
+      avisos.push(`La lámina más gruesa quedó a 1:${milesCon(escalaMasGruesa)}. El MAPRIOT ` +
+        `recomienda 1:10.000 en zonas urbanas y 1:25.000 para el cantón completo; el DE 44710 ` +
+        `solo admite 1:50.000 en sectores rurales extensos y justificándolo. Con una hoja más ` +
+        `grande (Tabloide, A3 o A2) la misma lámina baja de escala.`);
+    }
+    if (avisos.length) avisar(avisos.join(' '));
   }
 
   /* ---------- pestaña de estructura cartográfica ----------
@@ -4170,8 +4246,7 @@
         prog.cerrar();
         window.print();
       } else {
-        const nombreArchivo = `${nombreBloque} ${canton} (${identificadorCanton()}) ${papel}`
-          .replace(/[\/\\:*?"<>|]/g, '_');
+        const nombreArchivo = nombreArchivoLamina('', nombreBloque, canton, identificadorCanton());
         const prog = mostrarProgreso(`${nombreBloque} en PNG · ${n} lámina${n > 1 ? 's' : ''} · ${papel}`);
         prog.paso(`Armando ${n} lámina${n > 1 ? 's' : ''} para ${canton}…`, '📚');
         await respirar();
@@ -4429,9 +4504,8 @@
     const canton = $('selCanton').value;
     const papel = papelActual().nombre;
     const nomOf = nombreMapa(m);
-    const codigo = codigoDe(m) ? codigoDe(m) + '. ' : '';
-    const nombreArchivo = `${codigo}${nomOf} ${canton} (${identificadorCanton()}) ${papel}`
-      .replace(/[\/\\:*?"<>|]/g, '_');
+    const codigo = codigoOficial(m) || codigoApoyo(m) || '';
+    const nombreArchivo = nombreArchivoLamina(codigo, nomOf, canton, identificadorCanton());
 
     const prog = mostrarProgreso(`Componiendo: ${nomOf}`);
     prog.paso('Preparando la lámina…', '📐');
@@ -4450,7 +4524,19 @@
       if (!cantonSel) throw new Error('no se pudo elegir el cantón pedido');
       const m = defMapa(id);
       if (!m) throw new Error(`no existe el mapa "${id}" en el catálogo del atlas`);
-      await construirLaminas([id]);
+      /* El calibrador arma su PDF con estas imágenes y las maqueta a una proporción fija, así
+         que la hoja se fija acá en A2 —la que era el valor por defecto del atlas hasta que
+         pasó a ser Tabloide (mínimo del MAPRIOT)—. Si no, al cambiar el default le cambiaría
+         la proporción de todas las figuras a otro producto, sin avisarle. Si algún día el
+         calibrador quiere Tabloide, que lo pida por la URL. */
+      const selPapel = $('selPapel');
+      const papelPrevio = selPapel ? selPapel.value : null;
+      if (selPapel) { selPapel.value = 'A2'; aplicarPapel(); }
+      try {
+        await construirLaminas([id]);
+      } finally {
+        if (selPapel && papelPrevio !== null) { selPapel.value = papelPrevio; aplicarPapel(); }
+      }
       const laminas = $('laminas').querySelectorAll('.lamina');
       if (!laminas.length) throw new Error('no se pudo armar la lámina de ese mapa');
       const canvas = await laminaEnCanvas(laminas[0], 2);
@@ -4478,8 +4564,7 @@
     };
     const canton = $('selCanton').value;
     const papel = papelActual().nombre;
-    const nombreArchivo = `${mapaAdHoc.nombre} ${canton} (${identificadorCanton()}) ${papel}`
-      .replace(/[\/\\:*?"<>|]/g, '_');
+    const nombreArchivo = nombreArchivoLamina('', mapaAdHoc.nombre, canton, identificadorCanton());
 
     const prog = mostrarProgreso(`Componiendo: ${mapaAdHoc.nombre}`);
     prog.paso('Preparando la lámina…', '📐');
@@ -5698,8 +5783,7 @@
     if (!seleccion.size) { avisar('No hay mapas disponibles para generar.'); return; }
     const canton = $('selCanton').value;
     const papel = papelActual().nombre;
-    const nombreArchivo = `Atlas ${canton} (${identificadorCanton()}) ${papel}`
-      .replace(/[\/\\:*?"<>|]/g, '_');
+    const nombreArchivo = nombreArchivoLamina('', 'Atlas ' + canton, identificadorCanton());
     $('btnAtlasPNG').disabled = true;
     // Un solo panel de progreso para todo el atlas: primero se arman las láminas (bajando
     // capas, relieve y escudos) y después se pasan a imagen. Son varios minutos, así que lo
