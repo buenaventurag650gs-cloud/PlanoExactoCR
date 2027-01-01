@@ -471,6 +471,35 @@
       fichaCuerpo.appendChild(cajaCos);
     }
 
+    // Leyes especiales que exceptúan la ZMT (datos/costeros.json, regimenesEspeciales): no
+    // dependen de que el cantón tenga PRC — Liberia, por ejemplo, no tiene ninguno, pero sí
+    // tiene el Polo Turístico Golfo de Papagayo bajo su propia ley. Se muestra aparte, nunca
+    // mezclado con el conteo de sectores de PRC de arriba.
+    if (f.regimenes && f.regimenes.length) {
+      var cajaReg = document.createElement("div");
+      cajaReg.className = "enlaces-doc costero-doc";
+
+      var tituloReg = document.createElement("p");
+      tituloReg.innerHTML = "<b>Otra ley especial de la ZMT en este cantón</b>";
+      cajaReg.appendChild(tituloReg);
+
+      var ulReg = document.createElement("ul");
+      ulReg.className = "gacetas-lista";
+      f.regimenes.forEach(function (r) {
+        var liReg = document.createElement("li");
+        var bReg = document.createElement("b");
+        texto(bReg, r.nombre);
+        liReg.appendChild(bReg);
+        var pReg = document.createElement("p");
+        pReg.className = "mut";
+        texto(pReg, r.comoFunciona + (r.base ? " (" + r.base + ")" : ""));
+        liReg.appendChild(pReg);
+        ulReg.appendChild(liReg);
+      });
+      cajaReg.appendChild(ulReg);
+      fichaCuerpo.appendChild(cajaReg);
+    }
+
     // Licitación real en SICOP para el plan regulador (datos/licitaciones.json), independiente
     // del estado que reporta el INVU: a veces el INVU todavía no refleja que ya hay un concurso
     // o un contrato en curso para hacer o actualizar el plan.
@@ -1034,6 +1063,21 @@
       var ACTUALIZACIONES = res[6].cantones || {};
       var COSTEROS = res[7].cantones || {};
 
+      // Leyes especiales que exceptúan la ZMT de la Ley 6043 (datos/costeros.json,
+      // regimenesEspeciales): no son un PRC, pero igual que un PRC es información sobre el
+      // régimen costero del cantón, así que se muestra junto a él en la ficha. Se indexan por
+      // cantón a partir de la lista "cantones" de cada régimen.
+      var REGIMENES_POR_CANTON = {};
+      Object.keys(res[7].regimenesEspeciales || {}).forEach(function (clavex) {
+        if (clavex === "_nota") return;
+        var r = res[7].regimenesEspeciales[clavex];
+        (r.cantones || []).forEach(function (nombreCanton) {
+          var k = clave(nombreCanton);
+          if (!REGIMENES_POR_CANTON[k]) REGIMENES_POR_CANTON[k] = [];
+          REGIMENES_POR_CANTON[k].push(r);
+        });
+      });
+
       var provDe = {};
       // El código oficial de cada cantón (101, 102, ...) es lo que da el orden de la matriz:
       // el primer dígito es la provincia y los dos siguientes el número del cantón dentro de
@@ -1069,7 +1113,8 @@
           enlaces: ENLACES[k] || null,
           licitacion: lic && lic.tieneLicitacion ? lic.licitaciones : null,
           actualizacion: ACTUALIZACIONES[k] || null,
-          costero: COSTEROS[k] || null
+          costero: COSTEROS[k] || null,
+          regimenes: REGIMENES_POR_CANTON[k] || null
         };
       });
 

@@ -2218,7 +2218,14 @@
       ],
       "comoFunciona": "Según los límites que fija el Instituto Geográfico Nacional, el casco urbano de estas cinco ciudades queda fuera del régimen de la Ley 6043: no necesitan (ni tienen) un plan regulador costero propio, aunque otras playas del mismo cantón sí lo tengan — como Playa Hermosa y Playa Herradura en Garabito, el cantón de Jacó.",
       "base": "Artículo 1 de la Ley 6043 (reconoce situaciones jurídicas previas a la ley, como las propiedades inscritas en estas ciudades) y la opinión legal del ICT AL-1017-2023, que las agrupa bajo 'ciudades costeras'.",
-      "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023 ; inavirtual.ed.cr (Leyes Turísticas Especiales, cita a Puntarenas y Golfito como ejemplo del art. 1)"
+      "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023 ; inavirtual.ed.cr (Leyes Turísticas Especiales, cita a Puntarenas y Golfito como ejemplo del art. 1)",
+      "cantones": [
+        "Golfito",
+        "Quepos",
+        "Puntarenas",
+        "Garabito",
+        "Limón"
+      ]
     },
     "poloTuristicoPapagayo": {
       "nombre": "Polo Turístico Golfo de Papagayo",
@@ -2227,7 +2234,10 @@
       ],
       "comoFunciona": "No lo administra la Municipalidad de Liberia ni pasa por un plan regulador costero ordinario: lo administra directamente el ICT bajo su propio 'Plan Maestro General', con sus propias concesiones y cánones.",
       "base": "Ley 6370 del 3 de setiembre de 1979 (declara de utilidad pública el proyecto) y Ley 6758 del 4 de junio de 1982 (regula su desarrollo y ejecución) — ambas anteriores y aparte de cualquier PRC.",
-      "fuente": "ict.go.cr/our-work/golfo-de-papagayo-tourism-development ; nacion.com (Sala IV admite acción contra polo turístico)"
+      "fuente": "ict.go.cr/our-work/golfo-de-papagayo-tourism-development ; nacion.com (Sala IV admite acción contra polo turístico)",
+      "cantones": [
+        "Liberia"
+      ]
     },
     "zonaUrbanaLitoral": {
       "nombre": "Zona urbana litoral",
@@ -2241,11 +2251,19 @@
     "patrimonioNaturalDelEstado": {
       "nombre": "Patrimonio Natural del Estado",
       "lugares": [
-        "Parques nacionales, refugios de vida silvestre, humedales y manglares que tocan la costa (ej. Manuel Antonio, Cahuita, Marino Ballena, los manglares del Golfo de Nicoya)"
+        "Parque Nacional Manuel Antonio (Quepos)",
+        "Parque Nacional Cahuita y Refugio Gandoca-Manzanillo (Talamanca)",
+        "Parque Nacional Corcovado y Parque Nacional Marino Ballena (Osa)",
+        "y, en general, cualquier otro parque, refugio, humedal o manglar que toque la costa — esta lista son ejemplos conocidos, no un inventario completo"
       ],
       "comoFunciona": "Esas franjas de costa las administra el MINAE a través del SINAC, no el ICT ni la municipalidad, así que no les corresponde un plan regulador costero.",
       "base": "Régimen forestal y de áreas protegidas (sin una norma única citada por el ICT para esta categoría).",
-      "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023"
+      "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023",
+      "cantones": [
+        "Quepos",
+        "Talamanca",
+        "Osa"
+      ]
     },
     "dominioPortuario": {
       "nombre": "Dominio portuario",
@@ -2254,7 +2272,10 @@
       ],
       "comoFunciona": "Son franjas costeras reservadas a la operación portuaria, reguladas por su propia ley de puerto en vez de por el PRC ordinario.",
       "base": "Artículo 79 de la Ley 6043 remite, para Mata de Limón, a la Ley 5582 (contrato de financiamiento de Puerto Caldera).",
-      "fuente": "proyecto de ley 20.914 (Reforma del artículo 79 de la Ley 6043), Asamblea Legislativa"
+      "fuente": "proyecto de ley 20.914 (Reforma del artículo 79 de la Ley 6043), Asamblea Legislativa",
+      "cantones": [
+        "Esparza"
+      ]
     },
     "marinasTuristicas": {
       "nombre": "Marinas y atracaderos turísticos",
@@ -2263,16 +2284,27 @@
       ],
       "comoFunciona": "Una marina no tramita su concesión como un sector de PRC: tiene su propio procedimiento de concesión, aparte del que regula el PRC del sector donde está.",
       "base": "Ley 7444 (Concesión y Atracaderos Turísticos) y Ley 7744 de 1997 (Concesión y Operación de Marinas Turísticas), reformada por la Ley 8969 de 2011.",
-      "fuente": "da.go.cr (Ley de Concesión y Atracaderos Turísticos 7444) ; faolex.fao.org/docs/pdf/cos104956.pdf"
+      "fuente": "da.go.cr (Ley de Concesión y Atracaderos Turísticos 7444) ; faolex.fao.org/docs/pdf/cos104956.pdf",
+      "cantones": [
+        "Garabito"
+      ]
     },
     "reservasIndigenas": {
       "nombre": "Reservas indígenas con costa",
       "lugares": [
-        "Porciones de la ZMT dentro de reservas indígenas, incluida la Reserva Indígena Guaymí de Burica (Golfito/Corredores)"
+        "Reserva Indígena Guaymí de Conteburica, a caballo entre Golfito y Corredores (decreto 16052 de 1984, con base en los decretos de 1976-77 que cita el ICT)",
+        "Reserva Indígena Guaymí de Osa, en la Península de Osa, anexada luego independizada de Conteburica (decretos 18508 de 1988 y 20469 de 1991)",
+        "Reserva Indígena de Talamanca (Bribri/Cabécar), que toca el litoral Caribe — es la reserva original del decreto 5904-G de 1976 que cita el ICT, ampliada por el decreto 6036-G del mismo año"
       ],
       "comoFunciona": "Se rigen por la Ley Indígena, no por la Ley 6043, así que no les corresponde un PRC del ICT.",
       "base": "Artículo 1 de la Ley Indígena y los decretos ejecutivos 5904-G, 6036-G, 6037-G, 7267-G y 7268-G (1976-1977), que crean esas reservas.",
-      "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023"
+      "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023 ; faolex.fao.org/docs/pdf/cos126993.pdf (historial de decretos de Conteburica y Guaymí de Osa) ; wikiwand.com/en/articles/Indigenous_territory_(Costa_Rica) (Conte Burica: Golfito y Corredores) ; d1qqtien6gys07.cloudfront.net/.../25545.pdf (decreto 6036-G amplía la Reserva de Talamanca)",
+      "cantones": [
+        "Golfito",
+        "Corredores",
+        "Osa",
+        "Talamanca"
+      ]
     },
     "propiedadesInscritas": {
       "nombre": "Propiedades ya inscritas a nombre de particulares",
