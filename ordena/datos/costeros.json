@@ -1091,11 +1091,11 @@
         {
           "sector": "Isla Palo Seco (actualización)",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 1857 del 13/09/2004 (Ampliación del Plan Regulador de Isla Palo Seco), sobre la base de la Actualización de 1997 y adopción de 1996, Municipalidad de Parrita",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Ampliacion en Isla Palo Seco",
             "Isla Palo Seco Actualizacion"
@@ -1134,11 +1134,11 @@
         {
           "sector": "Playa Esterillos (secciones)",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 1785 del 16/10/2003 (Reforma Reglamento del Plan Regulador de Playa Esterillos), Municipalidad de Parrita",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Esterillos Oeste",
             "Esterillos Sector B",
@@ -1163,7 +1163,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Palma"
           ],
@@ -1361,7 +1361,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados bajo este nombre; posiblemente se trate del mismo expediente que 'Hermosa de Ario A' (Reglamento 254-2005, Municipalidad de Puntarenas) con otro nombre de sector, sin confirmar esa equivalencia. Sigue sin_confirmar.",
           "documentosICT": [
             "Hermosa Sector Norte"
           ],
@@ -1458,8 +1458,8 @@
         {
           "sector": "Hermosa de Ario A",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 254 del 11/03/2005 (Plan Regulador del Sector Costero de Playa Hermosa de Arío), Municipalidad de Puntarenas",
           "documentos": [
             {
               "titulo": "Ficha del sector en la página de ZMT del ICT",
@@ -1470,7 +1470,7 @@
             "Hermosa de Ario A"
           ],
           "fuente": "ICT",
-          "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31.",
+          "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31.\n|| confirmado 2027-01-01 vía SINALEVI: el original de 2005 sigue vigente; su reforma de 2015 (Reglamento 6-F del 10/02/2015, Concejo Municipal de Distrito de Cóbano) aparece expresamente marcada (Derogado).",
           "ubicacion": {
             "lat": 7.8895,
             "lon": -85.8775,
@@ -1976,7 +1976,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados específicos (no se intentó una variante de búsqueda distinta a 'San José'). Sigue sin confirmar.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados específicos (no se intentó una variante de búsqueda distinta a 'San José'). Sigue sin confirmar.\n|| buscado en SINALEVI 2027-01-01: sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Punta San Josecito (Campanario)"
           ],
