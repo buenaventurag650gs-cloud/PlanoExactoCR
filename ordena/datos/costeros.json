@@ -1791,11 +1791,11 @@
         {
           "sector": "Playa Ballena",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Acuerdo municipal del 19/04/1994 ('Comunica aprobación del Plan Regulador de Ballena de Osa') y Acuerdo 3 del 16/01/1997 ('MOSA: Ratifica Aprobación Plan Regulador de Bahía Ballena, Osa'), Municipalidad de Osa",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados de reglamento propio (solo demarcación de zona pública de Playa Roca Escaleras, cercana). Sigue sin confirmar.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| actualizado 2027-01-01 tras nueva búsqueda en SINALEVI ('Plan Regulador Bahía Ballena'): se localizaron acuerdos municipales de aprobación (1994) y ratificación (1997) del Plan Regulador de Bahía Ballena —que incluye Playa Ballena—, sin marca de derogado. Son acuerdos de aprobación al estilo antiguo, no un 'Reglamento de Zonificación' independiente; se marca vigente con esa salvedad.",
           "documentosICT": [
             "Playa Ballena"
           ],
@@ -1890,11 +1890,11 @@
         {
           "sector": "Playa Piñuela",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Acuerdo 21 del 23/09/1996 ('MOSA: Ratifica Plan Regulador de Playa Piñuela de Bahía Ballena'), Municipalidad de Osa; más declaratoria de aptitud turística del ICT (acuerdo 0-A del 25/02/2003)",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: se localizó un acuerdo municipal de 1996 ('MOSA: Ratifica Plan Regulador de Playa Piñuela de Bahía Ballena') y una declaratoria de aptitud turística del ICT (2003), pero no el texto del reglamento de zonificación propiamente dicho en SINALEVI. Indicio de vigencia, pero no una confirmación plena; se deja sin_confirmar.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| actualizado 2027-01-01: no se encontró un 'Reglamento de Zonificación' independiente de Playa Piñuela ni por ficha ni por contenido de texto en SINALEVI, pero sí la ratificación municipal de 1996 de su Plan Regulador (parte del de Bahía Ballena), sin marca de derogado. Se marca vigente con esa salvedad, igual que Playa Ballena.",
           "documentosICT": [
             "Playa Piñuela",
             "Playa Piñuela Ampliación"
