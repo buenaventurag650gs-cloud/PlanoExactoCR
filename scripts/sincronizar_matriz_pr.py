@@ -55,10 +55,19 @@ def sincronizar():
     # 17 mapas de apoyo que comparten código con otro perderían su estado/insumos/nota,
     # porque el último con ese código pisaría a los demás.
     mapas_viejos = {}
+    # Segundo índice, solo por nombre: si a un mapa le cambia el CÓDIGO pero sigue siendo el
+    # mismo mapa (pasó el 2027-01-01, cuando los 26 de apoyo pasaron de "1.1.16" y del "00"
+    # compartido a la banda A), por código no calza y perdería su estado, sus insumos y su
+    # nota de seguimiento, que son trabajo de meses. El nombre es el único dato que sobrevive
+    # a un renumerado, así que sirve de segundo intento.
+    viejos_por_nombre = {}
     for b in vieja.get("bloques", []):
         for c in b.get("componentes", []):
             for m in c.get("mapas", []):
                 mapas_viejos[(m["cod"], m["nombre"])] = m
+                # Si dos mapas comparten nombre exacto, no se puede decidir cuál es cuál: se
+                # marca None para no heredar de un homónimo equivocado.
+                viejos_por_nombre[m["nombre"]] = None if m["nombre"] in viejos_por_nombre else m
 
     componentes_por_bloque = {}
     for c in estructura["componentes"]:
@@ -69,12 +78,22 @@ def sincronizar():
         mapas_por_componente.setdefault(m["componente"], []).append(m)
 
     bloques_nuevos = []
+    renumerados = []   # mismo mapa, código distinto: heredó su seguimiento por el nombre
+    sin_anterior = []  # no existía antes de ninguna forma: arranca con estado por defecto
     for b in estructura["bloques"]:
         componentes_nuevos = []
         for c in componentes_por_bloque.get(b["codigo"], []):
             mapas_nuevos = []
             for m in mapas_por_componente.get(c["codigo"], []):
+                # Primero por (código, nombre), que es lo exacto; si no calza, por nombre,
+                # para que un renumerado no borre el seguimiento (ver viejos_por_nombre).
                 anterior = mapas_viejos.get((m["codigo"], m["nombre"]))
+                if anterior is None:
+                    anterior = viejos_por_nombre.get(m["nombre"])
+                    if anterior is not None:
+                        renumerados.append((anterior["cod"], m["codigo"], m["nombre"]))
+                    else:
+                        sin_anterior.append((m["codigo"], m["nombre"]))
                 mapas_nuevos.append({
                     "cod": m["codigo"],
                     "nombre": m["nombre"],
@@ -104,9 +123,12 @@ def sincronizar():
         "visores": vieja.get("visores", []),
     }
 
-    claves_estructura = {(m["codigo"], m["nombre"]) for m in estructura["mapas"]}
-    nuevos = sorted(claves_estructura - set(mapas_viejos))
-    idos = sorted(set(mapas_viejos) - claves_estructura)
+    # Los renumerados no son altas ni bajas: el mapa es el mismo, solo cambió su código.
+    nuevos = sorted(sin_anterior)
+    heredados_por_nombre = {nom for _, _, nom in renumerados}
+    idos = sorted((cod, nom) for (cod, nom) in mapas_viejos
+                  if nom not in heredados_por_nombre
+                  and (cod, nom) not in {(m["codigo"], m["nombre"]) for m in estructura["mapas"]})
 
     MATRIZ.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -117,6 +139,10 @@ def sincronizar():
         print(f"  nuevos ({len(nuevos)}), con estado de partida por defecto — revisar a mano:")
         for cod, nombre in nuevos:
             print(f"    - {cod} {nombre}")
+    if renumerados:
+        print(f"  cambiaron de código y conservan su seguimiento ({len(renumerados)}):")
+        for viejo, nuevo, nombre in sorted(renumerados, key=lambda r: r[1]):
+            print(f"    - {viejo} -> {nuevo}  {nombre}")
     if idos:
         print(f"  salieron del índice maestro y se quitaron de la matriz ({len(idos)}):")
         for cod, nombre in idos:

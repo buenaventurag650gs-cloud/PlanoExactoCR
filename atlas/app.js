@@ -897,12 +897,10 @@
   if (estructura && Array.isArray(estructura.mapas)) {
     estructura.mapas.forEach((mp) => {
       // Un mapa es OFICIAL cuando el índice maestro lo marca así (mp.apoyo === false), no
-      // por si su código "parece" un M exacto: desde el 2026-12-05 los mapas de apoyo
-      // TAMBIÉN llevan "M" (terminan en ".00", compartido entre todos los de apoyo de un
-      // componente), así que mirar solo el prefijo "M" ya no alcanza para distinguirlos.
-      // Unas pocas entradas viejas (p. ej. Pendientes "1.1.16", de antes de esa fecha)
-      // siguen sin "M" del todo; mp.apoyo cubre ambas convenciones (ver construir() en
-      // scripts/construir_estructura_pr.py). Si un mapa de apoyo se registrara aquí,
+      // por si su código "parece" un M exacto: los mapas de apoyo TAMBIÉN llevan "M"
+      // (su correlativo empieza con "A": M1.1.A1, M2.2.A3...), así que mirar solo el
+      // prefijo "M" no alcanza para distinguirlos. mp.apoyo es el dato bueno (ver
+      // construir() en scripts/construir_estructura_pr.py). Si un mapa de apoyo se registrara aquí,
       // codigoOficial()/el encabezado de la lámina/el nombre del PNG exportado lo
       // mostrarían como si tuviera un código oficial exacto que no tiene.
       if (mp.atlas && !mp.apoyo && !CODIGO_DE[mp.atlas]) {
@@ -927,14 +925,13 @@
   function codigoOficial(m) {
     return (m && CODIGO_DE[m.id]) || '';
   }
-  // Código (o "código no exacto") de las láminas de APOYO: capas de detalle o síntesis
-  // interna que alimentan a un mapa oficial pero no son ellas mismas el entregable. No se
-  // cita en el INVU, pero sí identifica la lámina para organizar los exports. Desde el
-  // 2026-12-05 la mayoría SÍ llevan "M" (terminan en ".00", el mismo código para todos los
-  // de apoyo de un componente — se distinguen por el nombre, no por el código); unas pocas
-  // entradas viejas ("1.1.16" Pendientes, "1.1.17" Deslizamientos...) siguen sin "M" del
-  // todo. mp.apoyo === true cubre ambas convenciones; los oficiales se resuelven por
-  // codigoOficial.
+  // Código de las láminas de APOYO: capas de detalle o síntesis interna que alimentan a un
+  // mapa oficial pero no son ellas mismas el entregable. No se citan en el INVU, pero sí
+  // identifican la lámina para organizar los exports. Desde el 2027-01-01 todas siguen una
+  // sola forma: el correlativo empieza con "A" (M1.1.A1, M2.2.A3...), es único por lámina
+  // —antes cinco láminas distintas compartían "M2.2.00"— y la letra avisa a simple vista
+  // que no es un código oficial. mp.apoyo === true las marca; los oficiales se resuelven
+  // por codigoOficial.
   const CODIGO_APOYO_DE = {};
   if (estructura && Array.isArray(estructura.mapas)) {
     estructura.mapas.forEach((mp) => {
@@ -2676,8 +2673,15 @@
             codigoPorAtlasId[mp.atlas] = mp.codigo;
           }
         });
+        /* Parte un código en trozos comparables. El correlativo puede ser numérico (01, 90)
+           o de apoyo (A1, A2...): los de apoyo se parten en letra + número para que "A10"
+           quede después de "A2" y no antes, como pasaría comparando el texto tal cual. */
         const partesCodigo = (cod) => String(cod).replace(/^M/, '').split('.')
-          .map((p) => (/^\d+$/.test(p) ? Number(p) : p));
+          .flatMap((p) => {
+            if (/^\d+$/.test(p)) return [Number(p)];
+            const m = /^([A-Za-z]+)(\d*)$/.exec(p);
+            return m ? [m[1].toUpperCase(), m[2] ? Number(m[2]) : 0] : [p];
+          });
         const compararCodigos = (a, b) => {
           const pa = partesCodigo(a), pb = partesCodigo(b);
           for (let i = 0; i < Math.max(pa.length, pb.length); i++) {

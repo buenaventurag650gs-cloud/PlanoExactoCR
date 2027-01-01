@@ -527,10 +527,10 @@ MAPAS = [
     # mapas del índice maestro). Correlativo 20+ para que se vea que son extras, no parte de
     # la secuencia oficial 01-11. Zona marítimo terrestre acompaña a ABRE (M0.0.09): ambas
     # son zonas de régimen especial.
-    ("0.0.20", "Zona marítimo terrestre", 2, "atlas", "base_zmt", False, None,
+    ("M0.0.A1", "Zona marítimo terrestre", 2, "atlas", "base_zmt", False, None,
      "Delimitación de la ZMT (zona pública de 50 m y zona restringida de 150 m) donde el "
      "cantón es costero. Régimen especial, complementa ABRE (M0.0.09)"),
-    ("0.0.21", "Edificaciones", 2, "atlas", "base_edificaciones", False, None,
+    ("M0.0.A2", "Edificaciones", 2, "atlas", "base_edificaciones", False, None,
      "Huella de edificaciones del cantón; capa base de apoyo para lectura urbana y catastral"),
     ("M0.1.01", "Mapa Base integrado", 2, "atlas", "base_cartografica",
      False, None, "Síntesis del bloque"),
@@ -542,8 +542,8 @@ MAPAS = [
     # cartografía — "M" significa Mapa, y cada factor de abajo SÍ es un mapa real del
     # índice maestro (igual que M1.3.01-03 en Edafológico), no un simple insumo. La regla
     # que se queda, pareja en todo el índice: un mapa con contenido propio lleva "M"; una
-    # capa que es puro insumo/apoyo de OTRO mapa (como Pendientes 1.1.16 y Deslizamientos
-    # 1.1.17, fusionada dentro de Movimientos en masa) se queda sin "M". Los 15 factores
+    # capa que es puro insumo/apoyo de OTRO mapa (como Pendientes M1.1.A1 y Deslizamientos
+    # M1.1.A2, fusionada dentro de Movimientos en masa) se queda sin "M". Los 15 factores
     # siguen agrupados en 3 subtítulos (Geodinámico externo / Recurso hídrico / Amenazas
     # naturales — ver SUBGRUPOS_MAPA en app.js, también actualizado con los códigos M).
     #
@@ -593,13 +593,13 @@ MAPAS = [
     ("M1.1.11", "Sismicidad local", 3, "atlas", "amenaza_fallas", False, None,
      "Densidad sísmica (sismos/km²); solo fallas del cuaternario (IGN) como proxy, la "
      "sismicidad real (RSN/UCR) no está disponible en WFS público"),
-    # 2026-12-02: según la Matriz de entregables cartográficos, Deslizamientos (1.1.17) se
+    # 2026-12-02: según la Matriz de entregables cartográficos, Deslizamientos (M1.1.A2) se
     # fusiona acá como insumo (el inventario de deslizamientos registrados complementa la
     # susceptibilidad Mora-Vahrson); geo_estabilidad gana por fin insumos reales.
     ("M1.1.12", "Movimientos en masa", 3, "atlas", "geo_estabilidad", False, None,
      "Susceptibilidad a deslizamientos y procesos de remoción en masa (Mora-Vahrson; "
      "requiere DEM y lluvia) junto con el inventario de deslizamientos y coronas "
-     "registrados (fusionado desde 1.1.17)"),
+     "registrados (fusionado desde M1.1.A2)"),
     ("M1.1.13", "Amenaza volcánica", 3, "equipo", None, False, "si aplica",
      "Áreas potencialmente afectadas por actividad volcánica (OVSICORI/UNA); no "
      "disponible en WFS público al 2026-11"),
@@ -614,16 +614,16 @@ MAPAS = [
     # 2026-12-01 ocupaba el slot M1.1.03 como arreglo temporal; al alinear con el Excel ese
     # slot pasó a ser "Densidad de drenaje", así que Pendientes se re-ubica aquí, al final,
     # sin código M, para no perderla.
-    ("1.1.16", "Pendientes", 3, "atlas", "geo_pendientes", False, None,
+    ("M1.1.A1", "Pendientes", 3, "atlas", "geo_pendientes", False, None,
      "Pendiente del terreno en las cinco clases del Anexo 1 del Decreto Ejecutivo 44710 "
      "(0-5, 5-15, 15-30, 30-60 y más de 60 %), calculada del modelo de elevación por el "
      "método de Horn. Capa de apoyo (no es un factor con código del índice maestro)"),
-    ("1.1.17", "Deslizamientos", 3, "atlas", "geo_estabilidad", False, None,
+    ("M1.1.A2", "Deslizamientos", 3, "atlas", "geo_estabilidad", False, None,
      "Inventario de deslizamientos y procesos de remoción en masa registrados; fusionado "
      "dentro de Movimientos en masa (1.1.12). Capa de apoyo"),
     ("M1.1.90", "IFA Geológico", 3, "atlas", "geo_integrado", False, None,
      "Síntesis del componente; integra los 15 factores anteriores (M1.1.01 a M1.1.15), "
-     "más Pendientes (1.1.16) y Deslizamientos (1.1.17), que son insumos de apoyo sin "
+     "más Pendientes (M1.1.A1) y Deslizamientos (M1.1.A2), que son insumos de apoyo sin "
      "código M propio"),
 
     # ---- Bloque 1 · Bioaptitud
@@ -695,24 +695,24 @@ MAPAS = [
     # Capas de apoyo de Edafológico: taxonomía del suelo y cultivos, armadas en el atlas,
     # sin código M (son insumos que sustentan los mapas edáficos, no mapas del índice).
     # 2026-12-02: según la Matriz de entregables, Órdenes y Subórdenes se fusionan como
-    # atributo dentro de la nueva "Tipos de suelo" (1.3.23) — se dejan aquí solo por
+    # atributo dentro de la nueva "Tipos de suelo" (M1.3.A4) — se dejan aquí solo por
     # compatibilidad con selecciones anteriores.
-    ("1.3.20", "Órdenes del suelo", 3, "atlas", "eda_tipo_suelo", False, None,
+    ("M1.3.A1", "Órdenes del suelo", 3, "atlas", "eda_tipo_suelo", False, None,
      "Órdenes taxonómicos del suelo (MAG/INTA-ITCR); fusionado dentro de Tipos de suelo "
-     "(1.3.23). Capa de apoyo"),
-    ("1.3.21", "Suborden del suelo", 3, "atlas", "eda_suborden", False, None,
+     "(M1.3.A4). Capa de apoyo"),
+    ("M1.3.A2", "Suborden del suelo", 3, "atlas", "eda_suborden", False, None,
      "Subórdenes del suelo (mayor detalle que los órdenes); fusionado dentro de Tipos de "
-     "suelo (1.3.23). Capa de apoyo"),
-    ("1.3.22", "Cultivos", 3, "atlas", "uso_cultivos", False, None,
+     "suelo (M1.3.A4). Capa de apoyo"),
+    ("M1.3.A3", "Cultivos", 3, "atlas", "uso_cultivos", False, None,
      "Áreas de cultivo del cantón; complementa el uso actual de la tierra y la lectura "
      "edáfica. Capa de apoyo. 2026-12-02: la Matriz de entregables la traslada "
      "conceptualmente al diagnóstico productivo; se deja acá mientras ese bloque se "
      "define."),
     # Nueva (2026-12-02, Matriz de entregables): "Tipos de suelo / zonificación
-    # edafológica" — fusiona Órdenes (1.3.20) y Subórdenes (1.3.21) en un solo mapa: el
+    # edafológica" — fusiona Órdenes (M1.3.A1) y Subórdenes (M1.3.A2) en un solo mapa: el
     # mismo archivo nacional trae ambos campos, se colorea por suborden (detalle) y el
     # orden queda como atributo en la etiqueta.
-    ("1.3.23", "Tipos de suelo (zonificación edafológica)", 3, "atlas", "eda_tipos_suelo",
+    ("M1.3.A4", "Tipos de suelo (zonificación edafológica)", 3, "atlas", "eda_tipos_suelo",
      False, None,
      "Suborden del suelo (39 categorías, MAG/INTA-ITCR 2015) con su orden taxonómico como "
      "atributo visible en cada etiqueta. Fusión de Órdenes y Subórdenes. Capa de apoyo"),
@@ -799,13 +799,13 @@ MAPAS = [
     # M1.3.01 (Uso actual de la tierra) como M1.5.01 (Sobreuso ambiental actual, pendiente
     # de armar), con la mirada antrópica (uso + restricciones) que esas dos capas no traen
     # todavía. Se mueve de "1.6.20" a este código, cerca de Sobreuso.
-    ("1.5.04", "Uso antrópico (capa combinada)", 3, "atlas", "ant_uso_antropico", False, None,
+    ("M1.5.A1", "Uso antrópico (capa combinada)", 3, "atlas", "ant_uso_antropico", False, None,
      "Capa IFA que combina uso del suelo y restricciones antrópicas; insumo de apoyo para "
      "Uso actual de la tierra (M1.3.01) y Sobreuso ambiental actual (M1.5.01). Capa de "
      "apoyo"),
     # 2026-12-02: según la Matriz de entregables, se retira como lámina independiente — ya
     # no hace falta como síntesis propia de Antropoaptitud, porque sus factores se
-    # redistribuyeron (M1.6.02 a condicionantes, M1.6.03 a cartografía base, 1.6.20/1.5.04
+    # redistribuyeron (M1.6.02 a condicionantes, M1.6.03 a cartografía base, 1.6.20/M1.5.A1
     # a uso actual/sobreuso). Se deja documentada solo por compatibilidad.
     ("M1.6.90", "IFA Antropoaptitud (retirada como lámina independiente)", 3, "atlas",
      "ant_integrado", False, None,
@@ -835,8 +835,8 @@ MAPAS = [
     #  DAE-002 Análisis Cultural y Social -> M2.1.03 (antes M2.1.05; se corre para que los
     #                                       tres oficiales del eje queden contiguos)
     # Pobreza/NBI y Déficit de vivienda no los pide ningún DAE del eje social como
-    # entregable con nombre propio: quedan de apoyo (M2.1.00). La síntesis interna del eje
-    # tampoco es un DAE: también M2.1.00 (apoyo), paso previo a M2.9.01, que sí es oficial.
+    # entregable con nombre propio: quedan de apoyo (banda M2.1.A). La síntesis interna del eje
+    # tampoco es un DAE: también de apoyo, en la banda M2.1.A, paso previo a M2.9.01, que sí es oficial.
     ("M2.1.01", "Densidad de población", 4, "atlas", "soc_densidad", False, None,
      "Junto con M2.1.02, corresponde a DAE-001 'Diagnóstico de Población' (Tabla 11, "
      "MAPRIOT): población total y distribución por edad/sexo salen de la estimación "
@@ -856,19 +856,19 @@ MAPAS = [
      "los Territorios indígenas (ICE/CONAI), reutilizados de M0.0.09 ABRE. "
      "Renumerado desde M2.1.05 el 2026-12-05 para dejar contiguos los tres oficiales "
      "del eje."),
-    ("M2.1.00", "Pobreza y vulnerabilidad social (apoyo)", 4, "atlas", "soc_pobreza_nbi",
+    ("M2.1.A1", "Pobreza y vulnerabilidad social (apoyo)", 4, "atlas", "soc_pobreza_nbi",
      False, None,
      "Usa Necesidades Básicas Insatisfechas (NBI) del INEC como proxy oficial; no "
      "es la línea de pobreza por ingreso (esa no tiene geometría distrital pública). "
      "Ningún DAE del eje social lo pide con nombre propio: queda de apoyo (antes "
      "M2.1.03) complementando el Diagnóstico de Población."),
-    ("M2.1.00", "Déficit de vivienda (apoyo)", 4, "atlas", "soc_deficit_vivienda",
+    ("M2.1.A2", "Déficit de vivienda (apoyo)", 4, "atlas", "soc_deficit_vivienda",
      False, None,
      "Es solo el déficit CUALITATIVO (viviendas con carencias); no incluye el "
      "déficit cuantitativo (unidades nuevas que faltan), que el INEC no publica con "
      "geometría distrital. Ningún DAE del eje social lo pide con nombre propio: "
      "queda de apoyo (antes M2.1.04)."),
-    ("M2.1.00", "Resultados del eje social (apoyo)", 4, "equipo", None,
+    ("M2.1.A3", "Resultados del eje social (apoyo)", 4, "equipo", None,
      False, None,
      "Síntesis interna del componente, paso previo a M2.9.01 (Mapa Unificado del "
      "Diagnóstico, que sí es oficial). No es en sí misma un entregable del MAPRIOT: "
@@ -878,8 +878,9 @@ MAPAS = [
     # 2026-12-05 (tercera pasada): de los 14 mapas que tenía este componente, solo 7 son
     # literalmente los 7 entregables DAE-003 a DAE-009 de la Tabla 11 del MAPRIOT —
     # exactamente uno por DAE. Se renumeran contiguos (M2.2.01-07) en el orden de la tabla;
-    # el resto queda de apoyo, todos bajo el mismo código M2.2.00 (distinguibles solo por el
-    # nombre). Donde un mismo DAE tenía más de un código (circulación/jerarquía vial;
+    # el resto queda de apoyo, en la banda M2.2.A: un código propio por lámina, y la letra
+    # A avisa que no es un entregable que se cite ante el INVU. Donde un mismo DAE tenía
+    # más de un código (circulación/jerarquía vial;
     # servicios 08-09-10), se deja oficial el que lleva el nombre más literal del
     # entregable y el resto queda como detalle de apoyo del mismo.
     #  DAE-003 Uso Actual del Suelo                      -> M2.2.01 (sin cambio)
@@ -895,7 +896,7 @@ MAPAS = [
      "usos urbanos y no urbanos, agropecuarios, Áreas Silvestres Protegidas y régimen "
      "especial. El resto de lo que pide ese informe (estructura urbana, expansión, "
      "amenazas, pendientes, costo del suelo) sale en los mapas de apoyo de este "
-     "componente (M2.2.00) y en otros bloques (M1.x, M1.1.16, M2.3.00)."),
+     "componente (banda M2.2.A) y en otros bloques (M1.x, M1.1.A1, banda M2.3.A)."),
     ("M2.2.02", "Asentamientos informales e irregulares", 4, "atlas", "soc_asentamientos_informales",
      True, None,
      "Fuente: MIVAH (574 asentamientos identificados a nivel nacional, capa pública "
@@ -919,7 +920,7 @@ MAPAS = [
      "duplicaba el insumo. Renumerado desde M2.2.06 el 2026-12-05. Sigue faltando el "
      "conteo de tránsito promedio diario (TPDA): el MOPT (Dirección de Planificación "
      "Sectorial) solo mantiene 13 estaciones permanentes y publica el dato en el "
-     "Anuario Estadístico del Sector Transporte (tabla, no geoservicio); LANAMME hace "
+     "Anuario Estadístico del Sector Transporte (tabla, no geoservicio); LANAME hace "
      "conteos puntuales por proyecto, tampoco como capa pública. Checklist: FP05."),
     ("M2.2.05", "Servicios públicos", 4, "atlas", "servicios",
      True, None,
@@ -965,20 +966,20 @@ MAPAS = [
      "Incorporar') y corresponde a DAE-009 'Informe de Espacios Públicos para "
      "Comercio al Aire Libre' (Tabla 11, MAPRIOT). Renumerado desde M2.2.05 el "
      "2026-12-05 para dejar contiguos los 7 oficiales del eje."),
-    ("M2.2.00", "Huella y crecimiento urbano multitemporal (apoyo)", 4, "equipo", None,
+    ("M2.2.A1", "Huella y crecimiento urbano multitemporal (apoyo)", 4, "equipo", None,
      False, None,
      "Requiere series históricas de cobertura. Contenido de DAE-003 ('patrones de "
      "crecimiento urbano'), pero no es en sí mismo uno de los 7 entregables con "
      "nombre propio: queda de apoyo de M2.2.01 (antes M2.2.02)."),
-    ("M2.2.00", "Estructura y morfología urbana (apoyo)", 4, "calibrador", None,
+    ("M2.2.A2", "Estructura y morfología urbana (apoyo)", 4, "calibrador", None,
      False, None,
      "El transecto T0-T6 del calibrador es justamente esta lectura. Contenido de "
      "DAE-003 ('estructura urbana'), pero no es en sí mismo uno de los 7 entregables "
      "con nombre propio: queda de apoyo de M2.2.01 (antes M2.2.03)."),
-    ("M2.2.00", "Patrimonio urbano (apoyo)", 4, "equipo", None, False, None,
+    ("M2.2.A3", "Patrimonio urbano (apoyo)", 4, "equipo", None, False, None,
      "Ningún DAE del eje físico-espacial lo pide con nombre propio: queda de apoyo "
      "(antes M2.2.11)."),
-    ("M2.2.00", "Alumbrado público (apoyo)", 4, "equipo", None, False, None,
+    ("M2.2.A4", "Alumbrado público (apoyo)", 4, "equipo", None, False, None,
      "ARESEP regula la tarifa y la calidad del servicio, pero el inventario "
      "georreferenciado de luminarias lo lleva cada distribuidora eléctrica (ICE, "
      "CNFL, ESPH o la cooperativa rural según el cantón), no una fuente nacional "
@@ -987,7 +988,7 @@ MAPAS = [
      "distribución, esto sería la cobertura real del servicio de iluminación de "
      "calles y espacio público, útil para los informes de seguridad y espacio "
      "público del eje físico-espacial. Checklist: FP06."),
-    ("M2.2.00", "Resultados del eje físico-espacial (apoyo)", 4, "equipo", None,
+    ("M2.2.A5", "Resultados del eje físico-espacial (apoyo)", 4, "equipo", None,
      False, None,
      "Síntesis interna del componente, paso previo a M2.9.01. No es en sí misma un "
      "entregable del MAPRIOT: queda de apoyo (antes M2.2.90)."),
@@ -995,7 +996,7 @@ MAPAS = [
     # ---- Bloque 2 · Eje económico
     # 2026-12-05 (tercera pasada): DAE-010 es un solo entregable para todo el eje. Se deja
     # oficial M2.3.01 (el que más calza con "principales actividades económicas"); Turismo
-    # y Valores de suelo quedan de apoyo del mismo entregable (M2.3.00), igual que la
+    # y Valores de suelo quedan de apoyo del mismo entregable (banda M2.3.A), igual que la
     # síntesis interna.
     ("M2.3.01", "Actividades económicas", 4, "atlas", "eco_actividades",
      True, None,
@@ -1005,9 +1006,9 @@ MAPAS = [
      "empresas/patentes municipal para cifras de empleo formal por actividad; OSM da "
      "ubicación, no empleo. Corresponde a DAE-010 'Informe de Diagnóstico Económico' "
      "(Tabla 11, MAPRIOT); Turismo y Valores de suelo quedan de apoyo del mismo "
-     "entregable (M2.3.00) — ver el mapa de Resultados del eje para lo que falta de "
+     "entregable (banda M2.3.A) — ver el mapa de Resultados del eje para lo que falta de "
      "él."),
-    ("M2.3.00", "Turismo (apoyo)", 4, "atlas", "eco_turismo", False, None,
+    ("M2.3.A1", "Turismo (apoyo)", 4, "atlas", "eco_turismo", False, None,
      "Parte de DAE-010 (actividades agropecuarias y turísticas); apoyo de M2.3.01. "
      "2026-12-05: nace con una sola capa de OSM y ese mismo día se refuerza a 11 "
      "insumos, organizados en las cuatro preguntas que un plan regulador necesita "
@@ -1026,14 +1027,14 @@ MAPAS = [
      "puntos: sus cifras de hospedaje salen de registros voluntarios (declaratoria, "
      "contrato, CST), no incluyen alquiler vacacional, y hay criterio legal que le "
      "impide informar sobre empresas sin declaratoria ni CST."),
-    ("M2.3.00", "Valores de suelo (apoyo)", 4, "atlas", "eco_valores_zh",
+    ("M2.3.A2", "Valores de suelo (apoyo)", 4, "atlas", "eco_valores_zh",
      False, None,
      "Plataforma de Valores de Terrenos por Zonas Homogéneas del ONT (Ministerio de "
      "Hacienda), geoservicio ArcGIS, recortada al cantón. No se usan los valores de "
      "los remates judiciales: son una muestra sesgada (solo donde hubo un remate), "
      "no representativa del mercado. Parte de DAE-010 (valor del suelo urbano y "
      "rural); apoyo de M2.3.01 (antes M2.3.03)."),
-    ("M2.3.00", "Resultados del eje económico (apoyo)", 4, "equipo", None,
+    ("M2.3.A3", "Resultados del eje económico (apoyo)", 4, "equipo", None,
      False, None,
      "Síntesis interna del componente; cierra DAE-010. De lo que pide ese "
      "entregable, falta por armar: tendencia del mercado del suelo (serie histórica, "
@@ -1046,30 +1047,30 @@ MAPAS = [
     # 2026-12-05 (tercera pasada): DAE-011 es un solo entregable para todo el eje. Se deja
     # oficial M2.4.01 (identificación de entidades, lo más cercano al nombre del
     # entregable); el resto —capacidad de gestión, instrumentos vigentes, articulación— son
-    # partes del mismo informe narrativo, no mapas aparte: quedan de apoyo (M2.4.00).
+    # partes del mismo informe narrativo, no mapas aparte: quedan de apoyo (banda M2.4.A).
     ("M2.4.01", "Actores e instituciones", 4, "equipo", None, True, "opcional",
      "Corresponde a DAE-011 'Informe Político Institucional' (Tabla 11, MAPRIOT): "
      "entidades políticas y administrativas (local, regional, nacional) con "
      "competencia directa sobre el territorio. Capacidad de gestión municipal, "
      "instrumentos de planificación y articulación interinstitucional son partes "
-     "del mismo informe, no mapas aparte: quedan de apoyo (M2.4.00)."),
-    ("M2.4.00", "Capacidad de gestión municipal (apoyo)", 4, "equipo", None,
+     "del mismo informe, no mapas aparte: quedan de apoyo (banda M2.4.A)."),
+    ("M2.4.A1", "Capacidad de gestión municipal (apoyo)", 4, "equipo", None,
      False, None,
      "Personal técnico y presupuesto de la unidad de planificación, nivel de "
      "digitalización del catastro y los trámites. Parte de DAE-011; apoyo de "
      "M2.4.01."),
-    ("M2.4.00", "Instrumentos de planificación vigentes (apoyo)", 4, "equipo", None,
+    ("M2.4.A2", "Instrumentos de planificación vigentes (apoyo)", 4, "equipo", None,
      False, None,
      "Plan regulador anterior y reglamentos conexos que siguen rigiendo mientras se "
      "publica el nuevo, plan de desarrollo cantonal, convenios de delegación de "
      "competencias. Parte de DAE-011; apoyo de M2.4.01 (antes M2.4.03)."),
-    ("M2.4.00", "Articulación interinstitucional (apoyo)", 4, "equipo", None,
+    ("M2.4.A3", "Articulación interinstitucional (apoyo)", 4, "equipo", None,
      False, None,
      "Competencias concurrentes con SETENA, INVU, AyA, ICE, MOPT, CNE y demás "
      "instituciones con presencia en el territorio, y los mecanismos de "
      "coordinación que ya existen. Parte de DAE-011; apoyo de M2.4.01 (antes "
      "M2.4.04)."),
-    ("M2.4.00", "Resultados del eje político-institucional (apoyo)", 4, "equipo", None,
+    ("M2.4.A4", "Resultados del eje político-institucional (apoyo)", 4, "equipo", None,
      False, None,
      "Síntesis interna del componente; cierra DAE-011 con las políticas públicas "
      "vigentes que inciden en el territorio, su eficacia y áreas de mejora (Ley "
@@ -1091,14 +1092,14 @@ MAPAS = [
      "documental propiamente (jurisprudencia, reglamentos conexos), que no tiene "
      "geometría y se redacta a mano. Renumerado desde M2.5.02 el 2026-12-05: es el "
      "entregable en sí (revisión normativa), y Restricciones legales y ABRE (mapa "
-     "de apoyo M2.5.00) es su parte espacial de apoyo."),
-    ("M2.5.00", "Restricciones legales y ABRE, detalle (apoyo)", 4, "atlas", "base_areas_protegidas",
+     "de apoyo, banda M2.5.A) es su parte espacial de apoyo."),
+    ("M2.5.A1", "Restricciones legales y ABRE, detalle (apoyo)", 4, "atlas", "base_areas_protegidas",
      False, None,
      "Dónde rigen las restricciones (ABRE, zonas de protección, retiros). Parte "
      "espacial de apoyo de DAE-012 / M2.5.01 (antes M2.5.01 era el código oficial; "
      "pasado a apoyo el 2026-12-05 porque el entregable en sí es la revisión "
      "normativa, no el mapa de restricciones)."),
-    ("M2.5.00", "Resultados del eje jurídico (apoyo)", 4, "equipo", None,
+    ("M2.5.A2", "Resultados del eje jurídico (apoyo)", 4, "equipo", None,
      False, None,
      "Síntesis interna del componente; cierra DAE-012. No es en sí misma un "
      "entregable del MAPRIOT: queda de apoyo (antes M2.5.90)."),
@@ -1363,7 +1364,7 @@ MUNICIPALIDADES = [
 #  formato_esperado, estado, municipalidades)
 FUENTES_PENDIENTES = [
     ("FP01", "Metros cuadrados tramitados por uso y cantón", "CFIA",
-     "institucional", ["M2.3.01 Actividades económicas", "M2.3.00 Valores de suelo (apoyo)"],
+     "institucional", ["M2.3.01 Actividades económicas", "la banda M2.3.A Valores de suelo (apoyo)"],
      "Intención de construcción por cantón/año y por uso (vivienda, comercio, industria, "
      "turismo): dinamismo económico real, más fino que un valor de zona homogénea estático.",
      "Descarga directa en cfia.or.cr (estadísticas del sector construcción, áreas "
@@ -1377,14 +1378,14 @@ FUENTES_PENDIENTES = [
      "Mismo portal de estadísticas del CFIA que FP01.",
      "Tabla por cantón con m² y etapa de obra", "pendiente", []),
     ("FP03", "Visitación del SINAC por área protegida", "SINAC (MINAE)",
-     "institucional", ["M2.3.00 Turismo (apoyo)"],
+     "institucional", ["la banda M2.3.A Turismo (apoyo)"],
      "Magnitud y estacionalidad real de la demanda turística por área protegida — la "
      "cuarta pregunta (DEMANDA) que hoy falta en el mapa de Turismo.",
      "Solicitud directa al Área de Conservación del cantón o a la oficina central de "
      "SINAC; no hay geoservicio ni API, la cifra se transcribe a mano.",
      "Tabla mensual o anual por ASP, residentes y no residentes", "pendiente", []),
     ("FP04", "Oferta de hospedaje con declaratoria o CST", "ICT",
-     "institucional", ["M2.3.00 Turismo (apoyo)"],
+     "institucional", ["la banda M2.3.A Turismo (apoyo)"],
      "Universo formal de hospedaje declarado. No sustituye un dato de ocupación o precio: "
      "el ICT no cubre alquiler vacacional (Airbnb/Booking) y hay criterio legal que le "
      "impide informar sobre negocios sin declaratoria ni CST.",
@@ -1399,13 +1400,13 @@ FUENTES_PENDIENTES = [
      "El MOPT (Dirección de Planificación Sectorial) solo opera 13 estaciones "
      "permanentes a nivel nacional y publica el dato en el Anuario Estadístico del "
      "Sector Transporte (tabla, no geoservicio); para cantones sin estación permanente, "
-     "LANAMME hace conteos puntuales por proyecto — consultar si hay alguno reciente "
+     "LANAME hace conteos puntuales por proyecto — consultar si hay alguno reciente "
      "del cantón en su repositorio institucional.",
      "Tabla por estación/punto con coordenadas y TPDA del año más reciente disponible",
      "pendiente", []),
     ("FP06", "Inventario de alumbrado público", "Distribuidora eléctrica (ICE, CNFL, ESPH "
      "o cooperativa rural, según el cantón)",
-     "institucional", ["M2.2.00 Alumbrado público (apoyo)"],
+     "institucional", ["la banda M2.2.A Alumbrado público (apoyo)"],
      "Cobertura real del servicio de iluminación de calles y espacio público — un "
      "insumo típico de los informes de seguridad urbana y espacio público, distinto de "
      "la red y postes eléctricos (infraestructura de distribución) que ya trae M2.2.05.",
@@ -1415,7 +1416,7 @@ FUENTES_PENDIENTES = [
      "Tabla o capa de puntos de luminarias, con estado si lo manejan así",
      "pendiente", []),
     ("FM01", "Valor declarado de bienes inmuebles (Plataforma de Valores)", "Municipalidad",
-     "municipal", ["M2.3.00 Valores de suelo (apoyo)"],
+     "municipal", ["la banda M2.3.A Valores de suelo (apoyo)"],
      "Valor real declarado por finca para el impuesto de bienes inmuebles: a nivel de "
      "predio, no de zona homogénea. Compara contra el valor del ONT y evidencia "
      "subdeclaración, que es un hallazgo propio del diagnóstico.",
@@ -1424,7 +1425,7 @@ FUENTES_PENDIENTES = [
      "municipalidad es contraparte, no un tercero.",
      "Tabla o capa por finca (valor, área, fecha de declaración)", "pendiente", []),
     ("FM02", "Huella de construcciones año a año (SHP)", "Municipalidad",
-     "municipal", ["M2.2.00 Huella y crecimiento urbano multitemporal (apoyo)"],
+     "municipal", ["la banda M2.2.A Huella y crecimiento urbano multitemporal (apoyo)"],
      "Serie histórica real de crecimiento urbano, con fecha o año de registro por "
      "edificación: hoy ese mapa de apoyo no tiene series, solo una cobertura puntual.",
      "Oficio a la Dirección de Ingeniería o Catastro municipal; preguntar si lo llevan "
@@ -1447,14 +1448,14 @@ FUENTES_PENDIENTES = [
      "inventario de la red cantonal.",
      "SHP o geodatabase con clasificación y estado", "pendiente", []),
     ("FM05", "Permisos de construcción municipales (bitácora)", "Municipalidad",
-     "municipal", ["M2.2.00 Huella y crecimiento urbano multitemporal (apoyo)",
+     "municipal", ["la banda M2.2.A Huella y crecimiento urbano multitemporal (apoyo)",
                    "M2.3.01 Actividades económicas"],
      "El CFIA (FP01) da intención de construir; la municipalidad da el permiso realmente "
      "otorgado. La brecha entre ambos mide cuánto de lo tramitado se construye de verdad.",
      "Oficio a la Dirección de Ingeniería o Ventanilla Única municipal.",
      "Tabla o SHP por expediente, con fecha, uso y área", "pendiente", []),
     ("FM06", "Catastro municipal actualizado (fincas)", "Municipalidad",
-     "municipal", ["M0.0.10 Mosaico catastral", "M2.3.00 Resultados del eje económico (apoyo)"],
+     "municipal", ["M0.0.10 Mosaico catastral", "la banda M2.3.A Resultados del eje económico (apoyo)"],
      "El SNIT/Registro Inmobiliario da catastro nacional, pero suele ir rezagado frente al "
      "catastro propio de la municipalidad (segregaciones y fincas nuevas recientes).",
      "Oficio a la Plataforma de Valores o Catastro municipal (suele ser la misma oficina "
@@ -1603,15 +1604,19 @@ def construir() -> dict:
             "condicion": condi,
             "observacion": obs,
             "sintesis": partes[2] == "90" or partes[1] == "9",
-            # "Mapa de apoyo": no es un entregable con código M exacto, es una capa de
-            # detalle o una síntesis interna que alimenta a un mapa oficial. Dos
-            # convenciones conviven (2026-12-05): la vieja, sin "M" en absoluto (Pendientes
-            # "1.1.16", Deslizamientos "1.1.17", de antes de esta fecha); y la nueva, que SÍ
-            # lleva "M" pero con el correlativo fijo "00", compartido por todos los mapas de
-            # apoyo de un mismo componente (se distinguen entre sí solo por el nombre). Ver
-            # codigoOficial()/codigoApoyo() en app.js, que leen este campo en vez de mirar
-            # si el código empieza con "M".
-            "apoyo": (not cod.startswith("M")) or partes[2] == "00",
+            # "Mapa de apoyo": no es un entregable que se cite en el INVU, es una capa de
+            # detalle o una síntesis interna que alimenta a un mapa oficial.
+            #
+            # 2027-01-01: una sola convención para todos. El correlativo empieza con "A"
+            # (M2.2.A1, M2.2.A2...): es único por lámina, así que cada una se puede citar,
+            # ordenar y nombrar su archivo sola, y la letra avisa de un vistazo que NO es un
+            # código oficial. Sustituye a las dos convenciones que convivían antes: la vieja
+            # sin "M" ("M1.1.A1" Pendientes) y la de 2026-12-05, que usaba el correlativo "00"
+            # compartido por todos los mapas de apoyo de un mismo componente —cinco láminas
+            # distintas se llamaban todas "la banda M2.2.A" y solo se distinguían por el nombre—.
+            # Ver codigoOficial()/codigoApoyo() en app.js, que leen este campo en vez de
+            # mirar si el código empieza con "M".
+            "apoyo": partes[2].upper().startswith("A"),
         })
 
     # El índice maestro se lee y se muestra por código M (la pestaña Mapas lo agrupa por
@@ -1619,10 +1624,26 @@ def construir() -> dict:
     # fuente, que no siempre coincide (ya pasó con M4.1.01/M4.1.02). Se ordena acá, una sola
     # vez, para que ese desorden no se cuele de nuevo en un futuro ajuste manual de MAPAS.
     def _clave_codigo(mp: dict) -> tuple:
-        return tuple(
-            int(p) if p.isdigit() else p
-            for p in mp["codigo"].lstrip("M").split(".")
-        )
+        """Bloque, componente y correlativo, con los de apoyo (A1, A2...) al final.
+
+        El correlativo ya no es siempre un número: los mapas de apoyo usan "A1", "A2"...
+        Comparar 2 contra "A1" en una tupla revienta en Python 3 (no se pueden ordenar
+        int y str juntos), así que cada parte se convierte en un par (grupo, valor):
+        grupo 0 para lo numérico y grupo 1 para lo que empieza con letra. Resultado: dentro
+        de cada componente salen primero los oficiales en orden (01, 02... 90) y después
+        los de apoyo (A1, A2...), que es como se leen el índice y el atlas.
+        """
+        partes = mp["codigo"].lstrip("M").split(".")
+        clave = []
+        for p in partes:
+            if p.isdigit():
+                clave.append((0, int(p), ""))
+            else:
+                # "A10" ordena después de "A2": se separa la letra del número.
+                letra = p[:1].upper()
+                resto = p[1:]
+                clave.append((1, int(resto) if resto.isdigit() else 0, letra))
+        return tuple(clave)
     mapas.sort(key=_clave_codigo)
 
     matriz_c = {
@@ -1674,6 +1695,10 @@ def construir() -> dict:
                 "Nombre de PDF: M1.1.04_SusceptibilidadDeslizamientos_v01.pdf; de capa: "
                 "m1_1_04_susc_desliz.shp (minúsculas, guión bajo, sin tildes ni espacios).",
                 "Correlativo 90 reservado para el mapa que integra el componente.",
+                "Correlativo que empieza con A (A1, A2...) reservado para los mapas de "
+                "apoyo: capas de detalle o síntesis internas que alimentan a un mapa "
+                "oficial pero no se entregan ni se citan ante el INVU. Son únicos por "
+                "lámina y la letra los distingue a simple vista de un código oficial.",
                 "Carpetas: PR_[código]_[NC] con una subcarpeta por bloque (0_MapaBase, "
                 "1_Ambiental, 2_Diagnostico, 3_Pronostico, 4_Propuesta).",
                 "Ficha técnica por mapa: código, título, objetivo, insumos y fechas, "
