@@ -713,15 +713,15 @@
         {
           "sector": "Playa Sámara",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "No se localizó el texto del reglamento/Gaceta en SINALEVI (solo un acuerdo municipal de 2009 que crea la comisión del plan); evidencia indirecta de vigencia: acta de Junta Directiva del ICT N°6360 del 09/02/2026 y fuentes periodísticas (nosaracivicassociation.com, 2023) confirman que 'el Plan Regulador de Playa Sámara' existe y está en aplicación activa (la Municipalidad de Nicoya levantó recientemente el estado de su red vial 'afectado por el Plan Regulador de Playa Sámara').",
           "documentos": [
             {
               "titulo": "Playa Sámara — láminas 1-8 (hay además 9-13, 14-19 y 19-24)",
               "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/nicoya/playa-samara/270-playa-sámara-lámina-1-8.html"
             }
           ],
-          "nota": "El plan se publica en 24 láminas, no en un documento único. En febrero de 2026 la Junta Directiva del ICT discutía la red vial del sector afectado por el Plan Regulador de Playa Sámara, así que está activo. Nicoya aparte tiene un reglamento municipal de permisos de uso en ZMT, pensado justamente para operar MIENTRAS no haya PRC en el resto del cantón.\n|| buscado en SINALEVI 2027-01-01 (ambas entradas 'Playa Sámara'): solo aparecen amojonamientos del IGN; no se localizó reglamento de zonificación/Plan Regulador propio. Sigue sin confirmar.",
+          "nota": "actualizado 2027-01-01: SINALEVI no tiene indexado el texto legal (Gaceta) de este PRC, pero hay evidencia administrativa reciente y concreta (acta ICT 2026, cobertura de prensa 2023) de que el Plan Regulador de Playa Sámara existe, se aplica y sigue vigente. Se marca vigente con esa salvedad: falta solo el número y fecha exactos de Gaceta. Nota aparte: según la misma fuente periodística, el plan cubre solo una porción de Sámara, no toda la costa del distrito.",
           "documentosICT": [
             "Playa Sámara Lámina 1-8",
             "Playa Sámara Lámina 9-13",
@@ -975,14 +975,14 @@
           "sector": "Playa Hermosa",
           "integral": false,
           "estado": "vigente",
-          "gaceta": "Reglamento municipal 26 del 30/10/2002 (Adopta ampliación del Plan Regulador de Playa Hermosa, Jacó Garabito)",
+          "gaceta": "Reglamento municipal 26 del 30/10/2002 (Adopta ampliación del Plan Regulador de Playa Hermosa, Jacó Garabito), Municipalidad de Garabito, publicado en Gaceta N°51 del 13/03/2003",
           "documentos": [
             {
               "titulo": "Playa Hermosa — modificación 1993",
               "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/garabito/playa-hermosa-modificacion-1993/296-playa-hermosa.html"
             }
           ],
-          "nota": "Lo que publica el ICT es una modificación de 1993: el plan de base es anterior. No confundir con Playa Hermosa de Guanacaste (Carrillo), que es otra playa del mismo nombre.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado (el ente emisor figura como 'Municipalidad de Tilarán' en la ficha de SINALEVI, aparente error de catalogación ya que el contenido es de Jacó/Garabito).",
+          "nota": "confirmado 2027-01-01 vía SINALEVI (texto completo leído): vigente, sin marca de derogado. El listado de resultados de SINALEVI cataloga el ente emisor como 'Municipalidad de Tilarán', pero el texto íntegro del reglamento dice expresamente 'MUNICIPALIDAD DE GARABITO' — se corrige aquí ese error de catalogación. El reglamento cubre una ampliación puntual entre los mojones IGN 103 a 105; no menciona expresamente a Playa Herradura en su texto.",
           "documentosICT": [
             "Playa Hermosa Modificacion",
             "Playa Hermosa Modificación 1993"
@@ -1004,7 +1004,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: no se localizó reglamento de zonificación propio, solo un decreto de conveniencia nacional para Los Sueños Resort/Marina de Herradura. Sigue sin confirmar.",
+          "nota": "actualizado 2027-01-01: se buscó en SINALEVI ('Playa Herradura', 'Plan Regulador Herradura') sin localizar un reglamento de zonificación de ZMT propio. Prensa (TicoTimes, 2007-2008) confirma que existe un 'Plan Regulador' de Garabito que cubre Jacó, Tárcoles y las playas Hermosa y Herradura, pero ese es el plan regulador CANTONAL/urbano (Ley 4240), distinto del PRC costero específico de la ZMT (Ley 6043) que rastrea este archivo. Sigue sin confirmar un PRC propio de Herradura.",
           "documentosICT": [
             "Playa Herradura"
           ],
