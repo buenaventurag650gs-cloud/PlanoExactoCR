@@ -1395,16 +1395,32 @@
     // Pendientes y Deslizamientos son capas de apoyo adicionales (no son parte de los 15
     // factores del Excel): comparten un subtítulo propio al final, para no mezclarlas con
     // "Amenazas naturales" ni duplicar ese encabezado.
-    '1.1.16': 'Capas de apoyo adicionales',
-    '1.1.17': 'Capas de apoyo adicionales',
+    'M1.1.A1': 'Capas de apoyo adicionales',
+    'M1.1.A2': 'Capas de apoyo adicionales',
   };
 
   // ---------- selector de cantón ----------
   construirCapasBase();
   construirCatalogo();
-  // La pestaña de arranque es "Mapas" (índice maestro), no el Visor: es donde se generan
-  // las láminas oficiales, que es lo que se usa la mayor parte del tiempo.
-  setTimeout(() => mostrarVista('estructura'), 0);
+  /* La pestaña de arranque es "Mapas" (índice maestro), no el Visor: es donde se generan
+     las láminas oficiales, que es lo que se usa la mayor parte del tiempo.
+
+     Por qué esto espera en vez de arrancar de una: todo este archivo es una sola función
+     async, y acá abajo hay `await` (el de baseCantones, sin ir más lejos). Un
+     `setTimeout(..., 0)` se dispara DURANTE esa espera, o sea antes de que la ejecución
+     llegue a las constantes declaradas más abajo. Y construirEstructura() las usa: cada vez
+     que una lámina nueva toca otra de esas constantes, reventaba con
+     "Cannot access 'X' before initialization" y el índice se cortaba a la mitad. Ya pasó con
+     SUBGRUPOS_MAPA y volvió a pasar con ICONO_CAPA.
+
+     Mover la constante de turno hacia arriba tapa el caso, no la causa. Acá se espera a que
+     el script termine de declararse: la promesa se resuelve en la última línea del archivo.
+     El respaldo de 4 segundos existe para que, si algo truena a mitad de camino, el índice
+     igual aparezca con lo que haya en vez de dejar la pantalla en blanco. */
+  let marcarScriptListo;
+  const scriptListo = new Promise((resolver) => { marcarScriptListo = resolver; });
+  scriptListo.then(() => mostrarVista('estructura'));
+  setTimeout(() => marcarScriptListo(), 4000);
 
   const baseCantones = await fetch('https://planoexactocr.com/data/cantones.geojson').then((r) => r.json()).catch(() => null);
   cantonesTodos = baseCantones;
@@ -5989,4 +6005,8 @@
   // scripts/sincronizar_matriz_pr.py). Lo que hacía este módulo (construirMatrizPr,
   // pintarResumenMatriz, mprEsc, mprPill, vistaMatrizMapas/Insumos/Visores) quedó portado
   // ahí, en el commit que lo quitó de acá.
+
+  // Última línea a propósito: acá ya existen TODAS las constantes del archivo, así que la
+  // vista de arranque puede dibujarse sin toparse con una a medio declarar (ver scriptListo).
+  marcarScriptListo();
 })();
