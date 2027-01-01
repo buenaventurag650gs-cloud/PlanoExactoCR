@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-01T16:57:14-06:00",
+ "generado": "2027-01-01T17:08:10-06:00",
  "temas": {
   "residuos": {
    "etiqueta": "Gestión de residuos sólidos",
@@ -12,8 +12,8 @@
     "sicop_monto": 6468674313,
     "sicop_lineas": 420,
     "sicop_fuera": 326,
-    "gaceta": 85,
-    "con_gaceta": 41,
+    "gaceta": 81,
+    "con_gaceta": 40,
     "con_sicop": 51
    },
    "partidas_cubiertas": [
@@ -380,16 +380,6 @@
      "sicop_ejemplos": [],
      "gaceta": [
       {
-       "fecha": "2025-10-31",
-       "tipo": "audiencia",
-       "extracto": "MUNICIPALIDAD DE CORREDORES El Concejo Municipal de Corredores comunica que, mediante acuerdo Nº 09 de la Sesión Ordinaria Nº 68, celebrada el 09 de setiembre de año 2025, se acordó por unanimidad y en firme, publicar en el Diario Oficial…"
-      },
-      {
-       "fecha": "2025-04-01",
-       "tipo": "audiencia",
-       "extracto": "MUNICIPALIDAD DE CORREDORES Concejo Municipal El Concejo Municipal de Corredores comunica que mediante acuerdo N° 11 de la sesión ordinaria N° 36, celebrada el 20 de enero del año 2025, acordó por unanimidad, con dispensa de trámite de…"
-      },
-      {
        "fecha": "2025-02-26",
        "tipo": "audiencia",
        "extracto": "MUNICIPALIDAD DE CORREDORES En uso de sus facultades, el Concejo Municipal de Corredores aprobó mediante acuerdo N° 25, de la sesión ordinaria N° 202, del 29 de abril del 2024, el Reglamento a la Ley de Comercio al Aire Libre de la…"
@@ -679,13 +669,7 @@
      "sicop_monto": null,
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
-     "gaceta": [
-      {
-       "fecha": "2025-03-14",
-       "tipo": "audiencia",
-       "extracto": "Municipalidad de Grecia informa que el Concejo Municipal en su Sesión Ordinaria del 19 de noviembre del 2024, mediante el Acuerdo SEC-0577-2024, Artículo IX, inciso 1, sub inciso a), Acta 034, acuerda: A.3) Autorizar al Señor Alcalde…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -1022,11 +1006,6 @@
        "fecha": "2025-05-21",
        "tipo": "audiencia",
        "extracto": "El Concejo Municipal de Moravia informa mediante acuerdo N° 0724-2025, lo siguiente: Que, de conformidad con las recomendaciones del Ing. Daniel Barquero Quirós, Gestor Ambiental Municipal y las atribuciones del artículo 36 del Código…"
-      },
-      {
-       "fecha": "2025-05-05",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE MORAVIA El Concejo de la Municipalidad de Moravia conforme acuerdo 0685-2025, aprueba de forma definitiva el siguiente reglamento: REGLAMENTO PARA EL OTORGAMIENTO DE PERMISOS PARA ACTIVIDADES O EVENTOS QUE REQUIERAN EL…"
       },
       {
        "fecha": "2025-04-22",
@@ -2056,8 +2035,8 @@
     "sicop_monto": 637178228,
     "sicop_lineas": 262,
     "sicop_fuera": 209,
-    "gaceta": 43,
-    "con_gaceta": 21,
+    "gaceta": 18,
+    "con_gaceta": 13,
     "con_sicop": 28
    },
    "partidas_cubiertas": [],
@@ -2131,11 +2110,6 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [
-      {
-       "fecha": "2026-11-20",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE ALAJUELITA CONCEJO MUNICIPAL REGLAMENTO PARA LA AUTORIZACIÓN DE TIEMPO EXTRAORDINARIO DE LA MUNICIPALIDAD DE ALAJUELITA Aprobado en sesión ordinaria N° 124 del 20 de octubre del año 2026. CAPÍTULO I Aspectos Generales…"
-      },
       {
        "fecha": "2026-04-30",
        "tipo": "reglamento",
@@ -2321,11 +2295,6 @@
       }
      ],
      "gaceta": [
-      {
-       "fecha": "2025-05-21",
-       "tipo": "tarifa",
-       "extracto": "MUNICIPALIDAD DE CARTAGO El Concejo Municipal de Cartago, con sustento en Los artículos 169 y 170 de la constitución política, y en los artículos 13 Inciso C) y 43 del código municipal; aprobó en sesión ordinaria N°078-2025 del 29 de abril…"
-      },
       {
        "fecha": "2025-02-26",
        "tipo": "reglamento",
@@ -2695,16 +2664,6 @@
        "fecha": "2026-10-06",
        "tipo": "otro",
        "extracto": "De conformidad con el artículo 14 bis del Código Municipal se procede a comunicar la prórroga de las funciones de la señora Maribell Álvarez Mora, Primera Vicealcaldesa de la Municipalidad de La Unión, para el período 2024-2028, de…"
-      },
-      {
-       "fecha": "2025-12-09",
-       "tipo": "tarifa",
-       "extracto": "Municipalidad de la Unión, aprobado en Sesión N°102-2025 del 21 de agosto de 2025 CAPÍTULO I Generalidades Artículo 1º—La Municipalidad de La Unión en uso de las atribuciones conferidas en los artículos 4 inciso a, 13 inciso c, y d del…"
-      },
-      {
-       "fecha": "2025-10-03",
-       "tipo": "tarifa",
-       "extracto": "MUNICIPALIDAD DE LA UNIÓN El Concejo Municipal de La Unión aprobó la primera publicación de la Reforma del Reglamento para el uso de Estacionamientos Autorizados en la Municipalidad de la Unión, aprobado en Sesión N° 102-2025 del 21 de…"
       }
      ],
      "partidas": null
@@ -2811,13 +2770,7 @@
      "sicop_monto": null,
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
-     "gaceta": [
-      {
-       "fecha": "2025-05-22",
-       "tipo": "tarifa",
-       "extracto": "MUNICIPALIDAD DE MONTES DE ORO REFORMAS AL REGLAMENTO DE SESIONES Y FUNCIONAMIENTO DEL CONCEJO MUNICIPAL DE MONTES DE ORO El Concejo Municipal mediante la Sesión Ordinaria N° 35-2024 de fecha 30 de diciembre del 2024 modificar lo que a la…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -2853,18 +2806,7 @@
        "periodo": "04-2026"
       }
      ],
-     "gaceta": [
-      {
-       "fecha": "2026-10-19",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE MORA Segunda Publicación Municipalidad de Mora Edicto 13-2026 El Concejo Municipal de Mora, mediante acuerdo N° ACM-119-04-2026 del 18 de agosto de 2026, acordó: Acuerdo N° 4: 1º—Se acuerda por unanimidad y en firme: Para…"
-      },
-      {
-       "fecha": "2025-10-31",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE MORA Edicto 03-2025.—El Concejo Municipal de Mora, mediante acuerdo Nº ACM-65-06-2025 del 30 de julio enero del año 2025, acordó: “(…) 1º—Se acuerda por unanimidad y en firme: Para los efectos legales correspondientes, no…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -2879,18 +2821,7 @@
      "sicop_monto": null,
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
-     "gaceta": [
-      {
-       "fecha": "2025-10-24",
-       "tipo": "audiencia",
-       "extracto": "MUNICIPALIDAD DE MORAVIA El Concejo de la Municipalidad de Moravia conforme acuerdo N° 0981-2025-075, aprueba las siguientes reformas a los artículos 5, 12, 14, 15 y adición de los artículos 15 bis y 15 ter del Reglamento del cuerpo de la…"
-      },
-      {
-       "fecha": "2025-05-05",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE MORAVIA El Concejo de la Municipalidad de Moravia conforme acuerdo 0685-2025, aprueba de forma definitiva el siguiente reglamento: REGLAMENTO PARA EL OTORGAMIENTO DE PERMISOS PARA ACTIVIDADES O EVENTOS QUE REQUIERAN EL…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -2920,18 +2851,7 @@
      "sicop_monto": null,
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
-     "gaceta": [
-      {
-       "fecha": "2025-10-03",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE NARANJO SEGUNDA PUBLICACIÓN Y DEFINITIVA. REGLAMENTO DE LA POLICÍA MUNICIPAL E INSPECTORES MUNICIPALES DE TRÁNSITO DE LA MUNICIPALIDAD DE NARANJO Con fundamento en las potestades constitucionales establecidas en los…"
-      },
-      {
-       "fecha": "2025-05-29",
-       "tipo": "audiencia",
-       "extracto": "MUNICIPALIDAD DE NARANJO PRIMERA PUBLICACIÓN. PROYECTO REGLAMENTO DE LA POLICIA MUNICIPAL E INSPECTORES MUNICIPALES DE TRÁNSITO DE LA MUNICIPALIDAD DE NARANJO Con fundamento en las potestades constitucionales establecidas en los artículos…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -3158,23 +3078,7 @@
      "sicop_monto": null,
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
-     "gaceta": [
-      {
-       "fecha": "2026-04-23",
-       "tipo": "audiencia",
-       "extracto": "Municipalidad de Quepos y que conforme el artículo 43 del Código Municipal se publique en el diario oficial La Gaceta, para consulta pública no vinculante por el plazo de diez días hábiles. Transcríbase como sigue el texto así aprobado:…"
-      },
-      {
-       "fecha": "2025-04-22",
-       "tipo": "audiencia",
-       "extracto": "Municipalidad de Quepos, aprobado según acuerdo 33, Artículo Sexto, Informes Varios del acta de la Sesión Ordinaria N° 059-2025, celebrada el martes 28 de enero de 2025, así aprobado y ratificado mediante el acuerdo 01, Artículo Segundo…"
-      },
-      {
-       "fecha": "2025-03-06",
-       "tipo": "audiencia",
-       "extracto": "MUNICIPALIDAD DE QUEPOS REFORMA AL REGLAMENTO DE LEY 3580, REGLAMENTO DE PARQUÍMETROS, ZONAS DE ESTACIONÓMETROS AUTORIZADO CAPÍTULO I Disposiciones generales Artículo 1º—Finalidad: El presente Reglamento regula la operación del sistema de…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -3221,13 +3125,7 @@
      "sicop_monto": null,
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
-     "gaceta": [
-      {
-       "fecha": "2025-01-09",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE SAN CARLOS El Concejo Municipal de San Carlos en su Sesión Ordinaria celebrada el lunes 17 de junio del 2024, en el Salón de Sesiones de la Municipalidad de San Carlos, Artículo N° XII, Acuerdo N° 43, Acta N° 37, Acordó:…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -3267,21 +3165,6 @@
        "fecha": "2025-09-29",
        "tipo": "otro",
        "extracto": "Autorizar a la Administración Municipal para que, en atención a la solicitud de la Organización de la Maratón de Costa Rica, se proceda con la prestación del servicio extraordinario y voluntario de Seguridad Ciudadana y Policía Municipal…"
-      },
-      {
-       "fecha": "2025-02-28",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE SAN JOSÉ Expediente:13-29-25.—Proceso: Disciplinario ordinario (Traslado de cargos).—Parte actora: Oficina de Asuntos Laborales.—Parte endilgada: Obed Rachid Jiménez Barrantes.—Cédula 1-11480645.—Sección: Dirección…"
-      },
-      {
-       "fecha": "2025-02-27",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE SAN JOSÉ Expediente:13-29-25.—Proceso: Disciplinario ordinario (Traslado de cargos).—Parte actora: Oficina de Asuntos Laborales.—Parte endilgada: Obed Rachid Jiménez Barrantes.—Cédula 1-11480645.—Sección: Dirección…"
-      },
-      {
-       "fecha": "2025-02-19",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE SAN JOSÉ DIRECCIÓN DE TALENTO HUMANO PUBLICACIÓN DE PRIMERA VEZ Expediente:16-29-25.—Proceso: Disciplinario ordinario (traslado de cargos). Parte actora: Oficina de asuntos laborales. Parte endilgada: Obed Rachid Jiménez…"
       }
      ],
      "partidas": null
@@ -3359,18 +3242,7 @@
      "sicop_monto": null,
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
-     "gaceta": [
-      {
-       "fecha": "2026-09-23",
-       "tipo": "tarifa",
-       "extracto": "MUNICIPALIDAD DE SAN RAMÓN CONCEJO MUNICIPAL El Concejo Municipal de la Municipalidad de San Ramón por medio del Acuerdo N° 10 de la Sesión N° 198 Ordinaria del 28 de julio del 2026, SE ACUERDA: en uso de la autonomía que le confiere la…"
-      },
-      {
-       "fecha": "2026-09-22",
-       "tipo": "tarifa",
-       "extracto": "MUNICIPALIDAD DE SAN RAMÓN CONCEJO MUNICIPAL El Concejo Municipal de la Municipalidad de San Ramón por medio del Acuerdo N° 10 de la Sesión N° 198 Ordinaria del 28 de julio del 2026, SE ACUERDA: en uso de la autonomía que le confiere la…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -3564,13 +3436,7 @@
      "sicop_monto": null,
      "sicop_fuera": 3,
      "sicop_ejemplos": [],
-     "gaceta": [
-      {
-       "fecha": "2025-10-27",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE TIBÁS El Concejo Municipal de Tibás, en su Acuerdo VII-2, en su sesión ordinaria N° 071, celebrada el 09 de setiembre de 2025, dispuso lo siguiente: Se conoce y se acuerda solicitar a la Secretaría del Concejo Municipal…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -3621,16 +3487,6 @@
        "fecha": "2026-03-11",
        "tipo": "audiencia",
        "extracto": "MUNICIPALIDAD DE TURRIALBA COMUNICA Segunda Publicación del Reglamento para el Uso y Préstamo del Parque Rafael Quesada Casal del Cantón Central de Turrialba. REGLAMENTO PARA EL USO Y PRESTAMO DEL PARQUE RAFAEL QUESADA CASAL DEL CANTÓN…"
-      },
-      {
-       "fecha": "2025-05-20",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE TURRIALBA COMUNICA REGLAMENTO INTERNO PARA EL OTORGAMIENTO Y USO DE UNIFORMES Y ZAPATOS DE LA MUNICIPALIDAD DE TURRIALBA Considerandos: 1.—Que los artículos 169 y 170 de la Constitución Política de la República de Costa…"
-      },
-      {
-       "fecha": "2025-03-10",
-       "tipo": "audiencia",
-       "extracto": "MUNICIPALIDAD DE TURRIALBA PROYECTO DE REGLAMENTO PARA LA ORGANIZACIÓN Y FUNCIONAMIENTO DEL SERVICIO INTEGRAL DE SEGURIDAD CIUDADANA Y CONTROL VIAL DE LA MUNICIPALIDAD DE TURRIALBA Por tanto, Con base en las potestades constitucionales…"
       }
      ],
      "partidas": null
@@ -3673,16 +3529,6 @@
        "fecha": "2026-09-30",
        "tipo": "audiencia",
        "extracto": "La Municipalidad de Upala, conforme al acuerdo No. 028 de la sesión No. 0198-2026 celebrada por el Concejo Municipal de Upala el 20 de agosto de 2026 y al acuerdo No. 018 de la sesión No. 02022026 celebrada el 03 de septiembre de 2026, que…"
-      },
-      {
-       "fecha": "2025-05-08",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE UPALA REGLAMENTO INTERNO PARA LA ORGANIZACIÓN Y FUNCIONAMIENTO DEL SERVICIO DE SEGURIDAD CIUDADANA Y CONTROL VIAL, DE LA MUNICIPALIDAD DE UPALA Con base en las potestades constitucionales establecidas en los artículos 169…"
-      },
-      {
-       "fecha": "2025-03-27",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE UPALA REGLAMENTO INTERNO PARA LA ORGANIZACIÓN Y FUNCIONAMIENTO DEL SERVICIO DE SEGURIDAD CIUDADANA Y CONTROL VIAL, DE LA MUNICIPALIDAD DE UPALA Con base en las potestades constitucionales establecidas en los artículos 169…"
       }
      ],
      "partidas": null
@@ -3730,8 +3576,8 @@
     "sicop_monto": 2310102197,
     "sicop_lineas": 129,
     "sicop_fuera": 59,
-    "gaceta": 33,
-    "con_gaceta": 20,
+    "gaceta": 25,
+    "con_gaceta": 17,
     "con_sicop": 29
    },
    "partidas_cubiertas": [
@@ -4006,13 +3852,7 @@
        "periodo": "02-2026"
       }
      ],
-     "gaceta": [
-      {
-       "fecha": "2025-05-21",
-       "tipo": "tarifa",
-       "extracto": "MUNICIPALIDAD DE CARTAGO El Concejo Municipal de Cartago, con sustento en Los artículos 169 y 170 de la constitución política, y en los artículos 13 Inciso C) y 43 del código municipal; aprobó en sesión ordinaria N°078-2025 del 29 de abril…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -4311,13 +4151,7 @@
      "sicop_monto": null,
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
-     "gaceta": [
-      {
-       "fecha": "2025-05-06",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE HOJANCHA El Concejo Municipal de Hojancha comunica acuerdo N° 03 de la sesión ordinaria número 036-2025, celebrada el 06 de enero del 2025, que textualmente dice: ACUERDO 3. En relación con el dictamen de la Comisión de…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -4556,11 +4390,6 @@
        "fecha": "2025-06-09",
        "tipo": "audiencia",
        "extracto": "MUNICIPALIDAD DE MORAVIA El Concejo de la Municipalidad de Moravia conforme Nº 0725-2025, acuerda lo siguiente: 1º—Conforme dispone el artículo 43 del Código Municipal, se somete a consulta pública no vinculante en el Diario Oficial La…"
-      },
-      {
-       "fecha": "2025-05-05",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE MORAVIA El Concejo de la Municipalidad de Moravia conforme acuerdo 0685-2025, aprueba de forma definitiva el siguiente reglamento: REGLAMENTO PARA EL OTORGAMIENTO DE PERMISOS PARA ACTIVIDADES O EVENTOS QUE REQUIERAN EL…"
       }
      ],
      "partidas": null
@@ -4682,13 +4511,7 @@
        "periodo": "10-2026"
       }
      ],
-     "gaceta": [
-      {
-       "fecha": "2025-01-31",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE PALMARES Concejo Municipal 1. En uso de sus facultades otorgadas en los artículos 4 inciso a), 13 incisos b) y c) y 83 del Código Municipal, 05 del Reglamento a la Ley Nº 8220, el Concejo de la Municipalidad de Palmares…"
-      }
-     ],
+     "gaceta": [],
      "partidas": null
     },
     {
@@ -5005,11 +4828,6 @@
        "extracto": "CONCEJO MUNICIPAL Para los efectos legales correspondientes, el Concejo Municipal de Santa Ana comunica que, en la Sesión Ordinaria N° 121 celebrada el 25 de agosto del 2026, artículo VI, Iniciativas de la Alcaldía, acuerdo número 18…"
       },
       {
-       "fecha": "2025-04-30",
-       "tipo": "tarifa",
-       "extracto": "MUNICIPALIDAD DE SANTA ANA CONCEJO MUNICIPAL El Concejo Municipal de Santa Ana en la Sesión Ordinaria N° 47, celebrada el martes 25 de marzo de 2025, en el Artículo VII, Dictámenes de Comisiones, Acuerdo número 24, aprobó definitivamente…"
-      },
-      {
        "fecha": "2025-02-12",
        "tipo": "reglamento",
        "extracto": "MUNICIPALIDAD DE SANTA ANA NOTIFICACIÓN POR EDICTO PUBLICACIÓN DE TERCERA VEZ La Municipalidad de Santa Ana, de conformidad con las facultades que le confiere a la Ley General de la Administración Pública N° 6227, en el artículo 241…"
@@ -5186,21 +5004,6 @@
        "fecha": "2026-10-16",
        "tipo": "otro",
        "extracto": "AVISO El Concejo Municipal de la Municipalidad de Tibás, mediante Acuerdo VII-1 adoptado en la Sesión Ordinaria N° 115, celebrada el 14 de julio de 2026, con fundamento en los artículos 4, 13 incisos a) y p), 17 inciso a) y 45 del Código…"
-      },
-      {
-       "fecha": "2026-03-17",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE TIBÁS Apertura Procedimiento Ordinario Disciplinario N° 03-2025, seguido en contra del funcionario Christopher López Valverde, en el expediente interno N° 25-025-(ea)-1. Municipalidad de Tibás.—Órgano Director de…"
-      },
-      {
-       "fecha": "2026-03-16",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE TIBÁS Apertura Procedimiento Ordinario Disciplinario N° 03-2025, seguido en contra del funcionario Christopher López Valverde, en el expediente interno N° 25-025-(ea)-1. Municipalidad de Tibás.—Órgano Director de…"
-      },
-      {
-       "fecha": "2026-02-26",
-       "tipo": "reglamento",
-       "extracto": "MUNICIPALIDAD DE TIBÁS Apertura Procedimiento Ordinario Disciplinario No. 03-2025 seguido en contra del funcionario Christopher López Valverde en el Expediente Interno N° 25025-(ea)-1. Municipalidad de Tibás. Órgano Director de…"
       }
      ],
      "partidas": null

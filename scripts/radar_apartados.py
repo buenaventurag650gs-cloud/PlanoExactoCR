@@ -50,6 +50,13 @@ TIPOS_BASE = [
     ("contratación", re.compile(r"licitaci[oó]n|contrataci[oó]n|adjudicaci[oó]n", re.I)),
 ]
 
+# Un proceso disciplinario contra un funcionario nombra el departamento donde trabaja
+# ("Policía Municipal", "Alcantarillado Sanitario") tantas veces como un acto de
+# verdad sobre ese servicio, y pasa el umbral de menciones igual. Para "seguridad"
+# esto era el 58% de lo que se detectaba: el nombre del puesto es el mismo que el del
+# servicio. No es un acto sobre el servicio, es un trámite de personal.
+DISCIPLINARIO = re.compile(r"disciplinari|traslado de cargos|asuntos laborales", re.I)
+
 # Los documentos del SIPP que sirven para leer la partida, en orden de preferencia: la
 # liquidación es el cierre del año; si no está, el informe de ejecución.
 DOC_PARTIDA = ["Liquidación Presupuestaria", "Informes de ejecución"]
@@ -235,7 +242,7 @@ def armar_tema(clave: str, cfg: dict, indice, revision, programas, gaceta) -> di
     for r in gaceta.get("registros", []):
         cod = (r.get("canton") or {}).get("cod")
         texto = r.get("texto") or ""
-        if not cod or len(patron.findall(texto)) < 3:
+        if not cod or len(patron.findall(texto)) < 3 or DISCIPLINARIO.search(texto):
             continue
         publicaciones[cod].append({
             "fecha": r.get("fecha"),
