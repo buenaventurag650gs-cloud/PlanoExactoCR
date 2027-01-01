@@ -21,7 +21,7 @@
           "filtrar_canton": true,
           "campo_nombre": "DISTRITO",
           "campo_canton": "CANTÓN",
-          "nota": "Límite distrital oficial (DTA). Antes se usaba data/distritos.geojson, cuantizado a 1/1000° (~100 m): por eso los polígonos salían angulares. Esta capa trae cientos a miles de vértices por distrito y el nombre oficial en DISTRITO."
+          "nota": "Límite distrital oficial (DTA). Antes se usaba data/distritos.geojson, cuantizado a 1/1000° (~100 m): por eso los polígonos salían angulares. Esta capa trae cientos a miles de vértices por distrito y el nombre oficial en DISTRITO. 2027-01-01: geos.snitcr.go.cr (familia IGN_5/IGN_5_CO, de donde sale esta capa junto con Red hídrica, Red vial cantonal/nacional, Vía férrea, Puentes y Curvas de nivel 10m) está respondiendo 520 (\"el geoservicio no respondió\") para cualquier cantón ahorita, no solo para los pesados — se probó directo, sin pasar por el geoproxy. Por eso estas capas salen vacías en cualquier mapa que dependa de este servidor mientras dure la caída; el código ya maneja el 520 como el error que es (no lo cachea como bueno) y se autorepara en cuanto el gobierno lo levante."
         },
         {
           "nombre": "Zona marítimo terrestre",
@@ -151,7 +151,8 @@
           "nombre": "Áreas silvestres protegidas",
           "archivo": "https://geos1pne.sirefor.go.cr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=areas_silvestres_protegidas&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "SINAC (SNIT, capa oficial, uso libre)",
-          "estado": "disponible"
+          "estado": "disponible",
+          "nota": "2027-01-01: mismo geoservicio caído que Cobertura forestal 2023 (ver su nota) — geos1pne.sirefor.go.cr no responde ahorita, por eso esta capa también sale vacía."
         },
         {
           "nombre": "Territorios indígenas",
@@ -164,7 +165,8 @@
           "nombre": "Corredores biológicos",
           "archivo": "https://geos1pne.sirefor.go.cr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=corredoresbiologicos&outputFormat=application/json&srsName=EPSG:4326",
           "fuente": "SINAC (SNIT, capa oficial, uso libre)",
-          "estado": "disponible"
+          "estado": "disponible",
+          "nota": "2027-01-01: mismo geoservicio caído que Cobertura forestal 2023 (ver su nota) — geos1pne.sirefor.go.cr no responde ahorita, por eso esta capa también sale vacía."
         },
         {
           "nombre": "Patrimonio Natural del Estado",
