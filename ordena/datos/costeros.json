@@ -2315,5 +2315,117 @@
       "base": "Artículo 1 de la Ley 6043; Procuraduría General de la República, dictamen C-132-2019 del 14 de mayo de 2019.",
       "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023"
     }
+  },
+  "zonificacionPRC": {
+    "_nota": "Los tipos de zona de un plan regulador costero (PRC) no los inventa cada municipalidad ni cada ICT: los fija, como catálogo único y nacional, el Manual para la Elaboración de Planes Reguladores Costeros en la ZMT (ICT + INVU; acuerdos de Junta Directiva SJD-616-2012 y SJD-039-2013, que modifican y actualizan el reglamento publicado en La Gaceta N°52 del 16 de marzo de 2010). Cada PRC elige cuáles de estas zonas usar y dónde dibujarlas, pero no crea códigos nuevos. No confundir con las zonas del transecto del plan territorial (datos/zonas.json): son instrumentos distintos (Ley 6043 vs Ley 4240) con catálogos distintos.",
+    "fuente": "faolex.fao.org/docs/pdf/cos122380.pdf (Manual, febrero de 2013) ; faolex.fao.org/docs/pdf/cos116352.pdf (texto de la modificación de 2012)",
+    "aptitudTuristica": [
+      {
+        "codigo": "TAN",
+        "grupo": "T — Zona de Desarrollo Turístico",
+        "nombre": "Área núcleo de atracciones turísticas",
+        "descripcion": "Centro de la zona turística: instalaciones comerciales, parques recreativos y servicios públicos para el disfrute de quien visita."
+      },
+      {
+        "codigo": "TAP",
+        "grupo": "T — Zona de Desarrollo Turístico",
+        "nombre": "Área planificada para el desarrollo turístico",
+        "descripcion": "Empresas de hospedaje y restaurantes; el manual la subdivide en baja y alta densidad (TAP BD / TAP AD) según el lote y la altura permitida."
+      },
+      {
+        "codigo": "MIX",
+        "grupo": "M — Zona Mixta",
+        "nombre": "Área mixta para el turismo y la comunidad",
+        "descripcion": "Hospedaje, restaurantes, comercio y vivienda comunitaria, en densidades medias o altas."
+      },
+      {
+        "codigo": "EPC",
+        "grupo": "E — Zona Especial",
+        "nombre": "Pueblo costero",
+        "descripcion": "Comunidades con arraigo histórico dedicadas sobre todo a la pesca artesanal y pequeños negocios, con sus servicios comunitarios."
+      },
+      {
+        "codigo": "CAN",
+        "grupo": "C — Zona para la Comunidad",
+        "nombre": "Área núcleo para la comunidad",
+        "descripcion": "Instalaciones públicas y comerciales para la población local."
+      },
+      {
+        "codigo": "CAR",
+        "grupo": "C — Zona para la Comunidad",
+        "nombre": "Área residencial comunitaria",
+        "descripcion": "Vivienda para la población local, con pequeños negocios permitidos."
+      },
+      {
+        "codigo": "CBP",
+        "grupo": "C — Zona para la Comunidad",
+        "nombre": "Base para pescadores artesanales",
+        "descripcion": "Centro de acopio y atraque de botes."
+      },
+      {
+        "codigo": "OAC",
+        "grupo": "O — Otras zonas",
+        "nombre": "Área para cooperativas",
+        "descripcion": "Instalaciones de recreo y descanso de agrupaciones sin fines de lucro."
+      },
+      {
+        "codigo": "OAV",
+        "grupo": "O — Otras zonas",
+        "nombre": "Área para vialidades",
+        "descripcion": "Calles, senderos y estacionamientos dentro del área restringida de la ZMT."
+      },
+      {
+        "codigo": "FAD",
+        "grupo": "F — Zona Futura",
+        "nombre": "Área para desarrollo futuro",
+        "descripcion": "Reservada para usos que se definirán en una actualización posterior del plan."
+      },
+      {
+        "codigo": "PA",
+        "grupo": "P — Zona de Protección",
+        "nombre": "Área para protección",
+        "descripcion": "Zonas naturales, históricas o arqueológicas, franjas de ríos y nacientes, y áreas de riesgo. Solo admite senderos, miradores y reforestación."
+      }
+    ],
+    "aptitudNoTuristica": [
+      {
+        "codigo": "PAI",
+        "grupo": "Zona de producción agroindustrial",
+        "nombre": "Producción agrícola, ganadera e industrial",
+        "descripcion": "Lotes grandes para agricultura, ganadería e industria."
+      },
+      {
+        "codigo": "PA",
+        "grupo": "Zona de Protección",
+        "nombre": "Área para protección",
+        "descripcion": "Igual que en la zonificación turística."
+      },
+      {
+        "codigo": "CAN/CAR/CBP",
+        "grupo": "Zona para la Comunidad",
+        "nombre": "Igual que en la zonificación turística",
+        "descripcion": "Igual que en la zonificación turística."
+      },
+      {
+        "codigo": "MIX",
+        "grupo": "Zona Mixta",
+        "nombre": "Igual que en la zonificación turística",
+        "descripcion": "Igual que en la zonificación turística."
+      },
+      {
+        "codigo": "TAN",
+        "grupo": "Zona de Desarrollo Turístico",
+        "nombre": "Igual que en la zonificación turística",
+        "descripcion": "Igual que en la zonificación turística."
+      },
+      {
+        "codigo": "OAV",
+        "grupo": "Otras zonas",
+        "nombre": "Igual que en la zonificación turística",
+        "descripcion": "Igual que en la zonificación turística."
+      }
+    ],
+    "inconsistenciaDelManual": "El propio Manual dice que la zonificación NO turística tiene 'cinco zonas', pero su tabla lista seis (en otra copia del mismo texto, siete). Además, en esa tabla la categoría agroindustrial aparece rotulada como '[P]', aunque su sigla en el cuerpo del texto es PAI. Se documenta la discrepancia tal cual aparece en la fuente oficial, en vez de resolverla por cuenta propia.",
+    "pendiente": "Este catálogo es nacional y general; falta el trabajo sector por sector de leer, para cada uno de los 95 sectores, cuáles de estas zonas usa realmente y dónde (eso solo lo tiene el reglamento propio de cada PRC, vía SINALEVI o la lámina del ICT)."
   }
 }

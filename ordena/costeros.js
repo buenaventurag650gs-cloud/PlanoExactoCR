@@ -314,6 +314,58 @@
     cont.appendChild(ul);
   }
 
+  // Catálogo de tipos de zona de un PRC (datos/costeros.json, zonificacionPRC): lo fija el
+  // Manual ICT+INVU para todo el país, no cada sector — por eso se muestra una sola vez, aparte
+  // del detalle sector por sector, que todavía no dice qué zonas tiene cada PRC en concreto.
+  function pintarZonificacion() {
+    var cont = document.getElementById("zonificacion");
+    if (!cont) return;
+    cont.innerHTML = "";
+    var z = DATOS.zonificacionPRC;
+    if (!z) return;
+
+    var h2 = document.createElement("h2");
+    h2.innerHTML = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/></svg></span>';
+    h2.appendChild(document.createTextNode("Qué significan los códigos de zona"));
+    cont.appendChild(h2);
+
+    var p = document.createElement("p");
+    texto(p, "Estos son los únicos tipos de zona que puede tener un plan regulador costero: los fija, " +
+      "para todo el país, el Manual para la Elaboración de Planes Reguladores Costeros del ICT e INVU. " +
+      "Cada PRC elige cuáles usar y dónde, pero no inventa códigos nuevos. Todavía no tenemos, sector por " +
+      "sector, cuáles de estas zonas usa cada PRC en concreto.");
+    cont.appendChild(p);
+
+    var detZ = document.createElement("details");
+    var sumZ = document.createElement("summary");
+    texto(sumZ, "Ver el catálogo completo (" + z.aptitudTuristica.length + " zonas de aptitud turística)");
+    detZ.appendChild(sumZ);
+
+    var ulZ = document.createElement("ul");
+    ulZ.className = "gacetas-lista";
+    z.aptitudTuristica.forEach(function (zz) {
+      var li = document.createElement("li");
+      var b = document.createElement("b");
+      texto(b, zz.codigo + " — " + zz.nombre);
+      li.appendChild(b);
+      var pz = document.createElement("p");
+      pz.className = "mut";
+      texto(pz, zz.descripcion + " (" + zz.grupo + ")");
+      li.appendChild(pz);
+      ulZ.appendChild(li);
+    });
+    detZ.appendChild(ulZ);
+    cont.appendChild(detZ);
+
+    if (z.inconsistenciaDelManual) {
+      var avisoZ = document.createElement("p");
+      avisoZ.className = "mut";
+      texto(avisoZ, z.inconsistenciaDelManual);
+      cont.appendChild(avisoZ);
+    }
+  }
+
   function pintarFuentes() {
     var cont = document.getElementById("fuentes");
     cont.innerHTML = "";
@@ -345,6 +397,7 @@
       PLANOS = aplanar(d);
       pintarTodos();
       pintarRegimenes();
+      pintarZonificacion();
       pintarFuentes();
       pintarMapa(PLANOS);
       var caja = document.getElementById("q");
