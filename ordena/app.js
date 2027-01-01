@@ -211,8 +211,22 @@
         fillColor: color,
         fillOpacity: aprox ? 0.45 : 0.9
       });
-      m.bindPopup("<b>" + String(s.sector).replace(/[<>&]/g, "") + "</b>" +
-        (aprox ? "<br><span style=\"opacity:.7\">Ubicación aproximada (centro del cantón)</span>" : ""));
+      var popHtml = "<b>" + String(s.sector).replace(/[<>&]/g, "") + "</b>" +
+        (aprox ? "<br><span style=\"opacity:.7\">Ubicación aproximada (centro del cantón)</span>" : "");
+      // Enlaces directos a la cartografía/norma de ESTE sector cuando se tienen (datos/
+      // costeros.json, campo "documentos"); si no, al menos el título de lo que el ICT
+      // publica, y siempre un enlace a la ficha completa en costeros.html (con el sector
+      // ya buscado), que es donde vive el detalle que no cabe en un popup.
+      if (s.documentos && s.documentos.length) {
+        popHtml += "<br>" + s.documentos.map(function (doc) {
+          return "<a href=\"" + String(doc.url).replace(/[<>&"]/g, "") + "\" target=\"_blank\" rel=\"noopener\">" +
+            String(doc.titulo).replace(/[<>&]/g, "") + " →</a>";
+        }).join("<br>");
+      } else if (s.documentosICT && s.documentosICT.length) {
+        popHtml += "<br><span style=\"opacity:.7\">Publica el ICT: " + String(s.documentosICT.join("; ")).replace(/[<>&]/g, "") + "</span>";
+      }
+      popHtml += "<br><a href=\"costeros.html?q=" + encodeURIComponent(s.sector) + "\">Ver ficha completa →</a>";
+      m.bindPopup(popHtml);
       m.addTo(mapa);
       puntos.push([s.ubicacion.lat, s.ubicacion.lon]);
     });

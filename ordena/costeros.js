@@ -233,6 +233,39 @@
     return v || null;
   }
 
+  function esc(s) { return String(s == null ? "" : s).replace(/[<>&]/g, function (c) { return c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&amp;"; }); }
+
+  // Contenido del popup de un punto: el nombre, el estado y, si se tienen, los enlaces
+  // directos a la cartografía y el texto normativo de ESE sector (r.enlaces, del campo
+  // "documentos" de costeros.json). Cuando no hay enlace directo pero el ICT sí dice qué
+  // publica (r.docs), se muestra el título igual, sin inventar un enlace que no se tiene.
+  function popupSector(r, aprox) {
+    var html = "<b>" + esc(r.sector) + "</b><br>" + esc(bonito(r.canton).trim());
+    var e = ESTADOS[r.estado] || ESTADOS.sin_confirmar;
+    html += " · " + esc(e.etq);
+    if (aprox) html += "<br><span style=\"opacity:.7\">Ubicación aproximada (centro del cantón)</span>";
+    if (r.enlaces && r.enlaces.length) {
+      html += "<br>" + r.enlaces.map(function (en) {
+        return "<a href=\"" + esc(en.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(en.titulo) + " →</a>";
+      }).join("<br>");
+    } else if (r.docs && r.docs.length) {
+      html += "<br><span class=\"mut\">Publica el ICT: " + esc(r.docs.join("; ")) + " (sin enlace directo propio; ver ficha).</span>";
+    }
+    return html;
+  }
+
+  // Al hacer clic en un punto, además de abrir el popup con los enlaces que haya, se lleva
+  // la búsqueda a ese sector y se desplaza a su ficha completa: así un clic en el mapa
+  // siempre termina en el detalle (nota, documentos, gaceta), no solo en el punto.
+  function irAFicha(r) {
+    var caja = document.getElementById("q");
+    if (!caja) return;
+    caja.value = r.sector;
+    buscar(r.sector);
+    var res = document.getElementById("resultados");
+    if (res) res.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function pintarMapa(filas) {
     var cont = document.getElementById("mapaCostero");
     if (!cont || typeof L === "undefined") return;
@@ -258,10 +291,8 @@
         fillColor: color,
         fillOpacity: aprox ? 0.45 : 0.9
       });
-      var pop = "<b>" + r.sector + "</b><br>" + bonito(r.canton).trim() +
-        " · " + e.etq +
-        (aprox ? "<br><span style=\"opacity:.7\">Ubicación aproximada (centro del cantón)</span>" : "");
-      marcador.bindPopup(pop);
+      marcador.bindPopup(popupSector(r, aprox));
+      marcador.on("click", function () { irAFicha(r); });
       marcador.addTo(mapa);
       puntos.push([r.ubicacion.lat, r.ubicacion.lon]);
     });
