@@ -121,12 +121,13 @@ async function geoproxy(url, request) {
   try {
     const cabeceras = { accept: "application/json, */*" };
     if (rango) cabeceras.range = rango;
-    upstream = await fetch(u.toString(), {
-      method: "GET",
-      headers: cabeceras,
-      // Los servidores del SNIT a veces tardan; el Worker tiene su propio límite.
-      cf: rango ? {} : { cacheTtl: 3600, cacheEverything: true },
-    });
+    // "cacheEverything" aquí (además del cache.put explícito de más abajo) hacía que un 200
+    // engañoso (ver cuerpoValido) quedara cacheado por Cloudflare a nivel de subpedido, por
+    // fuera del control de este código: aunque cuerpoValido diga que no es válido y nunca se
+    // llame a cache.put, ese subpedido ya había quedado guardado igual. Por eso ya no se usa
+    // — el cache.put explícito de abajo, que sí revisa validez primero, alcanza para el mismo
+    // efecto (servir rápido la segunda vez) sin ese agujero.
+    upstream = await fetch(u.toString(), { method: "GET", headers: cabeceras });
   } catch (e) {
     return new Response(`No se pudo contactar el geoservicio: ${e}`, { status: 502, headers: CORS });
   }
