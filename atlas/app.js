@@ -637,6 +637,18 @@
       datosCapa.set(nombre, fc);
       return fc;
     }
+    // Áreas de protección de la Ley Forestal art. 33 (M1.1.08 y M1.1.09): se derivan acá de
+    // la red hídrica y del registro de nacientes, no existen como capa publicada.
+    if (c && c.calculada === 'proteccion_nacientes') {
+      const fc = await proteccionNacientesFC();
+      datosCapa.set(nombre, fc);
+      return fc;
+    }
+    if (c && c.calculada === 'proteccion_rios') {
+      const fc = await proteccionRiosFC();
+      datosCapa.set(nombre, fc);
+      return fc;
+    }
     const archivo = archivoDeCapa(c);
     let fc = null;
     if (c && archivo && !String(archivo).startsWith('api:')) {
@@ -5134,6 +5146,84 @@
     // El filtro de arriba usa un rectángulo (con holgura) en vez del contorno real del cantón,
     // así que puede traer puntos de fuera; soloCanton() recorta al polígono exacto.
     return soloCanton({ type: 'FeatureCollection', features });
+  }
+
+  /* ---------- áreas de protección de la Ley Forestal (M1.1.08 y M1.1.09) ----------
+     El artículo 33 de la Ley Forestal 7575 declara área de protección, por ley y sin que
+     nadie tenga que declararlo caso por caso:
+       a) un radio de 100 m alrededor de las nacientes permanentes;
+       b) una franja a ambos lados de ríos, quebradas y arroyos: 15 m en zona rural si el
+          terreno es plano, 50 m si el terreno es quebrado, y 10 m en zona urbana.
+     Son las dos condicionantes que después se copian al Reglamento de Desarrollo Sostenible,
+     así que conviene verlas dibujadas desde el EsIVA y no hasta la propuesta.
+
+     Lo que sale de acá es un PUNTO DE PARTIDA, no el retiro definitivo: el cauce del IGN
+     1:5.000 está generalizado, el nacimiento viene del registro de concesiones (no todos los
+     nacimientos están concesionados) y la pendiente sale de un modelo de elevación de ~30 m.
+     El retiro que se inscribe se levanta en campo. Eso se dice en la nota de cada capa y en
+     la descripción de cada lámina, para que nadie lo tome por un deslinde. */
+
+  // M1.1.09: radio de 100 m alrededor de cada naciente registrada.
+  async function proteccionNacientesFC() {
+    const fuentes = await pozosManantialesConcesionesFC();
+    const nacientes = ((fuentes && fuentes.features) || [])
+      .filter((f) => (f.properties || {})._tipo_fuente === 'Manantial');
+    const features = [];
+    nacientes.forEach((f) => {
+      let anillo = null;
+      try { anillo = turf.buffer(f, 100, { units: 'meters', steps: 24 }); } catch (e) { anillo = null; }
+      if (!anillo || !anillo.geometry) return;
+      const p = f.properties || {};
+      anillo.properties = {
+        _clase: 'Protección de naciente (100 m)',
+        _retiro_m: 100,
+        _regla: 'Ley Forestal 7575, art. 33 inc. a',
+        nombre_fuente: p.nombre_fuente || null,
+        estado_expediente: p.estado_expediente || null,
+      };
+      features.push(anillo);
+    });
+    return { type: 'FeatureCollection', features };
+  }
+
+  // M1.1.08: franja de protección a ambos lados de los cauces. El ancho lo decide la
+  // pendiente del terreno en el propio cauce (Horn sobre el DEM, el mismo método del mapa de
+  // pendientes): 50 m donde pasa del 40 % —"terreno quebrado" en la ley— y 15 m donde no.
+  // El caso urbano de 10 m no se aplica solo: exige el límite de la zona urbana que fija el
+  // plan, que es justo lo que todavía no existe cuando se arma el EsIVA.
+  const PROTECCION_RIOS_MAX = 4000;   // tope de cauces a los que se les calcula la franja
+  async function proteccionRiosFC() {
+    const red = await obtenerDatos('Red hídrica');
+    const lineas = ((red && red.features) || []).filter((f) => f.geometry
+      && (f.geometry.type === 'LineString' || f.geometry.type === 'MultiLineString'));
+    if (!lineas.length) return { type: 'FeatureCollection', features: [] };
+    if (lineas.length > PROTECCION_RIOS_MAX) {
+      console.warn(`[protección de ríos] ${lineas.length} cauces: se calculan los primeros `
+        + `${PROTECCION_RIOS_MAX} para no congelar el navegador`);
+    }
+    const elev = cantonSel ? await elevacionDe(bboxDe(cantonSel), 64) : null;
+    const features = [];
+    lineas.slice(0, PROTECCION_RIOS_MAX).forEach((f) => {
+      let centro = null;
+      try { centro = turf.centroid(f).geometry.coordinates; } catch (e) { centro = null; }
+      const pct = centro ? pendienteEnPunto(elev, centro[0], centro[1]) : null;
+      const quebrado = Number.isFinite(pct) && pct >= 40;
+      const retiro = quebrado ? 50 : 15;
+      let banda = null;
+      try { banda = turf.buffer(f, retiro, { units: 'meters', steps: 8 }); } catch (e) { banda = null; }
+      if (!banda || !banda.geometry) return;
+      const p = f.properties || {};
+      banda.properties = {
+        _clase: quebrado ? 'Protección de cauce, terreno quebrado (50 m)'
+                         : 'Protección de cauce, terreno plano u ondulado (15 m)',
+        _retiro_m: retiro,
+        _pendiente_pct: Number.isFinite(pct) ? Math.round(pct) : null,
+        _regla: 'Ley Forestal 7575, art. 33 inc. b',
+        nombre: p.nom_ofi || p.NOMBRE || null,
+      };
+      features.push(banda);
+    });
+    return { type: 'FeatureCollection', features };
   }
 
   // Permeabilidad relativa por unidad litológica (M1.1.06, factor O del método GOD). La

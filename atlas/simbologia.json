@@ -974,7 +974,15 @@
       "geom": "poligono",
       "rangos": {
         "campo": "cambio_anual_pct",
-        "breaks": [-100, 0, 3, 6, 9, 13, 100],
+        "breaks": [
+          -100,
+          0,
+          3,
+          6,
+          9,
+          13,
+          100
+        ],
         "colores": [
           "#6baed6",
           "#ffffb2",
@@ -1002,7 +1010,15 @@
       "geom": "poligono",
       "rangos": {
         "campo": "cambio_relativo_pp",
-        "breaks": [-100, -5, -2, 0, 2, 5, 100],
+        "breaks": [
+          -100,
+          -5,
+          -2,
+          0,
+          2,
+          5,
+          100
+        ],
         "colores": [
           "#8c510a",
           "#d8b365",
@@ -1030,7 +1046,15 @@
       "geom": "poligono",
       "rangos": {
         "campo": "valor_base_usd_m2",
-        "breaks": [0, 5, 15, 30, 70, 160, 100000000],
+        "breaks": [
+          0,
+          5,
+          15,
+          30,
+          70,
+          160,
+          100000000
+        ],
         "colores": [
           "#f6e8c3",
           "#e6d2a0",
@@ -1058,7 +1082,15 @@
       "geom": "poligono",
       "rangos": {
         "campo": "valor_ont_crc_m2",
-        "breaks": [0, 9000, 19000, 35000, 85000, 150000, 100000000],
+        "breaks": [
+          0,
+          9000,
+          19000,
+          35000,
+          85000,
+          150000,
+          100000000
+        ],
         "colores": [
           "#feebe2",
           "#fcc5c0",
@@ -1349,8 +1381,23 @@
       "geom": "poligono",
       "rangos": {
         "campo": "siniestros_por_km2",
-        "breaks": [0, 0.06, 0.2, 0.6, 5, 30, 1000],
-        "colores": ["#fee5d9", "#fcbba1", "#fc9272", "#fb6a4a", "#de2d26", "#a50f15"],
+        "breaks": [
+          0,
+          0.06,
+          0.2,
+          0.6,
+          5,
+          30,
+          1000
+        ],
+        "colores": [
+          "#fee5d9",
+          "#fcbba1",
+          "#fc9272",
+          "#fb6a4a",
+          "#de2d26",
+          "#a50f15"
+        ],
         "etiquetas": [
           "menos de 0,06/km²",
           "0,06 a 0,2/km²",
@@ -1370,8 +1417,23 @@
       "geom": "poligono",
       "rangos": {
         "campo": "infracciones",
-        "breaks": [0, 10, 50, 150, 400, 1000, 100000000],
-        "colores": ["#f2f0f7", "#dadaeb", "#bcbddc", "#9e9ac8", "#756bb1", "#54278f"],
+        "breaks": [
+          0,
+          10,
+          50,
+          150,
+          400,
+          1000,
+          100000000
+        ],
+        "colores": [
+          "#f2f0f7",
+          "#dadaeb",
+          "#bcbddc",
+          "#9e9ac8",
+          "#756bb1",
+          "#54278f"
+        ],
         "etiquetas": [
           "menos de 10/año",
           "10 a 50/año",
@@ -1391,8 +1453,23 @@
       "geom": "linea",
       "rangos": {
         "campo": "siniestros_con_victimas",
-        "breaks": [0, 1, 2, 3, 5, 10, 100000],
-        "colores": ["#fee5d9", "#fcbba1", "#fc9272", "#fb6a4a", "#de2d26", "#a50f15"],
+        "breaks": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          10,
+          100000
+        ],
+        "colores": [
+          "#fee5d9",
+          "#fcbba1",
+          "#fc9272",
+          "#fb6a4a",
+          "#de2d26",
+          "#a50f15"
+        ],
         "etiquetas": [
           "0 (sin dato)",
           "1 siniestro",
@@ -1412,8 +1489,23 @@
       "geom": "poligono",
       "rangos": {
         "campo": "pct_area_baldia",
-        "breaks": [0, 1, 3, 7, 15, 30, 100],
-        "colores": ["#ffffd4", "#fed98e", "#fe9929", "#d95f0e", "#993404", "#662506"],
+        "breaks": [
+          0,
+          1,
+          3,
+          7,
+          15,
+          30,
+          100
+        ],
+        "colores": [
+          "#ffffd4",
+          "#fed98e",
+          "#fe9929",
+          "#d95f0e",
+          "#993404",
+          "#662506"
+        ],
         "etiquetas": [
           "menos de 1% del barrio",
           "1 a 3%",
@@ -1433,8 +1525,23 @@
       "geom": "poligono",
       "rangos": {
         "campo": "densidad_2025",
-        "breaks": [0, 2000, 5000, 10000, 20000, 40000, 1000000],
-        "colores": ["#ffffcc", "#a1dab4", "#41b6c4", "#2c7fb8", "#253494", "#081d58"],
+        "breaks": [
+          0,
+          2000,
+          5000,
+          10000,
+          20000,
+          40000,
+          1000000
+        ],
+        "colores": [
+          "#ffffcc",
+          "#a1dab4",
+          "#41b6c4",
+          "#2c7fb8",
+          "#253494",
+          "#081d58"
+        ],
         "etiquetas": [
           "menos de 2 000 hab/km²",
           "2 000 a 5 000",
@@ -1444,6 +1551,35 @@
           "más de 40 000 hab/km²"
         ],
         "otro": "#eeeeee"
+      }
+    },
+    "Áreas de protección de ríos y quebradas (M1.1.08)": {
+      "color": "#1d91c0",
+      "trazo": "solido",
+      "peso": 0.3,
+      "relleno": 0.55,
+      "geom": "poligono",
+      "categorias": {
+        "campo": "_clase",
+        "valores": {
+          "Protección de cauce, terreno plano u ondulado (15 m)": "#41b6c4",
+          "Protección de cauce, terreno quebrado (50 m)": "#225ea8"
+        },
+        "otro": "#969696"
+      }
+    },
+    "Áreas de protección de nacientes (M1.1.09)": {
+      "color": "#7fcdbb",
+      "trazo": "solido",
+      "peso": 0.4,
+      "relleno": 0.6,
+      "geom": "poligono",
+      "categorias": {
+        "campo": "_clase",
+        "valores": {
+          "Protección de naciente (100 m)": "#7fcdbb"
+        },
+        "otro": "#969696"
       }
     }
   }

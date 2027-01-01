@@ -926,6 +926,22 @@
           "fuente": "Dirección de Agua (MINAE) — GeoServer",
           "estado": "disponible",
           "nota": "Las 5 unidades en que la Dirección de Agua divide el país."
+        },
+        {
+          "nombre": "Áreas de protección de ríos y quebradas (M1.1.08)",
+          "archivo": null,
+          "calculada": "proteccion_rios",
+          "fuente": "Derivada de la Red hídrica del IGN 1:5.000 (SNIT) con el ancho del art. 33 inc. b de la Ley Forestal 7575; la pendiente del cauce se muestrea del modelo de elevación (~30 m, método de Horn)",
+          "estado": "parcial",
+          "nota": "Mapa M1.1.08. Franja de protección a ambos lados del cauce: 15 m donde el terreno es plano u ondulado y 50 m donde la pendiente pasa del 40 % ('terreno quebrado' en la ley). El caso urbano de 10 m NO se aplica acá, porque depende del límite de zona urbana que fija el propio plan y todavía no existe cuando se arma el EsIVA. Es un punto de partida, no un deslinde: el cauce del IGN está generalizado y la pendiente sale de un modelo de ~30 m, así que el retiro que se inscribe se levanta en campo."
+        },
+        {
+          "nombre": "Áreas de protección de nacientes (M1.1.09)",
+          "archivo": null,
+          "calculada": "proteccion_nacientes",
+          "fuente": "Derivada del registro de concesiones de agua de la Dirección de Agua (MINAE), captaciones TIPO_FUENTE='NACIMIENTO', con el radio del art. 33 inc. a de la Ley Forestal 7575",
+          "estado": "parcial",
+          "nota": "Mapa M1.1.09. Radio de 100 m alrededor de cada naciente registrada. Solo salen las nacientes CONCESIONADAS: las que no tienen trámite no están en el registro, y son muchas. Completar con el inventario de la ASADA y del AyA y con recorrido de campo; mientras tanto, la capa muestra el piso, no el total."
         }
       ]
     },

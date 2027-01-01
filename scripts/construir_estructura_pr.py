@@ -578,12 +578,20 @@ MAPAS = [
      "nacionales (pendiente del DEM, cobertura, zona de vida y una clasificación propia "
      "de textura por suborden de suelo), sin pruebas de infiltración reales ni el balance "
      "mensual completo"),
-    ("M1.1.08", "Protección de ríos y quebradas", 3, "atlas", None, False, None,
-     "Áreas de protección legal (Ley Forestal art. 33). Capa dinámica: falta calcular "
-     "el retiro sobre la hidrografía (base_hidrica)"),
-    ("M1.1.09", "Protección de nacientes", 3, "atlas", None, False, None,
-     "Áreas de protección legal. Capa dinámica: requiere el inventario de nacientes "
-     "(AyA/SENARA) para calcular el radio de protección"),
+    ("M1.1.08", "Protección de ríos y quebradas", 3, "atlas", "geo_proteccion_rios",
+     False, None,
+     "Área de protección legal del art. 33 inc. b de la Ley Forestal, calculada sobre la "
+     "red hídrica: 15 m a cada lado en terreno plano u ondulado y 50 m donde la pendiente "
+     "pasa del 40 %. 2027-01-01: se construyó la lámina (antes el índice la prometía y el "
+     "atlas no la dibujaba). Es punto de partida para campo, no deslinde: el cauce del IGN "
+     "1:5.000 viene generalizado y la pendiente sale de un modelo de ~30 m. El caso urbano "
+     "de 10 m queda fuera porque depende del límite urbano que fija el propio plan"),
+    ("M1.1.09", "Protección de nacientes", 3, "atlas", "geo_proteccion_nacientes",
+     False, None,
+     "Área de protección legal del art. 33 inc. a de la Ley Forestal: radio de 100 m "
+     "alrededor de cada naciente. 2027-01-01: se construyó la lámina a partir del registro "
+     "de concesiones de la Dirección de Agua. Salen solo las nacientes CONCESIONADAS, que "
+     "son el piso: completar con el inventario de la ASADA y del AyA y con campo"),
     # Radios operativos de pozos también tiene lámina real (geo_radios_pozos); mismo caso
     # que 1.1.07: el enlace se recupera del catálogo, no se inventa.
     ("M1.1.10", "Radios operativos de pozos", 3, "atlas", "geo_radios_pozos", False, None,

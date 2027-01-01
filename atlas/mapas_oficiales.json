@@ -141,6 +141,28 @@
           "faltante": "faltan litopetrofísico e hidrogeológico; la pendiente y la estabilidad requieren el DEM",
           "descripcion": "Integración de los 15 factores de geoaptitud.",
           "insumos": []
+        },
+        {
+          "numero": "1.12",
+          "id": "geo_proteccion_rios",
+          "nombre": "Áreas de protección de ríos y quebradas",
+          "estado": "parcial",
+          "descripcion": "Franja de protección a ambos lados de cada cauce, según el artículo 33 inciso b de la Ley Forestal: 15 m donde el terreno es plano u ondulado y 50 m donde la pendiente pasa del 40 %. Es la condicionante que después se copia al Reglamento de Desarrollo Sostenible. Punto de partida para campo, no un deslinde: el cauce viene generalizado del IGN 1:5.000 y la pendiente de un modelo de ~30 m.",
+          "insumos": [
+            "Áreas de protección de ríos y quebradas (M1.1.08)",
+            "Red hídrica"
+          ]
+        },
+        {
+          "numero": "1.13",
+          "id": "geo_proteccion_nacientes",
+          "nombre": "Áreas de protección de nacientes",
+          "estado": "parcial",
+          "descripcion": "Radio de 100 m alrededor de cada naciente, según el artículo 33 inciso a de la Ley Forestal. Solo aparecen las nacientes concesionadas ante la Dirección de Agua: las que no tienen trámite no están en ningún registro, así que el mapa muestra el piso y se completa con el inventario de la ASADA y recorrido de campo.",
+          "insumos": [
+            "Áreas de protección de nacientes (M1.1.09)",
+            "Radios operativos de pozos (M1.1.10)"
+          ]
         }
       ]
     },
