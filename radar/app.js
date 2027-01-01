@@ -185,9 +185,10 @@
       (nMunis === 1 ? "municipalidad" : "municipalidades") +
       ", por un estimado de <b>" + colones(total) + "</b>." +
       (nDudosas ? ' <span class="mut">(' + miles(nDudosas) + " " +
-        (nDudosas === 1 ? "línea queda fuera del total: su municipalidad declaró un monto"
-                        : "líneas quedan fuera del total: sus municipalidades declararon montos") +
-        " mayor que varias veces su propio presupuesto.)</span>" : "");
+        (nDudosas === 1
+          ? "línea queda fuera del total: su municipalidad declaró un monto mayor que varias veces su propio presupuesto."
+          : "líneas quedan fuera del total: sus municipalidades declararon montos mayores que varias veces su propio presupuesto.") +
+        ")</span>" : "");
   }
 
   function pintarTanda() {
