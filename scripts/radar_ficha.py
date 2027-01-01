@@ -258,6 +258,7 @@ def cifras_para_comparar(resumen: dict, anio_en_curso: str) -> dict:
         # vialidad. Son unos pocos KB por cantón.
         "servicios": {n: v["presupuesto"] for n, v in (resumen.get("servicios") or {}).items()},
         "servicios_anio": resumen.get("servicios_anio"),
+        "sicop_monto": sum(f.get("sicop_monto") or 0 for f in (resumen.get("anios") or [])) or None,
         "gaceta": sum(f["gaceta"] for f in serie),
         "sicop": sum(f["sicop"] for f in serie),
     }
@@ -673,6 +674,37 @@ def main() -> int:
             "n4": len(momentos["momento4"]),
             **cifras_para_comparar(resumen, ANIO_EN_CURSO),
         })
+
+    # ------------------------------------- programas de compras que no cuadran
+    # Hay municipalidades que declaran en SICOP montos imposibles: Curridabat suma
+    # ₡9,8 billones en un programa, teniendo un presupuesto anual de ₡18,8 mil
+    # millones; Barva llega a 3.722 veces el suyo. No se puede saber desde acá si es
+    # un error al llenar el formulario o un decimal mal puesto, así que no se corrige:
+    # se marca, para no publicar como hecho una cifra que no se sostiene.
+    #
+    # El umbral es 5 veces el presupuesto. Por debajo puede ser legítimo —un contrato
+    # de recolección a cuatro años se presupuesta entero— y por encima no hay lectura
+    # que lo explique.
+    sicop_dudoso = {}
+    for cod, r in resúmenes.items():
+        presupuestos = [f["presupuesto"] for f in r["anios"] if f.get("presupuesto")]
+        monto_sicop = sum(f.get("sicop_monto") or 0 for f in r["anios"])
+        if not presupuestos or not monto_sicop:
+            continue
+        referencia = max(presupuestos)
+        veces = monto_sicop / referencia
+        if veces > 5:
+            sicop_dudoso[cod] = round(veces)
+
+    (DATOS / "sicop_revision.json").write_text(json.dumps({
+        "generado": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "umbral": 5,
+        "aviso": ("Estas municipalidades declararon en su programa de adquisiciones un monto "
+                  "mayor que varias veces su propio presupuesto anual. El monto que publicaron "
+                  "no se sostiene, así que las cifras de sus líneas se muestran advertidas."),
+        "cantones": sicop_dudoso,
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Programas de compras que no cuadran con el presupuesto: {len(sicop_dudoso)}.", flush=True)
 
     # ----------------------------------------- la referencia nacional, año por año
     # Sin esto una cifra no se puede leer: que una municipalidad ejecute el 53% de lo

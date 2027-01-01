@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T23:00:51+00:00",
+ "generado": "2027-01-01T08:38:14-06:00",
  "fuente": "SICOP — Gestión del programa de adquisiciones (consulta pública)",
  "listado": "https://www.sicop.go.cr/portal/ap/PT_ListadoProgramaAdquisicionesView.jsp",
  "aviso": "El programa de adquisiciones es una proyección. El artículo 31 de la Ley General de Contratación Pública (9986) dice expresamente que su publicación no implica compromiso de contratar. Léase como señal de intención, no como venta probable.",
@@ -6113,7 +6113,11 @@
    "version": "00",
    "estado": "Publicado",
    "clase": "municipalidad",
-   "canton": null,
+   "canton": {
+    "cod": "702",
+    "nombre": "Pococí",
+    "prov": "Limón"
+   },
    "versiones": [
     {
      "doc": "1862026035442-00",
@@ -47669,7 +47673,11 @@
    "version": "08",
    "estado": "Publicado",
    "clase": "municipalidad",
-   "canton": null,
+   "canton": {
+    "cod": "109",
+    "nombre": "Santa Ana",
+    "prov": "San José"
+   },
    "versiones": [
     {
      "doc": "1862026027456-00",
@@ -51365,7 +51373,11 @@
    "version": "00",
    "estado": "Publicado",
    "clase": "municipalidad",
-   "canton": null,
+   "canton": {
+    "cod": "702",
+    "nombre": "Pococí",
+    "prov": "Limón"
+   },
    "versiones": [
     {
      "doc": "1862026030102-00",
@@ -53660,7 +53672,11 @@
    "version": "00",
    "estado": "Publicado",
    "clase": "municipalidad",
-   "canton": null,
+   "canton": {
+    "cod": "702",
+    "nombre": "Pococí",
+    "prov": "Limón"
+   },
    "versiones": [
     {
      "doc": "1862026030082-00",
@@ -54934,7 +54950,11 @@
    "version": "00",
    "estado": "Publicado",
    "clase": "municipalidad",
-   "canton": null,
+   "canton": {
+    "cod": "404",
+    "nombre": "Santa Bárbara",
+    "prov": "Heredia"
+   },
    "versiones": [
     {
      "doc": "1862026029502-00",
@@ -66361,7 +66381,11 @@
    "version": "00",
    "estado": "Publicado",
    "clase": "municipalidad",
-   "canton": null,
+   "canton": {
+    "cod": "408",
+    "nombre": "Flores",
+    "prov": "Heredia"
+   },
    "versiones": [
     {
      "doc": "1862026027583-00",
@@ -85728,7 +85752,11 @@
    "version": "00",
    "estado": "Publicado",
    "clase": "municipalidad",
-   "canton": null,
+   "canton": {
+    "cod": "208",
+    "nombre": "Poás",
+    "prov": "Alajuela"
+   },
    "versiones": [
     {
      "doc": "1862026027391-00",
@@ -106408,7 +106436,11 @@
    "version": "00",
    "estado": "Publicado",
    "clase": "municipalidad",
-   "canton": null,
+   "canton": {
+    "cod": "702",
+    "nombre": "Pococí",
+    "prov": "Limón"
+   },
    "versiones": [
     {
      "doc": "1862026027205-00",
@@ -109814,7 +109846,11 @@
    "version": "00",
    "estado": "Publicado",
    "clase": "municipalidad",
-   "canton": null,
+   "canton": {
+    "cod": "208",
+    "nombre": "Poás",
+    "prov": "Alajuela"
+   },
    "versiones": [
     {
      "doc": "1862026027182-00",
@@ -136252,7 +136288,11 @@
    "version": "00",
    "estado": "Publicado",
    "clase": "municipalidad",
-   "canton": null,
+   "canton": {
+    "cod": "120",
+    "nombre": "León Cortés Castro",
+    "prov": "San José"
+   },
    "versiones": [
     {
      "doc": "1862026026942-00",
@@ -149519,7 +149559,11 @@
    "version": "00",
    "estado": "Publicado",
    "clase": "municipalidad",
-   "canton": null,
+   "canton": {
+    "cod": "602",
+    "nombre": "Esparza",
+    "prov": "Puntarenas"
+   },
    "versiones": [
     {
      "doc": "1862026026604-00",

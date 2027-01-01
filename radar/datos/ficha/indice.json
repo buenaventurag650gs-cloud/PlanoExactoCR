@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-01T01:01:31+00:00",
+ "generado": "2027-01-01T08:38:32-06:00",
  "anio_en_curso": "2027",
  "aviso": "El cruce entre fuentes es por nombre de programa presupuestario y por palabra clave: no hay un identificador común entre el SIPP, SICOP y La Gaceta. Lo que se marca como relacionado es una posible correspondencia, nunca un hecho probado.",
  "aviso_cobertura": "Un año sin cifras no quiere decir que la municipalidad no haya presupuestado: quiere decir que el SIPP no devolvió datos suyos ese año. En los años viejos faltan municipalidades, y en los recientes están las 84.",
@@ -165,6 +165,7 @@
     "Ambiente": 50901978
    },
    "servicios_anio": "2026",
+   "sicop_monto": 2400000000,
    "gaceta": 4,
    "sicop": 1
   },
@@ -203,6 +204,7 @@
     "Alcantarillado": 4352751
    },
    "servicios_anio": "2026",
+   "sicop_monto": 564486500000,
    "gaceta": 13,
    "sicop": 153
   },
@@ -241,6 +243,7 @@
     "Ambiente": 281468726
    },
    "servicios_anio": "2026",
+   "sicop_monto": 192630320030,
    "gaceta": 22,
    "sicop": 303
   },
@@ -275,6 +278,7 @@
     "Alcantarillado": 53000000
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 18,
    "sicop": 0
   },
@@ -309,6 +313,7 @@
     "Seguridad": 70000000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 347374636,
    "gaceta": 11,
    "sicop": 83
   },
@@ -344,6 +349,7 @@
     "Seguridad": 25184863
    },
    "servicios_anio": "2026",
+   "sicop_monto": 2017464094,
    "gaceta": 18,
    "sicop": 246
   },
@@ -380,6 +386,7 @@
     "Edificios e instalaciones": 12000000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 725032170070,
    "gaceta": 9,
    "sicop": 98
   },
@@ -415,6 +422,7 @@
     "Residuos": 259295171
    },
    "servicios_anio": "2026",
+   "sicop_monto": 201336476170,
    "gaceta": 15,
    "sicop": 190
   },
@@ -452,6 +460,7 @@
     "Estacionamientos": 70163721
    },
    "servicios_anio": "2026",
+   "sicop_monto": 26523994084000,
    "gaceta": 22,
    "sicop": 2313
   },
@@ -489,6 +498,7 @@
     "Edificios e instalaciones": 25054490
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1821275467,
    "gaceta": 53,
    "sicop": 81
   },
@@ -525,6 +535,7 @@
     "Inversiones varias": 6134261
    },
    "servicios_anio": "2026",
+   "sicop_monto": 2114841665704,
    "gaceta": 25,
    "sicop": 947
   },
@@ -563,6 +574,7 @@
     "Agua potable": 62000000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 11050000,
    "gaceta": 36,
    "sicop": 4
   },
@@ -600,6 +612,7 @@
     "Edificios e instalaciones": 167250000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 5116607100,
    "gaceta": 49,
    "sicop": 279
   },
@@ -638,6 +651,7 @@
     "Emergencias": 15118513
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1687525781000,
    "gaceta": 10,
    "sicop": 98
   },
@@ -673,6 +687,7 @@
     "Estacionamientos": 126455031
    },
    "servicios_anio": "2026",
+   "sicop_monto": 218929284946,
    "gaceta": 19,
    "sicop": 314
   },
@@ -705,6 +720,7 @@
     "Ambiente": 95911602
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1682608815308,
    "gaceta": 18,
    "sicop": 692
   },
@@ -738,6 +754,7 @@
     "Ambiente": 66763786
    },
    "servicios_anio": "2026",
+   "sicop_monto": 9807042318737,
    "gaceta": 104,
    "sicop": 1521
   },
@@ -772,6 +789,7 @@
     "Parques y ornato": 1211131931
    },
    "servicios_anio": "2026",
+   "sicop_monto": 447202019671,
    "gaceta": 27,
    "sicop": 326
   },
@@ -805,6 +823,7 @@
     "Residuos": 153266558
    },
    "servicios_anio": "2026",
+   "sicop_monto": 878585405,
    "gaceta": 8,
    "sicop": 60
   },
@@ -840,6 +859,7 @@
     "Parques y ornato": 478693907
    },
    "servicios_anio": "2026",
+   "sicop_monto": 647904397276,
    "gaceta": 12,
    "sicop": 322
   },
@@ -875,6 +895,7 @@
     "Emergencias": 346484840
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 38,
    "sicop": 0
   },
@@ -884,7 +905,7 @@
    "prov": "Puntarenas",
    "n0": 401,
    "n1": 2593,
-   "n2": 0,
+   "n2": 262,
    "n3": 504,
    "n4": 21,
    "anio_ref": "2026",
@@ -912,8 +933,9 @@
     "Residuos": 534821746
    },
    "servicios_anio": "2026",
+   "sicop_monto": 212408084306,
    "gaceta": 21,
-   "sicop": 0
+   "sicop": 262
   },
   {
    "cod": "408",
@@ -921,7 +943,7 @@
    "prov": "Heredia",
    "n0": 496,
    "n1": 1149,
-   "n2": 0,
+   "n2": 61,
    "n3": 259,
    "n4": 26,
    "anio_ref": "2026",
@@ -948,8 +970,9 @@
     "Ambiente": 8725055
    },
    "servicios_anio": "2026",
+   "sicop_monto": 809942346,
    "gaceta": 26,
-   "sicop": 0
+   "sicop": 61
   },
   {
    "cod": "611",
@@ -987,6 +1010,7 @@
     "Agua potable": 44048432
    },
    "servicios_anio": "2026",
+   "sicop_monto": 6136611326,
    "gaceta": 26,
    "sicop": 67
   },
@@ -1022,6 +1046,7 @@
     "Estacionamientos": 550590909
    },
    "servicios_anio": "2026",
+   "sicop_monto": 439642681326,
    "gaceta": 39,
    "sicop": 50
   },
@@ -1057,6 +1082,7 @@
     "Ambiente": 53943657
    },
    "servicios_anio": "2026",
+   "sicop_monto": 2026590673,
    "gaceta": 10,
    "sicop": 85
   },
@@ -1095,6 +1121,7 @@
     "Alcantarillado": 20000000
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 26,
    "sicop": 0
   },
@@ -1122,6 +1149,7 @@
     "Edificios e instalaciones": 31392478
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 4,
    "sicop": 0
   },
@@ -1159,6 +1187,7 @@
     "Edificios e instalaciones": 270848
    },
    "servicios_anio": "2026",
+   "sicop_monto": 883533766430,
    "gaceta": 16,
    "sicop": 236
   },
@@ -1196,6 +1225,7 @@
     "Seguridad": 2024641103
    },
    "servicios_anio": "2026",
+   "sicop_monto": 80000,
    "gaceta": 82,
    "sicop": 1
   },
@@ -1234,6 +1264,7 @@
     "Edificios e instalaciones": 1504452
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 16,
    "sicop": 0
   },
@@ -1271,6 +1302,7 @@
     "Seguridad": 38000000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 584340320,
    "gaceta": 5,
    "sicop": 62
   },
@@ -1308,6 +1340,7 @@
     "Aseo de vías": 83424051
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 21,
    "sicop": 0
   },
@@ -1345,6 +1378,7 @@
     "Mercados y ferias": 13760331
    },
    "servicios_anio": "2026",
+   "sicop_monto": 4562024286521,
    "gaceta": 32,
    "sicop": 249
   },
@@ -1354,7 +1388,7 @@
    "prov": "San José",
    "n0": 255,
    "n1": 865,
-   "n2": 0,
+   "n2": 130,
    "n3": 224,
    "n4": 0,
    "anio_ref": "2024",
@@ -1379,8 +1413,9 @@
     "Vialidad": 1242953903
    },
    "servicios_anio": "2026",
+   "sicop_monto": 887157034140,
    "gaceta": 0,
-   "sicop": 0
+   "sicop": 130
   },
   {
    "cod": "501",
@@ -1417,6 +1452,7 @@
     "Emergencias": 22645258
    },
    "servicios_anio": "2026",
+   "sicop_monto": 4483359416,
    "gaceta": 11,
    "sicop": 56
   },
@@ -1456,6 +1492,7 @@
     "Desarrollo urbano": 95000000
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 8,
    "sicop": 0
   },
@@ -1490,6 +1527,7 @@
     "Ambiente": 24586658
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 8,
    "sicop": 0
   },
@@ -1524,6 +1562,7 @@
     "Parques y ornato": 143641673
    },
    "servicios_anio": "2026",
+   "sicop_monto": 561219745,
    "gaceta": 18,
    "sicop": 26
   },
@@ -1560,6 +1599,7 @@
     "Estacionamientos": 166290377
    },
    "servicios_anio": "2026",
+   "sicop_monto": 33246050269,
    "gaceta": 40,
    "sicop": 147
   },
@@ -1596,6 +1636,7 @@
     "Ambiente": 14384898
    },
    "servicios_anio": "2026",
+   "sicop_monto": 959664963,
    "gaceta": 12,
    "sicop": 162
   },
@@ -1628,6 +1669,7 @@
     "Seguridad": 60000000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 60285073429,
    "gaceta": 16,
    "sicop": 33
   },
@@ -1662,6 +1704,7 @@
     "Cementerios": 68647536
    },
    "servicios_anio": "2026",
+   "sicop_monto": 2124684448,
    "gaceta": 17,
    "sicop": 273
   },
@@ -1696,6 +1739,7 @@
     "Edificios e instalaciones": 34370416
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1622302663000,
    "gaceta": 47,
    "sicop": 55
   },
@@ -1733,6 +1777,7 @@
     "Mercados y ferias": 33000000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 2539723260,
    "gaceta": 51,
    "sicop": 64
   },
@@ -1769,6 +1814,7 @@
     "Emergencias": 2856209376
    },
    "servicios_anio": "2026",
+   "sicop_monto": 620822939411,
    "gaceta": 15,
    "sicop": 313
   },
@@ -1804,6 +1850,7 @@
     "Residuos": 811263611
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1959246240000,
    "gaceta": 39,
    "sicop": 27
   },
@@ -1840,6 +1887,7 @@
     "Aseo de vías": 187546887
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1327711146637,
    "gaceta": 15,
    "sicop": 249
   },
@@ -1876,6 +1924,7 @@
     "Ambiente": 27268650
    },
    "servicios_anio": "2026",
+   "sicop_monto": 274720198,
    "gaceta": 43,
    "sicop": 27
   },
@@ -1910,6 +1959,7 @@
     "Edificios e instalaciones": 667681719
    },
    "servicios_anio": "2026",
+   "sicop_monto": 520850000000,
    "gaceta": 59,
    "sicop": 5
   },
@@ -1944,6 +1994,7 @@
     "Edificios e instalaciones": 234166173
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1766236303,
    "gaceta": 11,
    "sicop": 312
   },
@@ -1980,6 +2031,7 @@
     "Mercados y ferias": 29038438
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 8,
    "sicop": 0
   },
@@ -2014,6 +2066,7 @@
     "Seguridad": 11332506
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1558042964700,
    "gaceta": 123,
    "sicop": 284
   },
@@ -2023,7 +2076,7 @@
    "prov": "Limón",
    "n0": 404,
    "n1": 2085,
-   "n2": 0,
+   "n2": 486,
    "n3": 336,
    "n4": 33,
    "anio_ref": "2026",
@@ -2049,8 +2102,9 @@
     "Ambiente": 15030000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 13166226210,
    "gaceta": 33,
-   "sicop": 0
+   "sicop": 486
   },
   {
    "cod": "208",
@@ -2058,7 +2112,7 @@
    "prov": "Alajuela",
    "n0": 354,
    "n1": 3310,
-   "n2": 0,
+   "n2": 334,
    "n3": 364,
    "n4": 19,
    "anio_ref": "2026",
@@ -2085,8 +2139,9 @@
     "Aseo de vías": 42955244
    },
    "servicios_anio": "2026",
+   "sicop_monto": 42166311770,
    "gaceta": 19,
-   "sicop": 0
+   "sicop": 334
   },
   {
    "cod": "613",
@@ -2118,6 +2173,7 @@
     "Ambiente": 405000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 2085271059,
    "gaceta": 20,
    "sicop": 48
   },
@@ -2155,6 +2211,7 @@
     "Emergencias": 25950000
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 40,
    "sicop": 0
   },
@@ -2191,6 +2248,7 @@
     "Mercados y ferias": 54350520
    },
    "servicios_anio": "2026",
+   "sicop_monto": 188101860845,
    "gaceta": 23,
    "sicop": 313
   },
@@ -2227,6 +2285,7 @@
     "Emergencias": 63470880
    },
    "servicios_anio": "2026",
+   "sicop_monto": 3738618343843,
    "gaceta": 17,
    "sicop": 422
   },
@@ -2263,6 +2322,7 @@
     "Residuos": 906055037
    },
    "servicios_anio": "2026",
+   "sicop_monto": 63560886364,
    "gaceta": 54,
    "sicop": 45
   },
@@ -2293,6 +2353,7 @@
     "Ambiente": 2119665
    },
    "servicios_anio": "2026",
+   "sicop_monto": 3208917399,
    "gaceta": 19,
    "sicop": 94
   },
@@ -2330,6 +2391,7 @@
     "Aseo de vías": 197181818
    },
    "servicios_anio": "2026",
+   "sicop_monto": 44580154267,
    "gaceta": 21,
    "sicop": 64
   },
@@ -2365,6 +2427,7 @@
     "Edificios e instalaciones": 21185000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 141433674539,
    "gaceta": 15,
    "sicop": 782
   },
@@ -2401,6 +2464,7 @@
     "Emergencias": 293476240
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 86,
    "sicop": 0
   },
@@ -2436,6 +2500,7 @@
     "Parques y ornato": 12341317
    },
    "servicios_anio": "2026",
+   "sicop_monto": 526102800000,
    "gaceta": 10,
    "sicop": 31
   },
@@ -2471,6 +2536,7 @@
     "Ambiente": 45336815
    },
    "servicios_anio": "2026",
+   "sicop_monto": 2318903122,
    "gaceta": 11,
    "sicop": 112
   },
@@ -2507,6 +2573,7 @@
     "Emergencias": 3000000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 283415698253,
    "gaceta": 29,
    "sicop": 456
   },
@@ -2544,6 +2611,7 @@
     "Agua potable": 11732982
    },
    "servicios_anio": "2026",
+   "sicop_monto": 459635789,
    "gaceta": 21,
    "sicop": 27
   },
@@ -2553,7 +2621,7 @@
    "prov": "San José",
    "n0": 393,
    "n1": 3728,
-   "n2": 0,
+   "n2": 211,
    "n3": 378,
    "n4": 47,
    "anio_ref": "2026",
@@ -2579,8 +2647,9 @@
     "Emergencias": 260536246
    },
    "servicios_anio": "2026",
+   "sicop_monto": 6470966503,
    "gaceta": 47,
-   "sicop": 0
+   "sicop": 211
   },
   {
    "cod": "404",
@@ -2588,7 +2657,7 @@
    "prov": "Heredia",
    "n0": 604,
    "n1": 3349,
-   "n2": 0,
+   "n2": 25,
    "n3": 196,
    "n4": 14,
    "anio_ref": "2026",
@@ -2615,8 +2684,9 @@
     "Emergencias": 63346320
    },
    "servicios_anio": "2026",
+   "sicop_monto": 481725944,
    "gaceta": 14,
-   "sicop": 0
+   "sicop": 25
   },
   {
    "cod": "503",
@@ -2653,6 +2723,7 @@
     "Seguridad": 414661236
    },
    "servicios_anio": "2026",
+   "sicop_monto": 7940913404108,
    "gaceta": 8,
    "sicop": 764
   },
@@ -2690,6 +2761,7 @@
     "Edificios e instalaciones": 500000000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 7027647761,
    "gaceta": 13,
    "sicop": 862
   },
@@ -2725,6 +2797,7 @@
     "Mercados y ferias": 53942400
    },
    "servicios_anio": "2026",
+   "sicop_monto": 4086524168200,
    "gaceta": 18,
    "sicop": 112
   },
@@ -2759,6 +2832,7 @@
     "Seguridad": 6534000
    },
    "servicios_anio": "2026",
+   "sicop_monto": 712372776,
    "gaceta": 17,
    "sicop": 54
   },
@@ -2794,6 +2868,7 @@
     "Parques y ornato": 76910750
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1014754036795,
    "gaceta": 30,
    "sicop": 363
   },
@@ -2827,6 +2902,7 @@
     "Ambiente": 34064729
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 31,
    "sicop": 0
   },
@@ -2866,6 +2942,7 @@
     "Estacionamientos": 32512121
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1330238989000,
    "gaceta": 21,
    "sicop": 35
   },
@@ -2899,6 +2976,7 @@
     "Mercados y ferias": 6264892
    },
    "servicios_anio": "2026",
+   "sicop_monto": 141194729548,
    "gaceta": 20,
    "sicop": 119
   },
@@ -2936,6 +3014,7 @@
     "Aseo de vías": 109379216
    },
    "servicios_anio": "2026",
+   "sicop_monto": 206069298145,
    "gaceta": 8,
    "sicop": 56
   },
@@ -2975,6 +3054,7 @@
     "Social y comunitario": 215754377
    },
    "servicios_anio": "2026",
+   "sicop_monto": 3552847787,
    "gaceta": 26,
    "sicop": 289
   },
@@ -3007,6 +3087,7 @@
     "Aseo de vías": 8761999
    },
    "servicios_anio": "2026",
+   "sicop_monto": null,
    "gaceta": 9,
    "sicop": 0
   },
@@ -3042,6 +3123,7 @@
     "Cementerios": 1117344
    },
    "servicios_anio": "2026",
+   "sicop_monto": 2229728287,
    "gaceta": 20,
    "sicop": 63
   },
@@ -3077,6 +3159,7 @@
     "Aseo de vías": 318788331
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1379230329,
    "gaceta": 3,
    "sicop": 129
   },
@@ -3112,6 +3195,7 @@
     "Mercados y ferias": 236160702
    },
    "servicios_anio": "2026",
+   "sicop_monto": 1221350692603,
    "gaceta": 7,
    "sicop": 308
   }

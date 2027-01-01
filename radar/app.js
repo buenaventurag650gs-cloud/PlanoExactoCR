@@ -162,8 +162,19 @@
     pintarResumen();
   }
 
+  /* Hay municipalidades que declaran en SICOP montos imposibles: Curridabat suma
+     ₡9,8 billones teniendo un presupuesto anual de ₡18,8 mil millones. No se puede
+     saber desde acá si es un error al llenar el formulario o un decimal mal puesto,
+     así que no se corrige el número: se advierte, y no se suma en los totales. */
+  var DUDOSOS = {};
+
+  function dudoso(l) { return l.cod && DUDOSOS[l.cod]; }
+
   function pintarResumen() {
-    var total = FILTRADAS.reduce(function (s, l) { return s + (l.monto || 0); }, 0);
+    var total = FILTRADAS.reduce(function (s, l) {
+      return dudoso(l) ? s : s + (l.monto || 0);
+    }, 0);
+    var nDudosas = FILTRADAS.filter(dudoso).length;
     var munis = {};
     FILTRADAS.forEach(function (l) { munis[l.muni] = 1; });
     var nMunis = Object.keys(munis).length;
@@ -172,7 +183,11 @@
     r.innerHTML = "<b>" + miles(FILTRADAS.length) + "</b> " +
       (FILTRADAS.length === 1 ? "línea" : "líneas") + " en <b>" + nMunis + "</b> " +
       (nMunis === 1 ? "municipalidad" : "municipalidades") +
-      ", por un estimado de <b>" + colones(total) + "</b>.";
+      ", por un estimado de <b>" + colones(total) + "</b>." +
+      (nDudosas ? ' <span class="mut">(' + miles(nDudosas) + " " +
+        (nDudosas === 1 ? "línea queda fuera del total: su municipalidad declaró un monto"
+                        : "líneas quedan fuera del total: sus municipalidades declararon montos") +
+        " mayor que varias veces su propio presupuesto.)</span>" : "");
   }
 
   function pintarTanda() {
@@ -205,7 +220,10 @@
         '<div class="linea-alto">' +
           '<div class="linea-muni">' + resaltar(l.muni, palabras) +
             (l.prov ? '<span class="prov">' + esc(l.prov) + "</span>" : "") + "</div>" +
-          '<div class="linea-monto">' + colones(l.monto) + "</div>" +
+          '<div class="linea-monto' + (dudoso(l) ? " dudoso" : "") + '">' + colones(l.monto) +
+            (dudoso(l) ? '<span class="aviso-monto" title="La municipalidad declaró en su ' +
+              'programa un monto mayor que ' + DUDOSOS[l.cod] + ' veces su presupuesto anual. ' +
+              'La cifra que publicó no se sostiene.">monto no confiable</span>' : "") + "</div>" +
         "</div>" +
         '<p class="linea-qué">' + (l.detalle ? resaltar(l.detalle, palabras) : "<span class='mut'>sin descripción propia</span>") + "</p>" +
         (l.bien ? '<p class="linea-bien">Catálogo SICOP: ' + resaltar(l.bien, palabras) + "</p>" : "") +
@@ -330,6 +348,11 @@
 
     filtrar();
   }
+
+  fetch("datos/sicop_revision.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; })
+    .then(function (rev) { if (rev && rev.cantones) DUDOSOS = rev.cantones; });
 
   fetch("datos/programas.json", { cache: "no-store" })
     .then(function (r) {

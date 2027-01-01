@@ -198,7 +198,9 @@ def clasificar_institucion(nombre: str, cantones: list[dict]) -> dict | None:
         tipo = "liga"
     elif n.startswith("MUNICIPALIDAD"):
         tipo = "municipalidad"
-        resto = re.sub(r"^MUNICIPALIDAD(\s+DE[L]?)?\s*", "", n)
+        # SICOP no escribe el nombre siempre igual: además de "MUNICIPALIDAD DE <cantón>"
+        # aparece "MUNICIPALIDAD DEL CANTÓN DE <cantón>", que dejaba 14 documentos sin parear.
+        resto = re.sub(r"^MUNICIPALIDAD(\s+DE[L]?)?(\s+CANTON(\s+DE[L]?)?)?\s*", "", n)
     if not tipo:
         return None
 
@@ -512,6 +514,16 @@ def consolidar() -> None:
             previo = por_serie.get(serie)
             if previo is None or (d.get("version") or "") >= (previo.get("version") or ""):
                 por_serie[serie] = d
+
+    # El cantón se vuelve a parear acá, no se hereda de la bajada: así un arreglo del
+    # pareo alcanza a todo lo ya bajado sin tener que volver a pedirlo a SICOP. Es lo
+    # que hizo falta cuando aparecieron 14 documentos de "MUNICIPALIDAD DEL CANTÓN DE".
+    cantones = cargar_cantones()
+    for d in por_serie.values():
+        if d.get("institucion"):
+            clase = clasificar_institucion(d["institucion"], cantones)
+            d["canton"] = clase["canton"] if clase else None
+            d["clase"] = clase["tipo"] if clase else None
 
     documentos = sorted(por_serie.values(), key=lambda d: (d.get("publicado") or ""), reverse=True)
     for d in documentos:

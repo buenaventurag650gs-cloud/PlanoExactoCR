@@ -300,3 +300,10 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 .s-gast { fill: var(--accent); }
 .s-monto { fill: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
 .col-servicio { font-weight: 600; }
+
+/* Montos de SICOP que no se sostienen contra el presupuesto de la municipalidad. */
+.linea-monto.dudoso { color: var(--muted); text-decoration: line-through;
+  text-decoration-thickness: 1px; }
+.aviso-monto { display: block; margin-top: 2px; font-size: .68rem; font-weight: 600;
+  letter-spacing: .02em; text-transform: uppercase; text-decoration: none;
+  color: var(--terra); cursor: help; }
