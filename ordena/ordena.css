@@ -69,6 +69,9 @@ h1 .ic, h2 .ic, h3 .ic { width: .82em; height: .82em; margin-right: 2px; color: 
 #mapaCostero { position: absolute; inset: 0; }
 .mapa-costero .leaflet-popup-content { font-size: 13px; }
 .mapa-costero .leaflet-popup-content b { display: block; margin-bottom: 2px; }
+/* Mini-mapa de ubicación preliminar de los sectores PRC, dentro de la ficha del cantón
+   (ver ficha-canton .costero-doc en app.js): mismo estilo, menos alto. */
+.costero-doc .mapa-costero.mini { height: 200px; margin: 10px 0 8px; }
 .leyenda .sw.aprox { background: none; border: 1.5px dashed rgba(0, 0, 0, .45); }
 .leyenda .sw.punto { border-radius: 999px; }
 
@@ -372,6 +375,7 @@ h1 .ic, h2 .ic, h3 .ic { width: .82em; height: .82em; margin-right: 2px; color: 
 .cos-chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; white-space: nowrap; border: 1px solid currentColor; }
 .cos-chip.ok   { color: #3f6b36; }
 .cos-chip.warn { color: #9a6a1f; }
+.cos-chip.bad  { color: #9a4a2f; }
 .cos-chip.mut  { color: var(--mut, #7a7467); }
 .cos-chip.pri  { color: var(--costero, #2f6f8f); }
 

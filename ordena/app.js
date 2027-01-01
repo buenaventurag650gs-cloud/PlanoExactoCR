@@ -177,6 +177,50 @@
   var licitacionesActualizado = ""; // se llena al cargar datos/licitaciones.json, abajo
   var fichaEl = document.getElementById("ficha");
   var fichaCuerpo = document.getElementById("fichaCuerpo");
+  // Mini-mapa de sectores PRC dentro de la ficha (ver más abajo): el mapa de Leaflet solo puede
+  // crearse cuando su contenedor ya tiene tamaño real, es decir, después de quitar el "hidden"
+  // de la ficha — por eso queda pendiente hasta ese punto, y se guarda la instancia anterior
+  // para poder destruirla antes de crear la siguiente (si no, se acumulan mapas invisibles).
+  var fichaMapaCosteroPendiente = null;
+  var fichaMapaCostero = null;
+  var COLOR_ESTADO_COSTERO = {
+    vigente: "#3f6b36", vigente_segun_ict: "#3f6b36",
+    propuesta: "#9a6a1f", revisar_si_fue_derogado: "#9a6a1f",
+    derogado: "#9a4a2f",
+    sin_confirmar: "#7a7467"
+  };
+  function pintarMiniMapaCostero(cont, secs) {
+    if (fichaMapaCostero) { fichaMapaCostero.remove(); fichaMapaCostero = null; }
+    if (typeof L === "undefined") return;
+    var mapa = L.map(cont, { scrollWheelZoom: false, attributionControl: true });
+    fichaMapaCostero = mapa;
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "&copy; Esri · Ubicaciones: OpenStreetMap (Nominatim) · Estado: ICT / SINALEVI",
+      maxZoom: 16, maxNativeZoom: 16
+    }).addTo(mapa);
+    var puntos = [];
+    secs.forEach(function (s) {
+      if (!s.ubicacion) return;
+      var color = COLOR_ESTADO_COSTERO[s.estado] || COLOR_ESTADO_COSTERO.sin_confirmar;
+      var aprox = s.ubicacion.precision !== "playa";
+      var m = L.circleMarker([s.ubicacion.lat, s.ubicacion.lon], {
+        radius: aprox ? 6 : 7,
+        color: aprox ? "rgba(0,0,0,.45)" : "#24201b",
+        weight: aprox ? 1.5 : 1,
+        dashArray: aprox ? "3 2" : null,
+        fillColor: color,
+        fillOpacity: aprox ? 0.45 : 0.9
+      });
+      m.bindPopup("<b>" + String(s.sector).replace(/[<>&]/g, "") + "</b>" +
+        (aprox ? "<br><span style=\"opacity:.7\">Ubicación aproximada (centro del cantón)</span>" : ""));
+      m.addTo(mapa);
+      puntos.push([s.ubicacion.lat, s.ubicacion.lon]);
+    });
+    if (puntos.length) {
+      try { mapa.fitBounds(puntos, { padding: [14, 14], maxZoom: 13 }); }
+      catch (e) { mapa.setView([9.9, -84.5], 8); }
+    }
+  }
   var cambiandoHashInterno = false; // evita que abrirFicha() y el listener de hashchange se disparen entre sí
   document.getElementById("fichaCerrar").addEventListener("click", function () {
     fichaEl.hidden = true;
@@ -196,6 +240,7 @@
   function abrirFicha(f) {
     var p = f.p;
     fichaCuerpo.innerHTML = "";
+    fichaMapaCosteroPendiente = null;
     var h = document.createElement("h3"); texto(h, p.canton);
     var pr = document.createElement("p"); pr.className = "prov"; texto(pr, f.prov || "");
     fichaCuerpo.appendChild(h); fichaCuerpo.appendChild(pr);
@@ -394,23 +439,40 @@
       // Resumen por estado antes de la lista. Con cantones como Santa Cruz (19 sectores) o
       // Puntarenas y Osa (14 cada uno), volcar la lista entera de entrada es un muro de texto:
       // primero el conteo, y el detalle queda plegado para quien lo quiera.
-      var cuenta = { vigente: 0, publicado: 0, propuesta: 0, sinConfirmar: 0 };
+      var cuenta = { vigente: 0, publicado: 0, propuesta: 0, derogado: 0, sinConfirmar: 0 };
       secs.forEach(function (s) {
         if (s.estado === "vigente") cuenta.vigente++;
         else if (s.estado === "vigente_segun_ict") cuenta.publicado++;
         else if (s.estado === "propuesta") cuenta.propuesta++;
+        else if (s.estado === "derogado") cuenta.derogado++;
         else cuenta.sinConfirmar++;
       });
       var resumen = [];
       if (cuenta.vigente) resumen.push(cuenta.vigente + " con vigencia confirmada");
       if (cuenta.publicado) resumen.push(cuenta.publicado + " publicados en La Gaceta");
       if (cuenta.propuesta) resumen.push(cuenta.propuesta + " en propuesta");
+      if (cuenta.derogado) resumen.push(cuenta.derogado + " derogados");
       if (cuenta.sinConfirmar) resumen.push(cuenta.sinConfirmar + " sin vigencia confirmada");
       if (resumen.length) {
         var pRes = document.createElement("p");
         pRes.className = "mut";
         texto(pRes, resumen.join(" · "));
         cajaCos.appendChild(pRes);
+      }
+
+      // Ubicación preliminar de cada sector, ya que se encuentran con este clic: si hay algún
+      // sector con coordenadas (datos/costeros.json, campo ubicacion), se dibuja un mini-mapa
+      // antes del detalle sector por sector — no hace falta desplegarlo para verlos.
+      if (secs.some(function (s) { return s.ubicacion; })) {
+        var mapaCosCont = document.createElement("div");
+        mapaCosCont.className = "mapa-costero mini";
+        cajaCos.appendChild(mapaCosCont);
+        var pistaMapaCos = document.createElement("p");
+        pistaMapaCos.className = "mut";
+        pistaMapaCos.innerHTML = "Ubicación preliminar de cada sector (no es el polígono real del plan). " +
+          "Mapa completo y buscable en <a href=\"costeros.html\">costeros.html</a>.";
+        cajaCos.appendChild(pistaMapaCos);
+        fichaMapaCosteroPendiente = { cont: mapaCosCont, secs: secs };
       }
 
       var detCos = document.createElement("details");
@@ -431,6 +493,7 @@
           : s.estado === "vigente_segun_ict" ? "publicado en La Gaceta según el ICT"
           : s.estado === "propuesta" ? "propuesta, no es plan aprobado"
           : s.estado === "revisar_si_fue_derogado" ? "puede haber sido sustituido por un plan posterior"
+          : s.estado === "derogado" ? "derogado: se confirmó que ya no rige"
           : "el ICT publica el documento pero no aclara si está vigente");
         if (s.gaceta) detalle.push(s.gaceta);
         var sp = document.createElement("span");
@@ -582,6 +645,16 @@
       cambiandoHashInterno = false;
     }
     fichaEl.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    // Recién ahora el contenedor del mini-mapa tiene tamaño real (la ficha dejó de estar
+    // "hidden"); Leaflet necesita eso para calcular los tiles. requestAnimationFrame espera
+    // un refresco de pantalla, que es cuando el navegador ya aplicó el cambio de "hidden".
+    if (fichaMapaCosteroPendiente) {
+      var pend = fichaMapaCosteroPendiente;
+      requestAnimationFrame(function () { pintarMiniMapaCostero(pend.cont, pend.secs); });
+    } else if (fichaMapaCostero) {
+      fichaMapaCostero.remove(); fichaMapaCostero = null;
+    }
   }
 
   // ---------- Tabla por provincia ----------

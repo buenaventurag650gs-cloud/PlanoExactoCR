@@ -42,6 +42,7 @@
     vigente_segun_ict:        { etq: "Publicado en La Gaceta",    cls: "ok",   ayuda: "El ICT publica su Gaceta, así que está publicado; falta leerla para sacar número y fecha." },
     propuesta:                { etq: "Propuesta",                 cls: "warn", ayuda: "El ICT lo publica como propuesta: todavía no es un plan aprobado." },
     revisar_si_fue_derogado:  { etq: "Puede estar sustituido",    cls: "warn", ayuda: "Hay un plan posterior que pudo haberlo reemplazado." },
+    derogado:                 { etq: "Derogado",                  cls: "bad",  ayuda: "Se confirmó contra SINALEVI que fue derogado o anulado: ya no rige." },
     sin_confirmar:            { etq: "Sin confirmar",             cls: "mut",  ayuda: "El ICT publica el documento pero no aclara desde cuándo rige." }
   };
 
@@ -213,7 +214,7 @@
     });
   }
 
-  var COLOR_ESTADO = { ok: "#3f6b36", warn: "#9a6a1f", mut: "#7a7467" };
+  var COLOR_ESTADO = { ok: "#3f6b36", warn: "#9a6a1f", bad: "#9a4a2f", mut: "#7a7467" };
 
   // Búsquedas que no dan resultado a propósito: no falta el dato, se investigó y no hay PRC
   // (o lo suyo es otro instrumento legal distinto). Ver vaciosConocidos en costeros.json.
