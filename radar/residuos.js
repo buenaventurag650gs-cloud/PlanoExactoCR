@@ -102,7 +102,7 @@
         '" x2="' + xm + '" y2="' + (G.arr + top.length * G.fila) + '"/>';
       s += '<text class="g-eje" x="' + xm + '" y="' + (G.arr + top.length * G.fila + 16) +
         '" text-anchor="middle">mediana del país: ' +
-        String(med).replace(".", ",") + "%</text>";
+        med.toFixed(1).replace(".", ",") + "%</text>";
     }
     return s + "</svg>";
   }
@@ -287,8 +287,9 @@
     var gp = graficoPartidas(DATOS.cantones);
     if (gp) {
       $("r-g-partidas").innerHTML = gp;
-      $("r-partidas-aviso").textContent = DATOS.aviso_partidas +
-        " Hoy son " + DATOS.partidas_cubiertas.length + ".";
+      $("r-partidas-aviso").textContent = DATOS.aviso_partidas.replace(
+        "solo para las que alcanzó la bajada.",
+        "solo para las " + DATOS.partidas_cubiertas.length + " que alcanzó la bajada.");
     } else {
       $("r-bloque-partidas").hidden = true;
     }

@@ -124,8 +124,14 @@
         conteos["4"] = miles(sum("n4")) + " publicaciones";
       }
       if (prog && prog.documentos) {
-        var lineas = prog.documentos.reduce(function (a, d) { return a + (d.lineas || []).length; }, 0);
-        conteos["2"] = prog.documentos.length + " de 84 publicado";
+        /* Decía "176 de 84 publicado": 176 son los documentos y 84 las
+           municipalidades, así que comparaba dos cosas distintas. Lo que importa es
+           cuántas de las 84 publicaron su programa. */
+        var conProg = {};
+        prog.documentos.forEach(function (d) {
+          if (d.canton && d.canton.cod) conProg[d.canton.cod] = 1;
+        });
+        conteos["2"] = Object.keys(conProg).length + " de 84 lo publicaron";
       }
 
       destino.innerHTML = dibujar(conteos);

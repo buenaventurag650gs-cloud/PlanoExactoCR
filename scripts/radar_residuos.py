@@ -86,15 +86,19 @@ def tipo_de(texto: str) -> str:
     return "otro"
 
 
-def extracto_de(texto: str, largo: int = 260) -> str:
-    """El trozo alrededor de la primera mención, para que se entienda de qué va."""
+def extracto_de(texto: str, largo: int = 240) -> str:
+    """El comienzo de la publicación, que es donde va el nombre del acto.
+
+    Antes se tomaba el trozo alrededor de la primera mención de "residuos", y eso
+    salía mal por dos lados: empezaba a media palabra ("…ilancia en la comunidad") y
+    dos publicaciones distintas del mismo reglamento daban un extracto idéntico, que
+    hace dudar de si son la misma. El encabezado dice de qué acto se trata.
+    """
     t = re.sub(r"\s+", " ", texto).strip()
-    m = RESIDUOS.search(t)
-    if not m:
-        return t[:largo]
-    ini = max(0, m.start() - 90)
-    trozo = t[ini:ini + largo]
-    return ("…" if ini else "") + trozo + ("…" if ini + largo < len(t) else "")
+    if len(t) <= largo:
+        return t
+    corte = t.rfind(" ", 0, largo)          # nunca cortar una palabra por la mitad
+    return t[:corte if corte > largo * 0.6 else largo].rstrip(" ,;.") + "…"
 
 
 def cargar(path: pathlib.Path):
