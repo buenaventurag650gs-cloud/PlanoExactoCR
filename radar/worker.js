@@ -26,6 +26,20 @@ export default {
 
     const { us, redir } = await exigirCuenta(request, env, CFG);
     if (!us) return redir;
-    return env.ASSETS.fetch(request);
+
+    const resp = await env.ASSETS.fetch(request);
+
+    // El navegador se quedaba con el JS viejo después de un despliegue: se corregía
+    // algo, entraba el build, y la pantalla seguía mostrando lo de antes. Con
+    // "no-cache" el navegador igual guarda el archivo, pero pregunta al servidor si
+    // cambió antes de usarlo; si no cambió responde 304 y no se baja de nuevo. Así
+    // nunca se ve una versión vieja y no se pierde el ahorro del caché.
+    const ruta = new URL(request.url).pathname;
+    if (/\.(js|css|json)$/.test(ruta)) {
+      const copia = new Response(resp.body, resp);
+      copia.headers.set("Cache-Control", "no-cache");
+      return copia;
+    }
+    return resp;
   },
 };
