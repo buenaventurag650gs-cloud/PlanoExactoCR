@@ -1,0 +1,506 @@
+[
+  {
+    "cod": "101",
+    "nombre": "San José",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "102",
+    "nombre": "Escazú",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "103",
+    "nombre": "Desamparados",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "104",
+    "nombre": "Puriscal",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "105",
+    "nombre": "Tarrazú",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "106",
+    "nombre": "Aserrí",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "107",
+    "nombre": "Mora",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "108",
+    "nombre": "Goicoechea",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "109",
+    "nombre": "Santa Ana",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "110",
+    "nombre": "Alajuelita",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "111",
+    "nombre": "Vázquez de Coronado",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "112",
+    "nombre": "Acosta",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "113",
+    "nombre": "Tibás",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "114",
+    "nombre": "Moravia",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "115",
+    "nombre": "Montes de Oca",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "116",
+    "nombre": "Turrubares",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "117",
+    "nombre": "Dota",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "118",
+    "nombre": "Curridabat",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "119",
+    "nombre": "Pérez Zeledón",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "120",
+    "nombre": "León Cortés Castro",
+    "prov": "San José",
+    "provCod": "1"
+  },
+  {
+    "cod": "201",
+    "nombre": "Alajuela",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "202",
+    "nombre": "San Ramón",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "203",
+    "nombre": "Grecia",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "204",
+    "nombre": "San Mateo",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "205",
+    "nombre": "Atenas",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "206",
+    "nombre": "Naranjo",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "207",
+    "nombre": "Palmares",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "208",
+    "nombre": "Poás",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "209",
+    "nombre": "Orotina",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "210",
+    "nombre": "San Carlos",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "211",
+    "nombre": "Zarcero",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "212",
+    "nombre": "Sarchí",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "213",
+    "nombre": "Upala",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "214",
+    "nombre": "Los Chiles",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "215",
+    "nombre": "Guatuso",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "216",
+    "nombre": "Río Cuarto",
+    "prov": "Alajuela",
+    "provCod": "2"
+  },
+  {
+    "cod": "301",
+    "nombre": "Cartago",
+    "prov": "Cartago",
+    "provCod": "3"
+  },
+  {
+    "cod": "302",
+    "nombre": "Paraíso",
+    "prov": "Cartago",
+    "provCod": "3"
+  },
+  {
+    "cod": "303",
+    "nombre": "La Unión",
+    "prov": "Cartago",
+    "provCod": "3"
+  },
+  {
+    "cod": "304",
+    "nombre": "Jiménez",
+    "prov": "Cartago",
+    "provCod": "3"
+  },
+  {
+    "cod": "305",
+    "nombre": "Turrialba",
+    "prov": "Cartago",
+    "provCod": "3"
+  },
+  {
+    "cod": "306",
+    "nombre": "Alvarado",
+    "prov": "Cartago",
+    "provCod": "3"
+  },
+  {
+    "cod": "307",
+    "nombre": "Oreamuno",
+    "prov": "Cartago",
+    "provCod": "3"
+  },
+  {
+    "cod": "308",
+    "nombre": "El Guarco",
+    "prov": "Cartago",
+    "provCod": "3"
+  },
+  {
+    "cod": "401",
+    "nombre": "Heredia",
+    "prov": "Heredia",
+    "provCod": "4"
+  },
+  {
+    "cod": "402",
+    "nombre": "Barva",
+    "prov": "Heredia",
+    "provCod": "4"
+  },
+  {
+    "cod": "403",
+    "nombre": "Santo Domingo",
+    "prov": "Heredia",
+    "provCod": "4"
+  },
+  {
+    "cod": "404",
+    "nombre": "Santa Bárbara",
+    "prov": "Heredia",
+    "provCod": "4"
+  },
+  {
+    "cod": "405",
+    "nombre": "San Rafael",
+    "prov": "Heredia",
+    "provCod": "4"
+  },
+  {
+    "cod": "406",
+    "nombre": "San Isidro",
+    "prov": "Heredia",
+    "provCod": "4"
+  },
+  {
+    "cod": "407",
+    "nombre": "Belén",
+    "prov": "Heredia",
+    "provCod": "4"
+  },
+  {
+    "cod": "408",
+    "nombre": "Flores",
+    "prov": "Heredia",
+    "provCod": "4"
+  },
+  {
+    "cod": "409",
+    "nombre": "San Pablo",
+    "prov": "Heredia",
+    "provCod": "4"
+  },
+  {
+    "cod": "410",
+    "nombre": "Sarapiquí",
+    "prov": "Heredia",
+    "provCod": "4"
+  },
+  {
+    "cod": "501",
+    "nombre": "Liberia",
+    "prov": "Guanacaste",
+    "provCod": "5"
+  },
+  {
+    "cod": "502",
+    "nombre": "Nicoya",
+    "prov": "Guanacaste",
+    "provCod": "5"
+  },
+  {
+    "cod": "503",
+    "nombre": "Santa Cruz",
+    "prov": "Guanacaste",
+    "provCod": "5"
+  },
+  {
+    "cod": "504",
+    "nombre": "Bagaces",
+    "prov": "Guanacaste",
+    "provCod": "5"
+  },
+  {
+    "cod": "505",
+    "nombre": "Carrillo",
+    "prov": "Guanacaste",
+    "provCod": "5"
+  },
+  {
+    "cod": "506",
+    "nombre": "Cañas",
+    "prov": "Guanacaste",
+    "provCod": "5"
+  },
+  {
+    "cod": "507",
+    "nombre": "Abangares",
+    "prov": "Guanacaste",
+    "provCod": "5"
+  },
+  {
+    "cod": "508",
+    "nombre": "Tilarán",
+    "prov": "Guanacaste",
+    "provCod": "5"
+  },
+  {
+    "cod": "509",
+    "nombre": "Nandayure",
+    "prov": "Guanacaste",
+    "provCod": "5"
+  },
+  {
+    "cod": "510",
+    "nombre": "La Cruz",
+    "prov": "Guanacaste",
+    "provCod": "5"
+  },
+  {
+    "cod": "511",
+    "nombre": "Hojancha",
+    "prov": "Guanacaste",
+    "provCod": "5"
+  },
+  {
+    "cod": "601",
+    "nombre": "Puntarenas",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "602",
+    "nombre": "Esparza",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "603",
+    "nombre": "Buenos Aires",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "604",
+    "nombre": "Montes de Oro",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "605",
+    "nombre": "Osa",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "606",
+    "nombre": "Quepos",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "607",
+    "nombre": "Golfito",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "608",
+    "nombre": "Coto Brus",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "609",
+    "nombre": "Parrita",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "610",
+    "nombre": "Corredores",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "611",
+    "nombre": "Garabito",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "612",
+    "nombre": "Monteverde",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "613",
+    "nombre": "Puerto Jiménez",
+    "prov": "Puntarenas",
+    "provCod": "6"
+  },
+  {
+    "cod": "701",
+    "nombre": "Limón",
+    "prov": "Limón",
+    "provCod": "7"
+  },
+  {
+    "cod": "702",
+    "nombre": "Pococí",
+    "prov": "Limón",
+    "provCod": "7"
+  },
+  {
+    "cod": "703",
+    "nombre": "Siquirres",
+    "prov": "Limón",
+    "provCod": "7"
+  },
+  {
+    "cod": "704",
+    "nombre": "Talamanca",
+    "prov": "Limón",
+    "provCod": "7"
+  },
+  {
+    "cod": "705",
+    "nombre": "Matina",
+    "prov": "Limón",
+    "provCod": "7"
+  },
+  {
+    "cod": "706",
+    "nombre": "Guácimo",
+    "prov": "Limón",
+    "provCod": "7"
+  }
+]

@@ -20,6 +20,7 @@
     <button type="button" class="icnbtn" id="bTema" title="Cambiar colores" aria-label="Cambiar colores"></button>
     <button class="btn" id="btn-print-alt">Imprimir</button>
     <button class="btn excel" id="btn-excel">Descargar Excel</button>
+    <button class="btn excel" id="btn-mopt" title="Exporta estos datos con los mismos nombres de campo que el formulario MOPT de flujo vehicular, para pegar directo en el inventario vial cantonal">Exportar esquema MOPT</button>
     <button class="btn primary" id="btn-pdf">Descargar PDF</button>
   </div>
 </div>
@@ -363,6 +364,7 @@
   document.getElementById("btn-pdf").addEventListener("click", () => window.print());
   document.getElementById("btn-print-alt").addEventListener("click", () => window.print());
   document.getElementById("btn-excel").addEventListener("click", () => pulsoExportarExcel(puntoJson));
+  document.getElementById("btn-mopt").addEventListener("click", () => pulsoExportarMOPT(puntoJson));
 
   // Los mapas Leaflet se guardan acá para poder recalcular su tamaño justo antes
   // de imprimir (el ancho de página cambia en @media print, y Leaflet dibuja las
