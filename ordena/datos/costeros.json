@@ -2195,14 +2195,93 @@
     "_nota": "Lugares que alguien buscaría acá y no aparecen, no por falta de datos sino porque, investigado, no tienen plan regulador costero (PRC) en el sentido de la Ley 6043 que esta página cataloga — o lo suyo es otro instrumento legal distinto que no se debe mezclar con un PRC.",
     "jaco": {
       "lugar": "Jacó (Garabito)",
-      "porQue": "El pueblo de Jacó en sí no tiene un plan regulador costero propio: los únicos PRC vigentes del cantón de Garabito son los de Playa Hermosa y Playa Herradura (ya en esta base), que son sectores aparte. Un reportaje de La República lo confirma: \"Garabito (exceptuando algunas zonas específicas del cantón) no cuenta con un plan regulador marítimo terrestre\". Jacó sí tiene su propio plan regulador URBANO cantonal (el PRT de Garabito, aprobado desde 2008 según Tico Times) — pero ese es otro instrumento, que no le corresponde a esta página de PRC. No es un caso aislado: un proyecto de ley sobre la ZMT da por hecho que las ciudades costeras de Golfito, Jacó, Quepos, Limón, Puntarenas y Puerto Cortés (Osa) quedan por fuera del régimen ordinario de la Ley 6043 — o sea que el centro urbano de varios de estos cantones, no solo Jacó, puede no tener (o no necesitar) un PRC propio, aunque sí lo tengan playas sueltas del mismo cantón. Vale revisarlo caso por caso antes de asumir que falta algo.",
-      "fuente": "https://www.larepublica.net/noticia/legalidad-sin-legitimidad-una-amenaza-del-pueblo-garabiteno ; https://ticotimes.net/2008/08/22/inching-ahead-jaco-zoning-plan-creates-25-story-limit-tolerance-zone ; proyecto de ley citado en nacion.com (diputados evalúan ajustes)"
+      "porQue": "El pueblo de Jacó en sí no tiene un plan regulador costero propio: los únicos PRC vigentes del cantón de Garabito son los de Playa Hermosa y Playa Herradura (ya en esta base). Jacó es una de las cinco 'ciudades costeras' (junto con Golfito, Quepos, Puntarenas y Limón) que la propia Ley 6043 y la opinión legal del ICT AL-1017-2023 dejan fuera del régimen de la ZMT, según los límites del Instituto Geográfico Nacional — ver 'Ciudades costeras' en regimenesEspeciales. Jacó sí tiene su propio plan regulador URBANO cantonal (Ley 4240), aprobado desde 2008 según Tico Times — pero ese es otro instrumento, que no le corresponde a esta página de PRC.",
+      "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023 ; larepublica.net/noticia/legalidad-sin-legitimidad-una-amenaza-del-pueblo-garabiteno ; ticotimes.net/2008/08/22/inching-ahead-jaco-zoning-plan-creates-25-story-limit-tolerance-zone"
     },
     "papagayoLiberia": {
       "lugar": "Golfo de Papagayo / Bahía Culebra (Liberia)",
-      "porQue": "Las playas de Liberia en Bahía Culebra (Playa Panamá, Playa Hermosa de Liberia, Nacascolo y las demás del polo turístico) no se rigen por un PRC de la Ley 6043 como el resto de esta página: están bajo la Ley 6370 (1979) del Proyecto Turístico Golfo de Papagayo, con su propio 'Plan Maestro General', administrado directamente por el ICT y no por la Municipalidad de Liberia. Es un régimen especial aparte, no un PRC más, así que no se incluyó en el inventario para no mezclar dos instrumentos distintos.",
+      "porQue": "Las playas de Liberia en Bahía Culebra (Playa Panamá, Playa Hermosa de Liberia, Nacascolo y las demás del polo turístico) no se rigen por un PRC de la Ley 6043 como el resto de esta página: están bajo la Ley 6370 (1979) y la Ley 6758 (1982) del Proyecto Turístico Golfo de Papagayo, con su propio 'Plan Maestro General', administrado directamente por el ICT y no por la Municipalidad de Liberia — ver 'Polo Turístico Golfo de Papagayo' en regimenesEspeciales.",
       "fuente": "https://ict.go.cr/our-work/golfo-de-papagayo-tourism-development"
     },
     "pendienteDeRevisar": "No se revisó todavía si Matina y Corredores (los otros dos cantones costeros del país que no aparecen en este inventario) tienen PRC propios o simplemente no los tienen. Tampoco se confirmó, sector por sector, si el patrón de 'la ciudad cabecera queda afuera' (ver nota de Jacó) se cumple también en Golfito, Quepos, Limón, Puntarenas y Puerto Cortés — son cantones que sí están en esta base por sus playas, pero conviene revisar si falta o sobra algo en sus propios centros urbanos."
+  },
+  "regimenesEspeciales": {
+    "_nota": "Tramos de costa que no se rigen por un plan regulador costero de la Ley 6043 —el instrumento que cataloga esta página— sino por alguna ley especial. Se documentan acá para que quede claro que su ausencia del inventario es investigada, no un vacío de datos. Fuente principal para la lista y el encuadre: opinión legal del ICT, oficio AL-1017-2023 (asesoria-legal-1, tesauros 3077), que agrupa las exclusiones de la Ley 6043 en estas categorías.",
+    "ciudadesCosteras": {
+      "nombre": "Ciudades costeras",
+      "lugares": [
+        "Golfito",
+        "Quepos",
+        "Puntarenas",
+        "Jacó",
+        "Limón"
+      ],
+      "comoFunciona": "Según los límites que fija el Instituto Geográfico Nacional, el casco urbano de estas cinco ciudades queda fuera del régimen de la Ley 6043: no necesitan (ni tienen) un plan regulador costero propio, aunque otras playas del mismo cantón sí lo tengan — como Playa Hermosa y Playa Herradura en Garabito, el cantón de Jacó.",
+      "base": "Artículo 1 de la Ley 6043 (reconoce situaciones jurídicas previas a la ley, como las propiedades inscritas en estas ciudades) y la opinión legal del ICT AL-1017-2023, que las agrupa bajo 'ciudades costeras'.",
+      "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023 ; inavirtual.ed.cr (Leyes Turísticas Especiales, cita a Puntarenas y Golfito como ejemplo del art. 1)"
+    },
+    "poloTuristicoPapagayo": {
+      "nombre": "Polo Turístico Golfo de Papagayo",
+      "lugares": [
+        "Bahía Culebra y Península Nacascolo (Liberia): Playa Panamá, Playa Hermosa de Liberia, Nacascolo y las demás playas del polo"
+      ],
+      "comoFunciona": "No lo administra la Municipalidad de Liberia ni pasa por un plan regulador costero ordinario: lo administra directamente el ICT bajo su propio 'Plan Maestro General', con sus propias concesiones y cánones.",
+      "base": "Ley 6370 del 3 de setiembre de 1979 (declara de utilidad pública el proyecto) y Ley 6758 del 4 de junio de 1982 (regula su desarrollo y ejecución) — ambas anteriores y aparte de cualquier PRC.",
+      "fuente": "ict.go.cr/our-work/golfo-de-papagayo-tourism-development ; nacion.com (Sala IV admite acción contra polo turístico)"
+    },
+    "zonaUrbanaLitoral": {
+      "nombre": "Zona urbana litoral",
+      "lugares": [
+        "Cualquier cantón costero que tramite la declaratoria ante el INVU — no se identificaron todavía casos ya declarados"
+      ],
+      "comoFunciona": "Deja que un área ya urbanizada de hecho en el litoral, antes de 2014, se gestione con un plan regulador URBANO (Ley 4240) en vez de solo con el PRC de la ZMT. No reemplaza el plan regulador costero: el propio artículo 5 de la Ley 9221 exige que el cantón ya tenga un PRC vigente para poder pedir la declaratoria, así que es un paso que se construye sobre un PRC existente, no un atajo para saltárselo.",
+      "base": "Ley 9221 del 27 de marzo de 2014 (Ley Marco para la Declaratoria de Zona Urbana Litoral), modificada por las leyes 9408, 9984 y 10735 (estas últimas solo alargan los plazos para tramitarla).",
+      "fuente": "faolex.fao.org/docs/pdf/cos137365.pdf ; bufetedecostarica.com/ley-9221-zona-urbana-litoral"
+    },
+    "patrimonioNaturalDelEstado": {
+      "nombre": "Patrimonio Natural del Estado",
+      "lugares": [
+        "Parques nacionales, refugios de vida silvestre, humedales y manglares que tocan la costa (ej. Manuel Antonio, Cahuita, Marino Ballena, los manglares del Golfo de Nicoya)"
+      ],
+      "comoFunciona": "Esas franjas de costa las administra el MINAE a través del SINAC, no el ICT ni la municipalidad, así que no les corresponde un plan regulador costero.",
+      "base": "Régimen forestal y de áreas protegidas (sin una norma única citada por el ICT para esta categoría).",
+      "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023"
+    },
+    "dominioPortuario": {
+      "nombre": "Dominio portuario",
+      "lugares": [
+        "Mata de Limón / Puerto Caldera (Esparza) y, en general, las zonas de puerto de Puntarenas, Limón, Golfito, Puerto Cortés y Quepos"
+      ],
+      "comoFunciona": "Son franjas costeras reservadas a la operación portuaria, reguladas por su propia ley de puerto en vez de por el PRC ordinario.",
+      "base": "Artículo 79 de la Ley 6043 remite, para Mata de Limón, a la Ley 5582 (contrato de financiamiento de Puerto Caldera).",
+      "fuente": "proyecto de ley 20.914 (Reforma del artículo 79 de la Ley 6043), Asamblea Legislativa"
+    },
+    "marinasTuristicas": {
+      "nombre": "Marinas y atracaderos turísticos",
+      "lugares": [
+        "Cualquier marina turística del país (ej. Los Sueños en Herradura, Garabito)"
+      ],
+      "comoFunciona": "Una marina no tramita su concesión como un sector de PRC: tiene su propio procedimiento de concesión, aparte del que regula el PRC del sector donde está.",
+      "base": "Ley 7444 (Concesión y Atracaderos Turísticos) y Ley 7744 de 1997 (Concesión y Operación de Marinas Turísticas), reformada por la Ley 8969 de 2011.",
+      "fuente": "da.go.cr (Ley de Concesión y Atracaderos Turísticos 7444) ; faolex.fao.org/docs/pdf/cos104956.pdf"
+    },
+    "reservasIndigenas": {
+      "nombre": "Reservas indígenas con costa",
+      "lugares": [
+        "Porciones de la ZMT dentro de reservas indígenas, incluida la Reserva Indígena Guaymí de Burica (Golfito/Corredores)"
+      ],
+      "comoFunciona": "Se rigen por la Ley Indígena, no por la Ley 6043, así que no les corresponde un PRC del ICT.",
+      "base": "Artículo 1 de la Ley Indígena y los decretos ejecutivos 5904-G, 6036-G, 6037-G, 7267-G y 7268-G (1976-1977), que crean esas reservas.",
+      "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023"
+    },
+    "propiedadesInscritas": {
+      "nombre": "Propiedades ya inscritas a nombre de particulares",
+      "lugares": [
+        "Fincas con título de propiedad anterior a 1977 (o cuya legitimidad reconoce la ley), dispersas en distintos cantones costeros"
+      ],
+      "comoFunciona": "Si el título es válido y anterior a la Ley 6043, ese terreno nunca entró al régimen de la ZMT, así que tampoco puede estar dentro de un PRC.",
+      "base": "Artículo 1 de la Ley 6043; Procuraduría General de la República, dictamen C-132-2019 del 14 de mayo de 2019.",
+      "fuente": "ict.go.cr/en/documents/asesoria-legal-1/tesauros/3077-al-1017-2023"
+    }
   }
 }

@@ -382,6 +382,7 @@ h1 .ic, h2 .ic, h3 .ic { width: .82em; height: .82em; margin-right: 2px; color: 
 .explica { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--linea, #e6e1d6); max-width: 74ch; }
 .explica ul { padding-left: 18px; }
 .explica li { margin-bottom: 7px; }
+.explica li > p.mut { margin: 4px 0 12px; font-size: 13.5px; }
 
 /* Seguimiento del proceso (capa del Colegio de Ingenieros Topógrafos, consultada en vivo).
    Se distingue del bloque del INVU para que quede claro que es otra fuente. */

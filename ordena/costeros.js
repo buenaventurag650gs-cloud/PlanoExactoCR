@@ -273,6 +273,47 @@
     }
   }
 
+  function pintarRegimenes() {
+    var cont = document.getElementById("regimenes");
+    if (!cont) return;
+    cont.innerHTML = "";
+    var reg = DATOS.regimenesEspeciales;
+    if (!reg) return;
+
+    var h2 = document.createElement("h2");
+    h2.innerHTML = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></span>';
+    h2.appendChild(document.createTextNode("Otras leyes especiales de la ZMT"));
+    cont.appendChild(h2);
+
+    var p = document.createElement("p");
+    texto(p, "No toda la costa que no aparece en esta página es un vacío de datos. Estas franjas tienen " +
+      "su propia ley, aparte del plan regulador costero de la Ley 6043, así que ORDENA no las mezcla con " +
+      "un PRC ni las muestra como si les faltara uno.");
+    cont.appendChild(p);
+
+    var ul = document.createElement("ul");
+    var claves = ["ciudadesCosteras", "poloTuristicoPapagayo", "zonaUrbanaLitoral", "patrimonioNaturalDelEstado",
+      "dominioPortuario", "marinasTuristicas", "reservasIndigenas", "propiedadesInscritas"];
+    claves.forEach(function (clavex) {
+      var r = reg[clavex];
+      if (!r) return;
+      var li = document.createElement("li");
+      var b = document.createElement("b");
+      texto(b, r.nombre);
+      li.appendChild(b);
+      if (r.lugares && r.lugares.length) {
+        li.appendChild(document.createTextNode(" — " + r.lugares.join("; ")));
+      }
+      var pComo = document.createElement("p");
+      pComo.className = "mut";
+      texto(pComo, r.comoFunciona + (r.base ? " (" + r.base + ")" : ""));
+      li.appendChild(pComo);
+      ul.appendChild(li);
+    });
+    cont.appendChild(ul);
+  }
+
   function pintarFuentes() {
     var cont = document.getElementById("fuentes");
     cont.innerHTML = "";
@@ -303,6 +344,7 @@
       DATOS = d;
       PLANOS = aplanar(d);
       pintarTodos();
+      pintarRegimenes();
       pintarFuentes();
       pintarMapa(PLANOS);
       var caja = document.getElementById("q");
