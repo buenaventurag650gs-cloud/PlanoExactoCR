@@ -55,6 +55,27 @@ const CORS = {
   "access-control-allow-headers": "content-type, range",
 };
 
+/* Algunos de estos geoservicios, cuando la consulta les pesa demasiado (un cantón grande
+   contra una capa nacional pesada, como cobertura forestal en Talamanca), no responden con
+   un error HTTP: responden 200 OK con un cuerpo de texto tipo "ERROR :(" — un mensaje de
+   error del propio geoservicio, pero disfrazado de éxito. Sin este chequeo, upstream.ok
+   es true, el proxy lo trata como dato bueno, y en /capas/snapshot ese texto de error queda
+   guardado en R2 como si fuera la capa — sirviéndose como "fresca" hasta por un mes.
+   Se detectó así: M1.2.02 (Cobertura forestal) salía vacío en Talamanca, y el cuerpo
+   guardado resultó ser justo ese texto de 8 bytes.
+   Esto solo aplica a respuestas que dicen ser JSON: una COG o una tesela de ArcGIS no son
+   JSON y no deben pasar por este chequeo. */
+function cuerpoValido(buf, tipo) {
+  if (!/json/i.test(tipo || "")) return true;
+  if (!buf || buf.byteLength === 0) return false;
+  try {
+    JSON.parse(new TextDecoder().decode(buf));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function geoproxy(url, request) {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS });
@@ -112,13 +133,18 @@ async function geoproxy(url, request) {
 
   const tipo = upstream.headers.get("content-type") || "application/json";
   const cuerpo = await upstream.arrayBuffer();
+  // Algunos geoservicios responden 200 OK con un cuerpo de error de texto (p. ej. "ERROR :(")
+  // cuando la consulta les pesa demasiado — no es un fallo HTTP, así que sin este chequeo
+  // quedaría cacheado una hora como si fuera la capa de verdad. Se trata como si el
+  // geoservicio hubiera fallado: no se cachea y se devuelve 502 en vez del 200 engañoso.
+  const valido = cuerpoValido(cuerpo, tipo);
   // El relieve sombreado no cambia nunca: se guarda un mes, así la segunda lámina del mismo
   // cantón sale al instante. Las capas del SNIT sí se revisan cada hora.
   const vida = /arcgisonline\.com$/.test(u.hostname) ? 2592000 : 3600;
   const cabecerasResp = {
     ...CORS,
     "content-type": tipo,
-    "cache-control": `public, max-age=${vida}`,
+    "cache-control": valido ? `public, max-age=${vida}` : "no-store",
     // Sin esto el lector de COG del navegador no sabe que puede pedir por rango.
     "access-control-expose-headers": "content-range, content-length, accept-ranges",
     "accept-ranges": upstream.headers.get("accept-ranges") || "bytes",
@@ -126,8 +152,8 @@ async function geoproxy(url, request) {
   const contentRange = upstream.headers.get("content-range");
   if (contentRange) cabecerasResp["content-range"] = contentRange;
 
-  const resp = new Response(cuerpo, { status: upstream.status, headers: cabecerasResp });
-  if (upstream.ok && !rango) {
+  const resp = new Response(cuerpo, { status: valido ? upstream.status : 502, headers: cabecerasResp });
+  if (upstream.ok && valido && !rango) {
     // Guarda en cache de borde sin bloquear la respuesta.
     cache.put(claveCache, resp.clone());
   }
@@ -189,14 +215,20 @@ async function capasSnapshot(url, request, env) {
 
   const guardado = await env.CAPAS.get(llave);
   const fechaGuardado = guardado && guardado.customMetadata && guardado.customMetadata.actualizado;
-  const fresca = !forzar && fechaGuardado && (Date.now() - new Date(fechaGuardado).getTime()) < UN_MES_MS;
+  // Se lee el cuerpo guardado una sola vez (R2Object.arrayBuffer() no se puede releer) y se
+  // valida: algunos geoservicios responden 200 OK con un texto de error (p. ej. "ERROR :(")
+  // en vez de un código de error HTTP, y ese texto pudo quedar guardado en R2 como si fuera
+  // la capa de verdad, antes de que existiera este chequeo. Si lo guardado no es válido, no
+  // cuenta como "fresca" ni como respaldo ("guardada-vieja"), así que el próximo pedido
+  // vuelve a intentar en vivo — esto autorepara cualquier capa que haya quedado así.
+  const tipoGuardado = (guardado && guardado.httpMetadata && guardado.httpMetadata.contentType) || "application/json";
+  const cuerpoGuardado = guardado ? await guardado.arrayBuffer() : null;
+  const guardadoValido = guardado && cuerpoValido(cuerpoGuardado, tipoGuardado);
+  const fresca = !forzar && fechaGuardado && guardadoValido && (Date.now() - new Date(fechaGuardado).getTime()) < UN_MES_MS;
 
-  const respuestaGuardada = (estado) => {
-    const tipo = (guardado.httpMetadata && guardado.httpMetadata.contentType) || "application/json";
-    return guardado.arrayBuffer().then((cuerpo) => new Response(cuerpo, {
-      headers: { ...CORS, "content-type": tipo, "x-capas-estado": estado, "x-capas-fecha": fechaGuardado || "", "cache-control": "no-store" },
-    }));
-  };
+  const respuestaGuardada = (estado) => new Response(cuerpoGuardado, {
+    headers: { ...CORS, "content-type": tipoGuardado, "x-capas-estado": estado, "x-capas-fecha": fechaGuardado || "", "cache-control": "no-store" },
+  });
 
   if (fresca) return respuestaGuardada("guardada");
 
@@ -204,16 +236,22 @@ async function capasSnapshot(url, request, env) {
   try {
     upstream = await fetch(u.toString(), { headers: { accept: "application/json, */*" } });
   } catch (e) {
-    if (guardado) return respuestaGuardada("guardada-vieja");
+    if (guardadoValido) return respuestaGuardada("guardada-vieja");
     return new Response(`No se pudo contactar el geoservicio: ${e}`, { status: 502, headers: CORS });
   }
   if (!upstream.ok) {
-    if (guardado) return respuestaGuardada("guardada-vieja");
+    if (guardadoValido) return respuestaGuardada("guardada-vieja");
     return new Response(`El geoservicio respondió ${upstream.status}`, { status: 502, headers: CORS });
   }
 
   const tipo = upstream.headers.get("content-type") || "application/json";
   const cuerpo = await upstream.arrayBuffer();
+  if (!cuerpoValido(cuerpo, tipo)) {
+    // 200 engañoso: no se guarda en R2 (no hay que dejar que esto vuelva a pasar) y se
+    // responde con el respaldo si lo hay, igual que si el geoservicio hubiera fallado.
+    if (guardadoValido) return respuestaGuardada("guardada-vieja");
+    return new Response("El geoservicio respondió 200 con un cuerpo que no es JSON válido.", { status: 502, headers: CORS });
+  }
   const ahora = new Date().toISOString();
   await env.CAPAS.put(llave, cuerpo, {
     httpMetadata: { contentType: tipo },
