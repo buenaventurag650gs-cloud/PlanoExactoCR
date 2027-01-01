@@ -122,6 +122,13 @@ SINONIMOS = {
     "seguridad ciudadana": ["policia municipal"],
 }
 
+# Un proceso disciplinario contra un funcionario nombra el departamento donde trabaja
+# ("Policía Municipal", "Catastro", "Valoración") tantas veces como un acto de verdad
+# sobre ese tema, y eso hacía que un trámite de personal se marcara como "catastro" o
+# "agua potable" solo porque el funcionario trabaja ahí. Se descarta de La Gaceta nada
+# más: el SIPP y SICOP no tienen este problema, porque no narran casos de personal.
+DISCIPLINARIO = re.compile(r"disciplinari|traslado de cargos|asuntos laborales", re.I)
+
 
 def sin_tildes(s: str) -> str:
     s = unicodedata.normalize("NFD", s or "")
@@ -636,7 +643,10 @@ def main() -> int:
             cod = (reg.get("canton") or {}).get("cod")
             if cod not in por_cantón:
                 continue
-            palabras = palabras_detectadas(reg.get("titulo"), reg.get("texto"))
+            palabras = (
+                [] if DISCIPLINARIO.search(reg.get("texto") or "")
+                else palabras_detectadas(reg.get("titulo"), reg.get("texto"))
+            )
             por_cantón[cod]["momento4"].append({
                 "fecha": reg.get("fecha"),
                 "seccion": reg.get("seccion"),
