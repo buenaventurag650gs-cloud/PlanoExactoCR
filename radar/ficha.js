@@ -16,9 +16,6 @@
   var CACHE = {};         // cod -> reporte ya bajado (liviano)
   var DETALLES = {};      // cod -> registro crudo, solo si alguien lo abrió
   var ACTUAL = null;      // la ficha que se está viendo
-  var RESIDUOS = null;         // datos/residuos.json
-  var RESIDUOS_POR_COD = {};   // cod -> su entrada ahí
-  var MEDIANA_PESO_RESIDUOS = null;
   var PALABRA = null;     // palabra clave activa, para el detalle del final
 
   // ------------------------------------------------------------------ utilidades
@@ -725,16 +722,21 @@
       "</section>";
   }
 
-  // --------------------------------------------- un apartado especial: residuos sólidos
-  /* La basura es el segundo servicio municipal más caro, después de la vialidad, y el
-   * único donde se ve —por el desglose de cuenta del SIPP, página 18— si la municipalidad
-   * lo sostiene con gente y camiones propios o pagándole a un tercero: la decisión que más
-   * plata mueve en el servicio. Es un tema más dentro de "lo que suele buscarse", pero con
-   * tanto detalle propio (partidas, ejemplos de compra, el extracto de cada publicación)
-   * que se gana su propio apartado en vez de una tarjeta más entre los demás.
-   * Los datos los deja armados scripts/radar_residuos.py en datos/residuos.json. */
+  // ------------------------------------------ los apartados especiales (residuos y otros)
+  /* Algunos temas tienen tanto detalle propio —el desglose de cuenta del SIPP (página
+   * 18) diciendo si el servicio lo sostiene la municipalidad con gente y equipo propios
+   * o pagándole a un tercero, ejemplos de compra, el extracto de cada publicación— que
+   * se ganan su propio apartado en vez de una tarjeta más entre "los temas". Empezó
+   * siendo solo residuos sólidos; el mecanismo no tiene nada de residuos-específico, así
+   * que scripts/radar_apartados.py generaliza esto mismo a otros temas (hoy también
+   * seguridad y alcantarillado) en un solo archivo, datos/apartados.json.
+   */
 
-  var NOMBRE_TIPO_RESIDUOS = {
+  var APARTADOS = null;           // datos/apartados.json, tal cual
+  var APARTADOS_POR_COD = {};     // clave de tema -> cod -> su entrada ahí
+  var MEDIANA_PESO_APARTADO = {}; // clave de tema -> mediana nacional del peso%
+
+  var NOMBRE_TIPO_APARTADO = {
     audiencia: "Convocatoria a audiencia",
     tarifa: "Tarifa o estudio tarifario",
     reglamento: "Reglamento",
@@ -750,29 +752,30 @@
     return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
   }
 
-  function bloqueResiduos(cod) {
-    var c = RESIDUOS_POR_COD[cod];
-    if (!c) return "";
+  function bloqueApartado(clave, tema, cod) {
+    var c = APARTADOS_POR_COD[clave] && APARTADOS_POR_COD[clave][cod];
+    // Sin presupuesto, sin compras anunciadas y sin nada publicado, el apartado no
+    // tendría nada que decir: mejor no mostrarlo que mostrar una tarjeta en blanco.
+    if (!c || (!c.monto && !c.sicop_lineas && !c.gaceta.length)) return "";
 
     var peso = c.peso;
+    var med = MEDIANA_PESO_APARTADO[clave];
     var cmpMediana = "";
-    if (peso != null && MEDIANA_PESO_RESIDUOS != null) {
-      var dif = peso - MEDIANA_PESO_RESIDUOS;
+    if (peso != null && med != null) {
+      var dif = peso - med;
       cmpMediana = " — " + Math.abs(dif).toFixed(1).replace(".", ",") + " puntos " +
         (dif >= 0 ? "arriba" : "abajo") + " de la mediana del país (" +
-        MEDIANA_PESO_RESIDUOS.toFixed(1).replace(".", ",") + "%)";
+        med.toFixed(1).replace(".", ",") + "%)";
     }
 
-    var h = '<section class="bloque residuos-especial card">' +
-      "<h3>Gestión de residuos sólidos</h3>" +
-      '<p class="mut nota">La basura es el servicio municipal más caro después de la vialidad, ' +
-      "y el único donde se alcanza a ver cómo lo sostiene esta municipalidad: con gente y " +
-      "camiones propios, o pagándole a un tercero.</p>";
+    var h = '<section class="bloque apartado-especial card">' +
+      "<h3>" + esc(tema.etiqueta) + "</h3>" +
+      '<p class="mut nota">' + esc(tema.intro) + "</p>";
 
     h += '<div class="cifras">' +
-      '<div class="cifra"><span class="cifra-rotulo">Presupuestó en basura' +
+      '<div class="cifra"><span class="cifra-rotulo">Presupuestó' +
       (c.anio ? " (" + c.anio + ")" : "") + '</span><span class="cifra-dato">' +
-      colones(c.residuos) + "</span>" +
+      colones(c.monto) + "</span>" +
       (peso != null ? '<span class="cifra-pie">' + String(peso).replace(".", ",") +
         "% de todo su presupuesto" + cmpMediana + "</span>" : "") + "</div>" +
       '<div class="cifra"><span class="cifra-rotulo">Anunció comprar en SICOP</span>' +
@@ -781,7 +784,7 @@
       (c.sicop_fuera ? " · " + c.sicop_fuera + " sin monto confiable" : "") + "</span></div>" +
       '<div class="cifra"><span class="cifra-rotulo">Publicó en La Gaceta</span>' +
       '<span class="cifra-dato">' + (c.gaceta.length || "—") + "</span>" +
-      '<span class="cifra-pie">sobre el servicio de basura</span></div>' +
+      '<span class="cifra-pie">sobre el tema</span></div>' +
       "</div>";
 
     if (c.partidas && Object.keys(c.partidas).length) {
@@ -789,8 +792,8 @@
       for (k in c.partidas) tot += c.partidas[k];
       h += '<div class="bloque"><h4>En qué partida se va esa plata</h4>' +
         '<p class="nota mut">Del desglose por cuenta del SIPP. Casi todo en <b>Servicios</b> ' +
-        "significa que el servicio está tercerizado; peso en <b>Remuneraciones</b> y " +
-        "<b>Bienes duraderos</b> significa planilla y camiones propios.</p>" +
+        "significa que está tercerizado; peso en <b>Remuneraciones</b> y " +
+        "<b>Bienes duraderos</b> significa planilla y equipo propios.</p>" +
         '<ul class="lista-part">';
       Object.keys(c.partidas)
         .sort(function (a, b) { return c.partidas[b] - c.partidas[a]; })
@@ -813,7 +816,7 @@
       h += '<div class="bloque"><h4>Lo que publicó</h4><div class="audiencias">';
       c.gaceta.slice(0, 8).forEach(function (p) {
         h += '<article class="audiencia card">' +
-          '<div class="a-cab"><h4>' + esc(NOMBRE_TIPO_RESIDUOS[p.tipo] || "Acto") + "</h4>" +
+          '<div class="a-cab"><h4>' + esc(NOMBRE_TIPO_APARTADO[p.tipo] || "Acto") + "</h4>" +
           '<span class="a-pub mut">' + esc(fechaLegible(p.fecha)) + "</span></div>" +
           '<p class="a-extracto mut">' + esc(p.extracto) + "</p></article>";
       });
@@ -823,20 +826,35 @@
     return h + "</section>";
   }
 
-  function cargarResiduos() {
-    fetch("datos/residuos.json", { cache: "no-store" })
+  /* Todos los apartados de un cantón, en el orden en que vienen en el JSON (que es el
+   * orden en que se declaran en TEMAS del script: hoy de mayor a menor peso nacional). */
+  function bloquesApartados(cod) {
+    if (!APARTADOS) return "";
+    return Object.keys(APARTADOS.temas).map(function (clave) {
+      return bloqueApartado(clave, APARTADOS.temas[clave], cod);
+    }).join("");
+  }
+
+  function cargarApartados() {
+    fetch("datos/apartados.json", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("no se pudo leer"); return r.json(); })
       .then(function (d) {
-        RESIDUOS = d;
-        RESIDUOS_POR_COD = {};
-        d.cantones.forEach(function (c) { RESIDUOS_POR_COD[c.cod] = c; });
-        var pesos = d.cantones.filter(function (c) { return c.peso != null; })
-          .map(function (c) { return c.peso; });
-        MEDIANA_PESO_RESIDUOS = mediana(pesos);
+        APARTADOS = d;
+        APARTADOS_POR_COD = {};
+        MEDIANA_PESO_APARTADO = {};
+        Object.keys(d.temas).forEach(function (clave) {
+          var tema = d.temas[clave];
+          var porCod = {};
+          tema.cantones.forEach(function (c) { porCod[c.cod] = c; });
+          APARTADOS_POR_COD[clave] = porCod;
+          var pesos = tema.cantones.filter(function (c) { return c.peso != null; })
+            .map(function (c) { return c.peso; });
+          MEDIANA_PESO_APARTADO[clave] = mediana(pesos);
+        });
         // Si ya había una municipalidad elegida cuando esto terminó de bajar (es un
-        // archivo aparte, más chico, pero no hay garantía de con cuál de los dos termina
-        // primero), se repinta para que el apartado de residuos aparezca sin que la
-        // persona tenga que volver a elegir.
+        // archivo aparte, y no hay garantía de con cuál de los dos termina primero), se
+        // repinta para que los apartados aparezcan sin que la persona tenga que volver
+        // a elegir.
         if (ACTUAL) pintar();
       })
       .catch(function () { /* sin esto el resto de la ficha sigue funcionando igual */ });
@@ -961,7 +979,7 @@
         pintarTabla(r) +
       "</section>" +
       graficoServicios(r) +
-      bloqueResiduos(ACTUAL.canton.cod) +
+      bloquesApartados(ACTUAL.canton.cod) +
       pintarTemas(r) +
       pintarDetalle();
 
@@ -1168,7 +1186,7 @@
   }
 
   function arrancar() {
-    cargarResiduos();
+    cargarApartados();
     fetch("datos/ficha/indice.json")
       .then(function (r) { return r.json(); })
       .then(function (ix) {

@@ -312,8 +312,9 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 .lista-part li { margin: 3px 0; font-size: 14.5px; }
 .tabla-comparar .prov { font-weight: 400; font-size: 12.5px; }
 
-/* El apartado de residuos sólidos dentro de la ficha: un card propio, con un borde de
-   color a la izquierda, para que se note que trae más detalle que una tarjeta de tema
-   más (partidas, ejemplos de compra, el extracto de cada publicación). */
-.residuos-especial { border-left: 3px solid var(--accent); padding-left: 16px; }
-.residuos-especial h3 { margin-top: 0; }
+/* Los apartados especiales dentro de la ficha (residuos, seguridad, alcantarillado):
+   un card propio, con un borde de color a la izquierda, para que se note que trae más
+   detalle que una tarjeta de tema más (partidas, ejemplos de compra, el extracto de
+   cada publicación). */
+.apartado-especial { border-left: 3px solid var(--accent); padding-left: 16px; }
+.apartado-especial h3 { margin-top: 0; }

@@ -1,0 +1,5328 @@
+{
+ "generado": "2027-01-01T16:57:14-06:00",
+ "temas": {
+  "residuos": {
+   "etiqueta": "Gestión de residuos sólidos",
+   "intro": "La basura es el servicio municipal más caro después de la vialidad, y el único donde se alcanza a ver cómo lo sostiene esta municipalidad: con gente y camiones propios, o pagándole a un tercero.",
+   "aviso_partidas": "La página del SIPP que trae el desglose por partida corta a las 10.000 filas, y esas se consumen con dos municipalidades. Por eso el desglose existe hoy solo para las que alcanzó la bajada.",
+   "pais": {
+    "monto": 97211240252,
+    "presupuesto": 1042485409718,
+    "peso": 9.3,
+    "sicop_monto": 6468674313,
+    "sicop_lineas": 420,
+    "sicop_fuera": 326,
+    "gaceta": 85,
+    "con_gaceta": 41,
+    "con_sicop": 51
+   },
+   "partidas_cubiertas": [
+    "MUNICIPALIDAD DE OREAMUNO",
+    "MUNICIPALIDAD DE SARAPIQUI"
+   ],
+   "cantones": [
+    {
+     "cod": "507",
+     "nombre": "Abangares",
+     "prov": "Guanacaste",
+     "monto": 516101473,
+     "presupuesto": 8361355134,
+     "peso": 6.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "112",
+     "nombre": "Acosta",
+     "prov": "San José",
+     "monto": 485069029,
+     "presupuesto": 6183602577,
+     "peso": 7.8,
+     "anio": "2026",
+     "sicop_lineas": 36,
+     "sicop_monto": null,
+     "sicop_fuera": 36,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "201",
+     "nombre": "Alajuela",
+     "prov": "Alajuela",
+     "monto": 6811703091,
+     "presupuesto": 95831601095,
+     "peso": 7.1,
+     "anio": "2026",
+     "sicop_lineas": 5,
+     "sicop_monto": 169850000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Contenedor (basurero) para residuos o forros rígidos",
+       "monto": 10000000,
+       "periodo": "06-2026"
+      },
+      {
+       "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
+       "monto": 150000000,
+       "periodo": "06-2026"
+      },
+      {
+       "que": "Eliminación de residuos médicos",
+       "monto": 500000,
+       "periodo": "06-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "110",
+     "nombre": "Alajuelita",
+     "prov": "San José",
+     "monto": 1541854404,
+     "presupuesto": 6152732012,
+     "peso": 25.1,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-04-30",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE ALAJUELITA La Municipalidad de Alajuelita comunica que en la sesión ordinaria N° 78, celebrada el 25 de noviembre del 2025, el Concejo Municipal acordó aprobar en firme y por unanimidad la publicación del “Reglamento sobre…"
+      },
+      {
+       "fecha": "2026-03-13",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE ALAJUELITA La Municipalidad de Alajuelita comunica que en la Sesión Ordinaria N° 78 celebrada el día 25 de noviembre 2025, el Concejo Municipal acordó aprobar en firme y por unanimidad la publicación del “Reglamento sobre…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "306",
+     "nombre": "Alvarado",
+     "prov": "Cartago",
+     "monto": 597139680,
+     "presupuesto": 4239955890,
+     "peso": 14.1,
+     "anio": "2026",
+     "sicop_lineas": 4,
+     "sicop_monto": 267723,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Recarga de extintor vehículo SM6569",
+       "monto": 40000,
+       "periodo": "03-2026"
+      },
+      {
+       "que": "Compra de bloqueador solar para colaborador",
+       "monto": 20000,
+       "periodo": "03-2026"
+      },
+      {
+       "que": "Pago de licencia antivirus",
+       "monto": 25000,
+       "periodo": "08-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-06-03",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE ALVARADO Reforma Parcial al Reglamento de Normas Administrativas para la Eficiente Aplicación de la ley N° 7463 Tarifa de Impuestos Municipales del Cantón de Alvarado Artículo 43.—Se elimina en su totalidad. Adiciónese el…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "106",
+     "nombre": "Aserrí",
+     "prov": "San José",
+     "monto": 1423538306,
+     "presupuesto": 6936658918,
+     "peso": 20.5,
+     "anio": "2026",
+     "sicop_lineas": 4,
+     "sicop_monto": 102300000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "SERVICIOS MUNICIPALES",
+       "monto": 500000,
+       "periodo": "03-2026"
+      },
+      {
+       "que": "SERVICIOS MUNICIPALES",
+       "monto": 800000,
+       "periodo": "03-2026"
+      },
+      {
+       "que": "SERVICIOS MUNICIPALES",
+       "monto": 1000000,
+       "periodo": "02-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "205",
+     "nombre": "Atenas",
+     "prov": "Alajuela",
+     "monto": 384511564,
+     "presupuesto": 3409263686,
+     "peso": 11.3,
+     "anio": "2026",
+     "sicop_lineas": 7,
+     "sicop_monto": null,
+     "sicop_fuera": 7,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "504",
+     "nombre": "Bagaces",
+     "prov": "Guanacaste",
+     "monto": 259295171,
+     "presupuesto": 4881483449,
+     "peso": 5.3,
+     "anio": "2026",
+     "sicop_lineas": 6,
+     "sicop_monto": null,
+     "sicop_fuera": 6,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "402",
+     "nombre": "Barva",
+     "prov": "Heredia",
+     "monto": 848194400,
+     "presupuesto": 8414664036,
+     "peso": 10.1,
+     "anio": "2026",
+     "sicop_lineas": 14,
+     "sicop_monto": null,
+     "sicop_fuera": 14,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "407",
+     "nombre": "Belén",
+     "prov": "Heredia",
+     "monto": 1233094920,
+     "presupuesto": 16821364098,
+     "peso": 7.3,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": 31500000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Gestión Integral de Residuos",
+       "monto": 25000000,
+       "periodo": "03-2026"
+      },
+      {
+       "que": "Saneamiento Ambiental",
+       "monto": 6500000,
+       "periodo": "04-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-10-31",
+       "tipo": "audiencia",
+       "extracto": "Municipalidad de Belén, Heredia. De conformidad con la Sesión Ordinaria 59-2025 celebrada el siete de octubre de dos mil veinticinco, el Concejo Municipal acuerda aprobar la tarifa por los servicios de recolección, tratamiento y…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "603",
+     "nombre": "Buenos Aires",
+     "prov": "Puntarenas",
+     "monto": 1041988728,
+     "presupuesto": 7464304585,
+     "peso": 14.0,
+     "anio": "2026",
+     "sicop_lineas": 14,
+     "sicop_monto": null,
+     "sicop_fuera": 14,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-12-09",
+       "tipo": "audiencia",
+       "extracto": "Para su conocimiento y fines consiguientes me permito transcribir y notificar acuerdo tomado por el Concejo Municipal de Buenos Aires, Sesión Ordinaria 131-2026 celebrada el 04 de noviembre del 2026 que en letra dice: Acuerdo 14. Se…"
+      },
+      {
+       "fecha": "2025-06-10",
+       "tipo": "audiencia",
+       "extracto": "Para su conocimiento y fines consiguientes me permito transcribir y notificar acuerdo tomado por el Concejo Municipal de Buenos Aires, en Sesión Ordinaria 52-2025, celebrada el lunes 28 de abril del 2025 que en letra dice: Acuerdo 17. Se…"
+      },
+      {
+       "fecha": "2025-03-05",
+       "tipo": "tarifa",
+       "extracto": "Para su conocimiento y fines consiguientes me permito transcribir y notificar acuerdo tomado por el Concejo Municipal de Buenos Aires, en Sesión Ordinaria 29-2024, celebrada el lunes 18 de noviembre del 2024 que en letra dice: Se acuerda:…"
+      },
+      {
+       "fecha": "2025-01-17",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE BUENOS AIRES Para su conocimiento y fines consiguientes me permito transcribir y notificar acuerdo tomado por el Concejo Municipal de Buenos Aires, en Sesión Ordinaria 29-2024, celebrada el lunes 18 de noviembre del 2024…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "505",
+     "nombre": "Carrillo",
+     "prov": "Guanacaste",
+     "monto": 1004231002,
+     "presupuesto": 25046782172,
+     "peso": 4.0,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-11-12",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE CARRILLO Concejo Municipal El Concejo Municipal del cantón de Carrillo, en uso de las facultades que le confieren los artículos 169 y 170 de la Constitución Política; artículo 4 inciso a), artículo 13 inciso c) y artículo…"
+      },
+      {
+       "fecha": "2025-05-05",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE CARRILLO El Concejo Municipal de Carrillo en Sesión Ordinaria N°41-2024, celebrada el día 8 de octubre del 2024, mediante acuerdo número 05, inciso 4, dispone aprobar REGLAMENTO PARA LA REALIZACIÓN DE ESPECTACULOS PÚBLICOS…"
+      },
+      {
+       "fecha": "2025-02-26",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE CARRILLO CONCEJO MUNICIPAL DE CARRILLO El Concejo Municipal de Carrillo en Sesión Ordinaria N° 41-2024, celebrada el día 8 de octubre del 2024, mediante acuerdo número 05, inciso 4, dispone aprobar Reglamento Para La…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "301",
+     "nombre": "Cartago",
+     "prov": "Cartago",
+     "monto": 3388205047,
+     "presupuesto": 34877605160,
+     "peso": 9.7,
+     "anio": "2026",
+     "sicop_lineas": 7,
+     "sicop_monto": 87278541,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Gestión de residuos valorizables",
+       "monto": 126541,
+       "periodo": "08-2026"
+      },
+      {
+       "que": "Gestión de residuos valorizables",
+       "monto": 352000,
+       "periodo": "08-2026"
+      },
+      {
+       "que": "Inversores",
+       "monto": 300000,
+       "periodo": "03-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "506",
+     "nombre": "Cañas",
+     "prov": "Guanacaste",
+     "monto": 439144886,
+     "presupuesto": 5132102609,
+     "peso": 8.6,
+     "anio": "2026",
+     "sicop_lineas": 6,
+     "sicop_monto": null,
+     "sicop_fuera": 6,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "610",
+     "nombre": "Corredores",
+     "prov": "Puntarenas",
+     "monto": 1002242868,
+     "presupuesto": 6455799301,
+     "peso": 15.5,
+     "anio": "2026",
+     "sicop_lineas": 4,
+     "sicop_monto": null,
+     "sicop_fuera": 4,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-10-31",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE CORREDORES El Concejo Municipal de Corredores comunica que, mediante acuerdo Nº 09 de la Sesión Ordinaria Nº 68, celebrada el 09 de setiembre de año 2025, se acordó por unanimidad y en firme, publicar en el Diario Oficial…"
+      },
+      {
+       "fecha": "2025-04-01",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE CORREDORES Concejo Municipal El Concejo Municipal de Corredores comunica que mediante acuerdo N° 11 de la sesión ordinaria N° 36, celebrada el 20 de enero del año 2025, acordó por unanimidad, con dispensa de trámite de…"
+      },
+      {
+       "fecha": "2025-02-26",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE CORREDORES En uso de sus facultades, el Concejo Municipal de Corredores aprobó mediante acuerdo N° 25, de la sesión ordinaria N° 202, del 29 de abril del 2024, el Reglamento a la Ley de Comercio al Aire Libre de la…"
+      },
+      {
+       "fecha": "2025-02-25",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE CORREDORES En uso de sus facultades, el Concejo Municipal de Corredores aprobó mediante acuerdo N° 25, de la sesión ordinaria N° 202, del 29 de abril del 2024, el Reglamento a la Ley de Comercio al Aire Libre de la…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "608",
+     "nombre": "Coto Brus",
+     "prov": "Puntarenas",
+     "monto": 808095948,
+     "presupuesto": 5973089801,
+     "peso": 13.5,
+     "anio": "2026",
+     "sicop_lineas": 9,
+     "sicop_monto": null,
+     "sicop_fuera": 9,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-03-13",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE COTO BRUS PROYECTO DE REGLAMENTO MUNICIPAL PARA EL COBRO DE TARIFAS POR SERVICIOS BRINDADOS U OBRAS EJECUTADAS POR LA OMISIÓN DE PROPIETARIOS DE BIENES INMUEBLES EN SUS TERRENOS O EN LAS VÍAS PÚBLICAS DE LA MUNICIPALIDAD…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "118",
+     "nombre": "Curridabat",
+     "prov": "San José",
+     "monto": 133200000,
+     "presupuesto": 18793404204,
+     "peso": 0.7,
+     "anio": "2026",
+     "sicop_lineas": 23,
+     "sicop_monto": null,
+     "sicop_fuera": 23,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-08-11",
+       "tipo": "tarifa",
+       "extracto": "CONCEJO MUNICIPAL En cumplimiento de lo que disponen los Artículos 77, 77 bis y 83, del Código Municipal, el Concejo de Curridabat aprobó, mediante acuerdo Nro. 53, que consta en el artículo 2, capítulo 7 del acta de la sesión ordinaria…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "103",
+     "nombre": "Desamparados",
+     "prov": "San José",
+     "monto": 3468277700,
+     "presupuesto": 20641875195,
+     "peso": 16.8,
+     "anio": "2026",
+     "sicop_lineas": 16,
+     "sicop_monto": null,
+     "sicop_fuera": 16,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-01-14",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE DESAMPARADOS “La Municipalidad de Desamparados comunica que, al no presentarse objeciones ni observaciones a las modificaciones al “Reglamento para la Gestión Integral de Residuos del Cantón de Desamparados”, publicado…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "117",
+     "nombre": "Dota",
+     "prov": "San José",
+     "monto": 153266558,
+     "presupuesto": 2601641540,
+     "peso": 5.9,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": 74092659,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Servicio de Administración de Telefonía",
+       "monto": 200000,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
+       "monto": 73292659,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "Remodelación, mantenimiento y reparación de camiones y maquinaría pesada",
+       "monto": 600000,
+       "periodo": "02-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "308",
+     "nombre": "El Guarco",
+     "prov": "Cartago",
+     "monto": 892907384,
+     "presupuesto": 5780697591,
+     "peso": 15.4,
+     "anio": "2026",
+     "sicop_lineas": 6,
+     "sicop_monto": null,
+     "sicop_fuera": 6,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-09-23",
+       "tipo": "audiencia",
+       "extracto": "El suscrito John Esteban Solano Cárdenas, Secretario Municipal de la Municipalidad de El Guarco, comunica que mediante el Acuerdo N°366 tomado bajo la Sesión Ordinaria número 106-2025 de fecha 01 de setiembre de 2025, el Concejo acordó y…"
+      },
+      {
+       "fecha": "2025-01-08",
+       "tipo": "audiencia",
+       "extracto": "La Municipalidad de El Guarco comunica que mediante acuerdo Nº 181 definitivamente Aprobado de la sesión Nº 049 celebrada por el Concejo Municipal de El Guarco el día 09 de diciembre de 2024, se aprobó lo siguiente: Considerando: 1º—Que en…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "102",
+     "nombre": "Escazú",
+     "prov": "San José",
+     "monto": 2184662266,
+     "presupuesto": 42926782539,
+     "peso": 5.1,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-04-22",
+       "tipo": "audiencia",
+       "extracto": "EDICTO Le comunico el acuerdo adoptado por el Concejo Municipal de Escazú en la Sesión Ordinaria Nº048, Acta Nº 072 del 01 de abril de 2025, que indica lo siguiente: ACUERDO AC-148-2025 “Se Acuerda: Con fundamento en las disposiciones de…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "602",
+     "nombre": "Esparza",
+     "prov": "Puntarenas",
+     "monto": 534821746,
+     "presupuesto": 7774360137,
+     "peso": 6.9,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": null,
+     "sicop_fuera": 3,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-11-24",
+       "tipo": "tarifa",
+       "extracto": "La Municipalidad de Esparza por acuerdo de su Honorable Concejo Municipal, Acta N° 198-2026, celebrada el 09 de noviembre de 2026, Artículo VI, inciso 1, acordó aprobar en firme por unanimidad las tasas contenidos en el Estudio Tarifario…"
+      },
+      {
+       "fecha": "2025-12-03",
+       "tipo": "tarifa",
+       "extracto": "La Municipalidad de Esparza por acuerdo de su Honorable Concejo Municipal, Acta N° 123-2025, celebrada el 17 de noviembre de 2025, Artículo II, inciso 3 y 6, acordó aprobar en firme por unanimidad las tasas y precios contenidos en el…"
+      },
+      {
+       "fecha": "2025-08-13",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE ESPARZA La Municipalidad de Esparza por acuerdo de su Honorable Concejo Municipal, en acta N° 91-2025 de sesión ordinaria, efectuada el dieciséis de junio de dos mil veinticinco, artículo III, inciso 7), acordó aprobar en…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "408",
+     "nombre": "Flores",
+     "prov": "Heredia",
+     "monto": 437474979,
+     "presupuesto": 5143924412,
+     "peso": 8.5,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": 291714000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Gestión de Residuos",
+       "monto": 286714000,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "contrato para limpieza de tanques",
+       "monto": 5000000,
+       "periodo": "06-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "611",
+     "nombre": "Garabito",
+     "prov": "Puntarenas",
+     "monto": 1165578000,
+     "presupuesto": 13497659648,
+     "peso": 8.6,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-06-20",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE GARABITO REGLAMENTO SOBRE EL PROCESO DE DECLARACIÓN DE VEHÍCULOS EN ESTADO DE ABANDONO, EN VÍA PÚBLICA O NO, ASÍ COMO EL TRÁMITE DE DISPOSICIÓN DE ESTE. Considerandos: I.—Que la Ley N° 10.599 establece los procedimientos…"
+      },
+      {
+       "fecha": "2025-05-02",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE GARABITO REGLAMENTO SOBRE EL PROCESO DE DECLARACIÓN DE VEHÍCULOS EN ESTADO DE ABANDONO, EN VÍA PÚBLICA O NO, ASÍ COMO EL TRÁMITE DE DISPOSICIÓN DE ESTE Considerandos: I.—Que la Ley N° 10.599 establece los procedimientos…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "108",
+     "nombre": "Goicoechea",
+     "prov": "San José",
+     "monto": 1387623526,
+     "presupuesto": 17229171658,
+     "peso": 8.1,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-08-07",
+       "tipo": "audiencia",
+       "extracto": "Concejo Municipal El Concejo Municipal del Cantón de Goicoechea, en sesión ordinaria N° 25-2025, celebrada el 23 de junio de 2025, artículo VIII.XIX acordó: “Aprobar la propuesta de Plan Municipal de Gestión Integral de Residuos Sólidos…"
+      },
+      {
+       "fecha": "2025-05-21",
+       "tipo": "audiencia",
+       "extracto": "El Concejo Municipal del Cantón de Goicoechea en Sesión Ordinaria 18-2025, celebrada el día 05 de mayo de 2025, Artículo IX.III, por unanimidad y con carácter firme se aprobó el por tanto de la moción suscrita por el Síndico Suplente…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "607",
+     "nombre": "Golfito",
+     "prov": "Puntarenas",
+     "monto": 645641078,
+     "presupuesto": 5754691256,
+     "peso": 11.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "203",
+     "nombre": "Grecia",
+     "prov": "Alajuela",
+     "monto": 1409207619,
+     "presupuesto": 11912717104,
+     "peso": 11.8,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-03-14",
+       "tipo": "audiencia",
+       "extracto": "Municipalidad de Grecia informa que el Concejo Municipal en su Sesión Ordinaria del 19 de noviembre del 2024, mediante el Acuerdo SEC-0577-2024, Artículo IX, inciso 1, sub inciso a), Acta 034, acuerda: A.3) Autorizar al Señor Alcalde…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "215",
+     "nombre": "Guatuso",
+     "prov": "Alajuela",
+     "monto": 188182920,
+     "presupuesto": 3157868421,
+     "peso": 6.0,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "706",
+     "nombre": "Guácimo",
+     "prov": "Limón",
+     "monto": 773773765,
+     "presupuesto": 10402262567,
+     "peso": 7.4,
+     "anio": "2026",
+     "sicop_lineas": 6,
+     "sicop_monto": null,
+     "sicop_fuera": 6,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "401",
+     "nombre": "Heredia",
+     "prov": "Heredia",
+     "monto": 4062517494,
+     "presupuesto": 32734662389,
+     "peso": 12.4,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-01-16",
+       "tipo": "tarifa",
+       "extracto": "Acuerdo-MH-CM-SCM-2298-2025, sesión ordinaria del Concejo Municipal N° ciento treinta y cuatro, dos mil veinticinco, celebrada el 2 de diciembre del 2025, aprobó el siguiente reajuste de la Tasa del Servicio de Aseo de Vías y sitios…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "511",
+     "nombre": "Hojancha",
+     "prov": "Guanacaste",
+     "monto": 129079498,
+     "presupuesto": 2405326006,
+     "peso": 5.4,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "304",
+     "nombre": "Jiménez",
+     "prov": "Cartago",
+     "monto": 236971576,
+     "presupuesto": 2430375456,
+     "peso": 9.8,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "510",
+     "nombre": "La Cruz",
+     "prov": "Guanacaste",
+     "monto": 342500935,
+     "presupuesto": 6207694301,
+     "peso": 5.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "303",
+     "nombre": "La Unión",
+     "prov": "Cartago",
+     "monto": 1524543719,
+     "presupuesto": 18129712610,
+     "peso": 8.4,
+     "anio": "2026",
+     "sicop_lineas": 18,
+     "sicop_monto": null,
+     "sicop_fuera": 18,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "120",
+     "nombre": "León Cortés Castro",
+     "prov": "San José",
+     "monto": 254958301,
+     "presupuesto": 2524211562,
+     "peso": 10.1,
+     "anio": "2026",
+     "sicop_lineas": 15,
+     "sicop_monto": null,
+     "sicop_fuera": 15,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "501",
+     "nombre": "Liberia",
+     "prov": "Guanacaste",
+     "monto": 2108552292,
+     "presupuesto": 13004884272,
+     "peso": 16.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "701",
+     "nombre": "Limón",
+     "prov": "Limón",
+     "monto": 1524054404,
+     "presupuesto": 15110145870,
+     "peso": 10.1,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "214",
+     "nombre": "Los Chiles",
+     "prov": "Alajuela",
+     "monto": 334354874,
+     "presupuesto": 4865737324,
+     "peso": 6.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "705",
+     "nombre": "Matina",
+     "prov": "Limón",
+     "monto": 696650248,
+     "presupuesto": 7998210962,
+     "peso": 8.7,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-03-16",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE MATINA El Concejo Municipal de Matina mediante acuerdo N° 12, de la sesión ordinaria N° 129, comunica la aprobación definitiva del Reglamento para la Depuración y Conciliación de Datos de Gestión Tributaria y del Pendiente…"
+      },
+      {
+       "fecha": "2025-12-03",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE MATINA El Concejo Municipal de Matina mediante acuerdo N° 8, de la Sesión Ordinaria N° 118 celebrada el día 06 de noviembre del año 2025, acuerda aprobar Reglamento Municipal para el Funcionamiento y Cobro del Servicio de…"
+      },
+      {
+       "fecha": "2025-01-10",
+       "tipo": "tarifa",
+       "extracto": "Concejo Municipal La Municipalidad de Matina informa que el Concejo Municipal, según el Artículo Octavo de la Sesión Ordinaria número 48, celebrada el día 05 de diciembre del año 2024, acuerda los siguiente: Acuerdo N° 5. 1°—Aprobar las…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "115",
+     "nombre": "Montes de Oca",
+     "prov": "San José",
+     "monto": 1434304371,
+     "presupuesto": 14871268892,
+     "peso": 9.6,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": 735000000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "GIRS",
+       "monto": 600000000,
+       "periodo": "01-2026"
+      },
+      {
+       "que": "PE",
+       "monto": 15000000,
+       "periodo": "01-2026"
+      },
+      {
+       "que": "GIRS",
+       "monto": 120000000,
+       "periodo": "02-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-11-25",
+       "tipo": "audiencia",
+       "extracto": "El departamento de Gestión Integral de Residuos de la Municipalidad de Montes de Oca invita a la comunidad de Montes de Oca a participar de la audiencia pública sobre el Plan de Gestión Integral de Residuos del cantón, la cual se llevará a…"
+      },
+      {
+       "fecha": "2025-10-24",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE MONTES DE OCA REGLAMENTO PARA EL USO, MANTENIMIENTO Y PROTECCIÓN DE LOS PARQUES Y ESPACIOS PÚBLICOS DEL CANTÓN DE MONTES DE OCA CAPÍTULO I Disposiciones Generales Artículo 1°—Ámbito de aplicación. El ámbito de aplicación…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "604",
+     "nombre": "Montes de Oro",
+     "prov": "Puntarenas",
+     "monto": 249206365,
+     "presupuesto": 3546882231,
+     "peso": 7.0,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "612",
+     "nombre": "Monteverde",
+     "prov": "Puntarenas",
+     "monto": 286118032,
+     "presupuesto": 2684262541,
+     "peso": 10.7,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-08-25",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE MONTEVERDE CONCEJO MUNICIPAL Publicar por una única vez el acuerdo tomado por el Concejo Municipal de la Municipalidad de Monteverde en la sesión ordinaria Nº 85-2025 del 05 de agosto del 2025, en el artículo IX, inciso c…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "107",
+     "nombre": "Mora",
+     "prov": "San José",
+     "monto": 728956794,
+     "presupuesto": 5539248441,
+     "peso": 13.2,
+     "anio": "2026",
+     "sicop_lineas": 6,
+     "sicop_monto": 548888384,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
+       "monto": 40400000,
+       "periodo": "04-2026"
+      },
+      {
+       "que": "Bolsas de basura",
+       "monto": 28000,
+       "periodo": "06-2026"
+      },
+      {
+       "que": "Bolsas de basura",
+       "monto": 7600,
+       "periodo": "06-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2026-04-22",
+       "tipo": "audiencia",
+       "extracto": "EDICTO 01-2026 SECRETARÍA CONCEJO MUNICIPAL – MUNICIPALIDAD DE MORA El Concejo Municipal del cantón de Mora, en cumplimiento de lo dispuesto en el artículo 12 de la Ley N° 8839, “Ley para la Gestión Integral de Residuos”, y el artículo 21…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "114",
+     "nombre": "Moravia",
+     "prov": "San José",
+     "monto": 1264271338,
+     "presupuesto": 8756340252,
+     "peso": 14.4,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-05-21",
+       "tipo": "audiencia",
+       "extracto": "El Concejo Municipal de Moravia informa mediante acuerdo N° 0724-2025, lo siguiente: Que, de conformidad con las recomendaciones del Ing. Daniel Barquero Quirós, Gestor Ambiental Municipal y las atribuciones del artículo 36 del Código…"
+      },
+      {
+       "fecha": "2025-05-05",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE MORAVIA El Concejo de la Municipalidad de Moravia conforme acuerdo 0685-2025, aprueba de forma definitiva el siguiente reglamento: REGLAMENTO PARA EL OTORGAMIENTO DE PERMISOS PARA ACTIVIDADES O EVENTOS QUE REQUIERAN EL…"
+      },
+      {
+       "fecha": "2025-04-22",
+       "tipo": "audiencia",
+       "extracto": "El Concejo Municipal de Moravia informa mediante acuerdo 0659-2025, lo siguiente: Que de conformidad con las recomendaciones del Ing. Daniel Barquero Quirós, Gestor Ambiental Municipal y la normativa aplicable, se acuerda fijar como fecha…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "509",
+     "nombre": "Nandayure",
+     "prov": "Guanacaste",
+     "monto": 246156681,
+     "presupuesto": 5553782437,
+     "peso": 4.4,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "206",
+     "nombre": "Naranjo",
+     "prov": "Alajuela",
+     "monto": 684341656,
+     "presupuesto": 8202874147,
+     "peso": 8.3,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-10-10",
+       "tipo": "tarifa",
+       "extracto": "Publicación. Ajuste de Tarifas del Servicio de Recolección de Basura de la Municipalidad de Naranjo. De conformidad con el artículo 53, inciso b) del Código Municipal, me permito transcribir y notificar el acuerdo SO-92-23-2025, adoptado…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "502",
+     "nombre": "Nicoya",
+     "prov": "Guanacaste",
+     "monto": 811263611,
+     "presupuesto": 10800313064,
+     "peso": 7.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "307",
+     "nombre": "Oreamuno",
+     "prov": "Cartago",
+     "monto": 1188315947,
+     "presupuesto": 6446373742,
+     "peso": 18.4,
+     "anio": "2026",
+     "sicop_lineas": 7,
+     "sicop_monto": null,
+     "sicop_fuera": 7,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-04-06",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE OREAMUNO Informa que el Concejo Municipal en Sesión Ordinaria N° 148-2026, celebrada el 24 de febrero de 2026, bajo el Inciso 6°, del artículo VIII, Acuerdo N° 931-2026, aprobó por unanimidad y en firme, el siguiente…"
+      },
+      {
+       "fecha": "2025-01-10",
+       "tipo": "audiencia",
+       "extracto": "Concejo Municipal Informa que el Concejo Municipal en sesión ordinaria N° 049-2024, celebrada el 03 de diciembre del 2024, mediante el Artículo IX, aprobó por unanimidad y en firme, el siguiente acuerdo: Inciso 5°: Acuerdo N° 361-2024:…"
+      }
+     ],
+     "partidas": {
+      "Servicios": 1278957695,
+      "Remuneraciones": 670174935,
+      "Intereses y amortización": 311602050,
+      "Materiales y suministros": 220724608,
+      "Bienes duraderos (inversión)": 180967710
+     }
+    },
+    {
+     "cod": "209",
+     "nombre": "Orotina",
+     "prov": "Alajuela",
+     "monto": 732263515,
+     "presupuesto": 6871162977,
+     "peso": 10.7,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "605",
+     "nombre": "Osa",
+     "prov": "Puntarenas",
+     "monto": 946322015,
+     "presupuesto": 11136062320,
+     "peso": 8.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "207",
+     "nombre": "Palmares",
+     "prov": "Alajuela",
+     "monto": 599391270,
+     "presupuesto": 4697037133,
+     "peso": 12.8,
+     "anio": "2026",
+     "sicop_lineas": 5,
+     "sicop_monto": 557652653,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Recarga de extintores, mantenimiento y confección de Uniformes, pago de basura",
+       "monto": 494834633,
+       "periodo": "12-2026"
+      },
+      {
+       "que": "Mejoras y mantenimiento al camión y montacargas utilizado para recolección de reciclaje y compostaje.",
+       "monto": 26118020,
+       "periodo": "12-2026"
+      },
+      {
+       "que": "Sustitución de la malla perimetral del centro de acopio para mejorar la seguridad y la infraestructura.",
+       "monto": 21500000,
+       "periodo": "12-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-03-07",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE PALMARES El Concejo Municipal de Palmares en acuerdo ACM-09-40-2025, de la Sesión ordinaria N° 40, Cap.III, art. 6, de fecha 03 de febrero del 2025, aprobó modificar el Artículo 4 y 15 del Reglamento al Plan Municipal para…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "302",
+     "nombre": "Paraíso",
+     "prov": "Cartago",
+     "monto": 85061223,
+     "presupuesto": 2977888563,
+     "peso": 2.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-08-12",
+       "tipo": "audiencia",
+       "extracto": "CERTIFICACIÓN MUPA-SECON-CERT-54-2026 La suscrita, Cinthya María Fernández Montenegro, Secretaria del Concejo Municipal, de la Municipalidad de Paraíso, de conformidad con la potestad que me otorga el Código Municipal, Ley 7794 y sus…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "609",
+     "nombre": "Parrita",
+     "prov": "Puntarenas",
+     "monto": 408780000,
+     "presupuesto": 5500095600,
+     "peso": 7.4,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": null,
+     "sicop_fuera": 2,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "702",
+     "nombre": "Pococí",
+     "prov": "Limón",
+     "monto": 1710045194,
+     "presupuesto": 24188887839,
+     "peso": 7.1,
+     "anio": "2026",
+     "sicop_lineas": 15,
+     "sicop_monto": 1833411678,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Gestión de residuos sólidos",
+       "monto": 274965194,
+       "periodo": "10-2026"
+      },
+      {
+       "que": "ÚTILES Y MATERIALES DE  LIMPIEZA",
+       "monto": 1500000,
+       "periodo": "07-2026"
+      },
+      {
+       "que": "ÚTILES Y MATERIALES DE LIMPIEZA",
+       "monto": 1500000,
+       "periodo": "07-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "208",
+     "nombre": "Poás",
+     "prov": "Alajuela",
+     "monto": 659127726,
+     "presupuesto": 4407072713,
+     "peso": 15.0,
+     "anio": "2026",
+     "sicop_lineas": 9,
+     "sicop_monto": null,
+     "sicop_fuera": 9,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "613",
+     "nombre": "Puerto Jiménez",
+     "prov": "Puntarenas",
+     "monto": 223831375,
+     "presupuesto": 5537203590,
+     "peso": 4.0,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": 136602328,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Servicios de gestion y apoyo",
+       "monto": 133600000,
+       "periodo": "01-2026"
+      },
+      {
+       "que": "Útiles, materiales y suministros diversos",
+       "monto": 3002328,
+       "periodo": "01-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-04-10",
+       "tipo": "tarifa",
+       "extracto": "CONCEJO MUNICIPAL EDICTO Publicar por una única vez, se comunica el acuerdo adoptado por el Concejo Municipal de Puerto Jiménez, según el artículo noveno de la sesión ordinaria número 37, celebrada el día 22 de marzo del año 2025, que…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "601",
+     "nombre": "Puntarenas",
+     "prov": "Puntarenas",
+     "monto": 1751235398,
+     "presupuesto": 18551483442,
+     "peso": 9.4,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-05-28",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE PUNTARENAS El Concejo Municipal en la Sesión Ordinaria N°64, en su artículo 5° Inciso b, celebrada el día 13 de febrero de 2025, aprueba: Reglamento a los artículos 84, 85, 85 bis y 85 ter del Código Municipal para el…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "104",
+     "nombre": "Puriscal",
+     "prov": "San José",
+     "monto": 452264858,
+     "presupuesto": 6562979329,
+     "peso": 6.9,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": null,
+     "sicop_fuera": 3,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-12-16",
+       "tipo": "audiencia",
+       "extracto": "La Municipalidad de Puriscal informa que, una vez sometido a consulta pública se comunica la ratificación de tarifas por servicios Municipales, la cual, mediante el acuerdo N° 09-181-2026, adoptado por el Concejo Municipal en la sesión…"
+      },
+      {
+       "fecha": "2026-12-15",
+       "tipo": "audiencia",
+       "extracto": "La Municipalidad de Puriscal informa que, una vez sometido a consulta pública se comunica la ratificación de tarifas por servicios Municipales, la cual, mediante el acuerdo N° 09-181-2026, adoptado por el Concejo Municipal en la sesión…"
+      },
+      {
+       "fecha": "2026-11-30",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE PURISCAL La Municipalidad de Puriscal comunica que, mediante el Acuerdo N° 05-177-2026, adoptado por el Concejo Municipal en la Sesión Ordinaria N.° 177, celebrada el 16 de octubre de 2026, se aprobó el Reglamento del…"
+      },
+      {
+       "fecha": "2026-11-23",
+       "tipo": "audiencia",
+       "extracto": "Concejo Municipal La Municipalidad de Puriscal informa que, mediante el acuerdo N° 09-181-2026, adoptado por el Concejo Municipal en la sesión ordinaria N° 181, celebrada el 6 de noviembre de 2026, se aprobó, iniciamos con Aseo de Vías:…"
+      },
+      {
+       "fecha": "2026-11-04",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE PURISCAL La Municipalidad de Puriscal informa que, mediante el Acuerdo 11-166-2026, adoptado por el Concejo Municipal en la sesión ordinaria 166 celebrada el 21 de agosto del 2026, se aprobó preliminarmente el Proyecto de…"
+      },
+      {
+       "fecha": "2026-11-02",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE PURISCAL La Municipalidad de Puriscal informa que, mediante el Acuerdo N° 10-178-2026, adoptado por el Concejo Municipal en la sesión ordinaria N° 178, celebrada el 23 de octubre de 2026, se aprobó someter a consulta…"
+      },
+      {
+       "fecha": "2025-12-03",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE PURISCAL REGLAMENTO GENERAL DE MERCADOS MUNICIPALES CAPÍTULO I Disposiciones generales Artículo 1°—Definición de Mercado Municipal. Se denomina Mercado Municipal para efectos de este Reglamento, el inmueble de uso público…"
+      },
+      {
+       "fecha": "2025-10-02",
+       "tipo": "tarifa",
+       "extracto": "ACTUALIZACIÓN DE TASAS 2026 La Municipalidad de Puriscal comunica que mediante Acuerdo No.09-97-2025, celebrado el día 14 de agosto del año 2025, el Concejo Municipal de Puriscal aprueba la Actualización de Tasas para el año 2026, las…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "119",
+     "nombre": "Pérez Zeledón",
+     "prov": "San José",
+     "monto": 2891086856,
+     "presupuesto": 16761924228,
+     "peso": 17.2,
+     "anio": "2026",
+     "sicop_lineas": 6,
+     "sicop_monto": null,
+     "sicop_fuera": 6,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-09-30",
+       "tipo": "audiencia",
+       "extracto": "CONSEJO MUNICIPAL EDICTO SUBPROCESO DE GESTIÓN AMBIENTAL. La oficina de Gestión Ambiental de la Municipalidad de Pérez Zeledón en apego al acuerdo 04) de la sesión ordinaria 085-2025 del Concejo Municipal, celebrada el día 16 de setiembre…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "606",
+     "nombre": "Quepos",
+     "prov": "Puntarenas",
+     "monto": 906055037,
+     "presupuesto": 8654675412,
+     "peso": 10.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-01-12",
+       "tipo": "audiencia",
+       "extracto": "Municipalidad de Quepos con el fin de dar cumplimiento a la Ley 8839 (Ley de Gestión Integral de Residuos), convoca a Audiencia Pública que se celebrará el jueves 29 de enero de 2026 a las 15:00 horas, en el Salón de Sesiones del Concejo…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "216",
+     "nombre": "Río Cuarto",
+     "prov": "Alajuela",
+     "monto": 298273943,
+     "presupuesto": 3687996595,
+     "peso": 8.1,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": 25560896,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Gestión de Residuos Sólidos, Servicios Sociales",
+       "monto": 8560896,
+       "periodo": "08-2026"
+      },
+      {
+       "que": "Modifica las líneas 8, 19, 25, 43  del plan de compras del periodo ordinario para el periodo 2026, reduce mant",
+       "monto": 2000000,
+       "periodo": "05-2026"
+      },
+      {
+       "que": "Servicio de Recolección de desechos sólidos",
+       "monto": 15000000,
+       "periodo": "05-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-11-17",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE RÍO CUARTO CONCEJO MUNICIPAL DE RÍO CUARTO De conformidad con lo dispuesto en el artículo 43 del Código Municipal y según acuerdo del Concejo Municipal del Cantón de Río Cuarto, tomado según artículo N° V, acuerdo N° 09 de…"
+      },
+      {
+       "fecha": "2025-09-04",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE RÍO CUARTO CONCEJO MUNICIPAL DE RÍO CUARTO De conformidad con lo dispuesto en el artículo 43 del Código Municipal y según acuerdo del Concejo Municipal del Cantón de Río Cuarto tomado en el artículo N° V, acuerdo N° 10 de…"
+      },
+      {
+       "fecha": "2025-04-10",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE RÍO CUARTO De conformidad con lo dispuesto en el artículo 43 del Código Municipal y según acuerdo del Concejo Municipal del cantón de Río Cuarto, tomado según artículo N° VI, acuerdo 08 de la sesión ordinaria N° 051-2025…"
+      },
+      {
+       "fecha": "2025-03-04",
+       "tipo": "audiencia",
+       "extracto": "CONCEJO MUNICIPAL DE RÍO CUARTO De conformidad con lo dispuesto en el artículo 43 del Código Municipal y según acuerdo del Concejo Municipal del cantón de Río Cuarto tomado en el artículo N° V, acuerdo N° 06 de la Sesión Ordinaria N°…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "210",
+     "nombre": "San Carlos",
+     "prov": "Alajuela",
+     "monto": 1633472727,
+     "presupuesto": 26147749812,
+     "peso": 6.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "406",
+     "nombre": "San Isidro",
+     "prov": "Heredia",
+     "monto": 589754687,
+     "presupuesto": 4528298221,
+     "peso": 13.0,
+     "anio": "2026",
+     "sicop_lineas": 64,
+     "sicop_monto": null,
+     "sicop_fuera": 64,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "101",
+     "nombre": "San José",
+     "prov": "San José",
+     "monto": 12410691257,
+     "presupuesto": 125962215021,
+     "peso": 9.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-12-03",
+       "tipo": "audiencia",
+       "extracto": "Audiencia pública del Plan Municipal de Gestión Integral de Residuos Sólidos 2026-2031 Acuerdo 4, artículo IV de la sesión ordinaria N° 082, celebrada por la Corporación Municipal del Cantón Central de San José, el 25 de noviembre del…"
+      },
+      {
+       "fecha": "2025-11-18",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE SAN JOSÉ Modificación al artículo 130 del Reglamento de Gestión Integral de Residuos Sólidos Acuerdo 15, Artículo IV de la Sesión ordinaria Nº 079, celebrada por la Corporación Municipal del Cantón Central de San José, el…"
+      },
+      {
+       "fecha": "2025-09-03",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE SAN JOSÉ Modificaciones en el Reglamento para la Gestión Integral de Residuos Sólidos del Cantón Central de San José Acuerdo 21, Artículo IV de la Sesión ordinaria N° 069, celebrada por la Corporación Municipal del Cantón…"
+      },
+      {
+       "fecha": "2025-08-28",
+       "tipo": "tarifa",
+       "extracto": "ACTUALIZACIÓN DE LAS TARIFAS POR LOS SERVICIOS DE INHUMACIÓN, EXHUMACIÓN, MANTENIMIENTO Y ALQUILER DE NICHOS, QUE PRESTA LA MUNICIPALIDAD DE SAN JOSÉ, EN LOS CEMENTERIOS Acuerdo 8, Artículo IV de la Sesión ordinaria N° 067, celebrada por…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "204",
+     "nombre": "San Mateo",
+     "prov": "Alajuela",
+     "monto": 145882515,
+     "presupuesto": 2383605310,
+     "peso": 6.1,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "409",
+     "nombre": "San Pablo",
+     "prov": "Heredia",
+     "monto": 747652961,
+     "presupuesto": 7315208175,
+     "peso": 10.2,
+     "anio": "2026",
+     "sicop_lineas": 6,
+     "sicop_monto": 944337940,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Feb-26",
+       "monto": 221759000,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "Feb-26",
+       "monto": 96334551,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "Feb-26",
+       "monto": 569050000,
+       "periodo": "02-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2026-01-26",
+       "tipo": "audiencia",
+       "extracto": "Municipalidad de San Pablo de Heredia convoca a audiencia pública el día viernes 12 de febrero de 2026 al ser las 17:00 horas, sita en el Centro Cultural de San Pablo de Heredia, a fin de exponer el Plan Municipal de Gestión Integral de…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "405",
+     "nombre": "San Rafael",
+     "prov": "Heredia",
+     "monto": 961996098,
+     "presupuesto": 7436711501,
+     "peso": 12.9,
+     "anio": "2026",
+     "sicop_lineas": 30,
+     "sicop_monto": null,
+     "sicop_fuera": 30,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-12-04",
+       "tipo": "otro",
+       "extracto": "MUNICIPALIDAD DE SAN RAFAEL DE HEREDIA La Municipalidad de San Rafael de Heredia, de acuerdo con lo establecido en el artículo 137, inciso d) del Código de Normas y Procedimientos Tributarios, procede a notificar el saldo adeudado por…"
+      },
+      {
+       "fecha": "2026-11-05",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE SAN RAFAEL DE HEREDIA UNIDAD DE GESTIÓN AMBIENTAL PUBLICACIÓN DE TERCERA VEZ De conformidad con lo dispuesto en el Reglamento de los artículos 75, 76, 76 bis, 76 ter, del Código Municipal, Ley 7794, publicado en La Gaceta…"
+      },
+      {
+       "fecha": "2026-11-04",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE SAN RAFAEL DE HEREDIA UNIDAD DE GESTIÓN AMBIENTAL PUBLICACIÓN DE SEGUNDA VEZ De conformidad con lo dispuesto en el Reglamento de los artículos 75, 76, 76 bis, 76 ter, del Código Municipal, Ley 7794, publicado en La Gaceta…"
+      },
+      {
+       "fecha": "2026-11-03",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE SAN RAFAEL DE HEREDIA UNIDAD DE GESTIÓN AMBIENTAL PUBLICACIÓN DE PRIMERA VEZ De conformidad con lo dispuesto en el Reglamento de los artículos 75, 76, 76 bis, 76 ter, del Código Municipal, Ley 7794, publicado en La Gaceta…"
+      },
+      {
+       "fecha": "2025-01-14",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE SAN RAFAEL DE HEREDIA Concejo Municipal El Concejo Municipal en sesión ordinaria 55-2024 celebrada el 09 de diciembre del 2024, mediante acuerdo N° 9, acordó: 1º—Aprobar el dictamen N° 10-CAJ-2024. 2º—Instruir a la señora…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "202",
+     "nombre": "San Ramón",
+     "prov": "Alajuela",
+     "monto": 1665338975,
+     "presupuesto": 11238098867,
+     "peso": 14.8,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": 32450001,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Incluye además contenedores de madera plástica, útiles y materiales de limpieza,  escobas, mopas, trapos, espo",
+       "monto": 10450000,
+       "periodo": "03-2026"
+      },
+      {
+       "que": "Adquisición de composteras, para desarrollar el programa de manejo de residuos organicos desde la fuente, Comp",
+       "monto": 22000000,
+       "periodo": "03-2026"
+      },
+      {
+       "que": "Servicio  de  Recolección  de  los Residuos  Sólidos  Ordinarios  para  la  Municipalidad  de  San  Ramón,  en",
+       "monto": 1,
+       "periodo": "03-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2026-01-20",
+       "tipo": "reglamento",
+       "extracto": "CONCEJO MUNICIPAL AVISA: Que el Concejo Municipal, en Sesión Nº 142 Extraordinaria del 03 de diciembre del 2025, mediante Acuerdo N° 13, aprobó la moción presentada por el regidor Brayan Loría Rojas, sobre solicitud para la propuesta de…"
+      },
+      {
+       "fecha": "2025-12-09",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE SAN RAMÓN CONCEJO MUNICIPAL Que el Concejo Municipal, en Sesión N° 133 Extraordinaria del 31 de octubre del 2025, mediante Acuerdo Nº 07, aprobó la moción presentada por la Alcaldía municipal de San Ramón, acogida por el…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "109",
+     "nombre": "Santa Ana",
+     "prov": "San José",
+     "monto": 2330114352,
+     "presupuesto": 23397106170,
+     "peso": 10.0,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "404",
+     "nombre": "Santa Bárbara",
+     "prov": "Heredia",
+     "monto": 1183116692,
+     "presupuesto": 9760450664,
+     "peso": 12.1,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": 35600000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Eliminación de documentos",
+       "monto": 600000,
+       "periodo": "04-2026"
+      },
+      {
+       "que": "Rutas recolección de valorizables comercial (orgánicos)",
+       "monto": 35000000,
+       "periodo": "07-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "503",
+     "nombre": "Santa Cruz",
+     "prov": "Guanacaste",
+     "monto": 2396149179,
+     "presupuesto": 22872748323,
+     "peso": 10.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "403",
+     "nombre": "Santo Domingo",
+     "prov": "Heredia",
+     "monto": 1222951768,
+     "presupuesto": 14220808967,
+     "peso": 8.6,
+     "anio": "2026",
+     "sicop_lineas": 16,
+     "sicop_monto": 699495010,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Depósito y Tratamiento de Residuos",
+       "monto": 200250000,
+       "periodo": "06-2026"
+      },
+      {
+       "que": "Basurero",
+       "monto": 50000,
+       "periodo": "07-2026"
+      },
+      {
+       "que": "Compra de estañones para recolección residuos",
+       "monto": 300000,
+       "periodo": "06-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2026-06-01",
+       "tipo": "audiencia",
+       "extracto": "La Secretaría del Concejo Municipal comunica, que mediante el Acuerdo Municipal tomado bajo el Artículo VII, inciso 2 de la sesión ordinaria Nº 25-2026, celebrada el martes 28 de abril del 2026. El Concejo Municipal, en apego a lo indicado…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "410",
+     "nombre": "Sarapiquí",
+     "prov": "Heredia",
+     "monto": 670009445,
+     "presupuesto": 7785456452,
+     "peso": 8.6,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": {
+      "Servicios": 3131865080,
+      "Remuneraciones": 177246812,
+      "Bienes duraderos (inversión)": 167514395,
+      "Materiales y suministros": 13370903
+     }
+    },
+    {
+     "cod": "212",
+     "nombre": "Sarchí",
+     "prov": "Alajuela",
+     "monto": 341002909,
+     "presupuesto": 3546696533,
+     "peso": 9.6,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": 14600000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Servicios de asesoría de ciencias medioambientales",
+       "monto": 6000000,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "Contenedor (basurero) para residuos o forros rígidos",
+       "monto": 5000000,
+       "periodo": "03-2026"
+      },
+      {
+       "que": "Servicios de tratamiento químico",
+       "monto": 3600000,
+       "periodo": "06-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "703",
+     "nombre": "Siquirres",
+     "prov": "Limón",
+     "monto": 536881651,
+     "presupuesto": 16574388053,
+     "peso": 3.2,
+     "anio": "2026",
+     "sicop_lineas": 8,
+     "sicop_monto": null,
+     "sicop_fuera": 8,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-03-12",
+       "tipo": "audiencia",
+       "extracto": "Avisa sobre el sometimiento a audiencia pública el Plan Municipal para la Gestión Integral de Residuos (PMGIR) del cantón de Siquirres y su reglamento 2026-2031. Conforme al acuerdo Nº 2284 de la sesión ordinaria Nº 42 celebrada por…"
+      },
+      {
+       "fecha": "2026-03-10",
+       "tipo": "audiencia",
+       "extracto": "Avisa sobre el sometimiento a consulta pública el Plan Municipal para la Gestión Integral de Residuos (PMGIR) del cantón de Siquirres y su reglamento 2026-2031. Conforme al acuerdo N° 2284 de la sesión ordinaria N° 42 celebrada por Concejo…"
+      },
+      {
+       "fecha": "2025-11-18",
+       "tipo": "reglamento",
+       "extracto": "Actualización tasa servicio de recolección y transporte de residuos sólidos El Concejo Municipal de Siquirres, en sesión ordinaria Nº 82 celebrada el 23 de noviembre 2021 mediante el acuerdo Nº 2058-23-11-2021 acordó por unanimidad y en…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "704",
+     "nombre": "Talamanca",
+     "prov": "Limón",
+     "monto": 535252178,
+     "presupuesto": 7256556583,
+     "peso": 7.4,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-08-24",
+       "tipo": "tarifa",
+       "extracto": "Que mediante sesión ordinaria Nº 115 del 9 de julio de 2026, el Concejo Municipal de Talamanca adoptó Acuerdo Nº4, que indica lo siguiente: Moción presentada por el presidente Municipal, Dr. Julio Molina Masis, secundada por la regidora…"
+      },
+      {
+       "fecha": "2025-08-26",
+       "tipo": "tarifa",
+       "extracto": "Que mediante sesión ordinaria Nº 67 del 7 de agosto de 2025, el Concejo Municipal de Talamanca adoptó Acuerdo #2, que indica lo siguiente: Moción presentada por el regidor Freddy Soto Álvarez, secundada por la Licda. Yahaira Mora Blanco…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "105",
+     "nombre": "Tarrazú",
+     "prov": "San José",
+     "monto": 215396919,
+     "presupuesto": 3629154508,
+     "peso": 5.9,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": null,
+     "sicop_fuera": 2,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "113",
+     "nombre": "Tibás",
+     "prov": "San José",
+     "monto": 1027262584,
+     "presupuesto": 9646294039,
+     "peso": 10.6,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": null,
+     "sicop_fuera": 2,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "508",
+     "nombre": "Tilarán",
+     "prov": "Guanacaste",
+     "monto": 469590701,
+     "presupuesto": 5821624929,
+     "peso": 8.1,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-04-14",
+       "tipo": "tarifa",
+       "extracto": "La Municipalidad de Tilarán, conforme lo establece el artículo 83 del Código Municipal, Ley 7794, y en atención al acuerdo municipal tomado por el Concejo Municipal en la sesión ordinaria N° 94 del 17 de febrero de 2026, comunica a la…"
+      },
+      {
+       "fecha": "2025-05-08",
+       "tipo": "tarifa",
+       "extracto": "La Municipalidad de Tilarán, conforme lo establece el artículo 83 del Código Municipal, Ley 7794, y en atención al acuerdo municipal tomado por el Concejo Municipal en la sesión ordinaria N° 51 del 22 de abril de 2025, comunica a la…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "305",
+     "nombre": "Turrialba",
+     "prov": "Cartago",
+     "monto": 1166895126,
+     "presupuesto": 7816821813,
+     "peso": 14.9,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": 7072500,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Sobres, sacos o bolsas de empaquetado",
+       "monto": 7072500,
+       "periodo": "02-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2026-11-30",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE TURRIALBA El Concejo Municipal de Turrialba con base en las atribuciones dispuestas en los artículos 169 y 170 de la Constitución Política de Costa Rica, Código Municipal en sus artículos 4 inciso a) y 13, aprueba el…"
+      },
+      {
+       "fecha": "2026-03-11",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE TURRIALBA COMUNICA Segunda Publicación del Reglamento para el Uso y Préstamo del Parque Rafael Quesada Casal del Cantón Central de Turrialba. REGLAMENTO PARA EL USO Y PRESTAMO DEL PARQUE RAFAEL QUESADA CASAL DEL CANTÓN…"
+      },
+      {
+       "fecha": "2026-01-06",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE TURRIALBA COMUNICA: Municipalidad de Turrialba.—El Concejo Municipal de Turrialba con base en las atribuciones dispuestas en los artículos 169 y 170 de la Constitución Política de Costa Rica, Código Municipal en sus…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "116",
+     "nombre": "Turrubares",
+     "prov": "San José",
+     "monto": 166059236,
+     "presupuesto": 2541128202,
+     "peso": 6.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "213",
+     "nombre": "Upala",
+     "prov": "Alajuela",
+     "monto": 434194397,
+     "presupuesto": 8893158926,
+     "peso": 4.9,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": 141000000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
+       "monto": 140000000,
+       "periodo": "01-2026"
+      },
+      {
+       "que": "Guantes anti cortes y rasgaduras",
+       "monto": 1000000,
+       "periodo": "06-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2026-04-24",
+       "tipo": "audiencia",
+       "extracto": "La Municipalidad de Upala, conforme al acuerdo No. 013 de la sesión No. 0167-2026 celebrada por el Concejo Municipal de Upala el 09 de abril de 2026, convoca a audiencia pública presencial de la propuesta que se detalla a continuación:…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "111",
+     "nombre": "Vázquez de Coronado",
+     "prov": "San José",
+     "monto": 1149945204,
+     "presupuesto": 7732664525,
+     "peso": 14.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "211",
+     "nombre": "Zarcero",
+     "prov": "Alajuela",
+     "monto": 281744087,
+     "presupuesto": 2832267089,
+     "peso": 9.9,
+     "anio": "2026",
+     "sicop_lineas": 5,
+     "sicop_monto": null,
+     "sicop_fuera": 5,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    }
+   ]
+  },
+  "seguridad": {
+   "etiqueta": "Seguridad y policía municipal",
+   "intro": "Cada vez más municipalidades arman su propia policía, en vez de depender solo de Fuerza Pública. Acá se ve si lo hacen con planilla y patrullas propias o contratando un servicio de vigilancia privada.",
+   "aviso_partidas": "La página del SIPP que trae el desglose por partida corta a las 10.000 filas, y esas se consumen con dos municipalidades. Por eso el desglose existe hoy solo para las que alcanzó la bajada.",
+   "pais": {
+    "monto": 36167702016,
+    "presupuesto": 1042485409718,
+    "peso": 3.5,
+    "sicop_monto": 637178228,
+    "sicop_lineas": 262,
+    "sicop_fuera": 209,
+    "gaceta": 43,
+    "con_gaceta": 21,
+    "con_sicop": 28
+   },
+   "partidas_cubiertas": [],
+   "cantones": [
+    {
+     "cod": "507",
+     "nombre": "Abangares",
+     "prov": "Guanacaste",
+     "monto": 6800000,
+     "presupuesto": 8361355134,
+     "peso": 0.1,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "112",
+     "nombre": "Acosta",
+     "prov": "San José",
+     "monto": 3000000,
+     "presupuesto": 6183602577,
+     "peso": 0.0,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "201",
+     "nombre": "Alajuela",
+     "prov": "Alajuela",
+     "monto": 1209149959,
+     "presupuesto": 95831601095,
+     "peso": 1.3,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": 5000000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Cámaras de seguridad",
+       "monto": 3000000,
+       "periodo": "06-2026"
+      },
+      {
+       "que": "Servicio de instalación y mantenimiento del sistema de calefacción, refrigeración y aire acondicionado HVAC",
+       "monto": 2000000,
+       "periodo": "06-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "110",
+     "nombre": "Alajuelita",
+     "prov": "San José",
+     "monto": 572765418,
+     "presupuesto": 6152732012,
+     "peso": 9.3,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-11-20",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE ALAJUELITA CONCEJO MUNICIPAL REGLAMENTO PARA LA AUTORIZACIÓN DE TIEMPO EXTRAORDINARIO DE LA MUNICIPALIDAD DE ALAJUELITA Aprobado en sesión ordinaria N° 124 del 20 de octubre del año 2026. CAPÍTULO I Aspectos Generales…"
+      },
+      {
+       "fecha": "2026-04-30",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE ALAJUELITA La Municipalidad de Alajuelita comunica que en la sesión ordinaria N° 78, celebrada el 25 de noviembre del 2025, el Concejo Municipal acordó aprobar en firme y por unanimidad la publicación del “Reglamento sobre…"
+      },
+      {
+       "fecha": "2026-03-13",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE ALAJUELITA La Municipalidad de Alajuelita comunica que en la Sesión Ordinaria N° 78 celebrada el día 25 de noviembre 2025, el Concejo Municipal acordó aprobar en firme y por unanimidad la publicación del “Reglamento sobre…"
+      },
+      {
+       "fecha": "2025-09-18",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE ALAJUELITA La Municipalidad de Alajuelita comunica que en la Sesión Ordinaria N° 63 celebrada el día 12 de agosto del año 2025, el Concejo Municipal acordó aprobar en firme la publicación del “Reglamento para los…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "306",
+     "nombre": "Alvarado",
+     "prov": "Cartago",
+     "monto": 70000000,
+     "presupuesto": 4239955890,
+     "peso": 1.7,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "106",
+     "nombre": "Aserrí",
+     "prov": "San José",
+     "monto": 25184863,
+     "presupuesto": 6936658918,
+     "peso": 0.4,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-09-16",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE ASERRÍ La Municipalidad de Aserrí comunica que mediante el Acuerdo # 03-110, Artículo segundo, emitido por el Concejo Municipal de Aserrí en la Sesión Ordinaria N° 110, celebrada el día 08 de junio del 2026, dispuso lo…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "205",
+     "nombre": "Atenas",
+     "prov": "Alajuela",
+     "monto": 141956124,
+     "presupuesto": 3409263686,
+     "peso": 4.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "504",
+     "nombre": "Bagaces",
+     "prov": "Guanacaste",
+     "monto": null,
+     "presupuesto": 4881483449,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "402",
+     "nombre": "Barva",
+     "prov": "Heredia",
+     "monto": 188026033,
+     "presupuesto": 8414664036,
+     "peso": 2.2,
+     "anio": "2026",
+     "sicop_lineas": 116,
+     "sicop_monto": null,
+     "sicop_fuera": 116,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "407",
+     "nombre": "Belén",
+     "prov": "Heredia",
+     "monto": 772066878,
+     "presupuesto": 16821364098,
+     "peso": 4.6,
+     "anio": "2026",
+     "sicop_lineas": 7,
+     "sicop_monto": 55723235,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Policía Municipal",
+       "monto": 1100000,
+       "periodo": "04-2026"
+      },
+      {
+       "que": "Policía Municipal",
+       "monto": 1400000,
+       "periodo": "04-2026"
+      },
+      {
+       "que": "Policía Municipal",
+       "monto": 8500000,
+       "periodo": "04-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-09-05",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE BELÉN La suscrita Secretaría del Concejo Municipal de Belén, le notifica el acuerdo tomado, en la Sesión Ordinaria Nº48-2025, Artículo 10, celebrada el diecinueve de agosto del dos mil veinticinco y ratificada el…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "603",
+     "nombre": "Buenos Aires",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 7464304585,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": null,
+     "sicop_fuera": 3,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "505",
+     "nombre": "Carrillo",
+     "prov": "Guanacaste",
+     "monto": 36200000,
+     "presupuesto": 25046782172,
+     "peso": 0.1,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "301",
+     "nombre": "Cartago",
+     "prov": "Cartago",
+     "monto": 931693061,
+     "presupuesto": 34877605160,
+     "peso": 2.7,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": 9500000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Cámaras de seguridad",
+       "monto": 9500000,
+       "periodo": "03-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-05-21",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE CARTAGO El Concejo Municipal de Cartago, con sustento en Los artículos 169 y 170 de la constitución política, y en los artículos 13 Inciso C) y 43 del código municipal; aprobó en sesión ordinaria N°078-2025 del 29 de abril…"
+      },
+      {
+       "fecha": "2025-02-26",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE CARTAGO El Concejo Municipal de Cartago, con sustento en los artículos 169 y 170 de la Constitución Política, y en los artículos 13 inciso c) y 43 del Código Municipal; aprobó de forma definitiva el Proyecto de Reforma…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "506",
+     "nombre": "Cañas",
+     "prov": "Guanacaste",
+     "monto": 12637800,
+     "presupuesto": 5132102609,
+     "peso": 0.2,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "610",
+     "nombre": "Corredores",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 6455799301,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "608",
+     "nombre": "Coto Brus",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 5973089801,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "118",
+     "nombre": "Curridabat",
+     "prov": "San José",
+     "monto": 609084336,
+     "presupuesto": 18793404204,
+     "peso": 3.2,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": null,
+     "sicop_fuera": 2,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "103",
+     "nombre": "Desamparados",
+     "prov": "San José",
+     "monto": 730787003,
+     "presupuesto": 20641875195,
+     "peso": 3.5,
+     "anio": "2026",
+     "sicop_lineas": 12,
+     "sicop_monto": null,
+     "sicop_fuera": 12,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "117",
+     "nombre": "Dota",
+     "prov": "San José",
+     "monto": null,
+     "presupuesto": 2601641540,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "308",
+     "nombre": "El Guarco",
+     "prov": "Cartago",
+     "monto": 262360146,
+     "presupuesto": 5780697591,
+     "peso": 4.5,
+     "anio": "2026",
+     "sicop_lineas": 20,
+     "sicop_monto": null,
+     "sicop_fuera": 20,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "102",
+     "nombre": "Escazú",
+     "prov": "San José",
+     "monto": 4090977211,
+     "presupuesto": 42926782539,
+     "peso": 9.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "602",
+     "nombre": "Esparza",
+     "prov": "Puntarenas",
+     "monto": 103594096,
+     "presupuesto": 7774360137,
+     "peso": 1.3,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": null,
+     "sicop_fuera": 3,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "408",
+     "nombre": "Flores",
+     "prov": "Heredia",
+     "monto": 179663924,
+     "presupuesto": 5143924412,
+     "peso": 3.5,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": 2871044,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Compra de uniformes para el personal de Policia Municipal",
+       "monto": 1871044,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "Reloj marcadores Policia Municipal y Cementerio",
+       "monto": 1000000,
+       "periodo": "04-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "611",
+     "nombre": "Garabito",
+     "prov": "Puntarenas",
+     "monto": 1452890770,
+     "presupuesto": 13497659648,
+     "peso": 10.8,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-06-20",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE GARABITO REGLAMENTO SOBRE EL PROCESO DE DECLARACIÓN DE VEHÍCULOS EN ESTADO DE ABANDONO, EN VÍA PÚBLICA O NO, ASÍ COMO EL TRÁMITE DE DISPOSICIÓN DE ESTE. Considerandos: I.—Que la Ley N° 10.599 establece los procedimientos…"
+      },
+      {
+       "fecha": "2025-05-02",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE GARABITO REGLAMENTO SOBRE EL PROCESO DE DECLARACIÓN DE VEHÍCULOS EN ESTADO DE ABANDONO, EN VÍA PÚBLICA O NO, ASÍ COMO EL TRÁMITE DE DISPOSICIÓN DE ESTE Considerandos: I.—Que la Ley N° 10.599 establece los procedimientos…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "108",
+     "nombre": "Goicoechea",
+     "prov": "San José",
+     "monto": 161000000,
+     "presupuesto": 17229171658,
+     "peso": 0.9,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "607",
+     "nombre": "Golfito",
+     "prov": "Puntarenas",
+     "monto": 71356784,
+     "presupuesto": 5754691256,
+     "peso": 1.2,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": 19626746,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Cámaras de seguridad",
+       "monto": 12200690,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "Cámaras de seguridad",
+       "monto": 2220371,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "Cámaras de seguridad",
+       "monto": 5205685,
+       "periodo": "02-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "203",
+     "nombre": "Grecia",
+     "prov": "Alajuela",
+     "monto": 385123693,
+     "presupuesto": 11912717104,
+     "peso": 3.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "215",
+     "nombre": "Guatuso",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 3157868421,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "706",
+     "nombre": "Guácimo",
+     "prov": "Limón",
+     "monto": 2628042,
+     "presupuesto": 10402262567,
+     "peso": 0.0,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "401",
+     "nombre": "Heredia",
+     "prov": "Heredia",
+     "monto": 2024641103,
+     "presupuesto": 32734662389,
+     "peso": 6.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "511",
+     "nombre": "Hojancha",
+     "prov": "Guanacaste",
+     "monto": 8920000,
+     "presupuesto": 2405326006,
+     "peso": 0.4,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "304",
+     "nombre": "Jiménez",
+     "prov": "Cartago",
+     "monto": 38000000,
+     "presupuesto": 2430375456,
+     "peso": 1.6,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": 6000000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Servicio de mantenimiento de edificio",
+       "monto": 6000000,
+       "periodo": "03-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "510",
+     "nombre": "La Cruz",
+     "prov": "Guanacaste",
+     "monto": 15486900,
+     "presupuesto": 6207694301,
+     "peso": 0.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "303",
+     "nombre": "La Unión",
+     "prov": "Cartago",
+     "monto": 603018550,
+     "presupuesto": 18129712610,
+     "peso": 3.3,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-10-06",
+       "tipo": "otro",
+       "extracto": "De conformidad con el artículo 14 bis del Código Municipal se procede a comunicar la prórroga de las funciones de la señora Maribell Álvarez Mora, Primera Vicealcaldesa de la Municipalidad de La Unión, para el período 2024-2028, de…"
+      },
+      {
+       "fecha": "2025-12-09",
+       "tipo": "tarifa",
+       "extracto": "Municipalidad de la Unión, aprobado en Sesión N°102-2025 del 21 de agosto de 2025 CAPÍTULO I Generalidades Artículo 1º—La Municipalidad de La Unión en uso de las atribuciones conferidas en los artículos 4 inciso a, 13 inciso c, y d del…"
+      },
+      {
+       "fecha": "2025-10-03",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE LA UNIÓN El Concejo Municipal de La Unión aprobó la primera publicación de la Reforma del Reglamento para el uso de Estacionamientos Autorizados en la Municipalidad de la Unión, aprobado en Sesión N° 102-2025 del 21 de…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "120",
+     "nombre": "León Cortés Castro",
+     "prov": "San José",
+     "monto": null,
+     "presupuesto": 2524211562,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "501",
+     "nombre": "Liberia",
+     "prov": "Guanacaste",
+     "monto": 1322422188,
+     "presupuesto": 13004884272,
+     "peso": 10.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "701",
+     "nombre": "Limón",
+     "prov": "Limón",
+     "monto": 1043449356,
+     "presupuesto": 15110145870,
+     "peso": 6.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "214",
+     "nombre": "Los Chiles",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 4865737324,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "705",
+     "nombre": "Matina",
+     "prov": "Limón",
+     "monto": null,
+     "presupuesto": 7998210962,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "115",
+     "nombre": "Montes de Oca",
+     "prov": "San José",
+     "monto": 696921098,
+     "presupuesto": 14871268892,
+     "peso": 4.7,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "604",
+     "nombre": "Montes de Oro",
+     "prov": "Puntarenas",
+     "monto": 26000000,
+     "presupuesto": 3546882231,
+     "peso": 0.7,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-05-22",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE MONTES DE ORO REFORMAS AL REGLAMENTO DE SESIONES Y FUNCIONAMIENTO DEL CONCEJO MUNICIPAL DE MONTES DE ORO El Concejo Municipal mediante la Sesión Ordinaria N° 35-2024 de fecha 30 de diciembre del 2024 modificar lo que a la…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "612",
+     "nombre": "Monteverde",
+     "prov": "Puntarenas",
+     "monto": 60000000,
+     "presupuesto": 2684262541,
+     "peso": 2.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "107",
+     "nombre": "Mora",
+     "prov": "San José",
+     "monto": 174661155,
+     "presupuesto": 5539248441,
+     "peso": 3.2,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": 59839240,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Servicio de alquiler de equipo de monitoreo y seguridad",
+       "monto": 59839240,
+       "periodo": "04-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2026-10-19",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE MORA Segunda Publicación Municipalidad de Mora Edicto 13-2026 El Concejo Municipal de Mora, mediante acuerdo N° ACM-119-04-2026 del 18 de agosto de 2026, acordó: Acuerdo N° 4: 1º—Se acuerda por unanimidad y en firme: Para…"
+      },
+      {
+       "fecha": "2025-10-31",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE MORA Edicto 03-2025.—El Concejo Municipal de Mora, mediante acuerdo Nº ACM-65-06-2025 del 30 de julio enero del año 2025, acordó: “(…) 1º—Se acuerda por unanimidad y en firme: Para los efectos legales correspondientes, no…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "114",
+     "nombre": "Moravia",
+     "prov": "San José",
+     "monto": 394891773,
+     "presupuesto": 8756340252,
+     "peso": 4.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-10-24",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE MORAVIA El Concejo de la Municipalidad de Moravia conforme acuerdo N° 0981-2025-075, aprueba las siguientes reformas a los artículos 5, 12, 14, 15 y adición de los artículos 15 bis y 15 ter del Reglamento del cuerpo de la…"
+      },
+      {
+       "fecha": "2025-05-05",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE MORAVIA El Concejo de la Municipalidad de Moravia conforme acuerdo 0685-2025, aprueba de forma definitiva el siguiente reglamento: REGLAMENTO PARA EL OTORGAMIENTO DE PERMISOS PARA ACTIVIDADES O EVENTOS QUE REQUIERAN EL…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "509",
+     "nombre": "Nandayure",
+     "prov": "Guanacaste",
+     "monto": 14300000,
+     "presupuesto": 5553782437,
+     "peso": 0.3,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "206",
+     "nombre": "Naranjo",
+     "prov": "Alajuela",
+     "monto": 192377915,
+     "presupuesto": 8202874147,
+     "peso": 2.3,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-10-03",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE NARANJO SEGUNDA PUBLICACIÓN Y DEFINITIVA. REGLAMENTO DE LA POLICÍA MUNICIPAL E INSPECTORES MUNICIPALES DE TRÁNSITO DE LA MUNICIPALIDAD DE NARANJO Con fundamento en las potestades constitucionales establecidas en los…"
+      },
+      {
+       "fecha": "2025-05-29",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE NARANJO PRIMERA PUBLICACIÓN. PROYECTO REGLAMENTO DE LA POLICIA MUNICIPAL E INSPECTORES MUNICIPALES DE TRÁNSITO DE LA MUNICIPALIDAD DE NARANJO Con fundamento en las potestades constitucionales establecidas en los artículos…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "502",
+     "nombre": "Nicoya",
+     "prov": "Guanacaste",
+     "monto": null,
+     "presupuesto": 10800313064,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "307",
+     "nombre": "Oreamuno",
+     "prov": "Cartago",
+     "monto": null,
+     "presupuesto": 6446373742,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "209",
+     "nombre": "Orotina",
+     "prov": "Alajuela",
+     "monto": 44683000,
+     "presupuesto": 6871162977,
+     "peso": 0.7,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "605",
+     "nombre": "Osa",
+     "prov": "Puntarenas",
+     "monto": 72206929,
+     "presupuesto": 11136062320,
+     "peso": 0.6,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "207",
+     "nombre": "Palmares",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 4697037133,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": 5800000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "CÁMARA DE SEGURIDAD, TIPO DOMO, RESOLUCIÓN 2280X 1620 Mpx ( 2 LENTES) CONECTIVIDAD INALÁMBRICA WI-FI, USO EN E",
+       "monto": 300000,
+       "periodo": "12-2026"
+      },
+      {
+       "que": "Pago anual de mantenimiento a la red de comunicaciones del proyecto de videovigilancia.",
+       "monto": 5500000,
+       "periodo": "09-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "302",
+     "nombre": "Paraíso",
+     "prov": "Cartago",
+     "monto": 78499157,
+     "presupuesto": 2977888563,
+     "peso": 2.6,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "609",
+     "nombre": "Parrita",
+     "prov": "Puntarenas",
+     "monto": 11332506,
+     "presupuesto": 5500095600,
+     "peso": 0.2,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "702",
+     "nombre": "Pococí",
+     "prov": "Limón",
+     "monto": 56960000,
+     "presupuesto": 24188887839,
+     "peso": 0.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "208",
+     "nombre": "Poás",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 4407072713,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "613",
+     "nombre": "Puerto Jiménez",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 5537203590,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "601",
+     "nombre": "Puntarenas",
+     "prov": "Puntarenas",
+     "monto": 564354277,
+     "presupuesto": 18551483442,
+     "peso": 3.0,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-01-08",
+       "tipo": "audiencia",
+       "extracto": "Municipalidad de Puntarenas. CAPÍTULO III Sanción y procedimiento sancionador Artículo 5º—Sanciones. Que el consumo de licor en vía pública es una infracción que puede ser observada directamente por un funcionario público tal y como…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "104",
+     "nombre": "Puriscal",
+     "prov": "San José",
+     "monto": 346453076,
+     "presupuesto": 6562979329,
+     "peso": 5.3,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "119",
+     "nombre": "Pérez Zeledón",
+     "prov": "San José",
+     "monto": 266753005,
+     "presupuesto": 16761924228,
+     "peso": 1.6,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "606",
+     "nombre": "Quepos",
+     "prov": "Puntarenas",
+     "monto": 414382135,
+     "presupuesto": 8654675412,
+     "peso": 4.8,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-04-23",
+       "tipo": "audiencia",
+       "extracto": "Municipalidad de Quepos y que conforme el artículo 43 del Código Municipal se publique en el diario oficial La Gaceta, para consulta pública no vinculante por el plazo de diez días hábiles. Transcríbase como sigue el texto así aprobado:…"
+      },
+      {
+       "fecha": "2025-04-22",
+       "tipo": "audiencia",
+       "extracto": "Municipalidad de Quepos, aprobado según acuerdo 33, Artículo Sexto, Informes Varios del acta de la Sesión Ordinaria N° 059-2025, celebrada el martes 28 de enero de 2025, así aprobado y ratificado mediante el acuerdo 01, Artículo Segundo…"
+      },
+      {
+       "fecha": "2025-03-06",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE QUEPOS REFORMA AL REGLAMENTO DE LEY 3580, REGLAMENTO DE PARQUÍMETROS, ZONAS DE ESTACIONÓMETROS AUTORIZADO CAPÍTULO I Disposiciones generales Artículo 1º—Finalidad: El presente Reglamento regula la operación del sistema de…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "216",
+     "nombre": "Río Cuarto",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 3687996595,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": 10498510,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Servicio de Recolección de desechos sólidos, Servicio Mantenimiento de parques",
+       "monto": 10498510,
+       "periodo": "09-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-11-17",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE RÍO CUARTO CONCEJO MUNICIPAL DE RÍO CUARTO De conformidad con lo dispuesto en el artículo 43 del Código Municipal y según acuerdo del Concejo Municipal del Cantón de Río Cuarto, tomado según artículo N° V, acuerdo N° 09 de…"
+      },
+      {
+       "fecha": "2025-09-16",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE RÍO CUARTO CONCEJO MUNICIPAL DE RÍO CUARTO De conformidad con lo dispuesto en el artículo 43 del Código Municipal y según acuerdo del Concejo Municipal del Cantón de Río Cuarto tomado en el artículo N° IV, acuerdo N° 05 de…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "210",
+     "nombre": "San Carlos",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 26147749812,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-01-09",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE SAN CARLOS El Concejo Municipal de San Carlos en su Sesión Ordinaria celebrada el lunes 17 de junio del 2024, en el Salón de Sesiones de la Municipalidad de San Carlos, Artículo N° XII, Acuerdo N° 43, Acta N° 37, Acordó:…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "406",
+     "nombre": "San Isidro",
+     "prov": "Heredia",
+     "monto": 195051322,
+     "presupuesto": 4528298221,
+     "peso": 4.3,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "101",
+     "nombre": "San José",
+     "prov": "San José",
+     "monto": 11214952372,
+     "presupuesto": 125962215021,
+     "peso": 8.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-08-24",
+       "tipo": "tarifa",
+       "extracto": "Proceso de expropiación del terreno ubicado en avenida 7, calles 6 y 8, el cual se encuentra inscrito bajo la matrícula de folio N° 149918-003 Acuerdo 18, Artículo IV de la sesión ordinaria N° 114, celebrada por la Corporación Municipal…"
+      },
+      {
+       "fecha": "2025-09-29",
+       "tipo": "otro",
+       "extracto": "Autorizar a la Administración Municipal para que, en atención a la solicitud de la Organización de la Maratón de Costa Rica, se proceda con la prestación del servicio extraordinario y voluntario de Seguridad Ciudadana y Policía Municipal…"
+      },
+      {
+       "fecha": "2025-02-28",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE SAN JOSÉ Expediente:13-29-25.—Proceso: Disciplinario ordinario (Traslado de cargos).—Parte actora: Oficina de Asuntos Laborales.—Parte endilgada: Obed Rachid Jiménez Barrantes.—Cédula 1-11480645.—Sección: Dirección…"
+      },
+      {
+       "fecha": "2025-02-27",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE SAN JOSÉ Expediente:13-29-25.—Proceso: Disciplinario ordinario (Traslado de cargos).—Parte actora: Oficina de Asuntos Laborales.—Parte endilgada: Obed Rachid Jiménez Barrantes.—Cédula 1-11480645.—Sección: Dirección…"
+      },
+      {
+       "fecha": "2025-02-19",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE SAN JOSÉ DIRECCIÓN DE TALENTO HUMANO PUBLICACIÓN DE PRIMERA VEZ Expediente:16-29-25.—Proceso: Disciplinario ordinario (traslado de cargos). Parte actora: Oficina de asuntos laborales. Parte endilgada: Obed Rachid Jiménez…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "204",
+     "nombre": "San Mateo",
+     "prov": "Alajuela",
+     "monto": 19000000,
+     "presupuesto": 2383605310,
+     "peso": 0.8,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "409",
+     "nombre": "San Pablo",
+     "prov": "Heredia",
+     "monto": 435082731,
+     "presupuesto": 7315208175,
+     "peso": 5.9,
+     "anio": "2026",
+     "sicop_lineas": 5,
+     "sicop_monto": 187000000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Apr-26",
+       "monto": 6000000,
+       "periodo": "04-2026"
+      },
+      {
+       "que": "Feb-26",
+       "monto": 52000000,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "Apr-26",
+       "monto": 9000000,
+       "periodo": "04-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "405",
+     "nombre": "San Rafael",
+     "prov": "Heredia",
+     "monto": 266700335,
+     "presupuesto": 7436711501,
+     "peso": 3.6,
+     "anio": "2026",
+     "sicop_lineas": 37,
+     "sicop_monto": null,
+     "sicop_fuera": 37,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "202",
+     "nombre": "San Ramón",
+     "prov": "Alajuela",
+     "monto": 287163179,
+     "presupuesto": 11238098867,
+     "peso": 2.6,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-09-23",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE SAN RAMÓN CONCEJO MUNICIPAL El Concejo Municipal de la Municipalidad de San Ramón por medio del Acuerdo N° 10 de la Sesión N° 198 Ordinaria del 28 de julio del 2026, SE ACUERDA: en uso de la autonomía que le confiere la…"
+      },
+      {
+       "fecha": "2026-09-22",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE SAN RAMÓN CONCEJO MUNICIPAL El Concejo Municipal de la Municipalidad de San Ramón por medio del Acuerdo N° 10 de la Sesión N° 198 Ordinaria del 28 de julio del 2026, SE ACUERDA: en uso de la autonomía que le confiere la…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "109",
+     "nombre": "Santa Ana",
+     "prov": "San José",
+     "monto": 1328778494,
+     "presupuesto": 23397106170,
+     "peso": 5.7,
+     "anio": "2026",
+     "sicop_lineas": 16,
+     "sicop_monto": 218338000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Servicios Generales. Suministro e instalación de aires acondicionados para instalaciones del CECUDI (Se requie",
+       "monto": 4800000,
+       "periodo": "05-2026"
+      },
+      {
+       "que": "Servicios Generales. Suministro e instalación de aires acondicionados para instalaciones del CECUDI (Se requie",
+       "monto": 4800000,
+       "periodo": "05-2026"
+      },
+      {
+       "que": "Policia Municipal. Compra de Computadora",
+       "monto": 4000000,
+       "periodo": "03-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-12-02",
+       "tipo": "tarifa",
+       "extracto": "CONCEJO MUNICIPAL El Concejo Municipal de Santa Ana en la Sesión Ordinaria N° 80, celebrada el 11 de noviembre de 2025, en el Artículo VI, Iniciativas de la Alcaldía, Acuerdo número 09, aprobó definitivamente con 07 votos lo siguiente: a)…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "404",
+     "nombre": "Santa Bárbara",
+     "prov": "Heredia",
+     "monto": 71877905,
+     "presupuesto": 9760450664,
+     "peso": 0.7,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "503",
+     "nombre": "Santa Cruz",
+     "prov": "Guanacaste",
+     "monto": 414661236,
+     "presupuesto": 22872748323,
+     "peso": 1.8,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "403",
+     "nombre": "Santo Domingo",
+     "prov": "Heredia",
+     "monto": 438561161,
+     "presupuesto": 14220808967,
+     "peso": 3.1,
+     "anio": "2026",
+     "sicop_lineas": 4,
+     "sicop_monto": 4953000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Equipamiento de cocina para Policía Municipal",
+       "monto": 150000,
+       "periodo": "04-2026"
+      },
+      {
+       "que": "Barricadas",
+       "monto": 2565000,
+       "periodo": "09-2026"
+      },
+      {
+       "que": "Reductores de velocidad",
+       "monto": 818000,
+       "periodo": "09-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "410",
+     "nombre": "Sarapiquí",
+     "prov": "Heredia",
+     "monto": 66000000,
+     "presupuesto": 7785456452,
+     "peso": 0.8,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "212",
+     "nombre": "Sarchí",
+     "prov": "Alajuela",
+     "monto": 6534000,
+     "presupuesto": 3546696533,
+     "peso": 0.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "703",
+     "nombre": "Siquirres",
+     "prov": "Limón",
+     "monto": 190882519,
+     "presupuesto": 16574388053,
+     "peso": 1.2,
+     "anio": "2026",
+     "sicop_lineas": 8,
+     "sicop_monto": null,
+     "sicop_fuera": 8,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-02-03",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE SIQUIRRES Concejo Municipal de Siquirres en su Sesión ordinaria Nº59 celebrada el martes 17 de junio 2025, a las diecisiete horas con quince minutos, en la Sala de Sesiones del Concejo Municipal de Siquirres “Plaza…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "704",
+     "nombre": "Talamanca",
+     "prov": "Limón",
+     "monto": null,
+     "presupuesto": 7256556583,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "105",
+     "nombre": "Tarrazú",
+     "prov": "San José",
+     "monto": 33284703,
+     "presupuesto": 3629154508,
+     "peso": 0.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "113",
+     "nombre": "Tibás",
+     "prov": "San José",
+     "monto": 400158272,
+     "presupuesto": 9646294039,
+     "peso": 4.1,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": null,
+     "sicop_fuera": 3,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-10-27",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE TIBÁS El Concejo Municipal de Tibás, en su Acuerdo VII-2, en su sesión ordinaria N° 071, celebrada el 09 de setiembre de 2025, dispuso lo siguiente: Se conoce y se acuerda solicitar a la Secretaría del Concejo Municipal…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "508",
+     "nombre": "Tilarán",
+     "prov": "Guanacaste",
+     "monto": 102296489,
+     "presupuesto": 5821624929,
+     "peso": 1.8,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "305",
+     "nombre": "Turrialba",
+     "prov": "Cartago",
+     "monto": 135603151,
+     "presupuesto": 7816821813,
+     "peso": 1.7,
+     "anio": "2026",
+     "sicop_lineas": 7,
+     "sicop_monto": 27028453,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Licencias para Software",
+       "monto": 355416,
+       "periodo": "08-2026"
+      },
+      {
+       "que": "Cámaras de seguridad",
+       "monto": 6881527,
+       "periodo": "07-2026"
+      },
+      {
+       "que": "Grabadoras de sonido o vídeo de vigilancia",
+       "monto": 2000000,
+       "periodo": "07-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2026-03-11",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE TURRIALBA COMUNICA Segunda Publicación del Reglamento para el Uso y Préstamo del Parque Rafael Quesada Casal del Cantón Central de Turrialba. REGLAMENTO PARA EL USO Y PRESTAMO DEL PARQUE RAFAEL QUESADA CASAL DEL CANTÓN…"
+      },
+      {
+       "fecha": "2025-05-20",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE TURRIALBA COMUNICA REGLAMENTO INTERNO PARA EL OTORGAMIENTO Y USO DE UNIFORMES Y ZAPATOS DE LA MUNICIPALIDAD DE TURRIALBA Considerandos: 1.—Que los artículos 169 y 170 de la Constitución Política de la República de Costa…"
+      },
+      {
+       "fecha": "2025-03-10",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE TURRIALBA PROYECTO DE REGLAMENTO PARA LA ORGANIZACIÓN Y FUNCIONAMIENTO DEL SERVICIO INTEGRAL DE SEGURIDAD CIUDADANA Y CONTROL VIAL DE LA MUNICIPALIDAD DE TURRIALBA Por tanto, Con base en las potestades constitucionales…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "116",
+     "nombre": "Turrubares",
+     "prov": "San José",
+     "monto": null,
+     "presupuesto": 2541128202,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "213",
+     "nombre": "Upala",
+     "prov": "Alajuela",
+     "monto": 30914133,
+     "presupuesto": 8893158926,
+     "peso": 0.3,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": 25000000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Servicio de alquiler de equipo de monitoreo y seguridad",
+       "monto": 25000000,
+       "periodo": "04-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2026-09-30",
+       "tipo": "audiencia",
+       "extracto": "La Municipalidad de Upala, conforme al acuerdo No. 028 de la sesión No. 0198-2026 celebrada por el Concejo Municipal de Upala el 20 de agosto de 2026 y al acuerdo No. 018 de la sesión No. 02022026 celebrada el 03 de septiembre de 2026, que…"
+      },
+      {
+       "fecha": "2025-05-08",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE UPALA REGLAMENTO INTERNO PARA LA ORGANIZACIÓN Y FUNCIONAMIENTO DEL SERVICIO DE SEGURIDAD CIUDADANA Y CONTROL VIAL, DE LA MUNICIPALIDAD DE UPALA Con base en las potestades constitucionales establecidas en los artículos 169…"
+      },
+      {
+       "fecha": "2025-03-27",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE UPALA REGLAMENTO INTERNO PARA LA ORGANIZACIÓN Y FUNCIONAMIENTO DEL SERVICIO DE SEGURIDAD CIUDADANA Y CONTROL VIAL, DE LA MUNICIPALIDAD DE UPALA Con base en las potestades constitucionales establecidas en los artículos 169…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "111",
+     "nombre": "Vázquez de Coronado",
+     "prov": "San José",
+     "monto": 40539750,
+     "presupuesto": 7732664525,
+     "peso": 0.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "211",
+     "nombre": "Zarcero",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 2832267089,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    }
+   ]
+  },
+  "alcantarillado": {
+   "etiqueta": "Alcantarillado y aguas residuales",
+   "intro": "El alcantarillado sanitario es obra cara y de años: acá se ve qué tanto pesa en el presupuesto de esta municipalidad y si lo opera ella misma o lo tiene delegado (a AyA, casi siempre).",
+   "aviso_partidas": "La página del SIPP que trae el desglose por partida corta a las 10.000 filas, y esas se consumen con dos municipalidades. Por eso el desglose existe hoy solo para las que alcanzó la bajada.",
+   "pais": {
+    "monto": 25837586013,
+    "presupuesto": 1042485409718,
+    "peso": 2.5,
+    "sicop_monto": 2310102197,
+    "sicop_lineas": 129,
+    "sicop_fuera": 59,
+    "gaceta": 33,
+    "con_gaceta": 20,
+    "con_sicop": 29
+   },
+   "partidas_cubiertas": [
+    "MUNICIPALIDAD DE OREAMUNO"
+   ],
+   "cantones": [
+    {
+     "cod": "507",
+     "nombre": "Abangares",
+     "prov": "Guanacaste",
+     "monto": 9000000,
+     "presupuesto": 8361355134,
+     "peso": 0.1,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "112",
+     "nombre": "Acosta",
+     "prov": "San José",
+     "monto": 4352751,
+     "presupuesto": 6183602577,
+     "peso": 0.1,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "201",
+     "nombre": "Alajuela",
+     "prov": "Alajuela",
+     "monto": 8795042664,
+     "presupuesto": 95831601095,
+     "peso": 9.2,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": 33000000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Servicio de construcción de línea de alcantarillado",
+       "monto": 25000000,
+       "periodo": "06-2026"
+      },
+      {
+       "que": "Ingeniería de aguas residuales",
+       "monto": 5000000,
+       "periodo": "06-2026"
+      },
+      {
+       "que": "Marcos con tapa de alcantarilla",
+       "monto": 3000000,
+       "periodo": "06-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2026-11-04",
+       "tipo": "tarifa",
+       "extracto": "La Municipalidad de Alajuela comunica que el ajuste de la tarifa por la prestación del servicio de Alcantarillado Pluvial ha sido aprobado por el Concejo Municipal en la sesión ordinaria N° 24-2026, capítulo VII, artículo N° 1 del 16 de…"
+      },
+      {
+       "fecha": "2025-09-03",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE ALAJUELA REGLAMENTO DEL SERVICIO DE ALCANTARILLADO PLUVIAL DE LA MUNICIPALIDAD DE ALAJUELA De conformidad con el artículo 43 del Código Municipal y según el acuerdo del Concejo Municipal tomado en el artículo 1, capítulo…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "110",
+     "nombre": "Alajuelita",
+     "prov": "San José",
+     "monto": 53000000,
+     "presupuesto": 6152732012,
+     "peso": 0.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "306",
+     "nombre": "Alvarado",
+     "prov": "Cartago",
+     "monto": null,
+     "presupuesto": 4239955890,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "106",
+     "nombre": "Aserrí",
+     "prov": "San José",
+     "monto": 62163297,
+     "presupuesto": 6936658918,
+     "peso": 0.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "205",
+     "nombre": "Atenas",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 3409263686,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "504",
+     "nombre": "Bagaces",
+     "prov": "Guanacaste",
+     "monto": 695206244,
+     "presupuesto": 4881483449,
+     "peso": 14.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "402",
+     "nombre": "Barva",
+     "prov": "Heredia",
+     "monto": null,
+     "presupuesto": 8414664036,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 4,
+     "sicop_monto": null,
+     "sicop_fuera": 4,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "407",
+     "nombre": "Belén",
+     "prov": "Heredia",
+     "monto": 592745860,
+     "presupuesto": 16821364098,
+     "peso": 3.5,
+     "anio": "2026",
+     "sicop_lineas": 5,
+     "sicop_monto": 50500000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Alcantarillado Sanitario",
+       "monto": 1000000,
+       "periodo": "06-2026"
+      },
+      {
+       "que": "Alcantarillado Sanitario",
+       "monto": 7500000,
+       "periodo": "06-2026"
+      },
+      {
+       "que": "Alcantarillado Sanitario",
+       "monto": 500000,
+       "periodo": "06-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-05-12",
+       "tipo": "tarifa",
+       "extracto": "Municipalidad de Belén. Reglamento de Movilidad Peatonal El Concejo Municipal de la Municipalidad del Cantón de Belén, conforme a las potestades conferidas por los artículos 4 inciso a), 13 incisos c) y e) y 17 incisos a) y h) del Código…"
+      },
+      {
+       "fecha": "2025-03-25",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE BELÉN CONCEJO MUNICIPAL La suscrita Secretaría del Concejo Municipal de Belén, le notifica el acuerdo tomado, en la Sesión Ordinaria No.13-2025, Articulo 8, celebrada el cuatro de marzo del dos mil veinticinco y ratificada…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "603",
+     "nombre": "Buenos Aires",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 7464304585,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "505",
+     "nombre": "Carrillo",
+     "prov": "Guanacaste",
+     "monto": 2051018679,
+     "presupuesto": 25046782172,
+     "peso": 8.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-10-29",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE CARRILLO El Concejo Municipal del Cantón de Carrillo, en uso de las facultades que le confieren los artículos 169 y 170 de la Constitución Política; artículo 4 inciso a), artículo 13 inciso c) y artículo 43, todos del…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "301",
+     "nombre": "Cartago",
+     "prov": "Cartago",
+     "monto": 2378772767,
+     "presupuesto": 34877605160,
+     "peso": 6.8,
+     "anio": "2026",
+     "sicop_lineas": 10,
+     "sicop_monto": 1207397875,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Grasa",
+       "monto": 200000,
+       "periodo": "03-2026"
+      },
+      {
+       "que": "Servicio de alquiler de camiones de carga, remolques o contenedores",
+       "monto": 500000,
+       "periodo": "07-2026"
+      },
+      {
+       "que": "Varillas de acero",
+       "monto": 1000000,
+       "periodo": "02-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-05-21",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE CARTAGO El Concejo Municipal de Cartago, con sustento en Los artículos 169 y 170 de la constitución política, y en los artículos 13 Inciso C) y 43 del código municipal; aprobó en sesión ordinaria N°078-2025 del 29 de abril…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "506",
+     "nombre": "Cañas",
+     "prov": "Guanacaste",
+     "monto": null,
+     "presupuesto": 5132102609,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": null,
+     "sicop_fuera": 2,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "610",
+     "nombre": "Corredores",
+     "prov": "Puntarenas",
+     "monto": 1440001,
+     "presupuesto": 6455799301,
+     "peso": 0.0,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-03-31",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE CORREDORES Concejo Municipal El Concejo Municipal de Corredores comunica que mediante acuerdo Nº 11 de la Sesión Ordinaria Nº 36, celebrada el 20 de enero del año 2025, acordó por unanimidad, con dispensa de trámite de…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "608",
+     "nombre": "Coto Brus",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 5973089801,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-03-13",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE COTO BRUS PROYECTO DE REGLAMENTO MUNICIPAL PARA EL COBRO DE TARIFAS POR SERVICIOS BRINDADOS U OBRAS EJECUTADAS POR LA OMISIÓN DE PROPIETARIOS DE BIENES INMUEBLES EN SUS TERRENOS O EN LAS VÍAS PÚBLICAS DE LA MUNICIPALIDAD…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "118",
+     "nombre": "Curridabat",
+     "prov": "San José",
+     "monto": 65000000,
+     "presupuesto": 18793404204,
+     "peso": 0.3,
+     "anio": "2026",
+     "sicop_lineas": 13,
+     "sicop_monto": null,
+     "sicop_fuera": 13,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "103",
+     "nombre": "Desamparados",
+     "prov": "San José",
+     "monto": 835367853,
+     "presupuesto": 20641875195,
+     "peso": 4.0,
+     "anio": "2026",
+     "sicop_lineas": 10,
+     "sicop_monto": null,
+     "sicop_fuera": 10,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "117",
+     "nombre": "Dota",
+     "prov": "San José",
+     "monto": null,
+     "presupuesto": 2601641540,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "308",
+     "nombre": "El Guarco",
+     "prov": "Cartago",
+     "monto": null,
+     "presupuesto": 5780697591,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "102",
+     "nombre": "Escazú",
+     "prov": "San José",
+     "monto": 484605406,
+     "presupuesto": 42926782539,
+     "peso": 1.1,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-11-19",
+       "tipo": "audiencia",
+       "extracto": "Concejo Municipal Le comunico el acuerdo adoptado por el Concejo Municipal de Escazú en la Sesión Ordinaria N° 131, Acta N° 193 del 03 de noviembre de 2026, que indica lo siguiente: Acuerdo AC-511-2026 “Se acuerda: De conformidad con lo…"
+      },
+      {
+       "fecha": "2025-11-17",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE ESCAZÚ Le comunico el acuerdo adoptado por el Concejo Municipal de Escazú en la Sesión Ordinaria No.079, Acta No. 116 del 04 de noviembre de 2025, que indica lo siguiente: Acuerdo AC-477-2025 “Se acuerda: De conformidad…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "602",
+     "nombre": "Esparza",
+     "prov": "Puntarenas",
+     "monto": 454889198,
+     "presupuesto": 7774360137,
+     "peso": 5.9,
+     "anio": "2026",
+     "sicop_lineas": 4,
+     "sicop_monto": null,
+     "sicop_fuera": 4,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "408",
+     "nombre": "Flores",
+     "prov": "Heredia",
+     "monto": 27046247,
+     "presupuesto": 5143924412,
+     "peso": 0.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "611",
+     "nombre": "Garabito",
+     "prov": "Puntarenas",
+     "monto": 663653274,
+     "presupuesto": 13497659648,
+     "peso": 4.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "108",
+     "nombre": "Goicoechea",
+     "prov": "San José",
+     "monto": 374203745,
+     "presupuesto": 17229171658,
+     "peso": 2.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "607",
+     "nombre": "Golfito",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 5754691256,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "203",
+     "nombre": "Grecia",
+     "prov": "Alajuela",
+     "monto": 20000000,
+     "presupuesto": 11912717104,
+     "peso": 0.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "215",
+     "nombre": "Guatuso",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 3157868421,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "706",
+     "nombre": "Guácimo",
+     "prov": "Limón",
+     "monto": 1460896648,
+     "presupuesto": 10402262567,
+     "peso": 14.0,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "401",
+     "nombre": "Heredia",
+     "prov": "Heredia",
+     "monto": 310420250,
+     "presupuesto": 32734662389,
+     "peso": 0.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-11-11",
+       "tipo": "audiencia",
+       "extracto": "RECTIFICACIÓN Y NUEVA CONVOCATORIA A AUDIENCIA PÚBLICA La Municipalidad de Belén comunica que se deja sin efecto la convocatoria a audiencia pública publicada en La Gaceta N° 197 del 19 de octubre de 2026, referente al estudio tarifario…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "511",
+     "nombre": "Hojancha",
+     "prov": "Guanacaste",
+     "monto": null,
+     "presupuesto": 2405326006,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-05-06",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE HOJANCHA El Concejo Municipal de Hojancha comunica acuerdo N° 03 de la sesión ordinaria número 036-2025, celebrada el 06 de enero del 2025, que textualmente dice: ACUERDO 3. En relación con el dictamen de la Comisión de…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "304",
+     "nombre": "Jiménez",
+     "prov": "Cartago",
+     "monto": 49530448,
+     "presupuesto": 2430375456,
+     "peso": 2.0,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "510",
+     "nombre": "La Cruz",
+     "prov": "Guanacaste",
+     "monto": null,
+     "presupuesto": 6207694301,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "303",
+     "nombre": "La Unión",
+     "prov": "Cartago",
+     "monto": 313739724,
+     "presupuesto": 18129712610,
+     "peso": 1.7,
+     "anio": "2026",
+     "sicop_lineas": 10,
+     "sicop_monto": null,
+     "sicop_fuera": 10,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "120",
+     "nombre": "León Cortés Castro",
+     "prov": "San José",
+     "monto": 35000000,
+     "presupuesto": 2524211562,
+     "peso": 1.4,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "501",
+     "nombre": "Liberia",
+     "prov": "Guanacaste",
+     "monto": 70000000,
+     "presupuesto": 13004884272,
+     "peso": 0.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "701",
+     "nombre": "Limón",
+     "prov": "Limón",
+     "monto": 243640000,
+     "presupuesto": 15110145870,
+     "peso": 1.6,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "214",
+     "nombre": "Los Chiles",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 4865737324,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "705",
+     "nombre": "Matina",
+     "prov": "Limón",
+     "monto": 700000,
+     "presupuesto": 7998210962,
+     "peso": 0.0,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-03-16",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE MATINA El Concejo Municipal de Matina mediante acuerdo N° 12, de la sesión ordinaria N° 129, comunica la aprobación definitiva del Reglamento para la Depuración y Conciliación de Datos de Gestión Tributaria y del Pendiente…"
+      },
+      {
+       "fecha": "2025-12-03",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE MATINA El Concejo Municipal de Matina mediante acuerdo N° 8, de la Sesión Ordinaria N° 118 celebrada el día 06 de noviembre del año 2025, acuerda aprobar Reglamento Municipal para el Funcionamiento y Cobro del Servicio de…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "115",
+     "nombre": "Montes de Oca",
+     "prov": "San José",
+     "monto": 455166009,
+     "presupuesto": 14871268892,
+     "peso": 3.1,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-11-27",
+       "tipo": "tarifa",
+       "extracto": "DESPACHO DEL ALCALDE DIRECCIÓN DE GESTIÓN DE SERVICIOS E INFRAESTRUCTURA PÚBLICA A las personas contribuyentes del cantón, se les comunica las nuevas tarifas por los servicios de: gestión integral de residuos, mantenimiento de vías…"
+      },
+      {
+       "fecha": "2025-12-02",
+       "tipo": "tarifa",
+       "extracto": "DESPACHO DEL ALCALDE DIRECCIÓN DE SERVICIOS PÚBLICOS A las personas contribuyentes del cantón, se les comunica las nuevas tarifas por los servicios de: recolección de desechos sólidos, limpieza de vías, mantenimiento de parques…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "604",
+     "nombre": "Montes de Oro",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 3546882231,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": 8000000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "El objetivo del proyecto de mejoramiento de la cancha de fútbol del Liceo es rehabilitar y adecuar las instala",
+       "monto": 165103,
+       "periodo": "03-2026"
+      },
+      {
+       "que": "El objetivo del proyecto de mejoramiento de la cancha de fútbol del Liceo es rehabilitar y adecuar las instala",
+       "monto": 7834897,
+       "periodo": "03-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "612",
+     "nombre": "Monteverde",
+     "prov": "Puntarenas",
+     "monto": 49625000,
+     "presupuesto": 2684262541,
+     "peso": 1.8,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "107",
+     "nombre": "Mora",
+     "prov": "San José",
+     "monto": null,
+     "presupuesto": 5539248441,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": 27500000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Alcantarilla",
+       "monto": 27500000,
+       "periodo": "06-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "114",
+     "nombre": "Moravia",
+     "prov": "San José",
+     "monto": null,
+     "presupuesto": 8756340252,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-06-09",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE MORAVIA El Concejo de la Municipalidad de Moravia conforme Nº 0725-2025, acuerda lo siguiente: 1º—Conforme dispone el artículo 43 del Código Municipal, se somete a consulta pública no vinculante en el Diario Oficial La…"
+      },
+      {
+       "fecha": "2025-05-05",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE MORAVIA El Concejo de la Municipalidad de Moravia conforme acuerdo 0685-2025, aprueba de forma definitiva el siguiente reglamento: REGLAMENTO PARA EL OTORGAMIENTO DE PERMISOS PARA ACTIVIDADES O EVENTOS QUE REQUIERAN EL…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "509",
+     "nombre": "Nandayure",
+     "prov": "Guanacaste",
+     "monto": 45000000,
+     "presupuesto": 5553782437,
+     "peso": 0.8,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "206",
+     "nombre": "Naranjo",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 8202874147,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "502",
+     "nombre": "Nicoya",
+     "prov": "Guanacaste",
+     "monto": null,
+     "presupuesto": 10800313064,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 3,
+     "sicop_monto": null,
+     "sicop_fuera": 3,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "307",
+     "nombre": "Oreamuno",
+     "prov": "Cartago",
+     "monto": 176000000,
+     "presupuesto": 6446373742,
+     "peso": 2.7,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-01-10",
+       "tipo": "audiencia",
+       "extracto": "Concejo Municipal Informa que el Concejo Municipal en sesión ordinaria N° 049-2024, celebrada el 03 de diciembre del 2024, mediante el Artículo IX, aprobó por unanimidad y en firme, el siguiente acuerdo: Inciso 5°: Acuerdo N° 361-2024:…"
+      }
+     ],
+     "partidas": {
+      "Remuneraciones": 46529496,
+      "Servicios": 17141622
+     }
+    },
+    {
+     "cod": "209",
+     "nombre": "Orotina",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 6871162977,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "605",
+     "nombre": "Osa",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 11136062320,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "207",
+     "nombre": "Palmares",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 4697037133,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": 450000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Para llevar a cabo un alcantarillado en la Plaza de Santiago, que evite empozamientos de agua. Otros códigos a",
+       "monto": 450000,
+       "periodo": "10-2026"
+      }
+     ],
+     "gaceta": [
+      {
+       "fecha": "2025-01-31",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE PALMARES Concejo Municipal 1. En uso de sus facultades otorgadas en los artículos 4 inciso a), 13 incisos b) y c) y 83 del Código Municipal, 05 del Reglamento a la Ley Nº 8220, el Concejo de la Municipalidad de Palmares…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "302",
+     "nombre": "Paraíso",
+     "prov": "Cartago",
+     "monto": 572101741,
+     "presupuesto": 2977888563,
+     "peso": 19.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "609",
+     "nombre": "Parrita",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 5500095600,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "702",
+     "nombre": "Pococí",
+     "prov": "Limón",
+     "monto": null,
+     "presupuesto": 24188887839,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 12,
+     "sicop_monto": 411511221,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "I etapa colocación alcantarillas y lastreo Gaviotas y calle Ponderosa, Campo Cinco, Cariari",
+       "monto": 10000000,
+       "periodo": "10-2026"
+      },
+      {
+       "que": "Construcción alcantarillado, aceras y cunetas calle Chavela Suerre, Jiménez",
+       "monto": 11500000,
+       "periodo": "10-2026"
+      },
+      {
+       "que": "Alcantarillado La Esperanza, Roxana",
+       "monto": 13000000,
+       "periodo": "10-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "208",
+     "nombre": "Poás",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 4407072713,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "613",
+     "nombre": "Puerto Jiménez",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 5537203590,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "601",
+     "nombre": "Puntarenas",
+     "prov": "Puntarenas",
+     "monto": 482916012,
+     "presupuesto": 18551483442,
+     "peso": 2.6,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "104",
+     "nombre": "Puriscal",
+     "prov": "San José",
+     "monto": 383000,
+     "presupuesto": 6562979329,
+     "peso": 0.0,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-11-04",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE PURISCAL La Municipalidad de Puriscal informa que, mediante el Acuerdo 11-166-2026, adoptado por el Concejo Municipal en la sesión ordinaria 166 celebrada el 21 de agosto del 2026, se aprobó preliminarmente el Proyecto de…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "119",
+     "nombre": "Pérez Zeledón",
+     "prov": "San José",
+     "monto": null,
+     "presupuesto": 16761924228,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "606",
+     "nombre": "Quepos",
+     "prov": "Puntarenas",
+     "monto": null,
+     "presupuesto": 8654675412,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "216",
+     "nombre": "Río Cuarto",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 3687996595,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "210",
+     "nombre": "San Carlos",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 26147749812,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "406",
+     "nombre": "San Isidro",
+     "prov": "Heredia",
+     "monto": null,
+     "presupuesto": 4528298221,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "101",
+     "nombre": "San José",
+     "prov": "San José",
+     "monto": 2860050571,
+     "presupuesto": 125962215021,
+     "peso": 2.3,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-01-21",
+       "tipo": "reglamento",
+       "extracto": "Actualización de las Tasas Municipales Acuerdo 3, Artículo IV, de la Sesión ordinaria N° 033, celebrada por la Corporación Municipal del Cantón Central de San José, el 17 de diciembre del año dos mil veinticuatro. Considerando: Basado en…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "204",
+     "nombre": "San Mateo",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 2383605310,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": null,
+     "sicop_fuera": 2,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "409",
+     "nombre": "San Pablo",
+     "prov": "Heredia",
+     "monto": 24135325,
+     "presupuesto": 7315208175,
+     "peso": 0.3,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": 168446221,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Mar-26",
+       "monto": 168446221,
+       "periodo": "03-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "405",
+     "nombre": "San Rafael",
+     "prov": "Heredia",
+     "monto": null,
+     "presupuesto": 7436711501,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-01-14",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE SAN RAFAEL DE HEREDIA Concejo Municipal El Concejo Municipal en sesión ordinaria 55-2024 celebrada el 09 de diciembre del 2024, mediante acuerdo N° 9, acordó: 1º—Aprobar el dictamen N° 10-CAJ-2024. 2º—Instruir a la señora…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "202",
+     "nombre": "San Ramón",
+     "prov": "Alajuela",
+     "monto": 17854030,
+     "presupuesto": 11238098867,
+     "peso": 0.2,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "109",
+     "nombre": "Santa Ana",
+     "prov": "San José",
+     "monto": 123980231,
+     "presupuesto": 23397106170,
+     "peso": 0.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-09-28",
+       "tipo": "otro",
+       "extracto": "CONCEJO MUNICIPAL Para los efectos legales correspondientes, el Concejo Municipal de Santa Ana comunica que, en la Sesión Ordinaria N° 121 celebrada el 25 de agosto del 2026, artículo VI, Iniciativas de la Alcaldía, acuerdo número 18…"
+      },
+      {
+       "fecha": "2025-04-30",
+       "tipo": "tarifa",
+       "extracto": "MUNICIPALIDAD DE SANTA ANA CONCEJO MUNICIPAL El Concejo Municipal de Santa Ana en la Sesión Ordinaria N° 47, celebrada el martes 25 de marzo de 2025, en el Artículo VII, Dictámenes de Comisiones, Acuerdo número 24, aprobó definitivamente…"
+      },
+      {
+       "fecha": "2025-02-12",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE SANTA ANA NOTIFICACIÓN POR EDICTO PUBLICACIÓN DE TERCERA VEZ La Municipalidad de Santa Ana, de conformidad con las facultades que le confiere a la Ley General de la Administración Pública N° 6227, en el artículo 241…"
+      },
+      {
+       "fecha": "2025-02-11",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE SANTA ANA NOTIFICACIÓN POR EDICTO PUBLICACIÓN DE SEGUNDA VEZ La Municipalidad de Santa Ana, de conformidad con las facultades que le confiere a la Ley General de la Administración Pública N° 6227, en el artículo 241…"
+      },
+      {
+       "fecha": "2025-02-10",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE SANTA ANA NOTIFICACIÓN POR EDICTO PUBLICACIÓN DE PRIMERA VEZ La Municipalidad de Santa Ana, de conformidad con las facultades que le confiere a la Ley General de la Administración Pública N° 6227, en el artículo 241…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "404",
+     "nombre": "Santa Bárbara",
+     "prov": "Heredia",
+     "monto": null,
+     "presupuesto": 9760450664,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "503",
+     "nombre": "Santa Cruz",
+     "prov": "Guanacaste",
+     "monto": 120000000,
+     "presupuesto": 22872748323,
+     "peso": 0.5,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "403",
+     "nombre": "Santo Domingo",
+     "prov": "Heredia",
+     "monto": 211276140,
+     "presupuesto": 14220808967,
+     "peso": 1.5,
+     "anio": "2026",
+     "sicop_lineas": 29,
+     "sicop_monto": 209930600,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Otros materiales y productos de uso en la construcción y mantenimiento",
+       "monto": 5500000,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "Materiales y productos minerales y asfálticos",
+       "monto": 7500000,
+       "periodo": "02-2026"
+      },
+      {
+       "que": "Metálicos",
+       "monto": 2230750,
+       "periodo": "01-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "410",
+     "nombre": "Sarapiquí",
+     "prov": "Heredia",
+     "monto": null,
+     "presupuesto": 7785456452,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "212",
+     "nombre": "Sarchí",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 3546696533,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "703",
+     "nombre": "Siquirres",
+     "prov": "Limón",
+     "monto": null,
+     "presupuesto": 16574388053,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 1,
+     "sicop_monto": null,
+     "sicop_fuera": 1,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "704",
+     "nombre": "Talamanca",
+     "prov": "Limón",
+     "monto": null,
+     "presupuesto": 7256556583,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "105",
+     "nombre": "Tarrazú",
+     "prov": "San José",
+     "monto": 359081507,
+     "presupuesto": 3629154508,
+     "peso": 9.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2025-04-07",
+       "tipo": "audiencia",
+       "extracto": "MUNICIPALIDAD DE TARRAZÚ Concejo Municipal El honorable Concejo Municipal de Tarrazú, mediante el acuerdo N° 11, tomado en la sesión ordinaria 039-2025, celebrada el 25 de enero del 2025, que acuerda: Con dispensa de trámite de comisión y…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "113",
+     "nombre": "Tibás",
+     "prov": "San José",
+     "monto": null,
+     "presupuesto": 9646294039,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [
+      {
+       "fecha": "2026-10-16",
+       "tipo": "otro",
+       "extracto": "AVISO El Concejo Municipal de la Municipalidad de Tibás, mediante Acuerdo VII-1 adoptado en la Sesión Ordinaria N° 115, celebrada el 14 de julio de 2026, con fundamento en los artículos 4, 13 incisos a) y p), 17 inciso a) y 45 del Código…"
+      },
+      {
+       "fecha": "2026-03-17",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE TIBÁS Apertura Procedimiento Ordinario Disciplinario N° 03-2025, seguido en contra del funcionario Christopher López Valverde, en el expediente interno N° 25-025-(ea)-1. Municipalidad de Tibás.—Órgano Director de…"
+      },
+      {
+       "fecha": "2026-03-16",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE TIBÁS Apertura Procedimiento Ordinario Disciplinario N° 03-2025, seguido en contra del funcionario Christopher López Valverde, en el expediente interno N° 25-025-(ea)-1. Municipalidad de Tibás.—Órgano Director de…"
+      },
+      {
+       "fecha": "2026-02-26",
+       "tipo": "reglamento",
+       "extracto": "MUNICIPALIDAD DE TIBÁS Apertura Procedimiento Ordinario Disciplinario No. 03-2025 seguido en contra del funcionario Christopher López Valverde en el Expediente Interno N° 25025-(ea)-1. Municipalidad de Tibás. Órgano Director de…"
+      }
+     ],
+     "partidas": null
+    },
+    {
+     "cod": "508",
+     "nombre": "Tilarán",
+     "prov": "Guanacaste",
+     "monto": 170275086,
+     "presupuesto": 5821624929,
+     "peso": 2.9,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "305",
+     "nombre": "Turrialba",
+     "prov": "Cartago",
+     "monto": 99887964,
+     "presupuesto": 7816821813,
+     "peso": 1.3,
+     "anio": "2026",
+     "sicop_lineas": 4,
+     "sicop_monto": 17848000,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Generadores diesel",
+       "monto": 14530000,
+       "periodo": "09-2026"
+      },
+      {
+       "que": "Bombas de agua (externa)",
+       "monto": 2400000,
+       "periodo": "09-2026"
+      },
+      {
+       "que": "Tubo de concreto (hormigón)",
+       "monto": 424277,
+       "periodo": "07-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "116",
+     "nombre": "Turrubares",
+     "prov": "San José",
+     "monto": null,
+     "presupuesto": 2541128202,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "213",
+     "nombre": "Upala",
+     "prov": "Alajuela",
+     "monto": 18418341,
+     "presupuesto": 8893158926,
+     "peso": 0.2,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": 175518280,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [
+      {
+       "que": "Servicio de construcción de línea de alcantarillado",
+       "monto": 95018280,
+       "periodo": "03-2026"
+      },
+      {
+       "que": "Servicio de construcción de línea de alcantarillado",
+       "monto": 80500000,
+       "periodo": "02-2026"
+      }
+     ],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "111",
+     "nombre": "Vázquez de Coronado",
+     "prov": "San José",
+     "monto": null,
+     "presupuesto": 7732664525,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 0,
+     "sicop_monto": null,
+     "sicop_fuera": 0,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    },
+    {
+     "cod": "211",
+     "nombre": "Zarcero",
+     "prov": "Alajuela",
+     "monto": null,
+     "presupuesto": 2832267089,
+     "peso": null,
+     "anio": "2026",
+     "sicop_lineas": 2,
+     "sicop_monto": null,
+     "sicop_fuera": 2,
+     "sicop_ejemplos": [],
+     "gaceta": [],
+     "partidas": null
+    }
+   ]
+  }
+ }
+}

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Arma radar/datos/residuos.json: lo que le cuesta la basura a cada municipalidad.
+"""Arma radar/datos/apartados.json: los "apartados especiales" de la ficha.
 
-La gestión de residuos sólidos es el servicio municipal más caro después de la
-vialidad, y es el que más se siente: casi ₡1 de cada ₡10 del presupuesto municipal
-del país se va en recoger, trasladar y disponer la basura. Esta pestaña lo sigue
-por las mismas tres fuentes que el resto de RADAR, y agrega una cuarta lectura que
-solo aplica acá: en qué PARTIDA se va esa plata, es decir si la municipalidad paga
-planilla y camiones propios o le paga a un tercero.
+Son temas que merecen más que una tarjeta más entre "los hilos": uno porque la
+plata que mueven es grande, otro porque la partida por cuenta dice algo que no se
+ve en ninguna otra parte (si el servicio lo sostiene la municipalidad con gente y
+equipo propios, o si le paga a un tercero). Empezó siendo solo residuos sólidos,
+pero el mecanismo no tiene nada de residuos-específico, así que este script lo
+generaliza: agrega el mismo tratamiento a seguridad y alcantarillado.
+
+Por tema, cada uno sigue las mismas cuatro fuentes:
 
   · SIPP (Contraloría)  lo que presupuestó y gastó en el servicio, por año.
   · SIPP, egresos por cuenta  la partida: remuneraciones, servicios, materiales,
@@ -18,8 +20,7 @@ planilla y camiones propios o le paga a un tercero.
 
 Montos de SICOP: se excluyen los que no se sostienen contra el presupuesto de la
 propia municipalidad, con las mismas dos reglas que usa el buscador (ver
-radar_ficha.py). Sin ese filtro el total nacional da ₡394 mil millones, cuatro veces
-lo que el país entero presupuesta para basura.
+radar_ficha.py).
 """
 
 from __future__ import annotations
@@ -39,29 +40,68 @@ BAJADAS = DATOS / "sipp" / "bajadas"
 sys.path.insert(0, str(RAIZ / "scripts"))
 import clasificador as cl  # noqa: E402
 
-# Qué cuenta como residuos. Se pide que el tema aparezca varias veces, no una mención
-# de paso: una notificación de omisión de deberes que recuerda "disponer adecuadamente
-# los residuos" no es una publicación sobre el servicio de basura.
-RESIDUOS = re.compile(
-    r"residuo|basura|desecho s[oó]lid|recolecci[oó]n de basura|reciclaj|"
-    r"relleno sanitario|material valorizable|centro de acopio",
-    re.I,
-)
-MENCIONES_MINIMAS = 3
-
-# El tipo de acto, en el orden en que se prueba: de lo más específico a lo más general.
-TIPOS = [
+# El tipo de acto, en el orden en que se prueba: de lo más específico a lo más
+# general. Es el mismo para todos los temas salvo donde se anota lo contrario.
+TIPOS_BASE = [
     ("audiencia", re.compile(r"audiencia p[uú]blica|consulta p[uú]blica|somete a consulta", re.I)),
     ("tarifa", re.compile(r"tarifa|tasa trimestral|por trimestre|estudio tarifario|"
                           r"actualizaci[oó]n de (la )?tasa", re.I)),
     ("reglamento", re.compile(r"reglamento|proyecto de reglamento", re.I)),
-    ("plan", re.compile(r"plan municipal (para )?la gesti[oó]n integral|PMGIRS", re.I)),
     ("contratación", re.compile(r"licitaci[oó]n|contrataci[oó]n|adjudicaci[oó]n", re.I)),
 ]
 
 # Los documentos del SIPP que sirven para leer la partida, en orden de preferencia: la
 # liquidación es el cierre del año; si no está, el informe de ejecución.
 DOC_PARTIDA = ["Liquidación Presupuestaria", "Informes de ejecución"]
+
+TEMAS = {
+    "residuos": {
+        "etiqueta": "Gestión de residuos sólidos",
+        "intro": (
+            "La basura es el servicio municipal más caro después de la vialidad, y "
+            "el único donde se alcanza a ver cómo lo sostiene esta municipalidad: "
+            "con gente y camiones propios, o pagándole a un tercero."
+        ),
+        "servicio": "Residuos",
+        "patron": re.compile(
+            r"residuo|basura|desecho s[oó]lid|recolecci[oó]n de basura|reciclaj|"
+            r"relleno sanitario|material valorizable|centro de acopio",
+            re.I,
+        ),
+        "tipos": TIPOS_BASE + [
+            ("plan", re.compile(r"plan municipal (para )?la gesti[oó]n integral|PMGIRS", re.I)),
+        ],
+    },
+    "seguridad": {
+        "etiqueta": "Seguridad y policía municipal",
+        "intro": (
+            "Cada vez más municipalidades arman su propia policía, en vez de depender "
+            "solo de Fuerza Pública. Acá se ve si lo hacen con planilla y patrullas "
+            "propias o contratando un servicio de vigilancia privada."
+        ),
+        "servicio": "Seguridad",
+        "patron": re.compile(
+            r"polic[ií]a municipal|seguridad ciudadana|seguridad municipal|"
+            r"vigilancia comunitaria|c[aá]mar[ae]s? de seguridad|video ?vigilancia",
+            re.I,
+        ),
+        "tipos": TIPOS_BASE,
+    },
+    "alcantarillado": {
+        "etiqueta": "Alcantarillado y aguas residuales",
+        "intro": (
+            "El alcantarillado sanitario es obra cara y de años: acá se ve qué tanto "
+            "pesa en el presupuesto de esta municipalidad y si lo opera ella misma o "
+            "lo tiene delegado (a AyA, casi siempre)."
+        ),
+        "servicio": "Alcantarillado",
+        "patron": re.compile(
+            r"alcantarill|aguas residuales|saneamiento|planta de tratamiento|\bpluvial\b",
+            re.I,
+        ),
+        "tipos": TIPOS_BASE,
+    },
+}
 
 
 def num(txt: str | None) -> float:
@@ -75,12 +115,8 @@ def num(txt: str | None) -> float:
         return 0.0
 
 
-def es_de_residuos(texto: str) -> bool:
-    return len(RESIDUOS.findall(texto)) >= MENCIONES_MINIMAS
-
-
-def tipo_de(texto: str) -> str:
-    for nombre, patron in TIPOS:
+def tipo_de(texto: str, tipos) -> str:
+    for nombre, patron in tipos:
         if patron.search(texto):
             return nombre
     return "otro"
@@ -89,10 +125,9 @@ def tipo_de(texto: str) -> str:
 def extracto_de(texto: str, largo: int = 240) -> str:
     """El comienzo de la publicación, que es donde va el nombre del acto.
 
-    Antes se tomaba el trozo alrededor de la primera mención de "residuos", y eso
-    salía mal por dos lados: empezaba a media palabra ("…ilancia en la comunidad") y
-    dos publicaciones distintas del mismo reglamento daban un extracto idéntico, que
-    hace dudar de si son la misma. El encabezado dice de qué acto se trata.
+    Se toma el encabezado y no el trozo alrededor de la primera mención del tema,
+    para no empezar a media palabra y para que dos publicaciones del mismo acto no
+    den extractos idénticos que hacen dudar de si son la misma.
     """
     t = re.sub(r"\s+", " ", texto).strip()
     if len(t) <= largo:
@@ -106,9 +141,9 @@ def cargar(path: pathlib.Path):
         return json.load(f)
 
 
-# --------------------------------------------------------------- las partidas
-def partidas_por_canton() -> tuple[dict[str, dict[str, float]], list[str]]:
-    """Del CSV de egresos por cuenta: en qué partida se va la plata de la basura.
+# ------------------------------------------------------------------- las partidas
+def partidas_por_canton(patron: re.Pattern) -> tuple[dict[str, dict[str, float]], list[str]]:
+    """Del CSV de egresos por cuenta: en qué partida se va la plata del tema.
 
     Devuelve {nombre de institución: {partida: monto}} y la lista de municipalidades
     que alcanzó a cubrir la bajada, porque hoy son dos de 84 y eso hay que decirlo.
@@ -140,7 +175,7 @@ def partidas_por_canton() -> tuple[dict[str, dict[str, float]], list[str]]:
         inst = f["Institución"]
         if f["Documento"] != elegido.get(inst):
             continue
-        if not es_de_residuos(f["Programa"]) and not RESIDUOS.search(f["Programa"]):
+        if not patron.search(f["Programa"] or ""):
             continue
         partida = cl.partida_de_egreso(f["Cuenta"])
         if not partida:
@@ -154,12 +189,8 @@ def partidas_por_canton() -> tuple[dict[str, dict[str, float]], list[str]]:
     return {k: dict(v) for k, v in salida.items()}, cubiertas
 
 
-def main() -> int:
-    indice = cargar(DATOS / "ficha" / "indice.json")
-    revision = cargar(DATOS / "sicop_revision.json")
-    programas = cargar(DATOS / "programas.json")
-    gaceta = cargar(DATOS / "gaceta" / "gaceta.json")
-
+def armar_tema(clave: str, cfg: dict, indice, revision, programas, gaceta) -> dict:
+    patron = cfg["patron"]
     dudosos = revision.get("cantones") or {}
     presupuestos = revision.get("presupuestos") or {}
     tope = revision.get("tope_nacional")
@@ -184,7 +215,7 @@ def main() -> int:
             continue
         for l in d.get("lineas", []):
             texto = " ".join(str(l.get(k) or "") for k in ("bien", "detalle", "programa"))
-            if not RESIDUOS.search(texto):
+            if not patron.search(texto):
                 continue
             s = sicop[cod]
             s["lineas"] += 1
@@ -203,21 +234,19 @@ def main() -> int:
     publicaciones: dict[str, list] = defaultdict(list)
     for r in gaceta.get("registros", []):
         cod = (r.get("canton") or {}).get("cod")
-        if not cod or not es_de_residuos(r.get("texto") or ""):
+        texto = r.get("texto") or ""
+        if not cod or len(patron.findall(texto)) < 3:
             continue
         publicaciones[cod].append({
             "fecha": r.get("fecha"),
-            "tipo": tipo_de(r["texto"]),
-            # Las tres grafías de RÉGIMEN MUNICIPAL que usa La Gaceta se unifican acá.
-            "seccion": re.sub(r"REG[IÍ]ME[NÉ]N?\s+MUNICIPAL", "RÉGIMEN MUNICIPAL",
-                              (r.get("seccion") or "").upper()),
-            "extracto": extracto_de(r["texto"]),
+            "tipo": tipo_de(texto, cfg["tipos"]),
+            "extracto": extracto_de(texto),
         })
     for lista in publicaciones.values():
         lista.sort(key=lambda p: p["fecha"] or "", reverse=True)
 
     # ----------------------------------------------------------- partidas
-    partidas, cubiertas = partidas_por_canton()
+    partidas, cubiertas = partidas_por_canton(patron)
 
     def partidas_de(nombre: str) -> dict | None:
         objetivo = "MUNICIPALIDAD DE " + re.sub(r"[^A-ZÁÉÍÓÚÑ ]", "", nombre.upper())
@@ -230,17 +259,16 @@ def main() -> int:
 
     # ------------------------------------------------------------ armado
     cantones = []
-    pais_residuos = pais_total = 0.0
+    pais_monto = pais_total = 0.0
     for c in indice["cantones"]:
         cod = c["cod"]
         servicios = c.get("servicios") or {}
-        residuos = servicios.get("Residuos")
+        monto = servicios.get(cfg["servicio"])
         # El presupuesto del MISMO año del que son las cifras por servicio, no el del
-        # último año cerrado que reportó: Aserrí reportó por última vez en 2022 y sus
-        # cifras por servicio son de 2026, y mezclarlos daba un 72% que es falso.
+        # último año cerrado que reportó: mezclarlos da una comparación falsa.
         total = c.get("presupuesto_serv") or c.get("presupuesto")
-        if residuos:
-            pais_residuos += residuos
+        if monto:
+            pais_monto += monto
         if total:
             pais_total += total
         s = sicop.get(cod)
@@ -248,9 +276,9 @@ def main() -> int:
             "cod": cod,
             "nombre": c["nombre"],
             "prov": c["prov"],
-            "residuos": round(residuos) if residuos else None,
+            "monto": round(monto) if monto else None,
             "presupuesto": total,
-            "peso": round(residuos / total * 100, 1) if (residuos and total) else None,
+            "peso": round(monto / total * 100, 1) if (monto and total) else None,
             "anio": c.get("servicios_anio"),
             "sicop_lineas": s["lineas"] if s else 0,
             "sicop_monto": round(s["monto"]) or None if s else None,
@@ -260,23 +288,18 @@ def main() -> int:
             "partidas": partidas_de(c["nombre"]),
         })
 
-    salida = {
-        "generado": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
-        "aviso": (
-            "Lo que cada municipalidad presupuestó para el servicio de basura, lo que "
-            "anunció que iba a comprar y lo que publicó. Los montos de SICOP que no se "
-            "sostienen contra el presupuesto de la propia municipalidad quedan fuera de "
-            "las sumas, y se dice cuántas líneas fueron."
-        ),
+    return {
+        "etiqueta": cfg["etiqueta"],
+        "intro": cfg["intro"],
         "aviso_partidas": (
             "La página del SIPP que trae el desglose por partida corta a las 10.000 "
             "filas, y esas se consumen con dos municipalidades. Por eso el desglose "
             "existe hoy solo para las que alcanzó la bajada."
         ),
         "pais": {
-            "residuos": round(pais_residuos),
+            "monto": round(pais_monto),
             "presupuesto": round(pais_total),
-            "peso": round(pais_residuos / pais_total * 100, 1) if pais_total else None,
+            "peso": round(pais_monto / pais_total * 100, 1) if pais_total else None,
             "sicop_monto": round(sum(c["sicop_monto"] or 0 for c in cantones)),
             "sicop_lineas": sum(c["sicop_lineas"] for c in cantones),
             "sicop_fuera": sum(c["sicop_fuera"] for c in cantones),
@@ -288,19 +311,35 @@ def main() -> int:
         "cantones": cantones,
     }
 
-    destino = DATOS / "residuos.json"
+
+def main() -> int:
+    indice = cargar(DATOS / "ficha" / "indice.json")
+    revision = cargar(DATOS / "sicop_revision.json")
+    programas = cargar(DATOS / "programas.json")
+    gaceta = cargar(DATOS / "gaceta" / "gaceta.json")
+
+    salida = {
+        "generado": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "temas": {
+            clave: armar_tema(clave, cfg, indice, revision, programas, gaceta)
+            for clave, cfg in TEMAS.items()
+        },
+    }
+
+    destino = DATOS / "apartados.json"
     destino.write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
-    p = salida["pais"]
-    print(f"Residuos: ₡{p['residuos']/1e9:,.1f} mil M presupuestados "
-          f"({p['peso']}% del presupuesto municipal del país).", flush=True)
-    print(f"  SICOP: {p['sicop_lineas']} líneas en {p['con_sicop']} municipalidades "
-          f"(₡{p['sicop_monto']/1e9:,.1f} mil M; {p['sicop_fuera']} líneas fuera por no cuadrar).",
-          flush=True)
-    print(f"  La Gaceta: {p['gaceta']} publicaciones en {p['con_gaceta']} municipalidades.",
-          flush=True)
-    print(f"  Partidas: {len(cubiertas)} municipalidades con desglose.", flush=True)
-    print(f"  {destino.relative_to(RAIZ)} escrito ({destino.stat().st_size // 1024} KB).",
-          flush=True)
+
+    for clave, t in salida["temas"].items():
+        p = t["pais"]
+        print(f"{clave}: ₡{p['monto']/1e9:,.1f} mil M presupuestados "
+              f"({p['peso']}% del presupuesto municipal del país).", flush=True)
+        print(f"  SICOP: {p['sicop_lineas']} líneas en {p['con_sicop']} municipalidades "
+              f"(₡{p['sicop_monto']/1e9:,.1f} mil M; {p['sicop_fuera']} líneas fuera por no cuadrar).",
+              flush=True)
+        print(f"  La Gaceta: {p['gaceta']} publicaciones en {p['con_gaceta']} municipalidades.",
+              flush=True)
+        print(f"  Partidas: {len(t['partidas_cubiertas'])} municipalidades con desglose.", flush=True)
+    print(f"{destino.relative_to(RAIZ)} escrito ({destino.stat().st_size // 1024} KB).", flush=True)
     return 0
 
 
