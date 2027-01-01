@@ -1337,11 +1337,11 @@
         {
           "sector": "El Peñón de Ario",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Publicado en 2000 (fecha y número de Gaceta exactos no confirmados todavía)",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Semanario Universidad (2025) confirma que existe un reglamento de Plan Regulador Costero vigente para Peñón de Ario, publicado en el año 2000, que cubre el norte de Playa Santa Teresa y el sur de Playa Hermosa (Cóbano). OJO: en 2025 ese reglamento está en un proceso de 'ajuste y rectificación' que vecinos impugnaron ante la Sala Constitucional (alegan que no pasó por SETENA); el amparo cuestiona el TRÁMITE de la modificación, no la vigencia del plan original de 2000, que sigue rigiendo mientras tanto. || confirmado 2027-01-01 vía semanariouniversidad.com, pendiente leer el texto del reglamento en SINALEVI para el número y fecha exactos de Gaceta.",
           "documentosICT": [
             "El Peñón de Ario"
           ],
