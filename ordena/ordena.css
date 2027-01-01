@@ -72,24 +72,83 @@ h1 .ic, h2 .ic, h3 .ic { width: .82em; height: .82em; margin-right: 2px; color: 
 /* Mini-mapa de ubicación preliminar de los sectores PRC, dentro de la ficha del cantón
    (ver ficha-canton .costero-doc en app.js): mismo estilo, menos alto. */
 .costero-doc .mapa-costero.mini { height: 200px; margin: 10px 0 8px; }
-.leyenda .sw.aprox { background: none; border: 1.5px dashed rgba(0, 0, 0, .45); }
-.leyenda .sw.punto { border-radius: 999px; }
+/* ---------- Selector PRT / PRC: misma entrada en index.html y costeros.html ----------
+   ORDENA reúne dos instrumentos que casi no se parecen entre sí (ver tabla en el README);
+   este selector lo dice de entrada, con el mismo lenguaje visual en las dos páginas, para que
+   ir del uno al otro sea un clic y no una vuelta por el menú. */
+.selector-instrumento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0 26px; }
+.tarjeta-instrumento {
+  display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit;
+  padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel);
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.tarjeta-instrumento:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, .08); }
+.tarjeta-instrumento .fila-titulo { display: flex; align-items: center; gap: 8px; }
+.tarjeta-instrumento .sigla { display: inline-flex; align-self: flex-start; font: 700 11px var(--f-mono); letter-spacing: .04em; padding: 2px 9px; border-radius: 999px; margin-bottom: 2px; }
+.tarjeta-instrumento h2 { font-size: 17px; margin: 0; }
+.tarjeta-instrumento p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.tarjeta-instrumento .cifra-chip { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.tarjeta-instrumento .cifra-chip b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.tarjeta-instrumento.prt:hover { border-color: var(--accent); }
+.tarjeta-instrumento.prt .sigla { background: var(--accent-soft); color: var(--accent-text); }
+.tarjeta-instrumento.prc:hover { border-color: var(--costero, #2f6f8f); }
+.tarjeta-instrumento.prc .sigla { background: var(--costero-soft, rgba(47, 111, 143, .1)); color: var(--costero, #2f6f8f); }
+/* La página en la que ya estás no es un enlace a ningún lado: lo dice una insignia, no un
+   clic que no pasa nada. */
+.tarjeta-instrumento.activa { cursor: default; }
+.tarjeta-instrumento.activa:hover { transform: none; box-shadow: none; }
+.tarjeta-instrumento .aqui { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+@media (max-width: 640px) { .selector-instrumento { grid-template-columns: 1fr; } }
 
-/* Buscador para ir directo a una municipalidad, sin tener que encontrarla en el mapa o la tabla */
-.ir-canton { margin: 0 0 14px; }
-.ir-canton label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+/* ---------- Mapa como app: controles flotando encima, no apilados en la página ----------
+   El buscador y la leyenda ya no empujan contenido arriba/abajo del mapa: flotan sobre él, y
+   la leyenda se repliega para no taparlo. El control de zoom de Leaflet se reubica arriba a
+   la derecha (ver pintarMapa/pintarMapa costero) para no chocar con el buscador. */
+.mapa-nacional, .mapa-costero { isolation: isolate; }
+.mapa-flot { position: absolute; z-index: 700; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.mapa-flot > * { pointer-events: auto; }
+.mapa-flot.arriba-izq { top: 12px; left: 12px; max-width: min(380px, calc(100% - 24px)); }
+.mapa-flot.abajo-izq { bottom: 12px; left: 12px; max-width: min(340px, calc(100% - 24px)); }
+.panel-flot {
+  background: var(--panel); background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .14);
+}
+.buscador-flot { padding: 10px 12px; }
+.buscador-flot label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 5px; }
+.buscador-flot .ir-canton-fila { display: flex; gap: 7px; }
+.buscador-flot input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 13.5px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.buscador-flot input:focus { border-color: var(--accent); outline: none; }
+.buscador-flot button { font: inherit; font-size: 13px; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; white-space: nowrap; }
+.buscador-flot button:hover { opacity: .9; }
+/* Leyenda flotante y replegable: <details> nativo, sin JS. Abierta por defecto para no
+   esconder nada la primera vez, pero un clic en el título la guarda. */
+.leyenda-flot { padding: 0; }
+.leyenda-flot summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 9px 13px; font-size: 12.5px; font-weight: 600; color: var(--ink); user-select: none; }
+.leyenda-flot summary::-webkit-details-marker { display: none; }
+.leyenda-flot summary .chev { margin-left: auto; transition: transform .15s ease; color: var(--muted); }
+.leyenda-flot summary .chev svg { width: 14px; height: 14px; display: block; }
+.leyenda-flot[open] summary .chev { transform: rotate(180deg); }
+.leyenda-flot .cuerpo { padding: 9px 13px 12px; border-top: 1px solid var(--line); max-width: 300px; }
+.leyenda-flot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.leyenda-flot li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.leyenda-flot .sw { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .18); flex: 0 0 auto; }
+.leyenda-flot .sw.punto { border-radius: 999px; }
+.leyenda-flot .sw.aprox { background: none; border: 1.5px dashed rgba(0, 0, 0, .45); }
+.leyenda-flot .rayado { background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgba(7, 59, 50, .55) 3px 5px); }
+.leyenda-flot p.mut { margin: 8px 0 0; font-size: 11px; line-height: 1.4; }
+@media (max-width: 640px) {
+  .mapa-flot.arriba-izq, .mapa-flot.abajo-izq { left: 10px; right: 10px; max-width: none; }
+  .mapa-flot.abajo-izq { bottom: 10px; }
+}
+
+/* Buscador para ir directo a una municipalidad: vive flotando sobre el mapa (.buscador-flot
+   más arriba); estas reglas solo cubren la fila de campo + botón que comparte con ella. */
 .ir-canton-fila { display: flex; gap: 8px; flex-wrap: wrap; }
 .ir-canton-fila input { flex: 1 1 280px; min-width: 0; font: inherit; font-size: 14px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); }
 .ir-canton-fila input:focus { border-color: var(--accent); outline: none; }
 .ir-canton-fila button { font: inherit; font-size: 14px; padding: 9px 16px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; white-space: nowrap; }
 .ir-canton-fila button:hover { opacity: .9; }
-
-.leyenda { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 14px; }
-.leyenda h3 { font-size: 14px; margin-bottom: 8px; }
-.leyenda ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
-.leyenda li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
-.leyenda .sw { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .18); flex: 0 0 auto; }
-.leyenda .rayado { background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgba(7, 59, 50, .55) 3px 5px); }
 
 /* Ficha del cantón: sección de ancho completo debajo del mapa (ya no una tarjeta flotando
    encima, que apenas tenía 330px de ancho para mostrar historial de Gaceta, licitación,

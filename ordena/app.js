@@ -192,7 +192,9 @@
   function pintarMiniMapaCostero(cont, secs) {
     if (fichaMapaCostero) { fichaMapaCostero.remove(); fichaMapaCostero = null; }
     if (typeof L === "undefined") return;
-    var mapa = L.map(cont, { scrollWheelZoom: false, attributionControl: true });
+    // Sin control de zoom: es una vista previa de 200px, no un mapa para explorar — para eso
+    // está "Ver ficha completa" en cada punto.
+    var mapa = L.map(cont, { scrollWheelZoom: false, zoomControl: false, attributionControl: true });
     fichaMapaCostero = mapa;
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
       attribution: "&copy; Esri · Ubicaciones: OpenStreetMap (Nominatim) · Estado: ICT / SINALEVI",
@@ -979,7 +981,10 @@
 
   // ---------- Mapa ----------
   function pintarMapa(geo, filas, porClave) {
-    var mapa = L.map("mapa", { scrollWheelZoom: false, attributionControl: true });
+    // El control de zoom se reubica arriba a la derecha porque el buscador flotante ya ocupa
+    // arriba a la izquierda (ver .mapa-flot en ordena.css).
+    var mapa = L.map("mapa", { scrollWheelZoom: false, zoomControl: false, attributionControl: true });
+    L.control.zoom({ position: "topright" }).addTo(mapa);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
       attribution: '&copy; Esri · Estado de los planes: INVU y La Gaceta',
       maxZoom: 16,

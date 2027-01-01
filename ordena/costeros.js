@@ -270,7 +270,10 @@
     var cont = document.getElementById("mapaCostero");
     if (!cont || typeof L === "undefined") return;
 
-    var mapa = L.map(cont, { scrollWheelZoom: false, attributionControl: true });
+    // Zoom arriba a la derecha, igual que en el mapa nacional (index.html): mismo lenguaje de
+    // controles en las dos páginas, no solo el mismo color de punto.
+    var mapa = L.map(cont, { scrollWheelZoom: false, zoomControl: false, attributionControl: true });
+    L.control.zoom({ position: "topright" }).addTo(mapa);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
       attribution: "&copy; Esri · Ubicaciones: OpenStreetMap (Nominatim) · Estado: ICT / SINALEVI",
       maxZoom: 16,
