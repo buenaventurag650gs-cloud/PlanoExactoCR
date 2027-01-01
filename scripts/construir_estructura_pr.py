@@ -618,9 +618,12 @@ MAPAS = [
      "Pendiente del terreno en las cinco clases del Anexo 1 del Decreto Ejecutivo 44710 "
      "(0-5, 5-15, 15-30, 30-60 y más de 60 %), calculada del modelo de elevación por el "
      "método de Horn. Capa de apoyo (no es un factor con código del índice maestro)"),
-    ("M1.1.A2", "Deslizamientos", 3, "atlas", "geo_estabilidad", False, None,
-     "Inventario de deslizamientos y procesos de remoción en masa registrados; fusionado "
-     "dentro de Movimientos en masa (1.1.12). Capa de apoyo"),
+    ("M1.1.A2", "Deslizamientos", 3, "atlas", "amenaza_deslizamientos", False, None,
+     "Inventario de deslizamientos y coronas YA OCURRIDOS, según el registro de la CNE. "
+     "Capa de apoyo de M1.1.12 Movimientos en masa, que es otra cosa: el modelo de "
+     "SUSCEPTIBILIDAD (Mora-Vahrson) sobre todo el cantón, haya ocurrido algo ahí o no. "
+     "Estuvo fusionada dentro de M1.1.12 del 2026-12-02 al 2027-01-01; se separa de nuevo "
+     "porque el inventario es el que se valida en campo y el que sustenta el modelo"),
     ("M1.1.90", "IFA Geológico", 3, "atlas", "geo_integrado", False, None,
      "Síntesis del componente; integra los 15 factores anteriores (M1.1.01 a M1.1.15), "
      "más Pendientes (M1.1.A1) y Deslizamientos (M1.1.A2), que son insumos de apoyo sin "
@@ -786,10 +789,13 @@ MAPAS = [
     # Red vial de M0.0.05 ya trae exactamente los mismos insumos (Red vial cantonal y
     # nacional MOPT), así que no hay nada nuevo que agregar allá; este código se retira
     # como lámina independiente y queda apuntando al mismo atlas_id de M0.0.05.
-    ("M1.6.03", "Infraestructura vial", 3, "atlas", "base_vial",
-     False, None, "Fusionada con la cartografía base (M0.0.05 Infraestructura vial, vías "
-     "férreas y puentes) desde el 2026-12-02; esa lámina ya traía los mismos insumos. "
-     "Retirada como lámina independiente"),
+    ("M1.6.03", "Infraestructura vial", 3, "atlas", "ant_vialidad",
+     False, None, "Factor de antropoaptitud: accesibilidad vial por anillos de distancia "
+     "a la red existente (100 m, 300 m, 1 km). Lo ya servido por una vía está intervenido "
+     "y es menos frágil. 2026-12-02 a 2027-01-01 estuvo fusionada con M0.0.05, pero las "
+     "dos láminas responden preguntas distintas: M0.0.05 es el INVENTARIO de la red (qué "
+     "vías hay, dónde) y esta es el FACTOR IFA (qué tan accesible es cada punto del "
+     "cantón). Se separan de nuevo; el atlas ya tenía armado el mapa (ant_vialidad)."),
     ("M1.6.04", "Paisaje y presión", 3, "atlas", "ant_paisajismo",
      False, None,
      "Requiere cuencas visuales desde miradores. Unidades paisajísticas y "
@@ -815,8 +821,11 @@ MAPAS = [
     # ---- Bloque 1 · Síntesis ambiental
     ("M1.9.01", "IFA Integrado", 3, "atlas", "ifa_integrado",
      False, None, "Síntesis del bloque; se reutiliza en los bloques 2 y 4 con este mismo código"),
-    ("M1.9.02", "Condicionantes ambientales", 3, "atlas", "amenazas_condicionantes",
-     False, None, "Se reutiliza en los bloques 2 y 4"),
+    ("M1.9.02", "Condicionantes ambientales", 3, "atlas", "amb_condicionantes",
+     False, None, "Cierre del EsIVA: dónde el ambiente pone condiciones al uso del suelo, "
+     "leyendo junto lo protegido por ley, lo restringido por el recurso hídrico y lo "
+     "amenazado. Hasta el 2027-01-01 compartía lámina con M0.0.08, que es otra cosa: el "
+     "inventario de amenazas conocidas del Mapa Base. Se reutiliza en los bloques 2 y 4"),
     ("M1.9.03", "Compatibilidad zonificación × IFA (AAA)", 6, "calibrador", None,
      False, None, "Matriz C; requiere el borrador de zonificación M4.1.01"),
     ("M1.9.04", "Capacidad de carga por sector", 6, "calibrador", None,
@@ -1093,7 +1102,7 @@ MAPAS = [
      "geometría y se redacta a mano. Renumerado desde M2.5.02 el 2026-12-05: es el "
      "entregable en sí (revisión normativa), y Restricciones legales y ABRE (mapa "
      "de apoyo, banda M2.5.A) es su parte espacial de apoyo."),
-    ("M2.5.A1", "Restricciones legales y ABRE, detalle (apoyo)", 4, "atlas", "base_areas_protegidas",
+    ("M2.5.A1", "Restricciones legales y ABRE, detalle (apoyo)", 4, "atlas", "jur_restricciones",
      False, None,
      "Dónde rigen las restricciones (ABRE, zonas de protección, retiros). Parte "
      "espacial de apoyo de DAE-012 / M2.5.01 (antes M2.5.01 era el código oficial; "

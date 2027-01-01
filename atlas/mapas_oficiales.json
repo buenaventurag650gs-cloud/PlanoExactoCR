@@ -350,9 +350,9 @@
         {
           "numero": "4.4",
           "id": "ant_vialidad",
-          "nombre": "IFA Accesibilidad vial (fusionado en M0.0.05 Red vial)",
+          "nombre": "Accesibilidad vial (factor de antropoaptitud)",
           "estado": "disponible",
-          "descripcion": "Distancia a la red vial existente, por anillos (100 m, 300 m, 1 km). Lo ya servido por una vía está intervenido y es menos frágil. 2026-12-02: según la Matriz de entregables, se fusiona con la cartografía base (M0.0.05 Red vial) — ya traía los mismos insumos. Se deja acá solo por compatibilidad con selecciones anteriores.",
+          "descripcion": "Distancia a la red vial existente, por anillos (100 m, 300 m, 1 km). Lo ya servido por una vía está intervenido y es menos frágil. 2027-01-01: vuelve a ser lámina propia (M1.6.03). No repite a M0.0.05: allá se dibuja el inventario de la red (qué vías hay y dónde) y acá cuánta accesibilidad tiene cada punto del cantón.",
           "insumos": [
             "Red vial cantonal",
             "Red vial nacional (MOPT)"
@@ -427,6 +427,25 @@
           "faltante": "requiere los cuatro ejes calificados",
           "descripcion": "Suma de Geoaptitud + Edafoaptitud + Bioaptitud + Antropoaptitud.",
           "insumos": []
+        },
+        {
+          "numero": "5.2",
+          "id": "amb_condicionantes",
+          "nombre": "Condicionantes ambientales",
+          "estado": "disponible",
+          "descripcion": "Dónde el ambiente pone condiciones al uso del suelo, todo junto: lo protegido por ley (áreas silvestres, Patrimonio Natural del Estado, humedales), lo restringido por el recurso hídrico (zonas de restricción de SENARA y protección de captaciones) y lo amenazado (deslizamiento, falla e inundación). Es la lámina de cierre del EsIVA (M1.9.02): lee junto lo que las láminas anteriores muestran por separado. No repite a M0.0.08, que es solo el inventario de amenazas conocidas del Mapa Base.",
+          "insumos": [
+            "Áreas silvestres protegidas",
+            "Patrimonio Natural del Estado",
+            "Registro Nacional de Humedales",
+            "Zona de restricción absoluta (SENARA)",
+            "Zona de restricción con estudio (SENARA)",
+            "Zonas de protección de captaciones",
+            "Coronas de deslizamientos",
+            "Deslizamientos",
+            "Fallas del cuaternario",
+            "Áreas con potencial a inundación"
+          ]
         }
       ]
     },
@@ -620,9 +639,9 @@
         {
           "numero": "6.13",
           "id": "amenaza_deslizamientos",
-          "nombre": "Deslizamientos (fusionado en 1.1.12 Movimientos en masa)",
+          "nombre": "Deslizamientos registrados (inventario CNE)",
           "estado": "disponible",
-          "descripcion": "Coronas y áreas de deslizamiento sobre relieve sombreado. 2026-12-02: fusionada dentro de Movimientos en masa (geo_estabilidad), Matriz de entregables cartográficos. Se deja acá solo por compatibilidad con selecciones anteriores.",
+          "descripcion": "Coronas y áreas de deslizamiento ya ocurridos, según el registro de la CNE, sobre relieve sombreado. 2027-01-01: vuelve a ser lámina propia (M1.1.A2, de apoyo). No repite a M1.1.12: allá se modela la SUSCEPTIBILIDAD de todo el cantón (Mora-Vahrson) y acá se dibuja lo que de verdad pasó, que es lo que se valida en campo y sustenta el modelo.",
           "insumos": [
             "Coronas de deslizamientos",
             "Deslizamientos"
@@ -689,6 +708,21 @@
             "Sedes de salud",
             "Hidrantes",
             "Sistemas de agua potable: AyA y ASADAS (ARESEP)"
+          ]
+        },
+        {
+          "numero": "6.23",
+          "id": "jur_restricciones",
+          "nombre": "Restricciones legales sobre el suelo",
+          "estado": "disponible",
+          "descripcion": "Las limitaciones de origen LEGAL o administrativo que pesan sobre el suelo del cantón, sin entrar en amenazas: áreas silvestres protegidas, Patrimonio Natural del Estado, territorios indígenas, humedales, zona marítimo terrestre y las superficies limitadoras de obstáculos de la aviación. Apoya el eje jurídico del Diagnóstico (M2.5.A1). No repite a M0.0.09, que presenta las ABRE como parte del Mapa Base; acá el enfoque es qué norma limita qué y dónde.",
+          "insumos": [
+            "Áreas silvestres protegidas",
+            "Patrimonio Natural del Estado",
+            "Territorios indígenas",
+            "Registro Nacional de Humedales",
+            "Zona marítimo terrestre",
+            "Superficies limitadoras de obstáculos (aviación)"
           ]
         }
       ]
