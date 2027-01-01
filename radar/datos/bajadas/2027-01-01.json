@@ -1,0 +1,14 @@
+{
+ "fuente": "SICOP — Gestión del programa de adquisiciones (consulta pública)",
+ "listado": "https://www.sicop.go.cr/portal/ap/PT_ListadoProgramaAdquisicionesView.jsp",
+ "detalle": "https://www.sicop.go.cr/portal/ap/PT_DetalleProgramaAdquisicionesView.jsp",
+ "bajado": "2027-01-01T20:23:55+00:00",
+ "rango": {
+  "desde": "01/01/2027",
+  "hasta": "01/01/2027"
+ },
+ "aviso": "El programa de adquisiciones es una proyección. El artículo 31 de la Ley General de Contratación Pública (9986) dice expresamente que su publicación no implica compromiso de contratar. Léase como señal de intención, no como venta probable.",
+ "cobertura": "Cobertura parcial: quedan fuera de la obligación de publicar las contrataciones directas de escasa cuantía y las de urgencia, así que lo que una municipalidad compra puede ser más de lo que aparece acá.",
+ "documentos": [],
+ "fallos": []
+}
