@@ -99,6 +99,7 @@ def servicio_de(programa: str | None) -> str | None:
 ATAJOS = [
     "plan regulador", "estudio tarifario", "inventario vial", "plan quinquenal",
     "catastro", "valoracion", "zona maritimo terrestre", "consultoria territorial",
+    "agua potable",
 ]
 
 # Los atajos van sin tildes porque así se comparan contra el texto; para mostrarlos
@@ -107,6 +108,15 @@ ETIQUETAS = {
     "valoracion": "valoración",
     "zona maritimo terrestre": "zona marítimo terrestre",
     "consultoria territorial": "consultoría territorial",
+}
+
+# Algunos atajos se mencionan con otra palabra igual de común, y contar solo la forma
+# canónica se perdía la mitad: en La Gaceta "acueducto" aparece más seguido que
+# "agua potable" (63 publicaciones contra 36). El atajo sigue siendo uno solo — "agua
+# potable", que es como se llama el servicio en el catálogo de SERVICIOS — pero se
+# detecta también por su sinónimo.
+SINONIMOS = {
+    "agua potable": ["acueducto"],
 }
 
 
@@ -118,7 +128,10 @@ def sin_tildes(s: str) -> str:
 
 def palabras_detectadas(*textos: str | None) -> list[str]:
     plano = sin_tildes(" ".join(t for t in textos if t)).lower()
-    return [a for a in ATAJOS if a in plano]
+    return [
+        a for a in ATAJOS
+        if a in plano or any(s in plano for s in SINONIMOS.get(a, []))
+    ]
 
 
 def programa_norm(txt: str | None) -> str | None:

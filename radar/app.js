@@ -18,6 +18,7 @@
   var ATAJOS = [
     "plan regulador", "estudio tarifario", "inventario vial", "plan quinquenal",
     "catastro", "valoración", "zona marítimo terrestre", "consultoría territorial",
+    "agua potable",
   ];
 
   var $ = function (id) { return document.getElementById(id); };
