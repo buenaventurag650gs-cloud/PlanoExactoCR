@@ -1,1507 +1,2194 @@
 {
- "_nota": "Inventario de planes reguladores COSTEROS (PRC) por cantón, armado con lo que el ICT publica en ict.go.cr. Un PRC es otro instrumento que un plan regulador territorial (PRT): lo aprueban el ICT y el INVU bajo la Ley 6043 de la Zona Marítimo Terrestre —no el INVU bajo la Ley de Planificación Urbana 4240— y cubre SOLO la zona restringida de la ZMT de un sector costero, casi siempre una playa. Por eso un cantón puede tener muchos PRC a la vez, y tenerlos no significa que su territorio esté planificado: según La Nación, ninguna de las 20 municipalidades con costa tiene un plan que abarque todo el cantón, porque la planificación se fraccionó playa por playa donde creció el turismo. ORDENA nunca mezcla un PRC con un PRT: no entra en el índice de intensidad urbana ni en el ranking cantonal, porque una franja de playa y un cantón entero no son comparables. Se llena a mano; el ICT NO publica SHP ni DWG, solo PDF y láminas en imagen.",
- "actualizado": "2026-12-31",
- "campos": {
-  "sector": "El sector costero que cubre el plan, como lo nombra el ICT (la playa o el tramo).",
-  "integral": "true si es un Plan Regulador Integral (PRI): cubre un tramo de costa con varias playas en vez de una sola. Es la figura que el ICT usa para los planes grandes.",
-  "estado": "vigente = se confirmó que rige. vigente_segun_ict = el ICT publica su Gaceta, o sea está publicado, pero todavía no se leyó la Gaceta para sacar número y fecha. propuesta = el ICT lo publica como propuesta. revisar_si_fue_derogado = hay un plan posterior que pudo haberlo sustituido. sin_confirmar = el ICT publica el documento pero su página no aclara si está vigente, y no se verificó por otra vía. Por defecto sin_confirmar: no se asume vigencia.",
-  "gaceta": "Publicación en La Gaceta, solo cuando se pudo leer el dato. null = no se conoce, NO que no exista.",
-  "documentos": "Lo que el ICT publica de ese sector: documento, lámina (el mapa de zonificación en imagen), atlas, gaceta.",
-  "nota": "Advertencias y precisiones: sobre todo, no confundir un PRC con otros instrumentos turísticos que se le parecen en el nombre.",
-  "fuente": "De dónde salió el sector: ICT (página de ZMT) o SINALEVI (reglamento municipal en pgrweb.go.cr).",
-  "tambienEnICT": "Si el sector ya lo teníamos por otra vía, con qué nombre lo lista el ICT.",
-  "documentosICT": "Títulos de los archivos que el ICT publica para ese sector, tal como aparecen en su página. El ICT no publica SHP ni DWG: son PDF y láminas en imagen."
- },
- "cantones": {
-  "LA CRUZ": {
-   "cantonCod": "510",
-   "sectores": [
-    {
-     "sector": "El Jobo – Manzanillo",
-     "integral": true,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "PRI El Jobo – Manzanillo (documento, lámina y gaceta)",
-       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/la-cruz/playa-el-jobo/966-pri-el-jobo-manzanillo-documento.html"
-      }
-     ],
-     "nota": "El ICT lo publica como Plan Regulador Integral, con documento, lámina y gaceta, pero su página no dice si está vigente."
-    },
-    {
-     "sector": "Playa El Jobo y Acantilados Sector Norte Playa El Jobo (antecesores del PRI El Jobo–Manzanillo)",
-     "integral": false,
-     "estado": "revisar_si_fue_derogado",
-     "gaceta": "La Gaceta N°153 del 10 de agosto de 2005",
-     "documentos": [
-      {
-       "titulo": "Reglamento de Zonificación de la Municipalidad del Cantón de La Cruz (SINALEVI)",
-       "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?param1=NRTC&nValor1=1&nValor2=81454&nValor3=103892&strTipM=TC"
-      }
-     ],
-     "nota": "Una nota del propio Sinalevi advierte que La Cruz había emitido antes estos dos planes, publicados en La Gaceta N°153 del 10/08/2005, antes del PRI-JM (que cubre del acantilado norte de El Jobo a Punta Manzanillo). Hay que confirmar si el PRI los derogó. Es justo el tipo de encadenamiento que el historial de vigencias de ORDENA debe conservar."
-    },
-    {
-     "sector": "Playa Copal y Playa Papaturro (parcial)",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Copal y Playa Papaturro Parcial"
-     ],
-     "nombreICT": "Playa Copal y Playa Papaturro (parcial)"
-    },
-    {
-     "sector": "Playa Coyotera",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Coyotera"
-     ],
-     "nombreICT": "Playa Coyotera"
-    },
-    {
-     "sector": "Playa Cuajiniquil",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Cuajiniquil"
-     ],
-     "nombreICT": "Playa Cuajiniquil"
-    },
-    {
-     "sector": "Puerto Soley",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Puerto Soley"
-     ],
-     "nombreICT": "Puerto Soley"
-    },
-    {
-     "sector": "Punta Castilla",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Punta Castilla"
-     ],
-     "nombreICT": "Punta Castilla"
-    },
-    {
-     "sector": "Punta y Playa Zacate",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Punta y Playa Zacate"
-     ],
-     "nombreICT": "Punta y Playa Zacate"
-    },
-    {
-     "sector": "PRI Acantilados al Norte de Playa Jobo - Punta Manzanillo",
-     "integral": true,
-     "estado": "vigente_segun_ict",
-     "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
-     "documentos": [
-      {
-       "titulo": "Ficha del sector en la página de ZMT del ICT",
-       "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
-      }
-     ],
-     "documentosICT": [
-      "PRI El Jobo - Manzanillo Documento",
-      "PRI El Jobo - Manzanillo Lámina",
-      "PRI El Jobo - Manzanillo Gaceta"
-     ],
-     "fuente": "ICT",
-     "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31. El ICT publica su Gaceta, así que es un plan publicado, no una propuesta. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado."
-    }
-   ]
+  "_nota": "Inventario de planes reguladores COSTEROS (PRC) por cantón, armado con lo que el ICT publica en ict.go.cr. Un PRC es otro instrumento que un plan regulador territorial (PRT): lo aprueban el ICT y el INVU bajo la Ley 6043 de la Zona Marítimo Terrestre —no el INVU bajo la Ley de Planificación Urbana 4240— y cubre SOLO la zona restringida de la ZMT de un sector costero, casi siempre una playa. Por eso un cantón puede tener muchos PRC a la vez, y tenerlos no significa que su territorio esté planificado: según La Nación, ninguna de las 20 municipalidades con costa tiene un plan que abarque todo el cantón, porque la planificación se fraccionó playa por playa donde creció el turismo. ORDENA nunca mezcla un PRC con un PRT: no entra en el índice de intensidad urbana ni en el ranking cantonal, porque una franja de playa y un cantón entero no son comparables. Se llena a mano; el ICT NO publica SHP ni DWG, solo PDF y láminas en imagen.",
+  "actualizado": "2026-12-31",
+  "campos": {
+    "sector": "El sector costero que cubre el plan, como lo nombra el ICT (la playa o el tramo).",
+    "integral": "true si es un Plan Regulador Integral (PRI): cubre un tramo de costa con varias playas en vez de una sola. Es la figura que el ICT usa para los planes grandes.",
+    "estado": "vigente = se confirmó que rige. vigente_segun_ict = el ICT publica su Gaceta, o sea está publicado, pero todavía no se leyó la Gaceta para sacar número y fecha. propuesta = el ICT lo publica como propuesta. revisar_si_fue_derogado = hay un plan posterior que pudo haberlo sustituido. sin_confirmar = el ICT publica el documento pero su página no aclara si está vigente, y no se verificó por otra vía. Por defecto sin_confirmar: no se asume vigencia.",
+    "gaceta": "Publicación en La Gaceta, solo cuando se pudo leer el dato. null = no se conoce, NO que no exista.",
+    "documentos": "Lo que el ICT publica de ese sector: documento, lámina (el mapa de zonificación en imagen), atlas, gaceta.",
+    "nota": "Advertencias y precisiones: sobre todo, no confundir un PRC con otros instrumentos turísticos que se le parecen en el nombre.",
+    "fuente": "De dónde salió el sector: ICT (página de ZMT) o SINALEVI (reglamento municipal en pgrweb.go.cr).",
+    "tambienEnICT": "Si el sector ya lo teníamos por otra vía, con qué nombre lo lista el ICT.",
+    "documentosICT": "Títulos de los archivos que el ICT publica para ese sector, tal como aparecen en su página. El ICT no publica SHP ni DWG: son PDF y láminas en imagen.",
+    "ubicacion": "Punto aproximado para ubicar el sector en el mapa (no es el polígono del PRC, que no tenemos). precision='playa': se buscó el nombre del sector y el resultado cayó dentro del cantón correcto. precision='canton': no se pudo verificar un punto más fino, así que se usa el centro aproximado del cantón. revisado=false siempre: es una primera pasada automática, no una ubicación confirmada en campo."
   },
-  "CARRILLO": {
-   "cantonCod": "505",
-   "sectores": [
-    {
-     "sector": "Cantón de Carrillo (lámina total)",
-     "integral": true,
-     "estado": "vigente_segun_ict",
-     "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
-     "documentos": [
-      {
-       "titulo": "Plan Regulador Carrillo — lámina total y gaceta",
-       "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/provincia-guanacaste/carrillo/961-plan-regulador-carrillo-total-gaceta.html"
-      }
-     ],
-     "nota": "El ICT publica una lámina 'total' del cantón, que es el caso más parecido a un PRC integral de toda la costa cantonal. Falta abrir la lámina y la gaceta para confirmar qué playas cubre realmente (El Coco, Hermosa, Panamá) y desde cuándo rige. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
-     "documentosICT": [
-      "Plan Regulador Carrillo Total Gaceta",
-      "Plan Regulador Carrillo Total Lámina"
-     ],
-     "nombreICT": "Cantón de Carrillo (lámina total)"
+  "cantones": {
+    "LA CRUZ": {
+      "cantonCod": "510",
+      "sectores": [
+        {
+          "sector": "El Jobo – Manzanillo",
+          "integral": true,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "PRI El Jobo – Manzanillo (documento, lámina y gaceta)",
+              "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/la-cruz/playa-el-jobo/966-pri-el-jobo-manzanillo-documento.html"
+            }
+          ],
+          "nota": "El ICT lo publica como Plan Regulador Integral, con documento, lámina y gaceta, pero su página no dice si está vigente.",
+          "ubicacion": {
+            "lat": 11.0075,
+            "lon": -85.5895,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (El Jobo, Nicoya, Guanacaste, 50201, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Playa El Jobo y Acantilados Sector Norte Playa El Jobo (antecesores del PRI El Jobo–Manzanillo)",
+          "integral": false,
+          "estado": "revisar_si_fue_derogado",
+          "gaceta": "La Gaceta N°153 del 10 de agosto de 2005",
+          "documentos": [
+            {
+              "titulo": "Reglamento de Zonificación de la Municipalidad del Cantón de La Cruz (SINALEVI)",
+              "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?param1=NRTC&nValor1=1&nValor2=81454&nValor3=103892&strTipM=TC"
+            }
+          ],
+          "nota": "Una nota del propio Sinalevi advierte que La Cruz había emitido antes estos dos planes, publicados en La Gaceta N°153 del 10/08/2005, antes del PRI-JM (que cubre del acantilado norte de El Jobo a Punta Manzanillo). Hay que confirmar si el PRI los derogó. Es justo el tipo de encadenamiento que el historial de vigencias de ORDENA debe conservar.",
+          "ubicacion": {
+            "lat": 11.025075,
+            "lon": -85.7183651,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Copal y Playa Papaturro (parcial)",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Copal y Playa Papaturro Parcial"
+          ],
+          "nombreICT": "Playa Copal y Playa Papaturro (parcial)",
+          "ubicacion": {
+            "lat": 11.0292466,
+            "lon": -85.7055857,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Coyotera",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Coyotera"
+          ],
+          "nombreICT": "Playa Coyotera",
+          "ubicacion": {
+            "lat": 11.0298546,
+            "lon": -85.7165893,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Cuajiniquil",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Cuajiniquil"
+          ],
+          "nombreICT": "Playa Cuajiniquil",
+          "ubicacion": {
+            "lat": 10.9415727,
+            "lon": -85.7013115,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Puerto Soley",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Puerto Soley"
+          ],
+          "nombreICT": "Puerto Soley",
+          "ubicacion": {
+            "lat": 11.0385583,
+            "lon": -85.6677027,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Punta Castilla",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Punta Castilla"
+          ],
+          "nombreICT": "Punta Castilla",
+          "ubicacion": {
+            "lat": 11.0075,
+            "lon": -85.5895,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Punta Castilla, Colorado, Pococí, Limón Province, 70206, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Punta y Playa Zacate",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Punta y Playa Zacate"
+          ],
+          "nombreICT": "Punta y Playa Zacate",
+          "ubicacion": {
+            "lat": 11.0075,
+            "lon": -85.5895,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Islita Airport, Calle Aeropuerto, Bejuco, Nandayure, Guanacaste, 50906, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "PRI Acantilados al Norte de Playa Jobo - Punta Manzanillo",
+          "integral": true,
+          "estado": "vigente_segun_ict",
+          "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
+          "documentos": [
+            {
+              "titulo": "Ficha del sector en la página de ZMT del ICT",
+              "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
+            }
+          ],
+          "documentosICT": [
+            "PRI El Jobo - Manzanillo Documento",
+            "PRI El Jobo - Manzanillo Lámina",
+            "PRI El Jobo - Manzanillo Gaceta"
+          ],
+          "fuente": "ICT",
+          "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31. El ICT publica su Gaceta, así que es un plan publicado, no una propuesta. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
+          "ubicacion": {
+            "lat": 11.0075,
+            "lon": -85.5895,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        }
+      ]
     },
-    {
-     "sector": "El Coco — OJO: lo que el ICT publica es un Plan de Gestión Integral de Destino, no un PRC",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Plan de Gestión Integral de Destino Turístico El Coco (ICT, programa GIDT)",
-       "url": "https://www.ict.go.cr/es/documentos-institucionales/gidt/3009-programa-gestion-integral-de-el-coco/file.html"
-      }
-     ],
-     "nota": "No confundir: el Plan de Gestión Integral de Destino es un instrumento del programa GIDT del ICT, de gestión turística, NO un plan regulador costero bajo la Ley 6043 —el mismo caso que Sámara (ver enlaces.json). Dicho eso, en El Coco sí rige un plan regulador: actas de la Junta Directiva del ICT de 2026 deniegan concesiones por no ajustarse a los retiros, densidad y cobertura del 'Plan Regulador vigente' en Playa El Coco. Queda por determinar si ese plan vigente es la lámina total de Carrillo o uno propio de la playa."
+    "CARRILLO": {
+      "cantonCod": "505",
+      "sectores": [
+        {
+          "sector": "Cantón de Carrillo (lámina total)",
+          "integral": true,
+          "estado": "vigente_segun_ict",
+          "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
+          "documentos": [
+            {
+              "titulo": "Plan Regulador Carrillo — lámina total y gaceta",
+              "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/provincia-guanacaste/carrillo/961-plan-regulador-carrillo-total-gaceta.html"
+            }
+          ],
+          "nota": "El ICT publica una lámina 'total' del cantón, que es el caso más parecido a un PRC integral de toda la costa cantonal. Falta abrir la lámina y la gaceta para confirmar qué playas cubre realmente (El Coco, Hermosa, Panamá) y desde cuándo rige. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
+          "documentosICT": [
+            "Plan Regulador Carrillo Total Gaceta",
+            "Plan Regulador Carrillo Total Lámina"
+          ],
+          "nombreICT": "Cantón de Carrillo (lámina total)",
+          "ubicacion": {
+            "lat": 10.4819126,
+            "lon": -85.6492969,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "El Coco — OJO: lo que el ICT publica es un Plan de Gestión Integral de Destino, no un PRC",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Plan de Gestión Integral de Destino Turístico El Coco (ICT, programa GIDT)",
+              "url": "https://www.ict.go.cr/es/documentos-institucionales/gidt/3009-programa-gestion-integral-de-el-coco/file.html"
+            }
+          ],
+          "nota": "No confundir: el Plan de Gestión Integral de Destino es un instrumento del programa GIDT del ICT, de gestión turística, NO un plan regulador costero bajo la Ley 6043 —el mismo caso que Sámara (ver enlaces.json). Dicho eso, en El Coco sí rige un plan regulador: actas de la Junta Directiva del ICT de 2026 deniegan concesiones por no ajustarse a los retiros, densidad y cobertura del 'Plan Regulador vigente' en Playa El Coco. Queda por determinar si ese plan vigente es la lámina total de Carrillo o uno propio de la playa.",
+          "ubicacion": {
+            "lat": 10.482,
+            "lon": -85.5905,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (El Coco, San Miguel, Cañas, Guanacaste, 50603, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Playa Hermosa - El Coco - Bahía Azul",
+          "integral": false,
+          "estado": "vigente_segun_ict",
+          "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
+          "documentosICT": [
+            "PRI Playa Hermosa El Coco Bahía Azul Documento",
+            "PRI Playa Hermosa El Coco Bahía Azul Lámina",
+            "PRI Playa Hermosa El Coco Bahía Azul Gaceta"
+          ],
+          "nombreICT": "Playa Hermosa - El Coco - Bahía Azul",
+          "ubicacion": {
+            "lat": 10.482,
+            "lon": -85.5905,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Playa Hermosa, Bahía Ballena, Osa, Puntarenas Province, 60504, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Playa Rueda hasta las Playitas",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Punta Rueda hasta las playitas"
+          ],
+          "nombreICT": "Playa Rueda hasta las Playitas",
+          "ubicacion": {
+            "lat": 10.482,
+            "lon": -85.5905,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        }
+      ]
     },
-    {
-     "sector": "Playa Hermosa - El Coco - Bahía Azul",
-     "integral": false,
-     "estado": "vigente_segun_ict",
-     "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
-     "documentosICT": [
-      "PRI Playa Hermosa El Coco Bahía Azul Documento",
-      "PRI Playa Hermosa El Coco Bahía Azul Lámina",
-      "PRI Playa Hermosa El Coco Bahía Azul Gaceta"
-     ],
-     "nombreICT": "Playa Hermosa - El Coco - Bahía Azul"
+    "SANTA CRUZ": {
+      "cantonCod": "503",
+      "sectores": [
+        {
+          "sector": "Avellanas – Junquillal",
+          "integral": true,
+          "estado": "vigente_segun_ict",
+          "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
+          "documentos": [
+            {
+              "titulo": "Plan Regulador Integral Avellanas – Junquillal 2017",
+              "url": "https://ict.go.cr/en/root-documentos-no-apagar/zona-marítimo-terrestre/provincia-guanacaste/santa-cruz/plan-regulador-integral-avellanas-junquillal/1083-plan-regulador-integral-avellanas-junquillal-2017.html"
+            },
+            {
+              "titulo": "Atlas del PRI Avellanas – Junquillal 2017",
+              "url": "https://ict.go.cr/en/root-documentos-no-apagar/zona-marítimo-terrestre/provincia-guanacaste/santa-cruz/plan-regulador-integral-avellanas-junquillal/1080-atlas-pri-avellanas-junquillal-2017.html"
+            },
+            {
+              "titulo": "Propuesta PRI Avellanas – Junquillal (versión 2011-2012, elaborada por el Macroproceso de Planeamiento y Desarrollo del ICT)",
+              "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/cabuya-montezuma/373-plan-regulador-integral-jun-2012/file.html"
+            }
+          ],
+          "nota": "Es el caso mejor documentado de PRI: hay una propuesta de 2011-2012 y una versión 2017 con atlas y lámina, publicada fuera de la carpeta de propuestas (lo que sugiere que sí se aprobó, pero la página del ICT no lo dice). Distrito: Veintisiete de Abril. Tamarindo, Conchal y Brasilito aparecen en el índice del ICT solo como títulos, sin enlace: faltan por inventariar. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
+          "documentosICT": [
+            "ALCA214 05 09 2017 Publicación Gaceta PRI Avellanas Junquillal",
+            "ATLAS PRI Avellanas Junquillal 2017",
+            "Lámina Muni Avellanas Junquillal 2017",
+            "Plan Regulador Integral Avellanas Junquillal 2017"
+          ],
+          "nombreICT": "Avellanas – Junquillal",
+          "ubicacion": {
+            "lat": 10.2333611,
+            "lon": -85.8323476,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Cementerio y extremo sur de Playa Frijolar (distrito Cuajiniquil)",
+          "integral": false,
+          "estado": "vigente",
+          "gaceta": "Adoptado por el Concejo en sesión ordinaria N°40-2005, art. 5 inc. 01, del 04/10/2005, tras aprobación del ICT; publicado como reglamento municipal.",
+          "documentos": [
+            {
+              "titulo": "Reglamento de Uso y Zonificación (texto completo en SINALEVI)",
+              "url": "http://www.pgrweb.go.cr/DOCS/NORMAS/1/VIGENTE/RM/2000-2009/2005-2009/2005/DB65/96D94.HTML"
+            }
+          ],
+          "nota": "NO aparece en el listado del ICT. Encontrado en SINALEVI el 2026-12-28, en la rama /VIGENTE/. Trae el Reglamento de Uso y Zonificación completo en texto.",
+          "ubicacion": {
+            "lat": 10.0747673,
+            "lon": -85.771427,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playas Honda y Roble",
+          "integral": false,
+          "estado": "vigente",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Reglamento de Zonificación de las playas Honda y Roble (SINALEVI)",
+              "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?nValor1=1&nValor2=48020&nValor3=51055&param1=NRTC&strTipM=TC"
+            }
+          ],
+          "nota": "NO aparece en el listado del ICT. El reglamento divide la ZMT de ambas playas en zonas y remite a las láminas N°19 y N°20. Encontrado en SINALEVI el 2026-12-28.",
+          "ubicacion": {
+            "lat": 10.3812839,
+            "lon": -85.8444068,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Azul",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "PR Playa Azul (dos archivos con el mismo nombre)"
+          ],
+          "nombreICT": "Playa Azul",
+          "ubicacion": {
+            "lat": 10.2355,
+            "lon": -85.6405,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Playa Azul, Tárcoles, Garabito, Puntarenas Province, 61102, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Playa Brasilito",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Brasilito"
+          ],
+          "nombreICT": "Playa Brasilito",
+          "ubicacion": {
+            "lat": 10.4131168,
+            "lon": -85.7949014,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Conchal",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Conchal"
+          ],
+          "nombreICT": "Playa Conchal",
+          "ubicacion": {
+            "lat": 10.4015013,
+            "lon": -85.805542,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Honda y Roble (modificación)",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Honda y Modificación Roble"
+          ],
+          "nombreICT": "Playa Honda y Roble (modificación)",
+          "ubicacion": {
+            "lat": 10.3812839,
+            "lon": -85.8444068,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Nombre de Jesús y Zapotillal",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Nombre de Jesús y Zapotillal"
+          ],
+          "nombreICT": "Playa Nombre de Jesús y Zapotillal",
+          "ubicacion": {
+            "lat": 10.3922483,
+            "lon": -85.8354268,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Penca",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Penca"
+          ],
+          "nombreICT": "Playa Penca",
+          "ubicacion": {
+            "lat": 10.4615221,
+            "lon": -85.776053,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Pitahaya-Cóncavas",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Pitahaya - Concavas"
+          ],
+          "nombreICT": "Playa Pitahaya-Cóncavas",
+          "ubicacion": {
+            "lat": 10.0674324,
+            "lon": -85.7665407,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Pleito",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Pleito"
+          ],
+          "nombreICT": "Playa Pleito",
+          "ubicacion": {
+            "lat": 10.0357479,
+            "lon": -85.7430245,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Potrero",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Potrero Segmento"
+          ],
+          "nombreICT": "Playa Potrero",
+          "ubicacion": {
+            "lat": 10.4541413,
+            "lon": -85.7711783,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Prieta",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Prieta"
+          ],
+          "nombreICT": "Playa Prieta",
+          "ubicacion": {
+            "lat": 10.469157,
+            "lon": -85.777938,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Real y Roble",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Real y Roble",
+            "Playa Real y Roble cambio uso suelo mojones 1 y 50a",
+            "Playa Real y Roble mojones 4 y 5"
+          ],
+          "nombreICT": "Playa Real y Roble",
+          "ubicacion": {
+            "lat": 10.3880847,
+            "lon": -85.837477,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa San Juanillo",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa San Juanillo"
+          ],
+          "nombreICT": "Playa San Juanillo",
+          "ubicacion": {
+            "lat": 10.0357479,
+            "lon": -85.7430245,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Tamarindo",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Tamarindo"
+          ],
+          "nombreICT": "Playa Tamarindo",
+          "ubicacion": {
+            "lat": 10.2355,
+            "lon": -85.6405,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Playa Tamarindo, Paquera, Puntarenas, Puntarenas Province, 60105, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Playa Lagarto",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Lagarto"
+          ],
+          "nombreICT": "Playa Lagarto",
+          "ubicacion": {
+            "lat": 10.1215042,
+            "lon": -85.7950267,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Ampliación Playa Tamarindo",
+          "integral": false,
+          "estado": "vigente_segun_ict",
+          "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
+          "documentosICT": [
+            "Gaceta N° 96 AMPLIACION PLAYA TAMARINDO",
+            "Ampliación Playa Tamarindo"
+          ],
+          "nombreICT": "Ampliación Playa Tamarindo",
+          "ubicacion": {
+            "lat": 10.2355,
+            "lon": -85.6405,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        },
+        {
+          "sector": "Playa Cementerio y extremo sur de Frijolar",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Cementerio y Extremo sur de Frijolar"
+          ],
+          "nombreICT": "Playa Cementerio y extremo sur de Frijolar",
+          "ubicacion": {
+            "lat": 10.0747673,
+            "lon": -85.771427,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        }
+      ]
     },
-    {
-     "sector": "Playa Rueda hasta las Playitas",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Punta Rueda hasta las playitas"
-     ],
-     "nombreICT": "Playa Rueda hasta las Playitas"
+    "NICOYA": {
+      "cantonCod": "502",
+      "sectores": [
+        {
+          "sector": "Playa Sámara",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Playa Sámara — láminas 1-8 (hay además 9-13, 14-19 y 19-24)",
+              "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/nicoya/playa-samara/270-playa-sámara-lámina-1-8.html"
+            }
+          ],
+          "nota": "El plan se publica en 24 láminas, no en un documento único. En febrero de 2026 la Junta Directiva del ICT discutía la red vial del sector afectado por el Plan Regulador de Playa Sámara, así que está activo. Nicoya aparte tiene un reglamento municipal de permisos de uso en ZMT, pensado justamente para operar MIENTRAS no haya PRC en el resto del cantón.",
+          "documentosICT": [
+            "Playa Sámara Lámina 1-8",
+            "Playa Sámara Lámina 9-13",
+            "Playa Sámara Lámina 14-19",
+            "Playa Sámara Lámina 19-24"
+          ],
+          "nombreICT": "Playa Sámara",
+          "ubicacion": {
+            "lat": 9.8738539,
+            "lon": -85.5118986,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Sámara (modificación parcial)",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Samara Modificación"
+          ],
+          "nombreICT": "Playa Sámara (modificación parcial)",
+          "ubicacion": {
+            "lat": 9.8738539,
+            "lon": -85.5118986,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        }
+      ]
+    },
+    "HOJANCHA": {
+      "cantonCod": "511",
+      "sectores": [
+        {
+          "sector": "Puerto Carrillo",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Actualización Puerto Carrillo",
+              "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/hojancha/puerto-carrillo/253-actualizacion-puerto-carrillo.html"
+            }
+          ],
+          "nota": "El ICT lo publica como 'actualización', lo que implica que hubo una versión anterior: hay historial que reconstruir. No confundir Puerto Carrillo (playa en Hojancha) con el cantón de Carrillo, que es otro y está en esta misma lista.",
+          "documentosICT": [
+            "Actualizacion Puerto Carrillo",
+            "Reglamento Plan Parcial Puerto Carrillo"
+          ],
+          "nombreICT": "Puerto Carrillo",
+          "ubicacion": {
+            "lat": 9.8662824,
+            "lon": -85.4782999,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Punta Islita (acantilado no turístico)",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Punta Islita (acantilado no turístico)"
+          ],
+          "nombreICT": "Punta Islita (acantilado no turístico)",
+          "ubicacion": {
+            "lat": 9.8553689,
+            "lon": -85.3716517,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Punta Roble y Punta Islita",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Punta Roble y Punta Islita"
+          ],
+          "nombreICT": "Punta Roble y Punta Islita",
+          "ubicacion": {
+            "lat": 9.8558763,
+            "lon": -85.4756578,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        }
+      ]
+    },
+    "NANDAYURE": {
+      "cantonCod": "509",
+      "sectores": [
+        {
+          "sector": "Playa Corozalito (sector no turístico)",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Playa Corozalito — no turístico",
+              "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/nandayure/playa-corozalito-no-turístico/266-playa-corozalito-no-turístico.html"
+            }
+          ],
+          "nota": "'No turístico' es una categoría de la Ley 6043: el ICT declara el sector como no apto para desarrollo turístico, lo que cambia el régimen de concesiones. Nandayure además tiene una licitación en SICOP para un Plan Regulador Integral Costero de Puerto Coyote, Playa Coyote y Playa San Miguel (ver licitaciones.json): ese sería otro PRC, todavía en proceso.",
+          "documentosICT": [
+            "Playa Corozalito No Turístico"
+          ],
+          "nombreICT": "Playa Corozalito (sector no turístico)",
+          "ubicacion": {
+            "lat": 9.8474916,
+            "lon": -85.3770746,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Coyote",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa. || Revisado el 2026-12-31 contra el DOM del ICT: no se encontró archivo para este sector con este nombre; puede estar bajo otro nombre en la lista del ICT.",
+          "ubicacion": {
+            "lat": 9.7908435,
+            "lon": -85.2780018,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Islita (actualización)",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Islita Actualización"
+          ],
+          "nombreICT": "Islita (actualización)",
+          "ubicacion": {
+            "lat": 9.8599481,
+            "lon": -85.3957963,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa San Miguel (actualización)",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "San Miguel Coyote - Actualización Mojones"
+          ],
+          "nombreICT": "Playa San Miguel (actualización)",
+          "ubicacion": {
+            "lat": 9.8115467,
+            "lon": -85.3103771,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Puerto Coyote",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Puerto Coyote"
+          ],
+          "nombreICT": "Puerto Coyote",
+          "ubicacion": {
+            "lat": 9.7763874,
+            "lon": -85.2575835,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        }
+      ]
+    },
+    "ESPARZA": {
+      "cantonCod": "602",
+      "sectores": [
+        {
+          "sector": "Playa Tivives",
+          "integral": false,
+          "estado": "vigente",
+          "gaceta": "La Gaceta N°114 (número tomado del título del documento del ICT; falta la fecha)",
+          "documentos": [
+            {
+              "titulo": "Lámina PR Playa Tivives (gaceta)",
+              "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-de-puntarenas/esparza/playa-tivives/1149-lámina-pr-playa-tivives-gaceta.html"
+            },
+            {
+              "titulo": "Reforma al Reglamento de zonificación de playa Tivives (SINALEVI)",
+              "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?param1=NRTC&param2=1&nValor1=1&nValor2=89870&nValor3=118086&strTipM=TC&lResultado=3&nValor4=1&strSelect=sel"
+            }
+          ],
+          "nota": "|| ACTUALIZADO el 2026-12-28: hay una reforma posterior. El Concejo de Esparza, en el Acta N°179-2019, art. VII inc. 2, del 30/09/2019, adoptó el Plan Regulador Costero de Playa Tivives con una nueva lámina de zonificación; vigente desde el 17/10/2019 (distrito Caldera).",
+          "documentosICT": [
+            "Lámina PR Playa Tivives Gaceta",
+            "Publicación en Gaceta N°114"
+          ],
+          "nombreICT": "Playa Tivives",
+          "ubicacion": {
+            "lat": 9.996,
+            "lon": -84.647,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        }
+      ]
+    },
+    "GARABITO": {
+      "cantonCod": "611",
+      "sectores": [
+        {
+          "sector": "Playa Hermosa",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Playa Hermosa — modificación 1993",
+              "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/garabito/playa-hermosa-modificacion-1993/296-playa-hermosa.html"
+            }
+          ],
+          "nota": "Lo que publica el ICT es una modificación de 1993: el plan de base es anterior. No confundir con Playa Hermosa de Guanacaste (Carrillo), que es otra playa del mismo nombre.",
+          "documentosICT": [
+            "Playa Hermosa Modificacion",
+            "Playa Hermosa Modificación 1993"
+          ],
+          "nombreICT": "Playa Hermosa",
+          "ubicacion": {
+            "lat": 9.708,
+            "lon": -84.6155,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Playa Hermosa, Bahía Ballena, Osa, Puntarenas Province, 60504, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Playa Herradura",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Herradura"
+          ],
+          "nombreICT": "Playa Herradura",
+          "ubicacion": {
+            "lat": 9.6511798,
+            "lon": -84.6600503,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Punta Conejo",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Esquema uso del suelo Punta Conejo"
+          ],
+          "nombreICT": "Punta Conejo",
+          "ubicacion": {
+            "lat": 9.708,
+            "lon": -84.6155,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        }
+      ]
+    },
+    "PARRITA": {
+      "cantonCod": "609",
+      "sectores": [
+        {
+          "sector": "Isla Damas",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Isla Damas — ampliación (tres láminas)",
+              "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/parrita/isla-damas/335-isla-damas-ampliación.html"
+            }
+          ],
+          "nota": null,
+          "documentosICT": [
+            "Isla Damas Ampliación",
+            "Isla Damas Cambio Uso del Suelo y Vialidad",
+            "Isla Damas Noroeste"
+          ],
+          "nombreICT": "Isla Damas",
+          "ubicacion": {
+            "lat": 9.4507913,
+            "lon": -84.1937478,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Esterillos – Palo Seco",
+          "integral": true,
+          "estado": "propuesta",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Plan Regulador Integral Esterillos – Palo Seco (propuesta, feb. 2011 / ago. 2012)",
+              "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/esterillos-palo-seco/378-plan-regulador-integral-esterillos-palo-seco-ago-2012/file.html"
+            }
+          ],
+          "nota": "Está en la carpeta de PROPUESTAS del ICT: no es un plan aprobado. Falta averiguar si avanzó desde 2012.",
+          "ubicacion": {
+            "lat": 9.5239242,
+            "lon": -84.4480977,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Isla Palo Seco (actualización)",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Ampliacion en Isla Palo Seco",
+            "Isla Palo Seco Actualizacion"
+          ],
+          "nombreICT": "Isla Palo Seco (actualización)",
+          "ubicacion": {
+            "lat": 9.4876803,
+            "lon": -84.3001693,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Bejuco",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Bejuco",
+            "Playa Bejuco Notificación"
+          ],
+          "nombreICT": "Playa Bejuco",
+          "ubicacion": {
+            "lat": 9.5485,
+            "lon": -84.3425,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Playa Bejuco, Bejuco, Nandayure, Guanacaste, 50906, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Playa Esterillos (secciones)",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Esterillos Oeste",
+            "Esterillos Sector B",
+            "Esterillos Sector C",
+            "Esterillos Sector D",
+            "Esterillos Sector E",
+            "Esterillos Sector F"
+          ],
+          "nombreICT": "Playa Esterillos (secciones)",
+          "ubicacion": {
+            "lat": 9.5243703,
+            "lon": -84.454492,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Palma",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Palma"
+          ],
+          "nombreICT": "Playa Palma",
+          "ubicacion": {
+            "lat": 9.5025976,
+            "lon": -84.3684938,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        }
+      ]
+    },
+    "PUNTARENAS": {
+      "cantonCod": "601",
+      "sectores": [
+        {
+          "sector": "Punta Barrigona (anexo)",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Anexo Punta Barrigona",
+              "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/puntarenas/anexo-punta-barrigona/349-anexo-punta-barrigona.html"
+            }
+          ],
+          "nota": "El ICT también lista Hermosa de Ario en este cantón. Puntarenas aparte tiene un PRT cantonal vigente desde 2006 y un Plan Proyecto de Renovación Urbana de la Zona La Punta (ver enlaces.json): son tres instrumentos distintos sobre el mismo cantón.",
+          "documentosICT": [
+            "Punta Barrigona y Quebrada Barrigona",
+            "Anexo Punta Barrigona"
+          ],
+          "nombreICT": "Punta Barrigona (anexo)",
+          "ubicacion": {
+            "lat": 7.8895,
+            "lon": -85.8775,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        },
+        {
+          "sector": "Cabuya – Montezuma (distrito de Cóbano)",
+          "integral": true,
+          "estado": "vigente_segun_ict",
+          "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
+          "documentos": [
+            {
+              "titulo": "Propuesta Plan Regulador Integral Cabuya – Montezuma (jun. 2012, incluye lámina de vialidad)",
+              "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/cabuya-montezuma/375-cabuya-montezuma-parte-4-junio-2012/file.html"
+            }
+          ],
+          "nota": "Propuesta, no plan aprobado. Cóbano es Concejo Municipal de Distrito, con competencias propias en ZMT. En esa misma costa (Santa Teresa, Mal País) hubo un litigio en la Sala IV sobre planes reguladores tramitados sin variable ambiental y sin audiencia a los vecinos. || CORREGIDO el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado, no es una propuesta.",
+          "documentosICT": [
+            "PRI Cabuya - Montezuma Documento",
+            "PRI Cabuya - Montezuma Lámina",
+            "PRI Cabuya - Montezuma Gaceta"
+          ],
+          "nombreICT": "Cabuya – Montezuma (distrito de Cóbano)",
+          "ubicacion": {
+            "lat": 9.5981193,
+            "lon": -85.0899663,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Isla Caballo",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Isla Caballo Parcial 1",
+            "Isla Caballo Parcial 2"
+          ],
+          "nombreICT": "Isla Caballo",
+          "ubicacion": {
+            "lat": 9.9878889,
+            "lon": -84.9851555,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Blanquita",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Blanquita"
+          ],
+          "nombreICT": "Playa Blanquita",
+          "ubicacion": {
+            "lat": 9.9247684,
+            "lon": -84.9212651,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Mal País",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Mal País Usos del Suelo"
+          ],
+          "nombreICT": "Mal País",
+          "ubicacion": {
+            "lat": 9.6024246,
+            "lon": -85.1417941,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Carmen",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa El Carmen",
+            "El Carmen Sur - Este"
+          ],
+          "nombreICT": "Playa Carmen",
+          "ubicacion": {
+            "lat": 9.6255215,
+            "lon": -85.1514938,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Cocal del Peñón",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Cocal del Peñón"
+          ],
+          "nombreICT": "Cocal del Peñón",
+          "ubicacion": {
+            "lat": 7.8895,
+            "lon": -85.8775,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        },
+        {
+          "sector": "El Peñón de Ario",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "El Peñón de Ario"
+          ],
+          "nombreICT": "El Peñón de Ario",
+          "ubicacion": {
+            "lat": 7.8895,
+            "lon": -85.8775,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        },
+        {
+          "sector": "Hermosa Sector Norte",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Hermosa Sector Norte"
+          ],
+          "nombreICT": "Hermosa Sector Norte",
+          "ubicacion": {
+            "lat": 7.8895,
+            "lon": -85.8775,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        },
+        {
+          "sector": "Playa Manzanillo",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Manzanillo Parcial"
+          ],
+          "nombreICT": "Playa Manzanillo",
+          "ubicacion": {
+            "lat": 7.8895,
+            "lon": -85.8775,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Playa Manzanillo, Manzanillo, Cahuita, Talamanca, Limón Province, 70403, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Playa Santa Teresa",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Santa Teresa"
+          ],
+          "nombreICT": "Playa Santa Teresa",
+          "ubicacion": {
+            "lat": 9.6438065,
+            "lon": -85.1703544,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Tambor",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Tambor"
+          ],
+          "nombreICT": "Playa Tambor",
+          "ubicacion": {
+            "lat": 9.7175241,
+            "lon": -85.0169985,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Isla Cedros",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Isla Cedros I Sector"
+          ],
+          "nombreICT": "Isla Cedros",
+          "ubicacion": {
+            "lat": 9.844584,
+            "lon": -84.8792692,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Hermosa de Ario A",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Ficha del sector en la página de ZMT del ICT",
+              "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
+            }
+          ],
+          "documentosICT": [
+            "Hermosa de Ario A"
+          ],
+          "fuente": "ICT",
+          "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31.",
+          "ubicacion": {
+            "lat": 7.8895,
+            "lon": -85.8775,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        }
+      ]
+    },
+    "QUEPOS": {
+      "cantonCod": "606",
+      "sectores": [
+        {
+          "sector": "Playa Espadilla",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": "Reglamento de zonificación publicado por la Municipalidad en La Gaceta del 29/08/2000 (dato de prensa, no del ICT)",
+          "documentos": [
+            {
+              "titulo": "Playa Espadilla",
+              "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/aguirre/playa-espadilla/413-playa-espadilla.html"
+            }
+          ],
+          "nota": "El ICT todavía lo archiva bajo el nombre viejo del cantón (Aguirre), hoy Quepos.",
+          "documentosICT": [
+            "Playa Espadilla"
+          ],
+          "nombreICT": "Playa Espadilla",
+          "ubicacion": {
+            "lat": 9.3926157,
+            "lon": -84.1519766,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Matapalo – Barú",
+          "integral": true,
+          "estado": "vigente",
+          "gaceta": "Aprobado en definitiva por ICT e INVU (oficio C-DUV-097-2014 del INVU, 20/10/2014); publicado como reglamento en SINALEVI.",
+          "documentos": [
+            {
+              "titulo": "Plan Regulador Integral Matapalo – Barú (propuesta con modificaciones del INVU, mayo/oct. 2013)",
+              "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/matapalo-baru-para-audiencia-publica/395-plan-regulador-integral-octubre-2013/file.html"
+            },
+            {
+              "titulo": "PRI Playa Matapalo–Barú, reglamento de zonificación (SINALEVI)",
+              "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?param1=NRTC&nValor1=1&nValor2=78483&nValor3=98890&strTipM=TC"
+            }
+          ],
+          "nota": "Propuesta para audiencia pública, con modificaciones del INVU: muestra el circuito ICT → INVU → audiencia. Distrito: Savegre. || CORREGIDO el 2026-12-28: estaba como 'propuesta' y en realidad está VIGENTE. El texto en SINALEVI dice que ICT e INVU lo aprobaron en definitiva (oficio C-DUV-097-2014), que con su entrada en vigencia queda derogado cualquier plan regulador dentro de sus límites, y que la fuente cartográfica es la 'Base Sistema de Información Geográfico, ICT'. Provincia 6 Puntarenas, cantón 6 Aguirre (hoy Quepos), distrito 2 Savegre.",
+          "documentosICT": [
+            "PRI Matapalo - Barú Documento",
+            "PRI Matapalo - Barú Lámina",
+            "PRI Matapalo - Barú Gaceta"
+          ],
+          "nombreICT": "Matapalo – Barú",
+          "ubicacion": {
+            "lat": 9.4135,
+            "lon": -84.0465,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Matapalo, Cabo Velas, Santa Cruz, Guanacaste, 50308, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        }
+      ]
+    },
+    "GOLFITO": {
+      "cantonCod": "607",
+      "sectores": [
+        {
+          "sector": "Bahía Pavón, sector Río Claro",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Bahía Pavón — sector Río Claro",
+              "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/golfito/bahia-pavon-sector-rio-claro/298-bahia-pavon-sector-rio-claro.html"
+            }
+          ],
+          "nota": null,
+          "documentosICT": [
+            "Bahia Pavon Sector Rio Claro"
+          ],
+          "nombreICT": "Bahía Pavón, sector Río Claro",
+          "ubicacion": {
+            "lat": 8.4507369,
+            "lon": -83.1003561,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Zancudo",
+          "integral": false,
+          "estado": "vigente",
+          "gaceta": "Lámina y reglamento publicados en La Gaceta por acuerdo del Concejo; adoptado definitivamente según oficio DPD-SMT-144/2006 del ICT, del 05/04/2006.",
+          "documentos": [
+            {
+              "titulo": "Reglamento de Zonificación, Municipalidad de Golfito (SINALEVI)",
+              "url": "http://www.pgrweb.go.cr/DOCS/NORMAS/1/VIGENTE/RM/2000-2009/2005-2009/2006/DECD/9A6F2.HTML"
+            }
+          ],
+          "nota": "NO aparece en el listado del ICT, que para Golfito solo publica Bahía Pavón sector Río Claro. Encontrado en SINALEVI el 2026-12-28.",
+          "documentosICT": [
+            "Punta Zancudo"
+          ],
+          "nombreICT": "Punta Zancudo",
+          "ubicacion": {
+            "lat": 8.5158409,
+            "lon": -83.1363675,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Isla Grande",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Isla Grande"
+          ],
+          "nombreICT": "Isla Grande",
+          "ubicacion": {
+            "lat": 8.4275,
+            "lon": -83.1095,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Isla Grande, Las Horquetas, Sarapiquí, Heredia Province, 41003, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Pavones",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Pavones Quebrada Macho a Quebrada Higo",
+            "Pavones Quebrada Mangle a Quebrada Higo",
+            "Pavones Quebrada Salea a Quebrada Mangle",
+            "Pavones a Puerto Pilón",
+            "Pavones B y C Quebrada Macho y Quebrada Piña"
+          ],
+          "nombreICT": "Pavones",
+          "ubicacion": {
+            "lat": 8.4275,
+            "lon": -83.1095,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Pavones, Turrialba, Cartago Province, 30506, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Playa Delfín Cañaza",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Delfín Cañaza"
+          ],
+          "nombreICT": "Playa Delfín Cañaza",
+          "ubicacion": {
+            "lat": 8.4275,
+            "lon": -83.1095,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        },
+        {
+          "sector": "Playa Platanares Puntarenitas",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Platanares Puntarenitas"
+          ],
+          "nombreICT": "Playa Platanares Puntarenitas",
+          "ubicacion": {
+            "lat": 8.4275,
+            "lon": -83.1095,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        },
+        {
+          "sector": "Playa Sombrero",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Sombrero Parcial"
+          ],
+          "nombreICT": "Playa Sombrero",
+          "ubicacion": {
+            "lat": 8.41559,
+            "lon": -83.2801771,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Puerto Jiménez",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Puerto Jimenez Parcial"
+          ],
+          "nombreICT": "Puerto Jiménez",
+          "ubicacion": {
+            "lat": 8.5337895,
+            "lon": -83.4584484,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Punta Banco",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Punta Banco",
+            "Reglamento Punta Banco"
+          ],
+          "nombreICT": "Punta Banco",
+          "ubicacion": {
+            "lat": 8.3663241,
+            "lon": -83.1454711,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Platanares",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Platanares Parcial"
+          ],
+          "nombreICT": "Playa Platanares",
+          "ubicacion": {
+            "lat": 8.5261289,
+            "lon": -83.2864919,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        }
+      ]
+    },
+    "OSA": {
+      "cantonCod": "605",
+      "sectores": [
+        {
+          "sector": "Boca Coronado (sector no turístico)",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Boca Coronado — no turístico",
+              "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/osa/boca-coronado-no-turístico/313-boca-coronado-no-turístico.html"
+            }
+          ],
+          "nota": "Osa además tiene un borrador de PRT cantonal de PRODUS-UCR (ver enlaces.json), que es otro instrumento.",
+          "documentosICT": [
+            "Boca Coronado (No Turístico)"
+          ],
+          "nombreICT": "Boca Coronado (sector no turístico)",
+          "ubicacion": {
+            "lat": 9.0687999,
+            "lon": -83.6539262,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Ballena",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Ballena"
+          ],
+          "nombreICT": "Playa Ballena",
+          "ubicacion": {
+            "lat": 9.1175196,
+            "lon": -83.7045969,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Las Caletas y Cocalito",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Las Caletas y Cocalito",
+            "Playa Las Caletas Parcial"
+          ],
+          "nombreICT": "Las Caletas y Cocalito",
+          "ubicacion": {
+            "lat": 8.6934593,
+            "lon": -83.6878911,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Colorada",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Colorada Parcial"
+          ],
+          "nombreICT": "Playa Colorada",
+          "ubicacion": {
+            "lat": 8.691848,
+            "lon": -83.663342,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Dominical",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa. || Revisado el 2026-12-31 contra el DOM del ICT: no se encontró archivo para este sector con este nombre; puede estar bajo otro nombre en la lista del ICT.",
+          "ubicacion": {
+            "lat": 9.2502909,
+            "lon": -83.8627532,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Dominical",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Dominical Ampliación",
+            "Dominical Sector Sur",
+            "Punta Dominical"
+          ],
+          "nombreICT": "Dominical",
+          "ubicacion": {
+            "lat": 9.2535741,
+            "lon": -83.8626954,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Playa Piñuela",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Playa Piñuela",
+            "Playa Piñuela Ampliación"
+          ],
+          "nombreICT": "Playa Piñuela",
+          "ubicacion": {
+            "lat": 9.0993401,
+            "lon": -83.6864997,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Puerto Nuevo",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Puerto Nuevo (No turístico)"
+          ],
+          "nombreICT": "Puerto Nuevo",
+          "ubicacion": {
+            "lat": 8.8925,
+            "lon": -83.516,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Puerto Nuevo, San Rafael, Guatuso, Alajuela Province, 21501, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        },
+        {
+          "sector": "Punta Agujitas",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Punta Agujitas (No Turístico)"
+          ],
+          "nombreICT": "Punta Agujitas",
+          "ubicacion": {
+            "lat": 8.8925,
+            "lon": -83.516,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        },
+        {
+          "sector": "Punta San José",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Punta San José Actualización"
+          ],
+          "nombreICT": "Punta San José",
+          "ubicacion": {
+            "lat": 8.6414605,
+            "lon": -83.7325669,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "Punta San Josecito",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Punta San Josecito (Campanario)"
+          ],
+          "nombreICT": "Punta San Josecito",
+          "ubicacion": {
+            "lat": 8.8925,
+            "lon": -83.516,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        },
+        {
+          "sector": "Punta Ventanas",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Punta Ventanas"
+          ],
+          "nombreICT": "Punta Ventanas",
+          "ubicacion": {
+            "lat": 8.8925,
+            "lon": -83.516,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón"
+          }
+        },
+        {
+          "sector": "Rocas de Amancio",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "Rocas de Amancio",
+            "Rocas de Amancio – Sector Sur-Este"
+          ],
+          "nombreICT": "Rocas de Amancio",
+          "ubicacion": {
+            "lat": 9.2402366,
+            "lon": -83.8496657,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        },
+        {
+          "sector": "San Martín",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [],
+          "fuente": "ICT",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "documentosICT": [
+            "San Martín Integral",
+            "San Martín (No Turístico II Parte)",
+            "San Martín I Etapa"
+          ],
+          "nombreICT": "San Martín",
+          "ubicacion": {
+            "lat": 8.8925,
+            "lon": -83.516,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (San Martín, San Sebastián, San José, San Jose Province, 10111, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        }
+      ]
+    },
+    "POCOCI": {
+      "cantonCod": "702",
+      "sectores": [
+        {
+          "sector": "Tortuguero",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Tortuguero",
+              "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-limon/pococi/tortuguero/411-tortuguero.html"
+            }
+          ],
+          "nota": "Único sector del Caribe inventariado hasta ahora. El índice del ICT de julio 2019 lista también la provincia de Limón y el cantón de Talamanca: faltan por abrir.",
+          "documentosICT": [
+            "Tortuguero"
+          ],
+          "nombreICT": "Tortuguero",
+          "ubicacion": {
+            "lat": 10.503,
+            "lon": -83.6815,
+            "precision": "canton",
+            "revisado": false,
+            "fuente": "Sin coincidencia confiable por nombre: centro aproximado del cantón",
+            "nota": "La búsqueda por nombre encontró un lugar con el mismo nombre en otro cantón (Tortuguero, Quebrada Honda, Nicoya, Guanacaste, 50204, Costa Rica), así que se descartó y se usó el centro del cantón."
+          }
+        }
+      ]
+    },
+    "TALAMANCA": {
+      "cantonCod": "704",
+      "sectores": [
+        {
+          "sector": "Talamanca (zonificación cantonal costera)",
+          "integral": false,
+          "estado": "vigente_segun_ict",
+          "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
+          "documentos": [
+            {
+              "titulo": "Ficha del sector en la página de ZMT del ICT",
+              "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
+            }
+          ],
+          "documentosICT": [
+            "Publicación TALAMANCA ALCANCE 193 A LA GACETA 183",
+            "Mapa Zonificación Talamanca"
+          ],
+          "fuente": "ICT",
+          "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31. El ICT publica su Gaceta, así que es un plan publicado, no una propuesta. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
+          "ubicacion": {
+            "lat": 9.4220665,
+            "lon": -83.2082219,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        }
+      ]
+    },
+    "LIMON": {
+      "cantonCod": "701",
+      "sectores": [
+        {
+          "sector": "Boca Río Estrella",
+          "integral": false,
+          "estado": "sin_confirmar",
+          "gaceta": null,
+          "documentos": [
+            {
+              "titulo": "Ficha del sector en la página de ZMT del ICT",
+              "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
+            }
+          ],
+          "documentosICT": [
+            "Boca Rio Estrella"
+          ],
+          "fuente": "ICT",
+          "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31.",
+          "ubicacion": {
+            "lat": 9.8014204,
+            "lon": -82.8995047,
+            "precision": "playa",
+            "revisado": false,
+            "fuente": "OpenStreetMap (Nominatim), por el nombre del sector"
+          }
+        }
+      ]
     }
-   ]
   },
-  "SANTA CRUZ": {
-   "cantonCod": "503",
-   "sectores": [
-    {
-     "sector": "Avellanas – Junquillal",
-     "integral": true,
-     "estado": "vigente_segun_ict",
-     "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
-     "documentos": [
-      {
-       "titulo": "Plan Regulador Integral Avellanas – Junquillal 2017",
-       "url": "https://ict.go.cr/en/root-documentos-no-apagar/zona-marítimo-terrestre/provincia-guanacaste/santa-cruz/plan-regulador-integral-avellanas-junquillal/1083-plan-regulador-integral-avellanas-junquillal-2017.html"
-      },
-      {
-       "titulo": "Atlas del PRI Avellanas – Junquillal 2017",
-       "url": "https://ict.go.cr/en/root-documentos-no-apagar/zona-marítimo-terrestre/provincia-guanacaste/santa-cruz/plan-regulador-integral-avellanas-junquillal/1080-atlas-pri-avellanas-junquillal-2017.html"
-      },
-      {
-       "titulo": "Propuesta PRI Avellanas – Junquillal (versión 2011-2012, elaborada por el Macroproceso de Planeamiento y Desarrollo del ICT)",
-       "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/cabuya-montezuma/373-plan-regulador-integral-jun-2012/file.html"
-      }
-     ],
-     "nota": "Es el caso mejor documentado de PRI: hay una propuesta de 2011-2012 y una versión 2017 con atlas y lámina, publicada fuera de la carpeta de propuestas (lo que sugiere que sí se aprobó, pero la página del ICT no lo dice). Distrito: Veintisiete de Abril. Tamarindo, Conchal y Brasilito aparecen en el índice del ICT solo como títulos, sin enlace: faltan por inventariar. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
-     "documentosICT": [
-      "ALCA214 05 09 2017 Publicación Gaceta PRI Avellanas Junquillal",
-      "ATLAS PRI Avellanas Junquillal 2017",
-      "Lámina Muni Avellanas Junquillal 2017",
-      "Plan Regulador Integral Avellanas Junquillal 2017"
-     ],
-     "nombreICT": "Avellanas – Junquillal"
+  "viasDeDatos": {
+    "_nota": "Rutas verificadas el 2026-12-28 para conseguir planes reguladores costeros. Ordenadas por lo que realmente entregan.",
+    "ict": {
+      "que": "16 cantones con PRC listados en ict.go.cr. Entrega PDF y láminas en imagen escaneada.",
+      "geometria": "NO. La página no ofrece SHP ni servicios OGC.",
+      "peroOjo": "El Manual de Elaboración de Planes Reguladores Costeros (ICT+INVU, versión 2023, Alcance N°139 a la Gaceta N°135; versión 2017 en Alcance del 8/11/2017) EXIGE que la información se procese 'en formato shp o similar' mediante SIG y georreferenciada en CRTM05. O sea: los shapefiles existen por normativa, el ICT los tiene, simplemente no los publica. Además, el reglamento del PRI Matapalo-Barú publicado en el SINALEVI dice textualmente 'Fuente: Base Sistema de Información Geográfico, ICT' — confirma que esa base SIG existe y tiene nombre.",
+      "accion": "Solicitud de información pública al ICT pidiendo los SHP en CRTM05, citando el propio Manual que los exige. Mismo patrón que la solicitud al INVU (docs/solicitud-invu.md)."
     },
-    {
-     "sector": "Playa Cementerio y extremo sur de Playa Frijolar (distrito Cuajiniquil)",
-     "integral": false,
-     "estado": "vigente",
-     "gaceta": "Adoptado por el Concejo en sesión ordinaria N°40-2005, art. 5 inc. 01, del 04/10/2005, tras aprobación del ICT; publicado como reglamento municipal.",
-     "documentos": [
-      {
-       "titulo": "Reglamento de Uso y Zonificación (texto completo en SINALEVI)",
-       "url": "http://www.pgrweb.go.cr/DOCS/NORMAS/1/VIGENTE/RM/2000-2009/2005-2009/2005/DB65/96D94.HTML"
-      }
-     ],
-     "nota": "NO aparece en el listado del ICT. Encontrado en SINALEVI el 2026-12-28, en la rama /VIGENTE/. Trae el Reglamento de Uso y Zonificación completo en texto."
+    "sinalevi": {
+      "que": "El Sistema Costarricense de Información Jurídica de la PGR (pgrweb.go.cr) tiene cada PRC como reglamento municipal, con TEXTO COMPLETO, versionado ('última versión de la norma'), separando VIGENTE de NO VIGENTE en la propia ruta de la URL, y con notas de Sinalevi que trazan qué plan derogó a cuál.",
+      "geometria": "NO, pero sí trae los CÓDIGOS Y NOMBRES DE ZONA en texto (ej. Playa Cocal del Peñón: ZPU, ZPQ, ZP, ZRR), que es justo la columna que ORDENA necesita en zonas.json.",
+      "porQueImporta": "Es MÁS COMPLETO que el listado del ICT: en una sola búsqueda aparecieron PRC que el ICT no lista (Playa Cementerio-Frijolar, Playas Honda y Roble, Playa Zancudo, Playa El Jobo y Acantilados). Es la fuente para cerrar el inventario y confirmar vigencias.",
+      "accion": "Recorrer SINALEVI por cantón costero y extraer cada reglamento de zonificación costero con su Gaceta y su estado."
     },
-    {
-     "sector": "Playas Honda y Roble",
-     "integral": false,
-     "estado": "vigente",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Reglamento de Zonificación de las playas Honda y Roble (SINALEVI)",
-       "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?nValor1=1&nValor2=48020&nValor3=51055&param1=NRTC&strTipM=TC"
-      }
-     ],
-     "nota": "NO aparece en el listado del ICT. El reglamento divide la ZMT de ambas playas en zonas y remite a las láminas N°19 y N°20. Encontrado en SINALEVI el 2026-12-28."
+    "snit": {
+      "que": "El SNIT (IGN/Registro Nacional) publica WMS/WFS/WMTS en CRTM05 (EPSG:5367) y WGS84, y tiene documentado un 'Geoservicio Zona Marítimo Terrestre (Costa del Pacífico)', además del nodo IGN Base con la Línea digital de la Costa del Pacífico, los Mojones georreferenciados de Pacífico y Caribe, y 'Zona Pública Líneas Digitales'.",
+      "geometria": "SÍ — pero de la ZMT (los 50 m de zona pública y los 150 m de zona restringida, mojones, línea de costa), NO de la zonificación del plan regulador.",
+      "ventajaTecnica": "Las capas del SNIT permiten CORS, así que el navegador las puede pedir en vivo — el mismo patrón que ORDENA ya usa con Escazú, sin guardar copia.",
+      "estado": "El 2026-12-28 tanto www.snitcr.go.cr como geos.snitcr.go.cr estaban caídos (sin respuesta desde la nube y desde una red en Costa Rica, o sea es el servidor). Reintentar.",
+      "accion": "Cuando vuelva, sacar el GetCapabilities y registrar las capas de ZMT. Sirven de MARCO: dibujan dónde aplica el régimen de la Ley 6043 aunque no haya plan."
     },
-    {
-     "sector": "Playa Azul",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "PR Playa Azul (dos archivos con el mismo nombre)"
-     ],
-     "nombreICT": "Playa Azul"
+    "arcgisOnline": {
+      "que": "Búsqueda agotada el 2026-12-28: 'plan regulador costero' da exactamente 4 resultados, todos de la misma cuenta académica de la UCR (GLORIANA.LOPEZROLDAN), y son capas de PUNTOS.",
+      "geometria": "NO sirve: puntos, no polígonos de zonificación. Y Puntos_costeros_Guana está bloqueada por CC-BY-NC.",
+      "conclusion": "Ninguna municipalidad costera ni el ICT publican PRC en ArcGIS Online. Esta vía está cerrada."
     },
-    {
-     "sector": "Playa Brasilito",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Brasilito"
-     ],
-     "nombreICT": "Playa Brasilito"
-    },
-    {
-     "sector": "Playa Conchal",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Conchal"
-     ],
-     "nombreICT": "Playa Conchal"
-    },
-    {
-     "sector": "Playa Honda y Roble (modificación)",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Honda y Modificación Roble"
-     ],
-     "nombreICT": "Playa Honda y Roble (modificación)"
-    },
-    {
-     "sector": "Playa Nombre de Jesús y Zapotillal",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Nombre de Jesús y Zapotillal"
-     ],
-     "nombreICT": "Playa Nombre de Jesús y Zapotillal"
-    },
-    {
-     "sector": "Playa Penca",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Penca"
-     ],
-     "nombreICT": "Playa Penca"
-    },
-    {
-     "sector": "Playa Pitahaya-Cóncavas",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Pitahaya - Concavas"
-     ],
-     "nombreICT": "Playa Pitahaya-Cóncavas"
-    },
-    {
-     "sector": "Playa Pleito",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Pleito"
-     ],
-     "nombreICT": "Playa Pleito"
-    },
-    {
-     "sector": "Playa Potrero",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Potrero Segmento"
-     ],
-     "nombreICT": "Playa Potrero"
-    },
-    {
-     "sector": "Playa Prieta",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Prieta"
-     ],
-     "nombreICT": "Playa Prieta"
-    },
-    {
-     "sector": "Playa Real y Roble",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Real y Roble",
-      "Playa Real y Roble cambio uso suelo mojones 1 y 50a",
-      "Playa Real y Roble mojones 4 y 5"
-     ],
-     "nombreICT": "Playa Real y Roble"
-    },
-    {
-     "sector": "Playa San Juanillo",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa San Juanillo"
-     ],
-     "nombreICT": "Playa San Juanillo"
-    },
-    {
-     "sector": "Playa Tamarindo",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Tamarindo"
-     ],
-     "nombreICT": "Playa Tamarindo"
-    },
-    {
-     "sector": "Playa Lagarto",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Lagarto"
-     ],
-     "nombreICT": "Playa Lagarto"
-    },
-    {
-     "sector": "Ampliación Playa Tamarindo",
-     "integral": false,
-     "estado": "vigente_segun_ict",
-     "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
-     "documentosICT": [
-      "Gaceta N° 96 AMPLIACION PLAYA TAMARINDO",
-      "Ampliación Playa Tamarindo"
-     ],
-     "nombreICT": "Ampliación Playa Tamarindo"
-    },
-    {
-     "sector": "Playa Cementerio y extremo sur de Frijolar",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Cementerio y Extremo sur de Frijolar"
-     ],
-     "nombreICT": "Playa Cementerio y extremo sur de Frijolar"
+    "digitalizarLaminas": {
+      "que": "Georreferenciar y digitalizar las láminas del ICT y de las municipalidades.",
+      "geometria": "SÍ, y es la única vía que depende solo de nosotros.",
+      "dificultad": "La mayoría de las láminas del ICT son IMÁGENES escaneadas, no PDF vectorial. Hay que georreferenciar contra la línea de costa y los mojones del SNIT (que sí son dato duro) y digitalizar los polígonos a mano. Las láminas declaran proyección CRTM05, lo que ayuda.",
+      "mejorCandidato": "PRI Avellanas-Junquillal (Santa Cruz, 2017): es el más grande y moderno, y el ICT publica un ATLAS además de la lámina — un atlas suele venir en mejor calidad y con grilla de coordenadas."
     }
-   ]
   },
-  "NICOYA": {
-   "cantonCod": "502",
-   "sectores": [
-    {
-     "sector": "Playa Sámara",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Playa Sámara — láminas 1-8 (hay además 9-13, 14-19 y 19-24)",
-       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/nicoya/playa-samara/270-playa-sámara-lámina-1-8.html"
-      }
-     ],
-     "nota": "El plan se publica en 24 láminas, no en un documento único. En febrero de 2026 la Junta Directiva del ICT discutía la red vial del sector afectado por el Plan Regulador de Playa Sámara, así que está activo. Nicoya aparte tiene un reglamento municipal de permisos de uso en ZMT, pensado justamente para operar MIENTRAS no haya PRC en el resto del cantón.",
-     "documentosICT": [
-      "Playa Sámara Lámina 1-8",
-      "Playa Sámara Lámina 9-13",
-      "Playa Sámara Lámina 14-19",
-      "Playa Sámara Lámina 19-24"
-     ],
-     "nombreICT": "Playa Sámara"
-    },
-    {
-     "sector": "Playa Sámara (modificación parcial)",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Samara Modificación"
-     ],
-     "nombreICT": "Playa Sámara (modificación parcial)"
-    }
-   ]
+  "comoSeLeyoElICT": "El inventario de sectores y documentos se leyó del DOM de la página de ZMT del ICT el 2026-12-31. La página arma cada cantón con pares de identificadores: #rlta-<sector> es la pestaña con el nombre y #rlta-panel-<sector> es el contenido con los archivos. Por eso un barrido de texto plano NO logra asociar archivo con sector (los nombres salen primero y los paneles después, y todo queda pegado al último sector): hay que emparejar por esos identificadores. Queda anotado para no repetir el error. Script: scripts/merge_ict_costeros.py",
+  "solicitudICT": {
+    "documento": "docs/solicitud-ict.md",
+    "estado": "borrador, sin enviar",
+    "queSePide": "Las coberturas vectoriales de zonificación de los 95 sectores, en CRTM05, más el listado completo con sus datos de Gaceta y las capas de delimitación de la ZMT.",
+    "porQuePuedeFuncionar": "El Manual de Elaboración de Planes Reguladores Costeros, que el propio ICT aprobó, exige que la información se procese en formato shp o similar mediante SIG y en CRTM05; y el reglamento del PRI Matapalo-Barú, publicado en La Gaceta, cita como fuente la \"Base Sistema de Información Geográfico, ICT\". Los archivos existen por normativa propia del ICT.",
+    "siDicenQueNo": "La solicitud pide que, de no conservar vectoriales, lo declaren por escrito. Esa respuesta cierra la vía institucional y justifica digitalizar las láminas sobre la línea de costa y los mojones del SNIT."
   },
-  "HOJANCHA": {
-   "cantonCod": "511",
-   "sectores": [
-    {
-     "sector": "Puerto Carrillo",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Actualización Puerto Carrillo",
-       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/hojancha/puerto-carrillo/253-actualizacion-puerto-carrillo.html"
-      }
-     ],
-     "nota": "El ICT lo publica como 'actualización', lo que implica que hubo una versión anterior: hay historial que reconstruir. No confundir Puerto Carrillo (playa en Hojancha) con el cantón de Carrillo, que es otro y está en esta misma lista.",
-     "documentosICT": [
-      "Actualizacion Puerto Carrillo",
-      "Reglamento Plan Parcial Puerto Carrillo"
-     ],
-     "nombreICT": "Puerto Carrillo"
-    },
-    {
-     "sector": "Punta Islita (acantilado no turístico)",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Punta Islita (acantilado no turístico)"
-     ],
-     "nombreICT": "Punta Islita (acantilado no turístico)"
-    },
-    {
-     "sector": "Punta Roble y Punta Islita",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Punta Roble y Punta Islita"
-     ],
-     "nombreICT": "Punta Roble y Punta Islita"
-    }
-   ]
-  },
-  "NANDAYURE": {
-   "cantonCod": "509",
-   "sectores": [
-    {
-     "sector": "Playa Corozalito (sector no turístico)",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Playa Corozalito — no turístico",
-       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/nandayure/playa-corozalito-no-turístico/266-playa-corozalito-no-turístico.html"
-      }
-     ],
-     "nota": "'No turístico' es una categoría de la Ley 6043: el ICT declara el sector como no apto para desarrollo turístico, lo que cambia el régimen de concesiones. Nandayure además tiene una licitación en SICOP para un Plan Regulador Integral Costero de Puerto Coyote, Playa Coyote y Playa San Miguel (ver licitaciones.json): ese sería otro PRC, todavía en proceso.",
-     "documentosICT": [
-      "Playa Corozalito No Turístico"
-     ],
-     "nombreICT": "Playa Corozalito (sector no turístico)"
-    },
-    {
-     "sector": "Playa Coyote",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa. || Revisado el 2026-12-31 contra el DOM del ICT: no se encontró archivo para este sector con este nombre; puede estar bajo otro nombre en la lista del ICT."
-    },
-    {
-     "sector": "Islita (actualización)",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Islita Actualización"
-     ],
-     "nombreICT": "Islita (actualización)"
-    },
-    {
-     "sector": "Playa San Miguel (actualización)",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "San Miguel Coyote - Actualización Mojones"
-     ],
-     "nombreICT": "Playa San Miguel (actualización)"
-    },
-    {
-     "sector": "Puerto Coyote",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Puerto Coyote"
-     ],
-     "nombreICT": "Puerto Coyote"
-    }
-   ]
-  },
-  "ESPARZA": {
-   "cantonCod": "602",
-   "sectores": [
-    {
-     "sector": "Playa Tivives",
-     "integral": false,
-     "estado": "vigente",
-     "gaceta": "La Gaceta N°114 (número tomado del título del documento del ICT; falta la fecha)",
-     "documentos": [
-      {
-       "titulo": "Lámina PR Playa Tivives (gaceta)",
-       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-de-puntarenas/esparza/playa-tivives/1149-lámina-pr-playa-tivives-gaceta.html"
-      },
-      {
-       "titulo": "Reforma al Reglamento de zonificación de playa Tivives (SINALEVI)",
-       "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?param1=NRTC&param2=1&nValor1=1&nValor2=89870&nValor3=118086&strTipM=TC&lResultado=3&nValor4=1&strSelect=sel"
-      }
-     ],
-     "nota": "|| ACTUALIZADO el 2026-12-28: hay una reforma posterior. El Concejo de Esparza, en el Acta N°179-2019, art. VII inc. 2, del 30/09/2019, adoptó el Plan Regulador Costero de Playa Tivives con una nueva lámina de zonificación; vigente desde el 17/10/2019 (distrito Caldera).",
-     "documentosICT": [
-      "Lámina PR Playa Tivives Gaceta",
-      "Publicación en Gaceta N°114"
-     ],
-     "nombreICT": "Playa Tivives"
-    }
-   ]
-  },
-  "GARABITO": {
-   "cantonCod": "611",
-   "sectores": [
-    {
-     "sector": "Playa Hermosa",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Playa Hermosa — modificación 1993",
-       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/garabito/playa-hermosa-modificacion-1993/296-playa-hermosa.html"
-      }
-     ],
-     "nota": "Lo que publica el ICT es una modificación de 1993: el plan de base es anterior. No confundir con Playa Hermosa de Guanacaste (Carrillo), que es otra playa del mismo nombre.",
-     "documentosICT": [
-      "Playa Hermosa Modificacion",
-      "Playa Hermosa Modificación 1993"
-     ],
-     "nombreICT": "Playa Hermosa"
-    },
-    {
-     "sector": "Playa Herradura",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Herradura"
-     ],
-     "nombreICT": "Playa Herradura"
-    },
-    {
-     "sector": "Punta Conejo",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Esquema uso del suelo Punta Conejo"
-     ],
-     "nombreICT": "Punta Conejo"
-    }
-   ]
-  },
-  "PARRITA": {
-   "cantonCod": "609",
-   "sectores": [
-    {
-     "sector": "Isla Damas",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Isla Damas — ampliación (tres láminas)",
-       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/parrita/isla-damas/335-isla-damas-ampliación.html"
-      }
-     ],
-     "nota": null,
-     "documentosICT": [
-      "Isla Damas Ampliación",
-      "Isla Damas Cambio Uso del Suelo y Vialidad",
-      "Isla Damas Noroeste"
-     ],
-     "nombreICT": "Isla Damas"
-    },
-    {
-     "sector": "Esterillos – Palo Seco",
-     "integral": true,
-     "estado": "propuesta",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Plan Regulador Integral Esterillos – Palo Seco (propuesta, feb. 2011 / ago. 2012)",
-       "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/esterillos-palo-seco/378-plan-regulador-integral-esterillos-palo-seco-ago-2012/file.html"
-      }
-     ],
-     "nota": "Está en la carpeta de PROPUESTAS del ICT: no es un plan aprobado. Falta averiguar si avanzó desde 2012."
-    },
-    {
-     "sector": "Isla Palo Seco (actualización)",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Ampliacion en Isla Palo Seco",
-      "Isla Palo Seco Actualizacion"
-     ],
-     "nombreICT": "Isla Palo Seco (actualización)"
-    },
-    {
-     "sector": "Playa Bejuco",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Bejuco",
-      "Playa Bejuco Notificación"
-     ],
-     "nombreICT": "Playa Bejuco"
-    },
-    {
-     "sector": "Playa Esterillos (secciones)",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Esterillos Oeste",
-      "Esterillos Sector B",
-      "Esterillos Sector C",
-      "Esterillos Sector D",
-      "Esterillos Sector E",
-      "Esterillos Sector F"
-     ],
-     "nombreICT": "Playa Esterillos (secciones)"
-    },
-    {
-     "sector": "Playa Palma",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Palma"
-     ],
-     "nombreICT": "Playa Palma"
-    }
-   ]
-  },
-  "PUNTARENAS": {
-   "cantonCod": "601",
-   "sectores": [
-    {
-     "sector": "Punta Barrigona (anexo)",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Anexo Punta Barrigona",
-       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/puntarenas/anexo-punta-barrigona/349-anexo-punta-barrigona.html"
-      }
-     ],
-     "nota": "El ICT también lista Hermosa de Ario en este cantón. Puntarenas aparte tiene un PRT cantonal vigente desde 2006 y un Plan Proyecto de Renovación Urbana de la Zona La Punta (ver enlaces.json): son tres instrumentos distintos sobre el mismo cantón.",
-     "documentosICT": [
-      "Punta Barrigona y Quebrada Barrigona",
-      "Anexo Punta Barrigona"
-     ],
-     "nombreICT": "Punta Barrigona (anexo)"
-    },
-    {
-     "sector": "Cabuya – Montezuma (distrito de Cóbano)",
-     "integral": true,
-     "estado": "vigente_segun_ict",
-     "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
-     "documentos": [
-      {
-       "titulo": "Propuesta Plan Regulador Integral Cabuya – Montezuma (jun. 2012, incluye lámina de vialidad)",
-       "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/cabuya-montezuma/375-cabuya-montezuma-parte-4-junio-2012/file.html"
-      }
-     ],
-     "nota": "Propuesta, no plan aprobado. Cóbano es Concejo Municipal de Distrito, con competencias propias en ZMT. En esa misma costa (Santa Teresa, Mal País) hubo un litigio en la Sala IV sobre planes reguladores tramitados sin variable ambiental y sin audiencia a los vecinos. || CORREGIDO el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado, no es una propuesta.",
-     "documentosICT": [
-      "PRI Cabuya - Montezuma Documento",
-      "PRI Cabuya - Montezuma Lámina",
-      "PRI Cabuya - Montezuma Gaceta"
-     ],
-     "nombreICT": "Cabuya – Montezuma (distrito de Cóbano)"
-    },
-    {
-     "sector": "Isla Caballo",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Isla Caballo Parcial 1",
-      "Isla Caballo Parcial 2"
-     ],
-     "nombreICT": "Isla Caballo"
-    },
-    {
-     "sector": "Playa Blanquita",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Blanquita"
-     ],
-     "nombreICT": "Playa Blanquita"
-    },
-    {
-     "sector": "Mal País",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Mal País Usos del Suelo"
-     ],
-     "nombreICT": "Mal País"
-    },
-    {
-     "sector": "Playa Carmen",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa El Carmen",
-      "El Carmen Sur - Este"
-     ],
-     "nombreICT": "Playa Carmen"
-    },
-    {
-     "sector": "Cocal del Peñón",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Cocal del Peñón"
-     ],
-     "nombreICT": "Cocal del Peñón"
-    },
-    {
-     "sector": "El Peñón de Ario",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "El Peñón de Ario"
-     ],
-     "nombreICT": "El Peñón de Ario"
-    },
-    {
-     "sector": "Hermosa Sector Norte",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Hermosa Sector Norte"
-     ],
-     "nombreICT": "Hermosa Sector Norte"
-    },
-    {
-     "sector": "Playa Manzanillo",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Manzanillo Parcial"
-     ],
-     "nombreICT": "Playa Manzanillo"
-    },
-    {
-     "sector": "Playa Santa Teresa",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Santa Teresa"
-     ],
-     "nombreICT": "Playa Santa Teresa"
-    },
-    {
-     "sector": "Playa Tambor",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Tambor"
-     ],
-     "nombreICT": "Playa Tambor"
-    },
-    {
-     "sector": "Isla Cedros",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Isla Cedros I Sector"
-     ],
-     "nombreICT": "Isla Cedros"
-    },
-    {
-     "sector": "Hermosa de Ario A",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Ficha del sector en la página de ZMT del ICT",
-       "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
-      }
-     ],
-     "documentosICT": [
-      "Hermosa de Ario A"
-     ],
-     "fuente": "ICT",
-     "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31."
-    }
-   ]
-  },
-  "QUEPOS": {
-   "cantonCod": "606",
-   "sectores": [
-    {
-     "sector": "Playa Espadilla",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": "Reglamento de zonificación publicado por la Municipalidad en La Gaceta del 29/08/2000 (dato de prensa, no del ICT)",
-     "documentos": [
-      {
-       "titulo": "Playa Espadilla",
-       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/aguirre/playa-espadilla/413-playa-espadilla.html"
-      }
-     ],
-     "nota": "El ICT todavía lo archiva bajo el nombre viejo del cantón (Aguirre), hoy Quepos.",
-     "documentosICT": [
-      "Playa Espadilla"
-     ],
-     "nombreICT": "Playa Espadilla"
-    },
-    {
-     "sector": "Matapalo – Barú",
-     "integral": true,
-     "estado": "vigente",
-     "gaceta": "Aprobado en definitiva por ICT e INVU (oficio C-DUV-097-2014 del INVU, 20/10/2014); publicado como reglamento en SINALEVI.",
-     "documentos": [
-      {
-       "titulo": "Plan Regulador Integral Matapalo – Barú (propuesta con modificaciones del INVU, mayo/oct. 2013)",
-       "url": "https://ict.go.cr/en/documents/zona-marítimo-terrestre/propuestas-planes-reguladores-integrales/matapalo-baru-para-audiencia-publica/395-plan-regulador-integral-octubre-2013/file.html"
-      },
-      {
-       "titulo": "PRI Playa Matapalo–Barú, reglamento de zonificación (SINALEVI)",
-       "url": "http://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?param1=NRTC&nValor1=1&nValor2=78483&nValor3=98890&strTipM=TC"
-      }
-     ],
-     "nota": "Propuesta para audiencia pública, con modificaciones del INVU: muestra el circuito ICT → INVU → audiencia. Distrito: Savegre. || CORREGIDO el 2026-12-28: estaba como 'propuesta' y en realidad está VIGENTE. El texto en SINALEVI dice que ICT e INVU lo aprobaron en definitiva (oficio C-DUV-097-2014), que con su entrada en vigencia queda derogado cualquier plan regulador dentro de sus límites, y que la fuente cartográfica es la 'Base Sistema de Información Geográfico, ICT'. Provincia 6 Puntarenas, cantón 6 Aguirre (hoy Quepos), distrito 2 Savegre.",
-     "documentosICT": [
-      "PRI Matapalo - Barú Documento",
-      "PRI Matapalo - Barú Lámina",
-      "PRI Matapalo - Barú Gaceta"
-     ],
-     "nombreICT": "Matapalo – Barú"
-    }
-   ]
-  },
-  "GOLFITO": {
-   "cantonCod": "607",
-   "sectores": [
-    {
-     "sector": "Bahía Pavón, sector Río Claro",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Bahía Pavón — sector Río Claro",
-       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/golfito/bahia-pavon-sector-rio-claro/298-bahia-pavon-sector-rio-claro.html"
-      }
-     ],
-     "nota": null,
-     "documentosICT": [
-      "Bahia Pavon Sector Rio Claro"
-     ],
-     "nombreICT": "Bahía Pavón, sector Río Claro"
-    },
-    {
-     "sector": "Playa Zancudo",
-     "integral": false,
-     "estado": "vigente",
-     "gaceta": "Lámina y reglamento publicados en La Gaceta por acuerdo del Concejo; adoptado definitivamente según oficio DPD-SMT-144/2006 del ICT, del 05/04/2006.",
-     "documentos": [
-      {
-       "titulo": "Reglamento de Zonificación, Municipalidad de Golfito (SINALEVI)",
-       "url": "http://www.pgrweb.go.cr/DOCS/NORMAS/1/VIGENTE/RM/2000-2009/2005-2009/2006/DECD/9A6F2.HTML"
-      }
-     ],
-     "nota": "NO aparece en el listado del ICT, que para Golfito solo publica Bahía Pavón sector Río Claro. Encontrado en SINALEVI el 2026-12-28.",
-     "documentosICT": [
-      "Punta Zancudo"
-     ],
-     "nombreICT": "Punta Zancudo"
-    },
-    {
-     "sector": "Isla Grande",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Isla Grande"
-     ],
-     "nombreICT": "Isla Grande"
-    },
-    {
-     "sector": "Pavones",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Pavones Quebrada Macho a Quebrada Higo",
-      "Pavones Quebrada Mangle a Quebrada Higo",
-      "Pavones Quebrada Salea a Quebrada Mangle",
-      "Pavones a Puerto Pilón",
-      "Pavones B y C Quebrada Macho y Quebrada Piña"
-     ],
-     "nombreICT": "Pavones"
-    },
-    {
-     "sector": "Playa Delfín Cañaza",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Delfín Cañaza"
-     ],
-     "nombreICT": "Playa Delfín Cañaza"
-    },
-    {
-     "sector": "Playa Platanares Puntarenitas",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Platanares Puntarenitas"
-     ],
-     "nombreICT": "Playa Platanares Puntarenitas"
-    },
-    {
-     "sector": "Playa Sombrero",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Sombrero Parcial"
-     ],
-     "nombreICT": "Playa Sombrero"
-    },
-    {
-     "sector": "Puerto Jiménez",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Puerto Jimenez Parcial"
-     ],
-     "nombreICT": "Puerto Jiménez"
-    },
-    {
-     "sector": "Punta Banco",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Punta Banco",
-      "Reglamento Punta Banco"
-     ],
-     "nombreICT": "Punta Banco"
-    },
-    {
-     "sector": "Playa Platanares",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Platanares Parcial"
-     ],
-     "nombreICT": "Playa Platanares"
-    }
-   ]
-  },
-  "OSA": {
-   "cantonCod": "605",
-   "sectores": [
-    {
-     "sector": "Boca Coronado (sector no turístico)",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Boca Coronado — no turístico",
-       "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/osa/boca-coronado-no-turístico/313-boca-coronado-no-turístico.html"
-      }
-     ],
-     "nota": "Osa además tiene un borrador de PRT cantonal de PRODUS-UCR (ver enlaces.json), que es otro instrumento.",
-     "documentosICT": [
-      "Boca Coronado (No Turístico)"
-     ],
-     "nombreICT": "Boca Coronado (sector no turístico)"
-    },
-    {
-     "sector": "Playa Ballena",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Ballena"
-     ],
-     "nombreICT": "Playa Ballena"
-    },
-    {
-     "sector": "Las Caletas y Cocalito",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Las Caletas y Cocalito",
-      "Playa Las Caletas Parcial"
-     ],
-     "nombreICT": "Las Caletas y Cocalito"
-    },
-    {
-     "sector": "Playa Colorada",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Colorada Parcial"
-     ],
-     "nombreICT": "Playa Colorada"
-    },
-    {
-     "sector": "Playa Dominical",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa. || Revisado el 2026-12-31 contra el DOM del ICT: no se encontró archivo para este sector con este nombre; puede estar bajo otro nombre en la lista del ICT."
-    },
-    {
-     "sector": "Dominical",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Dominical Ampliación",
-      "Dominical Sector Sur",
-      "Punta Dominical"
-     ],
-     "nombreICT": "Dominical"
-    },
-    {
-     "sector": "Playa Piñuela",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Playa Piñuela",
-      "Playa Piñuela Ampliación"
-     ],
-     "nombreICT": "Playa Piñuela"
-    },
-    {
-     "sector": "Puerto Nuevo",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Puerto Nuevo (No turístico)"
-     ],
-     "nombreICT": "Puerto Nuevo"
-    },
-    {
-     "sector": "Punta Agujitas",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Punta Agujitas (No Turístico)"
-     ],
-     "nombreICT": "Punta Agujitas"
-    },
-    {
-     "sector": "Punta San José",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Punta San José Actualización"
-     ],
-     "nombreICT": "Punta San José"
-    },
-    {
-     "sector": "Punta San Josecito",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Punta San Josecito (Campanario)"
-     ],
-     "nombreICT": "Punta San Josecito"
-    },
-    {
-     "sector": "Punta Ventanas",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Punta Ventanas"
-     ],
-     "nombreICT": "Punta Ventanas"
-    },
-    {
-     "sector": "Rocas de Amancio",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "Rocas de Amancio",
-      "Rocas de Amancio – Sector Sur-Este"
-     ],
-     "nombreICT": "Rocas de Amancio"
-    },
-    {
-     "sector": "San Martín",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [],
-     "fuente": "ICT",
-     "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
-     "documentosICT": [
-      "San Martín Integral",
-      "San Martín (No Turístico II Parte)",
-      "San Martín I Etapa"
-     ],
-     "nombreICT": "San Martín"
-    }
-   ]
-  },
-  "POCOCI": {
-   "cantonCod": "702",
-   "sectores": [
-    {
-     "sector": "Tortuguero",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Tortuguero",
-       "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-limon/pococi/tortuguero/411-tortuguero.html"
-      }
-     ],
-     "nota": "Único sector del Caribe inventariado hasta ahora. El índice del ICT de julio 2019 lista también la provincia de Limón y el cantón de Talamanca: faltan por abrir.",
-     "documentosICT": [
-      "Tortuguero"
-     ],
-     "nombreICT": "Tortuguero"
-    }
-   ]
-  },
-  "TALAMANCA": {
-   "cantonCod": "704",
-   "sectores": [
-    {
-     "sector": "Talamanca (zonificación cantonal costera)",
-     "integral": false,
-     "estado": "vigente_segun_ict",
-     "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
-     "documentos": [
-      {
-       "titulo": "Ficha del sector en la página de ZMT del ICT",
-       "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
-      }
-     ],
-     "documentosICT": [
-      "Publicación TALAMANCA ALCANCE 193 A LA GACETA 183",
-      "Mapa Zonificación Talamanca"
-     ],
-     "fuente": "ICT",
-     "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31. El ICT publica su Gaceta, así que es un plan publicado, no una propuesta. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado."
-    }
-   ]
-  },
-  "LIMON": {
-   "cantonCod": "701",
-   "sectores": [
-    {
-     "sector": "Boca Río Estrella",
-     "integral": false,
-     "estado": "sin_confirmar",
-     "gaceta": null,
-     "documentos": [
-      {
-       "titulo": "Ficha del sector en la página de ZMT del ICT",
-       "url": "https://www.ict.go.cr/es/informacion-institucional/zona-maritimo-terrestre.html"
-      }
-     ],
-     "documentosICT": [
-      "Boca Rio Estrella"
-     ],
-     "fuente": "ICT",
-     "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31."
-    }
-   ]
+  "comoSeUbicaron": {
+    "metodo": "Para cada sector se limpió el nombre (se quitó lo que va después de un guion, una coma o una nota entre paréntesis) y se buscó ese nombre más 'Costa Rica' en OpenStreetMap (Nominatim). El resultado se aceptó solo si cayó dentro del cantón correcto (con un margen de 0.18° para no descartar puntos de borde); si cayó en otro cantón —pasa con nombres comunes como 'El Coco', 'Playa Hermosa' o 'Pavones', que se repiten en varias provincias— se descartó y se usó el centro aproximado del cantón en su lugar.",
+    "fecha": "2027-01-01",
+    "pendiente": "Esto ubica el sector, no dibuja el PRC: sigue pendiente conseguir el shapefile real de cada plan (ver viasDeDatos y solicitudICT). Los sectores con precision='canton' quedaron sin un punto más fino; conviene revisarlos a mano cuando se pueda."
   }
- },
- "viasDeDatos": {
-  "_nota": "Rutas verificadas el 2026-12-28 para conseguir planes reguladores costeros. Ordenadas por lo que realmente entregan.",
-  "ict": {
-   "que": "16 cantones con PRC listados en ict.go.cr. Entrega PDF y láminas en imagen escaneada.",
-   "geometria": "NO. La página no ofrece SHP ni servicios OGC.",
-   "peroOjo": "El Manual de Elaboración de Planes Reguladores Costeros (ICT+INVU, versión 2023, Alcance N°139 a la Gaceta N°135; versión 2017 en Alcance del 8/11/2017) EXIGE que la información se procese 'en formato shp o similar' mediante SIG y georreferenciada en CRTM05. O sea: los shapefiles existen por normativa, el ICT los tiene, simplemente no los publica. Además, el reglamento del PRI Matapalo-Barú publicado en el SINALEVI dice textualmente 'Fuente: Base Sistema de Información Geográfico, ICT' — confirma que esa base SIG existe y tiene nombre.",
-   "accion": "Solicitud de información pública al ICT pidiendo los SHP en CRTM05, citando el propio Manual que los exige. Mismo patrón que la solicitud al INVU (docs/solicitud-invu.md)."
-  },
-  "sinalevi": {
-   "que": "El Sistema Costarricense de Información Jurídica de la PGR (pgrweb.go.cr) tiene cada PRC como reglamento municipal, con TEXTO COMPLETO, versionado ('última versión de la norma'), separando VIGENTE de NO VIGENTE en la propia ruta de la URL, y con notas de Sinalevi que trazan qué plan derogó a cuál.",
-   "geometria": "NO, pero sí trae los CÓDIGOS Y NOMBRES DE ZONA en texto (ej. Playa Cocal del Peñón: ZPU, ZPQ, ZP, ZRR), que es justo la columna que ORDENA necesita en zonas.json.",
-   "porQueImporta": "Es MÁS COMPLETO que el listado del ICT: en una sola búsqueda aparecieron PRC que el ICT no lista (Playa Cementerio-Frijolar, Playas Honda y Roble, Playa Zancudo, Playa El Jobo y Acantilados). Es la fuente para cerrar el inventario y confirmar vigencias.",
-   "accion": "Recorrer SINALEVI por cantón costero y extraer cada reglamento de zonificación costero con su Gaceta y su estado."
-  },
-  "snit": {
-   "que": "El SNIT (IGN/Registro Nacional) publica WMS/WFS/WMTS en CRTM05 (EPSG:5367) y WGS84, y tiene documentado un 'Geoservicio Zona Marítimo Terrestre (Costa del Pacífico)', además del nodo IGN Base con la Línea digital de la Costa del Pacífico, los Mojones georreferenciados de Pacífico y Caribe, y 'Zona Pública Líneas Digitales'.",
-   "geometria": "SÍ — pero de la ZMT (los 50 m de zona pública y los 150 m de zona restringida, mojones, línea de costa), NO de la zonificación del plan regulador.",
-   "ventajaTecnica": "Las capas del SNIT permiten CORS, así que el navegador las puede pedir en vivo — el mismo patrón que ORDENA ya usa con Escazú, sin guardar copia.",
-   "estado": "El 2026-12-28 tanto www.snitcr.go.cr como geos.snitcr.go.cr estaban caídos (sin respuesta desde la nube y desde una red en Costa Rica, o sea es el servidor). Reintentar.",
-   "accion": "Cuando vuelva, sacar el GetCapabilities y registrar las capas de ZMT. Sirven de MARCO: dibujan dónde aplica el régimen de la Ley 6043 aunque no haya plan."
-  },
-  "arcgisOnline": {
-   "que": "Búsqueda agotada el 2026-12-28: 'plan regulador costero' da exactamente 4 resultados, todos de la misma cuenta académica de la UCR (GLORIANA.LOPEZROLDAN), y son capas de PUNTOS.",
-   "geometria": "NO sirve: puntos, no polígonos de zonificación. Y Puntos_costeros_Guana está bloqueada por CC-BY-NC.",
-   "conclusion": "Ninguna municipalidad costera ni el ICT publican PRC en ArcGIS Online. Esta vía está cerrada."
-  },
-  "digitalizarLaminas": {
-   "que": "Georreferenciar y digitalizar las láminas del ICT y de las municipalidades.",
-   "geometria": "SÍ, y es la única vía que depende solo de nosotros.",
-   "dificultad": "La mayoría de las láminas del ICT son IMÁGENES escaneadas, no PDF vectorial. Hay que georreferenciar contra la línea de costa y los mojones del SNIT (que sí son dato duro) y digitalizar los polígonos a mano. Las láminas declaran proyección CRTM05, lo que ayuda.",
-   "mejorCandidato": "PRI Avellanas-Junquillal (Santa Cruz, 2017): es el más grande y moderno, y el ICT publica un ATLAS además de la lámina — un atlas suele venir en mejor calidad y con grilla de coordenadas."
-  }
- },
- "comoSeLeyoElICT": "El inventario de sectores y documentos se leyó del DOM de la página de ZMT del ICT el 2026-12-31. La página arma cada cantón con pares de identificadores: #rlta-<sector> es la pestaña con el nombre y #rlta-panel-<sector> es el contenido con los archivos. Por eso un barrido de texto plano NO logra asociar archivo con sector (los nombres salen primero y los paneles después, y todo queda pegado al último sector): hay que emparejar por esos identificadores. Queda anotado para no repetir el error. Script: scripts/merge_ict_costeros.py",
- "solicitudICT": {
-  "documento": "docs/solicitud-ict.md",
-  "estado": "borrador, sin enviar",
-  "queSePide": "Las coberturas vectoriales de zonificación de los 95 sectores, en CRTM05, más el listado completo con sus datos de Gaceta y las capas de delimitación de la ZMT.",
-  "porQuePuedeFuncionar": "El Manual de Elaboración de Planes Reguladores Costeros, que el propio ICT aprobó, exige que la información se procese en formato shp o similar mediante SIG y en CRTM05; y el reglamento del PRI Matapalo-Barú, publicado en La Gaceta, cita como fuente la \"Base Sistema de Información Geográfico, ICT\". Los archivos existen por normativa propia del ICT.",
-  "siDicenQueNo": "La solicitud pide que, de no conservar vectoriales, lo declaren por escrito. Esa respuesta cierra la vía institucional y justifica digitalizar las láminas sobre la línea de costa y los mojones del SNIT."
- }
 }

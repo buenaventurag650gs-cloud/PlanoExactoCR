@@ -62,6 +62,7 @@
           enlaces: s.documentos || [],
           // la bitácora interna de verificación va después de "||" y no se muestra
           nota: (s.nota || "").split("||")[0].trim(),
+          ubicacion: s.ubicacion || null,
           k: clave(canton + " " + s.sector + " " + (s.nombreICT || "") + " " + (s.documentosICT || []).join(" "))
         });
       });
@@ -204,6 +205,49 @@
     });
   }
 
+  var COLOR_ESTADO = { ok: "#3f6b36", warn: "#9a6a1f", mut: "#7a7467" };
+
+  function pintarMapa(filas) {
+    var cont = document.getElementById("mapaCostero");
+    if (!cont || typeof L === "undefined") return;
+
+    var mapa = L.map(cont, { scrollWheelZoom: false, attributionControl: true });
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "&copy; Esri · Ubicaciones: OpenStreetMap (Nominatim) · Estado: ICT / SINALEVI",
+      maxZoom: 16,
+      maxNativeZoom: 16
+    }).addTo(mapa);
+
+    var puntos = [];
+    filas.forEach(function (r) {
+      if (!r.ubicacion) return;
+      var e = ESTADOS[r.estado] || ESTADOS.sin_confirmar;
+      var color = COLOR_ESTADO[e.cls] || COLOR_ESTADO.mut;
+      var aprox = r.ubicacion.precision !== "playa";
+      var marcador = L.circleMarker([r.ubicacion.lat, r.ubicacion.lon], {
+        radius: aprox ? 6 : 7,
+        color: aprox ? "rgba(0,0,0,.45)" : "#24201b",
+        weight: aprox ? 1.5 : 1,
+        dashArray: aprox ? "3 2" : null,
+        fillColor: color,
+        fillOpacity: aprox ? 0.45 : 0.9
+      });
+      var pop = "<b>" + r.sector + "</b><br>" + bonito(r.canton).trim() +
+        " · " + e.etq +
+        (aprox ? "<br><span style=\"opacity:.7\">Ubicación aproximada (centro del cantón)</span>" : "");
+      marcador.bindPopup(pop);
+      marcador.addTo(mapa);
+      puntos.push([r.ubicacion.lat, r.ubicacion.lon]);
+    });
+
+    if (puntos.length) {
+      try { mapa.fitBounds(puntos, { padding: [18, 18], maxZoom: 11 }); }
+      catch (e) { mapa.setView([9.9, -84.5], 7); }
+    } else {
+      mapa.setView([9.9, -84.5], 7);
+    }
+  }
+
   function pintarFuentes() {
     var cont = document.getElementById("fuentes");
     cont.innerHTML = "";
@@ -222,8 +266,9 @@
     var p2 = document.createElement("p");
     p2.className = "mut";
     texto(p2, "El ICT no publica la cartografía en formato SIG: solo PDF y láminas en imagen. Por eso " +
-      "acá se puede decir si una playa tiene plan y dónde está el documento, pero todavía no dibujar " +
-      "sus zonas en un mapa.");
+      "el mapa de arriba ubica cada sector con un punto aproximado (buscado por su nombre en " +
+      "OpenStreetMap, o el centro del cantón cuando no se encontró), pero todavía no dibuja el " +
+      "polígono real de ningún plan.");
     cont.appendChild(p2);
   }
 
@@ -234,6 +279,7 @@
       PLANOS = aplanar(d);
       pintarTodos();
       pintarFuentes();
+      pintarMapa(PLANOS);
       var caja = document.getElementById("q");
       var t = null;
       caja.addEventListener("input", function () {

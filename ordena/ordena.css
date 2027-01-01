@@ -65,6 +65,12 @@ h1 .ic, h2 .ic, h3 .ic { width: .82em; height: .82em; margin-right: 2px; color: 
 
 .mapa-nacional { position: relative; height: min(68vh, 620px); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
 #mapa { position: absolute; inset: 0; }
+.mapa-costero { position: relative; height: min(58vh, 520px); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); margin: 14px 0; }
+#mapaCostero { position: absolute; inset: 0; }
+.mapa-costero .leaflet-popup-content { font-size: 13px; }
+.mapa-costero .leaflet-popup-content b { display: block; margin-bottom: 2px; }
+.leyenda .sw.aprox { background: none; border: 1.5px dashed rgba(0, 0, 0, .45); }
+.leyenda .sw.punto { border-radius: 999px; }
 
 /* Buscador para ir directo a una municipalidad, sin tener que encontrarla en el mapa o la tabla */
 .ir-canton { margin: 0 0 14px; }
