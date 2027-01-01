@@ -99,7 +99,8 @@ def servicio_de(programa: str | None) -> str | None:
 ATAJOS = [
     "plan regulador", "estudio tarifario", "inventario vial", "plan quinquenal",
     "catastro", "valoracion", "zona maritimo terrestre", "consultoria territorial",
-    "agua potable",
+    "agua potable", "bienes inmuebles", "patente", "seguridad ciudadana",
+    "alcantarillado", "cementerio",
 ]
 
 # Los atajos van sin tildes porque así se comparan contra el texto; para mostrarlos
@@ -114,9 +115,11 @@ ETIQUETAS = {
 # canónica se perdía la mitad: en La Gaceta "acueducto" aparece más seguido que
 # "agua potable" (63 publicaciones contra 36). El atajo sigue siendo uno solo — "agua
 # potable", que es como se llama el servicio en el catálogo de SERVICIOS — pero se
-# detecta también por su sinónimo.
+# detecta también por su sinónimo. Lo mismo pasa con "seguridad ciudadana": muchos
+# cantones lo nombran como "policía municipal", que es el mismo tema con otra palabra.
 SINONIMOS = {
     "agua potable": ["acueducto"],
+    "seguridad ciudadana": ["policia municipal"],
 }
 
 
