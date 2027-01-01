@@ -2190,5 +2190,19 @@
     "metodo": "Para cada sector se limpió el nombre (se quitó lo que va después de un guion, una coma o una nota entre paréntesis) y se buscó ese nombre más 'Costa Rica' en OpenStreetMap (Nominatim). El resultado se aceptó solo si cayó dentro del cantón correcto (con un margen de 0.18° para no descartar puntos de borde); si cayó en otro cantón —pasa con nombres comunes como 'El Coco', 'Playa Hermosa' o 'Pavones', que se repiten en varias provincias— se descartó y se usó el centro aproximado del cantón en su lugar.",
     "fecha": "2027-01-01",
     "pendiente": "Esto ubica el sector, no dibuja el PRC: sigue pendiente conseguir el shapefile real de cada plan (ver viasDeDatos y solicitudICT). Los sectores con precision='canton' quedaron sin un punto más fino; conviene revisarlos a mano cuando se pueda."
+  },
+  "vaciosConocidos": {
+    "_nota": "Lugares que alguien buscaría acá y no aparecen, no por falta de datos sino porque, investigado, no tienen plan regulador costero (PRC) en el sentido de la Ley 6043 que esta página cataloga — o lo suyo es otro instrumento legal distinto que no se debe mezclar con un PRC.",
+    "jaco": {
+      "lugar": "Jacó (Garabito)",
+      "porQue": "El pueblo de Jacó en sí no tiene un plan regulador costero propio: los únicos PRC vigentes del cantón de Garabito son los de Playa Hermosa y Playa Herradura (ya en esta base), que son sectores aparte. Un reportaje de La República lo confirma: \"Garabito (exceptuando algunas zonas específicas del cantón) no cuenta con un plan regulador marítimo terrestre\". Jacó sí tiene su propio plan regulador URBANO cantonal (el PRT de Garabito, aprobado desde 2008 según Tico Times) — pero ese es otro instrumento, que no le corresponde a esta página de PRC. No es un caso aislado: un proyecto de ley sobre la ZMT da por hecho que las ciudades costeras de Golfito, Jacó, Quepos, Limón, Puntarenas y Puerto Cortés (Osa) quedan por fuera del régimen ordinario de la Ley 6043 — o sea que el centro urbano de varios de estos cantones, no solo Jacó, puede no tener (o no necesitar) un PRC propio, aunque sí lo tengan playas sueltas del mismo cantón. Vale revisarlo caso por caso antes de asumir que falta algo.",
+      "fuente": "https://www.larepublica.net/noticia/legalidad-sin-legitimidad-una-amenaza-del-pueblo-garabiteno ; https://ticotimes.net/2008/08/22/inching-ahead-jaco-zoning-plan-creates-25-story-limit-tolerance-zone ; proyecto de ley citado en nacion.com (diputados evalúan ajustes)"
+    },
+    "papagayoLiberia": {
+      "lugar": "Golfo de Papagayo / Bahía Culebra (Liberia)",
+      "porQue": "Las playas de Liberia en Bahía Culebra (Playa Panamá, Playa Hermosa de Liberia, Nacascolo y las demás del polo turístico) no se rigen por un PRC de la Ley 6043 como el resto de esta página: están bajo la Ley 6370 (1979) del Proyecto Turístico Golfo de Papagayo, con su propio 'Plan Maestro General', administrado directamente por el ICT y no por la Municipalidad de Liberia. Es un régimen especial aparte, no un PRC más, así que no se incluyó en el inventario para no mezclar dos instrumentos distintos.",
+      "fuente": "https://ict.go.cr/our-work/golfo-de-papagayo-tourism-development"
+    },
+    "pendienteDeRevisar": "No se revisó todavía si Matina y Corredores (los otros dos cantones costeros del país que no aparecen en este inventario) tienen PRC propios o simplemente no los tienen. Tampoco se confirmó, sector por sector, si el patrón de 'la ciudad cabecera queda afuera' (ver nota de Jacó) se cumple también en Golfito, Quepos, Limón, Puntarenas y Puerto Cortés — son cantones que sí están en esta base por sus playas, pero conviene revisar si falta o sobra algo en sus propios centros urbanos."
   }
 }

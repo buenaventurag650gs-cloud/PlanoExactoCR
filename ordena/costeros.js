@@ -157,13 +157,21 @@
         '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>';
       p1.appendChild(document.createTextNode("No aparece ningún sector con ese nombre."));
       vacio.appendChild(p1);
-      var p2 = document.createElement("p");
-      p2.className = "mut";
-      texto(p2, "Que no aparezca puede querer decir dos cosas muy distintas: que esa playa no " +
-        "tiene plan regulador costero, o que lo tiene con otro nombre. El ICT nombra los sectores " +
-        "por tramo de costa y no siempre por la playa más conocida: Cabuya y Montezuma van juntas, " +
-        "y Zancudo aparece como Punta Zancudo. Pruebe con el cantón o con una playa vecina.");
-      vacio.appendChild(p2);
+
+      var vc = vacioConocido(q);
+      if (vc) {
+        var p2b = document.createElement("p");
+        texto(p2b, "Se investigó, y no es que falte el dato: " + vc.porQue);
+        vacio.appendChild(p2b);
+      } else {
+        var p2 = document.createElement("p");
+        p2.className = "mut";
+        texto(p2, "Que no aparezca puede querer decir dos cosas muy distintas: que esa playa no " +
+          "tiene plan regulador costero, o que lo tiene con otro nombre. El ICT nombra los sectores " +
+          "por tramo de costa y no siempre por la playa más conocida: Cabuya y Montezuma van juntas, " +
+          "y Zancudo aparece como Punta Zancudo. Pruebe con el cantón o con una playa vecina.");
+        vacio.appendChild(p2);
+      }
       res.appendChild(vacio);
       return;
     }
@@ -206,6 +214,23 @@
   }
 
   var COLOR_ESTADO = { ok: "#3f6b36", warn: "#9a6a1f", mut: "#7a7467" };
+
+  // Búsquedas que no dan resultado a propósito: no falta el dato, se investigó y no hay PRC
+  // (o lo suyo es otro instrumento legal distinto). Ver vaciosConocidos en costeros.json.
+  var VACIOS_CONOCIDOS = [
+    { patrones: ["jaco", "jacó"], clave: "jaco" },
+    { patrones: ["papagayo", "culebra", "panama guanacaste", "bahia culebra", "bahía culebra"], clave: "papagayoLiberia" }
+  ];
+  function vacioConocido(q) {
+    var qk = clave(q);
+    if (!qk) return null;
+    var match = VACIOS_CONOCIDOS.find(function (v) {
+      return v.patrones.some(function (p) { return clave(p) === qk || qk.indexOf(clave(p)) !== -1; });
+    });
+    if (!match) return null;
+    var v = (DATOS.vaciosConocidos || {})[match.clave];
+    return v || null;
+  }
 
   function pintarMapa(filas) {
     var cont = document.getElementById("mapaCostero");
