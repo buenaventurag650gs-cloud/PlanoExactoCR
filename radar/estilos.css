@@ -307,3 +307,31 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 .aviso-monto { display: block; margin-top: 2px; font-size: .68rem; font-weight: 600;
   letter-spacing: .02em; text-transform: uppercase; text-decoration: none;
   color: var(--terra); cursor: help; }
+
+/* ---------- Residuos sólidos ---------- */
+/* Las partidas necesitan colores que se distingan entre sí y que funcionen en los dos
+   modos. Se construyen variando opacidad sobre los dos colores del sitio, en vez de
+   meter una paleta nueva que se saldría del resto. */
+.p-seg { stroke: var(--panel); stroke-width: 1; }
+.p-seg.p1 { fill: var(--accent); }
+.p-seg.p2 { fill: var(--accent); opacity: 0.62; }
+.p-seg.p3 { fill: var(--terra, #a2501f); }
+.p-seg.p4 { fill: var(--terra, #a2501f); opacity: 0.55; }
+.p-seg.p5 { fill: var(--gold, #8A6A00); }
+.p-seg.p6 { fill: var(--muted); opacity: 0.5; }
+.p-pct { fill: var(--panel); font-size: 10.5px; font-weight: 700; }
+.g-llave.p1 { background: var(--accent); }
+.g-llave.p2 { background: var(--accent); opacity: 0.62; }
+.g-llave.p3 { background: var(--terra, #a2501f); }
+.g-llave.p4 { background: var(--terra, #a2501f); opacity: 0.55; }
+.g-llave.p5 { background: var(--gold, #8A6A00); }
+.g-llave.p6 { background: var(--muted); opacity: 0.5; }
+
+.lista-part { margin: 0; padding-left: 18px; }
+.lista-part li { margin: 3px 0; font-size: 14.5px; }
+.tabla-comparar .prov { font-weight: 400; font-size: 12.5px; }
+
+@media (max-width: 760px) {
+  #r-g-peso, #r-g-partidas { overflow-x: auto; }
+  #r-g-peso svg, #r-g-partidas svg { min-width: 640px; }
+}

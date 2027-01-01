@@ -237,8 +237,20 @@ def cifras_para_comparar(resumen: dict, anio_en_curso: str) -> dict:
     # cifra acumulada de cinco se lee como del mismo año y descuadra la fila. El
     # acumulado sigue en la ficha de cada municipalidad, donde tiene su rótulo.
     sin_gastar = ultimo["sin_ejecutar"] if ultimo else None
+
+    # El presupuesto del MISMO año del que son las cifras por servicio. No es el de
+    # arriba: el de arriba es del último año cerrado que la municipalidad reportó, que
+    # en Aserrí es 2022, y sus cifras por servicio son de 2026. Dividir una entre otra
+    # daba que Aserrí se gasta el 72% de su presupuesto en basura, que es falso.
+    anio_serv = resumen.get("servicios_anio")
+    presupuesto_serv = next(
+        (f["presupuesto"] for f in serie if f["anio"] == anio_serv and f.get("presupuesto")),
+        None,
+    )
+
     return {
         "anio_ref": ultimo["anio"] if ultimo else None,
+        "presupuesto_serv": presupuesto_serv,
         "ejecucion": ultimo["ejecucion"] if ultimo else None,
         "presupuesto": ultimo["presupuesto"] if ultimo else None,
         "sin_ejecutar": sin_gastar if (sin_gastar or 0) > 0 else None,
@@ -675,34 +687,56 @@ def main() -> int:
             **cifras_para_comparar(resumen, ANIO_EN_CURSO),
         })
 
-    # ------------------------------------- programas de compras que no cuadran
+    # ------------------------------------- montos de SICOP que no se sostienen
     # Hay municipalidades que declaran en SICOP montos imposibles: Curridabat suma
     # ₡9,8 billones en un programa, teniendo un presupuesto anual de ₡18,8 mil
-    # millones; Barva llega a 3.722 veces el suyo. No se puede saber desde acá si es
-    # un error al llenar el formulario o un decimal mal puesto, así que no se corrige:
-    # se marca, para no publicar como hecho una cifra que no se sostiene.
+    # millones. No se puede saber desde acá si es un error al llenar el formulario o
+    # un decimal mal puesto, así que no se corrige: se marca, para no publicar como
+    # hecho una cifra que no se sostiene.
     #
-    # El umbral es 5 veces el presupuesto. Por debajo puede ser legítimo —un contrato
-    # de recolección a cuatro años se presupuesta entero— y por encima no hay lectura
-    # que lo explique.
+    # La referencia es el presupuesto del año de referencia, el mismo que muestra la
+    # tabla de las 84, y no el máximo histórico: ese arrastra los años sucios que ya
+    # conocemos (La Cruz aparece con ₡792 mil millones un año, teniendo ₡6,2 mil).
+    # Se prefiere el presupuesto del año más reciente con datos: comparar una compra
+    # que se anuncia hoy contra el presupuesto de 2018, que es el último que reportó
+    # Alajuelita, marcaría como imposibles líneas que no lo son.
+    presupuestos_ref = {}
+    for c in indice_salida:
+        ref = c.get("presupuesto_serv") or c.get("presupuesto")
+        if ref:
+            presupuestos_ref[c["cod"]] = ref
+
+    # Primer control, sobre el programa entero: 5 veces el presupuesto. Por debajo
+    # puede ser legítimo —un contrato de recolección a cuatro años se presupuesta
+    # entero— y por encima no hay lectura que lo explique.
     sicop_dudoso = {}
     for cod, r in resúmenes.items():
-        presupuestos = [f["presupuesto"] for f in r["anios"] if f.get("presupuesto")]
+        referencia = presupuestos_ref.get(cod)
         monto_sicop = sum(f.get("sicop_monto") or 0 for f in r["anios"])
-        if not presupuestos or not monto_sicop:
+        if not referencia or not monto_sicop:
             continue
-        referencia = max(presupuestos)
         veces = monto_sicop / referencia
         if veces > 5:
             sicop_dudoso[cod] = round(veces)
 
+    # Segundo control, línea por línea, porque el primero no alcanza: Desamparados no
+    # lo dispara como total, pero declara UNA sola línea de ₡115,4 mil millones, el
+    # 663% de su presupuesto anual. Ninguna línea puede superar el presupuesto de su
+    # propia municipalidad, ni el de la municipalidad más grande del país, que es el
+    # techo de cualquier compra municipal. El segundo tope atrapa además las líneas de
+    # los concejos de distrito, que no tienen presupuesto propio acá.
+    tope_nacional = max(presupuestos_ref.values()) if presupuestos_ref else None
+
     (DATOS / "sicop_revision.json").write_text(json.dumps({
         "generado": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
-        "umbral": 5,
-        "aviso": ("Estas municipalidades declararon en su programa de adquisiciones un monto "
-                  "mayor que varias veces su propio presupuesto anual. El monto que publicaron "
-                  "no se sostiene, así que las cifras de sus líneas se muestran advertidas."),
+        "umbral_programa": 5,
+        "tope_nacional": tope_nacional,
+        "aviso": ("Hay municipalidades que declararon en SICOP montos que no se sostienen "
+                  "contra su propio presupuesto. No se corrigen, porque no se puede saber "
+                  "desde acá si es un error al llenar el formulario o un decimal mal "
+                  "puesto: se advierten y se dejan fuera de los totales."),
         "cantones": sicop_dudoso,
+        "presupuestos": presupuestos_ref,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Programas de compras que no cuadran con el presupuesto: {len(sicop_dudoso)}.", flush=True)
 

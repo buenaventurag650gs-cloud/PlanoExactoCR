@@ -1,0 +1,2129 @@
+{
+ "generado": "2027-01-01T09:07:35-06:00",
+ "aviso": "Lo que cada municipalidad presupuestó para el servicio de basura, lo que anunció que iba a comprar y lo que publicó. Los montos de SICOP que no se sostienen contra el presupuesto de la propia municipalidad quedan fuera de las sumas, y se dice cuántas líneas fueron.",
+ "aviso_partidas": "La página del SIPP que trae el desglose por partida corta a las 10.000 filas, y esas se consumen con dos municipalidades. Por eso el desglose existe hoy solo para las que alcanzó la bajada.",
+ "pais": {
+  "residuos": 97211240252,
+  "presupuesto": 1042485409718,
+  "peso": 9.3,
+  "sicop_monto": 6468674313,
+  "sicop_lineas": 420,
+  "sicop_fuera": 326,
+  "gaceta": 85,
+  "con_gaceta": 41,
+  "con_sicop": 51
+ },
+ "partidas_cubiertas": [
+  "MUNICIPALIDAD DE OREAMUNO",
+  "MUNICIPALIDAD DE SARAPIQUI"
+ ],
+ "cantones": [
+  {
+   "cod": "507",
+   "nombre": "Abangares",
+   "prov": "Guanacaste",
+   "residuos": 516101473,
+   "presupuesto": 8361355134,
+   "peso": 6.2,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "112",
+   "nombre": "Acosta",
+   "prov": "San José",
+   "residuos": 485069029,
+   "presupuesto": 6183602577,
+   "peso": 7.8,
+   "anio": "2026",
+   "sicop_lineas": 36,
+   "sicop_monto": null,
+   "sicop_fuera": 36,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "201",
+   "nombre": "Alajuela",
+   "prov": "Alajuela",
+   "residuos": 6811703091,
+   "presupuesto": 95831601095,
+   "peso": 7.1,
+   "anio": "2026",
+   "sicop_lineas": 5,
+   "sicop_monto": 169850000,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Contenedor (basurero) para residuos o forros rígidos",
+     "monto": 10000000,
+     "periodo": "06-2026"
+    },
+    {
+     "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
+     "monto": 150000000,
+     "periodo": "06-2026"
+    },
+    {
+     "que": "Eliminación de residuos médicos",
+     "monto": 500000,
+     "periodo": "06-2026"
+    }
+   ],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "110",
+   "nombre": "Alajuelita",
+   "prov": "San José",
+   "residuos": 1541854404,
+   "presupuesto": 6152732012,
+   "peso": 25.1,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-04-30",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…ilancia en la comunidad, de manera que garantice el costo operacional de la inversión. b. Reciclaje: v. Si el vehículo no es apto para la circulación, la Policía municipal coordinará con un gestor autorizado de residuos para su correcta disposición, en cuyo ca…"
+    },
+    {
+     "fecha": "2026-03-13",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…ilancia en la comunidad, de manera que garantice el costo operacional de la inversión. b. Reciclaje: v. Si el vehículo no es apto para la circulación, la Policía municipal coordinará con un gestor autorizado de residuos para su correcta disposición, en cuyo ca…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "306",
+   "nombre": "Alvarado",
+   "prov": "Cartago",
+   "residuos": 597139680,
+   "presupuesto": 4239955890,
+   "peso": 14.1,
+   "anio": "2026",
+   "sicop_lineas": 4,
+   "sicop_monto": 267723,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Recarga de extintor vehículo SM6569",
+     "monto": 40000,
+     "periodo": "03-2026"
+    },
+    {
+     "que": "Compra de bloqueador solar para colaborador",
+     "monto": 20000,
+     "periodo": "03-2026"
+    },
+    {
+     "que": "Pago de licencia antivirus",
+     "monto": 25000,
+     "periodo": "08-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2025-06-03",
+     "tipo": "tarifa",
+     "seccion": "REGLAMENTOS",
+     "extracto": "… los parámetros citados en el artículo 48. El cobro de servicios de agua y recolección de residuos sólidos por el desarrollo de dichas actividades se realizará previo a un análisis de cada actividad. Artículo 47.—Requisitos para el trámite de licencia municipa…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "106",
+   "nombre": "Aserrí",
+   "prov": "San José",
+   "residuos": 1423538306,
+   "presupuesto": 6936658918,
+   "peso": 20.5,
+   "anio": "2026",
+   "sicop_lineas": 4,
+   "sicop_monto": 102300000,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "SERVICIOS MUNICIPALES",
+     "monto": 500000,
+     "periodo": "03-2026"
+    },
+    {
+     "que": "SERVICIOS MUNICIPALES",
+     "monto": 800000,
+     "periodo": "03-2026"
+    },
+    {
+     "que": "SERVICIOS MUNICIPALES",
+     "monto": 1000000,
+     "periodo": "02-2026"
+    }
+   ],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "205",
+   "nombre": "Atenas",
+   "prov": "Alajuela",
+   "residuos": 384511564,
+   "presupuesto": 3409263686,
+   "peso": 11.3,
+   "anio": "2026",
+   "sicop_lineas": 7,
+   "sicop_monto": null,
+   "sicop_fuera": 7,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "504",
+   "nombre": "Bagaces",
+   "prov": "Guanacaste",
+   "residuos": 259295171,
+   "presupuesto": 4881483449,
+   "peso": 5.3,
+   "anio": "2026",
+   "sicop_lineas": 6,
+   "sicop_monto": null,
+   "sicop_fuera": 6,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "402",
+   "nombre": "Barva",
+   "prov": "Heredia",
+   "residuos": 848194400,
+   "presupuesto": 8414664036,
+   "peso": 10.1,
+   "anio": "2026",
+   "sicop_lineas": 14,
+   "sicop_monto": null,
+   "sicop_fuera": 14,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "407",
+   "nombre": "Belén",
+   "prov": "Heredia",
+   "residuos": 1233094920,
+   "presupuesto": 16821364098,
+   "peso": 7.3,
+   "anio": "2026",
+   "sicop_lineas": 2,
+   "sicop_monto": 31500000,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Gestión Integral de Residuos",
+     "monto": 25000000,
+     "periodo": "03-2026"
+    },
+    {
+     "que": "Saneamiento Ambiental",
+     "monto": 6500000,
+     "periodo": "04-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2025-10-31",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…da aprobar la tarifa por los servicios de recolección, tratamiento y disposición final de residuos ordinarios y valorizables, según el siguiente bloque tarifario: SERVICIO DE RECOLECCIÓN, TRATAMIENTO Y DISPOSICIÓN FINAL DE RESIDUOS ORDINARIOS Y VALORIZABLES: S…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "603",
+   "nombre": "Buenos Aires",
+   "prov": "Puntarenas",
+   "residuos": 1041988728,
+   "presupuesto": 7464304585,
+   "peso": 14.0,
+   "anio": "2026",
+   "sicop_lineas": 14,
+   "sicop_monto": null,
+   "sicop_fuera": 14,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-12-09",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…para los servicios de Cementerio, Baños Públicos de la Terminal Municipal, Recolección de Residuos Sólidos Valorizables y No Valorizables, Limpieza de Vías y Sitios Públicos y Mantenimiento de Parques y Obras de Ornato, mismo que fue conocido y consta en el ac…"
+    },
+    {
+     "fecha": "2025-06-10",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "… Cobro de Tasas por concepto de Prestación de los Servicios de Cementerio, Recolección de Residuos Sólidos Valorizables y No Valorizables, Limpieza de Vías y Sitios Públicos y Mantenimiento de Parques y Obras de Ornato de la Municipalidad de Buenos Aires, apro…"
+    },
+    {
+     "fecha": "2025-03-05",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "… cobro de tasas por concepto de prestación de los Servicios de Cementerio, Recolección de Residuos Sólidos Valorizables y No Valorizables, Limpieza de Vías y Sitios Públicos y Mantenimiento de Parques y Obras de Ornato”. Acuerdo 25. Se acuerda: Aprobar la Refo…"
+    },
+    {
+     "fecha": "2025-01-17",
+     "tipo": "tarifa",
+     "seccion": "REGLAMENTOS",
+     "extracto": "… cobro de tasas por concepto de prestación de los Servicios de Cementerio, Recolección de Residuos Sólidos Valorizables y No Valorizables, Limpieza de Vías y Sitios Públicos y Mantenimiento de Parques y Obras de Ornato”. Acuerdo 25. Se acuerda: Aprobar la Refo…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "505",
+   "nombre": "Carrillo",
+   "prov": "Guanacaste",
+   "residuos": 1004231002,
+   "presupuesto": 25046782172,
+   "peso": 4.0,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-11-12",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…xto actual del artículo 8 inciso “8” del Reglamento Municipal para la Gestión Integral de Residuos Sólidos del cantón de Carrillo no contempla expresamente la posibilidad de que los vehículos recolectores y el personal ingresen a propiedades públicas donde las…"
+    },
+    {
+     "fecha": "2025-05-05",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…la municipalidad, un plan de manejo de desechos sólidos. Artículo 6º—El Plan de Manejo de Residuos Sólidos deberá contener la siguiente información básica: 6.1. Desechos sólidos esperados (características y cantidades). 6.2. Fuentes de generación. 6.3 Manejo I…"
+    },
+    {
+     "fecha": "2025-02-26",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…la municipalidad, un plan de manejo de desechos sólidos. Artículo 6º—El Plan de Manejo de Residuos Sólidos deberá contener la siguiente información básica: 6.1. Desechos sólidos esperados (características y cantidades). 6.2. Fuentes de generación. 6.3 Manejo I…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "301",
+   "nombre": "Cartago",
+   "prov": "Cartago",
+   "residuos": 3388205047,
+   "presupuesto": 34877605160,
+   "peso": 9.7,
+   "anio": "2026",
+   "sicop_lineas": 7,
+   "sicop_monto": 87278541,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Gestión de residuos valorizables",
+     "monto": 126541,
+     "periodo": "08-2026"
+    },
+    {
+     "que": "Gestión de residuos valorizables",
+     "monto": 352000,
+     "periodo": "08-2026"
+    },
+    {
+     "que": "Inversores",
+     "monto": 300000,
+     "periodo": "03-2026"
+    }
+   ],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "506",
+   "nombre": "Cañas",
+   "prov": "Guanacaste",
+   "residuos": 439144886,
+   "presupuesto": 5132102609,
+   "peso": 8.6,
+   "anio": "2026",
+   "sicop_lineas": 6,
+   "sicop_monto": null,
+   "sicop_fuera": 6,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "610",
+   "nombre": "Corredores",
+   "prov": "Puntarenas",
+   "residuos": 1002242868,
+   "presupuesto": 6455799301,
+   "peso": 15.5,
+   "anio": "2026",
+   "sicop_lineas": 4,
+   "sicop_monto": null,
+   "sicop_fuera": 4,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-10-31",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…eliminarse, deben transformarse en material no legible mediante técnicas de trituración o reciclaje bajo técnicas amigables con el medioambiente. Artículo 42.—El Archivo Central de la Municipalidad de Corredores debe acatar las disposiciones que emita la Junta…"
+    },
+    {
+     "fecha": "2025-04-01",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…idades permitidas bajo esta modalidad no deberán incluir productos peligrosos, ni generar residuos peligrosos o contaminantes, tales como contaminación sónica, emisión de olores ofensivos, mal manejo de residuos o vertido de aguas residuales que afecten a los …"
+    },
+    {
+     "fecha": "2025-02-26",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…24 d octubre de 2019 y sus respectivos reglamentos municipales. Artículo 17.—El manejo de residuos generados. El manejo de residuos deberá efectuarse de manera tal que no sea un riesgo para la salud, la seguridad de las personas o el ambiente. Será responsabil…"
+    },
+    {
+     "fecha": "2025-02-25",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…24 d octubre de 2019 y sus respectivos reglamentos municipales. Artículo 17.—El manejo de residuos generados. El manejo de residuos deberá efectuarse de manera tal que no sea un riesgo para la salud, la seguridad de las personas o el ambiente. Será responsabil…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "608",
+   "nombre": "Coto Brus",
+   "prov": "Puntarenas",
+   "residuos": 808095948,
+   "presupuesto": 5973089801,
+   "peso": 13.5,
+   "anio": "2026",
+   "sicop_lineas": 9,
+   "sicop_monto": null,
+   "sicop_fuera": 9,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-03-13",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "… el material está compuesto por: I. Tierra. II. Piedras. III. Troncos. IV. Vegetación. V. Residuos valorizables y no valorizables. VI. Carros y chatarra. e) Canales transversales o sangrías. Son pequeños canales que se realicen sobre la superficie de ruedo (de…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "118",
+   "nombre": "Curridabat",
+   "prov": "San José",
+   "residuos": 133200000,
+   "presupuesto": 18793404204,
+   "peso": 0.7,
+   "anio": "2026",
+   "sicop_lineas": 23,
+   "sicop_monto": null,
+   "sicop_fuera": 23,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-08-11",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…IFAS Servicio Base de Cobro Tarifa Aseo de Vías y Sitios Públicos Por metro lineal 572,00 Recolección de Basura Doméstica (por metro lineal) 1 199,00 Recolección de Basura Mixta (por metro lineal) 2 098,00 Recolección de Basura Comercial (por metro lineal) 2 9…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "103",
+   "nombre": "Desamparados",
+   "prov": "San José",
+   "residuos": 3468277700,
+   "presupuesto": 20641875195,
+   "peso": 16.8,
+   "anio": "2026",
+   "sicop_lineas": 16,
+   "sicop_monto": null,
+   "sicop_fuera": 16,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-01-14",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…jeciones ni observaciones a las modificaciones al “Reglamento para la Gestión Integral de Residuos del Cantón de Desamparados”, publicado inicialmente mediante La Gaceta N° 126 del 10 de julio de 2024, el Concejo Municipal acordó mediante el acuerdo N° 1 de la…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "117",
+   "nombre": "Dota",
+   "prov": "San José",
+   "residuos": 153266558,
+   "presupuesto": 2601641540,
+   "peso": 5.9,
+   "anio": "2026",
+   "sicop_lineas": 3,
+   "sicop_monto": 74092659,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Servicio de Administración de Telefonía",
+     "monto": 200000,
+     "periodo": "02-2026"
+    },
+    {
+     "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
+     "monto": 73292659,
+     "periodo": "02-2026"
+    },
+    {
+     "que": "Remodelación, mantenimiento y reparación de camiones y maquinaría pesada",
+     "monto": 600000,
+     "periodo": "02-2026"
+    }
+   ],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "308",
+   "nombre": "El Guarco",
+   "prov": "Cartago",
+   "residuos": 892907384,
+   "presupuesto": 5780697591,
+   "peso": 15.4,
+   "anio": "2026",
+   "sicop_lineas": 6,
+   "sicop_monto": null,
+   "sicop_fuera": 6,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-09-23",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…ecibe esta alcaldía el estudio técnico para la actualización de la tarifa del servicio de Recolección de basura, mediante el oficio GT-2025-031 remitido por la Gestora Tributaria Laura Bloise Alvarado. 2º—Que este estudio responde al cumplimiento de lo estable…"
+    },
+    {
+     "fecha": "2025-01-08",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…ecibe esta alcaldía el estudio técnico para la actualización de la tarifa del servicio de Recolección de basura, mediante el oficio GT-2024-054 remitido por la Gestora Tributaria Laura Bloise Alvarado. 2º—Que este estudio responde al cumplimiento de lo estable…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "102",
+   "nombre": "Escazú",
+   "prov": "San José",
+   "residuos": 2184662266,
+   "presupuesto": 42926782539,
+   "peso": 5.1,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-04-22",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…eral de la Administración Pública; 8 inciso a) y 12 de la Ley para la Gestión Integral de Residuos No 8839; artículos 8, 9, 10 y 21 del Reglamento General a la Ley para la Gestión Integral de Residuos, No 37567-S-MINAET-H; los Acuerdos AC-310-2024 de Sesión Or…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "602",
+   "nombre": "Esparza",
+   "prov": "Puntarenas",
+   "residuos": 534821746,
+   "presupuesto": 7774360137,
+   "peso": 6.9,
+   "anio": "2026",
+   "sicop_lineas": 3,
+   "sicop_monto": null,
+   "sicop_fuera": 3,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-11-24",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "… de desechos sólidos. Para ver la imagen solo en La Gaceta con formato PDF El servicio de recolección de basura a que se refiere este capítulo sólo abarca la basura tradicional con la cual toda aquella que no se ubique dentro de los parámetros establecidos por…"
+    },
+    {
+     "fecha": "2025-12-03",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…de Ancianos 220.54 2- Recolección y disposición final de desechos sólidos. El servicio de recolección de basura a que se refiere este capítulo sólo abarca la basura tradicional con la cual toda aquella que no se ubique dentro de los parámetros establecidos por…"
+    },
+    {
+     "fecha": "2025-08-13",
+     "tipo": "tarifa",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…nanimidad la modificación del artículo 114 del Reglamento para la Gestión Integral de los Residuos Sólidos del Cantón de Esparza, cuyo texto dirá: Artículo 114.—Tasa por el Servicio. El servicio de limpieza de vías se cobra según el valor de la propiedad en lo…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "408",
+   "nombre": "Flores",
+   "prov": "Heredia",
+   "residuos": 437474979,
+   "presupuesto": 5143924412,
+   "peso": 8.5,
+   "anio": "2026",
+   "sicop_lineas": 2,
+   "sicop_monto": 291714000,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Gestión de Residuos",
+     "monto": 286714000,
+     "periodo": "02-2026"
+    },
+    {
+     "que": "contrato para limpieza de tanques",
+     "monto": 5000000,
+     "periodo": "06-2026"
+    }
+   ],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "611",
+   "nombre": "Garabito",
+   "prov": "Puntarenas",
+   "residuos": 1165578000,
+   "presupuesto": 13497659648,
+   "peso": 8.6,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-06-20",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…s de almacenamiento y administración del programa de control de vehículos abandonados. b. Reciclaje: v. Si el vehículo no es apto para la circulación, la Municipalidad podrá donarlo a instituciones de educación técnica o a empresas certificadas en reciclaje de…"
+    },
+    {
+     "fecha": "2025-05-02",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…s de almacenamiento y administración del programa de control de vehículos abandonados. b. Reciclaje: v. Si el vehículo no es apto para la circulación, la Municipalidad podrá donarlo a instituciones de educación técnica o a empresas certificadas en reciclaje de…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "108",
+   "nombre": "Goicoechea",
+   "prov": "San José",
+   "residuos": 1387623526,
+   "presupuesto": 17229171658,
+   "peso": 8.1,
+   "anio": "2026",
+   "sicop_lineas": 1,
+   "sicop_monto": null,
+   "sicop_fuera": 1,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-08-07",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "… artículo VIII.XIX acordó: “Aprobar la propuesta de Plan Municipal de Gestión Integral de Residuos Sólidos, presentada por medio del oficio MG AG 02983-2025 del Alcalde Municipal, para que sea sometido a consulta pública mediante lo mecanismos de audiencia y p…"
+    },
+    {
+     "fecha": "2025-05-21",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…es comunales, deportivas y parques públicos lo siguiente: Artículo xx.—Sobre Programas de Reciclaje, Compostaje y Demás que Permitan la Reducción de Residuos. Todas las organizaciones que deseen administrar un bien municipal, deberán presentar junto con la sol…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "607",
+   "nombre": "Golfito",
+   "prov": "Puntarenas",
+   "residuos": 645641078,
+   "presupuesto": 5754691256,
+   "peso": 11.2,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "203",
+   "nombre": "Grecia",
+   "prov": "Alajuela",
+   "residuos": 1409207619,
+   "presupuesto": 11912717104,
+   "peso": 11.8,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-03-14",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…l. • Plantel municipal. • Mercado Municipal. • Plantel Acueducto. • Plantel Cementerio. • Centro de Acopio. • Plaza Helénica. Es de acatamiento obligatorio para ciudadanos, contribuyentes, proveedores, funcionarios municipales que trabajen o realicen trámites …"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "215",
+   "nombre": "Guatuso",
+   "prov": "Alajuela",
+   "residuos": 188182920,
+   "presupuesto": 3157868421,
+   "peso": 6.0,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "706",
+   "nombre": "Guácimo",
+   "prov": "Limón",
+   "residuos": 773773765,
+   "presupuesto": 10402262567,
+   "peso": 7.4,
+   "anio": "2026",
+   "sicop_lineas": 6,
+   "sicop_monto": null,
+   "sicop_fuera": 6,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "401",
+   "nombre": "Heredia",
+   "prov": "Heredia",
+   "residuos": 4062517494,
+   "presupuesto": 32734662389,
+   "peso": 12.4,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-01-16",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…bre del 2025, aprobó el siguiente reajuste de la tasa del servicio de gestión integral de residuos, así como, la tarifa diferenciada para las familias que reducen la generación de residuos. TASA SERVICIO DE GESTIÓN INTEGRAL DE RESIDUOS CONTRIBUYENTES SEGÚN CAT…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "511",
+   "nombre": "Hojancha",
+   "prov": "Guanacaste",
+   "residuos": 129079498,
+   "presupuesto": 2405326006,
+   "peso": 5.4,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "304",
+   "nombre": "Jiménez",
+   "prov": "Cartago",
+   "residuos": 236971576,
+   "presupuesto": 2430375456,
+   "peso": 9.8,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "510",
+   "nombre": "La Cruz",
+   "prov": "Guanacaste",
+   "residuos": 342500935,
+   "presupuesto": 6207694301,
+   "peso": 5.5,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "303",
+   "nombre": "La Unión",
+   "prov": "Cartago",
+   "residuos": 1524543719,
+   "presupuesto": 18129712610,
+   "peso": 8.4,
+   "anio": "2026",
+   "sicop_lineas": 18,
+   "sicop_monto": null,
+   "sicop_fuera": 18,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "120",
+   "nombre": "León Cortés Castro",
+   "prov": "San José",
+   "residuos": 254958301,
+   "presupuesto": 2524211562,
+   "peso": 10.1,
+   "anio": "2026",
+   "sicop_lineas": 15,
+   "sicop_monto": null,
+   "sicop_fuera": 15,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "501",
+   "nombre": "Liberia",
+   "prov": "Guanacaste",
+   "residuos": 2108552292,
+   "presupuesto": 13004884272,
+   "peso": 16.2,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "701",
+   "nombre": "Limón",
+   "prov": "Limón",
+   "residuos": 1524054404,
+   "presupuesto": 15110145870,
+   "peso": 10.1,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "214",
+   "nombre": "Los Chiles",
+   "prov": "Alajuela",
+   "residuos": 334354874,
+   "presupuesto": 4865737324,
+   "peso": 6.9,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "705",
+   "nombre": "Matina",
+   "prov": "Limón",
+   "residuos": 696650248,
+   "presupuesto": 7998210962,
+   "peso": 8.7,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-03-16",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "… Ley Orgánica de Ambiente; el artículo 8, inciso e) de la Ley para la Gestión Integral de Residuos; y los artículos 4, 13, inciso c) y 43 del Código Municipal, se pone en conocimiento del Honorable Concejo Municipal de Matina el presente reglamento. CAPÍTULO I…"
+    },
+    {
+     "fecha": "2025-12-03",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "… Ley Orgánica de Ambiente; el artículo 8, inciso e) de la Ley para la Gestión Integral de Residuos; y los artículos 4, 13, inciso c) y 43 del Código Municipal, se pone en conocimiento del Honorable Concejo Municipal de Matina el presente reglamento. CAPÍTULO I…"
+    },
+    {
+     "fecha": "2025-01-10",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…Aprobar las tarifas de las tasas por servicios municipales de recolección y transporte de residuos sólidos, así como el depósito y tratamiento, conforme al esquema tarifario propuesto en el estudio técnico “Actualización de tasas de recolección de residuos sól…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "115",
+   "nombre": "Montes de Oca",
+   "prov": "San José",
+   "residuos": 1434304371,
+   "presupuesto": 14871268892,
+   "peso": 9.6,
+   "anio": "2026",
+   "sicop_lineas": 3,
+   "sicop_monto": 735000000,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "GIRS",
+     "monto": 600000000,
+     "periodo": "01-2026"
+    },
+    {
+     "que": "PE",
+     "monto": 15000000,
+     "periodo": "01-2026"
+    },
+    {
+     "que": "GIRS",
+     "monto": 120000000,
+     "periodo": "02-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2025-11-25",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "El departamento de Gestión Integral de Residuos de la Municipalidad de Montes de Oca invita a la comunidad de Montes de Oca a participar de la audiencia pública sobre el Plan de Gestión Integral de Residuos del cantón, la cual se llevará a cabo el sábado 29 de…"
+    },
+    {
+     "fecha": "2025-10-24",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…Comités de Seguridad. Su labor es de manera voluntaria y en pro del bienestar comunal. q. Residuo: Es cualquier Material sólido, semisólido, líquido o gas, cuyo generador o poseedor debe o requiere deshacerse de él, y que puede o debe ser valorizado o tratado …"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "604",
+   "nombre": "Montes de Oro",
+   "prov": "Puntarenas",
+   "residuos": 249206365,
+   "presupuesto": 3546882231,
+   "peso": 7.0,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "612",
+   "nombre": "Monteverde",
+   "prov": "Puntarenas",
+   "residuos": 286118032,
+   "presupuesto": 2684262541,
+   "peso": 10.7,
+   "anio": "2026",
+   "sicop_lineas": 1,
+   "sicop_monto": null,
+   "sicop_fuera": 1,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-08-25",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…anteada inicialmente. 2. Que conforme al artículo 5 de la Ley para la Gestión Integral de Residuos N.º 8839, corresponde a los gobiernos locales la competencia para la prestación del servicio de recolección, transporte, valorización y disposición final de los …"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "107",
+   "nombre": "Mora",
+   "prov": "San José",
+   "residuos": 728956794,
+   "presupuesto": 5539248441,
+   "peso": 13.2,
+   "anio": "2026",
+   "sicop_lineas": 6,
+   "sicop_monto": 548888384,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
+     "monto": 40400000,
+     "periodo": "04-2026"
+    },
+    {
+     "que": "Bolsas de basura",
+     "monto": 28000,
+     "periodo": "06-2026"
+    },
+    {
+     "que": "Bolsas de basura",
+     "monto": 7600,
+     "periodo": "06-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2026-04-22",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…nto de lo dispuesto en el artículo 12 de la Ley N° 8839, “Ley para la Gestión Integral de Residuos”, y el artículo 21 de su Reglamento, comunica: Que mediante acuerdo número tres, adoptado por el Concejo Municipal en sesión ordinaria N° 102-2026, celebrada el …"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "114",
+   "nombre": "Moravia",
+   "prov": "San José",
+   "residuos": 1264271338,
+   "presupuesto": 8756340252,
+   "peso": 14.4,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-05-21",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…lizar una audiencia pública para la divulgación del Plan Municipal de Gestión Integral de Residuos Sólidos. (PMGIRS). Los interesados en asistir a la audiencia pública deberán confirmar su asistencia al correo [email protected] perteneciente a la Secretaria de…"
+    },
+    {
+     "fecha": "2025-05-05",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…; tampoco podrán ubicarse sobre aceras, superficies de tierra, ni junto a contenedores de residuos. CAPÍTULO QUINTO Pago del derecho de comercio sobre ruedas Artículo 17.—Pago anticipado del derecho de comercio sobre ruedas. La persona licenciataria, que obten…"
+    },
+    {
+     "fecha": "2025-04-22",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "… fecha para la audiencia pública de divulgación del Plan Municipal de Gestión Integral de Residuos Sólidos. (PMGIRS) el miércoles 30 de abril del presente año, para dar inicio a las 18:00 horas y finalización a las 20:00 horas, a celebrarse en la sala de sesio…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "509",
+   "nombre": "Nandayure",
+   "prov": "Guanacaste",
+   "residuos": 246156681,
+   "presupuesto": 5553782437,
+   "peso": 4.4,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "206",
+   "nombre": "Naranjo",
+   "prov": "Alajuela",
+   "residuos": 684341656,
+   "presupuesto": 8202874147,
+   "peso": 8.3,
+   "anio": "2026",
+   "sicop_lineas": 1,
+   "sicop_monto": null,
+   "sicop_fuera": 1,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-10-10",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "Publicación. Ajuste de Tarifas del Servicio de Recolección de Basura de la Municipalidad de Naranjo. De conformidad con el artículo 53, inciso b) del Código Municipal, me permito transcribir y notificar el acuerdo SO-92-23-2025, adoptado por el Concejo Municip…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "502",
+   "nombre": "Nicoya",
+   "prov": "Guanacaste",
+   "residuos": 811263611,
+   "presupuesto": 10800313064,
+   "peso": 7.5,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "307",
+   "nombre": "Oreamuno",
+   "prov": "Cartago",
+   "residuos": 1188315947,
+   "presupuesto": 6446373742,
+   "peso": 18.4,
+   "anio": "2026",
+   "sicop_lineas": 7,
+   "sicop_monto": null,
+   "sicop_fuera": 7,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-04-06",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…ue: Para la Municipalidad de Oreamuno es importante brindar el servicio de recolección de residuos a la mayor brevedad de la jornada y así satisfacer las necesidades del usuario. 1. Actualmente existe el Reglamento Autónomo de Organización y Servicio, el cual …"
+    },
+    {
+     "fecha": "2025-01-10",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…cto municipal, tarifa de hidrantes, tarifa de servicios conexos, tarifa de recolección de residuos sólidos, tarifa de aseo de vías, tarifa para mantenimiento de parques y zonas verdes, tarifa para cementerio, tarifa de alcantarillado de la comunidad de Blanqui…"
+    }
+   ],
+   "partidas": {
+    "Servicios": 1278957695,
+    "Remuneraciones": 670174935,
+    "Intereses y amortización": 311602050,
+    "Materiales y suministros": 220724608,
+    "Bienes duraderos (inversión)": 180967710
+   }
+  },
+  {
+   "cod": "209",
+   "nombre": "Orotina",
+   "prov": "Alajuela",
+   "residuos": 732263515,
+   "presupuesto": 6871162977,
+   "peso": 10.7,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "605",
+   "nombre": "Osa",
+   "prov": "Puntarenas",
+   "residuos": 946322015,
+   "presupuesto": 11136062320,
+   "peso": 8.5,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "207",
+   "nombre": "Palmares",
+   "prov": "Alajuela",
+   "residuos": 599391270,
+   "presupuesto": 4697037133,
+   "peso": 12.8,
+   "anio": "2026",
+   "sicop_lineas": 5,
+   "sicop_monto": 557652653,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Recarga de extintores, mantenimiento y confección de Uniformes, pago de basura",
+     "monto": 494834633,
+     "periodo": "12-2026"
+    },
+    {
+     "que": "Mejoras y mantenimiento al camión y montacargas utilizado para recolección de reciclaje y compostaje.",
+     "monto": 26118020,
+     "periodo": "12-2026"
+    },
+    {
+     "que": "Sustitución de la malla perimetral del centro de acopio para mejorar la seguridad y la infraestructura.",
+     "monto": 21500000,
+     "periodo": "12-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2025-03-07",
+     "tipo": "tarifa",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…modificar el Artículo 4 y 15 del Reglamento al Plan Municipal para la Gestión Integral de Residuos Sólidos del cantón de Palmares, para que quede de la siguiente forma: Artículo N° 4.—Responsable de la Gestión Integral de Residuos Sólidos. La Unidad de Servici…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "302",
+   "nombre": "Paraíso",
+   "prov": "Cartago",
+   "residuos": 85061223,
+   "presupuesto": 2977888563,
+   "peso": 2.9,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-08-12",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…actualización de la tarifa del servicio de recolección, transporte y disposición final de residuos sólidos Considerando: 1. Que la Municipalidad de Paraíso, es respetuosa de la participación activa y democrática de las personas y reconoce el derecho pleno de l…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "609",
+   "nombre": "Parrita",
+   "prov": "Puntarenas",
+   "residuos": 408780000,
+   "presupuesto": 5500095600,
+   "peso": 7.4,
+   "anio": "2026",
+   "sicop_lineas": 2,
+   "sicop_monto": null,
+   "sicop_fuera": 2,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "702",
+   "nombre": "Pococí",
+   "prov": "Limón",
+   "residuos": 1710045194,
+   "presupuesto": 24188887839,
+   "peso": 7.1,
+   "anio": "2026",
+   "sicop_lineas": 15,
+   "sicop_monto": 1833411678,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Gestión de residuos sólidos",
+     "monto": 274965194,
+     "periodo": "10-2026"
+    },
+    {
+     "que": "ÚTILES Y MATERIALES DE  LIMPIEZA",
+     "monto": 1500000,
+     "periodo": "07-2026"
+    },
+    {
+     "que": "ÚTILES Y MATERIALES DE LIMPIEZA",
+     "monto": 1500000,
+     "periodo": "07-2026"
+    }
+   ],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "208",
+   "nombre": "Poás",
+   "prov": "Alajuela",
+   "residuos": 659127726,
+   "presupuesto": 4407072713,
+   "peso": 15.0,
+   "anio": "2026",
+   "sicop_lineas": 9,
+   "sicop_monto": null,
+   "sicop_fuera": 9,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "613",
+   "nombre": "Puerto Jiménez",
+   "prov": "Puntarenas",
+   "residuos": 223831375,
+   "presupuesto": 5537203590,
+   "peso": 4.0,
+   "anio": "2026",
+   "sicop_lineas": 2,
+   "sicop_monto": 136602328,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Servicios de gestion y apoyo",
+     "monto": 133600000,
+     "periodo": "01-2026"
+    },
+    {
+     "que": "Útiles, materiales y suministros diversos",
+     "monto": 3002328,
+     "periodo": "01-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2025-04-10",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "… aprobación y el uso de la tasación utilizada por la Municipalidad de Golfito en cuanto a recolección de basura, servicio de traslado y disposición final de los residuos durante todo el período de 2025. Por unanimidad de votos, queda definitivamente aprobado; …"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "601",
+   "nombre": "Puntarenas",
+   "prov": "Puntarenas",
+   "residuos": 1751235398,
+   "presupuesto": 18551483442,
+   "peso": 9.4,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-05-28",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "… gastos administrativos y financieros, costo de recolección, disposición y tratamiento de residuos sólidos en caso de requerirse, así como los demás costos directos e indirectos que tengan que ver con la obra y/o servicio, más un diez por ciento (10%) de utili…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "104",
+   "nombre": "Puriscal",
+   "prov": "San José",
+   "residuos": 452264858,
+   "presupuesto": 6562979329,
+   "peso": 6.9,
+   "anio": "2026",
+   "sicop_lineas": 3,
+   "sicop_monto": null,
+   "sicop_fuera": 3,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-12-16",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…tisiete, trescientos setenta y tres colones con cuarenta y siete céntimos. Recolección de residuos en lotes baldíos: tasa anual, doce mil ciento cuarenta y siete colones con diecisiete céntimos. Recolección de residuos residencial: tasa anual, sesenta mil sete…"
+    },
+    {
+     "fecha": "2026-12-15",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…tisiete, trescientos setenta y tres colones con cuarenta y siete céntimos. Recolección de residuos en lotes baldíos: tasa anual, doce mil ciento cuarenta y siete colones con diecisiete céntimos. Recolección de residuos residencial: tasa anual, sesenta mil sete…"
+    },
+    {
+     "fecha": "2026-11-30",
+     "tipo": "tarifa",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…e octubre de 2026, se aprobó el Reglamento del Programa Cantonal de Manejo Responsable de Residuos, Tasa Diferenciada, Certificación y Concurso Ambiental del Cantón de Puriscal, el cual fue publicado en el Diario Oficial La Gaceta para conocimiento y consulta …"
+    },
+    {
+     "fecha": "2026-11-23",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…tisiete, trescientos setenta y tres colones con cuarenta y siete céntimos. Recolección de residuos en lotes baldíos: tasa anual, doce mil ciento cuarenta y siete colones con diecisiete céntimos. Recolección de residuos residencial: tasa anual, sesenta mil sete…"
+    },
+    {
+     "fecha": "2026-11-04",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…rende las siguientes actividades: 1) Limpieza o barrido del cordón y caño, liberándolo de residuos sólidos y obstrucciones ordinarias que afecten el adecuado funcionamiento del sistema pluvial y el aseo de las vías públicas 2) Limpieza de zanjas o canales a ci…"
+    },
+    {
+     "fecha": "2026-11-02",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "… el Diario Oficial La Gaceta el Reglamento del Programa Cantonal de Manejo Responsable de Residuos, Tasa Diferenciada, Certificación y Concurso Ambiental del Cantón de Puriscal. De conformidad con lo dispuesto en el artículo 43 del Código Municipal, dicho regl…"
+    },
+    {
+     "fecha": "2025-12-03",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…ohíbe la permanencia de cualquier tipo de mercadería o bienes en los pasillos y depositar basura o desechos directamente en el piso de los pasillos o callejones. La basura se debe mantener en recipientes de plástico y bolsas plásticas herméticas. Está prohibid…"
+    },
+    {
+     "fecha": "2025-10-02",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…cada nicho o espacio que se tenga o adquiera en el Cementerio Municipal. ▪ Recolección de Residuos: Se cobrará una tasa anual, acorde al tipo de servicio que se le brinde y se apegará a la siguiente tabla: Tipo de Servicio Tasa Anual Residuos Diferenciada ₡15,…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "119",
+   "nombre": "Pérez Zeledón",
+   "prov": "San José",
+   "residuos": 2891086856,
+   "presupuesto": 16761924228,
+   "peso": 17.2,
+   "anio": "2026",
+   "sicop_lineas": 6,
+   "sicop_monto": null,
+   "sicop_fuera": 6,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-09-30",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "… la audiencia. • Presentación del borrador del Plan Municipal para la Gestión Integral de Residuos. • Recepción de observaciones verbales. • Cierre de la audiencia. Esta actividad la presidirá el Coordinador del Subproceso de Gestión Ambiental de la Municipali…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "606",
+   "nombre": "Quepos",
+   "prov": "Puntarenas",
+   "residuos": 906055037,
+   "presupuesto": 8654675412,
+   "peso": 10.5,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-01-12",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…alidad de Quepos con el fin de dar cumplimiento a la Ley 8839 (Ley de Gestión Integral de Residuos), convoca a Audiencia Pública que se celebrará el jueves 29 de enero de 2026 a las 15:00 horas, en el Salón de Sesiones del Concejo Municipal de Quepos. Esto con…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "216",
+   "nombre": "Río Cuarto",
+   "prov": "Alajuela",
+   "residuos": 298273943,
+   "presupuesto": 3687996595,
+   "peso": 8.1,
+   "anio": "2026",
+   "sicop_lineas": 3,
+   "sicop_monto": 25560896,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Gestión de Residuos Sólidos, Servicios Sociales",
+     "monto": 8560896,
+     "periodo": "08-2026"
+    },
+    {
+     "que": "Modifica las líneas 8, 19, 25, 43  del plan de compras del periodo ordinario para el periodo 2026, reduce mant",
+     "monto": 2000000,
+     "periodo": "05-2026"
+    },
+    {
+     "que": "Servicio de Recolección de desechos sólidos",
+     "monto": 15000000,
+     "periodo": "05-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2025-11-17",
+     "tipo": "tarifa",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…25, se publica la Reforma a los artículos 3 y 24 del Reglamento del Servicio de Manejo de Residuos Sólidos Ordinarios No Valorizables de la Municipalidad de Río Cuarto, la cual entrará a regir a partir de su publicación. REFORMA A LOS ARTÍCULOS 3 Y 24 DEL REGL…"
+    },
+    {
+     "fecha": "2025-09-04",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…025, se somete la Reforma a los artículos 3 y 24 del Reglamento del Servicio de Manejo de Residuos Sólidos Ordinarios No Valorizables de la Municipalidad de Río Cuarto a consulta pública no vinculante, para lo cual se otorga un plazo de 10 días hábiles contado…"
+    },
+    {
+     "fecha": "2025-04-10",
+     "tipo": "tarifa",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…5, se publica la Reforma a los artículos 3° y 24 del Reglamento del Servicio de Manejo de Residuos Sólidos Ordinarios No Valorizables de la Municipalidad de Río Cuarto, la cual entrará a regir a partir de su publicación. REFORMA A LOS ARTÍCULOS 3° Y 24 DEL REG…"
+    },
+    {
+     "fecha": "2025-03-04",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…025, se somete la Reforma a los artículos 3 y 24 del Reglamento del Servicio de Manejo de Residuos Sólidos Ordinarios No Valorizables de la Municipalidad de Río Cuarto a consulta pública no vinculante, para lo cual se otorga un plazo de 10 días hábiles contado…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "210",
+   "nombre": "San Carlos",
+   "prov": "Alajuela",
+   "residuos": 1633472727,
+   "presupuesto": 26147749812,
+   "peso": 6.2,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "406",
+   "nombre": "San Isidro",
+   "prov": "Heredia",
+   "residuos": 589754687,
+   "presupuesto": 4528298221,
+   "peso": 13.0,
+   "anio": "2026",
+   "sicop_lineas": 64,
+   "sicop_monto": null,
+   "sicop_fuera": 64,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "101",
+   "nombre": "San José",
+   "prov": "San José",
+   "residuos": 12410691257,
+   "presupuesto": 125962215021,
+   "peso": 9.9,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2025-12-03",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "Audiencia pública del Plan Municipal de Gestión Integral de Residuos Sólidos 2026-2031 Acuerdo 4, artículo IV de la sesión ordinaria N° 082, celebrada por la Corporación Municipal del Cantón Central de San José, el 25 de noviembre del 2025, que a la letra dice…"
+    },
+    {
+     "fecha": "2025-11-18",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…ICIPALIDAD DE SAN JOSÉ Modificación al artículo 130 del Reglamento de Gestión Integral de Residuos Sólidos Acuerdo 15, Artículo IV de la Sesión ordinaria Nº 079, celebrada por la Corporación Municipal del Cantón Central de San José, el 03 de noviembre del año …"
+    },
+    {
+     "fecha": "2025-09-03",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "MUNICIPALIDAD DE SAN JOSÉ Modificaciones en el Reglamento para la Gestión Integral de Residuos Sólidos del Cantón Central de San José Acuerdo 21, Artículo IV de la Sesión ordinaria N° 069, celebrada por la Corporación Municipal del Cantón Central de San José, …"
+    },
+    {
+     "fecha": "2025-08-28",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…usuarios deberán pagar por los servicios de alumbrado público, limpieza de vías públicas, recolección de basuras, servicio de policía municipal y cualquier otro servicio municipal urbano o no urbano que se establezcan por ley, en el tanto se presten, aunque el…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "204",
+   "nombre": "San Mateo",
+   "prov": "Alajuela",
+   "residuos": 145882515,
+   "presupuesto": 2383605310,
+   "peso": 6.1,
+   "anio": "2026",
+   "sicop_lineas": 1,
+   "sicop_monto": null,
+   "sicop_fuera": 1,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "409",
+   "nombre": "San Pablo",
+   "prov": "Heredia",
+   "residuos": 747652961,
+   "presupuesto": 7315208175,
+   "peso": 10.2,
+   "anio": "2026",
+   "sicop_lineas": 6,
+   "sicop_monto": 944337940,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Feb-26",
+     "monto": 221759000,
+     "periodo": "02-2026"
+    },
+    {
+     "que": "Feb-26",
+     "monto": 96334551,
+     "periodo": "02-2026"
+    },
+    {
+     "que": "Feb-26",
+     "monto": 569050000,
+     "periodo": "02-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2026-01-26",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…ltural de San Pablo de Heredia, a fin de exponer el Plan Municipal de Gestión Integral de Residuos Sólidos de la Municipalidad de San Pablo, en cumplimiento de la Ley 8839 (Ley de Gestión Integral de Residuos) y conforme a lo establecido en el Reglamento Gener…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "405",
+   "nombre": "San Rafael",
+   "prov": "Heredia",
+   "residuos": 961996098,
+   "presupuesto": 7436711501,
+   "peso": 12.9,
+   "anio": "2026",
+   "sicop_lineas": 30,
+   "sicop_monto": null,
+   "sicop_fuera": 30,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-12-04",
+     "tipo": "otro",
+     "seccion": "NOTIFICACIONES",
+     "extracto": "…aría Isabel, cédula 0104450964. Descripción de la cuenta Períodos N° finca Monto Servicio Recolección de Basura III Trim 2022 al III Trim 2026 4-67238-002-004 código 5706 259 785.00 Servicio Mantenimiento de Aceras I Trim 2026 al III Trim 2026 4-67238-002-004 …"
+    },
+    {
+     "fecha": "2026-11-05",
+     "tipo": "reglamento",
+     "seccion": "NOTIFICACIONES",
+     "extracto": "… tanto dentro de su propiedad como al frente, así como proceder con la eliminación de los residuos sólidos que se ubican dentro de las mismas y los residuos que se vayan a generar de la limpieza a realizar; para lo cual deben disponerlos en un lugar autorizado…"
+    },
+    {
+     "fecha": "2026-11-04",
+     "tipo": "audiencia",
+     "seccion": "NOTIFICACIONES",
+     "extracto": "… tanto dentro de su propiedad como al frente, así como proceder con la eliminación de los residuos sólidos que se ubican dentro de las mismas y los residuos que se vayan a generar de la limpieza a realizar; para lo cual deben disponerlos en un lugar autorizado…"
+    },
+    {
+     "fecha": "2026-11-03",
+     "tipo": "reglamento",
+     "seccion": "NOTIFICACIONES",
+     "extracto": "… tanto dentro de su propiedad como al frente, así como proceder con la eliminación de los residuos sólidos que se ubican dentro de las mismas y los residuos que se vayan a generar de la limpieza a realizar; para lo cual deben disponerlos en un lugar autorizado…"
+    },
+    {
+     "fecha": "2025-01-14",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…ículo 13 inciso b) del presente reglamento. j. Mantener en el espacio público autorizado, residuos producidos por dicha actividad. k. Las destinadas a operaciones de carga, descarga y salidas de emergencia. l. Accesos a viviendas, locales, parqueos públicos o …"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "202",
+   "nombre": "San Ramón",
+   "prov": "Alajuela",
+   "residuos": 1665338975,
+   "presupuesto": 11238098867,
+   "peso": 14.8,
+   "anio": "2026",
+   "sicop_lineas": 3,
+   "sicop_monto": 32450001,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Incluye además contenedores de madera plástica, útiles y materiales de limpieza,  escobas, mopas, trapos, espo",
+     "monto": 10450000,
+     "periodo": "03-2026"
+    },
+    {
+     "que": "Adquisición de composteras, para desarrollar el programa de manejo de residuos organicos desde la fuente, Comp",
+     "monto": 22000000,
+     "periodo": "03-2026"
+    },
+    {
+     "que": "Servicio  de  Recolección  de  los Residuos  Sólidos  Ordinarios  para  la  Municipalidad  de  San  Ramón,  en",
+     "monto": 1,
+     "periodo": "03-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2026-01-20",
+     "tipo": "reglamento",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "… publicado la reforma al artículo 54 del Reglamento Municipal para la gestión integral de residuos sólidos de la Municipalidad de San Ramón en La Gaceta 231 del martes 09 de diciembre de 2025, y no presentándose observación alguna dentro del tiempo establecido…"
+    },
+    {
+     "fecha": "2025-12-09",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…propuesta de Reformar el Artículo 54 del Reglamento Municipal para la Gestión Integral de Residuos Sólidos de la Municipalidad de San Ramón. Seguidamente se consigna la mismo: Cabe indicar que se somete a consulta pública no vinculante por el plazo de diez día…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "109",
+   "nombre": "Santa Ana",
+   "prov": "San José",
+   "residuos": 2330114352,
+   "presupuesto": 23397106170,
+   "peso": 10.0,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "404",
+   "nombre": "Santa Bárbara",
+   "prov": "Heredia",
+   "residuos": 1183116692,
+   "presupuesto": 9760450664,
+   "peso": 12.1,
+   "anio": "2026",
+   "sicop_lineas": 2,
+   "sicop_monto": 35600000,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Eliminación de documentos",
+     "monto": 600000,
+     "periodo": "04-2026"
+    },
+    {
+     "que": "Rutas recolección de valorizables comercial (orgánicos)",
+     "monto": 35000000,
+     "periodo": "07-2026"
+    }
+   ],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "503",
+   "nombre": "Santa Cruz",
+   "prov": "Guanacaste",
+   "residuos": 2396149179,
+   "presupuesto": 22872748323,
+   "peso": 10.5,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "403",
+   "nombre": "Santo Domingo",
+   "prov": "Heredia",
+   "residuos": 1222951768,
+   "presupuesto": 14220808967,
+   "peso": 8.6,
+   "anio": "2026",
+   "sicop_lineas": 16,
+   "sicop_monto": 699495010,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Depósito y Tratamiento de Residuos",
+     "monto": 200250000,
+     "periodo": "06-2026"
+    },
+    {
+     "que": "Basurero",
+     "monto": 50000,
+     "periodo": "07-2026"
+    },
+    {
+     "que": "Compra de estañones para recolección residuos",
+     "monto": 300000,
+     "periodo": "06-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2026-06-01",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…los Artículos 5 y 13 del Código Municipal, artículo 12 de Ley para la Gestión Integral de Residuos (Ley Nº 8839), Artículo 21 del Reglamento de la citada ley; y el artículo 6 del Reglamento Municipal de Santo Domingo de Heredia de la Ley Nº 8839 para la Gestió…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "410",
+   "nombre": "Sarapiquí",
+   "prov": "Heredia",
+   "residuos": 670009445,
+   "presupuesto": 7785456452,
+   "peso": 8.6,
+   "anio": "2026",
+   "sicop_lineas": 1,
+   "sicop_monto": null,
+   "sicop_fuera": 1,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": {
+    "Servicios": 3131865080,
+    "Remuneraciones": 177246812,
+    "Bienes duraderos (inversión)": 167514395,
+    "Materiales y suministros": 13370903
+   }
+  },
+  {
+   "cod": "212",
+   "nombre": "Sarchí",
+   "prov": "Alajuela",
+   "residuos": 341002909,
+   "presupuesto": 3546696533,
+   "peso": 9.6,
+   "anio": "2026",
+   "sicop_lineas": 3,
+   "sicop_monto": 14600000,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Servicios de asesoría de ciencias medioambientales",
+     "monto": 6000000,
+     "periodo": "02-2026"
+    },
+    {
+     "que": "Contenedor (basurero) para residuos o forros rígidos",
+     "monto": 5000000,
+     "periodo": "03-2026"
+    },
+    {
+     "que": "Servicios de tratamiento químico",
+     "monto": 3600000,
+     "periodo": "06-2026"
+    }
+   ],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "703",
+   "nombre": "Siquirres",
+   "prov": "Limón",
+   "residuos": 536881651,
+   "presupuesto": 16574388053,
+   "peso": 3.2,
+   "anio": "2026",
+   "sicop_lineas": 8,
+   "sicop_monto": null,
+   "sicop_fuera": 8,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-03-12",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…a sobre el sometimiento a audiencia pública el Plan Municipal para la Gestión Integral de Residuos (PMGIR) del cantón de Siquirres y su reglamento 2026-2031. Conforme al acuerdo Nº 2284 de la sesión ordinaria Nº 42 celebrada por Concejo Municipal de Siquirres …"
+    },
+    {
+     "fecha": "2026-03-10",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…sa sobre el sometimiento a consulta pública el Plan Municipal para la Gestión Integral de Residuos (PMGIR) del cantón de Siquirres y su reglamento 2026-2031. Conforme al acuerdo N° 2284 de la sesión ordinaria N° 42 celebrada por Concejo Municipal de Siquirres …"
+    },
+    {
+     "fecha": "2025-11-18",
+     "tipo": "reglamento",
+     "seccion": "REGIMÉN MUNICIPAL",
+     "extracto": "Actualización tasa servicio de recolección y transporte de residuos sólidos El Concejo Municipal de Siquirres, en sesión ordinaria Nº 82 celebrada el 23 de noviembre 2021 mediante el acuerdo Nº 2058-23-11-2021 acordó por unanimidad y en firme: Aprobar en forma…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "704",
+   "nombre": "Talamanca",
+   "prov": "Limón",
+   "residuos": 535252178,
+   "presupuesto": 7256556583,
+   "peso": 7.4,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-08-24",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…aritza Medrano Gómez, que dice: Asunto: Aprobación propuesta aumento de tasa del Servicio Recolección de basura 2026-2027. Considerando: Basado en el Artículo 4 de la Ley Nº 7794 del 30 de abril de 1998, publicada en La Gaceta Nº 94 del 18 de mayo de 1998, la …"
+    },
+    {
+     "fecha": "2025-08-26",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…idora, que indica lo siguiente: Asunto: Aprobación propuesta aumento de tasa del Servicio Recolección de basura. Considerando: Basado en el Artículo 4 de la Ley Nº. 7794 del 30 de abril de 1998, publicada en La Gaceta Nº. 94 del 18 de mayo de 1998, la municipa…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "105",
+   "nombre": "Tarrazú",
+   "prov": "San José",
+   "residuos": 215396919,
+   "presupuesto": 3629154508,
+   "peso": 5.9,
+   "anio": "2026",
+   "sicop_lineas": 2,
+   "sicop_monto": null,
+   "sicop_fuera": 2,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "113",
+   "nombre": "Tibás",
+   "prov": "San José",
+   "residuos": 1027262584,
+   "presupuesto": 9646294039,
+   "peso": 10.6,
+   "anio": "2026",
+   "sicop_lineas": 2,
+   "sicop_monto": null,
+   "sicop_fuera": 2,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "508",
+   "nombre": "Tilarán",
+   "prov": "Guanacaste",
+   "residuos": 469590701,
+   "presupuesto": 5821624929,
+   "peso": 8.1,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [
+    {
+     "fecha": "2026-04-14",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…s y sitios públicos ¢893.53, por metro lineal por trimestre. Recalificación de la tasa de recolección de basura: Servicio recolección de basura residencial/público ¢14 743.76 por unidad por trimestre. Recolección de basura comercial 1* ¢24 572.93 por unidad po…"
+    },
+    {
+     "fecha": "2025-05-08",
+     "tipo": "tarifa",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…y sitios públicos ¢1.261.03, por metro lineal por trimestre. RECALIFICACIÓN DE LA TASA DE RECOLECCIÓN DE BASURA: Servicio recolección de basura residencial/público ¢15.046.55 por unidad por trimestre. Recolección de basura comercial ¢25.077.58 por unidad por t…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "305",
+   "nombre": "Turrialba",
+   "prov": "Cartago",
+   "residuos": 1166895126,
+   "presupuesto": 7816821813,
+   "peso": 14.9,
+   "anio": "2026",
+   "sicop_lineas": 1,
+   "sicop_monto": 7072500,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Sobres, sacos o bolsas de empaquetado",
+     "monto": 7072500,
+     "periodo": "02-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2026-11-30",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…st producido por la Municipalidad de Turrialba, como resultado del aprovechamiento de los residuos orgánicos recolectados en el cantón, en el marco del servicio público de gestión integral de residuos sólidos. Artículo 2°—Fundamento normativo. Este reglamento …"
+    },
+    {
+     "fecha": "2026-03-11",
+     "tipo": "audiencia",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…buenas costumbres. i) Consumir en ellos, cigarros, drogas o bebidas alcohólicas. j) Tirar basura en estructuras o sitios que no estén destinados específicamente a ese fin. k) Realizar construcciones temporales o permanentes en las zonas verdes, o utilizarlas p…"
+    },
+    {
+     "fecha": "2026-01-06",
+     "tipo": "reglamento",
+     "seccion": "REGLAMENTOS",
+     "extracto": "…buenas costumbres. i) Consumir en ellos, cigarros, drogas o bebidas alcohólicas. j) Tirar basura en estructuras o sitios que no estén destinados específicamente a ese fin. k) Realizar construcciones temporales o permanentes en las zonas verdes, o utilizarlas p…"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "116",
+   "nombre": "Turrubares",
+   "prov": "San José",
+   "residuos": 166059236,
+   "presupuesto": 2541128202,
+   "peso": 6.5,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "213",
+   "nombre": "Upala",
+   "prov": "Alajuela",
+   "residuos": 434194397,
+   "presupuesto": 8893158926,
+   "peso": 4.9,
+   "anio": "2026",
+   "sicop_lineas": 2,
+   "sicop_monto": 141000000,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [
+    {
+     "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
+     "monto": 140000000,
+     "periodo": "01-2026"
+    },
+    {
+     "que": "Guantes anti cortes y rasgaduras",
+     "monto": 1000000,
+     "periodo": "06-2026"
+    }
+   ],
+   "gaceta": [
+    {
+     "fecha": "2026-04-24",
+     "tipo": "audiencia",
+     "seccion": "RÉGIMEN MUNICIPAL",
+     "extracto": "…la a continuación: Estudio para la actualización tarifaria del servicio de recolección de residuos sólidos El objeto de la audiencia pública es actualizar la tarifa del servicio de recolección de residuos sólidos para el año comprendido, dada la estimación de …"
+    }
+   ],
+   "partidas": null
+  },
+  {
+   "cod": "111",
+   "nombre": "Vázquez de Coronado",
+   "prov": "San José",
+   "residuos": 1149945204,
+   "presupuesto": 7732664525,
+   "peso": 14.9,
+   "anio": "2026",
+   "sicop_lineas": 0,
+   "sicop_monto": null,
+   "sicop_fuera": 0,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  },
+  {
+   "cod": "211",
+   "nombre": "Zarcero",
+   "prov": "Alajuela",
+   "residuos": 281744087,
+   "presupuesto": 2832267089,
+   "peso": 9.9,
+   "anio": "2026",
+   "sicop_lineas": 5,
+   "sicop_monto": null,
+   "sicop_fuera": 5,
+   "sicop_ejemplos": [],
+   "gaceta": [],
+   "partidas": null
+  }
+ ]
+}

@@ -166,9 +166,34 @@
      ₡9,8 billones teniendo un presupuesto anual de ₡18,8 mil millones. No se puede
      saber desde acá si es un error al llenar el formulario o un decimal mal puesto,
      así que no se corrige el número: se advierte, y no se suma en los totales. */
-  var DUDOSOS = {};
+  var DUDOSOS = {};          // cantones cuyo programa entero no cuadra
+  var PRESUPUESTOS = {};     // presupuesto anual de cada cantón
+  var TOPE_NACIONAL = null;  // el presupuesto municipal más alto del país
 
-  function dudoso(l) { return l.cod && DUDOSOS[l.cod]; }
+  /* Una línea no se sostiene si su municipalidad declaró un programa imposible, o si
+     la línea sola supera el presupuesto anual de esa municipalidad, o el de la
+     municipalidad más grande del país —que es el techo de cualquier compra municipal,
+     y el único control posible para las líneas sin cantón. */
+  function dudoso(l) {
+    if (l.cod && DUDOSOS[l.cod]) return true;
+    if (typeof l.monto !== "number") return false;
+    var propio = l.cod && PRESUPUESTOS[l.cod];
+    if (propio && l.monto > propio) return true;
+    return TOPE_NACIONAL !== null && l.monto > TOPE_NACIONAL;
+  }
+
+  function porQue(l) {
+    if (l.cod && DUDOSOS[l.cod]) {
+      return "Esta municipalidad declaró en su programa un monto mayor que " +
+        DUDOSOS[l.cod] + " veces su presupuesto anual.";
+    }
+    var propio = l.cod && PRESUPUESTOS[l.cod];
+    if (propio && l.monto > propio) {
+      return "Esta sola línea supera el presupuesto anual de toda la municipalidad (" +
+        Math.round(l.monto / propio * 100) + "% de él).";
+    }
+    return "Esta sola línea supera el presupuesto de la municipalidad más grande del país.";
+  }
 
   function pintarResumen() {
     var total = FILTRADAS.reduce(function (s, l) {
@@ -222,9 +247,8 @@
           '<div class="linea-muni">' + resaltar(l.muni, palabras) +
             (l.prov ? '<span class="prov">' + esc(l.prov) + "</span>" : "") + "</div>" +
           '<div class="linea-monto' + (dudoso(l) ? " dudoso" : "") + '">' + colones(l.monto) +
-            (dudoso(l) ? '<span class="aviso-monto" title="La municipalidad declaró en su ' +
-              'programa un monto mayor que ' + DUDOSOS[l.cod] + ' veces su presupuesto anual. ' +
-              'La cifra que publicó no se sostiene.">monto no confiable</span>' : "") + "</div>" +
+            (dudoso(l) ? '<span class="aviso-monto" title="' + esc(porQue(l)) +
+              ' La cifra que publicó no se sostiene.">monto no confiable</span>' : "") + "</div>" +
         "</div>" +
         '<p class="linea-qué">' + (l.detalle ? resaltar(l.detalle, palabras) : "<span class='mut'>sin descripción propia</span>") + "</p>" +
         (l.bien ? '<p class="linea-bien">Catálogo SICOP: ' + resaltar(l.bien, palabras) + "</p>" : "") +
@@ -290,15 +314,17 @@
     });
   }
 
+  /* Las pestañas se leen del propio HTML (cada botón dice a qué panel controla), para
+     que agregar una sea solo agregar el botón y su sección, sin tocar esto. */
   function armarPestañas() {
-    var tabs = [["tab-buscar", "panel-buscar"], ["tab-munis", "panel-munis"],
-      ["tab-ficha", "panel-ficha"], ["tab-audiencias", "panel-audiencias"]];
-    tabs.forEach(function (par) {
-      $(par[0]).addEventListener("click", function () {
-        tabs.forEach(function (o) {
-          var sel = o[0] === par[0];
-          $(o[0]).setAttribute("aria-selected", String(sel));
-          $(o[1]).hidden = !sel;
+    var botones = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    botones.forEach(function (b) {
+      b.addEventListener("click", function () {
+        botones.forEach(function (o) {
+          var sel = o === b;
+          var panel = $(o.getAttribute("aria-controls"));
+          o.setAttribute("aria-selected", String(sel));
+          if (panel) panel.hidden = !sel;
         });
       });
     });
@@ -353,7 +379,12 @@
   fetch("datos/sicop_revision.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .catch(function () { return null; })
-    .then(function (rev) { if (rev && rev.cantones) DUDOSOS = rev.cantones; });
+    .then(function (rev) {
+      if (!rev) return;
+      DUDOSOS = rev.cantones || {};
+      PRESUPUESTOS = rev.presupuestos || {};
+      TOPE_NACIONAL = typeof rev.tope_nacional === "number" ? rev.tope_nacional : null;
+    });
 
   fetch("datos/programas.json", { cache: "no-store" })
     .then(function (r) {
