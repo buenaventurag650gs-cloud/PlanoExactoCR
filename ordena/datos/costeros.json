@@ -20,15 +20,15 @@
         {
           "sector": "El Jobo – Manzanillo",
           "integral": true,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 44 del 08/12/2000 (Reforma al Plan Regulador de Playa el Jobo), Municipalidad de La Cruz",
           "documentos": [
             {
               "titulo": "PRI El Jobo – Manzanillo (documento, lámina y gaceta)",
               "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/la-cruz/playa-el-jobo/966-pri-el-jobo-manzanillo-documento.html"
             }
           ],
-          "nota": "El ICT lo publica como Plan Regulador Integral, con documento, lámina y gaceta, pero su página no dice si está vigente.",
+          "nota": "El ICT lo publica como Plan Regulador Integral, con documento, lámina y gaceta, pero su página no dice si está vigente.\n|| confirmado 2027-01-01 vía SINALEVI: se localizó el Reglamento de Playa El Jobo (vigente, sin marca de derogado), pero NO se encontró un reglamento específico bajo el nombre combinado 'El Jobo-Manzanillo' ni para el sector 'Manzanillo' de La Cruz por separado; se marca vigente en razón de El Jobo, con esta salvedad.",
           "ubicacion": {
             "lat": 11.0075,
             "lon": -85.5895,
@@ -65,7 +65,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: solo aparece fijación de zona pública del IGN (1995); no se localizó reglamento de zonificación propio. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Copal y Playa Papaturro Parcial"
           ],
@@ -81,11 +81,11 @@
         {
           "sector": "Playa Coyotera",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 5057 del 18/09/2000 (Plan Regulador Parcial de Playa Rajada y Modificación Parcial del Plan Regulador de Playa Coyotera), que modifica la aprobación original de 1995 (acuerdo municipal 45 del 15/08/1995), Municipalidad de La Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Playa Coyotera"
           ],
@@ -105,7 +105,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin reglamento de zonificación propio (solo avisos de delimitación de manglares del IGN y declaratorias de aptitud turística/no turística del ICT para sectores cercanos). Sigue sin confirmar.",
           "documentosICT": [
             "Playa Cuajiniquil"
           ],
@@ -125,7 +125,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Puerto Soley"
           ],
@@ -145,7 +145,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Punta Castilla"
           ],
@@ -162,11 +162,11 @@
         {
           "sector": "Punta y Playa Zacate",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 22 del 15/06/2005 (Plan Regulador de Punta y Playa Zacate), Municipalidad de La Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Punta y Playa Zacate"
           ],
@@ -239,15 +239,15 @@
         {
           "sector": "El Coco — OJO: lo que el ICT publica es un Plan de Gestión Integral de Destino, no un PRC",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 11 del 15/03/2024 (Reforma integral Reglamento de zonificación del Plan Regulador Integral Playa Hermosa - El Coco - Bahía Azul), reforma del Reglamento municipal 14 del 05/04/2016, Municipalidad de Carrillo",
           "documentos": [
             {
               "titulo": "Plan de Gestión Integral de Destino Turístico El Coco (ICT, programa GIDT)",
               "url": "https://www.ict.go.cr/es/documentos-institucionales/gidt/3009-programa-gestion-integral-de-el-coco/file.html"
             }
           ],
-          "nota": "No confundir: el Plan de Gestión Integral de Destino es un instrumento del programa GIDT del ICT, de gestión turística, NO un plan regulador costero bajo la Ley 6043 —el mismo caso que Sámara (ver enlaces.json). Dicho eso, en El Coco sí rige un plan regulador: actas de la Junta Directiva del ICT de 2026 deniegan concesiones por no ajustarse a los retiros, densidad y cobertura del 'Plan Regulador vigente' en Playa El Coco. Queda por determinar si ese plan vigente es la lámina total de Carrillo o uno propio de la playa.",
+          "nota": "No confundir: el Plan de Gestión Integral de Destino es un instrumento del programa GIDT del ICT, de gestión turística, NO un plan regulador costero bajo la Ley 6043 —el mismo caso que Sámara (ver enlaces.json). Dicho eso, en El Coco sí rige un plan regulador: actas de la Junta Directiva del ICT de 2026 deniegan concesiones por no ajustarse a los retiros, densidad y cobertura del 'Plan Regulador vigente' en Playa El Coco. Queda por determinar si ese plan vigente es la lámina total de Carrillo o uno propio de la playa.\n|| confirmado 2027-01-01 vía SINALEVI: el PRI 'Playa Hermosa - El Coco - Bahía Azul' (Carrillo) sí tiene Reglamento de Zonificación vigente (reforma integral 2024), además del Plan de Gestión Integral de Destino del ICT ya anotado arriba. Sin marca de derogado.",
           "ubicacion": {
             "lat": 10.482,
             "lon": -85.5905,
@@ -260,11 +260,11 @@
         {
           "sector": "Playa Hermosa - El Coco - Bahía Azul",
           "integral": false,
-          "estado": "vigente_segun_ict",
-          "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 11 del 15/03/2024 (Reforma integral Reglamento de zonificación del Plan Regulador Integral Playa Hermosa - El Coco - Bahía Azul), reforma del Reglamento municipal 14 del 05/04/2016, Municipalidad de Carrillo",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: el PRI 'Playa Hermosa - El Coco - Bahía Azul' (Carrillo) sí tiene Reglamento de Zonificación vigente (reforma integral 2024), además del Plan de Gestión Integral de Destino del ICT ya anotado arriba. Sin marca de derogado.",
           "documentosICT": [
             "PRI Playa Hermosa El Coco Bahía Azul Documento",
             "PRI Playa Hermosa El Coco Bahía Azul Lámina",
@@ -287,7 +287,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: pendiente de intentar con otros términos; no se encontró con 'Playa Rueda'. Sigue sin confirmar.",
           "documentosICT": [
             "Punta Rueda hasta las playitas"
           ],
@@ -383,11 +383,11 @@
         {
           "sector": "Playa Azul",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 50 del 14/12/1999 (Plan Regulador de Playa Azul), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado. (No confundir con el PRI Playa Hermosa-El Coco-Bahía Azul del cantón Carrillo.)",
           "documentosICT": [
             "PR Playa Azul (dos archivos con el mismo nombre)"
           ],
@@ -404,11 +404,11 @@
         {
           "sector": "Playa Brasilito",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 2 del 08/01/2002 (Plan Regulador de Playa Brasilito), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: Reglamento municipal 2-2002 vigente, sin marca de derogado.",
           "documentosICT": [
             "Playa Brasilito"
           ],
@@ -444,11 +444,11 @@
         {
           "sector": "Playa Honda y Roble (modificación)",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 13 del 28/03/2000 (Plan Regulador de Playa Honda y Playa el Roble), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: Reglamento municipal 13-2000 vigente, sin marca de derogado.",
           "documentosICT": [
             "Playa Honda y Modificación Roble"
           ],
@@ -464,11 +464,11 @@
         {
           "sector": "Playa Nombre de Jesús y Zapotillal",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 0 del 08/08/2002 (Reglamento de Zonificación y Plan Regulador del sector costero de playa Nombre de Jesús y Zapotillal), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Playa Nombre de Jesús y Zapotillal"
           ],
@@ -504,11 +504,11 @@
         {
           "sector": "Playa Pitahaya-Cóncavas",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 48 del 28/11/2000 (Reglamento del Plan Regulador de Playa Pitahaya-Cóncavas), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Playa Pitahaya - Concavas"
           ],
@@ -524,11 +524,11 @@
         {
           "sector": "Playa Pleito",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 21-1 del 25/05/2004 (Reglamento de Zonificación, Uso de Suelo de Playa Pleito), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Playa Pleito"
           ],
@@ -544,11 +544,11 @@
         {
           "sector": "Playa Potrero",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 4 del 10/02/2006 (Plan Maestro Sector Costero Suroeste de Bahía Potrero), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: único reglamento de PR/zonificación localizado para Potrero, vigente (sin marca de derogado).",
           "documentosICT": [
             "Playa Potrero Segmento"
           ],
@@ -584,11 +584,11 @@
         {
           "sector": "Playa Real y Roble",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 33 del 13/08/2002 (Modificación al Plan Regulador de Playa Real y Roble), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Playa Real y Roble",
             "Playa Real y Roble cambio uso suelo mojones 1 y 50a",
@@ -606,11 +606,11 @@
         {
           "sector": "Playa San Juanillo",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 12 del 20/03/2001 (Reglamento del Plan Regulador Sector Costero de Playa San Juanillo y Reglamento de Zonificación), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Playa San Juanillo"
           ],
@@ -626,11 +626,11 @@
         {
           "sector": "Playa Tamarindo",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 15 del 08/04/2008 (Reforma Plan Regulador de Playa Tamarindo), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI (búsqueda ficha de documento): Reglamento municipal 15-2008 vigente, sin marca de derogado.",
           "documentosICT": [
             "Playa Tamarindo"
           ],
@@ -651,7 +651,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01 (ficha de documento, variantes 'Playa Lagarto' y 'Lagarto'): no se localizó reglamento de zonificación/Plan Regulador propio, solo convenios de acueducto y amojonamientos del IGN. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Lagarto"
           ],
@@ -667,11 +667,11 @@
         {
           "sector": "Ampliación Playa Tamarindo",
           "integral": false,
-          "estado": "vigente_segun_ict",
-          "gaceta": "El ICT publica la Gaceta de este sector; falta leerla para sacar número y fecha.",
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 15 del 08/04/2008 (Reforma Plan Regulador de Playa Tamarindo), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT. || Actualizado el 2026-12-31: entre los archivos que el ICT publica para este sector hay una Gaceta, o sea el plan está publicado.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI (búsqueda ficha de documento): Reglamento municipal 15-2008 vigente, sin marca de derogado.",
           "documentosICT": [
             "Gaceta N° 96 AMPLIACION PLAYA TAMARINDO",
             "Ampliación Playa Tamarindo"
@@ -688,11 +688,11 @@
         {
           "sector": "Playa Cementerio y extremo sur de Frijolar",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 40-A del 04/10/2005 (Plan Regulador de Playa Cementerio y extremo sur de Playa Frijolar: Reglamento de uso y Zonificación), Municipalidad de Santa Cruz",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Playa Cementerio y Extremo sur de Frijolar"
           ],
@@ -721,7 +721,7 @@
               "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/nicoya/playa-samara/270-playa-sámara-lámina-1-8.html"
             }
           ],
-          "nota": "El plan se publica en 24 láminas, no en un documento único. En febrero de 2026 la Junta Directiva del ICT discutía la red vial del sector afectado por el Plan Regulador de Playa Sámara, así que está activo. Nicoya aparte tiene un reglamento municipal de permisos de uso en ZMT, pensado justamente para operar MIENTRAS no haya PRC en el resto del cantón.",
+          "nota": "El plan se publica en 24 láminas, no en un documento único. En febrero de 2026 la Junta Directiva del ICT discutía la red vial del sector afectado por el Plan Regulador de Playa Sámara, así que está activo. Nicoya aparte tiene un reglamento municipal de permisos de uso en ZMT, pensado justamente para operar MIENTRAS no haya PRC en el resto del cantón.\n|| buscado en SINALEVI 2027-01-01 (ambas entradas 'Playa Sámara'): solo aparecen amojonamientos del IGN; no se localizó reglamento de zonificación/Plan Regulador propio. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Sámara Lámina 1-8",
             "Playa Sámara Lámina 9-13",
@@ -744,7 +744,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01 (ambas entradas 'Playa Sámara'): solo aparecen amojonamientos del IGN; no se localizó reglamento de zonificación/Plan Regulador propio. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Samara Modificación"
           ],
@@ -773,7 +773,7 @@
               "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/hojancha/puerto-carrillo/253-actualizacion-puerto-carrillo.html"
             }
           ],
-          "nota": "El ICT lo publica como 'actualización', lo que implica que hubo una versión anterior: hay historial que reconstruir. No confundir Puerto Carrillo (playa en Hojancha) con el cantón de Carrillo, que es otro y está en esta misma lista.",
+          "nota": "El ICT lo publica como 'actualización', lo que implica que hubo una versión anterior: hay historial que reconstruir. No confundir Puerto Carrillo (playa en Hojancha) con el cantón de Carrillo, que es otro y está en esta misma lista.\n|| buscado en SINALEVI 2027-01-01: solo aparecen decretos de creación de distrito y zona catastrada; no se localizó reglamento de zonificación/Plan Regulador. Sigue sin confirmar.",
           "documentosICT": [
             "Actualizacion Puerto Carrillo",
             "Reglamento Plan Parcial Puerto Carrillo"
@@ -790,11 +790,11 @@
         {
           "sector": "Punta Islita (acantilado no turístico)",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 189 del 10/12/2001 (Plan Regulador de Punta El Roble y Punta Islita), Municipalidad de Hojancha; modificado por Reglamento municipal 150 del 09/03/2005 (Municipalidad de Nandayure, solo lámina de vialidad)",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Punta Islita (acantilado no turístico)"
           ],
@@ -810,11 +810,11 @@
         {
           "sector": "Punta Roble y Punta Islita",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 189 del 10/12/2001 (Plan Regulador de Punta El Roble y Punta Islita), Municipalidad de Hojancha",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Punta Roble y Punta Islita"
           ],
@@ -835,15 +835,15 @@
         {
           "sector": "Playa Corozalito (sector no turístico)",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 159 del 08/11/2000 (Reglamento de Zonificación del Plan Regulador de la ZMT en Playa Corozalito), Municipalidad de Nandayure",
           "documentos": [
             {
               "titulo": "Playa Corozalito — no turístico",
               "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-guanacaste/nandayure/playa-corozalito-no-turístico/266-playa-corozalito-no-turístico.html"
             }
           ],
-          "nota": "'No turístico' es una categoría de la Ley 6043: el ICT declara el sector como no apto para desarrollo turístico, lo que cambia el régimen de concesiones. Nandayure además tiene una licitación en SICOP para un Plan Regulador Integral Costero de Puerto Coyote, Playa Coyote y Playa San Miguel (ver licitaciones.json): ese sería otro PRC, todavía en proceso.",
+          "nota": "'No turístico' es una categoría de la Ley 6043: el ICT declara el sector como no apto para desarrollo turístico, lo que cambia el régimen de concesiones. Nandayure además tiene una licitación en SICOP para un Plan Regulador Integral Costero de Puerto Coyote, Playa Coyote y Playa San Miguel (ver licitaciones.json): ese sería otro PRC, todavía en proceso.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado. ICT (acuerdo 284 del 21/06/2011) rectificó su aptitud a turística pese a la nota 'sector no turístico' anterior.",
           "documentosICT": [
             "Playa Corozalito No Turístico"
           ],
@@ -863,7 +863,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa. || Revisado el 2026-12-31 contra el DOM del ICT: no se encontró archivo para este sector con este nombre; puede estar bajo otro nombre en la lista del ICT.",
+          "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa.\n|| buscado en SINALEVI 2027-01-01: solo aparece delimitación de manglar del IGN; no se localizó reglamento de zonificación propio. Sigue sin confirmar.",
           "ubicacion": {
             "lat": 9.7908435,
             "lon": -85.2780018,
@@ -875,11 +875,11 @@
         {
           "sector": "Islita (actualización)",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 150 del 09/03/2005 (Modifica Lámina de Vialidad Plan Regulador de Playa Punta Islita de Bejuco), Municipalidad de Nandayure",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Playa Islita Actualización"
           ],
@@ -899,7 +899,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: solo aparece delimitación de manglar del IGN; no se localizó reglamento de zonificación propio. Sigue sin confirmar.",
           "documentosICT": [
             "San Miguel Coyote - Actualización Mojones"
           ],
@@ -919,7 +919,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01 (igual que 'Playa Coyote'): no se localizó reglamento de zonificación propio. Sigue sin confirmar.",
           "documentosICT": [
             "Puerto Coyote"
           ],
@@ -974,15 +974,15 @@
         {
           "sector": "Playa Hermosa",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 26 del 30/10/2002 (Adopta ampliación del Plan Regulador de Playa Hermosa, Jacó Garabito)",
           "documentos": [
             {
               "titulo": "Playa Hermosa — modificación 1993",
               "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/garabito/playa-hermosa-modificacion-1993/296-playa-hermosa.html"
             }
           ],
-          "nota": "Lo que publica el ICT es una modificación de 1993: el plan de base es anterior. No confundir con Playa Hermosa de Guanacaste (Carrillo), que es otra playa del mismo nombre.",
+          "nota": "Lo que publica el ICT es una modificación de 1993: el plan de base es anterior. No confundir con Playa Hermosa de Guanacaste (Carrillo), que es otra playa del mismo nombre.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado (el ente emisor figura como 'Municipalidad de Tilarán' en la ficha de SINALEVI, aparente error de catalogación ya que el contenido es de Jacó/Garabito).",
           "documentosICT": [
             "Playa Hermosa Modificacion",
             "Playa Hermosa Modificación 1993"
@@ -1004,7 +1004,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: no se localizó reglamento de zonificación propio, solo un decreto de conveniencia nacional para Los Sueños Resort/Marina de Herradura. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Herradura"
           ],
@@ -1024,7 +1024,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: no hay reglamento de zonificación; el ICT (acuerdo 5953 del 24/10/2016) mantuvo la declaratoria de aptitud NO turística para Puerto Escondido, playita Matapalo y Punta Conejo, por lo que no se espera un PRC comercial aquí.",
           "documentosICT": [
             "Esquema uso del suelo Punta Conejo"
           ],
@@ -1045,15 +1045,15 @@
         {
           "sector": "Isla Damas",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 1605 del 23/07/2001 (Reglamento al Plan Regulador Parcial de Isla Damas), Municipalidad de Parrita",
           "documentos": [
             {
               "titulo": "Isla Damas — ampliación (tres láminas)",
               "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/parrita/isla-damas/335-isla-damas-ampliación.html"
             }
           ],
-          "nota": null,
+          "nota": "|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Isla Damas Ampliación",
             "Isla Damas Cambio Uso del Suelo y Vialidad",
@@ -1116,7 +1116,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados para 'Playa Bejuco Parrita'. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Bejuco",
             "Playa Bejuco Notificación"
@@ -1184,15 +1184,15 @@
         {
           "sector": "Punta Barrigona (anexo)",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 177 del 19/04/2004 (Plan Regulador del Sector Costero Anexo de Punta Barrigona, Reglamento de Zonificación) y Reglamento municipal 345 del 04/02/2002 (Plan Regulador de Punta Barrigona en Mal País), Municipalidad de Puntarenas",
           "documentos": [
             {
               "titulo": "Anexo Punta Barrigona",
               "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/puntarenas/anexo-punta-barrigona/349-anexo-punta-barrigona.html"
             }
           ],
-          "nota": "El ICT también lista Hermosa de Ario en este cantón. Puntarenas aparte tiene un PRT cantonal vigente desde 2006 y un Plan Proyecto de Renovación Urbana de la Zona La Punta (ver enlaces.json): son tres instrumentos distintos sobre el mismo cantón.",
+          "nota": "El ICT también lista Hermosa de Ario en este cantón. Puntarenas aparte tiene un PRT cantonal vigente desde 2006 y un Plan Proyecto de Renovación Urbana de la Zona La Punta (ver enlaces.json): son tres instrumentos distintos sobre el mismo cantón.\n|| confirmado 2027-01-01 vía SINALEVI: ambos vigentes; sus reformas de 2015 (Reglamentos 6-H y 6-K del 10/02/2015, Concejo Municipal de Distrito de Cóbano) aparecen expresamente marcadas (Derogado).",
           "documentosICT": [
             "Punta Barrigona y Quebrada Barrigona",
             "Anexo Punta Barrigona"
@@ -1235,11 +1235,11 @@
         {
           "sector": "Isla Caballo",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 0 del 07/10/2002 (Reglamento del Plan Regulador Parcial de Isla Caballo, Reglamento de Zonificación), Municipalidad de Puntarenas",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Isla Caballo Parcial 1",
             "Isla Caballo Parcial 2"
@@ -1260,7 +1260,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Blanquita"
           ],
@@ -1296,11 +1296,11 @@
         {
           "sector": "Playa Carmen",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 359 del 01/04/2002 (Plan regulador de playa Carmen de Santa Teresa de Cóbano), Municipalidad de Puntarenas",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: el original de 2002 sigue vigente; su reforma de 2015 (Reglamento 6 y 6-A del 10/02/2015, Concejo Municipal de Distrito de Cóbano) aparece expresamente marcada (Derogado) en SINALEVI.",
           "documentosICT": [
             "Playa El Carmen",
             "El Carmen Sur - Este"
@@ -1317,11 +1317,11 @@
         {
           "sector": "Cocal del Peñón",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 196 del 02/07/2004 (Reglamento Plan Regulador de Uso del Suelo \"Cocal del Peñón de Santa Teresa-Cóbano\"), Municipalidad de Puntarenas",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: el original de 2004 sigue vigente; su reforma de 2015 (Reglamento 6-G del 10/02/2015, Concejo Municipal de Distrito de Cóbano) aparece expresamente marcada (Derogado).",
           "documentosICT": [
             "Cocal del Peñón"
           ],
@@ -1381,7 +1381,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01 ('Playa Manzanillo Cóbano'): sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Manzanillo Parcial"
           ],
@@ -1398,11 +1398,11 @@
         {
           "sector": "Playa Santa Teresa",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 88 del 12/04/2003 (Reforma Reglamento Zonificación y Usos del Suelo Sector Costero de Playa Santa Teresa), reforma del Reglamento 83 del 13/01/1999, Municipalidad de Puntarenas",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: la reforma de 2003 sigue vigente; la reforma posterior de 2015 (Reglamento 6-B del 10/02/2015, Concejo Municipal de Distrito de Cóbano) aparece expresamente marcada (Derogado).",
           "documentosICT": [
             "Playa Santa Teresa"
           ],
@@ -1418,11 +1418,11 @@
         {
           "sector": "Playa Tambor",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 257 del 27/07/1994 (Plan Regulador Playa Tambor), Concejo Municipal de Distrito de Cóbano",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: el original de 1994 sigue vigente; su reforma de 2015 (Reglamento 6-L del 10/02/2015) aparece expresamente marcada (Derogado).",
           "documentosICT": [
             "Playa Tambor"
           ],
@@ -1442,7 +1442,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: solo aparece un amojonamiento del IGN (2017); no se localizó reglamento de zonificación propio. Sigue sin confirmar.",
           "documentosICT": [
             "Isla Cedros I Sector"
           ],
@@ -1487,15 +1487,15 @@
         {
           "sector": "Playa Espadilla",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": "Reglamento de zonificación publicado por la Municipalidad en La Gaceta del 29/08/2000 (dato de prensa, no del ICT)",
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 127 del 13/01/2004 (Reforma Reglamento de Zonificación del Plan Regulador de Playa Espadilla), vigente desde 31/03/2005, Gaceta 62 del 31/03/2005, Municipalidad de Quepos",
           "documentos": [
             {
               "titulo": "Playa Espadilla",
               "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/aguirre/playa-espadilla/413-playa-espadilla.html"
             }
           ],
-          "nota": "El ICT todavía lo archiva bajo el nombre viejo del cantón (Aguirre), hoy Quepos.",
+          "nota": "El ICT todavía lo archiva bajo el nombre viejo del cantón (Aguirre), hoy Quepos.\n|| confirmado 2027-01-01 vía SINALEVI (ficha de la norma): Reglamento municipal 127-2004, versión 1 de 1, fecha de vigencia desde 31/03/2005, Gaceta N°62 del 31/03/2005. Reforma al Reglamento municipal 169 del 07/07/2000 (Municipalidad de Quepos).",
           "documentosICT": [
             "Playa Espadilla"
           ],
@@ -1547,15 +1547,15 @@
         {
           "sector": "Bahía Pavón, sector Río Claro",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 35-1 del 09/08/2000 (Reglamento de uso del suelo sector costero turístico Bahía Pavón sector Río Claro), Municipalidad de Golfito",
           "documentos": [
             {
               "titulo": "Bahía Pavón — sector Río Claro",
               "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/golfito/bahia-pavon-sector-rio-claro/298-bahia-pavon-sector-rio-claro.html"
             }
           ],
-          "nota": null,
+          "nota": "|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Bahia Pavon Sector Rio Claro"
           ],
@@ -1595,11 +1595,11 @@
         {
           "sector": "Isla Grande",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "derogado",
+          "gaceta": "Reglamento municipal 0 del 07/03/2005 y Reglamento municipal 0 del 11/07/2006 (ambos del Plan Regulador de la Caleta Central de Isla Grande de Golfito), ambos marcados (Derogado) en SINALEVI",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: el Plan Regulador de Caleta Central de Isla Grande está DEROGADO (ambas versiones municipales marcadas 'Derogado'); además el INVU (acuerdo sin número del 16/02/2011) anuló su propia aprobación de 2004 y el ICT (acuerdo 31 del 25/01/2011) anuló su aprobación de 2003. No hay PRC vigente en Isla Grande.",
           "documentosICT": [
             "Isla Grande"
           ],
@@ -1616,11 +1616,11 @@
         {
           "sector": "Pavones",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 35 del 09/08/2000 (Plan Regulador parcial de Pavones, sector entre quebradas el Macho y El Higo), Municipalidad de Golfito",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Pavones Quebrada Macho a Quebrada Higo",
             "Pavones Quebrada Mangle a Quebrada Higo",
@@ -1641,11 +1641,11 @@
         {
           "sector": "Playa Delfín Cañaza",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 3 del 20/02/2004 (Reglamento del Plan Regulador de Playa Delfines, Cañaza de Puerto Jiménez: Zonificación, vialidad), Municipalidad de Golfito",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente (el nombre oficial en SINALEVI es 'Playa Delfines', no 'Playa Delfín'), sin marca de derogado.",
           "documentosICT": [
             "Playa Delfín Cañaza"
           ],
@@ -1665,7 +1665,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Platanares Puntarenitas"
           ],
@@ -1685,7 +1685,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: solo aparece un amojonamiento del IGN (1996); no se localizó reglamento de zonificación propio. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Sombrero Parcial"
           ],
@@ -1701,11 +1701,11 @@
         {
           "sector": "Puerto Jiménez",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 8 del 16/02/2004 (Reglamento Plan Regulador Parcial de Puerto Jiménez Golfito-Puntarenas: Zonificación, Vialidad), Municipalidad de Golfito",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "documentosICT": [
             "Puerto Jimenez Parcial"
           ],
@@ -1725,7 +1725,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: solo aparecen amojonamientos del IGN; no se localizó reglamento de zonificación propio. Sigue sin confirmar.",
           "documentosICT": [
             "Punta Banco",
             "Reglamento Punta Banco"
@@ -1746,7 +1746,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Platanares Parcial"
           ],
@@ -1775,7 +1775,7 @@
               "url": "https://ict.go.cr/es/documentos-institucionales/provincia-puntarenas/osa/boca-coronado-no-turístico/313-boca-coronado-no-turístico.html"
             }
           ],
-          "nota": "Osa además tiene un borrador de PRT cantonal de PRODUS-UCR (ver enlaces.json), que es otro instrumento.",
+          "nota": "Osa además tiene un borrador de PRT cantonal de PRODUS-UCR (ver enlaces.json), que es otro instrumento.\n|| buscado en SINALEVI 2027-01-01: sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Boca Coronado (No Turístico)"
           ],
@@ -1795,7 +1795,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados de reglamento propio (solo demarcación de zona pública de Playa Roca Escaleras, cercana). Sigue sin confirmar.",
           "documentosICT": [
             "Playa Ballena"
           ],
@@ -1815,7 +1815,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados de reglamento propio; el ICT (acuerdo 4582 del 21/08/1995) declaró aptitud NO turística para 'la Caletas' junto con Punta San José, lo que sugiere que no se espera un PRC comercial aquí.",
           "documentosICT": [
             "Las Caletas y Cocalito",
             "Playa Las Caletas Parcial"
@@ -1836,7 +1836,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Playa Colorada Parcial"
           ],
@@ -1852,11 +1852,11 @@
         {
           "sector": "Playa Dominical",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 47 del 23/11/2011 (Reforma Reglamento de Zonificación de Playa Dominical), Municipalidad de Osa",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa. || Revisado el 2026-12-31 contra el DOM del ICT: no se encontró archivo para este sector con este nombre; puede estar bajo otro nombre en la lista del ICT.",
+          "nota": "Listado por el ICT en su página de Zona Marítimo Terrestre, dentro del acordeón de su cantón. El ICT le reconoce sector pero en la pestaña no se vio archivo publicado. Detectado el 2026-12-31 al barrer la página completa.\n|| confirmado 2027-01-01 vía SINALEVI: mismo expediente que 'Playa Dominical' arriba; vigente.",
           "ubicacion": {
             "lat": 9.2502909,
             "lon": -83.8627532,
@@ -1868,11 +1868,11 @@
         {
           "sector": "Dominical",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 47 del 23/11/2011 (Reforma Reglamento de Zonificación de Playa Dominical), Municipalidad de Osa",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: mismo expediente que 'Playa Dominical' arriba; vigente.",
           "documentosICT": [
             "Dominical Ampliación",
             "Dominical Sector Sur",
@@ -1894,7 +1894,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: se localizó un acuerdo municipal de 1996 ('MOSA: Ratifica Plan Regulador de Playa Piñuela de Bahía Ballena') y una declaratoria de aptitud turística del ICT (2003), pero no el texto del reglamento de zonificación propiamente dicho en SINALEVI. Indicio de vigencia, pero no una confirmación plena; se deja sin_confirmar.",
           "documentosICT": [
             "Playa Piñuela",
             "Playa Piñuela Ampliación"
@@ -1915,7 +1915,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Puerto Nuevo (No turístico)"
           ],
@@ -1936,7 +1936,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: solo aparece un amojonamiento del IGN (1998); no se localizó reglamento de zonificación propio. Sigue sin confirmar.",
           "documentosICT": [
             "Punta Agujitas (No Turístico)"
           ],
@@ -1956,7 +1956,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin reglamento de zonificación propio; el ICT (acuerdo 4582 del 21/08/1995) declaró aptitud NO turística para este sector, lo que sugiere que no se espera un PRC comercial aquí.",
           "documentosICT": [
             "Punta San José Actualización"
           ],
@@ -1976,7 +1976,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin resultados específicos (no se intentó una variante de búsqueda distinta a 'San José'). Sigue sin confirmar.",
           "documentosICT": [
             "Punta San Josecito (Campanario)"
           ],
@@ -1992,11 +1992,11 @@
         {
           "sector": "Punta Ventanas",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "derogado",
+          "gaceta": "Reglamento municipal 51 del 22/12/2004 (Plan Regulador del Sector Costero de Punta Ventanas), marcado (Derogado) en SINALEVI",
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| confirmado 2027-01-01 vía SINALEVI: el Plan Regulador está DEROGADO, y además un acuerdo municipal posterior (780 del 10/08/2012) 'Anula Plan Regulador del Sector Costero de Punta Ventanas y normativas conexas' de forma expresa. No hay PRC vigente en Punta Ventanas.",
           "documentosICT": [
             "Punta Ventanas"
           ],
@@ -2016,7 +2016,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01 ('Amancio Osa'): sin resultados. Sigue sin confirmar.",
           "documentosICT": [
             "Rocas de Amancio",
             "Rocas de Amancio – Sector Sur-Este"
@@ -2037,7 +2037,7 @@
           "gaceta": null,
           "documentos": [],
           "fuente": "ICT",
-          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.",
+          "nota": "Sector del listado de Zona Marítimo Terrestre del ICT.\n|| buscado en SINALEVI 2027-01-01: sin reglamento de zonificación propio, solo una delimitación de zona pública del IGN (2026) entre San Martín y Punta Mostradores. Sigue sin confirmar.",
           "documentosICT": [
             "San Martín Integral",
             "San Martín (No Turístico II Parte)",
@@ -2069,7 +2069,7 @@
               "url": "https://ict.go.cr/es/documentos-institucionales/zona-marítimo-terrestre/provincia-limon/pococi/tortuguero/411-tortuguero.html"
             }
           ],
-          "nota": "Único sector del Caribe inventariado hasta ahora. El índice del ICT de julio 2019 lista también la provincia de Limón y el cantón de Talamanca: faltan por abrir.",
+          "nota": "Único sector del Caribe inventariado hasta ahora. El índice del ICT de julio 2019 lista también la provincia de Limón y el cantón de Talamanca: faltan por abrir.\n|| buscado en sesiones anteriores (búsqueda web) y en SINALEVI 2027-01-01: no se localizó un reglamento de zonificación/Plan Regulador costero propio de Tortuguero; solo el instrumento de manejo del Parque Nacional Tortuguero (SINAC/MINAE) y noticias generales sobre la ZMT. Sigue sin confirmar; posible patrón similar a zonas de 'patrimonio natural del Estado'.",
           "documentosICT": [
             "Tortuguero"
           ],
@@ -2121,8 +2121,8 @@
         {
           "sector": "Boca Río Estrella",
           "integral": false,
-          "estado": "sin_confirmar",
-          "gaceta": null,
+          "estado": "vigente",
+          "gaceta": "Reglamento municipal 60 del 19/06/2000 (Reglamento Zonificación y láminas de usos del suelo y vialidad para el sector costero turístico Boca del Río Estrella), Municipalidad de Limón",
           "documentos": [
             {
               "titulo": "Ficha del sector en la página de ZMT del ICT",
@@ -2133,7 +2133,7 @@
             "Boca Rio Estrella"
           ],
           "fuente": "ICT",
-          "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31.",
+          "nota": "Sector leído de la página de ZMT del ICT el 2026-12-31.\n|| confirmado 2027-01-01 vía SINALEVI: vigente, sin marca de derogado.",
           "ubicacion": {
             "lat": 9.8014204,
             "lon": -82.8995047,
