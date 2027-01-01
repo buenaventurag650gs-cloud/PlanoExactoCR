@@ -193,6 +193,68 @@ function claveCapas(capa, canton) {
   return `capas/${canton}/${capa}.bin`;
 }
 
+/* Algunos WFS (p. ej. cobertura forestal en Talamanca, el cantón más grande del país) no
+   fallan con un código de error cuando la consulta es demasiado pesada: se cuelgan y
+   responden 200 con "ERROR :(" (ver cuerpoValido arriba). El parámetro count=150000 ya
+   limita la CANTIDAD de features, pero en un cantón enorme y montañoso los polígonos de
+   bosque tienen tantos vértices que el geoservicio igual no los arma a tiempo. La salida:
+   si el pedido entero falla, se parte el bbox en 4 cuadrantes y se pide cada uno por
+   separado (un cuarto del área cada uno, mucho más liviano) y se juntan los features.
+   Si algún cuadrante también falla, se intenta partirlo de nuevo, hasta un límite de
+   profundidad para no encadenar pedidos para siempre contra un servidor que ya está mal. */
+function bboxDeUrl(cadena) {
+  const m = /[?&]bbox=(-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)(?:,[^&]*)?/.exec(cadena);
+  if (!m) return null;
+  return [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+}
+function urlConBboxReemplazado(cadena, [minx, miny, maxx, maxy]) {
+  return cadena.replace(
+    /([?&]bbox=)-?[\d.]+,-?[\d.]+,-?[\d.]+,-?[\d.]+((?:,[^&]*)?)/,
+    `$1${minx},${miny},${maxx},${maxy}$2`
+  );
+}
+function cuadrantes([minx, miny, maxx, maxy]) {
+  const mx = (minx + maxx) / 2, my = (miny + maxy) / 2;
+  return [
+    [minx, miny, mx, my], [mx, miny, maxx, my],
+    [minx, my, mx, maxy], [mx, my, maxx, maxy],
+  ];
+}
+async function pedirConReintentoPorCuadrantes(destino, profundidad) {
+  let upstream;
+  try {
+    upstream = await fetch(destino, { headers: { accept: "application/json, */*" } });
+  } catch {
+    return null;
+  }
+  const tipo = upstream.headers.get("content-type") || "application/json";
+  const cuerpo = await upstream.arrayBuffer();
+  if (upstream.ok && cuerpoValido(cuerpo, tipo)) return { tipo, cuerpo };
+  if (profundidad <= 0) return null;
+
+  const bbox = bboxDeUrl(destino);
+  if (!bbox) return null; // no hay bbox que partir (p. ej. capas sin filtrar_canton)
+
+  const partes = await Promise.all(
+    cuadrantes(bbox).map((c) => pedirConReintentoPorCuadrantes(urlConBboxReemplazado(destino, c), profundidad - 1))
+  );
+  if (partes.some((p) => !p)) return null; // un cuadrante falló incluso partido: no se arma a medias
+
+  const features = [];
+  let tipoFinal = "application/json";
+  for (const p of partes) {
+    try {
+      const j = JSON.parse(new TextDecoder().decode(p.cuerpo));
+      if (Array.isArray(j.features)) features.push(...j.features);
+      tipoFinal = p.tipo;
+    } catch {
+      return null;
+    }
+  }
+  const fc = { type: "FeatureCollection", features };
+  return { tipo: tipoFinal, cuerpo: new TextEncoder().encode(JSON.stringify(fc)).buffer };
+}
+
 async function capasSnapshot(url, request, env) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (request.method !== "GET") return new Response("Solo GET", { status: 405, headers: CORS });
@@ -232,26 +294,16 @@ async function capasSnapshot(url, request, env) {
 
   if (fresca) return respuestaGuardada("guardada");
 
-  let upstream;
-  try {
-    upstream = await fetch(u.toString(), { headers: { accept: "application/json, */*" } });
-  } catch (e) {
+  // Profundidad 2: si el pedido entero falla, se parte en 4 cuadrantes (4^1); si alguno de
+  // esos también falla, se vuelve a partir (hasta 4^2 = 16 pedacitos en el peor caso) antes
+  // de darse por vencido. De ahí para abajo un cuadrante ya es chico y si igual falla es
+  // que el geoservicio está realmente caído, no que el pedido era muy pesado.
+  const resultado = await pedirConReintentoPorCuadrantes(u.toString(), 2);
+  if (!resultado) {
     if (guardadoValido) return respuestaGuardada("guardada-vieja");
-    return new Response(`No se pudo contactar el geoservicio: ${e}`, { status: 502, headers: CORS });
+    return new Response("El geoservicio no respondió con datos válidos (ni entero ni partido en cuadrantes).", { status: 502, headers: CORS });
   }
-  if (!upstream.ok) {
-    if (guardadoValido) return respuestaGuardada("guardada-vieja");
-    return new Response(`El geoservicio respondió ${upstream.status}`, { status: 502, headers: CORS });
-  }
-
-  const tipo = upstream.headers.get("content-type") || "application/json";
-  const cuerpo = await upstream.arrayBuffer();
-  if (!cuerpoValido(cuerpo, tipo)) {
-    // 200 engañoso: no se guarda en R2 (no hay que dejar que esto vuelva a pasar) y se
-    // responde con el respaldo si lo hay, igual que si el geoservicio hubiera fallado.
-    if (guardadoValido) return respuestaGuardada("guardada-vieja");
-    return new Response("El geoservicio respondió 200 con un cuerpo que no es JSON válido.", { status: 502, headers: CORS });
-  }
+  const { tipo, cuerpo } = resultado;
   const ahora = new Date().toISOString();
   await env.CAPAS.put(llave, cuerpo, {
     httpMetadata: { contentType: tipo },
