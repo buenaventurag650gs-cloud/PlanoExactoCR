@@ -1,10 +1,10 @@
 {
- "generado": "2027-01-01T17:09:40-06:00",
+ "generado": "2027-01-01T20:41:28-06:00",
  "temas": {
   "residuos": {
    "etiqueta": "Gestión de residuos sólidos",
    "intro": "La basura es el servicio municipal más caro después de la vialidad, y el único donde se alcanza a ver cómo lo sostiene esta municipalidad: con gente y camiones propios, o pagándole a un tercero.",
-   "aviso_partidas": "La página del SIPP que trae el desglose por partida corta a las 10.000 filas, y esas se consumen con dos municipalidades. Por eso el desglose existe hoy solo para las que alcanzó la bajada.",
+   "aviso_partidas": "La página del SIPP que trae el desglose por partida corta a las 10.000 filas por municipalidad-año, así que se bajó una municipalidad a la vez. En las más grandes (San José, por ejemplo) el tope igual se alcanza antes de terminar el año, así que su desglose puede quedar incompleto.",
    "pais": {
     "monto": 97211240252,
     "presupuesto": 1042485409718,
@@ -17,8 +17,87 @@
     "con_sicop": 51
    },
    "partidas_cubiertas": [
+    "MUNICIPALIDAD DE ABANGARES",
+    "MUNICIPALIDAD DE ACOSTA",
+    "MUNICIPALIDAD DE ALAJUELA",
+    "MUNICIPALIDAD DE ALAJUELITA",
+    "MUNICIPALIDAD DE ALVARADO DE PACAYAS",
+    "MUNICIPALIDAD DE ASERRI",
+    "MUNICIPALIDAD DE ATENAS",
+    "MUNICIPALIDAD DE BAGACES",
+    "MUNICIPALIDAD DE BARVA",
+    "MUNICIPALIDAD DE BELEN",
+    "MUNICIPALIDAD DE BUENOS AIRES",
+    "MUNICIPALIDAD DE CARRILLO GUANACASTE",
+    "MUNICIPALIDAD DE CARTAGO",
+    "MUNICIPALIDAD DE CORREDORES",
+    "MUNICIPALIDAD DE COTO BRUS",
+    "MUNICIPALIDAD DE CURRIDABAT",
+    "MUNICIPALIDAD DE DESAMPARADOS",
+    "MUNICIPALIDAD DE DOTA",
+    "MUNICIPALIDAD DE EL GUARCO",
+    "MUNICIPALIDAD DE ESCAZU",
+    "MUNICIPALIDAD DE ESPARZA",
+    "MUNICIPALIDAD DE FLORES",
+    "MUNICIPALIDAD DE GARABITO",
+    "MUNICIPALIDAD DE GOICOECHEA",
+    "MUNICIPALIDAD DE GOLFITO",
+    "MUNICIPALIDAD DE GRECIA",
+    "MUNICIPALIDAD DE GUACIMO",
+    "MUNICIPALIDAD DE GUATUSO",
+    "MUNICIPALIDAD DE HEREDIA",
+    "MUNICIPALIDAD DE HOJANCHA",
+    "MUNICIPALIDAD DE JIMENEZ",
+    "MUNICIPALIDAD DE LA CRUZ GUANACASTE",
+    "MUNICIPALIDAD DE LA UNION",
+    "MUNICIPALIDAD DE LIBERIA",
+    "MUNICIPALIDAD DE LIMON",
+    "MUNICIPALIDAD DE LOS CHILES",
+    "MUNICIPALIDAD DE MATINA",
+    "MUNICIPALIDAD DE MONTES DE OCA",
+    "MUNICIPALIDAD DE MONTES DE ORO",
+    "MUNICIPALIDAD DE MONTEVERDE",
+    "MUNICIPALIDAD DE MORA",
+    "MUNICIPALIDAD DE MORAVIA",
+    "MUNICIPALIDAD DE NANDAYURE",
+    "MUNICIPALIDAD DE NARANJO",
+    "MUNICIPALIDAD DE NICOYA",
     "MUNICIPALIDAD DE OREAMUNO",
-    "MUNICIPALIDAD DE SARAPIQUI"
+    "MUNICIPALIDAD DE OROTINA",
+    "MUNICIPALIDAD DE OSA",
+    "MUNICIPALIDAD DE PALMARES",
+    "MUNICIPALIDAD DE PARAISO",
+    "MUNICIPALIDAD DE PARRITA",
+    "MUNICIPALIDAD DE PEREZ ZELEDON",
+    "MUNICIPALIDAD DE POAS",
+    "MUNICIPALIDAD DE POCOCI",
+    "MUNICIPALIDAD DE PUERTO JIMENEZ",
+    "MUNICIPALIDAD DE PUNTARENAS",
+    "MUNICIPALIDAD DE PURISCAL",
+    "MUNICIPALIDAD DE QUEPOS",
+    "MUNICIPALIDAD DE RIO CUARTO",
+    "MUNICIPALIDAD DE SAN CARLOS",
+    "MUNICIPALIDAD DE SAN ISIDRO DE HEREDIA",
+    "MUNICIPALIDAD DE SAN JOSE",
+    "MUNICIPALIDAD DE SAN MATEO",
+    "MUNICIPALIDAD DE SAN PABLO DE HEREDIA",
+    "MUNICIPALIDAD DE SAN RAFAEL DE HEREDIA",
+    "MUNICIPALIDAD DE SAN RAMON",
+    "MUNICIPALIDAD DE SANTA ANA",
+    "MUNICIPALIDAD DE SANTA BARBARA DE HEREDIA",
+    "MUNICIPALIDAD DE SANTA CRUZ",
+    "MUNICIPALIDAD DE SANTO DOMINGO DE HEREDIA",
+    "MUNICIPALIDAD DE SARAPIQUI",
+    "MUNICIPALIDAD DE SARCHI",
+    "MUNICIPALIDAD DE SIQUIRRES",
+    "MUNICIPALIDAD DE TALAMANCA",
+    "MUNICIPALIDAD DE TARRAZU",
+    "MUNICIPALIDAD DE TIBAS",
+    "MUNICIPALIDAD DE TILARAN",
+    "MUNICIPALIDAD DE TURRIALBA",
+    "MUNICIPALIDAD DE TURRUBARES",
+    "MUNICIPALIDAD DE UPALA",
+    "MUNICIPALIDAD DE ZARCERO"
    ],
    "cantones": [
     {
@@ -34,7 +113,13 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1001845845,
+      "Remuneraciones": 422285984,
+      "Materiales y suministros": 119619750,
+      "Transferencias": 70242868,
+      "Bienes duraderos (inversión)": 440649
+     }
     },
     {
      "cod": "112",
@@ -49,7 +134,14 @@
      "sicop_fuera": 36,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 1149713013,
+      "Servicios": 660023638,
+      "Materiales y suministros": 571424117,
+      "Intereses y amortización": 319997900,
+      "Bienes duraderos (inversión)": 16809089,
+      "Transferencias": 1643650
+     }
     },
     {
      "cod": "201",
@@ -66,21 +158,30 @@
       {
        "que": "Contenedor (basurero) para residuos o forros rígidos",
        "monto": 10000000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "49019"
       },
       {
        "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
        "monto": 150000000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "49019"
       },
       {
        "que": "Eliminación de residuos médicos",
        "monto": 500000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "49019"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 18299337488,
+      "Remuneraciones": 860574534,
+      "Materiales y suministros": 30222289,
+      "Transferencias": 15591517,
+      "Bienes duraderos (inversión)": 1919081
+     }
     },
     {
      "cod": "110",
@@ -106,7 +207,13 @@
        "extracto": "MUNICIPALIDAD DE ALAJUELITA La Municipalidad de Alajuelita comunica que en la Sesión Ordinaria N° 78 celebrada el día 25 de noviembre 2025, el Concejo Municipal acordó aprobar en firme y por unanimidad la publicación del “Reglamento sobre…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 3377404649,
+      "Remuneraciones": 1869001573,
+      "Materiales y suministros": 735341849,
+      "Intereses y amortización": 186340515,
+      "Transferencias": 37996608
+     }
     },
     {
      "cod": "306",
@@ -123,17 +230,20 @@
       {
        "que": "Recarga de extintor vehículo SM6569",
        "monto": 40000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "51323"
       },
       {
        "que": "Compra de bloqueador solar para colaborador",
        "monto": 20000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "51323"
       },
       {
        "que": "Pago de licencia antivirus",
        "monto": 25000,
-       "periodo": "08-2026"
+       "periodo": "08-2026",
+       "program_id": "51323"
       }
      ],
      "gaceta": [
@@ -143,7 +253,12 @@
        "extracto": "MUNICIPALIDAD DE ALVARADO Reforma Parcial al Reglamento de Normas Administrativas para la Eficiente Aplicación de la ley N° 7463 Tarifa de Impuestos Municipales del Cantón de Alvarado Artículo 43.—Se elimina en su totalidad. Adiciónese el…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2728308053,
+      "Remuneraciones": 215400228,
+      "Bienes duraderos (inversión)": 185990637,
+      "Materiales y suministros": 100220787
+     }
     },
     {
      "cod": "106",
@@ -160,21 +275,30 @@
       {
        "que": "SERVICIOS MUNICIPALES",
        "monto": 500000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "51627"
       },
       {
        "que": "SERVICIOS MUNICIPALES",
        "monto": 800000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "51627"
       },
       {
        "que": "SERVICIOS MUNICIPALES",
        "monto": 1000000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "51627"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1329009637,
+      "Remuneraciones": 546945817,
+      "Materiales y suministros": 116315397,
+      "Intereses y amortización": 53827480,
+      "Transferencias": 1683736
+     }
     },
     {
      "cod": "205",
@@ -189,7 +313,12 @@
      "sicop_fuera": 7,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 1039923680,
+      "Servicios": 583046663,
+      "Materiales y suministros": 326158031,
+      "Bienes duraderos (inversión)": 165000000
+     }
     },
     {
      "cod": "504",
@@ -204,7 +333,13 @@
      "sicop_fuera": 6,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1695147552,
+      "Remuneraciones": 210977298,
+      "Materiales y suministros": 34868760,
+      "Transferencias": 3562869,
+      "Bienes duraderos (inversión)": 2820000
+     }
     },
     {
      "cod": "402",
@@ -219,7 +354,13 @@
      "sicop_fuera": 14,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 7919048373,
+      "Remuneraciones": 558415267,
+      "Materiales y suministros": 10533684,
+      "Transferencias": 9104393,
+      "Bienes duraderos (inversión)": 2076358
+     }
     },
     {
      "cod": "407",
@@ -236,12 +377,14 @@
       {
        "que": "Gestión Integral de Residuos",
        "monto": 25000000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "61667"
       },
       {
        "que": "Saneamiento Ambiental",
        "monto": 6500000,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "61667"
       }
      ],
      "gaceta": [
@@ -251,7 +394,11 @@
        "extracto": "Municipalidad de Belén, Heredia. De conformidad con la Sesión Ordinaria 59-2025 celebrada el siete de octubre de dos mil veinticinco, el Concejo Municipal acuerda aprobar la tarifa por los servicios de recolección, tratamiento y…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2361703104,
+      "Remuneraciones": 185753097,
+      "Materiales y suministros": 1110120
+     }
     },
     {
      "cod": "603",
@@ -287,7 +434,13 @@
        "extracto": "MUNICIPALIDAD DE BUENOS AIRES Para su conocimiento y fines consiguientes me permito transcribir y notificar acuerdo tomado por el Concejo Municipal de Buenos Aires, en Sesión Ordinaria 29-2024, celebrada el lunes 18 de noviembre del 2024…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1788275932,
+      "Remuneraciones": 1188692286,
+      "Materiales y suministros": 538727272,
+      "Transferencias": 61714284,
+      "Bienes duraderos (inversión)": 1170000
+     }
     },
     {
      "cod": "505",
@@ -318,7 +471,13 @@
        "extracto": "MUNICIPALIDAD DE CARRILLO CONCEJO MUNICIPAL DE CARRILLO El Concejo Municipal de Carrillo en Sesión Ordinaria N° 41-2024, celebrada el día 8 de octubre del 2024, mediante acuerdo número 05, inciso 4, dispone aprobar Reglamento Para La…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 2876229774,
+      "Servicios": 2767865664,
+      "Remuneraciones": 1450584139,
+      "Materiales y suministros": 385517370,
+      "Transferencias": 5362755
+     }
     },
     {
      "cod": "301",
@@ -335,21 +494,30 @@
       {
        "que": "Gestión de residuos valorizables",
        "monto": 126541,
-       "periodo": "08-2026"
+       "periodo": "08-2026",
+       "program_id": "61865"
       },
       {
        "que": "Gestión de residuos valorizables",
        "monto": 352000,
-       "periodo": "08-2026"
+       "periodo": "08-2026",
+       "program_id": "61865"
       },
       {
        "que": "Inversores",
        "monto": 300000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "51965"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2574577112,
+      "Remuneraciones": 2444271783,
+      "Intereses y amortización": 776355832,
+      "Materiales y suministros": 583366852,
+      "Bienes duraderos (inversión)": 157612312
+     }
     },
     {
      "cod": "506",
@@ -390,7 +558,13 @@
        "extracto": "MUNICIPALIDAD DE CORREDORES En uso de sus facultades, el Concejo Municipal de Corredores aprobó mediante acuerdo N° 25, de la sesión ordinaria N° 202, del 29 de abril del 2024, el Reglamento a la Ley de Comercio al Aire Libre de la…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 3974714590,
+      "Bienes duraderos (inversión)": 1727646723,
+      "Remuneraciones": 840157013,
+      "Materiales y suministros": 199060662,
+      "Transferencias": 933352
+     }
     },
     {
      "cod": "608",
@@ -411,7 +585,12 @@
        "extracto": "MUNICIPALIDAD DE COTO BRUS PROYECTO DE REGLAMENTO MUNICIPAL PARA EL COBRO DE TARIFAS POR SERVICIOS BRINDADOS U OBRAS EJECUTADAS POR LA OMISIÓN DE PROPIETARIOS DE BIENES INMUEBLES EN SUS TERRENOS O EN LAS VÍAS PÚBLICAS DE LA MUNICIPALIDAD…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 1037545883,
+      "Materiales y suministros": 554435087,
+      "Servicios": 492246479,
+      "Bienes duraderos (inversión)": 103033448
+     }
     },
     {
      "cod": "118",
@@ -432,7 +611,14 @@
        "extracto": "CONCEJO MUNICIPAL En cumplimiento de lo que disponen los Artículos 77, 77 bis y 83, del Código Municipal, el Concejo de Curridabat aprobó, mediante acuerdo Nro. 53, que consta en el artículo 2, capítulo 7 del acta de la sesión ordinaria…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 7781036119,
+      "Remuneraciones": 6184990869,
+      "Materiales y suministros": 398486570,
+      "Bienes duraderos (inversión)": 143150850,
+      "Intereses y amortización": 64132053,
+      "Transferencias": 50597879
+     }
     },
     {
      "cod": "103",
@@ -453,7 +639,13 @@
        "extracto": "MUNICIPALIDAD DE DESAMPARADOS “La Municipalidad de Desamparados comunica que, al no presentarse objeciones ni observaciones a las modificaciones al “Reglamento para la Gestión Integral de Residuos del Cantón de Desamparados”, publicado…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 17801686405,
+      "Remuneraciones": 7376127866,
+      "Materiales y suministros": 342621720,
+      "Transferencias": 297556986,
+      "Bienes duraderos (inversión)": 1220249
+     }
     },
     {
      "cod": "117",
@@ -470,21 +662,31 @@
       {
        "que": "Servicio de Administración de Telefonía",
        "monto": 200000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "51384"
       },
       {
        "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
        "monto": 73292659,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "51384"
       },
       {
        "que": "Remodelación, mantenimiento y reparación de camiones y maquinaría pesada",
        "monto": 600000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "51384"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 519161033,
+      "Remuneraciones": 284210851,
+      "Intereses y amortización": 26398009,
+      "Transferencias": 14400000,
+      "Bienes duraderos (inversión)": 2100000,
+      "Materiales y suministros": 634241
+     }
     },
     {
      "cod": "308",
@@ -510,7 +712,13 @@
        "extracto": "La Municipalidad de El Guarco comunica que mediante acuerdo Nº 181 definitivamente Aprobado de la sesión Nº 049 celebrada por el Concejo Municipal de El Guarco el día 09 de diciembre de 2024, se aprobó lo siguiente: Considerando: 1º—Que en…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2686166277,
+      "Remuneraciones": 1084105775,
+      "Materiales y suministros": 325078982,
+      "Transferencias": 29330652,
+      "Bienes duraderos (inversión)": 5220000
+     }
     },
     {
      "cod": "102",
@@ -531,7 +739,13 @@
        "extracto": "EDICTO Le comunico el acuerdo adoptado por el Concejo Municipal de Escazú en la Sesión Ordinaria Nº048, Acta Nº 072 del 01 de abril de 2025, que indica lo siguiente: ACUERDO AC-148-2025 “Se Acuerda: Con fundamento en las disposiciones de…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 5242666880,
+      "Remuneraciones": 3526594743,
+      "Bienes duraderos (inversión)": 2641500000,
+      "Materiales y suministros": 727766291,
+      "Transferencias": 720000
+     }
     },
     {
      "cod": "602",
@@ -562,7 +776,13 @@
        "extracto": "MUNICIPALIDAD DE ESPARZA La Municipalidad de Esparza por acuerdo de su Honorable Concejo Municipal, en acta N° 91-2025 de sesión ordinaria, efectuada el dieciséis de junio de dos mil veinticinco, artículo III, inciso 7), acordó aprobar en…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 2712987240,
+      "Servicios": 1272911629,
+      "Remuneraciones": 1166243097,
+      "Materiales y suministros": 376023136,
+      "Transferencias": 19978365
+     }
     },
     {
      "cod": "408",
@@ -579,16 +799,21 @@
       {
        "que": "Gestión de Residuos",
        "monto": 286714000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "52444"
       },
       {
        "que": "contrato para limpieza de tanques",
        "monto": 5000000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "52444"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2164673718,
+      "Remuneraciones": 92421526
+     }
     },
     {
      "cod": "611",
@@ -614,7 +839,13 @@
        "extracto": "MUNICIPALIDAD DE GARABITO REGLAMENTO SOBRE EL PROCESO DE DECLARACIÓN DE VEHÍCULOS EN ESTADO DE ABANDONO, EN VÍA PÚBLICA O NO, ASÍ COMO EL TRÁMITE DE DISPOSICIÓN DE ESTE Considerandos: I.—Que la Ley N° 10.599 establece los procedimientos…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 6411320792,
+      "Bienes duraderos (inversión)": 2627302218,
+      "Remuneraciones": 1091283980,
+      "Materiales y suministros": 321803632,
+      "Transferencias": 124068849
+     }
     },
     {
      "cod": "108",
@@ -640,7 +871,12 @@
        "extracto": "El Concejo Municipal del Cantón de Goicoechea en Sesión Ordinaria 18-2025, celebrada el día 05 de mayo de 2025, Artículo IX.III, por unanimidad y con carácter firme se aprobó el por tanto de la moción suscrita por el Síndico Suplente…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 4445969234,
+      "Remuneraciones": 3214084639,
+      "Materiales y suministros": 586814719,
+      "Transferencias": 6927973
+     }
     },
     {
      "cod": "607",
@@ -655,7 +891,12 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 3003529482,
+      "Remuneraciones": 241864349,
+      "Materiales y suministros": 9478424,
+      "Transferencias": 7251254
+     }
     },
     {
      "cod": "203",
@@ -670,7 +911,13 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 5964849840,
+      "Remuneraciones": 682344153,
+      "Materiales y suministros": 101002205,
+      "Bienes duraderos (inversión)": 42780000,
+      "Transferencias": 5129826
+     }
     },
     {
      "cod": "215",
@@ -685,7 +932,12 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 627189158,
+      "Servicios": 234889704,
+      "Materiales y suministros": 129624570,
+      "Transferencias": 1977750
+     }
     },
     {
      "cod": "706",
@@ -700,7 +952,13 @@
      "sicop_fuera": 6,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1186978738,
+      "Remuneraciones": 959588632,
+      "Bienes duraderos (inversión)": 779850000,
+      "Materiales y suministros": 292340154,
+      "Transferencias": 9613596
+     }
     },
     {
      "cod": "401",
@@ -721,7 +979,11 @@
        "extracto": "Acuerdo-MH-CM-SCM-2298-2025, sesión ordinaria del Concejo Municipal N° ciento treinta y cuatro, dos mil veinticinco, celebrada el 2 de diciembre del 2025, aprobó el siguiente reajuste de la Tasa del Servicio de Aseo de Vías y sitios…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 16954242,
+      "Servicios": 165440,
+      "Materiales y suministros": 143523
+     }
     },
     {
      "cod": "511",
@@ -736,7 +998,12 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 315888218,
+      "Remuneraciones": 21851574,
+      "Materiales y suministros": 6631215,
+      "Bienes duraderos (inversión)": 1758174
+     }
     },
     {
      "cod": "304",
@@ -751,7 +1018,13 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 625385716,
+      "Servicios": 625242994,
+      "Materiales y suministros": 63760340,
+      "Intereses y amortización": 39349364,
+      "Transferencias": 3581688
+     }
     },
     {
      "cod": "510",
@@ -766,7 +1039,12 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 972619838,
+      "Servicios": 669618803,
+      "Materiales y suministros": 342343419,
+      "Transferencias": 28396741
+     }
     },
     {
      "cod": "303",
@@ -781,7 +1059,13 @@
      "sicop_fuera": 18,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 8278249831,
+      "Remuneraciones": 2350294956,
+      "Materiales y suministros": 190412142,
+      "Intereses y amortización": 144269280,
+      "Transferencias": 22700412
+     }
     },
     {
      "cod": "120",
@@ -811,7 +1095,13 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 7818877898,
+      "Remuneraciones": 3466298108,
+      "Materiales y suministros": 186296854,
+      "Transferencias": 45622495,
+      "Bienes duraderos (inversión)": 25410929
+     }
     },
     {
      "cod": "701",
@@ -826,7 +1116,12 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 6052505160,
+      "Remuneraciones": 2278218056,
+      "Bienes duraderos (inversión)": 269029110,
+      "Materiales y suministros": 119934700
+     }
     },
     {
      "cod": "214",
@@ -841,7 +1136,13 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 224842065,
+      "Servicios": 139792702,
+      "Materiales y suministros": 121316787,
+      "Intereses y amortización": 22602603,
+      "Bienes duraderos (inversión)": 296874
+     }
     },
     {
      "cod": "705",
@@ -872,7 +1173,13 @@
        "extracto": "Concejo Municipal La Municipalidad de Matina informa que el Concejo Municipal, según el Artículo Octavo de la Sesión Ordinaria número 48, celebrada el día 05 de diciembre del año 2024, acuerda los siguiente: Acuerdo N° 5. 1°—Aprobar las…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 1664837232,
+      "Servicios": 1306539192,
+      "Bienes duraderos (inversión)": 397575000,
+      "Materiales y suministros": 368326571,
+      "Transferencias": 34211283
+     }
     },
     {
      "cod": "115",
@@ -889,17 +1196,20 @@
       {
        "que": "GIRS",
        "monto": 600000000,
-       "periodo": "01-2026"
+       "periodo": "01-2026",
+       "program_id": "50550"
       },
       {
        "que": "PE",
        "monto": 15000000,
-       "periodo": "01-2026"
+       "periodo": "01-2026",
+       "program_id": "50550"
       },
       {
        "que": "GIRS",
        "monto": 120000000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "50550"
       }
      ],
      "gaceta": [
@@ -914,7 +1224,13 @@
        "extracto": "MUNICIPALIDAD DE MONTES DE OCA REGLAMENTO PARA EL USO, MANTENIMIENTO Y PROTECCIÓN DE LOS PARQUES Y ESPACIOS PÚBLICOS DEL CANTÓN DE MONTES DE OCA CAPÍTULO I Disposiciones Generales Artículo 1°—Ámbito de aplicación. El ámbito de aplicación…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 9988505528,
+      "Remuneraciones": 4595491755,
+      "Bienes duraderos (inversión)": 1168403957,
+      "Materiales y suministros": 620613317,
+      "Transferencias": 2352830
+     }
     },
     {
      "cod": "604",
@@ -929,7 +1245,13 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 9988505528,
+      "Remuneraciones": 4595491755,
+      "Bienes duraderos (inversión)": 1168403957,
+      "Materiales y suministros": 620613317,
+      "Transferencias": 2352830
+     }
     },
     {
      "cod": "612",
@@ -950,7 +1272,12 @@
        "extracto": "MUNICIPALIDAD DE MONTEVERDE CONCEJO MUNICIPAL Publicar por una única vez el acuerdo tomado por el Concejo Municipal de la Municipalidad de Monteverde en la sesión ordinaria Nº 85-2025 del 05 de agosto del 2025, en el artículo IX, inciso c…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 437811820,
+      "Remuneraciones": 195546808,
+      "Materiales y suministros": 15334185,
+      "Bienes duraderos (inversión)": 11048820
+     }
     },
     {
      "cod": "107",
@@ -967,17 +1294,20 @@
       {
        "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
        "monto": 40400000,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "53223"
       },
       {
        "que": "Bolsas de basura",
        "monto": 28000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "53223"
       },
       {
        "que": "Bolsas de basura",
        "monto": 7600,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "53223"
       }
      ],
      "gaceta": [
@@ -987,7 +1317,12 @@
        "extracto": "EDICTO 01-2026 SECRETARÍA CONCEJO MUNICIPAL – MUNICIPALIDAD DE MORA El Concejo Municipal del cantón de Mora, en cumplimiento de lo dispuesto en el artículo 12 de la Ley N° 8839, “Ley para la Gestión Integral de Residuos”, y el artículo 21…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2812503847,
+      "Remuneraciones": 344532854,
+      "Materiales y suministros": 19245258,
+      "Transferencias": 850166
+     }
     },
     {
      "cod": "114",
@@ -1013,7 +1348,12 @@
        "extracto": "El Concejo Municipal de Moravia informa mediante acuerdo 0659-2025, lo siguiente: Que de conformidad con las recomendaciones del Ing. Daniel Barquero Quirós, Gestor Ambiental Municipal y la normativa aplicable, se acuerda fijar como fecha…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 3247624615,
+      "Remuneraciones": 2943670148,
+      "Materiales y suministros": 198299042,
+      "Transferencias": 27254589
+     }
     },
     {
      "cod": "509",
@@ -1028,7 +1368,12 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 653591388,
+      "Remuneraciones": 97136803,
+      "Materiales y suministros": 5380090,
+      "Transferencias": 2646363
+     }
     },
     {
      "cod": "206",
@@ -1049,7 +1394,12 @@
        "extracto": "Publicación. Ajuste de Tarifas del Servicio de Recolección de Basura de la Municipalidad de Naranjo. De conformidad con el artículo 53, inciso b) del Código Municipal, me permito transcribir y notificar el acuerdo SO-92-23-2025, adoptado…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 5153960739,
+      "Remuneraciones": 1227527355,
+      "Transferencias": 470266592,
+      "Materiales y suministros": 98655402
+     }
     },
     {
      "cod": "502",
@@ -1064,7 +1414,12 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 3864779540,
+      "Remuneraciones": 394999514,
+      "Materiales y suministros": 171672630,
+      "Bienes duraderos (inversión)": 143139819
+     }
     },
     {
      "cod": "307",
@@ -1091,11 +1446,11 @@
       }
      ],
      "partidas": {
-      "Servicios": 1278957695,
-      "Remuneraciones": 670174935,
-      "Intereses y amortización": 311602050,
-      "Materiales y suministros": 220724608,
-      "Bienes duraderos (inversión)": 180967710
+      "Servicios": 3836873084,
+      "Remuneraciones": 2010524804,
+      "Intereses y amortización": 934806150,
+      "Materiales y suministros": 662173823,
+      "Bienes duraderos (inversión)": 542903130
      }
     },
     {
@@ -1111,7 +1466,13 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2724286471,
+      "Remuneraciones": 410760605,
+      "Materiales y suministros": 36247651,
+      "Bienes duraderos (inversión)": 3435886,
+      "Transferencias": 1379096
+     }
     },
     {
      "cod": "605",
@@ -1126,7 +1487,12 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 4590317798,
+      "Remuneraciones": 426391441,
+      "Materiales y suministros": 33719415,
+      "Transferencias": 11406963
+     }
     },
     {
      "cod": "207",
@@ -1143,17 +1509,20 @@
       {
        "que": "Recarga de extintores, mantenimiento y confección de Uniformes, pago de basura",
        "monto": 494834633,
-       "periodo": "12-2026"
+       "periodo": "12-2026",
+       "program_id": "48545"
       },
       {
        "que": "Mejoras y mantenimiento al camión y montacargas utilizado para recolección de reciclaje y compostaje.",
        "monto": 26118020,
-       "periodo": "12-2026"
+       "periodo": "12-2026",
+       "program_id": "48545"
       },
       {
        "que": "Sustitución de la malla perimetral del centro de acopio para mejorar la seguridad y la infraestructura.",
        "monto": 21500000,
-       "periodo": "12-2026"
+       "periodo": "12-2026",
+       "program_id": "48545"
       }
      ],
      "gaceta": [
@@ -1163,7 +1532,13 @@
        "extracto": "MUNICIPALIDAD DE PALMARES El Concejo Municipal de Palmares en acuerdo ACM-09-40-2025, de la Sesión ordinaria N° 40, Cap.III, art. 6, de fecha 03 de febrero del 2025, aprobó modificar el Artículo 4 y 15 del Reglamento al Plan Municipal para…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2752975324,
+      "Remuneraciones": 126171557,
+      "Bienes duraderos (inversión)": 15047456,
+      "Transferencias": 14993387,
+      "Materiales y suministros": 9587807
+     }
     },
     {
      "cod": "302",
@@ -1184,7 +1559,14 @@
        "extracto": "CERTIFICACIÓN MUPA-SECON-CERT-54-2026 La suscrita, Cinthya María Fernández Montenegro, Secretaria del Concejo Municipal, de la Municipalidad de Paraíso, de conformidad con la potestad que me otorga el Código Municipal, Ley 7794 y sus…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 4216522989,
+      "Remuneraciones": 2755849817,
+      "Materiales y suministros": 471663935,
+      "Intereses y amortización": 448355484,
+      "Transferencias": 268793530,
+      "Bienes duraderos (inversión)": 235511191
+     }
     },
     {
      "cod": "609",
@@ -1199,7 +1581,12 @@
      "sicop_fuera": 2,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 3742760316,
+      "Remuneraciones": 210922908,
+      "Bienes duraderos (inversión)": 113040215,
+      "Materiales y suministros": 50761619
+     }
     },
     {
      "cod": "702",
@@ -1216,21 +1603,30 @@
       {
        "que": "Gestión de residuos sólidos",
        "monto": 274965194,
-       "periodo": "10-2026"
+       "periodo": "10-2026",
+       "program_id": "67825"
       },
       {
        "que": "ÚTILES Y MATERIALES DE  LIMPIEZA",
        "monto": 1500000,
-       "periodo": "07-2026"
+       "periodo": "07-2026",
+       "program_id": "57005"
       },
       {
        "que": "ÚTILES Y MATERIALES DE LIMPIEZA",
        "monto": 1500000,
-       "periodo": "07-2026"
+       "periodo": "07-2026",
+       "program_id": "57005"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 4949043095,
+      "Remuneraciones": 2069373972,
+      "Bienes duraderos (inversión)": 1109201630,
+      "Materiales y suministros": 375141121,
+      "Transferencias": 2230754
+     }
     },
     {
      "cod": "208",
@@ -1245,7 +1641,11 @@
      "sicop_fuera": 9,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2360425853,
+      "Remuneraciones": 562884405,
+      "Materiales y suministros": 90413010
+     }
     },
     {
      "cod": "613",
@@ -1262,12 +1662,14 @@
       {
        "que": "Servicios de gestion y apoyo",
        "monto": 133600000,
-       "periodo": "01-2026"
+       "periodo": "01-2026",
+       "program_id": "48482"
       },
       {
        "que": "Útiles, materiales y suministros diversos",
        "monto": 3002328,
-       "periodo": "01-2026"
+       "periodo": "01-2026",
+       "program_id": "48482"
       }
      ],
      "gaceta": [
@@ -1277,7 +1679,11 @@
        "extracto": "CONCEJO MUNICIPAL EDICTO Publicar por una única vez, se comunica el acuerdo adoptado por el Concejo Municipal de Puerto Jiménez, según el artículo noveno de la sesión ordinaria número 37, celebrada el día 22 de marzo del año 2025, que…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1305914609,
+      "Materiales y suministros": 7953655,
+      "Remuneraciones": 0
+     }
     },
     {
      "cod": "601",
@@ -1298,7 +1704,13 @@
        "extracto": "MUNICIPALIDAD DE PUNTARENAS El Concejo Municipal en la Sesión Ordinaria N°64, en su artículo 5° Inciso b, celebrada el día 13 de febrero de 2025, aprueba: Reglamento a los artículos 84, 85, 85 bis y 85 ter del Código Municipal para el…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2396650635,
+      "Remuneraciones": 1667955836,
+      "Bienes duraderos (inversión)": 1332497470,
+      "Materiales y suministros": 678364139,
+      "Transferencias": 33198308
+     }
     },
     {
      "cod": "104",
@@ -1354,7 +1766,10 @@
        "extracto": "ACTUALIZACIÓN DE TASAS 2026 La Municipalidad de Puriscal comunica que mediante Acuerdo No.09-97-2025, celebrado el día 14 de agosto del año 2025, el Concejo Municipal de Puriscal aprueba la Actualización de Tasas para el año 2026, las…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 3427875180,
+      "Remuneraciones": 218746554
+     }
     },
     {
      "cod": "119",
@@ -1375,7 +1790,13 @@
        "extracto": "CONSEJO MUNICIPAL EDICTO SUBPROCESO DE GESTIÓN AMBIENTAL. La oficina de Gestión Ambiental de la Municipalidad de Pérez Zeledón en apego al acuerdo 04) de la sesión ordinaria 085-2025 del Concejo Municipal, celebrada el día 16 de setiembre…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 3569660958,
+      "Remuneraciones": 2929089713,
+      "Bienes duraderos (inversión)": 750189564,
+      "Materiales y suministros": 660217977,
+      "Transferencias": 49989712
+     }
     },
     {
      "cod": "606",
@@ -1396,7 +1817,10 @@
        "extracto": "Municipalidad de Quepos con el fin de dar cumplimiento a la Ley 8839 (Ley de Gestión Integral de Residuos), convoca a Audiencia Pública que se celebrará el jueves 29 de enero de 2026 a las 15:00 horas, en el Salón de Sesiones del Concejo…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 4380000000,
+      "Materiales y suministros": 20580000
+     }
     },
     {
      "cod": "216",
@@ -1413,17 +1837,20 @@
       {
        "que": "Gestión de Residuos Sólidos, Servicios Sociales",
        "monto": 8560896,
-       "periodo": "08-2026"
+       "periodo": "08-2026",
+       "program_id": "64745"
       },
       {
        "que": "Modifica las líneas 8, 19, 25, 43  del plan de compras del periodo ordinario para el periodo 2026, reduce mant",
        "monto": 2000000,
-       "periodo": "05-2026"
+       "periodo": "05-2026",
+       "program_id": "57423"
       },
       {
        "que": "Servicio de Recolección de desechos sólidos",
        "monto": 15000000,
-       "periodo": "05-2026"
+       "periodo": "05-2026",
+       "program_id": "51856"
       }
      ],
      "gaceta": [
@@ -1448,7 +1875,13 @@
        "extracto": "CONCEJO MUNICIPAL DE RÍO CUARTO De conformidad con lo dispuesto en el artículo 43 del Código Municipal y según acuerdo del Concejo Municipal del cantón de Río Cuarto tomado en el artículo N° V, acuerdo N° 06 de la Sesión Ordinaria N°…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 815179036,
+      "Remuneraciones": 195751599,
+      "Servicios": 185848736,
+      "Materiales y suministros": 44377908,
+      "Transferencias": 3037413
+     }
     },
     {
      "cod": "210",
@@ -1463,7 +1896,14 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 2150529911,
+      "Servicios": 1337427151,
+      "Materiales y suministros": 497260483,
+      "Intereses y amortización": 371150557,
+      "Transferencias": 34515850,
+      "Bienes duraderos (inversión)": 31550404
+     }
     },
     {
      "cod": "406",
@@ -1478,7 +1918,13 @@
      "sicop_fuera": 64,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2669425551,
+      "Remuneraciones": 1613105579,
+      "Materiales y suministros": 391310278,
+      "Transferencias": 92377068,
+      "Bienes duraderos (inversión)": 35940000
+     }
     },
     {
      "cod": "101",
@@ -1514,7 +1960,13 @@
        "extracto": "ACTUALIZACIÓN DE LAS TARIFAS POR LOS SERVICIOS DE INHUMACIÓN, EXHUMACIÓN, MANTENIMIENTO Y ALQUILER DE NICHOS, QUE PRESTA LA MUNICIPALIDAD DE SAN JOSÉ, EN LOS CEMENTERIOS Acuerdo 8, Artículo IV de la Sesión ordinaria N° 067, celebrada por…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 9592927039,
+      "Remuneraciones": 7456576288,
+      "Bienes duraderos (inversión)": 2441677367,
+      "Materiales y suministros": 1244501129,
+      "Transferencias": 796656577
+     }
     },
     {
      "cod": "204",
@@ -1529,7 +1981,12 @@
      "sicop_fuera": 1,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 235278398,
+      "Bienes duraderos (inversión)": 120000000,
+      "Remuneraciones": 53891261,
+      "Materiales y suministros": 1310040
+     }
     },
     {
      "cod": "409",
@@ -1546,17 +2003,20 @@
       {
        "que": "Feb-26",
        "monto": 221759000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "48090"
       },
       {
        "que": "Feb-26",
        "monto": 96334551,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "48090"
       },
       {
        "que": "Feb-26",
        "monto": 569050000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "48090"
       }
      ],
      "gaceta": [
@@ -1566,7 +2026,11 @@
        "extracto": "Municipalidad de San Pablo de Heredia convoca a audiencia pública el día viernes 12 de febrero de 2026 al ser las 17:00 horas, sita en el Centro Cultural de San Pablo de Heredia, a fin de exponer el Plan Municipal de Gestión Integral de…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 9373568144,
+      "Remuneraciones": 289998413,
+      "Materiales y suministros": 29528010
+     }
     },
     {
      "cod": "405",
@@ -1607,7 +2071,13 @@
        "extracto": "MUNICIPALIDAD DE SAN RAFAEL DE HEREDIA Concejo Municipal El Concejo Municipal en sesión ordinaria 55-2024 celebrada el 09 de diciembre del 2024, mediante acuerdo N° 9, acordó: 1º—Aprobar el dictamen N° 10-CAJ-2024. 2º—Instruir a la señora…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 5488160912,
+      "Remuneraciones": 1878108535,
+      "Bienes duraderos (inversión)": 805887891,
+      "Materiales y suministros": 138037650,
+      "Transferencias": 5713830
+     }
     },
     {
      "cod": "202",
@@ -1624,17 +2094,20 @@
       {
        "que": "Incluye además contenedores de madera plástica, útiles y materiales de limpieza,  escobas, mopas, trapos, espo",
        "monto": 10450000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "54103"
       },
       {
        "que": "Adquisición de composteras, para desarrollar el programa de manejo de residuos organicos desde la fuente, Comp",
        "monto": 22000000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "54103"
       },
       {
        "que": "Servicio  de  Recolección  de  los Residuos  Sólidos  Ordinarios  para  la  Municipalidad  de  San  Ramón,  en",
        "monto": 1,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "54103"
       }
      ],
      "gaceta": [
@@ -1649,7 +2122,14 @@
        "extracto": "MUNICIPALIDAD DE SAN RAMÓN CONCEJO MUNICIPAL Que el Concejo Municipal, en Sesión N° 133 Extraordinaria del 31 de octubre del 2025, mediante Acuerdo Nº 07, aprobó la moción presentada por la Alcaldía municipal de San Ramón, acogida por el…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 9755518295,
+      "Materiales y suministros": 2161117480,
+      "Remuneraciones": 1231885451,
+      "Bienes duraderos (inversión)": 432819047,
+      "Intereses y amortización": 51243155,
+      "Transferencias": 42062215
+     }
     },
     {
      "cod": "109",
@@ -1664,7 +2144,13 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Transferencias": 4306712364,
+      "Remuneraciones": 3812262277,
+      "Servicios": 3696975877,
+      "Materiales y suministros": 978864148,
+      "Bienes duraderos (inversión)": 957062984
+     }
     },
     {
      "cod": "404",
@@ -1681,16 +2167,24 @@
       {
        "que": "Eliminación de documentos",
        "monto": 600000,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "55449"
       },
       {
        "que": "Rutas recolección de valorizables comercial (orgánicos)",
        "monto": 35000000,
-       "periodo": "07-2026"
+       "periodo": "07-2026",
+       "program_id": "55449"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2080358285,
+      "Remuneraciones": 45871759,
+      "Materiales y suministros": 14124255,
+      "Transferencias": 5959536,
+      "Bienes duraderos (inversión)": 719760
+     }
     },
     {
      "cod": "503",
@@ -1705,7 +2199,14 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 11948597946,
+      "Remuneraciones": 8434132841,
+      "Bienes duraderos (inversión)": 4090124560,
+      "Transferencias": 2022288667,
+      "Materiales y suministros": 1317243974,
+      "Intereses y amortización": 427969661
+     }
     },
     {
      "cod": "403",
@@ -1722,17 +2223,20 @@
       {
        "que": "Depósito y Tratamiento de Residuos",
        "monto": 200250000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "66727"
       },
       {
        "que": "Basurero",
        "monto": 50000,
-       "periodo": "07-2026"
+       "periodo": "07-2026",
+       "program_id": "66727"
       },
       {
        "que": "Compra de estañones para recolección residuos",
        "monto": 300000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "66727"
       }
      ],
      "gaceta": [
@@ -1742,7 +2246,13 @@
        "extracto": "La Secretaría del Concejo Municipal comunica, que mediante el Acuerdo Municipal tomado bajo el Artículo VII, inciso 2 de la sesión ordinaria Nº 25-2026, celebrada el martes 28 de abril del 2026. El Concejo Municipal, en apego a lo indicado…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1729688338,
+      "Remuneraciones": 1620586275,
+      "Materiales y suministros": 696866426,
+      "Intereses y amortización": 413609959,
+      "Transferencias": 39292271
+     }
     },
     {
      "cod": "410",
@@ -1758,10 +2268,10 @@
      "sicop_ejemplos": [],
      "gaceta": [],
      "partidas": {
-      "Servicios": 3131865080,
-      "Remuneraciones": 177246812,
-      "Bienes duraderos (inversión)": 167514395,
-      "Materiales y suministros": 13370903
+      "Servicios": 6263730160,
+      "Remuneraciones": 354493623,
+      "Bienes duraderos (inversión)": 335028789,
+      "Materiales y suministros": 26741805
      }
     },
     {
@@ -1779,21 +2289,30 @@
       {
        "que": "Servicios de asesoría de ciencias medioambientales",
        "monto": 6000000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "50526"
       },
       {
        "que": "Contenedor (basurero) para residuos o forros rígidos",
        "monto": 5000000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "50526"
       },
       {
        "que": "Servicios de tratamiento químico",
        "monto": 3600000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "50526"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 647773614,
+      "Remuneraciones": 171795887,
+      "Bienes duraderos (inversión)": 71874665,
+      "Materiales y suministros": 20792602,
+      "Transferencias": 2361741
+     }
     },
     {
      "cod": "703",
@@ -1824,7 +2343,12 @@
        "extracto": "Actualización tasa servicio de recolección y transporte de residuos sólidos El Concejo Municipal de Siquirres, en sesión ordinaria Nº 82 celebrada el 23 de noviembre 2021 mediante el acuerdo Nº 2058-23-11-2021 acordó por unanimidad y en…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 3262832101,
+      "Remuneraciones": 2579894592,
+      "Materiales y suministros": 499555060,
+      "Transferencias": 182699582
+     }
     },
     {
      "cod": "704",
@@ -1850,7 +2374,12 @@
        "extracto": "Que mediante sesión ordinaria Nº 67 del 7 de agosto de 2025, el Concejo Municipal de Talamanca adoptó Acuerdo #2, que indica lo siguiente: Moción presentada por el regidor Freddy Soto Álvarez, secundada por la Licda. Yahaira Mora Blanco…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1949821343,
+      "Remuneraciones": 1566065102,
+      "Materiales y suministros": 434791367,
+      "Intereses y amortización": 379999923
+     }
     },
     {
      "cod": "105",
@@ -1865,7 +2394,12 @@
      "sicop_fuera": 2,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 772192674,
+      "Servicios": 626979851,
+      "Materiales y suministros": 245052694,
+      "Bienes duraderos (inversión)": 84942839
+     }
     },
     {
      "cod": "113",
@@ -1880,7 +2414,13 @@
      "sicop_fuera": 2,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 4681841720,
+      "Remuneraciones": 1166174242,
+      "Materiales y suministros": 175532207,
+      "Transferencias": 83568483,
+      "Bienes duraderos (inversión)": 83125977
+     }
     },
     {
      "cod": "508",
@@ -1906,7 +2446,14 @@
        "extracto": "La Municipalidad de Tilarán, conforme lo establece el artículo 83 del Código Municipal, Ley 7794, y en atención al acuerdo municipal tomado por el Concejo Municipal en la sesión ordinaria N° 51 del 22 de abril de 2025, comunica a la…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1802850136,
+      "Remuneraciones": 1203180671,
+      "Materiales y suministros": 344945896,
+      "Intereses y amortización": 238297231,
+      "Bienes duraderos (inversión)": 111737122,
+      "Transferencias": 1219140
+     }
     },
     {
      "cod": "305",
@@ -1923,7 +2470,8 @@
       {
        "que": "Sobres, sacos o bolsas de empaquetado",
        "monto": 7072500,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "48704"
       }
      ],
      "gaceta": [
@@ -1943,7 +2491,14 @@
        "extracto": "MUNICIPALIDAD DE TURRIALBA COMUNICA: Municipalidad de Turrialba.—El Concejo Municipal de Turrialba con base en las atribuciones dispuestas en los artículos 169 y 170 de la Constitución Política de Costa Rica, Código Municipal en sus…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 2512696787,
+      "Servicios": 692276406,
+      "Materiales y suministros": 570538763,
+      "Bienes duraderos (inversión)": 567062194,
+      "Intereses y amortización": 263249266,
+      "Transferencias": 5407156
+     }
     },
     {
      "cod": "116",
@@ -1958,7 +2513,12 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 452947962,
+      "Remuneraciones": 194595386,
+      "Materiales y suministros": 21033872,
+      "Bienes duraderos (inversión)": 16150500
+     }
     },
     {
      "cod": "213",
@@ -1975,12 +2535,14 @@
       {
        "que": "Recolección, destrucción, transformación o eliminación de desecho o basuras",
        "monto": 140000000,
-       "periodo": "01-2026"
+       "periodo": "01-2026",
+       "program_id": "51425"
       },
       {
        "que": "Guantes anti cortes y rasgaduras",
        "monto": 1000000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "51425"
       }
      ],
      "gaceta": [
@@ -1990,7 +2552,13 @@
        "extracto": "La Municipalidad de Upala, conforme al acuerdo No. 013 de la sesión No. 0167-2026 celebrada por el Concejo Municipal de Upala el 09 de abril de 2026, convoca a audiencia pública presencial de la propuesta que se detalla a continuación:…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 2346587234,
+      "Remuneraciones": 546018562,
+      "Materiales y suministros": 352528935,
+      "Intereses y amortización": 110104320,
+      "Bienes duraderos (inversión)": 17953200
+     }
     },
     {
      "cod": "111",
@@ -2020,14 +2588,20 @@
      "sicop_fuera": 5,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1297409449,
+      "Remuneraciones": 275150532,
+      "Materiales y suministros": 21809863,
+      "Transferencias": 2764698,
+      "Bienes duraderos (inversión)": 900000
+     }
     }
    ]
   },
   "seguridad": {
    "etiqueta": "Seguridad y policía municipal",
    "intro": "Cada vez más municipalidades arman su propia policía, en vez de depender solo de Fuerza Pública. Acá se ve si lo hacen con planilla y patrullas propias o contratando un servicio de vigilancia privada.",
-   "aviso_partidas": "La página del SIPP que trae el desglose por partida corta a las 10.000 filas, y esas se consumen con dos municipalidades. Por eso el desglose existe hoy solo para las que alcanzó la bajada.",
+   "aviso_partidas": "La página del SIPP que trae el desglose por partida corta a las 10.000 filas por municipalidad-año, así que se bajó una municipalidad a la vez. En las más grandes (San José, por ejemplo) el tope igual se alcanza antes de terminar el año, así que su desglose puede quedar incompleto.",
    "pais": {
     "monto": 36167702016,
     "presupuesto": 1042485409718,
@@ -2039,7 +2613,14 @@
     "con_gaceta": 13,
     "con_sicop": 28
    },
-   "partidas_cubiertas": [],
+   "partidas_cubiertas": [
+    "MUNICIPALIDAD DE ALAJUELA",
+    "MUNICIPALIDAD DE BARVA",
+    "MUNICIPALIDAD DE DOTA",
+    "MUNICIPALIDAD DE ESCAZU",
+    "MUNICIPALIDAD DE SAN CARLOS",
+    "MUNICIPALIDAD DE SANTA ANA"
+   ],
    "cantones": [
     {
      "cod": "507",
@@ -2086,16 +2667,21 @@
       {
        "que": "Cámaras de seguridad",
        "monto": 3000000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "49019"
       },
       {
        "que": "Servicio de instalación y mantenimiento del sistema de calefacción, refrigeración y aire acondicionado HVAC",
        "monto": 2000000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "49019"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 93627250,
+      "Servicios": 2543589
+     }
     },
     {
      "cod": "110",
@@ -2207,7 +2793,10 @@
      "sicop_fuera": 116,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 12631387,
+      "Servicios": 380957
+     }
     },
     {
      "cod": "407",
@@ -2224,17 +2813,20 @@
       {
        "que": "Policía Municipal",
        "monto": 1100000,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "61667"
       },
       {
        "que": "Policía Municipal",
        "monto": 1400000,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "61667"
       },
       {
        "que": "Policía Municipal",
        "monto": 8500000,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "61667"
       }
      ],
      "gaceta": [
@@ -2291,7 +2883,8 @@
       {
        "que": "Cámaras de seguridad",
        "monto": 9500000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "51965"
       }
      ],
      "gaceta": [
@@ -2391,7 +2984,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 3624
+     }
     },
     {
      "cod": "308",
@@ -2421,7 +3016,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 8340837276
+     }
     },
     {
      "cod": "602",
@@ -2453,12 +3050,14 @@
       {
        "que": "Compra de uniformes para el personal de Policia Municipal",
        "monto": 1871044,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "52444"
       },
       {
        "que": "Reloj marcadores Policia Municipal y Cementerio",
        "monto": 1000000,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "52444"
       }
      ],
      "gaceta": [],
@@ -2520,17 +3119,20 @@
       {
        "que": "Cámaras de seguridad",
        "monto": 12200690,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "53563"
       },
       {
        "que": "Cámaras de seguridad",
        "monto": 2220371,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "53563"
       },
       {
        "que": "Cámaras de seguridad",
        "monto": 5205685,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "53563"
       }
      ],
      "gaceta": [],
@@ -2626,7 +3228,8 @@
       {
        "que": "Servicio de mantenimiento de edificio",
        "monto": 6000000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "51504"
       }
      ],
      "gaceta": [],
@@ -2803,7 +3406,8 @@
       {
        "que": "Servicio de alquiler de equipo de monitoreo y seguridad",
        "monto": 59839240,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "53223"
       }
      ],
      "gaceta": [],
@@ -2929,12 +3533,14 @@
       {
        "que": "CÁMARA DE SEGURIDAD, TIPO DOMO, RESOLUCIÓN 2280X 1620 Mpx ( 2 LENTES) CONECTIVIDAD INALÁMBRICA WI-FI, USO EN E",
        "monto": 300000,
-       "periodo": "12-2026"
+       "periodo": "12-2026",
+       "program_id": "68065"
       },
       {
        "que": "Pago anual de mantenimiento a la red de comunicaciones del proyecto de videovigilancia.",
        "monto": 5500000,
-       "periodo": "09-2026"
+       "periodo": "09-2026",
+       "program_id": "49604"
       }
      ],
      "gaceta": [],
@@ -3096,7 +3702,8 @@
       {
        "que": "Servicio de Recolección de desechos sólidos, Servicio Mantenimiento de parques",
        "monto": 10498510,
-       "periodo": "09-2026"
+       "periodo": "09-2026",
+       "program_id": "64745"
       }
      ],
      "gaceta": [
@@ -3126,7 +3733,13 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 919106767,
+      "Remuneraciones": 572559886,
+      "Bienes duraderos (inversión)": 49146266,
+      "Materiales y suministros": 38562560,
+      "Transferencias": 882271
+     }
     },
     {
      "cod": "406",
@@ -3199,17 +3812,20 @@
       {
        "que": "Apr-26",
        "monto": 6000000,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "48090"
       },
       {
        "que": "Feb-26",
        "monto": 52000000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "48090"
       },
       {
        "que": "Apr-26",
        "monto": 9000000,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "48090"
       }
      ],
      "gaceta": [],
@@ -3260,17 +3876,20 @@
       {
        "que": "Servicios Generales. Suministro e instalación de aires acondicionados para instalaciones del CECUDI (Se requie",
        "monto": 4800000,
-       "periodo": "05-2026"
+       "periodo": "05-2026",
+       "program_id": "58565"
       },
       {
        "que": "Servicios Generales. Suministro e instalación de aires acondicionados para instalaciones del CECUDI (Se requie",
        "monto": 4800000,
-       "periodo": "05-2026"
+       "periodo": "05-2026",
+       "program_id": "58565"
       },
       {
        "que": "Policia Municipal. Compra de Computadora",
        "monto": 4000000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "58565"
       }
      ],
      "gaceta": [
@@ -3280,7 +3899,9 @@
        "extracto": "CONCEJO MUNICIPAL El Concejo Municipal de Santa Ana en la Sesión Ordinaria N° 80, celebrada el 11 de noviembre de 2025, en el Artículo VI, Iniciativas de la Alcaldía, Acuerdo número 09, aprobó definitivamente con 07 votos lo siguiente: a)…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 238309578
+     }
     },
     {
      "cod": "404",
@@ -3327,17 +3948,20 @@
       {
        "que": "Equipamiento de cocina para Policía Municipal",
        "monto": 150000,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "66727"
       },
       {
        "que": "Barricadas",
        "monto": 2565000,
-       "periodo": "09-2026"
+       "periodo": "09-2026",
+       "program_id": "66727"
       },
       {
        "que": "Reductores de velocidad",
        "monto": 818000,
-       "periodo": "09-2026"
+       "periodo": "09-2026",
+       "program_id": "66727"
       }
      ],
      "gaceta": [],
@@ -3469,17 +4093,20 @@
       {
        "que": "Licencias para Software",
        "monto": 355416,
-       "periodo": "08-2026"
+       "periodo": "08-2026",
+       "program_id": "64085"
       },
       {
        "que": "Cámaras de seguridad",
        "monto": 6881527,
-       "periodo": "07-2026"
+       "periodo": "07-2026",
+       "program_id": "57519"
       },
       {
        "que": "Grabadoras de sonido o vídeo de vigilancia",
        "monto": 2000000,
-       "periodo": "07-2026"
+       "periodo": "07-2026",
+       "program_id": "57519"
       }
      ],
      "gaceta": [
@@ -3521,7 +4148,8 @@
       {
        "que": "Servicio de alquiler de equipo de monitoreo y seguridad",
        "monto": 25000000,
-       "periodo": "04-2026"
+       "periodo": "04-2026",
+       "program_id": "51425"
       }
      ],
      "gaceta": [
@@ -3568,7 +4196,7 @@
   "alcantarillado": {
    "etiqueta": "Alcantarillado y aguas residuales",
    "intro": "El alcantarillado sanitario es obra cara y de años: acá se ve qué tanto pesa en el presupuesto de esta municipalidad y si lo opera ella misma o lo tiene delegado (a AyA, casi siempre).",
-   "aviso_partidas": "La página del SIPP que trae el desglose por partida corta a las 10.000 filas, y esas se consumen con dos municipalidades. Por eso el desglose existe hoy solo para las que alcanzó la bajada.",
+   "aviso_partidas": "La página del SIPP que trae el desglose por partida corta a las 10.000 filas por municipalidad-año, así que se bajó una municipalidad a la vez. En las más grandes (San José, por ejemplo) el tope igual se alcanza antes de terminar el año, así que su desglose puede quedar incompleto.",
    "pais": {
     "monto": 25837586013,
     "presupuesto": 1042485409718,
@@ -3581,7 +4209,53 @@
     "con_sicop": 29
    },
    "partidas_cubiertas": [
-    "MUNICIPALIDAD DE OREAMUNO"
+    "MUNICIPALIDAD DE ABANGARES",
+    "MUNICIPALIDAD DE ALAJUELA",
+    "MUNICIPALIDAD DE ALVARADO DE PACAYAS",
+    "MUNICIPALIDAD DE ATENAS",
+    "MUNICIPALIDAD DE BARVA",
+    "MUNICIPALIDAD DE BELEN",
+    "MUNICIPALIDAD DE CARTAGO",
+    "MUNICIPALIDAD DE CORREDORES",
+    "MUNICIPALIDAD DE CURRIDABAT",
+    "MUNICIPALIDAD DE DESAMPARADOS",
+    "MUNICIPALIDAD DE DOTA",
+    "MUNICIPALIDAD DE ESCAZU",
+    "MUNICIPALIDAD DE ESPARZA",
+    "MUNICIPALIDAD DE FLORES",
+    "MUNICIPALIDAD DE GARABITO",
+    "MUNICIPALIDAD DE GOICOECHEA",
+    "MUNICIPALIDAD DE GUACIMO",
+    "MUNICIPALIDAD DE JIMENEZ",
+    "MUNICIPALIDAD DE LA UNION",
+    "MUNICIPALIDAD DE LIBERIA",
+    "MUNICIPALIDAD DE MATINA",
+    "MUNICIPALIDAD DE MONTES DE OCA",
+    "MUNICIPALIDAD DE MONTES DE ORO",
+    "MUNICIPALIDAD DE MORA",
+    "MUNICIPALIDAD DE NICOYA",
+    "MUNICIPALIDAD DE OREAMUNO",
+    "MUNICIPALIDAD DE OROTINA",
+    "MUNICIPALIDAD DE OSA",
+    "MUNICIPALIDAD DE PALMARES",
+    "MUNICIPALIDAD DE PARAISO",
+    "MUNICIPALIDAD DE POCOCI",
+    "MUNICIPALIDAD DE PUNTARENAS",
+    "MUNICIPALIDAD DE PURISCAL",
+    "MUNICIPALIDAD DE QUEPOS",
+    "MUNICIPALIDAD DE SAN ISIDRO DE HEREDIA",
+    "MUNICIPALIDAD DE SAN JOSE",
+    "MUNICIPALIDAD DE SAN PABLO DE HEREDIA",
+    "MUNICIPALIDAD DE SAN RAFAEL DE HEREDIA",
+    "MUNICIPALIDAD DE SANTA ANA",
+    "MUNICIPALIDAD DE SANTA CRUZ",
+    "MUNICIPALIDAD DE SANTO DOMINGO DE HEREDIA",
+    "MUNICIPALIDAD DE SIQUIRRES",
+    "MUNICIPALIDAD DE TARRAZU",
+    "MUNICIPALIDAD DE TILARAN",
+    "MUNICIPALIDAD DE TURRIALBA",
+    "MUNICIPALIDAD DE UPALA",
+    "MUNICIPALIDAD DE ZARCERO"
    ],
    "cantones": [
     {
@@ -3597,7 +4271,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 30600000
+     }
     },
     {
      "cod": "112",
@@ -3629,17 +4305,20 @@
       {
        "que": "Servicio de construcción de línea de alcantarillado",
        "monto": 25000000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "49019"
       },
       {
        "que": "Ingeniería de aguas residuales",
        "monto": 5000000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "49019"
       },
       {
        "que": "Marcos con tapa de alcantarilla",
        "monto": 3000000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "49019"
       }
      ],
      "gaceta": [
@@ -3654,7 +4333,14 @@
        "extracto": "MUNICIPALIDAD DE ALAJUELA REGLAMENTO DEL SERVICIO DE ALCANTARILLADO PLUVIAL DE LA MUNICIPALIDAD DE ALAJUELA De conformidad con el artículo 43 del Código Municipal y según el acuerdo del Concejo Municipal tomado en el artículo 1, capítulo…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 3789426281,
+      "Servicios": 2400861110,
+      "Remuneraciones": 1388866963,
+      "Intereses y amortización": 1146273410,
+      "Materiales y suministros": 471189377,
+      "Transferencias": 75546763
+     }
     },
     {
      "cod": "110",
@@ -3684,7 +4370,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Materiales y suministros": 12034998
+     }
     },
     {
      "cod": "106",
@@ -3714,7 +4402,10 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 24166421,
+      "Materiales y suministros": 0
+     }
     },
     {
      "cod": "504",
@@ -3744,7 +4435,9 @@
      "sicop_fuera": 4,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 355258391
+     }
     },
     {
      "cod": "407",
@@ -3761,17 +4454,20 @@
       {
        "que": "Alcantarillado Sanitario",
        "monto": 1000000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "61667"
       },
       {
        "que": "Alcantarillado Sanitario",
        "monto": 7500000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "61667"
       },
       {
        "que": "Alcantarillado Sanitario",
        "monto": 500000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "61667"
       }
      ],
      "gaceta": [
@@ -3786,7 +4482,12 @@
        "extracto": "MUNICIPALIDAD DE BELÉN CONCEJO MUNICIPAL La suscrita Secretaría del Concejo Municipal de Belén, le notifica el acuerdo tomado, en la Sesión Ordinaria No.13-2025, Articulo 8, celebrada el cuatro de marzo del dos mil veinticinco y ratificada…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 1453289159,
+      "Servicios": 942861305,
+      "Remuneraciones": 266313416,
+      "Materiales y suministros": 897786
+     }
     },
     {
      "cod": "603",
@@ -3839,21 +4540,31 @@
       {
        "que": "Grasa",
        "monto": 200000,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "51965"
       },
       {
        "que": "Servicio de alquiler de camiones de carga, remolques o contenedores",
        "monto": 500000,
-       "periodo": "07-2026"
+       "periodo": "07-2026",
+       "program_id": "51965"
       },
       {
        "que": "Varillas de acero",
        "monto": 1000000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "51965"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 2817322167,
+      "Intereses y amortización": 1352981953,
+      "Servicios": 1044152341,
+      "Remuneraciones": 883494272,
+      "Materiales y suministros": 217593535,
+      "Transferencias": 70752257
+     }
     },
     {
      "cod": "506",
@@ -3889,7 +4600,11 @@
        "extracto": "MUNICIPALIDAD DE CORREDORES Concejo Municipal El Concejo Municipal de Corredores comunica que mediante acuerdo Nº 11 de la Sesión Ordinaria Nº 36, celebrada el 20 de enero del año 2025, acordó por unanimidad, con dispensa de trámite de…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Materiales y suministros": 223912758,
+      "Bienes duraderos (inversión)": 205433592,
+      "Servicios": 4050000
+     }
     },
     {
      "cod": "608",
@@ -3925,7 +4640,14 @@
      "sicop_fuera": 13,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 4451644999,
+      "Bienes duraderos (inversión)": 1783329022,
+      "Servicios": 524630835,
+      "Materiales y suministros": 253377769,
+      "Intereses y amortización": 69078627,
+      "Transferencias": 32852492
+     }
     },
     {
      "cod": "103",
@@ -3940,7 +4662,12 @@
      "sicop_fuera": 10,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 3105605019,
+      "Servicios": 1484063434,
+      "Materiales y suministros": 204942078,
+      "Transferencias": 75464901
+     }
     },
     {
      "cod": "117",
@@ -3955,7 +4682,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 21000
+     }
     },
     {
      "cod": "308",
@@ -3996,7 +4725,11 @@
        "extracto": "MUNICIPALIDAD DE ESCAZÚ Le comunico el acuerdo adoptado por el Concejo Municipal de Escazú en la Sesión Ordinaria No.079, Acta No. 116 del 04 de noviembre de 2025, que indica lo siguiente: Acuerdo AC-477-2025 “Se acuerda: De conformidad…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 1208694506,
+      "Materiales y suministros": 99334748,
+      "Servicios": 46218246
+     }
     },
     {
      "cod": "602",
@@ -4011,7 +4744,9 @@
      "sicop_fuera": 4,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 254910000
+     }
     },
     {
      "cod": "408",
@@ -4026,7 +4761,12 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 56111350,
+      "Bienes duraderos (inversión)": 30000000,
+      "Servicios": 9436753,
+      "Materiales y suministros": 1812160
+     }
     },
     {
      "cod": "611",
@@ -4041,7 +4781,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 2763288327
+     }
     },
     {
      "cod": "108",
@@ -4056,7 +4798,12 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 886692749,
+      "Materiales y suministros": 347262059,
+      "Bienes duraderos (inversión)": 299358000,
+      "Remuneraciones": 258941212
+     }
     },
     {
      "cod": "607",
@@ -4071,7 +4818,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 0
+     }
     },
     {
      "cod": "203",
@@ -4116,7 +4865,9 @@
      "sicop_fuera": 1,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Materiales y suministros": 28898448
+     }
     },
     {
      "cod": "401",
@@ -4167,7 +4918,13 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 89967000,
+      "Remuneraciones": 45594669,
+      "Servicios": 22829118,
+      "Otros": 8586128,
+      "Materiales y suministros": 3565389
+     }
     },
     {
      "cod": "510",
@@ -4197,7 +4954,14 @@
      "sicop_fuera": 10,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 238744665,
+      "Bienes duraderos (inversión)": 184835573,
+      "Remuneraciones": 103032190,
+      "Materiales y suministros": 9658038,
+      "Intereses y amortización": 5040390,
+      "Transferencias": 2453486
+     }
     },
     {
      "cod": "120",
@@ -4227,7 +4991,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Materiales y suministros": 220616400
+     }
     },
     {
      "cod": "701",
@@ -4283,7 +5049,9 @@
        "extracto": "MUNICIPALIDAD DE MATINA El Concejo Municipal de Matina mediante acuerdo N° 8, de la Sesión Ordinaria N° 118 celebrada el día 06 de noviembre del año 2025, acuerda aprobar Reglamento Municipal para el Funcionamiento y Cobro del Servicio de…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 3630000
+     }
     },
     {
      "cod": "115",
@@ -4309,7 +5077,13 @@
        "extracto": "DESPACHO DEL ALCALDE DIRECCIÓN DE SERVICIOS PÚBLICOS A las personas contribuyentes del cantón, se les comunica las nuevas tarifas por los servicios de: recolección de desechos sólidos, limpieza de vías, mantenimiento de parques…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1699193692,
+      "Remuneraciones": 865885095,
+      "Intereses y amortización": 827486208,
+      "Materiales y suministros": 330851256,
+      "Bienes duraderos (inversión)": 171905646
+     }
     },
     {
      "cod": "604",
@@ -4326,16 +5100,24 @@
       {
        "que": "El objetivo del proyecto de mejoramiento de la cancha de fútbol del Liceo es rehabilitar y adecuar las instala",
        "monto": 165103,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "51688"
       },
       {
        "que": "El objetivo del proyecto de mejoramiento de la cancha de fútbol del Liceo es rehabilitar y adecuar las instala",
        "monto": 7834897,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "51688"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Servicios": 1699193692,
+      "Remuneraciones": 865885095,
+      "Intereses y amortización": 827486208,
+      "Materiales y suministros": 330851256,
+      "Bienes duraderos (inversión)": 171905646
+     }
     },
     {
      "cod": "612",
@@ -4367,11 +5149,14 @@
       {
        "que": "Alcantarilla",
        "monto": 27500000,
-       "periodo": "06-2026"
+       "periodo": "06-2026",
+       "program_id": "53223"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Materiales y suministros": 23935500
+     }
     },
     {
      "cod": "114",
@@ -4437,7 +5222,9 @@
      "sicop_fuera": 3,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 479903182
+     }
     },
     {
      "cod": "307",
@@ -4459,8 +5246,10 @@
       }
      ],
      "partidas": {
-      "Remuneraciones": 46529496,
-      "Servicios": 17141622
+      "Remuneraciones": 139588489,
+      "Servicios": 51424866,
+      "Materiales y suministros": 0,
+      "Bienes duraderos (inversión)": 0
      }
     },
     {
@@ -4476,7 +5265,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 52800000
+     }
     },
     {
      "cod": "605",
@@ -4491,7 +5282,9 @@
      "sicop_fuera": 1,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 413957203
+     }
     },
     {
      "cod": "207",
@@ -4508,11 +5301,14 @@
       {
        "que": "Para llevar a cabo un alcantarillado en la Plaza de Santiago, que evite empozamientos de agua. Otros códigos a",
        "monto": 450000,
-       "periodo": "10-2026"
+       "periodo": "10-2026",
+       "program_id": "65185"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 56875230
+     }
     },
     {
      "cod": "302",
@@ -4527,7 +5323,13 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 1488506292,
+      "Servicios": 433219094,
+      "Remuneraciones": 157408895,
+      "Materiales y suministros": 9307728,
+      "Transferencias": 8139426
+     }
     },
     {
      "cod": "609",
@@ -4559,21 +5361,28 @@
       {
        "que": "I etapa colocación alcantarillas y lastreo Gaviotas y calle Ponderosa, Campo Cinco, Cariari",
        "monto": 10000000,
-       "periodo": "10-2026"
+       "periodo": "10-2026",
+       "program_id": "67825"
       },
       {
        "que": "Construcción alcantarillado, aceras y cunetas calle Chavela Suerre, Jiménez",
        "monto": 11500000,
-       "periodo": "10-2026"
+       "periodo": "10-2026",
+       "program_id": "67825"
       },
       {
        "que": "Alcantarillado La Esperanza, Roxana",
        "monto": 13000000,
-       "periodo": "10-2026"
+       "periodo": "10-2026",
+       "program_id": "67825"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Materiales y suministros": 284904312,
+      "Remuneraciones": 121955108,
+      "Servicios": 10471500
+     }
     },
     {
      "cod": "208",
@@ -4618,7 +5427,10 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 20196577,
+      "Bienes duraderos (inversión)": 3032259
+     }
     },
     {
      "cod": "104",
@@ -4639,7 +5451,9 @@
        "extracto": "MUNICIPALIDAD DE PURISCAL La Municipalidad de Puriscal informa que, mediante el Acuerdo 11-166-2026, adoptado por el Concejo Municipal en la sesión ordinaria 166 celebrada el 21 de agosto del 2026, se aprobó preliminarmente el Proyecto de…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Materiales y suministros": 201577540
+     }
     },
     {
      "cod": "119",
@@ -4669,7 +5483,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 4970601235
+     }
     },
     {
      "cod": "216",
@@ -4714,7 +5530,9 @@
      "sicop_fuera": 1,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 33600000
+     }
     },
     {
      "cod": "101",
@@ -4735,7 +5553,13 @@
        "extracto": "Actualización de las Tasas Municipales Acuerdo 3, Artículo IV, de la Sesión ordinaria N° 033, celebrada por la Corporación Municipal del Cantón Central de San José, el 17 de diciembre del año dos mil veinticuatro. Considerando: Basado en…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 2877779682,
+      "Servicios": 815655523,
+      "Bienes duraderos (inversión)": 759768521,
+      "Materiales y suministros": 459705262,
+      "Transferencias": 216976928
+     }
     },
     {
      "cod": "204",
@@ -4767,11 +5591,15 @@
       {
        "que": "Mar-26",
        "monto": 168446221,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "48090"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 2309624378,
+      "Servicios": 139012244
+     }
     },
     {
      "cod": "405",
@@ -4792,7 +5620,9 @@
        "extracto": "MUNICIPALIDAD DE SAN RAFAEL DE HEREDIA Concejo Municipal El Concejo Municipal en sesión ordinaria 55-2024 celebrada el 09 de diciembre del 2024, mediante acuerdo N° 9, acordó: 1º—Aprobar el dictamen N° 10-CAJ-2024. 2º—Instruir a la señora…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 809999528
+     }
     },
     {
      "cod": "202",
@@ -4843,7 +5673,10 @@
        "extracto": "MUNICIPALIDAD DE SANTA ANA NOTIFICACIÓN POR EDICTO PUBLICACIÓN DE PRIMERA VEZ La Municipalidad de Santa Ana, de conformidad con las facultades que le confiere a la Ley General de la Administración Pública N° 6227, en el artículo 241…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 3149506766,
+      "Servicios": 160500000
+     }
     },
     {
      "cod": "404",
@@ -4873,7 +5706,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 6695702387
+     }
     },
     {
      "cod": "403",
@@ -4890,21 +5725,30 @@
       {
        "que": "Otros materiales y productos de uso en la construcción y mantenimiento",
        "monto": 5500000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "66727"
       },
       {
        "que": "Materiales y productos minerales y asfálticos",
        "monto": 7500000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "66727"
       },
       {
        "que": "Metálicos",
        "monto": 2230750,
-       "periodo": "01-2026"
+       "periodo": "01-2026",
+       "program_id": "66727"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 1317750634,
+      "Remuneraciones": 103199276,
+      "Servicios": 29331102,
+      "Transferencias": 1344153,
+      "Materiales y suministros": 163355
+     }
     },
     {
      "cod": "410",
@@ -4949,7 +5793,9 @@
      "sicop_fuera": 1,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 936319337
+     }
     },
     {
      "cod": "704",
@@ -4985,7 +5831,9 @@
        "extracto": "MUNICIPALIDAD DE TARRAZÚ Concejo Municipal El honorable Concejo Municipal de Tarrazú, mediante el acuerdo N° 11, tomado en la sesión ordinaria 039-2025, celebrada el 25 de enero del 2025, que acuerda: Con dispensa de trámite de comisión y…"
       }
      ],
-     "partidas": null
+     "partidas": {
+      "Bienes duraderos (inversión)": 695242341
+     }
     },
     {
      "cod": "113",
@@ -5021,7 +5869,9 @@
      "sicop_fuera": 0,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Materiales y suministros": 367904694
+     }
     },
     {
      "cod": "305",
@@ -5038,21 +5888,28 @@
       {
        "que": "Generadores diesel",
        "monto": 14530000,
-       "periodo": "09-2026"
+       "periodo": "09-2026",
+       "program_id": "57519"
       },
       {
        "que": "Bombas de agua (externa)",
        "monto": 2400000,
-       "periodo": "09-2026"
+       "periodo": "09-2026",
+       "program_id": "57519"
       },
       {
        "que": "Tubo de concreto (hormigón)",
        "monto": 424277,
-       "periodo": "07-2026"
+       "periodo": "07-2026",
+       "program_id": "57519"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Remuneraciones": 176977395,
+      "Materiales y suministros": 129571425,
+      "Servicios": 114152481
+     }
     },
     {
      "cod": "116",
@@ -5084,16 +5941,20 @@
       {
        "que": "Servicio de construcción de línea de alcantarillado",
        "monto": 95018280,
-       "periodo": "03-2026"
+       "periodo": "03-2026",
+       "program_id": "51425"
       },
       {
        "que": "Servicio de construcción de línea de alcantarillado",
        "monto": 80500000,
-       "periodo": "02-2026"
+       "periodo": "02-2026",
+       "program_id": "51425"
       }
      ],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Materiales y suministros": 718859598
+     }
     },
     {
      "cod": "111",
@@ -5123,7 +5984,9 @@
      "sicop_fuera": 2,
      "sicop_ejemplos": [],
      "gaceta": [],
-     "partidas": null
+     "partidas": {
+      "Materiales y suministros": 5929200
+     }
     }
    ]
   }

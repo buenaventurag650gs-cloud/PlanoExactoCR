@@ -117,7 +117,7 @@
           cod: d.canton ? d.canton.cod : null,
           clase: d.clase || null,
           institucion: d.institucion || "",
-          doc: d.doc, publicado: d.publicado,
+          doc: d.doc, publicado: d.publicado, program_id: d.program_id,
           programa: l.programa || "", bien: l.bien || "", detalle: l.detalle || "",
           codigo: l.codigo || "", objeto: l.objeto || "", fuente: l.fuente || "",
           periodo: l.periodo || "", monto: typeof l.monto === "number" ? l.monto : null,
@@ -254,7 +254,10 @@
         "</div>" +
         '<p class="linea-qué">' + (l.detalle ? resaltar(l.detalle, palabras) : "<span class='mut'>sin descripción propia</span>") + "</p>" +
         (l.bien ? '<p class="linea-bien">Catálogo SICOP: ' + resaltar(l.bien, palabras) + "</p>" : "") +
-        '<div class="linea-meta">' + meta + "</div>";
+        '<div class="linea-meta">' + meta +
+        (l.program_id ? '<a class="fuente-link" target="_blank" rel="noopener" href="' +
+          "https://www.sicop.go.cr/portal/ap/PT_DetalleProgramaAdquisicionesView.jsp?program_id=" +
+          encodeURIComponent(l.program_id) + '">Ver en SICOP ↗</a>' : "") + "</div>";
       trozo.appendChild(div);
     }
     cont.appendChild(trozo);

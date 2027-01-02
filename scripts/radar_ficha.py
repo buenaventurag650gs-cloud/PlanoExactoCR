@@ -622,6 +622,7 @@ def main() -> int:
                 palabras = palabras_detectadas(linea.get("detalle"), linea.get("bien"))
                 por_cantón[cod]["momento2"].append({
                     "doc": doc.get("doc"),
+                    "program_id": doc.get("program_id"),
                     "publicado": doc.get("publicado"),
                     "programa": linea.get("programa"),
                     "programa_norm": programa_norm(linea.get("programa")),

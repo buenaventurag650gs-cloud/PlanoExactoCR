@@ -39,6 +39,7 @@ BAJADAS = DATOS / "sipp" / "bajadas"
 
 sys.path.insert(0, str(RAIZ / "scripts"))
 import clasificador as cl  # noqa: E402
+from radar_adquisiciones import sin_tildes  # noqa: E402
 
 # El tipo de acto, en el orden en que se prueba: de lo más específico a lo más
 # general. Es el mismo para todos los temas salvo donde se anota lo contrario.
@@ -165,22 +166,32 @@ def partidas_por_canton(patron: re.Pattern) -> tuple[dict[str, dict[str, float]]
     if not filas:
         return {}, []
 
-    # Una sola clase de documento por institución, para no sumar dos veces la misma
-    # plata: la liquidación del año si está, si no el informe de ejecución.
-    docs_por_inst: dict[str, set[str]] = defaultdict(set)
+    # Una sola clase de documento, de un solo año, por institución: con la bajada
+    # cubriendo ya varios años a la vez, sumar todo lo que calce el tipo de documento
+    # sin fijar el año contaría la misma plata repetida una vez por cada año bajado.
+    # Se prefiere la liquidación sobre el informe de ejecución, y dentro de esa
+    # preferencia, el año más reciente que la tenga.
+    anios_por_inst_doc: dict[tuple[str, str], set[str]] = defaultdict(set)
     for f in filas:
-        docs_por_inst[f["Institución"]].add(f["Documento"])
-    elegido = {}
-    for inst, docs in docs_por_inst.items():
-        for preferido in DOC_PARTIDA:
-            if preferido in docs:
-                elegido[inst] = preferido
-                break
+        anios_por_inst_doc[(f["Institución"], f["Documento"])].add(f["Año"])
+    elegido: dict[str, tuple[str, str]] = {}
+    for (inst, doc), anios in anios_por_inst_doc.items():
+        if doc not in DOC_PARTIDA:
+            continue
+        anio_mas_reciente = max(anios)
+        actual = elegido.get(inst)
+        mejor = (
+            actual is None
+            or DOC_PARTIDA.index(doc) < DOC_PARTIDA.index(actual[0])
+            or (doc == actual[0] and anio_mas_reciente > actual[1])
+        )
+        if mejor:
+            elegido[inst] = (doc, anio_mas_reciente)
 
     salida: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     for f in filas:
         inst = f["Institución"]
-        if f["Documento"] != elegido.get(inst):
+        if (f["Documento"], f["Año"]) != elegido.get(inst):
             continue
         if not patron.search(f["Programa"] or ""):
             continue
@@ -233,6 +244,7 @@ def armar_tema(clave: str, cfg: dict, indice, revision, programas, gaceta) -> di
                         "que": (l.get("detalle") or l.get("bien") or "")[:110],
                         "monto": l["monto"],
                         "periodo": l.get("periodo") or "",
+                        "program_id": d.get("program_id"),
                     })
             else:
                 s["fuera"] += 1
@@ -256,11 +268,11 @@ def armar_tema(clave: str, cfg: dict, indice, revision, programas, gaceta) -> di
     partidas, cubiertas = partidas_por_canton(patron)
 
     def partidas_de(nombre: str) -> dict | None:
-        objetivo = "MUNICIPALIDAD DE " + re.sub(r"[^A-ZÁÉÍÓÚÑ ]", "", nombre.upper())
+        # sin_tildes quita todos los acentos, no solo Í y Á: "San José" no calzaba
+        # contra "MUNICIPALIDAD DE SAN JOSE" (el SIPP no acentúa) hasta que se usó.
+        objetivo = sin_tildes("MUNICIPALIDAD DE " + nombre).upper()
         for inst, valores in partidas.items():
-            if inst.upper().replace("Í", "I").replace("Á", "A").startswith(
-                objetivo.replace("Í", "I").replace("Á", "A")[:26]
-            ):
+            if sin_tildes(inst).upper().startswith(objetivo[:26]):
                 return {k: round(v) for k, v in sorted(valores.items(), key=lambda x: -x[1])}
         return None
 
@@ -300,8 +312,9 @@ def armar_tema(clave: str, cfg: dict, indice, revision, programas, gaceta) -> di
         "intro": cfg["intro"],
         "aviso_partidas": (
             "La página del SIPP que trae el desglose por partida corta a las 10.000 "
-            "filas, y esas se consumen con dos municipalidades. Por eso el desglose "
-            "existe hoy solo para las que alcanzó la bajada."
+            "filas por municipalidad-año, así que se bajó una municipalidad a la vez. "
+            "En las más grandes (San José, por ejemplo) el tope igual se alcanza antes "
+            "de terminar el año, así que su desglose puede quedar incompleto."
         ),
         "pais": {
             "monto": round(pais_monto),

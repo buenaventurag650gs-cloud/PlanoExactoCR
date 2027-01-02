@@ -61,6 +61,31 @@
     return Number(p[2]) + " de " + meses[Number(p[1]) - 1] + " de " + p[0];
   }
 
+  // Enlaces a la fuente original: la idea es que ningún dato se quede solo en la
+  // palabra de RADAR. SICOP y La Gaceta son consulta pública, sin usuario — el
+  // enlace lleva al mismo documento que se leyó para armar la ficha.
+  function enlaceSicop(programId) {
+    return programId
+      ? "https://www.sicop.go.cr/portal/ap/PT_DetalleProgramaAdquisicionesView.jsp?program_id=" + encodeURIComponent(programId)
+      : null;
+  }
+
+  function enlaceGaceta(fecha) {
+    if (!fecha) return null;
+    var p = String(fecha).split("-");
+    if (p.length < 3) return null;
+    // La Gaceta se lee por día completo, no por publicación suelta: el enlace abre
+    // la edición entera de esa fecha, donde el texto citado aparece tal cual.
+    return "https://www.imprentanacional.go.cr/gaceta/?date=" + p[2] + "/" + p[1] + "/" + p[0];
+  }
+
+  function botonFuente(url, etiqueta) {
+    return url
+      ? '<a class="fuente-link" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+        esc(etiqueta || "Ver la fuente") + " ↗</a>"
+      : "";
+  }
+
   function anioDeFecha(f) {
     return f && String(f).length >= 4 ? String(f).slice(0, 4) : null;
   }
@@ -807,7 +832,8 @@
     if (c.sicop_ejemplos && c.sicop_ejemplos.length) {
       h += '<div class="bloque"><h4>Lo que anunció comprar</h4><ul class="lista-part">';
       c.sicop_ejemplos.forEach(function (e) {
-        h += "<li>" + esc(e.que) + " — <b>" + colones(e.monto) + "</b></li>";
+        h += "<li>" + esc(e.que) + " — <b>" + colones(e.monto) + "</b>" +
+          botonFuente(enlaceSicop(e.program_id), "Ver en SICOP") + "</li>";
       });
       h += "</ul></div>";
     }
@@ -818,7 +844,8 @@
         h += '<article class="audiencia card">' +
           '<div class="a-cab"><h4>' + esc(NOMBRE_TIPO_APARTADO[p.tipo] || "Acto") + "</h4>" +
           '<span class="a-pub mut">' + esc(fechaLegible(p.fecha)) + "</span></div>" +
-          '<p class="a-extracto mut">' + esc(p.extracto) + "</p></article>";
+          '<p class="a-extracto mut">' + esc(p.extracto) + "</p>" +
+          botonFuente(enlaceGaceta(p.fecha), "Ver en La Gaceta") + "</article>";
       });
       h += "</div></div>";
     }
@@ -902,14 +929,16 @@
           '<p class="m-texto">' + esc(r.detalle || r.bien || "") + "</p>" +
           '<p class="mut nota">' + esc(r.periodo || "") + " · " + esc(r.programa || "") +
           " · " + colones(r.monto) + "</p>" +
-          '<div class="m-etqs">' + etqsTema(r.palabras) + "</div>" +
+          '<div class="m-etqs">' + etqsTema(r.palabras) +
+          botonFuente(enlaceSicop(r.program_id), "Ver en SICOP") + "</div>" +
           "</div>";
       }) +
       lista("Publicaciones en La Gaceta", m4, function (r) {
         return '<div class="m-item">' +
           '<p class="mut nota">' + esc(fechaLegible(r.fecha)) + " · " + esc(r.seccion || "") + "</p>" +
           '<p class="m-texto">' + esc((r.texto || "").slice(0, 300)) + ((r.texto || "").length > 300 ? "…" : "") + "</p>" +
-          '<div class="m-etqs">' + etqsTema(r.palabras) + "</div>" +
+          '<div class="m-etqs">' + etqsTema(r.palabras) +
+          botonFuente(enlaceGaceta(r.fecha), "Ver en La Gaceta") + "</div>" +
           "</div>";
       });
 

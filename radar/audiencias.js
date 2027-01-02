@@ -34,6 +34,19 @@
       "-" + String(d.getDate()).padStart(2, "0");
   }
 
+  function enlaceGaceta(fecha) {
+    if (!fecha) return null;
+    var p = String(fecha).split("-");
+    if (p.length < 3) return null;
+    return "https://www.imprentanacional.go.cr/gaceta/?date=" + p[2] + "/" + p[1] + "/" + p[0];
+  }
+
+  function botonFuente(url) {
+    return url
+      ? '<a class="fuente-link" href="' + esc(url) + '" target="_blank" rel="noopener">Ver en La Gaceta ↗</a>'
+      : "";
+  }
+
   function quien(a) {
     var c = a.canton;
     if (c && c.nombre) return c.nombre + " · " + c.prov;
@@ -58,6 +71,7 @@
       cuando +
       (temas ? '<div class="m-etqs">' + temas + "</div>" : "") +
       (a.extracto ? '<p class="a-extracto mut">' + esc(a.extracto) + "</p>" : "") +
+      botonFuente(enlaceGaceta(a.publicada)) +
       "</article>";
   }
 

@@ -640,6 +640,14 @@ def main() -> int:
     p.add_argument("--hasta-anio", type=int, default=hoy.year)
     p.add_argument("--paginas", default="11,20,28,32", help="Lista separada por comas. 11,20,28,32 están listas; 18 (egresos por cuenta) baja pero todavía choca con el tope de 10.000 filas.")
     p.add_argument("--solo-consolidar", action="store_true", help="No bajar nada; solo rearmar sipp.json.")
+    p.add_argument("--carpeta", default=None,
+                   help="Carpeta fija de bajadas/ en vez de la del día. Para páginas trocedas "
+                        "(17, 18) que no caben en una sola corrida: el navegador headless se cae "
+                        "cada pocas municipalidades en este contenedor, y sin una carpeta fija cada "
+                        "reintento del día crea la suya propia y nunca ve lo que el intento anterior "
+                        "ya bajó — se repite la primera municipalidad para siempre. Con --carpeta, "
+                        "todos los reintentos del día escriben al mismo lugar y si lo ya bajado "
+                        "sigue ahí.")
     args = p.parse_args()
 
     if args.solo_consolidar:
@@ -652,9 +660,13 @@ def main() -> int:
             print(f"Página desconocida: {pid} (válidas: {sorted(PAGINAS)})", file=sys.stderr)
             return 1
 
-    carpeta = BAJADAS / hoy.isoformat()
-    if carpeta.exists():
-        carpeta = BAJADAS / f"{hoy.isoformat()}T{dt.datetime.now():%H%M%S}"
+    if args.carpeta:
+        carpeta = BAJADAS / args.carpeta
+    else:
+        carpeta = BAJADAS / hoy.isoformat()
+        if carpeta.exists():
+            carpeta = BAJADAS / f"{hoy.isoformat()}T{dt.datetime.now():%H%M%S}"
+    carpeta.mkdir(parents=True, exist_ok=True)
 
     pw, navegador = abrir_navegador()
     fallos = []

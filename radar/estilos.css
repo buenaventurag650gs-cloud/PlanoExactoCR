@@ -67,6 +67,18 @@ main.wrap { padding-top: 26px; padding-bottom: 60px; }
 .linea-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .etq { font: 600 12px/1 var(--f-body); color: var(--muted); background: var(--accent-soft); border-radius: 6px; padding: 5px 8px; }
 .etq b { color: var(--ink); font-weight: 700; }
+
+/* El botón que lleva de vuelta a la fuente original (SICOP o La Gaceta): se ve
+   como un enlace normal, pero con flecha de salida, para que quede claro que abre
+   otro sitio y no una pantalla dentro de RADAR. */
+.fuente-link {
+  display: inline-block;
+  font: 600 12px/1 var(--f-body);
+  color: var(--accent);
+  text-decoration: none;
+  margin-top: 4px;
+}
+.fuente-link:hover { text-decoration: underline; }
 mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
 
 .mas-wrap { display: flex; justify-content: center; margin-top: 16px; }
