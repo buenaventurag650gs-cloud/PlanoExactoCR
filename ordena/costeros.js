@@ -12,6 +12,9 @@
   "use strict";
 
   var DATOS = null, PLANOS = [];
+  // El mapa y sus marcadores (por clave de búsqueda r.k) quedan a mano del módulo para que
+  // cada tarjeta de resultado pueda abrir "Ver en el mapa" sin rehacer el mapa.
+  var MAPA = null, MARCADORES = {};
 
   function texto(el, t) { el.appendChild(document.createTextNode(t)); }
 
@@ -127,7 +130,44 @@
       texto(a, e.titulo + " →");
       li.appendChild(a);
     });
+
+    // Dónde está: no hay polígono de ningún PRC todavía, pero si el sector ya tiene un punto
+    // (aunque sea aproximado, por nombre) se puede decir dónde, no solo listarlo sin ubicar.
+    var loc = document.createElement("p");
+    loc.className = "mut cos-ubicacion";
+    if (r.ubicacion) {
+      var aproxLoc = r.ubicacion.precision !== "playa";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cos-ver-mapa";
+      btn.innerHTML = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.6 7-12.5A7 7 0 1 0 5 8.5C5 13.4 12 21 12 21z"/><circle cx="12" cy="8.5" r="2.4"/></svg></span>';
+      btn.appendChild(document.createTextNode(aproxLoc ? "Ver ubicación aproximada en el mapa" : "Ver en el mapa"));
+      btn.addEventListener("click", function () { verEnMapa(r); });
+      loc.appendChild(btn);
+      if (aproxLoc) {
+        var nota2 = document.createElement("span");
+        texto(nota2, " — aproximada: no se encontró el nombre exacto, se usó el centro del cantón.");
+        loc.appendChild(nota2);
+      }
+    } else {
+      texto(loc, "Todavía no se pudo ubicar este sector en el mapa.");
+    }
+    li.appendChild(loc);
+
     return li;
+  }
+
+  // Centra el mapa en el punto del sector y abre su popup: para que "decir dónde está" sea
+  // un clic desde la tarjeta, no solo un punto de color que hay que encontrar en el mapa de
+  // arriba a simple vista.
+  function verEnMapa(r) {
+    if (!r.ubicacion) return;
+    var seccion = document.querySelector(".mapa-costero");
+    if (seccion) seccion.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (!MAPA) return;
+    MAPA.setView([r.ubicacion.lat, r.ubicacion.lon], 13);
+    var m = MARCADORES[r.k];
+    if (m) setTimeout(function () { m.openPopup(); }, 380);
   }
 
   function buscar(q) {
@@ -273,6 +313,7 @@
     // Zoom arriba a la derecha, igual que en el mapa nacional (index.html): mismo lenguaje de
     // controles en las dos páginas, no solo el mismo color de punto.
     var mapa = L.map(cont, { scrollWheelZoom: false, zoomControl: false, attributionControl: true });
+    MAPA = mapa;
     L.control.zoom({ position: "topright" }).addTo(mapa);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
       attribution: "&copy; Esri · Ubicaciones: OpenStreetMap (Nominatim) · Estado: ICT / SINALEVI",
@@ -297,6 +338,7 @@
       marcador.bindPopup(popupSector(r, aprox));
       marcador.on("click", function () { irAFicha(r); });
       marcador.addTo(mapa);
+      MARCADORES[r.k] = marcador;
       puntos.push([r.ubicacion.lat, r.ubicacion.lon]);
     });
 
