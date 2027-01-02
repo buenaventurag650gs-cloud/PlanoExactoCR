@@ -63,6 +63,17 @@ Puntos de lectura (en `atlas/geoproxy.js`):
 | Solo un pedazo (un cantón) | `/capas/nacional?capa=red-hidrica&bbox=-84.2,9.8,-84.0,10.0` |
 | Una versión vieja | `/capas/nacional?capa=red-hidrica&fecha=2026-12-01` |
 
+## Por qué el robot pasa por nuestro propio Worker
+
+`geos.snitcr.go.cr` —de donde salen seis de las nueve capas— **no atiende tráfico que venga
+de servidores en la nube**: corta la conexión sin contestar nada. Comprobado desde el runner
+de GitHub el 2 de enero de 2027, y no se arregla mandando un user-agent propio.
+
+Por eso el robot, cuando el camino directo no funciona, reintenta a través de
+`atlas.planoexactocr.com/geoproxy`, que es por donde el Atlas consulta esos mismos servidores
+todos los días. Conviene tenerlo presente: si alguna vez se quiere mover este robot a otro
+lado, ese rodeo tiene que seguir existiendo.
+
 ## Lo único que hay que hacer a mano: las llaves de R2
 
 El robot corre en GitHub y necesita permiso para escribir en R2. Hay que crear esa llave una

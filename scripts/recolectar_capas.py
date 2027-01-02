@@ -50,10 +50,18 @@ En el balde R2 "planoexactocr-capas", que ya existe:
 
 CÓMO LLEGA A LOS SERVIDORES DEL GOBIERNO
 ----------------------------------------
-Primero lo intenta directo, con user-agent propio (sin user-agent, geos.snitcr.go.cr corta la
-conexión sin contestar). Si el servidor no deja pasar el tráfico desde la nube de GitHub, el
-robot reintenta a través de nuestro propio Worker (atlas.planoexactocr.com/geoproxy), que sí
-habla con esos servidores todos los días — es como el Atlas los consulta desde siempre.
+Primero lo intenta directo y, si no se puede, a través de nuestro propio Worker
+(atlas.planoexactocr.com/geoproxy), que habla con esos servidores todos los días — es como el
+Atlas los consulta desde siempre.
+
+El rodeo por el Worker NO es un lujo: es el único camino para el SNIT. Probado desde el
+runner de GitHub el 2027-01-02, geos.snitcr.go.cr corta la conexión sin contestar nada
+("RemoteDisconnected: Remote end closed connection without response"), incluso mandando
+user-agent propio. No es que el servidor esté caído: es que no atiende tráfico que venga de
+un servidor en la nube. Por eso el intento directo queda igual (cuesta menos de un segundo y
+sirve para los servidores que sí dejan pasar, como los de Hacienda, que actualizar.py
+consulta directo todos los días), pero para las capas del SNIT siempre va a terminar pasando
+por el Worker.
 
 Se corre desde .github/workflows/recolectar_capas.yml, una vez al mes.
 Para probarlo sin tocar el almacén: python3 scripts/recolectar_capas.py --ensayo
