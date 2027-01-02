@@ -150,30 +150,42 @@ def cargar(path: pathlib.Path):
 
 
 # ------------------------------------------------------------------- las partidas
-def partidas_por_canton(patron: re.Pattern) -> tuple[dict[str, dict[str, float]], list[str]]:
-    """Del CSV de egresos por cuenta: en qué partida se va la plata del tema.
+# Con 17 años de bajadas (2010-2026 x 84 municipalidades = más de 1400 CSV), cargar
+# cada fila en un solo list gigante tumbaba el proceso por memoria, y encima
+# partidas_por_canton() se llama una vez por cada tema (residuos/seguridad/
+# alcantarillado), así que lo repetía 3 veces. Se cachea en dos pasadas:
+# 1) un pase liviano que solo mira Institución/Documento/Año (sin guardar filas)
+#    para elegir, por institución, qué documento y año usar;
+# 2) un segundo pase que guarda, ya filtradas al documento/año elegido, solo las
+#    tres columnas que el agregado por tema necesita (institución, programa,
+#    partida, monto) — el resto de cada fila se descarta de inmediato.
+# Así la caché que vive en memoria entre los 3 llamados es una fracción chica
+# del total (solo el documento/año elegido de cada institución, no los 17 años).
+_FILAS_ELEGIDAS_CACHE: list[tuple[str, str, str, float]] | None = None
 
-    Devuelve {nombre de institución: {partida: monto}} y la lista de municipalidades
-    que alcanzó a cubrir la bajada, porque hoy son dos de 84 y eso hay que decirlo.
-    """
-    filas = []
-    for archivo in sorted(BAJADAS.glob("*/egresos_por_cuenta_*.csv")):
+
+def _filas_elegidas() -> list[tuple[str, str, str, float]]:
+    global _FILAS_ELEGIDAS_CACHE
+    if _FILAS_ELEGIDAS_CACHE is not None:
+        return _FILAS_ELEGIDAS_CACHE
+
+    archivos = sorted(BAJADAS.glob("*/egresos_por_cuenta_*.csv"))
+
+    # Pase 1: solo los tres campos que deciden qué documento/año usar por institución.
+    anios_por_inst_doc: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for archivo in archivos:
         try:
             with archivo.open(encoding="latin-1") as f:
-                filas.extend(csv.DictReader(f, delimiter=";"))
+                for fila in csv.DictReader(f, delimiter=";"):
+                    anios_por_inst_doc[(fila["Institución"], fila["Documento"])].add(fila["Año"])
         except OSError:
             continue
-    if not filas:
-        return {}, []
 
     # Una sola clase de documento, de un solo año, por institución: con la bajada
     # cubriendo ya varios años a la vez, sumar todo lo que calce el tipo de documento
     # sin fijar el año contaría la misma plata repetida una vez por cada año bajado.
     # Se prefiere la liquidación sobre el informe de ejecución, y dentro de esa
     # preferencia, el año más reciente que la tenga.
-    anios_por_inst_doc: dict[tuple[str, str], set[str]] = defaultdict(set)
-    for f in filas:
-        anios_por_inst_doc[(f["Institución"], f["Documento"])].add(f["Año"])
     elegido: dict[str, tuple[str, str]] = {}
     for (inst, doc), anios in anios_por_inst_doc.items():
         if doc not in DOC_PARTIDA:
@@ -187,18 +199,49 @@ def partidas_por_canton(patron: re.Pattern) -> tuple[dict[str, dict[str, float]]
         )
         if mejor:
             elegido[inst] = (doc, anio_mas_reciente)
+    del anios_por_inst_doc
+
+    # Pase 2: solo guardar, ya filtradas al documento/año elegido, las columnas
+    # que el agregado necesita — nunca la fila completa.
+    filas: list[tuple[str, str, str, float]] = []
+    for archivo in archivos:
+        try:
+            with archivo.open(encoding="latin-1") as f:
+                for fila in csv.DictReader(f, delimiter=";"):
+                    inst = fila["Institución"]
+                    if (fila["Documento"], fila["Año"]) != elegido.get(inst):
+                        continue
+                    filas.append((
+                        inst,
+                        fila["Programa"] or "",
+                        fila["Cuenta"],
+                        num(fila.get("Aprobado") or fila.get("Propuesto")),
+                    ))
+        except OSError:
+            continue
+
+    _FILAS_ELEGIDAS_CACHE = filas
+    return filas
+
+
+def partidas_por_canton(patron: re.Pattern) -> tuple[dict[str, dict[str, float]], list[str]]:
+    """Del CSV de egresos por cuenta: en qué partida se va la plata del tema.
+
+    Devuelve {nombre de institución: {partida: monto}} y la lista de municipalidades
+    que alcanzó a cubrir la bajada, porque hoy son dos de 84 y eso hay que decirlo.
+    """
+    filas = _filas_elegidas()
+    if not filas:
+        return {}, []
 
     salida: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
-    for f in filas:
-        inst = f["Institución"]
-        if (f["Documento"], f["Año"]) != elegido.get(inst):
+    for inst, programa, cuenta, monto in filas:
+        if not patron.search(programa):
             continue
-        if not patron.search(f["Programa"] or ""):
-            continue
-        partida = cl.partida_de_egreso(f["Cuenta"])
+        partida = cl.partida_de_egreso(cuenta)
         if not partida:
             continue
-        salida[inst][partida] += num(f.get("Aprobado") or f.get("Propuesto"))
+        salida[inst][partida] += monto
 
     cubiertas = sorted(
         inst for inst in salida
