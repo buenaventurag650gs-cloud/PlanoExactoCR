@@ -225,6 +225,34 @@ h1 .ic, h2 .ic, h3 .ic { width: .82em; height: .82em; margin-right: 2px; color: 
 .matriz-planes tr.prov-fila td { position: sticky; top: 30px; z-index: 1; }
 .prov-resumen { font-weight: 400; color: var(--muted); font-size: 12.5px; margin-left: 10px; }
 
+/* Controles de la matriz: filtro por estado del plan (pestañas) + enlace para quitar el
+   orden cuando hay uno activo. Van entre la leyenda y la tabla, para que se vean antes de
+   leer filas sueltas. */
+.mat-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 4px 0 12px; }
+.mat-filtros { display: flex; flex-wrap: wrap; gap: 6px; }
+.mat-filtro {
+  font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--ink);
+}
+.mat-filtro:hover { border-color: var(--accent); }
+.mat-filtro.activo { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.mat-filtro .n { opacity: .75; font-size: 12px; }
+.mat-filtro.activo .n { opacity: .9; }
+.mat-quitar-orden {
+  font: inherit; font-size: 12.5px; padding: 5px 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.mat-quitar-orden:hover { border-color: var(--accent); color: var(--ink); }
+
+/* Encabezados ordenables: el cursor y la flechita dicen que se puede hacer clic antes de que
+   alguien lo intente por accidente. */
+.matriz-planes th.ord { cursor: pointer; user-select: none; white-space: nowrap; }
+.matriz-planes th.ord:hover { color: var(--ink); }
+.matriz-planes th.ord.ord-activo { color: var(--accent-text); }
+.matriz-planes th.ord .fl { display: inline-block; margin-left: 5px; font-size: 10px; opacity: .55; }
+.matriz-planes th.ord.ord-activo .fl { opacity: 1; }
+.mat-prov-inline { font-size: 12px; font-weight: 400; }
+
 .mat-num { color: var(--muted); font-size: 12.5px; width: 2.6em; padding-right: 4px !important; }
 .matriz-planes td.vacio { color: var(--muted); }
 

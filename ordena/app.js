@@ -676,29 +676,77 @@
   // ---------- Tabla por provincia ----------
   // La matriz del estado de los planes, cantón por cantón.
   //
-  // Dos decisiones de forma, porque antes costaba leerla:
-  //   1. El orden dentro de cada provincia es el OFICIAL, por código de cantón (101, 102,
-  //      103...), no alfabético. Es el orden en que la gente que trabaja el tema los tiene en
-  //      la cabeza, y permite encontrar un cantón por su número.
+  // Decisiones de forma, porque antes costaba leerla y compararla:
+  //   1. El orden POR DEFECTO dentro de cada provincia es el OFICIAL, por código de cantón
+  //      (101, 102, 103...), no alfabético. Es el orden en que la gente que trabaja el tema los
+  //      tiene en la cabeza, y permite encontrar un cantón por su número.
   //   2. Cada columna dice UNA cosa. Antes la columna "Plan" encadenaba estado, trámite,
   //      licitación, actualización y costeros separados por puntos, y las mismas banderas se
   //      repetían pegadas al nombre: la fila quedaba en un párrafo ilegible y el ojo no podía
   //      comparar hacia abajo. Ahora cada tipo de información tiene su columna fija, así que
   //      se escanea en vertical.
-  function pintarProvincias(filas, codDe) {
-    var cont = document.getElementById("porProvincia");
-    cont.innerHTML = "";
+  //   3. Cualquier encabezado se puede usar para ordenar (clic = ordena; otro clic = invierte),
+  //      y hay botones para quedarse solo con un estado del plan (Vigente / En elaboración /
+  //      No tiene). Al ordenar por una columna distinta de "#" la tabla deja de agruparse por
+  //      provincia (no tendría sentido comparar "el más viejo" provincia por provincia) y pasa a
+  //      una sola lista con el nombre de la provincia como dato aparte; un enlace la regresa al
+  //      agrupamiento oficial.
+  var matrizEstado = { filtro: null, sortCol: null, sortDir: 1 };
 
-    var COLS = [
-      { t: "#",          ayuda: "Número del cantón dentro de la provincia, en el orden oficial." },
-      { t: "Cantón",     ayuda: "" },
-      { t: "Plan",       ayuda: "Si el cantón tiene plan regulador vigente." },
-      { t: "Año",        num: true, ayuda: "Año del plan vigente." },
-      { t: "Antigüedad", num: true, ayuda: "Años cumplidos desde que rige." },
-      { t: "Cobertura",  ayuda: "Si el plan cubre todo el cantón o solo una parte." },
-      { t: "En curso",   ayuda: "Señales de que el plan se está haciendo o actualizando ahora." },
-      { t: "Costeros",   num: true, ayuda: "Sectores con plan regulador costero (Ley 6043). Es otro instrumento, no el plan del cantón." }
-    ];
+  var MATRIZ_COLS = [
+    { t: "#",          ord: "cod",        ayuda: "Número del cantón dentro de la provincia, en el orden oficial.", dirDefecto: 1 },
+    { t: "Cantón",     ord: "canton",     ayuda: "", dirDefecto: 1 },
+    { t: "Plan",       ord: "plan",       ayuda: "Si el cantón tiene plan regulador vigente.", dirDefecto: -1 },
+    { t: "Año",        ord: "anno",       num: true, ayuda: "Año del plan vigente.", dirDefecto: -1 },
+    { t: "Antigüedad", ord: "antiguedad", num: true, ayuda: "Años cumplidos desde que rige.", dirDefecto: -1 },
+    { t: "Cobertura",  ord: "cobertura",  ayuda: "Si el plan cubre todo el cantón o solo una parte.", dirDefecto: 1 },
+    { t: "En curso",   ord: "curso",      ayuda: "Señales de que el plan se está haciendo o actualizando ahora.", dirDefecto: -1 },
+    { t: "Costeros",   ord: "costeros",   num: true, ayuda: "Sectores con plan regulador costero (Ley 6043). Es otro instrumento, no el plan del cantón.", dirDefecto: -1 }
+  ];
+
+  // Filtro por estado del plan: "si" = Vigente, "elab" = En elaboración, "no" = No tiene,
+  // null = todos. Una sola categoría a la vez, como una pestaña.
+  function filaPasaFiltro(f) {
+    if (matrizEstado.filtro === "si")   return !!f.p.si;
+    if (matrizEstado.filtro === "elab") return !f.p.si && f.estado === "elab";
+    if (matrizEstado.filtro === "no")   return !f.p.si && f.estado !== "elab";
+    return true;
+  }
+
+  // El valor por el que se compara cada columna al ordenar. Separado de cómo se dibuja la
+  // celda (abajo), porque "Año" se dibuja como "2014" pero "Antigüedad" se ordena por el
+  // número de años, no por el texto "11 años".
+  function matrizValorOrden(f, ord, codDe) {
+    switch (ord) {
+      case "cod":        { var c = codDe[clave(f.p.canton)]; return c ? Number(c) : 99999; }
+      case "canton":     return f.p.canton || "";
+      case "plan":       return f.p.si ? 2 : (f.estado === "elab" ? 1 : 0);
+      case "anno":       return f.p.anno || 0;
+      case "antiguedad": return (f.p.si && f.p.anno) ? (ANIO - f.p.anno) : -1;
+      case "cobertura":  return (f.p.escala && f.p.escala !== "NO") ? f.p.escala : "";
+      case "curso":      return (f.tramite ? 1 : 0) + (f.licitacion ? 1 : 0) + (f.actualizacion ? 1 : 0);
+      case "costeros":   return f.costero && f.costero.sectores ? f.costero.sectores.length : 0;
+      default:           return 0;
+    }
+  }
+
+  function matrizComparar(a, b, ord, dir, codDe) {
+    var va = matrizValorOrden(a, ord, codDe), vb = matrizValorOrden(b, ord, codDe);
+    var r = (typeof va === "string" || typeof vb === "string")
+      ? String(va).localeCompare(String(vb), "es")
+      : (va - vb);
+    // Desempate siempre por nombre de cantón, para que el orden no "baile" entre cantones
+    // iguales en la columna elegida cada vez que se vuelve a dibujar.
+    if (!r) r = a.p.canton.localeCompare(b.p.canton, "es");
+    return r * dir;
+  }
+
+  function pintarProvincias(filas, codDe) {
+    dibujarMatriz(document.getElementById("porProvincia"), filas, codDe);
+  }
+
+  function dibujarMatriz(cont, filas, codDe) {
+    cont.innerHTML = "";
 
     // El título va fuera de la tabla, antes de la leyenda, porque un <caption> se dibuja
     // dentro del marco y quedaría después de ella. La tabla conserva igual su caption, pero
@@ -735,6 +783,57 @@
     });
     cont.appendChild(ley);
 
+    // Controles: filtro por estado del plan (como pestañas, una categoría a la vez) y, si hay
+    // un orden activo distinto del oficial, un enlace para quitarlo y volver al agrupamiento
+    // por provincia.
+    var controles = document.createElement("div");
+    controles.className = "mat-controles";
+
+    var totalN = filas.length;
+    var conteoSi = filas.filter(function (f) { return f.p.si; }).length;
+    var conteoElab = filas.filter(function (f) { return !f.p.si && f.estado === "elab"; }).length;
+    var conteoNo = totalN - conteoSi - conteoElab;
+
+    var filtros = document.createElement("div");
+    filtros.className = "mat-filtros";
+    filtros.setAttribute("role", "group");
+    filtros.setAttribute("aria-label", "Filtrar por estado del plan");
+    [
+      { id: null,   t: "Todos",          n: totalN },
+      { id: "si",   t: "Vigente",        n: conteoSi },
+      { id: "elab", t: "En elaboración", n: conteoElab },
+      { id: "no",   t: "No tiene",       n: conteoNo }
+    ].forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mat-filtro" + (matrizEstado.filtro === f.id ? " activo" : "");
+      if (matrizEstado.filtro === f.id) b.setAttribute("aria-pressed", "true");
+      texto(b, f.t + " ");
+      var n = document.createElement("span");
+      n.className = "n";
+      texto(n, "(" + f.n + ")");
+      b.appendChild(n);
+      b.addEventListener("click", function () {
+        matrizEstado.filtro = f.id;
+        dibujarMatriz(cont, filas, codDe);
+      });
+      filtros.appendChild(b);
+    });
+    controles.appendChild(filtros);
+
+    if (matrizEstado.sortCol) {
+      var quitar = document.createElement("button");
+      quitar.type = "button";
+      quitar.className = "mat-quitar-orden";
+      texto(quitar, "↩ Volver al orden oficial por provincia");
+      quitar.addEventListener("click", function () {
+        matrizEstado.sortCol = null;
+        dibujarMatriz(cont, filas, codDe);
+      });
+      controles.appendChild(quitar);
+    }
+    cont.appendChild(controles);
+
     var tabla = document.createElement("table");
     tabla.className = "matriz-planes";
     var cap = document.createElement("caption");
@@ -744,151 +843,198 @@
 
     var thead = document.createElement("thead");
     var trh = document.createElement("tr");
-    COLS.forEach(function (c) {
+    MATRIZ_COLS.forEach(function (c) {
       var th = document.createElement("th");
       if (c.num) th.className = "num";
+      th.className = (th.className ? th.className + " " : "") + "ord";
+      if (matrizEstado.sortCol === c.ord) th.className += " ord-activo";
       if (c.ayuda) th.title = c.ayuda;
       texto(th, c.t);
+      var fl = document.createElement("span");
+      fl.className = "fl";
+      texto(fl, matrizEstado.sortCol === c.ord ? (matrizEstado.sortDir === 1 ? "▲" : "▼") : "⇅");
+      th.appendChild(fl);
+      th.addEventListener("click", function () {
+        if (matrizEstado.sortCol === c.ord) {
+          matrizEstado.sortDir = -matrizEstado.sortDir;
+        } else {
+          matrizEstado.sortCol = c.ord;
+          matrizEstado.sortDir = c.dirDefecto || 1;
+        }
+        dibujarMatriz(cont, filas, codDe);
+      });
       trh.appendChild(th);
     });
     thead.appendChild(trh);
     tabla.appendChild(thead);
 
-    var tbody = document.createElement("tbody");
-    PROVINCIAS.forEach(function (prov) {
-      var dela = filas.filter(function (f) { return f.prov === prov; })
-        .sort(function (a, b) {
-          // orden oficial: por código de cantón. Si a algún cantón le faltara el código, cae
-          // al final por nombre en vez de desordenar el resto.
-          var ca = codDe[clave(a.p.canton)], cb = codDe[clave(b.p.canton)];
-          if (ca && cb) return Number(ca) - Number(cb);
-          if (ca) return -1;
-          if (cb) return 1;
-          return a.p.canton.localeCompare(b.p.canton, "es");
-        });
-      if (!dela.length) return;
+    // Construye una fila de cantón. mostrarProv agrega el nombre de la provincia junto al
+    // cantón: solo hace falta cuando la tabla ya no está agrupada por provincia (orden activo).
+    function construirFila(f, mostrarProv) {
+      var p = f.p;
+      var r = document.createElement("tr");
 
-      var conPlan = dela.filter(function (f) { return f.p.si; }).length;
-      var enCurso = dela.filter(function (f) { return f.tramite || f.licitacion || f.actualizacion; }).length;
-      var tr = document.createElement("tr");
-      tr.className = "prov-fila";
-      var td = document.createElement("td");
-      td.colSpan = COLS.length;
-      var nomProv = document.createElement("b");
-      texto(nomProv, prov);
-      td.appendChild(nomProv);
-      var resumen = document.createElement("span");
-      resumen.className = "prov-resumen";
-      texto(resumen, conPlan + " de " + dela.length + " con plan vigente" +
-        (enCurso ? " · " + enCurso + " con proceso en curso" : ""));
-      td.appendChild(resumen);
-      tr.appendChild(td);
-      tbody.appendChild(tr);
+      // # — el número del cantón dentro de su provincia, sacado del código oficial
+      var cod = codDe[clave(p.canton)];
+      var c0 = document.createElement("td");
+      c0.className = "num mat-num";
+      texto(c0, cod ? String(Number(String(cod).slice(1))) : "—");
+      if (cod) c0.title = "Código de cantón " + cod;
+      r.appendChild(c0);
 
-      dela.forEach(function (f) {
-        var p = f.p;
-        var r = document.createElement("tr");
+      // Cantón — nombre, el punto de estado, y la única marca que no es "proceso":
+      // si su zonificación ya está traducida en ORDENA.
+      var c1 = document.createElement("td");
+      var punto = document.createElement("span");
+      punto.className = "punto";
+      punto.style.background = POR_ID[f.estado].color;
+      punto.title = POR_ID[f.estado].texto;
+      c1.appendChild(punto);
+      c1.appendChild(document.createTextNode(p.canton));
+      if (mostrarProv) {
+        var provSpan = document.createElement("span");
+        provSpan.className = "mat-prov-inline mut";
+        texto(provSpan, " · " + f.prov);
+        c1.appendChild(provSpan);
+      }
+      if (f.tieneZonificacion) {
+        var marca = document.createElement("span");
+        marca.className = "mat-ordena";
+        marca.title = "Su zonificación ya está traducida a la escala del transecto: se puede ver en el visor normativo.";
+        texto(marca, "en ORDENA");
+        c1.appendChild(marca);
+      }
+      r.appendChild(c1);
 
-        // # — el número del cantón dentro de su provincia, sacado del código oficial
-        var cod = codDe[clave(p.canton)];
-        var c0 = document.createElement("td");
-        c0.className = "num mat-num";
-        texto(c0, cod ? String(Number(String(cod).slice(1))) : "—");
-        if (cod) c0.title = "Código de cantón " + cod;
-        r.appendChild(c0);
+      // Plan — una sola palabra, sin encadenar nada más
+      var c2 = document.createElement("td");
+      var estadoTxt = p.si ? "Vigente" : (f.estado === "elab" ? "En elaboración" : "No tiene");
+      var chip = document.createElement("span");
+      chip.className = "mat-plan " + (p.si ? "si" : f.estado === "elab" ? "elab" : "no");
+      texto(chip, estadoTxt);
+      c2.appendChild(chip);
+      r.appendChild(c2);
 
-        // Cantón — nombre, el punto de estado, y la única marca que no es "proceso":
-        // si su zonificación ya está traducida en ORDENA.
-        var c1 = document.createElement("td");
-        var punto = document.createElement("span");
-        punto.className = "punto";
-        punto.style.background = POR_ID[f.estado].color;
-        punto.title = POR_ID[f.estado].texto;
-        c1.appendChild(punto);
-        c1.appendChild(document.createTextNode(p.canton));
-        if (f.tieneZonificacion) {
-          var marca = document.createElement("span");
-          marca.className = "mat-ordena";
-          marca.title = "Su zonificación ya está traducida a la escala del transecto: se puede ver en el visor normativo.";
-          texto(marca, "en ORDENA");
-          c1.appendChild(marca);
-        }
-        r.appendChild(c1);
+      var c3 = document.createElement("td"); c3.className = "num"; texto(c3, p.anno || "—"); r.appendChild(c3);
 
-        // Plan — una sola palabra, sin encadenar nada más
-        var c2 = document.createElement("td");
-        var estadoTxt = p.si ? "Vigente" : (f.estado === "elab" ? "En elaboración" : "No tiene");
-        var chip = document.createElement("span");
-        chip.className = "mat-plan " + (p.si ? "si" : f.estado === "elab" ? "elab" : "no");
-        texto(chip, estadoTxt);
-        c2.appendChild(chip);
-        r.appendChild(c2);
+      var c4 = document.createElement("td"); c4.className = "num";
+      if (p.si && p.anno) {
+        var edad = ANIO - p.anno;
+        texto(c4, edad + " años");
+        // Un plan de más de veinte años es, en la práctica, un plan desactualizado: se marca
+        // para que se note al recorrer la columna.
+        if (edad >= 20) { c4.className += " mat-viejo"; c4.title = "Más de veinte años: en la práctica es un plan desactualizado."; }
+      } else texto(c4, "—");
+      r.appendChild(c4);
 
-        var c3 = document.createElement("td"); c3.className = "num"; texto(c3, p.anno || "—"); r.appendChild(c3);
+      var c5 = document.createElement("td");
+      texto(c5, p.escala && p.escala !== "NO" ? p.escala : "—");
+      r.appendChild(c5);
 
-        var c4 = document.createElement("td"); c4.className = "num";
-        if (p.si && p.anno) {
-          var edad = ANIO - p.anno;
-          texto(c4, edad + " años");
-          // Un plan de más de veinte años es, en la práctica, un plan desactualizado: se marca
-          // para que se note al recorrer la columna.
-          if (edad >= 20) { c4.className += " mat-viejo"; c4.title = "Más de veinte años: en la práctica es un plan desactualizado."; }
-        } else texto(c4, "—");
-        r.appendChild(c4);
-
-        var c5 = document.createElement("td");
-        texto(c5, p.escala && p.escala !== "NO" ? p.escala : "—");
-        r.appendChild(c5);
-
-        // En curso — posiciones fijas, siempre en el mismo orden, para poder comparar en
-        // vertical. Si no aplica, no se dibuja nada en esa posición.
-        var c6 = document.createElement("td");
-        c6.className = "mat-curso";
-        [
-          { hay: f.tramite,       etq: "trámite",  cls: "t", ayuda: "El listado del INVU reporta un trámite abierto para este plan." },
-          { hay: f.licitacion,    etq: "SICOP",    cls: "l", ayuda: "Hay una licitación real en SICOP para el plan regulador de este cantón." },
-          { hay: f.actualizacion, etq: "actualiz.", cls: "a", ayuda: "Hay una actualización documentada por otra vía, más allá de lo que reporta el INVU." }
-        ].forEach(function (m) {
-          if (!m.hay) return;
-          var s = document.createElement("span");
-          s.className = "mat-chip " + m.cls;
-          s.title = m.ayuda;
-          texto(s, m.etq);
-          c6.appendChild(s);
-        });
-        if (!c6.childNodes.length) { c6.className += " vacio"; texto(c6, "—"); }
-        r.appendChild(c6);
-
-        // Costeros — solo el número. El detalle vive en la ficha y en costeros.html.
-        var c7 = document.createElement("td");
-        c7.className = "num";
-        var nCos = f.costero && f.costero.sectores ? f.costero.sectores.length : 0;
-        if (nCos) {
-          var b = document.createElement("b");
-          b.className = "mat-costero";
-          b.title = nCos + (nCos === 1 ? " sector" : " sectores") + " con plan regulador costero. Es otro instrumento (Ley 6043) y no significa que el cantón esté planificado.";
-          texto(b, String(nCos));
-          c7.appendChild(b);
-        } else { c7.className += " vacio"; texto(c7, "—"); }
-        r.appendChild(c7);
-
-        // Clic en la fila: abre la ficha y, si el mapa ya está dibujado, centra ese cantón.
-        r.addEventListener("click", function () {
-          abrirFicha(f);
-          if (f.capa && f.capa.getBounds) {
-            try { f.capa._map.fitBounds(f.capa.getBounds(), { padding: [30, 30] }); } catch (e) { /* el mapa todavía no está listo */ }
-          }
-        });
-        tbody.appendChild(r);
+      // En curso — posiciones fijas, siempre en el mismo orden, para poder comparar en
+      // vertical. Si no aplica, no se dibuja nada en esa posición.
+      var c6 = document.createElement("td");
+      c6.className = "mat-curso";
+      [
+        { hay: f.tramite,       etq: "trámite",  cls: "t", ayuda: "El listado del INVU reporta un trámite abierto para este plan." },
+        { hay: f.licitacion,    etq: "SICOP",    cls: "l", ayuda: "Hay una licitación real en SICOP para el plan regulador de este cantón." },
+        { hay: f.actualizacion, etq: "actualiz.", cls: "a", ayuda: "Hay una actualización documentada por otra vía, más allá de lo que reporta el INVU." }
+      ].forEach(function (m) {
+        if (!m.hay) return;
+        var s = document.createElement("span");
+        s.className = "mat-chip " + m.cls;
+        s.title = m.ayuda;
+        texto(s, m.etq);
+        c6.appendChild(s);
       });
-    });
+      if (!c6.childNodes.length) { c6.className += " vacio"; texto(c6, "—"); }
+      r.appendChild(c6);
+
+      // Costeros — solo el número. El detalle vive en la ficha y en costeros.html.
+      var c7 = document.createElement("td");
+      c7.className = "num";
+      var nCos = f.costero && f.costero.sectores ? f.costero.sectores.length : 0;
+      if (nCos) {
+        var b = document.createElement("b");
+        b.className = "mat-costero";
+        b.title = nCos + (nCos === 1 ? " sector" : " sectores") + " con plan regulador costero. Es otro instrumento (Ley 6043) y no significa que el cantón esté planificado.";
+        texto(b, String(nCos));
+        c7.appendChild(b);
+      } else { c7.className += " vacio"; texto(c7, "—"); }
+      r.appendChild(c7);
+
+      // Clic en la fila: abre la ficha y, si el mapa ya está dibujado, centra ese cantón.
+      r.addEventListener("click", function () {
+        abrirFicha(f);
+        if (f.capa && f.capa.getBounds) {
+          try { f.capa._map.fitBounds(f.capa.getBounds(), { padding: [30, 30] }); } catch (e) { /* el mapa todavía no está listo */ }
+        }
+      });
+      return r;
+    }
+
+    var tbody = document.createElement("tbody");
+    var filtradas = filas.filter(filaPasaFiltro);
+
+    if (matrizEstado.sortCol) {
+      // Orden activo: una sola lista, sin separar por provincia (no tendría sentido comparar
+      // "el más viejo" provincia por provincia), con el nombre de la provincia como dato junto
+      // al cantón para no perder ese contexto.
+      filtradas
+        .slice()
+        .sort(function (a, b) { return matrizComparar(a, b, matrizEstado.sortCol, matrizEstado.sortDir, codDe); })
+        .forEach(function (f) { tbody.appendChild(construirFila(f, true)); });
+    } else {
+      // Sin orden activo: el agrupamiento oficial por provincia, cantones en su código oficial.
+      PROVINCIAS.forEach(function (prov) {
+        var dela = filtradas.filter(function (f) { return f.prov === prov; })
+          .sort(function (a, b) {
+            // orden oficial: por código de cantón. Si a algún cantón le faltara el código, cae
+            // al final por nombre en vez de desordenar el resto.
+            var ca = codDe[clave(a.p.canton)], cb = codDe[clave(b.p.canton)];
+            if (ca && cb) return Number(ca) - Number(cb);
+            if (ca) return -1;
+            if (cb) return 1;
+            return a.p.canton.localeCompare(b.p.canton, "es");
+          });
+        if (!dela.length) return;
+
+        var conPlan = dela.filter(function (f) { return f.p.si; }).length;
+        var enCurso = dela.filter(function (f) { return f.tramite || f.licitacion || f.actualizacion; }).length;
+        var tr = document.createElement("tr");
+        tr.className = "prov-fila";
+        var td = document.createElement("td");
+        td.colSpan = MATRIZ_COLS.length;
+        var nomProv = document.createElement("b");
+        texto(nomProv, prov);
+        td.appendChild(nomProv);
+        var resumen = document.createElement("span");
+        resumen.className = "prov-resumen";
+        texto(resumen, conPlan + " de " + dela.length + " con plan vigente" +
+          (enCurso ? " · " + enCurso + " con proceso en curso" : ""));
+        td.appendChild(resumen);
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+
+        dela.forEach(function (f) { tbody.appendChild(construirFila(f, false)); });
+      });
+    }
     tabla.appendChild(tbody);
     cont.appendChild(tabla);
 
+    if (!filtradas.length) {
+      var vacio = document.createElement("p");
+      vacio.className = "mut";
+      texto(vacio, "Ningún cantón coincide con ese filtro.");
+      cont.appendChild(vacio);
+    }
+
     var pie = document.createElement("p");
     pie.className = "mut";
-    texto(pie, "El número de la primera columna es el del cantón dentro de su provincia, en el orden " +
-      "oficial. Haga clic en cualquier fila para ver su ficha completa. Las columnas «En curso» y " +
+    texto(pie, (matrizEstado.sortCol
+      ? "Tabla ordenada por la columna marcada; haga clic en un encabezado para cambiar el orden o invertirlo. "
+      : "El número de la primera columna es el del cantón dentro de su provincia, en el orden oficial. ") +
+      "Haga clic en cualquier fila para ver su ficha completa. Las columnas «En curso» y " +
       "«Costeros» hablan de cosas distintas: la primera, del plan del cantón; la segunda, de planes " +
       "costeros, que son otro instrumento y cubren solo una franja de playa.");
     cont.appendChild(pie);
