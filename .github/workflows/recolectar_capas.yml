@@ -1,0 +1,58 @@
+name: Recolectar capas oficiales
+
+# Robot mensual que mantiene nuestra propia copia de las capas del gobierno.
+#
+# Por qué existe: hasta ahora el Atlas le pedía cada capa al servidor de la institución en el
+# momento de dibujar. El 1 de enero de 2027, geos.snitcr.go.cr estuvo caído el día entero y
+# geos1pne.sirefor.go.cr contestaba "ERROR :(" — no salió una sola lámina completa. Con una
+# copia propia, que un servidor del gobierno se caiga deja de importar.
+#
+# Qué hace cada corrida: baja cada capa completa, la compara con la que ya teníamos y, solo
+# si cambió, la publica como versión vigente y manda la anterior al historial. Si el servidor
+# está caído, no toca nada — lo guardado nunca se pierde por un servidor caído.
+#
+# Antes de la primera corrida hay que cargar tres secretos en GitHub (Settings → Secrets and
+# variables → Actions). Ver docs/BASE_DE_CAPAS.md para sacarlos de Cloudflare:
+#   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
+
+on:
+  schedule:
+    # Día 1 de cada mes, 2:37 a. m. de Costa Rica (08:37 UTC). De madrugada para no competir
+    # con el uso normal de esos servidores, y en un minuto no redondo porque a la hora en
+    # punto GitHub acumula trabajos y los atrasa.
+    - cron: '37 8 1 * *'
+  workflow_dispatch:
+    inputs:
+      capa:
+        description: 'Recolectar solo una capa (slug, p. ej. red-hidrica). Vacío = todas.'
+        required: false
+        default: ''
+      ensayo:
+        description: 'Ensayo: descarga y compara, pero no escribe nada en el almacén'
+        type: boolean
+        default: false
+
+# Que no se solapen dos corridas: las dos escribirían el mismo catálogo.
+concurrency: recolectar-capas
+
+jobs:
+  recolectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        run: pip install --quiet requests boto3
+      - name: Recolectar
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          args=""
+          if [ -n "${{ inputs.capa }}" ]; then args="$args --capa ${{ inputs.capa }}"; fi
+          if [ "${{ inputs.ensayo }}" = "true" ]; then args="$args --ensayo"; fi
+          python3 scripts/recolectar_capas.py $args

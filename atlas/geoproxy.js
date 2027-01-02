@@ -417,6 +417,119 @@ const CFG = {
   sub: "Atlas municipal de PlanoExacto.",
 };
 
+/* ---------- base propia de capas nacionales ----------
+
+   Lee lo que dejó el robot mensual (scripts/recolectar_capas.py): una copia COMPLETA de cada
+   capa oficial, con su historial. La diferencia con /capas/snapshot es de fondo:
+
+   - /capas/snapshot guarda pedacitos por cantón, y solo se actualiza cuando alguien abre ese
+     cantón. Si el servidor del gobierno está caído el día que alguien lo abre por primera
+     vez, no hay nada que mostrar.
+   - /capas/nacional sirve una copia del país entero que ya está guardada de antes, revisada
+     una vez al mes. El servidor del gobierno puede estar caído una semana y al Atlas le da
+     igual.
+
+   GET /capas/catalogo              qué capas hay, de qué fecha es cada una y su historial
+   GET /capas/nacional?capa=<slug>  la versión vigente de esa capa
+       &bbox=minx,miny,maxx,maxy    opcional: solo lo que cae en ese rectángulo (el Atlas lo
+                                    usa para pedir un cantón sin bajarse el país entero)
+       &fecha=<AAAA-MM-DD>          opcional: una versión del historial en vez de la vigente */
+
+async function capasCatalogo(request, env) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  if (!env.CAPAS) return new Response("Falta configurar el almacenamiento de capas (R2).", { status: 503, headers: CORS });
+  const obj = await env.CAPAS.get("nacional/catalogo.json");
+  if (!obj) {
+    return new Response(JSON.stringify({
+      capas: {},
+      aviso: "Todavía no se ha recolectado ninguna capa. El robot mensual corre el día 1; " +
+             "se puede disparar a mano desde GitHub Actions (workflow 'Recolectar capas oficiales').",
+    }), { headers: { ...CORS, "content-type": "application/json", "cache-control": "no-store" } });
+  }
+  return new Response(obj.body, {
+    headers: { ...CORS, "content-type": "application/json", "cache-control": "public, max-age=3600" },
+  });
+}
+
+// Deja solo lo que toca el rectángulo pedido. Se compara contra la caja de cada elemento, no
+// contra su forma exacta: es una criba barata para no mandar el país entero, y un polígono de
+// más en el borde no molesta (el Atlas igual recorta al contorno del cantón al dibujar).
+function dentroDeBbox(geom, [minx, miny, maxx, maxy]) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const ver = (c) => {
+    if (typeof c[0] === "number") {
+      if (c[0] < x0) x0 = c[0];
+      if (c[0] > x1) x1 = c[0];
+      if (c[1] < y0) y0 = c[1];
+      if (c[1] > y1) y1 = c[1];
+      return;
+    }
+    for (const sub of c) ver(sub);
+  };
+  if (!geom || !geom.coordinates) return false;
+  ver(geom.coordinates);
+  return x0 <= maxx && x1 >= minx && y0 <= maxy && y1 >= miny;
+}
+
+async function capasNacional(url, request, env) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  if (!env.CAPAS) return new Response("Falta configurar el almacenamiento de capas (R2).", { status: 503, headers: CORS });
+
+  const capa = (url.searchParams.get("capa") || "").trim();
+  if (!/^[a-z0-9-]{2,60}$/.test(capa)) {
+    return new Response("Falta 'capa' o no es un nombre válido.", { status: 400, headers: CORS });
+  }
+  const fecha = (url.searchParams.get("fecha") || "").trim();
+  if (fecha && !/^\d{4}-\d{2}-\d{2}(-\d+)?$/.test(fecha)) {
+    return new Response("'fecha' debe ser AAAA-MM-DD.", { status: 400, headers: CORS });
+  }
+  const clave = fecha
+    ? `nacional/${capa}/historial/${fecha}.geojson.gz`
+    : `nacional/${capa}/actual.geojson.gz`;
+
+  const obj = await env.CAPAS.get(clave);
+  if (!obj) {
+    return new Response(
+      `Esa capa todavía no está en la base propia (${clave}). Mientras tanto el Atlas la ` +
+      `sigue pidiendo en vivo al geoservicio.`,
+      { status: 404, headers: CORS });
+  }
+
+  const bbox = (url.searchParams.get("bbox") || "").split(",").map(Number);
+  const pedirCaja = bbox.length === 4 && bbox.every((n) => Number.isFinite(n));
+
+  // Sin recorte se devuelve el archivo tal cual viene de R2, comprimido: el navegador lo
+  // descomprime solo y no hay que abrirlo acá (una capa nacional no cabe cómoda en la
+  // memoria de un Worker, así que cuanto menos se toque, mejor).
+  if (!pedirCaja) {
+    return new Response(obj.body, {
+      headers: {
+        ...CORS, "content-type": "application/geo+json", "content-encoding": "gzip",
+        "cache-control": "public, max-age=86400",
+        "x-capas-origen": "base-propia", "x-capas-clave": clave,
+      },
+    });
+  }
+
+  // Con recorte sí hay que abrirlo. DecompressionStream evita tener el archivo comprimido y
+  // descomprimido a la vez en memoria.
+  let fc;
+  try {
+    const texto = await new Response(obj.body.pipeThrough(new DecompressionStream("gzip"))).text();
+    fc = JSON.parse(texto);
+  } catch (e) {
+    return new Response(`No se pudo leer la copia guardada de ${capa}: ${e}`, { status: 500, headers: CORS });
+  }
+  const dentro = (fc.features || []).filter((f) => dentroDeBbox(f.geometry, bbox));
+  return new Response(JSON.stringify({ type: "FeatureCollection", features: dentro }), {
+    headers: {
+      ...CORS, "content-type": "application/geo+json", "cache-control": "public, max-age=86400",
+      "x-capas-origen": "base-propia", "x-capas-clave": clave,
+      "x-capas-total": String((fc.features || []).length), "x-capas-devueltos": String(dentro.length),
+    },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -424,6 +537,8 @@ export default {
     // Rutas abiertas: proxy de capas, copia guardada de capas (R2) y base de escudos municipales.
     if (url.pathname === "/geoproxy") return geoproxy(url, request);
     if (url.pathname === "/capas/snapshot") return capasSnapshot(url, request, env);
+    if (url.pathname === "/capas/catalogo") return capasCatalogo(request, env);
+    if (url.pathname === "/capas/nacional") return capasNacional(url, request, env);
     if (url.pathname === "/api/escudos") return apiEscudos(url, request, env);
     if (url.pathname === "/api/matriz") return apiMatriz(url, request, env);
 

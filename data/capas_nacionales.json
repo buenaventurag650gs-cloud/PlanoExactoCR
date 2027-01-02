@@ -1,0 +1,129 @@
+{
+  "_lea_esto": [
+    "Capas que el robot mensual (scripts/recolectar_capas.py) baja COMPLETAS, a escala de todo",
+    "el país, y guarda en nuestro propio almacén (R2) con su historial.",
+    "",
+    "Por qué existe este archivo: hasta ahora el Atlas le pedía cada capa al servidor del",
+    "gobierno en el momento de dibujar, y cantón por cantón. Eso significaba bajar la misma",
+    "capa nacional hasta 82 veces, y quedarse sin nada cuando el servidor se caía — el 1 de",
+    "enero de 2027, geos.snitcr.go.cr estuvo caído el día entero y ninguna lámina salió",
+    "completa. Con una copia propia eso deja de importar: el servidor del gobierno puede",
+    "estar caído y el Atlas sigue dibujando con la última versión buena.",
+    "",
+    "Cómo se agrega una capa: copiar un bloque, cambiar 'slug', 'nombre' y 'origen'. El slug",
+    "es el nombre de la carpeta en el almacén y NO se cambia nunca una vez creado (si cambia,",
+    "se pierde el hilo con su historial). 'capas_json' debe decir exactamente igual que el",
+    "campo 'nombre' en atlas/capas.json, que es lo que une esta copia con el catálogo del",
+    "Atlas.",
+    "",
+    "'pagina' es cuántos elementos se piden de una vez. Los servidores del SNIT se atoran con",
+    "pedidos grandes, así que se pide por tandas y el robot las va juntando. Si una capa falla",
+    "por tamaño, bajar ese número antes que cualquier otra cosa."
+  ],
+
+  "capas": [
+    {
+      "slug": "limites-distritales",
+      "nombre": "Límites distritales",
+      "capas_json": "Límites distritales",
+      "origen": "https://geos.snitcr.go.cr/be/IGN_5_CO/wfs",
+      "tipo": "wfs",
+      "typeName": "limitedistrital_5k",
+      "pagina": 5000,
+      "nota": "Los 489 distritos del país. Es la capa de referencia de casi toda lámina y una de las que se cayó el 1 de enero."
+    },
+    {
+      "slug": "uso-urbano",
+      "nombre": "Uso urbano 1:5mil",
+      "capas_json": "Uso urbano 1:5mil",
+      "origen": "https://geos.snitcr.go.cr/be/IGN_5/wfs",
+      "tipo": "wfs",
+      "typeName": "urbano_5000",
+      "pagina": 5000,
+      "nota": "La mancha urbana del IGN. Base del uso actual del suelo y del factor de antropoaptitud."
+    },
+    {
+      "slug": "cultivos",
+      "nombre": "Cultivos 1:5mil",
+      "capas_json": "Cultivos 1:5mil",
+      "origen": "https://geos.snitcr.go.cr/be/IGN_5/wfs",
+      "tipo": "wfs",
+      "typeName": "cultivos2017_5k",
+      "pagina": 5000,
+      "nota": "Acompaña a la mancha urbana para armar el uso del suelo."
+    },
+    {
+      "slug": "red-hidrica",
+      "nombre": "Red hídrica",
+      "capas_json": "Red hídrica",
+      "origen": "https://geos.snitcr.go.cr/be/IGN_5/wfs",
+      "tipo": "wfs",
+      "typeName": "hidrografia_5000",
+      "pagina": 4000,
+      "nota": "Cauces del país. De acá salen las áreas de protección de ríos (M1.1.08) y la densidad de drenaje (M1.1.03); sin esta capa esas dos láminas no existen."
+    },
+    {
+      "slug": "vias",
+      "nombre": "Red vial (cantonal y nacional)",
+      "capas_json": "Red vial cantonal",
+      "origen": "https://geos.snitcr.go.cr/be/IGN_5/wfs",
+      "tipo": "wfs",
+      "typeName": "vias_5000",
+      "pagina": 4000,
+      "nota": "Un solo servicio trae la red cantonal y la nacional; el Atlas las separa después por atributo. Por eso acá es una sola capa y no dos."
+    },
+    {
+      "slug": "edificaciones",
+      "nombre": "Edificaciones",
+      "capas_json": "Edificaciones",
+      "origen": "https://geos.snitcr.go.cr/be/IGN_5/wfs",
+      "tipo": "wfs",
+      "typeName": "edificaciones2017_5k",
+      "pagina": 4000,
+      "nota": "Huella de construcción del IGN. Es de las más pesadas de esta tanda."
+    },
+    {
+      "slug": "areas-silvestres-protegidas",
+      "nombre": "Áreas silvestres protegidas",
+      "capas_json": "Áreas silvestres protegidas",
+      "origen": "https://geos1pne.sirefor.go.cr/wfs",
+      "tipo": "wfs",
+      "typeName": "areas_silvestres_protegidas",
+      "pagina": 2000,
+      "nota": "ABRE del SINAC. Servidor distinto al del SNIT, y también estuvo caído el 1 de enero."
+    },
+    {
+      "slug": "humedales",
+      "nombre": "Registro Nacional de Humedales",
+      "capas_json": "Registro Nacional de Humedales",
+      "origen": "https://geos1pne.sirefor.go.cr/wfs",
+      "tipo": "wfs",
+      "typeName": "registro_nacional_humedales",
+      "pagina": 2000,
+      "nota": "Insumo de la cobertura vegetal (M1.2.02)."
+    },
+    {
+      "slug": "cobertura-forestal-2023",
+      "nombre": "Cobertura forestal 2023",
+      "capas_json": "Cobertura forestal 2023",
+      "origen": "https://geos1pne.sirefor.go.cr/wfs",
+      "tipo": "wfs",
+      "typeName": "PNE:cobertura_forestal_2023",
+      "pagina": 2000,
+      "nota": "El otro insumo de la cobertura vegetal. Ojo: este servidor contesta 200 OK con el texto 'ERROR :(' cuando falla, en vez de dar un código de error; el robot lo detecta y no lo guarda como si fuera la capa."
+    }
+  ],
+
+  "pendientes": [
+    {
+      "slug": "curvas-nivel",
+      "nombre": "Curvas de nivel 10m",
+      "por_que_no_todavia": "A escala nacional es, de lejos, la capa más pesada del catálogo (curvas cada 10 metros para todo el país). Antes de recolectarla hay que medir cuánto pesa de verdad y decidir si se guarda entera o partida por provincia; meterla en la primera tanda arriesga que se caiga la corrida completa."
+    },
+    {
+      "slug": "cobertura-usos-2021-redd",
+      "nombre": "Cobertura y usos de la tierra 2021 (REDD)",
+      "por_que_no_todavia": "Ese servicio solo entrega imagen (WMS), no los polígonos. No se puede guardar como datos sin conseguir el archivo fuente por otra vía."
+    }
+  ]
+}

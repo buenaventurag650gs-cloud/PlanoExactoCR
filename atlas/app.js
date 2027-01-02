@@ -149,7 +149,7 @@
      Si no se puede leer, el atlas sigue funcionando con su propio catálogo. */
   const ESTRUCTURA_URL = 'https://planoexactocr.com/data/estructura_pr.json';
 
-  const [cap, catalogo, escudosDoc, simbDoc, estructura, arbolesDoc, permeabilidadDoc, recargaSuelosDoc] = await Promise.all([
+  const [cap, catalogo, escudosDoc, simbDoc, estructura, arbolesDoc, permeabilidadDoc, recargaSuelosDoc, basePropiaDoc] = await Promise.all([
     fetch('capas.json').then((r) => r.json()),
     fetch('mapas_oficiales.json').then((r) => r.json()),
     fetch('escudos.json').then((r) => r.json()).catch(() => ({ escudos: {} })),
@@ -164,7 +164,26 @@
     // Tabla de capacidad de infiltración (Kfc) por suborden de suelo, para el balance de
     // Schosinsky de recarga potencial de acuíferos (M1.1.07). Ver recargaPotencialFC más abajo.
     fetch('recarga_suelos.json').then((r) => r.json()).catch(() => null),
+    // Catálogo de nuestra propia base de capas: qué capas ya tenemos guardadas completas y de
+    // qué fecha es cada una (lo deja el robot mensual, scripts/recolectar_capas.py). Si no
+    // contesta, el Atlas sigue pidiéndole todo a los geoservicios como hasta ahora.
+    fetch('/capas/catalogo').then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
+  /* Capas que ya están en nuestra base propia: nombre en capas.json -> cómo pedirlas.
+     Mientras una capa no esté acá, el Atlas la pide en vivo al geoservicio, igual que antes;
+     apenas el robot la recolecta, esta misma tabla hace que se empiece a leer de la copia
+     guardada sin tocar una línea más. */
+  const BASE_PROPIA = new Map();
+  for (const [slug, f] of Object.entries((basePropiaDoc && basePropiaDoc.capas) || {})) {
+    if (f && f.vigente && f.capas_json) BASE_PROPIA.set(f.capas_json, { slug, fecha: f.vigente.fecha });
+  }
+  if (BASE_PROPIA.size) {
+    console.info(`[capas] ${BASE_PROPIA.size} capa(s) se leen de la base propia: `
+      + [...BASE_PROPIA.entries()].map(([n, v]) => `${n} (${v.fecha})`).join(', '));
+  }
+  const viaBasePropia = (slug, bbox) => '/capas/nacional?capa=' + encodeURIComponent(slug)
+    + (bbox ? '&bbox=' + bbox.map((n) => n.toFixed(5)).join(',') : '');
+
   const arbolesEndemicos = (arbolesDoc && arbolesDoc.especies) || [];
   const permeabilidadLitologica = permeabilidadDoc || {};
   const recargaSuelos = recargaSuelosDoc || {};
@@ -667,9 +686,23 @@
       // fuente_id (no id): varias capas pueden salir del MISMO archivo del gobierno (p. ej.
       // vias_5000 alimenta red cantonal, nacional, puentes y vía férrea) — así comparten una
       // sola copia guardada en vez de 4, igual que ya comparten la descarga en vivo (ver abajo).
-      const final = (porCanton && c.fuente_id && codCanton)
+      /* De dónde se trae la capa, en orden de preferencia:
+           1. Nuestra base propia, si el robot mensual ya la recolectó. Es una copia completa
+              del país, revisada una vez al mes, que no depende de que el geoservicio esté
+              levantado hoy. Para un cantón se pide solo su rectángulo, no el país entero.
+           2. La copia por cantón guardada al vuelo (/capas/snapshot), como hasta ahora.
+           3. El geoservicio en vivo, a través del proxy.
+         `respaldo` guarda el camino viejo: si la base propia contesta 404 —porque esa capa
+         todavía no se recolectó, o porque el catálogo quedó viejo— se cae a él sin que el
+         usuario note nada. */
+      const enBasePropia = BASE_PROPIA.get(nombre);
+      const caminoViejo = (porCanton && c.fuente_id && codCanton)
         ? viaSnapshot(c.fuente_id, codCanton, url)
         : viaProxy(url);
+      const final = enBasePropia
+        ? viaBasePropia(enBasePropia.slug, porCanton ? bboxDe(cantonSel) : null)
+        : caminoViejo;
+      const respaldo = enBasePropia ? caminoViejo : null;
       try {
         // Caché por URL: varias capas distintas pueden salir del MISMO archivo (p. ej. vias_5000
         // alimenta red cantonal, nacional, puentes y vía férrea). Sin esto cada una bajaría los
@@ -679,7 +712,12 @@
           data = await crudoPorUrl.get(final);
         } else {
           const prom = (async () => {
-            const r = await fetch(final);
+            let r = await fetch(final);
+            if (!r.ok && r.status === 404 && respaldo) {
+              // La capa no está todavía en la base propia: se sigue por el camino de siempre.
+              console.info(`[capa] ${nombre}: aún no está en la base propia, se pide en vivo`);
+              r = await fetch(respaldo);
+            }
             if (!r.ok) {
               const cuerpo = await r.text().catch(() => '');
               console.error(`[capa] ${nombre}: HTTP ${r.status} en ${final}`, cuerpo.slice(0, 300));
